@@ -1,0 +1,92 @@
+---
+# A reference whose target must be an instance of bibo:Document: a CURIE or an absolute IRI (not type-checked), an embedded
+# blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
+# ResourceReference whose apiVersion (if given) and kind are bibo:Document or one of its subclasses.
+# Generated; re-run when vocabularies are added.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: bibo-chthonios-org-v1-DocumentRef
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/bibo-chthonios-org-v1-DocumentRef'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'bibo.chthonios.org/v1/ResourceSchema/DocumentRef'
+    description: A reference to an instance of bibo:Document
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
+      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference"
+        anyOf:
+          - properties:
+              apiVersion:
+                const: 'bibo.chthonios.org/v1'
+              kind:
+                enum: [Document, Article, Book, BookSection, Chapter, DocumentPart, Email, Excerpt, LegalDocument, Letter, Manual, Note, Patent, PersonalCommunicationDocument, Quote, Report, Slide, Slideshow, Specification, Standard, Webpage]
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: bibo-chthonios-org-v1-DocumentRefs
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/bibo-chthonios-org-v1-DocumentRefs'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'bibo.chthonios.org/v1/ResourceSchema/DocumentRefs'
+    description: One or more references to instances of bibo:Document
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/bibo-chthonios-org-v1-DocumentRef"
+      - type: array
+        minItems: 1
+        items:
+          $ref: "https://iac.chthonios.org/json-schemas/bibo-chthonios-org-v1-DocumentRef"
+---
+# A reference whose target must be an instance of bibo:DocumentStatus: a CURIE or an absolute IRI (not type-checked), an embedded
+# blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
+# ResourceReference whose apiVersion (if given) and kind are bibo:DocumentStatus or one of its subclasses.
+# Generated; re-run when vocabularies are added.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: bibo-chthonios-org-v1-DocumentStatusRef
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/bibo-chthonios-org-v1-DocumentStatusRef'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'bibo.chthonios.org/v1/ResourceSchema/DocumentStatusRef'
+    description: A reference to an instance of bibo:DocumentStatus
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
+      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference"
+        anyOf:
+          - properties:
+              apiVersion:
+                const: 'bibo.chthonios.org/v1'
+              kind:
+                enum: [DocumentStatus]
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: bibo-chthonios-org-v1-DocumentStatusRefs
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/bibo-chthonios-org-v1-DocumentStatusRefs'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'bibo.chthonios.org/v1/ResourceSchema/DocumentStatusRefs'
+    description: One or more references to instances of bibo:DocumentStatus
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/bibo-chthonios-org-v1-DocumentStatusRef"
+      - type: array
+        minItems: 1
+        items:
+          $ref: "https://iac.chthonios.org/json-schemas/bibo-chthonios-org-v1-DocumentStatusRef"

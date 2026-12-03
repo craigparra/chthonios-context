@@ -1,0 +1,23 @@
+meta {
+  name: 04 skosxl/instances.yaml
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{iac-base-url}}/apply
+  body: file
+  auth: none
+}
+
+headers {
+  Content-Type: application/yaml
+}
+
+body:file {
+  file: @file(../skosxl/instances.yaml) @contentType(application/yaml)
+}
+
+docs {
+  Part 4 of 6 of "SKOS: typed resources".
+}

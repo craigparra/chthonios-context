@@ -1,0 +1,23 @@
+meta {
+  name: 06 owl/CustomResourceDefinitions.yaml
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{iac-base-url}}/apply
+  body: file
+  auth: none
+}
+
+headers {
+  Content-Type: application/yaml
+}
+
+body:file {
+  file: @file(../owl/CustomResourceDefinitions.yaml) @contentType(application/yaml)
+}
+
+docs {
+  Part 6 of 6 of "OWL: kinds (every kind gained a closed owl group; owl adds 26 kinds)".
+}

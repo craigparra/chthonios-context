@@ -1,0 +1,480 @@
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: 22-rdf-syntax-ns
+  namespace: rdf
+spec:
+  rdf:
+    type: owl:Ontology
+  dcterms:
+    title: "The RDF Concepts Vocabulary (RDF)"
+    date: "2019-12-16"
+    description: "This is the RDF Schema for the RDF vocabulary terms in the RDF Namespace, defined in RDF 1.1 Concepts."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: HTML
+  namespace: rdf
+spec:
+  rdf:
+    type: rdfs:Datatype
+  rdfs:
+    subClassOf: rdfs:Literal
+    isDefinedBy: rdf:22-rdf-syntax-ns
+    seeAlso: "http://www.w3.org/TR/rdf11-concepts/#section-html"
+    label: "HTML"
+    comment: "The datatype of RDF literals storing fragments of HTML content"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: langString
+  namespace: rdf
+spec:
+  rdf:
+    type: rdfs:Datatype
+  rdfs:
+    subClassOf: rdfs:Literal
+    isDefinedBy: rdf:22-rdf-syntax-ns
+    seeAlso: "http://www.w3.org/TR/rdf11-concepts/#section-Graph-Literal"
+    label: "langString"
+    comment: "The datatype of language-tagged string values"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: dirLangString
+  namespace: rdf
+spec:
+  rdf:
+    type: rdfs:Datatype
+  rdfs:
+    subClassOf: rdfs:Literal
+    isDefinedBy: rdf:22-rdf-syntax-ns
+    label: "dirLangString"
+    comment: "The datatype of directional language-tagged string values, which includes a language tag and a base direction (either 'ltr' or 'rtl')"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: PlainLiteral
+  namespace: rdf
+spec:
+  rdf:
+    type: rdfs:Datatype
+  owl:
+    deprecated: true
+  rdfs:
+    isDefinedBy: rdf:22-rdf-syntax-ns
+    subClassOf: rdfs:Literal
+    seeAlso: "http://www.w3.org/TR/rdf-plain-literal/"
+    label: "PlainLiteral"
+    comment: "The class of plain (i.e., untyped) literal values, as used in RIF and OWL 2.  Will not be removed until no longer needed there."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: type
+  namespace: rdf
+spec:
+  rdf:
+    type: rdf:Property
+  rdfs:
+    isDefinedBy: rdf:22-rdf-syntax-ns
+    label: "type"
+    comment: "The subject is an instance of a class."
+    range: rdfs:Class
+    domain: rdfs:Resource
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: reifies
+  namespace: rdf
+spec:
+  rdf:
+    type: rdf:Property
+  rdfs:
+    isDefinedBy: rdf:22-rdf-syntax-ns
+    label: "reifies"
+    comment: "The abstract proposition of a more concrete circumstance."
+    range: rdfs:Proposition
+    domain: rdfs:Resource
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Property
+  namespace: rdf
+spec:
+  rdf:
+    type: rdfs:Class
+  rdfs:
+    isDefinedBy: rdf:22-rdf-syntax-ns
+    label: "Property"
+    comment: "The class of RDF properties."
+    subClassOf: rdfs:Resource
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Statement
+  namespace: rdf
+spec:
+  rdf:
+    type: rdfs:Class
+  rdfs:
+    isDefinedBy: rdf:22-rdf-syntax-ns
+    label: "Statement"
+    subClassOf: rdfs:Resource
+    comment: "The class of RDF statements."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: subject
+  namespace: rdf
+spec:
+  rdf:
+    type: rdf:Property
+  rdfs:
+    isDefinedBy: rdf:22-rdf-syntax-ns
+    label: "subject"
+    comment: "The subject of the subject RDF statement."
+    domain: rdf:Statement
+    range: rdfs:Resource
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: predicate
+  namespace: rdf
+spec:
+  rdf:
+    type: rdf:Property
+  rdfs:
+    isDefinedBy: rdf:22-rdf-syntax-ns
+    label: "predicate"
+    comment: "The predicate of the subject RDF statement."
+    domain: rdf:Statement
+    range: rdfs:Resource
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: object
+  namespace: rdf
+spec:
+  rdf:
+    type: rdf:Property
+  rdfs:
+    isDefinedBy: rdf:22-rdf-syntax-ns
+    label: "object"
+    comment: "The object of the subject RDF statement."
+    domain: rdf:Statement
+    range: rdfs:Resource
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Bag
+  namespace: rdf
+spec:
+  rdf:
+    type: rdfs:Class
+  rdfs:
+    isDefinedBy: rdf:22-rdf-syntax-ns
+    label: "Bag"
+    comment: "The class of unordered containers."
+    subClassOf: rdfs:Container
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Seq
+  namespace: rdf
+spec:
+  rdf:
+    type: rdfs:Class
+  rdfs:
+    isDefinedBy: rdf:22-rdf-syntax-ns
+    label: "Seq"
+    comment: "The class of ordered containers."
+    subClassOf: rdfs:Container
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Alt
+  namespace: rdf
+spec:
+  rdf:
+    type: rdfs:Class
+  rdfs:
+    isDefinedBy: rdf:22-rdf-syntax-ns
+    label: "Alt"
+    comment: "The class of containers of alternatives."
+    subClassOf: rdfs:Container
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: value
+  namespace: rdf
+spec:
+  rdf:
+    type: rdf:Property
+  rdfs:
+    isDefinedBy: rdf:22-rdf-syntax-ns
+    label: "value"
+    comment: "Idiomatic property used for structured values."
+    domain: rdfs:Resource
+    range: rdfs:Resource
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: List
+  namespace: rdf
+spec:
+  rdf:
+    type: rdfs:Class
+  rdfs:
+    isDefinedBy: rdf:22-rdf-syntax-ns
+    label: "List"
+    comment: "The class of RDF Lists."
+    subClassOf: rdfs:Resource
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: nil
+  namespace: rdf
+spec:
+  rdf:
+    type: rdf:List
+  rdfs:
+    isDefinedBy: rdf:22-rdf-syntax-ns
+    label: "nil"
+    comment: "The empty list, with no items in it. If the rest of a list is nil then the list has no more items in it."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: first
+  namespace: rdf
+spec:
+  rdf:
+    type: rdf:Property
+  rdfs:
+    isDefinedBy: rdf:22-rdf-syntax-ns
+    label: "first"
+    comment: "The first item in the subject RDF list."
+    domain: rdf:List
+    range: rdfs:Resource
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: rest
+  namespace: rdf
+spec:
+  rdf:
+    type: rdf:Property
+  rdfs:
+    isDefinedBy: rdf:22-rdf-syntax-ns
+    label: "rest"
+    comment: "The rest of the subject RDF list after the first item."
+    domain: rdf:List
+    range: rdf:List
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: XMLLiteral
+  namespace: rdf
+spec:
+  rdf:
+    type: rdfs:Datatype
+  rdfs:
+    subClassOf: rdfs:Literal
+    isDefinedBy: rdf:22-rdf-syntax-ns
+    label: "XMLLiteral"
+    comment: "The datatype of XML literal values."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: JSON
+  namespace: rdf
+spec:
+  rdf:
+    type: rdfs:Datatype
+  rdfs:
+    label: "JSON"
+    comment: "The datatype of RDF literals storing JSON content."
+    subClassOf: rdfs:Literal
+    isDefinedBy: rdf:22-rdf-syntax-ns
+    seeAlso: "https://www.w3.org/TR/rdf-concepts/#section-json"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: CompoundLiteral
+  namespace: rdf
+spec:
+  rdf:
+    type: rdfs:Class
+  rdfs:
+    label: "CompoundLiteral"
+    comment: "A class representing a compound literal."
+    subClassOf: rdfs:Resource
+    isDefinedBy: rdf:22-rdf-syntax-ns
+    seeAlso: "https://www.w3.org/TR/json-ld11/#the-rdf-compoundliteral-class-and-the-rdf-language-and-rdf-direction-properties"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: language
+  namespace: rdf
+spec:
+  rdf:
+    type: rdf:Property
+  rdfs:
+    label: "language"
+    comment: "The language component of a CompoundLiteral."
+    domain: rdf:CompoundLiteral
+    isDefinedBy: rdf:22-rdf-syntax-ns
+    seeAlso: "https://www.w3.org/TR/json-ld11/#the-rdf-compoundliteral-class-and-the-rdf-language-and-rdf-direction-properties"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: direction
+  namespace: rdf
+spec:
+  rdf:
+    type: rdf:Property
+  rdfs:
+    label: "direction"
+    comment: "The base direction component of a CompoundLiteral."
+    domain: rdf:CompoundLiteral
+    isDefinedBy: rdf:22-rdf-syntax-ns
+    seeAlso: "https://www.w3.org/TR/json-ld11/#the-rdf-compoundliteral-class-and-the-rdf-language-and-rdf-direction-properties"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: PropositionForm
+  namespace: rdf
+spec:
+  rdf:
+    type: rdfs:Class
+  rdfs:
+    label: "PropositionForm"
+    comment: "The class of abstract, atomic proposition forms. Reserved for basic encoding of propositions."
+    subClassOf: rdfs:Resource
+    isDefinedBy: rdf:22-rdf-syntax-ns
+    seeAlso: "https://www.w3.org/TR/rdf12-interop/"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: propositionFormSubject
+  namespace: rdf
+spec:
+  rdf:
+    type: rdf:Property
+  rdfs:
+    label: "propositionFormSubject"
+    comment: "The subject component of a proposition form. Reserved for basic encoding of propositions."
+    domain: rdf:PropositionForm
+    range: rdfs:Resource
+    isDefinedBy: rdf:22-rdf-syntax-ns
+    seeAlso: "https://www.w3.org/TR/rdf12-interop/"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: propositionFormPredicate
+  namespace: rdf
+spec:
+  rdf:
+    type: rdf:Property
+  rdfs:
+    label: "propositionFormPredicate"
+    comment: "The predicate component of a proposition form. Reserved for basic encoding of propositions."
+    domain: rdf:PropositionForm
+    range: rdf:Property
+    isDefinedBy: rdf:22-rdf-syntax-ns
+    seeAlso: "https://www.w3.org/TR/rdf12-interop/"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: propositionFormObject
+  namespace: rdf
+spec:
+  rdf:
+    type: rdf:Property
+  rdfs:
+    label: "propositionFormObject"
+    comment: "The object component of a proposition form. Reserved for basic encoding of propositions."
+    domain: rdf:PropositionForm
+    range: rdfs:Resource
+    isDefinedBy: rdf:22-rdf-syntax-ns
+    seeAlso: "https://www.w3.org/TR/rdf12-interop/"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: version-1_2
+  namespace: rdf
+spec:
+  rdf:
+    type: rdfs:Resource
+  rdfs:
+    label: "1.2"
+    comment: "Version 1.2."
+    isDefinedBy: rdf:22-rdf-syntax-ns
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: version-1_2-basic
+  namespace: rdf
+spec:
+  rdf:
+    type: rdfs:Resource
+  rdfs:
+    label: "1.2-basic"
+    comment: "Version 1.2-basic"
+    isDefinedBy: rdf:22-rdf-syntax-ns
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: version-1_1
+  namespace: rdf
+spec:
+  rdf:
+    type: rdfs:Resource
+  rdfs:
+    label: "1.1"
+    comment: "Version 1.1"
+    isDefinedBy: rdf:22-rdf-syntax-ns
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: version-1_0
+  namespace: rdf
+spec:
+  rdf:
+    type: rdfs:Resource
+  rdfs:
+    label: "1.0"
+    comment: "Version 1.0"
+    isDefinedBy: rdf:22-rdf-syntax-ns

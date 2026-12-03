@@ -1,0 +1,23 @@
+meta {
+  name: 07 xsd/statements.yaml
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{iac-base-url}}/apply
+  body: file
+  auth: none
+}
+
+headers {
+  Content-Type: application/yaml
+}
+
+body:file {
+  file: @file(../xsd/statements.yaml) @contentType(application/yaml)
+}
+
+docs {
+  Part 7 of 8 of "OWL: statements (references to the ontology headers changed kind)".
+}

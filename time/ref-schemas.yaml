@@ -1,0 +1,644 @@
+---
+# A reference whose target must be an instance of time:TemporalEntity: a CURIE or an absolute IRI (not type-checked), an embedded
+# blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
+# ResourceReference whose apiVersion (if given) and kind are time:TemporalEntity or one of its subclasses.
+# Generated; re-run when vocabularies are added.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: time-chthonios-org-v1-TemporalEntityRef
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/time-chthonios-org-v1-TemporalEntityRef'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'time.chthonios.org/v1/ResourceSchema/TemporalEntityRef'
+    description: A reference to an instance of time:TemporalEntity
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
+      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference"
+        anyOf:
+          - properties:
+              apiVersion:
+                const: 'time.chthonios.org/v1'
+              kind:
+                enum: [TemporalEntity, DateTimeInterval, Instant, Interval, ProperInterval]
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: time-chthonios-org-v1-TemporalEntityRefs
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/time-chthonios-org-v1-TemporalEntityRefs'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'time.chthonios.org/v1/ResourceSchema/TemporalEntityRefs'
+    description: One or more references to instances of time:TemporalEntity
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/time-chthonios-org-v1-TemporalEntityRef"
+      - type: array
+        minItems: 1
+        items:
+          $ref: "https://iac.chthonios.org/json-schemas/time-chthonios-org-v1-TemporalEntityRef"
+---
+# A reference whose target must be an instance of time:DayOfWeek: a CURIE or an absolute IRI (not type-checked), an embedded
+# blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
+# ResourceReference whose apiVersion (if given) and kind are time:DayOfWeek or one of its subclasses.
+# Generated; re-run when vocabularies are added.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: time-chthonios-org-v1-DayOfWeekRef
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/time-chthonios-org-v1-DayOfWeekRef'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'time.chthonios.org/v1/ResourceSchema/DayOfWeekRef'
+    description: A reference to an instance of time:DayOfWeek
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
+      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference"
+        anyOf:
+          - properties:
+              apiVersion:
+                const: 'time.chthonios.org/v1'
+              kind:
+                enum: [DayOfWeek]
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: time-chthonios-org-v1-DayOfWeekRefs
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/time-chthonios-org-v1-DayOfWeekRefs'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'time.chthonios.org/v1/ResourceSchema/DayOfWeekRefs'
+    description: One or more references to instances of time:DayOfWeek
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/time-chthonios-org-v1-DayOfWeekRef"
+      - type: array
+        minItems: 1
+        items:
+          $ref: "https://iac.chthonios.org/json-schemas/time-chthonios-org-v1-DayOfWeekRef"
+---
+# A reference whose target must be an instance of time:Instant: a CURIE or an absolute IRI (not type-checked), an embedded
+# blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
+# ResourceReference whose apiVersion (if given) and kind are time:Instant or one of its subclasses.
+# Generated; re-run when vocabularies are added.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: time-chthonios-org-v1-InstantRef
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/time-chthonios-org-v1-InstantRef'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'time.chthonios.org/v1/ResourceSchema/InstantRef'
+    description: A reference to an instance of time:Instant
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
+      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference"
+        anyOf:
+          - properties:
+              apiVersion:
+                const: 'time.chthonios.org/v1'
+              kind:
+                enum: [Instant]
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: time-chthonios-org-v1-InstantRefs
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/time-chthonios-org-v1-InstantRefs'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'time.chthonios.org/v1/ResourceSchema/InstantRefs'
+    description: One or more references to instances of time:Instant
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/time-chthonios-org-v1-InstantRef"
+      - type: array
+        minItems: 1
+        items:
+          $ref: "https://iac.chthonios.org/json-schemas/time-chthonios-org-v1-InstantRef"
+---
+# A reference whose target must be an instance of time:GeneralDateTimeDescription: a CURIE or an absolute IRI (not type-checked), an embedded
+# blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
+# ResourceReference whose apiVersion (if given) and kind are time:GeneralDateTimeDescription or one of its subclasses.
+# Generated; re-run when vocabularies are added.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: time-chthonios-org-v1-GeneralDateTimeDescriptionRef
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/time-chthonios-org-v1-GeneralDateTimeDescriptionRef'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'time.chthonios.org/v1/ResourceSchema/GeneralDateTimeDescriptionRef'
+    description: A reference to an instance of time:GeneralDateTimeDescription
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
+      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference"
+        anyOf:
+          - properties:
+              apiVersion:
+                const: 'time.chthonios.org/v1'
+              kind:
+                enum: [GeneralDateTimeDescription, DateTimeDescription, January, MonthOfYear]
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: time-chthonios-org-v1-GeneralDateTimeDescriptionRefs
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/time-chthonios-org-v1-GeneralDateTimeDescriptionRefs'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'time.chthonios.org/v1/ResourceSchema/GeneralDateTimeDescriptionRefs'
+    description: One or more references to instances of time:GeneralDateTimeDescription
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/time-chthonios-org-v1-GeneralDateTimeDescriptionRef"
+      - type: array
+        minItems: 1
+        items:
+          $ref: "https://iac.chthonios.org/json-schemas/time-chthonios-org-v1-GeneralDateTimeDescriptionRef"
+---
+# A reference whose target must be an instance of time:Duration: a CURIE or an absolute IRI (not type-checked), an embedded
+# blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
+# ResourceReference whose apiVersion (if given) and kind are time:Duration or one of its subclasses.
+# Generated; re-run when vocabularies are added.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: time-chthonios-org-v1-DurationRef
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/time-chthonios-org-v1-DurationRef'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'time.chthonios.org/v1/ResourceSchema/DurationRef'
+    description: A reference to an instance of time:Duration
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
+      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference"
+        anyOf:
+          - properties:
+              apiVersion:
+                const: 'time.chthonios.org/v1'
+              kind:
+                enum: [Duration]
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: time-chthonios-org-v1-DurationRefs
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/time-chthonios-org-v1-DurationRefs'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'time.chthonios.org/v1/ResourceSchema/DurationRefs'
+    description: One or more references to instances of time:Duration
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/time-chthonios-org-v1-DurationRef"
+      - type: array
+        minItems: 1
+        items:
+          $ref: "https://iac.chthonios.org/json-schemas/time-chthonios-org-v1-DurationRef"
+---
+# A reference whose target must be an instance of time:GeneralDurationDescription: a CURIE or an absolute IRI (not type-checked), an embedded
+# blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
+# ResourceReference whose apiVersion (if given) and kind are time:GeneralDurationDescription or one of its subclasses.
+# Generated; re-run when vocabularies are added.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: time-chthonios-org-v1-GeneralDurationDescriptionRef
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/time-chthonios-org-v1-GeneralDurationDescriptionRef'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'time.chthonios.org/v1/ResourceSchema/GeneralDurationDescriptionRef'
+    description: A reference to an instance of time:GeneralDurationDescription
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
+      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference"
+        anyOf:
+          - properties:
+              apiVersion:
+                const: 'time.chthonios.org/v1'
+              kind:
+                enum: [GeneralDurationDescription, DurationDescription, Year]
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: time-chthonios-org-v1-GeneralDurationDescriptionRefs
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/time-chthonios-org-v1-GeneralDurationDescriptionRefs'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'time.chthonios.org/v1/ResourceSchema/GeneralDurationDescriptionRefs'
+    description: One or more references to instances of time:GeneralDurationDescription
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/time-chthonios-org-v1-GeneralDurationDescriptionRef"
+      - type: array
+        minItems: 1
+        items:
+          $ref: "https://iac.chthonios.org/json-schemas/time-chthonios-org-v1-GeneralDurationDescriptionRef"
+---
+# A reference whose target must be an instance of time:TRS: a CURIE or an absolute IRI (not type-checked), an embedded
+# blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
+# ResourceReference whose apiVersion (if given) and kind are time:TRS or one of its subclasses.
+# Generated; re-run when vocabularies are added.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: time-chthonios-org-v1-TRSRef
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/time-chthonios-org-v1-TRSRef'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'time.chthonios.org/v1/ResourceSchema/TRSRef'
+    description: A reference to an instance of time:TRS
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
+      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference"
+        anyOf:
+          - properties:
+              apiVersion:
+                const: 'time.chthonios.org/v1'
+              kind:
+                enum: [TRS]
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: time-chthonios-org-v1-TRSRefs
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/time-chthonios-org-v1-TRSRefs'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'time.chthonios.org/v1/ResourceSchema/TRSRefs'
+    description: One or more references to instances of time:TRS
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/time-chthonios-org-v1-TRSRef"
+      - type: array
+        minItems: 1
+        items:
+          $ref: "https://iac.chthonios.org/json-schemas/time-chthonios-org-v1-TRSRef"
+---
+# A reference whose target must be an instance of time:TemporalDuration: a CURIE or an absolute IRI (not type-checked), an embedded
+# blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
+# ResourceReference whose apiVersion (if given) and kind are time:TemporalDuration or one of its subclasses.
+# Generated; re-run when vocabularies are added.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: time-chthonios-org-v1-TemporalDurationRef
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/time-chthonios-org-v1-TemporalDurationRef'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'time.chthonios.org/v1/ResourceSchema/TemporalDurationRef'
+    description: A reference to an instance of time:TemporalDuration
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
+      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference"
+        anyOf:
+          - properties:
+              apiVersion:
+                const: 'time.chthonios.org/v1'
+              kind:
+                enum: [TemporalDuration, Duration, DurationDescription, GeneralDurationDescription, TemporalUnit, Year]
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: time-chthonios-org-v1-TemporalDurationRefs
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/time-chthonios-org-v1-TemporalDurationRefs'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'time.chthonios.org/v1/ResourceSchema/TemporalDurationRefs'
+    description: One or more references to instances of time:TemporalDuration
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/time-chthonios-org-v1-TemporalDurationRef"
+      - type: array
+        minItems: 1
+        items:
+          $ref: "https://iac.chthonios.org/json-schemas/time-chthonios-org-v1-TemporalDurationRef"
+---
+# A reference whose target must be an instance of time:TemporalPosition: a CURIE or an absolute IRI (not type-checked), an embedded
+# blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
+# ResourceReference whose apiVersion (if given) and kind are time:TemporalPosition or one of its subclasses.
+# Generated; re-run when vocabularies are added.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: time-chthonios-org-v1-TemporalPositionRef
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/time-chthonios-org-v1-TemporalPositionRef'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'time.chthonios.org/v1/ResourceSchema/TemporalPositionRef'
+    description: A reference to an instance of time:TemporalPosition
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
+      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference"
+        anyOf:
+          - properties:
+              apiVersion:
+                const: 'time.chthonios.org/v1'
+              kind:
+                enum: [TemporalPosition, DateTimeDescription, GeneralDateTimeDescription, January, MonthOfYear, TimePosition]
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: time-chthonios-org-v1-TemporalPositionRefs
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/time-chthonios-org-v1-TemporalPositionRefs'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'time.chthonios.org/v1/ResourceSchema/TemporalPositionRefs'
+    description: One or more references to instances of time:TemporalPosition
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/time-chthonios-org-v1-TemporalPositionRef"
+      - type: array
+        minItems: 1
+        items:
+          $ref: "https://iac.chthonios.org/json-schemas/time-chthonios-org-v1-TemporalPositionRef"
+---
+# A reference whose target must be an instance of time:TimePosition: a CURIE or an absolute IRI (not type-checked), an embedded
+# blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
+# ResourceReference whose apiVersion (if given) and kind are time:TimePosition or one of its subclasses.
+# Generated; re-run when vocabularies are added.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: time-chthonios-org-v1-TimePositionRef
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/time-chthonios-org-v1-TimePositionRef'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'time.chthonios.org/v1/ResourceSchema/TimePositionRef'
+    description: A reference to an instance of time:TimePosition
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
+      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference"
+        anyOf:
+          - properties:
+              apiVersion:
+                const: 'time.chthonios.org/v1'
+              kind:
+                enum: [TimePosition]
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: time-chthonios-org-v1-TimePositionRefs
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/time-chthonios-org-v1-TimePositionRefs'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'time.chthonios.org/v1/ResourceSchema/TimePositionRefs'
+    description: One or more references to instances of time:TimePosition
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/time-chthonios-org-v1-TimePositionRef"
+      - type: array
+        minItems: 1
+        items:
+          $ref: "https://iac.chthonios.org/json-schemas/time-chthonios-org-v1-TimePositionRef"
+---
+# A reference whose target must be an instance of time:ProperInterval: a CURIE or an absolute IRI (not type-checked), an embedded
+# blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
+# ResourceReference whose apiVersion (if given) and kind are time:ProperInterval or one of its subclasses.
+# Generated; re-run when vocabularies are added.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: time-chthonios-org-v1-ProperIntervalRef
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/time-chthonios-org-v1-ProperIntervalRef'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'time.chthonios.org/v1/ResourceSchema/ProperIntervalRef'
+    description: A reference to an instance of time:ProperInterval
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
+      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference"
+        anyOf:
+          - properties:
+              apiVersion:
+                const: 'time.chthonios.org/v1'
+              kind:
+                enum: [ProperInterval, DateTimeInterval]
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: time-chthonios-org-v1-ProperIntervalRefs
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/time-chthonios-org-v1-ProperIntervalRefs'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'time.chthonios.org/v1/ResourceSchema/ProperIntervalRefs'
+    description: One or more references to instances of time:ProperInterval
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/time-chthonios-org-v1-ProperIntervalRef"
+      - type: array
+        minItems: 1
+        items:
+          $ref: "https://iac.chthonios.org/json-schemas/time-chthonios-org-v1-ProperIntervalRef"
+---
+# A reference whose target must be an instance of time:MonthOfYear: a CURIE or an absolute IRI (not type-checked), an embedded
+# blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
+# ResourceReference whose apiVersion (if given) and kind are time:MonthOfYear or one of its subclasses.
+# Generated; re-run when vocabularies are added.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: time-chthonios-org-v1-MonthOfYearRef
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/time-chthonios-org-v1-MonthOfYearRef'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'time.chthonios.org/v1/ResourceSchema/MonthOfYearRef'
+    description: A reference to an instance of time:MonthOfYear
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
+      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference"
+        anyOf:
+          - properties:
+              apiVersion:
+                const: 'time.chthonios.org/v1'
+              kind:
+                enum: [MonthOfYear]
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: time-chthonios-org-v1-MonthOfYearRefs
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/time-chthonios-org-v1-MonthOfYearRefs'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'time.chthonios.org/v1/ResourceSchema/MonthOfYearRefs'
+    description: One or more references to instances of time:MonthOfYear
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/time-chthonios-org-v1-MonthOfYearRef"
+      - type: array
+        minItems: 1
+        items:
+          $ref: "https://iac.chthonios.org/json-schemas/time-chthonios-org-v1-MonthOfYearRef"
+---
+# A reference whose target must be an instance of time:TimeZone: a CURIE or an absolute IRI (not type-checked), an embedded
+# blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
+# ResourceReference whose apiVersion (if given) and kind are time:TimeZone or one of its subclasses.
+# Generated; re-run when vocabularies are added.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: time-chthonios-org-v1-TimeZoneRef
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/time-chthonios-org-v1-TimeZoneRef'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'time.chthonios.org/v1/ResourceSchema/TimeZoneRef'
+    description: A reference to an instance of time:TimeZone
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
+      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference"
+        anyOf:
+          - properties:
+              apiVersion:
+                const: 'time.chthonios.org/v1'
+              kind:
+                enum: [TimeZone]
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: time-chthonios-org-v1-TimeZoneRefs
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/time-chthonios-org-v1-TimeZoneRefs'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'time.chthonios.org/v1/ResourceSchema/TimeZoneRefs'
+    description: One or more references to instances of time:TimeZone
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/time-chthonios-org-v1-TimeZoneRef"
+      - type: array
+        minItems: 1
+        items:
+          $ref: "https://iac.chthonios.org/json-schemas/time-chthonios-org-v1-TimeZoneRef"
+---
+# A reference whose target must be an instance of time:TemporalUnit: a CURIE or an absolute IRI (not type-checked), an embedded
+# blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
+# ResourceReference whose apiVersion (if given) and kind are time:TemporalUnit or one of its subclasses.
+# Generated; re-run when vocabularies are added.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: time-chthonios-org-v1-TemporalUnitRef
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/time-chthonios-org-v1-TemporalUnitRef'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'time.chthonios.org/v1/ResourceSchema/TemporalUnitRef'
+    description: A reference to an instance of time:TemporalUnit
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
+      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference"
+        anyOf:
+          - properties:
+              apiVersion:
+                const: 'time.chthonios.org/v1'
+              kind:
+                enum: [TemporalUnit]
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: time-chthonios-org-v1-TemporalUnitRefs
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/time-chthonios-org-v1-TemporalUnitRefs'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'time.chthonios.org/v1/ResourceSchema/TemporalUnitRefs'
+    description: One or more references to instances of time:TemporalUnit
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/time-chthonios-org-v1-TemporalUnitRef"
+      - type: array
+        minItems: 1
+        items:
+          $ref: "https://iac.chthonios.org/json-schemas/time-chthonios-org-v1-TemporalUnitRef"

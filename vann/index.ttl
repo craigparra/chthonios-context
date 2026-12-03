@@ -1,0 +1,74 @@
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX bio: <http://purl.org/vocab/bio/0.1/>
+PREFIX dc: <http://purl.org/dc/terms/>
+PREFIX vann: <http://purl.org/vocab/vann/>
+PREFIX dcterm: <http://purl.org/dc/terms/>
+PREFIX cc: <http://web.resource.org/cc/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+
+vann:   rdf:type            owl:Ontology;
+        dcterm:title        "VANN: A vocabulary for annotating vocabulary descriptions"@en;
+        dcterm:date         "2010-06-07";
+        dcterm:description  "This document describes a vocabulary for annotating descriptions of vocabularies with examples and usage notes."@en;
+        dcterm:identifier   "http://purl.org/vocab/vann/vann-vocab-20050401";
+        dcterm:isVersionOf  vann:;
+        dcterm:replaces     vann:vann-vocab-20040305;
+        dcterm:creator      <http://iandavis.com/id/me> .
+
+<http://iandavis.com/id/me>
+        rdf:type   foaf:Person;
+        foaf:name  "Ian Davis" .
+
+vann:   dcterm:rights                  "Copyright © 2005 Ian Davis";
+        vann:preferredNamespaceUri     "http://purl.org/vocab/vann/";
+        vann:preferredNamespacePrefix  "vann" .
+
+<https://vocab.org/vann/vann-vocab-20100607.rdf>
+        rdf:type     cc:Work;
+        cc:license   <http://creativecommons.org/licenses/by/1.0/>;
+        dcterm:type  <http://purl.org/dc/dcmitype/Text> .
+
+<http://creativecommons.org/licenses/by/1.0/>
+        rdf:type     cc:License;
+        cc:permits   cc:Reproduction;
+        cc:permits   cc:Distribution;
+        cc:requires  cc:Notice;
+        cc:requires  cc:Attribution;
+        cc:permits   cc:DerivativeWorks .
+
+vann:changes  rdf:type      owl:AnnotationProperty;
+        rdfs:label          "Changes"@en;
+        rdfs:comment        "A reference to a resource that describes changes between this version of a vocabulary and the previous."@en;
+        rdfs:subPropertyOf  rdfs:seeAlso;
+        rdfs:isDefinedBy    vann: .
+
+vann:usageNote  rdf:type    owl:AnnotationProperty;
+        rdfs:label          "Usage Note"@en;
+        rdfs:comment        "A reference to a resource that provides information on how this resource is to be used."@en;
+        rdfs:subPropertyOf  rdfs:seeAlso;
+        rdfs:isDefinedBy    vann: .
+
+vann:example  rdf:type      owl:AnnotationProperty;
+        rdfs:label          "Example"@en;
+        rdfs:comment        "A reference to a resource that provides an example of how this resource can be used."@en;
+        rdfs:subPropertyOf  rdfs:seeAlso;
+        rdfs:isDefinedBy    vann: .
+
+vann:preferredNamespaceUri
+        rdf:type          owl:AnnotationProperty;
+        rdfs:label        "Preferred Namespace Uri"@en;
+        rdfs:comment      "The preferred namespace URI to use when using terms from this vocabulary in an XML document."@en;
+        rdfs:isDefinedBy  vann: .
+
+vann:preferredNamespacePrefix
+        rdf:type          owl:AnnotationProperty;
+        rdfs:label        "Preferred Namespace Prefix"@en;
+        rdfs:comment      "The preferred namespace prefix to use when using terms from this vocabulary in an XML document."@en;
+        rdfs:isDefinedBy  vann: .
+
+vann:termGroup  rdf:type  owl:AnnotationProperty;
+        rdfs:label        "Term Group"@en;
+        rdfs:comment      "A group of related terms in a vocabulary."@en;
+        rdfs:isDefinedBy  vann: .

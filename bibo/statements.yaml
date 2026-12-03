@@ -1,0 +1,8284 @@
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: bibo-a-owl-Ontology
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Ontology
+    name: bibo
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Ontology
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: bibo-owl-versionInfo
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Ontology
+    name: bibo
+  predicate:
+    namespace: owl
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: versionInfo
+  object: "http://purl.org/ontology/bibo/1.3/"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: bibo-dcterms-title
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Ontology
+    name: bibo
+  predicate:
+    namespace: dcterms
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: title
+  object: "The Bibliographic Ontology"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: bibo-dcterms-description
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Ontology
+    name: bibo
+  predicate:
+    namespace: dcterms
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: description
+  object: { value: "The Bibliographic Ontology describes\nbibliographic things on the semantic Web in RDF.  This ontology can be\nused as a citation ontology, as a document classification ontology, or\nsimply as a way to describe any kind of document in RDF. It has been\ninspired by many existing document description metadata formats, and\ncan be used as a common ground for converting other bibliographic data\nsources.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: bibo-dcterms-creator-bibo-bdarcus
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Ontology
+    name: bibo
+  predicate:
+    namespace: dcterms
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: creator
+  object:
+    namespace: bibo
+    apiVersion: foaf.chthonios.org/v1
+    kind: Person
+    name: bdarcus
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: bibo-dcterms-creator-bibo-fgiasson
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Ontology
+    name: bibo
+  predicate:
+    namespace: dcterms
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: creator
+  object:
+    namespace: bibo
+    apiVersion: foaf.chthonios.org/v1
+    kind: Person
+    name: fgiasson
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Article-a-owl-Class
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Article
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Class
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Article-rdfs-label
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Article
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: { value: "Article", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Article-rdfs-subClassOf-bibo-Document
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Article
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subClassOf
+  object:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Document
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Article-rdfs-isDefinedBy
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Article
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: isDefinedBy
+  object: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Article-vs-term_status
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Article
+  predicate: vs:term_status
+  object: "stable"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Article-rdfs-comment
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Article
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: { value: "A written composition in prose, usually nonfiction, on a specific topic, forming an independent part of a book or other publication, as a newspaper or magazine.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Book-a-owl-Class
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Book
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Class
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Book-rdfs-label
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Book
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: { value: "Book", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Book-rdfs-subClassOf-bibo-Document
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Book
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subClassOf
+  object:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Document
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Book-rdfs-isDefinedBy
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Book
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: isDefinedBy
+  object: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Book-vs-term_status
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Book
+  predicate: vs:term_status
+  object: "stable"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Book-rdfs-comment
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Book
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: { value: "A written or printed work of fiction or nonfiction, usually on sheets of paper fastened or bound together within covers.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: BookSection-a-owl-Class
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: BookSection
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Class
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: BookSection-rdfs-label
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: BookSection
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: { value: "Book Section", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: BookSection-rdfs-subClassOf-bibo-DocumentPart
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: BookSection
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subClassOf
+  object:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: DocumentPart
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: BookSection-rdfs-isDefinedBy
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: BookSection
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: isDefinedBy
+  object: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: BookSection-vs-term_status
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: BookSection
+  predicate: vs:term_status
+  object: "unstable"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: BookSection-rdfs-comment
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: BookSection
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: { value: "A section of a book.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Chapter-a-owl-Class
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Chapter
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Class
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Chapter-rdfs-label
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Chapter
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: { value: "Chapter", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Chapter-rdfs-subClassOf-bibo-BookSection
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Chapter
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subClassOf
+  object:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: BookSection
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Chapter-rdfs-isDefinedBy
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Chapter
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: isDefinedBy
+  object: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Chapter-rdfs-comment
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Chapter
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: { value: "A chapter of a book.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Chapter-vs-term_status
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Chapter
+  predicate: vs:term_status
+  object: "unstable"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Collection-a-owl-Class
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Collection
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Class
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Collection-rdfs-label
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Collection
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: { value: "Collection", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Collection-rdfs-subClassOf
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Collection
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subClassOf
+  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"dcterms:hasPart","allValuesFrom":{"rdf":{"type":"owl:Class"},"owl":{"unionOf":{"@list":["bibo:Collection","bibo:Document"]}}}}}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Collection-rdfs-isDefinedBy
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Collection
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: isDefinedBy
+  object: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Collection-rdfs-comment
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Collection
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: { value: "A collection of Documents or Collections", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Collection-vs-term_status
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Collection
+  predicate: vs:term_status
+  object: "stable"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Document-a-owl-Class
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Document
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Class
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Document-rdfs-label
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Document
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: { value: "Document", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Document-owl-equivalentClass-foaf-Document
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Document
+  predicate:
+    namespace: owl
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: equivalentClass
+  object:
+    namespace: foaf
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Document
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Document-rdfs-isDefinedBy
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Document
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: isDefinedBy
+  object: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Document-rdfs-comment
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Document
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: { value: "A document (noun) is a bounded physical representation of body of information designed with the capacity (and usually intent) to communicate. A document may manifest symbolic, diagrammatic or sensory-representational information.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Document-vs-term_status
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Document
+  predicate: vs:term_status
+  object: "stable"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: DocumentPart-a-owl-Class
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: DocumentPart
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Class
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: DocumentPart-rdfs-label
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: DocumentPart
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: { value: "document part", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: DocumentPart-rdfs-subClassOf-bibo-Document
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: DocumentPart
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subClassOf
+  object:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Document
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: DocumentPart-rdfs-subClassOf
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: DocumentPart
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subClassOf
+  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"dcterms:isPartOf","maxCardinality":{"value":"1","datatype":"xsd:nonNegativeInteger"}}}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: DocumentPart-rdfs-isDefinedBy
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: DocumentPart
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: isDefinedBy
+  object: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: DocumentPart-rdfs-comment
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: DocumentPart
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: { value: "a distinct part of a larger document or collected document.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: DocumentPart-vs-term_status
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: DocumentPart
+  predicate: vs:term_status
+  object: "unstable"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: DocumentStatus-a-owl-Class
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: DocumentStatus
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Class
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: DocumentStatus-rdfs-label
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: DocumentStatus
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: { value: "Document Status", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: DocumentStatus-rdfs-isDefinedBy
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: DocumentStatus
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: isDefinedBy
+  object: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: DocumentStatus-rdfs-comment
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: DocumentStatus
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: { value: "The status of the publication of a document.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: DocumentStatus-vs-term_status
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: DocumentStatus
+  predicate: vs:term_status
+  object: "stable"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Email-a-owl-Class
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Email
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Class
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Email-rdfs-label
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Email
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: { value: "EMail", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Email-rdfs-subClassOf-bibo-PersonalCommunicationDocument
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Email
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subClassOf
+  object:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: PersonalCommunicationDocument
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Email-rdfs-isDefinedBy
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Email
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: isDefinedBy
+  object: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Email-vs-term_status
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Email
+  predicate: vs:term_status
+  object: "stable"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Email-rdfs-comment
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Email
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: { value: "A written communication addressed to a person or organization and transmitted electronically.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Excerpt-a-owl-Class
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Excerpt
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Class
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Excerpt-rdfs-label
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Excerpt
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: { value: "Excerpt", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Excerpt-rdfs-subClassOf-bibo-DocumentPart
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Excerpt
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subClassOf
+  object:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: DocumentPart
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Excerpt-rdfs-isDefinedBy
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Excerpt
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: isDefinedBy
+  object: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Excerpt-rdfs-comment
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Excerpt
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: { value: "A passage selected from a larger work.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Excerpt-vs-term_status
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Excerpt
+  predicate: vs:term_status
+  object: "stable"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: LegalDocument-a-owl-Class
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: LegalDocument
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Class
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: LegalDocument-rdfs-label
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: LegalDocument
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: { value: "Legal Document", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: LegalDocument-rdfs-subClassOf-bibo-Document
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: LegalDocument
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subClassOf
+  object:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Document
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: LegalDocument-rdfs-isDefinedBy
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: LegalDocument
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: isDefinedBy
+  object: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: LegalDocument-vs-term_status
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: LegalDocument
+  predicate: vs:term_status
+  object: "stable"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: LegalDocument-rdfs-comment
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: LegalDocument
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: { value: "A legal document; for example, a court decision, a brief, and so forth.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Letter-a-owl-Class
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Letter
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Class
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Letter-rdfs-label
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Letter
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: { value: "Letter", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Letter-rdfs-subClassOf-bibo-PersonalCommunicationDocument
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Letter
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subClassOf
+  object:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: PersonalCommunicationDocument
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Letter-rdfs-isDefinedBy
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Letter
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: isDefinedBy
+  object: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Letter-vs-term_status
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Letter
+  predicate: vs:term_status
+  object: "stable"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Letter-rdfs-comment
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Letter
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: { value: "A written or printed communication addressed to a person or organization and usually transmitted by mail.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Manual-a-owl-Class
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Manual
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Class
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Manual-rdfs-label
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Manual
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: { value: "Manual", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Manual-rdfs-subClassOf-bibo-Document
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Manual
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subClassOf
+  object:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Document
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Manual-rdfs-isDefinedBy
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Manual
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: isDefinedBy
+  object: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Manual-rdfs-comment
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Manual
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: { value: "A small reference book, especially one giving instructions.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Manual-vs-term_status
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Manual
+  predicate: vs:term_status
+  object: "unstable"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Note-a-owl-Class
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Note
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Class
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Note-rdfs-label
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Note
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: { value: "Note", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Note-rdfs-subClassOf-bibo-Document
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Note
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subClassOf
+  object:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Document
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Note-rdfs-isDefinedBy
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Note
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: isDefinedBy
+  object: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Note-vs-term_status
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Note
+  predicate: vs:term_status
+  object: "stable"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Note-rdfs-comment
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Note
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: { value: "Notes or annotations about a resource.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Patent-a-owl-Class
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Patent
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Class
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Patent-rdfs-label
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Patent
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: { value: "Patent", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Patent-rdfs-subClassOf-bibo-Document
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Patent
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subClassOf
+  object:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Document
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Patent-rdfs-isDefinedBy
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Patent
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: isDefinedBy
+  object: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Patent-rdfs-comment
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Patent
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: { value: "A document describing the exclusive right granted by a government to an inventor to manufacture, use, or sell an invention for a certain number of years.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Patent-vs-term_status
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Patent
+  predicate: vs:term_status
+  object: "stable"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: PersonalCommunicationDocument-a-owl-Class
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: PersonalCommunicationDocument
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Class
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: PersonalCommunicationDocument-rdfs-label
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: PersonalCommunicationDocument
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: { value: "Personal Communication Document", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: PersonalCommunicationDocument-rdfs-subClassOf-bibo-Document
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: PersonalCommunicationDocument
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subClassOf
+  object:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Document
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: PersonalCommunicationDocument-rdfs-isDefinedBy
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: PersonalCommunicationDocument
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: isDefinedBy
+  object: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: PersonalCommunicationDocument-rdfs-comment
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: PersonalCommunicationDocument
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: { value: "A personal communication manifested in some document.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: PersonalCommunicationDocument-vs-term_status
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: PersonalCommunicationDocument
+  predicate: vs:term_status
+  object: "stable"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Quote-a-owl-Class
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Quote
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Class
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Quote-rdfs-label
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Quote
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: { value: "Quote", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Quote-rdfs-subClassOf-bibo-Excerpt
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Quote
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subClassOf
+  object:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Excerpt
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Quote-rdfs-isDefinedBy
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Quote
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: isDefinedBy
+  object: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Quote-rdfs-comment
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Quote
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: { value: "An excerpted collection of words.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Quote-vs-term_status
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Quote
+  predicate: vs:term_status
+  object: "stable"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Report-a-owl-Class
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Report
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Class
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Report-rdfs-label
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Report
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: { value: "Report", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Report-rdfs-subClassOf-bibo-Document
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Report
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subClassOf
+  object:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Document
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Report-rdfs-isDefinedBy
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Report
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: isDefinedBy
+  object: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Report-rdfs-comment
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Report
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: { value: "A document describing an account or statement describing in detail an event, situation, or the like, usually as the result of observation, inquiry, etc..", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Report-vs-term_status
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Report
+  predicate: vs:term_status
+  object: "stable"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Series-a-owl-Class
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Series
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Class
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Series-rdfs-label
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Series
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: { value: "Series", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Series-rdfs-subClassOf-bibo-Collection
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Series
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subClassOf
+  object:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Collection
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Series-rdfs-subClassOf
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Series
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subClassOf
+  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"dcterms:hasPart","allValuesFrom":"bibo:Document"}}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Series-rdfs-isDefinedBy
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Series
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: isDefinedBy
+  object: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Series-rdfs-comment
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Series
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: { value: "A loose, thematic, collection of Documents, often Books.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Series-vs-term_status
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Series
+  predicate: vs:term_status
+  object: "stable"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Slide-a-owl-Class
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Slide
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Class
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Slide-rdfs-label
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Slide
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: { value: "Slide", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Slide-rdfs-subClassOf-bibo-DocumentPart
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Slide
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subClassOf
+  object:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: DocumentPart
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Slide-rdfs-isDefinedBy
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Slide
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: isDefinedBy
+  object: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Slide-rdfs-comment
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Slide
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: { value: "A slide in a slideshow", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Slide-vs-term_status
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Slide
+  predicate: vs:term_status
+  object: "unstable"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Slideshow-a-owl-Class
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Slideshow
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Class
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Slideshow-rdfs-label
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Slideshow
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: { value: "Slideshow", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Slideshow-rdfs-subClassOf-bibo-Document
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Slideshow
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subClassOf
+  object:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Document
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Slideshow-rdfs-subClassOf
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Slideshow
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subClassOf
+  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"dcterms:hasPart","allValuesFrom":"bibo:Slide"}}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Slideshow-rdfs-isDefinedBy
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Slideshow
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: isDefinedBy
+  object: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Slideshow-rdfs-comment
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Slideshow
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: { value: "A presentation of a series of slides, usually presented in front of an audience with written text and images.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Slideshow-vs-term_status
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Slideshow
+  predicate: vs:term_status
+  object: "stable"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Specification-a-owl-Class
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Specification
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Class
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Specification-rdfs-label
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Specification
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: { value: "Specification", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Specification-rdfs-subClassOf-bibo-Document
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Specification
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subClassOf
+  object:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Document
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Specification-rdfs-isDefinedBy
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Specification
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: isDefinedBy
+  object: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Specification-vs-term_status
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Specification
+  predicate: vs:term_status
+  object: "testing"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Specification-rdfs-comment
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Specification
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: { value: "A document describing a specification.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Standard-a-owl-Class
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Standard
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Class
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Standard-rdfs-label
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Standard
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: { value: "Standard", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Standard-rdfs-subClassOf-bibo-Specification
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Standard
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subClassOf
+  object:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Specification
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Standard-rdfs-isDefinedBy
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Standard
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: isDefinedBy
+  object: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Standard-vs-term_status
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Standard
+  predicate: vs:term_status
+  object: "stable"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Standard-rdfs-comment
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Standard
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: { value: "A document describing a standard: a specification organized through a standards body.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Webpage-a-owl-Class
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Webpage
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Class
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Webpage-rdfs-label
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Webpage
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: { value: "Webpage", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Webpage-rdfs-subClassOf-bibo-Document
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Webpage
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subClassOf
+  object:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Document
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Webpage-rdfs-isDefinedBy
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Webpage
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: isDefinedBy
+  object: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Webpage-vs-term_status
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Webpage
+  predicate: vs:term_status
+  object: "unstable"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Webpage-rdfs-comment
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Webpage
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: { value: "A web page is an online document available (at least initially) on the world wide web. A web page is written first and foremost to appear on the web, as distinct from other online resources such as books, manuscripts or audio documents which use the web primarily as a distribution mechanism alongside other more traditional methods such as print.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Website-a-owl-Class
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Website
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Class
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Website-rdfs-label
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Website
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: { value: "Website", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Website-rdfs-subClassOf-bibo-Collection
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Website
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subClassOf
+  object:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Collection
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Website-rdfs-subClassOf
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Website
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subClassOf
+  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"dcterms:hasPart","minCardinality":{"value":"1","datatype":"xsd:nonNegativeInteger"}}}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Website-rdfs-subClassOf-2
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Website
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subClassOf
+  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"dcterms:hasPart","allValuesFrom":"bibo:Webpage"}}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Website-rdfs-isDefinedBy
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Website
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: isDefinedBy
+  object: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Website-vs-term_status
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Website
+  predicate: vs:term_status
+  object: "unstable"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Website-rdfs-comment
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Website
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: { value: "A group of Webpages accessible on the Web.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: abstract-a-owl-DatatypeProperty
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: abstract
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: DatatypeProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: abstract-rdfs-label
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: abstract
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "abstract"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: abstract-rdfs-isDefinedBy
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: abstract
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: isDefinedBy
+  object: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: abstract-vs-term_status
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: abstract
+  predicate: vs:term_status
+  object: "stable"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: abstract-rdfs-comment
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: abstract
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: "A summary of the resource."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: abstract-rdfs-range-rdfs-Literal
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: abstract
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: rdfs
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Literal
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: abstract-rdfs-domain-rdfs-Resource
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: abstract
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: rdfs
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Resource
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: annotates-a-owl-ObjectProperty
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: annotates
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: ObjectProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: annotates-rdfs-label
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: annotates
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: { value: "annotates", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: annotates-rdfs-isDefinedBy
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: annotates
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: isDefinedBy
+  object: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: annotates-rdfs-comment
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: annotates
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: { value: "Critical or explanatory note for a Document.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: annotates-vs-term_status
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: annotates
+  predicate: vs:term_status
+  object: "stable"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: annotates-rdfs-subPropertyOf-dcterms-relation
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: annotates
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subPropertyOf
+  object:
+    namespace: dcterms
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: relation
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: annotates-rdfs-domain-bibo-Note
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: annotates
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Note
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: annotates-rdfs-range-rdfs-Resource
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: annotates
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: rdfs
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Resource
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: authorList-a-owl-ObjectProperty
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: authorList
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: ObjectProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: authorList-rdfs-label
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: authorList
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: { value: "list of authors", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: authorList-rdfs-isDefinedBy
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: authorList
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: isDefinedBy
+  object: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: authorList-vs-term_status
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: authorList
+  predicate: vs:term_status
+  object: "stable"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: authorList-rdfs-comment
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: authorList
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: { value: "An ordered list of authors. Normally, this list is seen as a priority list that order authors by importance.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: authorList-rdfs-domain-bibo-Document
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: authorList
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Document
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: authorList-rdfs-subPropertyOf-bibo-contributorList
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: authorList
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subPropertyOf
+  object:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: contributorList
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: authorList-rdfs-range
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: authorList
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object: {"rdf":{"type":"owl:Class"},"owl":{"unionOf":{"@list":["rdf:List","rdf:Seq"]}}}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: bdarcus-a-owl-Thing
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: foaf.chthonios.org/v1
+    kind: Person
+    name: bdarcus
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Thing
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: bdarcus-a-owl-NamedIndividual
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: foaf.chthonios.org/v1
+    kind: Person
+    name: bdarcus
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: NamedIndividual
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: bdarcus-a-foaf-Person
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: foaf.chthonios.org/v1
+    kind: Person
+    name: bdarcus
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: foaf
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Person
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: bdarcus-rdfs-seeAlso
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: foaf.chthonios.org/v1
+    kind: Person
+    name: bdarcus
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: seeAlso
+  object: { value: "http://purl.org/net/darcusb/info#me", datatype: xsd:anyURI }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: bdarcus-rdfs-isDefinedBy
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: foaf.chthonios.org/v1
+    kind: Person
+    name: bdarcus
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: isDefinedBy
+  object: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: bdarcus-foaf-name
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: foaf.chthonios.org/v1
+    kind: Person
+    name: bdarcus
+  predicate:
+    namespace: foaf
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: name
+  object: "Bruce D'Arcus"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: chapter-2-a-owl-DatatypeProperty
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: chapter-2
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: DatatypeProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: chapter-2-rdfs-label
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: chapter-2
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: { value: "chapter", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: chapter-2-rdfs-isDefinedBy
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: chapter-2
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: isDefinedBy
+  object: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: chapter-2-rdfs-comment
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: chapter-2
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: { value: "An chapter number", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: chapter-2-vs-term_status
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: chapter-2
+  predicate: vs:term_status
+  object: "unstable"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: chapter-2-rdfs-domain-bibo-BookSection
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: chapter-2
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: BookSection
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: chapter-2-rdfs-subPropertyOf-bibo-locator
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: chapter-2
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subPropertyOf
+  object:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: locator
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: chapter-2-rdfs-range-rdfs-Literal
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: chapter-2
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: rdfs
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Literal
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: citedBy-a-owl-ObjectProperty
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: citedBy
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: ObjectProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: citedBy-rdfs-label
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: citedBy
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: { value: "cited by", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: citedBy-rdfs-isDefinedBy
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: citedBy
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: isDefinedBy
+  object: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: citedBy-rdfs-comment
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: citedBy
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: { value: "Relates a document to another document that cites the\nfirst document.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: citedBy-vs-term_status
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: citedBy
+  predicate: vs:term_status
+  object: "unstable"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: citedBy-rdfs-domain-bibo-Document
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: citedBy
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Document
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: citedBy-rdfs-range-bibo-Document
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: citedBy
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Document
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: citedBy-owl-inverseOf-bibo-cites
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: citedBy
+  predicate:
+    namespace: owl
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: inverseOf
+  object:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: cites
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: cites-a-owl-ObjectProperty
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: cites
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: ObjectProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: cites-rdfs-label
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: cites
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: { value: "cites", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: cites-rdfs-isDefinedBy
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: cites
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: isDefinedBy
+  object: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: cites-vs-term_status
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: cites
+  predicate: vs:term_status
+  object: "unstable"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: cites-rdfs-comment
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: cites
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: { value: "Relates a document to another document that is cited\nby the first document as reference, comment, review, quotation or for\nanother purpose.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: cites-rdfs-subPropertyOf-dcterms-references
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: cites
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subPropertyOf
+  object:
+    namespace: dcterms
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: references
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: cites-rdfs-domain-bibo-Document
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: cites
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Document
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: cites-rdfs-range-bibo-Document
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: cites
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Document
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: contributorList-a-owl-ObjectProperty
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: contributorList
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: ObjectProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: contributorList-rdfs-label
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: contributorList
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: { value: "list of contributors", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: contributorList-rdfs-isDefinedBy
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: contributorList
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: isDefinedBy
+  object: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: contributorList-vs-term_status
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: contributorList
+  predicate: vs:term_status
+  object: "stable"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: contributorList-rdfs-comment
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: contributorList
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: { value: "An ordered list of contributors. Normally, this list is seen as a priority list that order contributors by importance.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: contributorList-rdfs-domain-bibo-Document
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: contributorList
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Document
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: contributorList-rdfs-range
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: contributorList
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object: {"rdf":{"type":"owl:Class"},"owl":{"unionOf":{"@list":["rdf:List","rdf:Seq"]}}}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: doi-a-owl-DatatypeProperty
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: doi
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: DatatypeProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: doi-rdfs-subPropertyOf-bibo-identifier
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: doi
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subPropertyOf
+  object:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: identifier
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: doi-rdfs-range-rdfs-Literal
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: doi
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: rdfs
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Literal
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: doi-rdfs-domain
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: doi
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object: {"rdf":{"type":"owl:Class"},"owl":{"unionOf":{"@list":["bibo:Collection","bibo:Document"]}}}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: edition-a-owl-DatatypeProperty
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: edition
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: DatatypeProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: edition-rdfs-label
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: edition
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: { value: "edition", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: edition-rdfs-isDefinedBy
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: edition
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: isDefinedBy
+  object: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: edition-vs-term_status
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: edition
+  predicate: vs:term_status
+  object: "stable"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: edition-rdfs-comment
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: edition
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: { value: "The name defining a special edition of a document. Normally its a literal value composed of a version number and words.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: edition-rdfs-domain-bibo-Document
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: edition
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Document
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: edition-rdfs-range-rdfs-Literal
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: edition
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: rdfs
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Literal
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: editor-a-owl-ObjectProperty
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: editor
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: ObjectProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: editor-rdfs-label
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: editor
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "editor"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: editor-rdfs-isDefinedBy
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: editor
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: isDefinedBy
+  object: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: editor-rdfs-comment
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: editor
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: { value: "A person having managerial and sometimes policy-making responsibility for the editorial part of a publishing firm or of a newspaper, magazine, or other publication.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: editor-vs-term_status
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: editor
+  predicate: vs:term_status
+  object: "stable"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: editor-rdfs-subPropertyOf-dcterms-contributor
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: editor
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subPropertyOf
+  object:
+    namespace: dcterms
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: contributor
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: editor-rdfs-range-foaf-Agent
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: editor
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: foaf
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Agent
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: editor-rdfs-domain
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: editor
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object: {"rdf":{"type":"owl:Class"},"owl":{"unionOf":{"@list":["bibo:Collection","bibo:Document"]}}}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: fgiasson-a-owl-Thing
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: foaf.chthonios.org/v1
+    kind: Person
+    name: fgiasson
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Thing
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: fgiasson-a-owl-NamedIndividual
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: foaf.chthonios.org/v1
+    kind: Person
+    name: fgiasson
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: NamedIndividual
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: fgiasson-a-foaf-Person
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: foaf.chthonios.org/v1
+    kind: Person
+    name: fgiasson
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: foaf
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Person
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: fgiasson-rdfs-seeAlso
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: foaf.chthonios.org/v1
+    kind: Person
+    name: fgiasson
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: seeAlso
+  object: { value: "http://fgiasson.com/me/", datatype: xsd:anyURI }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: fgiasson-rdfs-isDefinedBy
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: foaf.chthonios.org/v1
+    kind: Person
+    name: fgiasson
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: isDefinedBy
+  object: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: fgiasson-foaf-name
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: foaf.chthonios.org/v1
+    kind: Person
+    name: fgiasson
+  predicate:
+    namespace: foaf
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: name
+  object: "Frederick Giasson"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: handle-a-owl-DatatypeProperty
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: handle
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: DatatypeProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: handle-rdfs-subPropertyOf-bibo-identifier
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: handle
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subPropertyOf
+  object:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: identifier
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: handle-rdfs-range-rdfs-Literal
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: handle
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: rdfs
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Literal
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: handle-rdfs-domain
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: handle
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object: {"rdf":{"type":"owl:Class"},"owl":{"unionOf":{"@list":["bibo:Collection","bibo:Document"]}}}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: identifier-a-owl-DatatypeProperty
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: identifier
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: DatatypeProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: identifier-rdfs-range-rdfs-Literal
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: identifier
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: rdfs
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Literal
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: identifier-rdfs-domain
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: identifier
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object: {"rdf":{"type":"owl:Class"},"owl":{"unionOf":{"@list":["bibo:Collection","bibo:Document"]}}}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: isbn13-a-owl-DatatypeProperty
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: isbn13
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: DatatypeProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: isbn13-rdfs-subPropertyOf-bibo-isbn
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: isbn13
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subPropertyOf
+  object:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: isbn
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: isbn13-rdfs-range-rdfs-Literal
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: isbn13
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: rdfs
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Literal
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: isbn13-rdfs-domain
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: isbn13
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object: {"rdf":{"type":"owl:Class"},"owl":{"unionOf":{"@list":["bibo:Collection","bibo:Document"]}}}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: isbn-a-owl-DatatypeProperty
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: isbn
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: DatatypeProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: isbn-rdfs-subPropertyOf-bibo-identifier
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: isbn
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subPropertyOf
+  object:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: identifier
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: issn-a-owl-DatatypeProperty
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: issn
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: DatatypeProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: issn-rdfs-domain-bibo-Collection
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: issn
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Collection
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: issn-rdfs-subPropertyOf-bibo-identifier
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: issn
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subPropertyOf
+  object:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: identifier
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: issn-rdfs-range-rdfs-Literal
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: issn
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: rdfs
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Literal
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: issuer-a-owl-ObjectProperty
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: issuer
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: ObjectProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: issuer-rdfs-label
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: issuer
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "issuer"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: issuer-rdfs-isDefinedBy
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: issuer
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: isDefinedBy
+  object: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: issuer-rdfs-comment
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: issuer
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: "An entity responsible for issuing often informally published documents such as press releases, reports, etc."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: issuer-vs-term_status
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: issuer
+  predicate: vs:term_status
+  object: "unstable"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: issuer-rdfs-subPropertyOf-dcterms-publisher
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: issuer
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subPropertyOf
+  object:
+    namespace: dcterms
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: publisher
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: issuer-rdfs-range-foaf-Agent
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: issuer
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: foaf
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Agent
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: issuer-rdfs-domain
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: issuer
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object: {"rdf":{"type":"owl:Class"},"owl":{"unionOf":{"@list":["bibo:Collection","bibo:Document"]}}}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: locator-a-owl-DatatypeProperty
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: locator
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: DatatypeProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: locator-rdfs-label
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: locator
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: { value: "locator", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: locator-rdfs-isDefinedBy
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: locator
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: isDefinedBy
+  object: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: locator-rdfs-comment
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: locator
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: { value: "A description (often numeric) that locates an item within a containing document or collection.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: locator-vs-term_status
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: locator
+  predicate: vs:term_status
+  object: "stable"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: locator-rdfs-domain-bibo-Document
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: locator
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Document
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: locator-rdfs-range-rdfs-Literal
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: locator
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: rdfs
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Literal
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: numPages-a-owl-DatatypeProperty
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: numPages
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: DatatypeProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: numPages-rdfs-label
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: numPages
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: { value: "number of pages", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: numPages-rdfs-isDefinedBy
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: numPages
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: isDefinedBy
+  object: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: numPages-vs-term_status
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: numPages
+  predicate: vs:term_status
+  object: "stable"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: numPages-rdfs-comment
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: numPages
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: { value: "The number of pages contained in a document", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: numPages-rdfs-domain-bibo-Document
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: numPages
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Document
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: numPages-rdfs-range-rdfs-Literal
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: numPages
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: rdfs
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Literal
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: number-a-owl-DatatypeProperty
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: number
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: DatatypeProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: number-rdfs-label
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: number
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: { value: "number", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: number-rdfs-isDefinedBy
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: number
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: isDefinedBy
+  object: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: number-vs-term_status
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: number
+  predicate: vs:term_status
+  object: "stable"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: number-rdfs-comment
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: number
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: { value: "A generic item or document number. Not to be confused with issue number.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: number-rdfs-domain-bibo-Document
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: number
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Document
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: number-rdfs-range-rdfs-Literal
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: number
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: rdfs
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Literal
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: pageEnd-a-owl-DatatypeProperty
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: pageEnd
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: DatatypeProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: pageEnd-rdfs-label
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: pageEnd
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: { value: "page end", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: pageEnd-rdfs-isDefinedBy
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: pageEnd
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: isDefinedBy
+  object: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: pageEnd-vs-term_status
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: pageEnd
+  predicate: vs:term_status
+  object: "stable"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: pageEnd-rdfs-comment
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: pageEnd
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: { value: "Ending page number within a continuous page range.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: pageEnd-rdfs-domain-bibo-Document
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: pageEnd
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Document
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: pageEnd-rdfs-subPropertyOf-bibo-locator
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: pageEnd
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subPropertyOf
+  object:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: locator
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: pageEnd-rdfs-range-rdfs-Literal
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: pageEnd
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: rdfs
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Literal
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: pageStart-a-owl-DatatypeProperty
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: pageStart
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: DatatypeProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: pageStart-rdfs-label
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: pageStart
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: { value: "page start", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: pageStart-rdfs-isDefinedBy
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: pageStart
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: isDefinedBy
+  object: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: pageStart-vs-term_status
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: pageStart
+  predicate: vs:term_status
+  object: "stable"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: pageStart-rdfs-comment
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: pageStart
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: { value: "Starting page number within a continuous page range.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: pageStart-rdfs-domain-bibo-Document
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: pageStart
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Document
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: pageStart-rdfs-subPropertyOf-bibo-locator
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: pageStart
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subPropertyOf
+  object:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: locator
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: pageStart-rdfs-range-rdfs-Literal
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: pageStart
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: rdfs
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Literal
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: pages-a-owl-DatatypeProperty
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: pages
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: DatatypeProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: pages-rdfs-label
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: pages
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: { value: "pages", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: pages-rdfs-isDefinedBy
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: pages
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: isDefinedBy
+  object: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: pages-vs-term_status
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: pages
+  predicate: vs:term_status
+  object: "stable"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: pages-rdfs-comment
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: pages
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: { value: "A string of non-contiguous page spans that locate a Document within a Collection. Example: 23-25, 34, 54-56. For continuous page ranges, use the pageStart and pageEnd properties.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: pages-rdfs-domain-bibo-Document
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: pages
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Document
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: pages-rdfs-subPropertyOf-bibo-locator
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: pages
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subPropertyOf
+  object:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: locator
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: pages-rdfs-range-rdfs-Literal
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: pages
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: rdfs
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Literal
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: recipient-a-owl-ObjectProperty
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: recipient
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: ObjectProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: recipient-rdfs-label
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: recipient
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "recipient"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: recipient-rdfs-isDefinedBy
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: recipient
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: isDefinedBy
+  object: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: recipient-rdfs-comment
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: recipient
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: { value: "An agent that receives a communication document.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: recipient-vs-term_status
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: recipient
+  predicate: vs:term_status
+  object: "stable"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: recipient-rdfs-domain-bibo-PersonalCommunicationDocument
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: recipient
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: PersonalCommunicationDocument
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: recipient-rdfs-range-foaf-Agent
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: recipient
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: foaf
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Agent
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: reproducedIn-a-owl-ObjectProperty
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: reproducedIn
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: ObjectProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: reproducedIn-rdfs-isDefinedBy
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: reproducedIn
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: isDefinedBy
+  object: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: reproducedIn-rdfs-comment
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: reproducedIn
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: { value: "The resource in which another resource is reproduced.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: reproducedIn-vs-term_status
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: reproducedIn
+  predicate: vs:term_status
+  object: "unstable"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: reproducedIn-rdfs-subPropertyOf-dcterms-isPartOf
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: reproducedIn
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subPropertyOf
+  object:
+    namespace: dcterms
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: isPartOf
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: reproducedIn-rdfs-range-bibo-Document
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: reproducedIn
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Document
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: reproducedIn-rdfs-domain-bibo-Document
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: reproducedIn
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Document
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: reviewOf-a-owl-ObjectProperty
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: reviewOf
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: ObjectProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: reviewOf-rdfs-label
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: reviewOf
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: { value: "review of", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: reviewOf-rdfs-isDefinedBy
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: reviewOf
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: isDefinedBy
+  object: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: reviewOf-rdfs-comment
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: reviewOf
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: { value: "Relates a review document to a reviewed thing (resource, item, etc.).", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: reviewOf-vs-term_status
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: reviewOf
+  predicate: vs:term_status
+  object: "stable"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: reviewOf-rdfs-subPropertyOf-dcterms-relation
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: reviewOf
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subPropertyOf
+  object:
+    namespace: dcterms
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: relation
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: reviewOf-rdfs-domain-bibo-Document
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: reviewOf
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Document
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: reviewOf-rdfs-range-rdfs-Resource
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: reviewOf
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: rdfs
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Resource
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: section-a-owl-DatatypeProperty
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: section
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: DatatypeProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: section-rdfs-label
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: section
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: { value: "section", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: section-rdfs-isDefinedBy
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: section
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: isDefinedBy
+  object: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: section-vs-term_status
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: section
+  predicate: vs:term_status
+  object: "unstable"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: section-rdfs-comment
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: section
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: { value: "A section number", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: section-skos-example
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: section
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: example
+  object: { value: "Di Rado, Alicia. 1995. Trekking through college: Classes explore\nmodern society using the world of Star trek. Los Angeles Times, March\n15, sec. A, p. 3.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: section-rdfs-domain-bibo-Document
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: section
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Document
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: section-rdfs-subPropertyOf-bibo-locator
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: section
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subPropertyOf
+  object:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: locator
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: section-rdfs-range-rdfs-Literal
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: section
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: rdfs
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Literal
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: shortDescription-a-owl-DatatypeProperty
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: shortDescription
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: DatatypeProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: shortDescription-rdfs-domain-bibo-Document
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: shortDescription
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Document
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: shortDescription-rdfs-range-rdfs-Literal
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: shortDescription
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: rdfs
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Literal
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: shortTitle-a-owl-DatatypeProperty
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: shortTitle
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: DatatypeProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: shortTitle-rdfs-label
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: shortTitle
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: { value: "short title", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: shortTitle-rdfs-isDefinedBy
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: shortTitle
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: isDefinedBy
+  object: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: shortTitle-vs-term_status
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: shortTitle
+  predicate: vs:term_status
+  object: "stable"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: shortTitle-rdfs-comment
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: shortTitle
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: { value: "The abbreviation of a title.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: shortTitle-rdfs-domain-bibo-Document
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: shortTitle
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Document
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: shortTitle-rdfs-range-rdfs-Literal
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: shortTitle
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: rdfs
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Literal
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: status-accepted-a-owl-Thing
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: bibo.chthonios.org/v1
+    kind: DocumentStatus
+    name: status-accepted
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Thing
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: status-accepted-a-bibo-DocumentStatus
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: bibo.chthonios.org/v1
+    kind: DocumentStatus
+    name: status-accepted
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: DocumentStatus
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: status-accepted-a-owl-NamedIndividual
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: bibo.chthonios.org/v1
+    kind: DocumentStatus
+    name: status-accepted
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: NamedIndividual
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: status-accepted-rdfs-label
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: bibo.chthonios.org/v1
+    kind: DocumentStatus
+    name: status-accepted
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: { value: "accepted", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: status-accepted-rdfs-comment
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: bibo.chthonios.org/v1
+    kind: DocumentStatus
+    name: status-accepted
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: { value: "Accepted for publication after peer reviewing.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: status-accepted-vs-term_status
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: bibo.chthonios.org/v1
+    kind: DocumentStatus
+    name: status-accepted
+  predicate: vs:term_status
+  object: "stable"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: status-draft-a-owl-Thing
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: bibo.chthonios.org/v1
+    kind: DocumentStatus
+    name: status-draft
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Thing
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: status-draft-a-bibo-DocumentStatus
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: bibo.chthonios.org/v1
+    kind: DocumentStatus
+    name: status-draft
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: DocumentStatus
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: status-draft-a-owl-NamedIndividual
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: bibo.chthonios.org/v1
+    kind: DocumentStatus
+    name: status-draft
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: NamedIndividual
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: status-draft-rdfs-label
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: bibo.chthonios.org/v1
+    kind: DocumentStatus
+    name: status-draft
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: { value: "draft", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: status-draft-vs-term_status
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: bibo.chthonios.org/v1
+    kind: DocumentStatus
+    name: status-draft
+  predicate: vs:term_status
+  object: "stable"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: status-draft-rdfs-comment
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: bibo.chthonios.org/v1
+    kind: DocumentStatus
+    name: status-draft
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: { value: "Document drafted", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: status-forthcoming-a-owl-Thing
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: bibo.chthonios.org/v1
+    kind: DocumentStatus
+    name: status-forthcoming
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Thing
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: status-forthcoming-a-bibo-DocumentStatus
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: bibo.chthonios.org/v1
+    kind: DocumentStatus
+    name: status-forthcoming
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: DocumentStatus
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: status-forthcoming-a-owl-NamedIndividual
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: bibo.chthonios.org/v1
+    kind: DocumentStatus
+    name: status-forthcoming
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: NamedIndividual
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: status-forthcoming-rdfs-label
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: bibo.chthonios.org/v1
+    kind: DocumentStatus
+    name: status-forthcoming
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: { value: "forthcoming", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: status-forthcoming-rdfs-comment
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: bibo.chthonios.org/v1
+    kind: DocumentStatus
+    name: status-forthcoming
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: { value: "Document to be published", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: status-forthcoming-vs-term_status
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: bibo.chthonios.org/v1
+    kind: DocumentStatus
+    name: status-forthcoming
+  predicate: vs:term_status
+  object: "stable"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: status-published-a-owl-Thing
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: bibo.chthonios.org/v1
+    kind: DocumentStatus
+    name: status-published
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Thing
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: status-published-a-bibo-DocumentStatus
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: bibo.chthonios.org/v1
+    kind: DocumentStatus
+    name: status-published
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: DocumentStatus
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: status-published-a-owl-NamedIndividual
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: bibo.chthonios.org/v1
+    kind: DocumentStatus
+    name: status-published
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: NamedIndividual
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: status-published-rdfs-label
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: bibo.chthonios.org/v1
+    kind: DocumentStatus
+    name: status-published
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: { value: "published", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: status-published-rdfs-comment
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: bibo.chthonios.org/v1
+    kind: DocumentStatus
+    name: status-published
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: { value: "Published document", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: status-published-vs-term_status
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: bibo.chthonios.org/v1
+    kind: DocumentStatus
+    name: status-published
+  predicate: vs:term_status
+  object: "stable"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: status-rejected-a-owl-Thing
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: bibo.chthonios.org/v1
+    kind: DocumentStatus
+    name: status-rejected
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Thing
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: status-rejected-a-bibo-DocumentStatus
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: bibo.chthonios.org/v1
+    kind: DocumentStatus
+    name: status-rejected
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: DocumentStatus
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: status-rejected-a-owl-NamedIndividual
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: bibo.chthonios.org/v1
+    kind: DocumentStatus
+    name: status-rejected
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: NamedIndividual
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: status-rejected-rdfs-label
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: bibo.chthonios.org/v1
+    kind: DocumentStatus
+    name: status-rejected
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: { value: "rejected", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: status-rejected-rdfs-comment
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: bibo.chthonios.org/v1
+    kind: DocumentStatus
+    name: status-rejected
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: { value: "Rejected for publication after peer reviewing.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: status-rejected-vs-term_status
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: bibo.chthonios.org/v1
+    kind: DocumentStatus
+    name: status-rejected
+  predicate: vs:term_status
+  object: "stable"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: status-unpublished-a-owl-Thing
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: bibo.chthonios.org/v1
+    kind: DocumentStatus
+    name: status-unpublished
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Thing
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: status-unpublished-a-bibo-DocumentStatus
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: bibo.chthonios.org/v1
+    kind: DocumentStatus
+    name: status-unpublished
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: DocumentStatus
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: status-unpublished-a-owl-NamedIndividual
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: bibo.chthonios.org/v1
+    kind: DocumentStatus
+    name: status-unpublished
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: NamedIndividual
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: status-unpublished-rdfs-label
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: bibo.chthonios.org/v1
+    kind: DocumentStatus
+    name: status-unpublished
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: { value: "unpublished", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: status-unpublished-vs-term_status
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: bibo.chthonios.org/v1
+    kind: DocumentStatus
+    name: status-unpublished
+  predicate: vs:term_status
+  object: "stable"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: status-unpublished-rdfs-comment
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: bibo.chthonios.org/v1
+    kind: DocumentStatus
+    name: status-unpublished
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: { value: "Unpublished document", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: status-a-owl-ObjectProperty
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: status
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: ObjectProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: status-rdfs-label
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: status
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: { value: "status", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: status-rdfs-isDefinedBy
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: status
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: isDefinedBy
+  object: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: status-vs-term_status
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: status
+  predicate: vs:term_status
+  object: "stable"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: status-rdfs-comment
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: status
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: { value: "The publication status of (typically academic) content.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: status-skos-editorialNote
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: status
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: editorialNote
+  object: { value: "We are not defining, using an enumeration, the range of the bibo:status to the defined list of bibo:DocumentStatus. We won't do it because we want people to be able to define new status if needed by some special usecases. Creating such an enumeration would restrict this to happen.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: status-rdfs-domain-bibo-Document
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: status
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Document
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: status-rdfs-range-bibo-DocumentStatus
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: status
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: DocumentStatus
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: translationOf-a-owl-ObjectProperty
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: translationOf
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: ObjectProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: translationOf-rdfs-label
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: translationOf
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: { value: "translation of", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: translationOf-rdfs-isDefinedBy
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: translationOf
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: isDefinedBy
+  object: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: translationOf-vs-term_status
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: translationOf
+  predicate: vs:term_status
+  object: "stable"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: translationOf-rdfs-comment
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: translationOf
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: { value: "Relates a translated document to the original document.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: translationOf-rdfs-subPropertyOf-dcterms-isVersionOf
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: translationOf
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subPropertyOf
+  object:
+    namespace: dcterms
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: isVersionOf
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: translationOf-rdfs-range-bibo-Document
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: translationOf
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Document
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: translationOf-rdfs-domain-bibo-Document
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: translationOf
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Document
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: translator-a-owl-ObjectProperty
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: translator
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: ObjectProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: translator-rdfs-label
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: translator
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "translator"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: translator-rdfs-isDefinedBy
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: translator
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: isDefinedBy
+  object: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: translator-vs-term_status
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: translator
+  predicate: vs:term_status
+  object: "stable"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: translator-rdfs-comment
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: translator
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: { value: "A person who translates written document from one language to another.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: translator-rdfs-subPropertyOf-dcterms-contributor
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: translator
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subPropertyOf
+  object:
+    namespace: dcterms
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: contributor
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: translator-rdfs-range-foaf-Agent
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: translator
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: foaf
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Agent
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: translator-rdfs-domain
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: translator
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object: {"rdf":{"type":"owl:Class"},"owl":{"unionOf":{"@list":["bibo:Collection","bibo:Document"]}}}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: uri-a-owl-DatatypeProperty
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: uri
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: DatatypeProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: uri-rdfs-label
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: uri
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: { value: "uri", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: uri-rdfs-isDefinedBy
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: uri
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: isDefinedBy
+  object: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: uri-rdfs-comment
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: uri
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: { value: "Universal Resource Identifier of a document", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: uri-vs-term_status
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: uri
+  predicate: vs:term_status
+  object: "stable"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: uri-rdfs-subPropertyOf-bibo-identifier
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: uri
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subPropertyOf
+  object:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: identifier
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: uri-rdfs-range-rdfs-Literal
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: uri
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: rdfs
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Literal
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: uri-rdfs-domain
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: uri
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object: {"rdf":{"type":"owl:Class"},"owl":{"unionOf":{"@list":["bibo:Collection","bibo:Document"]}}}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: volume-a-owl-DatatypeProperty
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: volume
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: DatatypeProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: volume-rdfs-label
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: volume
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: { value: "volume", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: volume-rdfs-isDefinedBy
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: volume
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: isDefinedBy
+  object: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: volume-vs-term_status
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: volume
+  predicate: vs:term_status
+  object: "stable"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: volume-rdfs-comment
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: volume
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: { value: "A volume number", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: volume-rdfs-domain-bibo-Document
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: volume
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Document
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: volume-rdfs-subPropertyOf-bibo-locator
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: volume
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subPropertyOf
+  object:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: locator
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: volume-rdfs-range-rdfs-Literal
+  namespace: bibo
+spec:
+  subject:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: volume
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: rdfs
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Literal

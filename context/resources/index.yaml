@@ -1,0 +1,34 @@
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: craig-parra
+  namespace: context
+spec:
+  age: 53
+  gender: male
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: amy-parra
+  namespace: context
+spec:
+  age: 52
+  gender: female
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: a-1
+  namespace: context
+spec:
+  subject:
+    namespace: context
+    kind: Resource
+    name: craig-parra
+  predicate: is married to
+  object:
+    namespace: context
+    kind: Resource
+    name: amy-parra

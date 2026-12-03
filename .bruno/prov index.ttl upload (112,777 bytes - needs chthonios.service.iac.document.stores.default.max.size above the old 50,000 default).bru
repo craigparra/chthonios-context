@@ -1,0 +1,15 @@
+meta {
+  name: prov index.ttl upload (112,777 bytes: needs chthonios.service.iac.document.stores.default.max.size above the old 50,000 default)
+  type: http
+  seq: 111
+}
+
+post {
+  url: {{iac-base-url}}/documents/prov
+  body: multipartForm
+  auth: none
+}
+
+body:multipart-form {
+  document: @file(../prov/index.ttl) @contentType(text/turtle)
+}

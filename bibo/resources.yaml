@@ -1,0 +1,1114 @@
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: bibo
+  namespace: bibo
+spec:
+  rdf:
+    type: owl:Ontology
+  owl:
+    versionInfo: "http://purl.org/ontology/bibo/1.3/"
+  dcterms:
+    title: "The Bibliographic Ontology"
+    description: { value: "The Bibliographic Ontology describes\nbibliographic things on the semantic Web in RDF.  This ontology can be\nused as a citation ontology, as a document classification ontology, or\nsimply as a way to describe any kind of document in RDF. It has been\ninspired by many existing document description metadata formats, and\ncan be used as a common ground for converting other bibliographic data\nsources.", language: en }
+    creator:
+      - bibo:bdarcus
+      - bibo:fgiasson
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Article
+  namespace: bibo
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    label: { value: "Article", language: en }
+    subClassOf: bibo:Document
+    isDefinedBy: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+    comment: { value: "A written composition in prose, usually nonfiction, on a specific topic, forming an independent part of a book or other publication, as a newspaper or magazine.", language: en }
+  vs:
+    term_status: "stable"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Book
+  namespace: bibo
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    label: { value: "Book", language: en }
+    subClassOf: bibo:Document
+    isDefinedBy: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+    comment: { value: "A written or printed work of fiction or nonfiction, usually on sheets of paper fastened or bound together within covers.", language: en }
+  vs:
+    term_status: "stable"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: BookSection
+  namespace: bibo
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    label: { value: "Book Section", language: en }
+    subClassOf: bibo:DocumentPart
+    isDefinedBy: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+    comment: { value: "A section of a book.", language: en }
+  vs:
+    term_status: "unstable"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Chapter
+  namespace: bibo
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    label: { value: "Chapter", language: en }
+    subClassOf: bibo:BookSection
+    isDefinedBy: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+    comment: { value: "A chapter of a book.", language: en }
+  vs:
+    term_status: "unstable"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Collection
+  namespace: bibo
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    label: { value: "Collection", language: en }
+    subClassOf: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"dcterms:hasPart","allValuesFrom":{"rdf":{"type":"owl:Class"},"owl":{"unionOf":{"@list":["bibo:Collection","bibo:Document"]}}}}}
+    isDefinedBy: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+    comment: { value: "A collection of Documents or Collections", language: en }
+  vs:
+    term_status: "stable"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Document
+  namespace: bibo
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    label: { value: "Document", language: en }
+    isDefinedBy: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+    comment: { value: "A document (noun) is a bounded physical representation of body of information designed with the capacity (and usually intent) to communicate. A document may manifest symbolic, diagrammatic or sensory-representational information.", language: en }
+  owl:
+    equivalentClass: foaf:Document
+  vs:
+    term_status: "stable"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: DocumentPart
+  namespace: bibo
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    label: { value: "document part", language: en }
+    subClassOf:
+      - bibo:Document
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"dcterms:isPartOf","maxCardinality":{"value":"1","datatype":"xsd:nonNegativeInteger"}}}
+    isDefinedBy: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+    comment: { value: "a distinct part of a larger document or collected document.", language: en }
+  vs:
+    term_status: "unstable"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: DocumentStatus
+  namespace: bibo
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    label: { value: "Document Status", language: en }
+    isDefinedBy: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+    comment: { value: "The status of the publication of a document.", language: en }
+  vs:
+    term_status: "stable"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Email
+  namespace: bibo
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    label: { value: "EMail", language: en }
+    subClassOf: bibo:PersonalCommunicationDocument
+    isDefinedBy: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+    comment: { value: "A written communication addressed to a person or organization and transmitted electronically.", language: en }
+  vs:
+    term_status: "stable"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Excerpt
+  namespace: bibo
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    label: { value: "Excerpt", language: en }
+    subClassOf: bibo:DocumentPart
+    isDefinedBy: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+    comment: { value: "A passage selected from a larger work.", language: en }
+  vs:
+    term_status: "stable"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: LegalDocument
+  namespace: bibo
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    label: { value: "Legal Document", language: en }
+    subClassOf: bibo:Document
+    isDefinedBy: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+    comment: { value: "A legal document; for example, a court decision, a brief, and so forth.", language: en }
+  vs:
+    term_status: "stable"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Letter
+  namespace: bibo
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    label: { value: "Letter", language: en }
+    subClassOf: bibo:PersonalCommunicationDocument
+    isDefinedBy: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+    comment: { value: "A written or printed communication addressed to a person or organization and usually transmitted by mail.", language: en }
+  vs:
+    term_status: "stable"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Manual
+  namespace: bibo
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    label: { value: "Manual", language: en }
+    subClassOf: bibo:Document
+    isDefinedBy: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+    comment: { value: "A small reference book, especially one giving instructions.", language: en }
+  vs:
+    term_status: "unstable"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Note
+  namespace: bibo
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    label: { value: "Note", language: en }
+    subClassOf: bibo:Document
+    isDefinedBy: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+    comment: { value: "Notes or annotations about a resource.", language: en }
+  vs:
+    term_status: "stable"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Patent
+  namespace: bibo
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    label: { value: "Patent", language: en }
+    subClassOf: bibo:Document
+    isDefinedBy: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+    comment: { value: "A document describing the exclusive right granted by a government to an inventor to manufacture, use, or sell an invention for a certain number of years.", language: en }
+  vs:
+    term_status: "stable"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: PersonalCommunicationDocument
+  namespace: bibo
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    label: { value: "Personal Communication Document", language: en }
+    subClassOf: bibo:Document
+    isDefinedBy: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+    comment: { value: "A personal communication manifested in some document.", language: en }
+  vs:
+    term_status: "stable"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Quote
+  namespace: bibo
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    label: { value: "Quote", language: en }
+    subClassOf: bibo:Excerpt
+    isDefinedBy: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+    comment: { value: "An excerpted collection of words.", language: en }
+  vs:
+    term_status: "stable"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Report
+  namespace: bibo
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    label: { value: "Report", language: en }
+    subClassOf: bibo:Document
+    isDefinedBy: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+    comment: { value: "A document describing an account or statement describing in detail an event, situation, or the like, usually as the result of observation, inquiry, etc..", language: en }
+  vs:
+    term_status: "stable"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Series
+  namespace: bibo
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    label: { value: "Series", language: en }
+    subClassOf:
+      - bibo:Collection
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"dcterms:hasPart","allValuesFrom":"bibo:Document"}}
+    isDefinedBy: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+    comment: { value: "A loose, thematic, collection of Documents, often Books.", language: en }
+  vs:
+    term_status: "stable"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Slide
+  namespace: bibo
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    label: { value: "Slide", language: en }
+    subClassOf: bibo:DocumentPart
+    isDefinedBy: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+    comment: { value: "A slide in a slideshow", language: en }
+  vs:
+    term_status: "unstable"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Slideshow
+  namespace: bibo
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    label: { value: "Slideshow", language: en }
+    subClassOf:
+      - bibo:Document
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"dcterms:hasPart","allValuesFrom":"bibo:Slide"}}
+    isDefinedBy: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+    comment: { value: "A presentation of a series of slides, usually presented in front of an audience with written text and images.", language: en }
+  vs:
+    term_status: "stable"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Specification
+  namespace: bibo
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    label: { value: "Specification", language: en }
+    subClassOf: bibo:Document
+    isDefinedBy: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+    comment: { value: "A document describing a specification.", language: en }
+  vs:
+    term_status: "testing"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Standard
+  namespace: bibo
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    label: { value: "Standard", language: en }
+    subClassOf: bibo:Specification
+    isDefinedBy: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+    comment: { value: "A document describing a standard: a specification organized through a standards body.", language: en }
+  vs:
+    term_status: "stable"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Webpage
+  namespace: bibo
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    label: { value: "Webpage", language: en }
+    subClassOf: bibo:Document
+    isDefinedBy: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+    comment: { value: "A web page is an online document available (at least initially) on the world wide web. A web page is written first and foremost to appear on the web, as distinct from other online resources such as books, manuscripts or audio documents which use the web primarily as a distribution mechanism alongside other more traditional methods such as print.", language: en }
+  vs:
+    term_status: "unstable"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Website
+  namespace: bibo
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    label: { value: "Website", language: en }
+    subClassOf:
+      - bibo:Collection
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"dcterms:hasPart","minCardinality":{"value":"1","datatype":"xsd:nonNegativeInteger"}}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"dcterms:hasPart","allValuesFrom":"bibo:Webpage"}}
+    isDefinedBy: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+    comment: { value: "A group of Webpages accessible on the Web.", language: en }
+  vs:
+    term_status: "unstable"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: abstract
+  namespace: bibo
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "abstract"
+    isDefinedBy: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+    comment: "A summary of the resource."
+    range: rdfs:Literal
+    domain: rdfs:Resource
+  vs:
+    term_status: "stable"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: annotates
+  namespace: bibo
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: { value: "annotates", language: en }
+    isDefinedBy: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+    comment: { value: "Critical or explanatory note for a Document.", language: en }
+    subPropertyOf: dcterms:relation
+    domain: bibo:Note
+    range: rdfs:Resource
+  vs:
+    term_status: "stable"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: authorList
+  namespace: bibo
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: { value: "list of authors", language: en }
+    isDefinedBy: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+    comment: { value: "An ordered list of authors. Normally, this list is seen as a priority list that order authors by importance.", language: en }
+    domain: bibo:Document
+    subPropertyOf: bibo:contributorList
+    range: {"rdf":{"type":"owl:Class"},"owl":{"unionOf":{"@list":["rdf:List","rdf:Seq"]}}}
+  vs:
+    term_status: "stable"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: bdarcus
+  namespace: bibo
+spec:
+  rdf:
+    type:
+      - owl:Thing
+      - owl:NamedIndividual
+      - foaf:Person
+  rdfs:
+    seeAlso: { value: "http://purl.org/net/darcusb/info#me", datatype: xsd:anyURI }
+    isDefinedBy: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+  foaf:
+    name: "Bruce D'Arcus"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: chapter-2
+  namespace: bibo
+  annotations:
+    rdf.chthonios.org/curie: bibo:chapter
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: { value: "chapter", language: en }
+    isDefinedBy: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+    comment: { value: "An chapter number", language: en }
+    domain: bibo:BookSection
+    subPropertyOf: bibo:locator
+    range: rdfs:Literal
+  vs:
+    term_status: "unstable"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: citedBy
+  namespace: bibo
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: { value: "cited by", language: en }
+    isDefinedBy: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+    comment: { value: "Relates a document to another document that cites the\nfirst document.", language: en }
+    domain: bibo:Document
+    range: bibo:Document
+  vs:
+    term_status: "unstable"
+  owl:
+    inverseOf: bibo:cites
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: cites
+  namespace: bibo
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: { value: "cites", language: en }
+    isDefinedBy: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+    comment: { value: "Relates a document to another document that is cited\nby the first document as reference, comment, review, quotation or for\nanother purpose.", language: en }
+    subPropertyOf: dcterms:references
+    domain: bibo:Document
+    range: bibo:Document
+  vs:
+    term_status: "unstable"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: contributorList
+  namespace: bibo
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: { value: "list of contributors", language: en }
+    isDefinedBy: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+    comment: { value: "An ordered list of contributors. Normally, this list is seen as a priority list that order contributors by importance.", language: en }
+    domain: bibo:Document
+    range: {"rdf":{"type":"owl:Class"},"owl":{"unionOf":{"@list":["rdf:List","rdf:Seq"]}}}
+  vs:
+    term_status: "stable"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: doi
+  namespace: bibo
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    subPropertyOf: bibo:identifier
+    range: rdfs:Literal
+    domain: {"rdf":{"type":"owl:Class"},"owl":{"unionOf":{"@list":["bibo:Collection","bibo:Document"]}}}
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: edition
+  namespace: bibo
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: { value: "edition", language: en }
+    isDefinedBy: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+    comment: { value: "The name defining a special edition of a document. Normally its a literal value composed of a version number and words.", language: en }
+    domain: bibo:Document
+    range: rdfs:Literal
+  vs:
+    term_status: "stable"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: editor
+  namespace: bibo
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "editor"
+    isDefinedBy: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+    comment: { value: "A person having managerial and sometimes policy-making responsibility for the editorial part of a publishing firm or of a newspaper, magazine, or other publication.", language: en }
+    subPropertyOf: dcterms:contributor
+    range: foaf:Agent
+    domain: {"rdf":{"type":"owl:Class"},"owl":{"unionOf":{"@list":["bibo:Collection","bibo:Document"]}}}
+  vs:
+    term_status: "stable"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: fgiasson
+  namespace: bibo
+spec:
+  rdf:
+    type:
+      - owl:Thing
+      - owl:NamedIndividual
+      - foaf:Person
+  rdfs:
+    seeAlso: { value: "http://fgiasson.com/me/", datatype: xsd:anyURI }
+    isDefinedBy: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+  foaf:
+    name: "Frederick Giasson"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: handle
+  namespace: bibo
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    subPropertyOf: bibo:identifier
+    range: rdfs:Literal
+    domain: {"rdf":{"type":"owl:Class"},"owl":{"unionOf":{"@list":["bibo:Collection","bibo:Document"]}}}
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: identifier
+  namespace: bibo
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    range: rdfs:Literal
+    domain: {"rdf":{"type":"owl:Class"},"owl":{"unionOf":{"@list":["bibo:Collection","bibo:Document"]}}}
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: isbn13
+  namespace: bibo
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    subPropertyOf: bibo:isbn
+    range: rdfs:Literal
+    domain: {"rdf":{"type":"owl:Class"},"owl":{"unionOf":{"@list":["bibo:Collection","bibo:Document"]}}}
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: isbn
+  namespace: bibo
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    subPropertyOf: bibo:identifier
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: issn
+  namespace: bibo
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    domain: bibo:Collection
+    subPropertyOf: bibo:identifier
+    range: rdfs:Literal
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: issuer
+  namespace: bibo
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "issuer"
+    isDefinedBy: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+    comment: "An entity responsible for issuing often informally published documents such as press releases, reports, etc."
+    subPropertyOf: dcterms:publisher
+    range: foaf:Agent
+    domain: {"rdf":{"type":"owl:Class"},"owl":{"unionOf":{"@list":["bibo:Collection","bibo:Document"]}}}
+  vs:
+    term_status: "unstable"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: locator
+  namespace: bibo
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: { value: "locator", language: en }
+    isDefinedBy: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+    comment: { value: "A description (often numeric) that locates an item within a containing document or collection.", language: en }
+    domain: bibo:Document
+    range: rdfs:Literal
+  vs:
+    term_status: "stable"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: numPages
+  namespace: bibo
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: { value: "number of pages", language: en }
+    isDefinedBy: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+    comment: { value: "The number of pages contained in a document", language: en }
+    domain: bibo:Document
+    range: rdfs:Literal
+  vs:
+    term_status: "stable"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: number
+  namespace: bibo
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: { value: "number", language: en }
+    isDefinedBy: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+    comment: { value: "A generic item or document number. Not to be confused with issue number.", language: en }
+    domain: bibo:Document
+    range: rdfs:Literal
+  vs:
+    term_status: "stable"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: pageEnd
+  namespace: bibo
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: { value: "page end", language: en }
+    isDefinedBy: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+    comment: { value: "Ending page number within a continuous page range.", language: en }
+    domain: bibo:Document
+    subPropertyOf: bibo:locator
+    range: rdfs:Literal
+  vs:
+    term_status: "stable"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: pageStart
+  namespace: bibo
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: { value: "page start", language: en }
+    isDefinedBy: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+    comment: { value: "Starting page number within a continuous page range.", language: en }
+    domain: bibo:Document
+    subPropertyOf: bibo:locator
+    range: rdfs:Literal
+  vs:
+    term_status: "stable"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: pages
+  namespace: bibo
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: { value: "pages", language: en }
+    isDefinedBy: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+    comment: { value: "A string of non-contiguous page spans that locate a Document within a Collection. Example: 23-25, 34, 54-56. For continuous page ranges, use the pageStart and pageEnd properties.", language: en }
+    domain: bibo:Document
+    subPropertyOf: bibo:locator
+    range: rdfs:Literal
+  vs:
+    term_status: "stable"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: recipient
+  namespace: bibo
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "recipient"
+    isDefinedBy: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+    comment: { value: "An agent that receives a communication document.", language: en }
+    domain: bibo:PersonalCommunicationDocument
+    range: foaf:Agent
+  vs:
+    term_status: "stable"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: reproducedIn
+  namespace: bibo
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    isDefinedBy: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+    comment: { value: "The resource in which another resource is reproduced.", language: en }
+    subPropertyOf: dcterms:isPartOf
+    range: bibo:Document
+    domain: bibo:Document
+  vs:
+    term_status: "unstable"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: reviewOf
+  namespace: bibo
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: { value: "review of", language: en }
+    isDefinedBy: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+    comment: { value: "Relates a review document to a reviewed thing (resource, item, etc.).", language: en }
+    subPropertyOf: dcterms:relation
+    domain: bibo:Document
+    range: rdfs:Resource
+  vs:
+    term_status: "stable"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: section
+  namespace: bibo
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: { value: "section", language: en }
+    isDefinedBy: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+    comment: { value: "A section number", language: en }
+    domain: bibo:Document
+    subPropertyOf: bibo:locator
+    range: rdfs:Literal
+  vs:
+    term_status: "unstable"
+  skos:
+    example: { value: "Di Rado, Alicia. 1995. Trekking through college: Classes explore\nmodern society using the world of Star trek. Los Angeles Times, March\n15, sec. A, p. 3.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: shortDescription
+  namespace: bibo
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    domain: bibo:Document
+    range: rdfs:Literal
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: shortTitle
+  namespace: bibo
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: { value: "short title", language: en }
+    isDefinedBy: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+    comment: { value: "The abbreviation of a title.", language: en }
+    domain: bibo:Document
+    range: rdfs:Literal
+  vs:
+    term_status: "stable"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: status-accepted
+  namespace: bibo
+spec:
+  rdf:
+    type:
+      - owl:Thing
+      - bibo:DocumentStatus
+      - owl:NamedIndividual
+  rdfs:
+    label: { value: "accepted", language: en }
+    comment: { value: "Accepted for publication after peer reviewing.", language: en }
+  vs:
+    term_status: "stable"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: status-draft
+  namespace: bibo
+spec:
+  rdf:
+    type:
+      - owl:Thing
+      - bibo:DocumentStatus
+      - owl:NamedIndividual
+  rdfs:
+    label: { value: "draft", language: en }
+    comment: { value: "Document drafted", language: en }
+  vs:
+    term_status: "stable"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: status-forthcoming
+  namespace: bibo
+spec:
+  rdf:
+    type:
+      - owl:Thing
+      - bibo:DocumentStatus
+      - owl:NamedIndividual
+  rdfs:
+    label: { value: "forthcoming", language: en }
+    comment: { value: "Document to be published", language: en }
+  vs:
+    term_status: "stable"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: status-published
+  namespace: bibo
+spec:
+  rdf:
+    type:
+      - owl:Thing
+      - bibo:DocumentStatus
+      - owl:NamedIndividual
+  rdfs:
+    label: { value: "published", language: en }
+    comment: { value: "Published document", language: en }
+  vs:
+    term_status: "stable"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: status-rejected
+  namespace: bibo
+spec:
+  rdf:
+    type:
+      - owl:Thing
+      - bibo:DocumentStatus
+      - owl:NamedIndividual
+  rdfs:
+    label: { value: "rejected", language: en }
+    comment: { value: "Rejected for publication after peer reviewing.", language: en }
+  vs:
+    term_status: "stable"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: status-unpublished
+  namespace: bibo
+spec:
+  rdf:
+    type:
+      - owl:Thing
+      - bibo:DocumentStatus
+      - owl:NamedIndividual
+  rdfs:
+    label: { value: "unpublished", language: en }
+    comment: { value: "Unpublished document", language: en }
+  vs:
+    term_status: "stable"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: status
+  namespace: bibo
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: { value: "status", language: en }
+    isDefinedBy: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+    comment: { value: "The publication status of (typically academic) content.", language: en }
+    domain: bibo:Document
+    range: bibo:DocumentStatus
+  vs:
+    term_status: "stable"
+  skos:
+    editorialNote: { value: "We are not defining, using an enumeration, the range of the bibo:status to the defined list of bibo:DocumentStatus. We won't do it because we want people to be able to define new status if needed by some special usecases. Creating such an enumeration would restrict this to happen.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: translationOf
+  namespace: bibo
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: { value: "translation of", language: en }
+    isDefinedBy: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+    comment: { value: "Relates a translated document to the original document.", language: en }
+    subPropertyOf: dcterms:isVersionOf
+    range: bibo:Document
+    domain: bibo:Document
+  vs:
+    term_status: "stable"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: translator
+  namespace: bibo
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "translator"
+    isDefinedBy: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+    comment: { value: "A person who translates written document from one language to another.", language: en }
+    subPropertyOf: dcterms:contributor
+    range: foaf:Agent
+    domain: {"rdf":{"type":"owl:Class"},"owl":{"unionOf":{"@list":["bibo:Collection","bibo:Document"]}}}
+  vs:
+    term_status: "stable"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: uri
+  namespace: bibo
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: { value: "uri", language: en }
+    isDefinedBy: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+    comment: { value: "Universal Resource Identifier of a document", language: en }
+    subPropertyOf: bibo:identifier
+    range: rdfs:Literal
+    domain: {"rdf":{"type":"owl:Class"},"owl":{"unionOf":{"@list":["bibo:Collection","bibo:Document"]}}}
+  vs:
+    term_status: "stable"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: volume
+  namespace: bibo
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: { value: "volume", language: en }
+    isDefinedBy: { value: "http://purl.org/ontology/bibo/", datatype: xsd:anyURI }
+    comment: { value: "A volume number", language: en }
+    domain: bibo:Document
+    subPropertyOf: bibo:locator
+    range: rdfs:Literal
+  vs:
+    term_status: "stable"

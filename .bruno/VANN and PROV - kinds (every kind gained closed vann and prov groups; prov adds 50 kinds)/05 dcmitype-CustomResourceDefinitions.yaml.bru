@@ -1,0 +1,23 @@
+meta {
+  name: 05 dcmitype/CustomResourceDefinitions.yaml
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{iac-base-url}}/apply
+  body: file
+  auth: none
+}
+
+headers {
+  Content-Type: application/yaml
+}
+
+body:file {
+  file: @file(../dcmitype/CustomResourceDefinitions.yaml) @contentType(application/yaml)
+}
+
+docs {
+  Part 5 of 10 of "VANN and PROV: kinds (every kind gained closed vann and prov groups; prov adds 50 kinds)".
+}

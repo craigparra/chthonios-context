@@ -1,0 +1,15 @@
+meta {
+  name: dcat index.ttl upload
+  type: http
+  seq: 127
+}
+
+post {
+  url: {{iac-base-url}}/documents/dcat
+  body: multipartForm
+  auth: none
+}
+
+body:multipart-form {
+  document: @file(../dcat/index.ttl) @contentType(text/turtle)
+}

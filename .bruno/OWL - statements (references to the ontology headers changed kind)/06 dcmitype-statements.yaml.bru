@@ -1,0 +1,23 @@
+meta {
+  name: 06 dcmitype/statements.yaml
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{iac-base-url}}/apply
+  body: file
+  auth: none
+}
+
+headers {
+  Content-Type: application/yaml
+}
+
+body:file {
+  file: @file(../dcmitype/statements.yaml) @contentType(application/yaml)
+}
+
+docs {
+  Part 6 of 8 of "OWL: statements (references to the ontology headers changed kind)".
+}

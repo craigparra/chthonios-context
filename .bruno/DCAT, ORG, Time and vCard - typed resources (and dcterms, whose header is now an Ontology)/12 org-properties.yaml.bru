@@ -1,0 +1,23 @@
+meta {
+  name: 12 org/properties.yaml
+  type: http
+  seq: 12
+}
+
+post {
+  url: {{iac-base-url}}/apply
+  body: file
+  auth: none
+}
+
+headers {
+  Content-Type: application/yaml
+}
+
+body:file {
+  file: @file(../org/properties.yaml) @contentType(application/yaml)
+}
+
+docs {
+  Part 12 of 15 of "DCAT, ORG, Time and vCard: typed resources (and dcterms, whose header is now an Ontology)".
+}

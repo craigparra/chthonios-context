@@ -1,0 +1,15 @@
+meta {
+  name: foaf index.md upload
+  type: http
+  seq: 93
+}
+
+post {
+  url: {{iac-base-url}}/documents/foaf
+  body: multipartForm
+  auth: none
+}
+
+body:multipart-form {
+  document: @file(../foaf/index.md) @contentType(text/markdown)
+}

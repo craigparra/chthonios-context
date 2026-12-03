@@ -1,0 +1,23 @@
+meta {
+  name: 01 rdfs/schemas.yaml
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{iac-base-url}}/apply
+  body: file
+  auth: none
+}
+
+headers {
+  Content-Type: application/yaml
+}
+
+body:file {
+  file: @file(../rdfs/schemas.yaml) @contentType(application/yaml)
+}
+
+docs {
+  Part 1 of 3 of "rdf and rdfs value schemas".
+}

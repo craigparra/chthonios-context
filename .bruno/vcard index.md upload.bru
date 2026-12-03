@@ -1,0 +1,15 @@
+meta {
+  name: vcard index.md upload
+  type: http
+  seq: 122
+}
+
+post {
+  url: {{iac-base-url}}/documents/vcard
+  body: multipartForm
+  auth: none
+}
+
+body:multipart-form {
+  document: @file(../vcard/index.md) @contentType(text/markdown)
+}

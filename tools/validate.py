@@ -1,0 +1,195 @@
+# Validates the generated vocabularies against their CRD schemas (JSON Schema 2020-12).
+#   python3 -m venv .venv && .venv/bin/pip install jsonschema referencing pyyaml
+#   .venv/bin/python -I tools/validate.py .
+# Edit the file lists below when a vocabulary is added.
+
+import sys, yaml, copy, glob, os
+from jsonschema import Draft202012Validator
+from referencing import Registry, Resource
+
+root = sys.argv[1]
+os.chdir(root)
+def docs(p): return [d for d in yaml.safe_load_all(open(p)) if d]
+
+schemas = []
+VOCABS = ["rdfs", "rdf", "dcam", "dc", "dcterms", "dcmitype", "xsd", "owl", "skos", "skosxl", "foaf", "vann", "prov", "time", "vcard", "org", "dcat", "rfc", "bcp14", "bibo", "schema"]
+for p in ["default/ResourceSchema/index.yaml", "rdfs/schemas.yaml"] + [f"{v}/ref-schemas.yaml" for v in VOCABS]:
+    schemas += [d["spec"]["schema"] for d in docs(p) if d.get("kind") == "ResourceSchema" and "schema" in d["spec"]]
+crds = {}
+CRD_FILES = [f"{v}/CustomResourceDefinitions.yaml" for v in VOCABS] + ["default/CustomResourceDefinitions/Statement.yaml"]
+for p in CRD_FILES:
+    for d in docs(p):
+        crds[(d["spec"]["apiVersion"], d["spec"]["kind"])] = d["spec"]["schema"]["schema"]
+crd_names = [d["metadata"]["name"] for p in CRD_FILES for d in docs(p)]
+ids = [s["$id"] for s in schemas + list(crds.values())]
+print("duplicate $ids:", {i for i in ids if ids.count(i) > 1} or "none", "| duplicate CRD names:", {n for n in crd_names if crd_names.count(n) > 1} or "none")
+reg = Registry().with_resources([(s["$id"], Resource.from_contents(s)) for s in schemas + list(crds.values())])
+for s in schemas + list(crds.values()): Draft202012Validator.check_schema(s)
+print(f"{len(schemas)} shared schemas and {len(crds)} CRD schemas are valid 2020-12 schemas")
+
+def errors(d):
+    return sorted(Draft202012Validator(crds[(d["apiVersion"], d["kind"])], registry=reg).iter_errors(d), key=lambda e: e.path)
+def check(label, d, expect_ok=True):
+    errs = errors(d); ok = not errs
+    print(("PASS" if ok == expect_ok else "UNEXPECTED") + f": {label} -> " + ("valid" if ok else "invalid: " + errs[0].message[:110] + " at " + "/".join(map(str, errs[0].absolute_path))))
+def check_file(p):
+    ds = [d for d in docs(p) if (d.get("apiVersion"), d.get("kind")) in crds]
+    bad = [(d["metadata"]["name"], errors(d)[0].message[:120] + " at " + "/".join(map(str, errors(d)[0].absolute_path))) for d in ds if errors(d)]
+    print(("PASS" if not bad else "UNEXPECTED") + f": {p}: {len(ds)-len(bad)}/{len(ds)} valid", bad[:3])
+
+for p in [f"{v}/{f}.yaml" for v in VOCABS for f in ["classes", "properties", "instances", "statements"]] + \
+         ["rdfs/examples.yaml", "context/resources/index.yaml"]:
+    check_file(p)
+
+ex = docs("rdfs/examples.yaml")
+RDFS, RDF, CTX = "rdfs.chthonios.org/v1", "rdf.chthonios.org/v1", "context.chthonios.org/v1"
+bad = copy.deepcopy(ex[0]); bad["kind"] = "Container"; check("negative: Container with subClassOf", bad, False)
+bad = copy.deepcopy(ex[1]); bad["spec"]["rdfs"]["label"] = {"value": "x", "language": "en", "datatype": "xsd:string"}; check("negative: literal with datatype and language", bad, False)
+bad = copy.deepcopy(ex[1]); bad["spec"]["rdfs"]["subClassOf"]["kind"] = "Container"; check("negative: subClassOf points at a Container", bad, False)
+bad = copy.deepcopy(ex[0]); bad["spec"]["rdfs"]["domain"] = "rdfs:Class"; check("negative: rdfs:domain on a class", bad, False)
+bad = copy.deepcopy(ex[1]); bad["spec"]["rdfs"]["subClassOf"] = {"apiVersion": RDF, "kind": "Class", "name": "Class"}; check("negative: subClassOf Class in the wrong API group", bad, False)
+ok = copy.deepcopy(ex[1]); ok["spec"]["rdfs"]["subClassOf"] = {"kind": "Datatype", "name": "Datatype"}; check("subClassOf without apiVersion", ok)
+
+def mk(api, kind, name, ns, spec): return {"apiVersion": api, "kind": kind, "metadata": {"name": name, "namespace": ns}, "spec": spec}
+check("negative: rdf:_1 as a name", mk(RDFS, "ContainerMembershipProperty", "_1", "rdf", {}), False)
+check("negative: subPropertyOf on a class", mk(RDFS, "Class", "X", "rdfs", {"rdfs": {"subPropertyOf": "rdfs:member"}}), False)
+check("negative: CMP subPropertyOf points at a class", mk(RDFS, "ContainerMembershipProperty", "m", "rdf", {"rdfs": {"subPropertyOf": {"kind": "Class", "name": "Class"}}}), False)
+check("List with first/rest", mk(RDF, "List", "l1", "context", {"rdf": {"first": "rdfs:Class", "rest": {"namespace": "rdf", "kind": "List", "name": "nil"}}}))
+check("negative: rest points at a Bag", mk(RDF, "List", "l2", "context", {"rdf": {"rest": {"apiVersion": RDF, "kind": "Bag", "name": "b"}}}), False)
+check("negative: first on a Bag (domain is List)", mk(RDF, "Bag", "b", "context", {"rdf": {"first": "rdfs:Class"}}), False)
+check("negative: unknown rdf property (closed group)", mk(RDFS, "Resource", "r", "context", {"rdf": {"frist": "x"}}), False)
+check("CompoundLiteral with language literal (no range)", mk(RDF, "CompoundLiteral", "c", "context", {"rdf": {"value": "chat", "language": "fr", "direction": "ltr"}}))
+check("seeAlso with an absolute IRI", mk(RDFS, "Resource", "r", "context", {"rdfs": {"seeAlso": "https://www.w3.org/TR/rdf11-concepts/"}}))
+check("seeAlso with plain text (a literal is a resource)", mk(RDFS, "Resource", "r", "context", {"rdfs": {"seeAlso": "see the spec"}}))
+check("rdf Statement (reification) with subject/predicate/object", mk(RDF, "Statement", "s", "context", {"rdf": {"subject": "rdfs:Class", "predicate": {"namespace": "rdf", "kind": "Property", "name": "type"}, "object": "rdfs:Class"}}))
+
+DCT, DCMIT, DCAM = "dcterms.chthonios.org/v1", "dcmitype.chthonios.org/v1", "dcam.chthonios.org/v1"
+check("dcterms and dc properties on a dcmitype Dataset", mk(DCMIT, "Dataset", "d", "context", {"dcterms": {"title": {"value": "Sales", "language": "en"}, "issued": {"value": "2026-12-04", "datatype": "xsd:date"}, "creator": "Some Org"}, "dc": {"subject": "sales"}}))
+check("negative: unknown dcterms property (closed group)", mk(DCMIT, "Dataset", "d", "context", {"dcterms": {"titel": "x"}}), False)
+check("negative: no kind for the datatype dcterms:W3CDTF", {"apiVersion": DCT, "kind": "W3CDTF", "metadata": {"name": "x"}}, False) if (DCT, "W3CDTF") in crds else print("PASS: no kind for the datatype dcterms:W3CDTF")
+check("dcam:memberOf a VocabularyEncodingScheme", mk(DCMIT, "Text", "t", "context", {"dcam": {"memberOf": {"namespace": "dcterms", "apiVersion": DCAM, "kind": "VocabularyEncodingScheme", "name": "DCMIType"}}}))
+check("negative: dcam:memberOf points at a Class", mk(DCMIT, "Text", "t", "context", {"dcam": {"memberOf": {"namespace": "dcmitype", "apiVersion": RDFS, "kind": "Class", "name": "Text"}}}), False)
+check("negative: dcterms:issued (range rdfs:Literal) as a reference", mk(DCT, "Agent", "a", "context", {"dcterms": {"issued": {"namespace": "x", "kind": "Resource", "name": "y"}}}), False)
+
+XSDG = "xsd.chthonios.org/v1"
+print("PASS: no kinds in xsd.chthonios.org/v1" if not [k for k in crds if k[0] == XSDG] else "UNEXPECTED: kinds in xsd.chthonios.org/v1")
+check("xsd:integer subClassOf a Datatype reference", mk(RDFS, "Datatype", "integer", "xsd", {"rdfs": {"subClassOf": {"namespace": "xsd", "apiVersion": RDFS, "kind": "Datatype", "name": "decimal"}}}))
+check("negative: Datatype subClassOf a Property", mk(RDFS, "Datatype", "integer", "xsd", {"rdfs": {"subClassOf": {"namespace": "rdf", "apiVersion": RDF, "kind": "Property", "name": "type"}}}), False)
+check("literal with an xsd datatype reference", mk(DCMIT, "Dataset", "d", "context", {"dcterms": {"issued": {"value": "2026-12-04", "datatype": {"namespace": "xsd", "apiVersion": RDFS, "kind": "Datatype", "name": "date"}}}}))
+
+OWLG = "owl.chthonios.org/v1"
+check("owl:sameAs on a dcmitype Dataset (domain owl:Thing read as rdfs:Resource)", mk(DCMIT, "Dataset", "d", "context", {"owl": {"sameAs": "https://example.org/sales"}}))
+check("owl:disjointWith from an rdfs Class to a dcmitype class (range owl:Class read as rdfs:Class)", mk(RDFS, "Class", "C", "context", {"owl": {"disjointWith": {"namespace": "dcmitype", "apiVersion": RDFS, "kind": "Class", "name": "Text"}}}))
+check("owl:Class with rdfs:subClassOf (inherited from rdfs:Class)", mk(OWLG, "Class", "Person", "context", {"rdfs": {"subClassOf": {"namespace": "owl", "apiVersion": OWLG, "kind": "Class", "name": "Thing"}}}))
+check("negative: owl:inverseOf on a class (domain owl:ObjectProperty read as rdf:Property)", mk(RDFS, "Class", "C", "context", {"owl": {"inverseOf": "x:y"}}), False)
+check("owl:inverseOf on an owl ObjectProperty", mk(OWLG, "ObjectProperty", "knows", "context", {"owl": {"inverseOf": {"namespace": "context", "apiVersion": OWLG, "kind": "ObjectProperty", "name": "knownBy"}}}))
+check("negative: owl:imports points at a Class (range owl:Ontology)", mk(OWLG, "Ontology", "o", "context", {"owl": {"imports": {"namespace": "rdfs", "apiVersion": RDFS, "kind": "Class", "name": "Class"}}}), False)
+check("owl:equivalentProperty to an absolute IRI (unloaded vocabulary)", mk(RDF, "Property", "p", "context", {"owl": {"equivalentProperty": "http://xmlns.com/foaf/0.1/maker"}}))
+check("negative: unknown owl property (closed group)", mk(DCMIT, "Dataset", "d", "context", {"owl": {"sameas": "x:y"}}), False)
+
+SKOSG = "skos.chthonios.org/v1"
+union = {"rdf": {"type": "owl:Class"}, "owl": {"unionOf": {"@list": ["skos:Concept", "skos:Collection"]}}}
+check("embedded union class as rdfs:range (ClassRefs takes a Node)", mk(RDF, "Property", "p", "context", {"rdfs": {"range": union}}))
+check("embedded restriction as rdfs:subClassOf", mk(RDFS, "Class", "C", "context", {"rdfs": {"subClassOf": {"rdf": {"type": "owl:Restriction"}, "owl": {"onProperty": "skosxl:literalForm", "cardinality": {"value": "1", "datatype": "xsd:nonNegativeInteger"}}}}}))
+check("negative: embedded node with a non-object group", mk(RDFS, "Class", "C", "context", {"rdfs": {"subClassOf": {"rdf": "owl:Class"}}}), False)
+check("negative: @list with an extra key", mk(RDF, "Property", "p", "context", {"rdfs": {"range": {"@list": ["skos:Concept"], "x": 1}}}), False)
+check("negative: embedded node as a literal-only value (rdfs:label)", mk(RDFS, "Class", "C", "context", {"rdfs": {"label": union}}), False)
+check("skos Concept with prefLabel, broader and inScheme", mk(SKOSG, "Concept", "sales", "context", {"skos": {"prefLabel": {"value": "Sales", "language": "en"}, "broader": {"namespace": "context", "apiVersion": SKOSG, "kind": "Concept", "name": "finance"}, "inScheme": {"namespace": "context", "apiVersion": SKOSG, "kind": "ConceptScheme", "name": "departments"}}}))
+check("negative: skos:inScheme points at a Concept (range ConceptScheme)", mk(SKOSG, "Concept", "sales", "context", {"skos": {"inScheme": {"namespace": "context", "apiVersion": SKOSG, "kind": "Concept", "name": "finance"}}}), False)
+check("negative: skos:prefLabel as a reference (range rdfs:Literal via subPropertyOf rdfs:label)", mk(SKOSG, "Concept", "sales", "context", {"skos": {"prefLabel": {"namespace": "x", "kind": "Resource", "name": "y"}}}), False)
+t_ok = lambda label, obj, ok: print(("PASS" if (not list(Draft202012Validator(crds[(CTX, "Statement")], registry=reg).iter_errors({"apiVersion": CTX, "kind": "Statement", "metadata": {"name": "t"}, "spec": {"subject": {"kind": "Resource", "name": "a"}, "predicate": "p", "object": obj}}))) == ok else "UNEXPECTED") + f": {label}")
+t_ok("statement: embedded node object", union, True)
+t_ok("statement: embedded list object", {"@list": ["a:b", "c:d"]}, True)
+t_ok("negative statement: object map with kind but no name", {"kind": "Resource"}, False)
+
+FOAFG = "foaf.chthonios.org/v1"
+pref = lambda kind, name, g=FOAFG: {"namespace": "context", "apiVersion": g, "kind": kind, "name": name}
+check("foaf Person with name, knows and homepage", mk(FOAFG, "Person", "alice", "context", {"foaf": {"name": "Alice", "knows": pref("Person", "bob"), "homepage": pref("Document", "alice-home")}}))
+check("negative: foaf:knows points at a Document (range Person)", mk(FOAFG, "Person", "alice", "context", {"foaf": {"knows": pref("Document", "alice-home")}}), False)
+check("negative: foaf:name as a reference (DatatypeProperty)", mk(FOAFG, "Person", "alice", "context", {"foaf": {"name": pref("Person", "bob")}}), False)
+check("negative: foaf:knows on an Organization (domain Person)", mk(FOAFG, "Organization", "acme", "context", {"foaf": {"knows": pref("Person", "bob")}}), False)
+
+PROVG = "prov.chthonios.org/v1"
+pr = lambda kind, name: {"namespace": "context", "apiVersion": PROVG, "kind": kind, "name": name}
+check("prov Activity with used, wasAssociatedWith and startedAtTime", mk(PROVG, "Activity", "build-42", "context", {"prov": {"used": pr("Entity", "source-tree"), "wasAssociatedWith": pr("Agent", "ci"), "startedAtTime": {"value": "2026-12-04T10:00:00Z", "datatype": "xsd:dateTime"}}}))
+check("negative: prov:used points at an Agent (range Entity)", mk(PROVG, "Activity", "build-42", "context", {"prov": {"used": pr("Agent", "ci")}}), False)
+check("negative: prov:startedAtTime on an Entity (domain Activity)", mk(PROVG, "Entity", "artifact", "context", {"prov": {"startedAtTime": "2026-12-04"}}), False)
+import yaml as _y
+_inv = {d["metadata"]["name"]: d["kind"] for d in _y.safe_load_all(open("prov/properties.yaml")) if d}
+print(("PASS" if _inv.get("hadDelegate") == "ObjectProperty" else "UNEXPECTED") + f": prov:hadDelegate (no rdf:type) is inferred an ObjectProperty from owl:inverseOf -> {_inv.get('hadDelegate')}")
+_st = [d for d in _y.safe_load_all(open("prov/statements.yaml")) if d]
+_names = {d["metadata"]["name"] for d in _st}
+_meta = [d for d in _st if d["spec"]["subject"].get("kind") == "Statement"]
+print(("PASS" if len(_meta) == 12 and all(d["spec"]["subject"]["name"] in _names for d in _meta) else "UNEXPECTED") + f": {len(_meta)} axiom annotations are statements about existing statements")
+
+G9 = lambda p: f"{p}.chthonios.org/v1"
+r9 = lambda p, kind, name: {"namespace": "context", "apiVersion": G9(p), "kind": kind, "name": name}
+check("dcat Dataset with title, distribution, publisher and temporal coverage", mk(G9("dcat"), "Dataset", "sales-2026", "context", {
+    "dcterms": {"title": {"value": "Sales 2026", "language": "en"}, "publisher": r9("foaf", "Organization", "acme")},
+    "dcat": {"distribution": r9("dcat", "Distribution", "sales-2026-csv"), "keyword": [{"value": "sales", "language": "en"}]}}))
+check("negative: dcat:distribution points at a Dataset (range Distribution)", mk(G9("dcat"), "Dataset", "sales-2026", "context", {"dcat": {"distribution": r9("dcat", "Dataset", "other")}}), False)
+check("dcat Distribution with downloadURL and mediaType", mk(G9("dcat"), "Distribution", "sales-2026-csv", "context", {"dcat": {"downloadURL": "https://example.org/sales-2026.csv", "mediaType": r9("dcterms", "MediaType", "text-csv")}}))
+check("org Membership linking a person, an organisation and a role", mk(G9("org"), "Membership", "alice-at-acme", "context", {"org": {"member": r9("foaf", "Person", "alice"), "organization": r9("org", "Organization", "acme"), "role": r9("org", "Role", "engineer")}}))
+check("negative: org:memberOf on an Organization pointing at a Role (range Organization)", mk(G9("foaf"), "Person", "alice", "context", {"org": {"memberOf": r9("org", "Role", "engineer")}}), False)
+check("vcard Individual with fn and hasEmail", mk(G9("vcard"), "Individual", "alice-card", "context", {"vcard": {"fn": "Alice Example", "hasEmail": "mailto:alice@example.org"}}))
+check("vcard Individual with a tel: IRI (an Iri, not a CURIE with prefix tel)", mk(G9("vcard"), "Individual", "alice-card", "context", {"vcard": {"hasTelephone": "tel:+44-20-7946-0000"}}))
+check("vcard Individual with a short tel: IRI (tel:0123 would also fit the CURIE pattern without the exclusion)", mk(G9("vcard"), "Individual", "alice-card", "context", {"vcard": {"hasTelephone": "tel:0123"}}))
+check("time Interval with hasBeginning an Instant", mk(G9("time"), "Interval", "q1-2026", "context", {"time": {"hasBeginning": r9("time", "Instant", "2026-01-01"), "hasEnd": r9("time", "Instant", "2026-03-31")}}))
+check("negative: time:hasBeginning points at an Interval (range Instant)", mk(G9("time"), "Interval", "q1-2026", "context", {"time": {"hasBeginning": r9("time", "Interval", "x")}}), False)
+_dt = {d["metadata"]["name"]: d["apiVersion"].split(".")[0] + " " + d["kind"] for d in _y.safe_load_all(open("dcterms/instances.yaml")) if d}
+print(("PASS" if _dt.get("terms") == "owl Ontology" else "UNEXPECTED") + f": dcterms:terms (no rdf:type) is an Ontology, from the range of owl:imports -> {_dt.get('terms')}")
+
+check("rfc RfcDocument with stream, category, series and updates", mk(G9("rfc"), "RfcDocument", "rfc9999", "context", {
+    "dcterms": {"identifier": "RFC 9999", "title": "An example"},
+    "rfc": {"publicationStream": r9("rfc", "PublicationStream", "IETFStream"), "publicationCategory": r9("rfc", "PublicationCategory", "StandardsTrack"),
+            "standardsMaturity": r9("rfc", "StandardsMaturity", "ProposedStandard"), "updates": r9("rfc", "RfcDocument", "rfc2119")}}))
+check("negative: rfc:publicationCategory points at a PublicationStream (separate axes)", mk(G9("rfc"), "RfcDocument", "rfc9999", "context", {"rfc": {"publicationCategory": r9("rfc", "PublicationStream", "IETFStream")}}), False)
+check("negative: rfc:updates on a Series (domain RfcDocument)", mk(G9("rfc"), "Series", "BCP99", "context", {"rfc": {"updates": r9("rfc", "RfcDocument", "rfc2119")}}), False)
+check("bcp14 Keyword as a SKOS concept (prefLabel, notation, exactMatch)", mk(G9("bcp14"), "Keyword", "MUST", "context", {"skos": {"prefLabel": {"value": "MUST", "language": "en"}, "notation": "MUST", "exactMatch": r9("bcp14", "Keyword", "SHALL")}}))
+_kw = {d["metadata"]["name"]: d for d in _y.safe_load_all(open("bcp14/instances.yaml")) if d}
+_src = _kw["MUST"]["spec"]["dcterms"]["source"]
+print(("PASS" if isinstance(_src, dict) and _src.get("kind") == "RfcDocument" and _src.get("name") == "rfc2119" else "UNEXPECTED") + f": bcp14:MUST dcterms:source is a typed reference to rfc:rfc2119 (named in rfc/iris.yaml) -> {_src}")
+
+check("bibo Report with ordered authors, cites, status and numPages", mk(G9("bibo"), "Report", "q3-review", "context", {
+    "dcterms": {"title": {"value": "Q3 architecture review", "language": "en"}},
+    "bibo": {"authorList": {"@list": [r9("foaf", "Person", "alice"), r9("foaf", "Person", "bob")]}, "cites": r9("bibo", "Standard", "iso-27001"),
+             "status": {"namespace": "bibo", "apiVersion": G9("bibo"), "kind": "DocumentStatus", "name": "status-draft"}, "numPages": 42}}))
+check("negative: bibo:status points at a Report (range DocumentStatus)", mk(G9("bibo"), "Report", "q3-review", "context", {"bibo": {"status": r9("bibo", "Report", "x")}}), False)
+check("negative: bibo:cites points at an rfc RfcDocument (not a bibo:Document)", mk(G9("bibo"), "Report", "q3-review", "context", {"bibo": {"cites": r9("rfc", "RfcDocument", "rfc2119")}}), False)
+_bi = {d["metadata"]["name"]: d["apiVersion"].split(".")[0] + " " + d["kind"] for d in _y.safe_load_all(open("bibo/instances.yaml")) if d}
+print(("PASS" if _bi.get("bdarcus") == "foaf Person" and _bi.get("status-draft") == "bibo DocumentStatus" else "UNEXPECTED") + f": owl:Thing and owl:NamedIndividual lose to real types -> bdarcus {_bi.get('bdarcus')}, status-draft {_bi.get('status-draft')}")
+
+# schema.org: schema:domainIncludes / rangeIncludes, data types as literals, union ranges, enumeration members
+SG = G9("schema")
+sm = lambda name: {"namespace": "schema", "apiVersion": SG, "kind": None, "name": name}
+check("schema Offer: seller Organization, itemOffered Product, price and currency literals", mk(SG, "Offer", "o1", "context", {"schema": {
+    "seller": r9("schema", "Organization", "acme"), "itemOffered": r9("schema", "Product", "widget"),
+    "price": {"value": 9.99, "datatype": "xsd:decimal"}, "priceCurrency": "GBP", "validFrom": {"value": "2026-12-01", "datatype": "xsd:date"}}}))
+check("negative: schema Offer seller is a Product (ranges Organization or Person)", mk(SG, "Offer", "o1", "context", {"schema": {"seller": r9("schema", "Product", "widget")}}), False)
+check("schema DigitalDocument author: a Person and an Organization (a union range)", mk(SG, "DigitalDocument", "r1", "context", {"schema": {
+    "author": [r9("schema", "Person", "alice"), r9("schema", "Organization", "acme")], "name": "Q3 review"}}))
+check("negative: schema DigitalDocument author is a Flight", mk(SG, "DigitalDocument", "r1", "context", {"schema": {"author": r9("schema", "Flight", "ba123")}}), False)
+check("schema Person address as text or as a PostalAddress (range PostalAddress or Text)", mk(SG, "Person", "alice", "context", {"schema": {
+    "givenName": "Alice", "worksFor": r9("schema", "Corporation", "acme"), "address": ["1 High St, London", r9("schema", "PostalAddress", "hq")]}}))
+check("schema HowTo totalTime as a Duration literal; step a HowToStep", mk(SG, "HowTo", "deploy", "context", {"schema": {
+    "totalTime": {"value": "PT30M", "datatype": "xsd:duration"}, "step": [r9("schema", "HowToStep", "s1"), r9("schema", "HowToStep", "s2")]}}))
+check("schema Order orderStatus is the OrderStatus member OrderDelivered", mk(SG, "Order", "o-1", "context", {"schema": {
+    "orderNumber": "A-1", "customer": r9("schema", "Person", "alice"), "orderStatus": dict(sm("OrderDelivered"), kind="OrderStatus")}}))
+check("schema Flight between Airports, by an Airline", mk(SG, "Flight", "ba123", "context", {"schema": {
+    "flightNumber": "BA123", "departureAirport": r9("schema", "Airport", "lhr"), "arrivalAirport": r9("schema", "Airport", "jfk"),
+    "provider": r9("schema", "Airline", "ba")}}))
+check("negative: schema Flight departureAirport is an Airline", mk(SG, "Flight", "ba123", "context", {"schema": {"departureAirport": r9("schema", "Airline", "ba")}}), False)
+check("schema ParcelDelivery partOfOrder and trackingNumber", mk(SG, "ParcelDelivery", "p1", "context", {"schema": {
+    "trackingNumber": "1Z999", "partOfOrder": r9("schema", "Order", "o-1"), "deliveryAddress": r9("schema", "PostalAddress", "hq")}}))
+check("negative: flightNumber isn't a property of a schema Person", mk(SG, "Person", "alice", "context", {"schema": {"flightNumber": "BA123"}}), False)
+
+V = Draft202012Validator(crds[(CTX, "Statement")], registry=reg)
+base = {"apiVersion": CTX, "kind": "Statement", "metadata": {"name": "t"}, "spec": {"subject": {"kind": "Resource", "name": "a"}, "predicate": "p", "object": "o"}}
+def t(label, patch, ok):
+    d = copy.deepcopy(base); d["spec"].update(patch); r = not list(V.iter_errors(d))
+    print(("PASS" if r == ok else "UNEXPECTED") + f": {label} -> {'valid' if r else 'invalid'}")
+t("statement: object number 42", {"object": 42}, True)
+t("statement: object boolean", {"object": True}, True)
+t("statement: context null", {"context": None}, True)
+t("statement: object ref missing name", {"object": {"kind": "Resource"}}, False)
+t("statement: predicate number", {"predicate": 5}, False)

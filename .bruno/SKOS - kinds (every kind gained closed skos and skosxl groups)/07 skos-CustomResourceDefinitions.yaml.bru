@@ -1,0 +1,23 @@
+meta {
+  name: 07 skos/CustomResourceDefinitions.yaml
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{iac-base-url}}/apply
+  body: file
+  auth: none
+}
+
+headers {
+  Content-Type: application/yaml
+}
+
+body:file {
+  file: @file(../skos/CustomResourceDefinitions.yaml) @contentType(application/yaml)
+}
+
+docs {
+  Part 7 of 8 of "SKOS: kinds (every kind gained closed skos and skosxl groups)".
+}

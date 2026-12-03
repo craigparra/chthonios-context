@@ -1,0 +1,15 @@
+meta {
+  name: owl index.md upload
+  type: http
+  seq: 57
+}
+
+post {
+  url: {{iac-base-url}}/documents/owl
+  body: multipartForm
+  auth: none
+}
+
+body:multipart-form {
+  document: @file(../owl/index.md) @contentType(text/markdown)
+}

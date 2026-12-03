@@ -1,0 +1,246 @@
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: bcp14
+  namespace: bcp14
+spec:
+  rdf:
+    type: owl:Ontology
+  dcterms:
+    title: "BCP 14 keyword vocabulary"
+    description: "A small SKOS scheme for the normative keyword phrases defined by RFC 2119 and RFC 8174."
+    source:
+      - rfc:rfc2119
+      - rfc:rfc8174
+  vann:
+    preferredNamespacePrefix: "bcp14"
+    preferredNamespaceUri: "https://github.com/alt-code-ai/semantic-web/ont/bcp14#"
+  owl:
+    versionInfo: "0.1-prototype"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Keyword
+  namespace: bcp14
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: skos:Concept
+    label: "BCP 14 keyword phrase"
+    comment: "A capitalized word or phrase whose defined requirement meaning comes from BCP 14."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: KeywordScheme
+  namespace: bcp14
+spec:
+  rdf:
+    type: skos:ConceptScheme
+  dcterms:
+    title: "BCP 14 keyword phrases"
+    description: { value: "The keyword phrases defined by RFC 2119 as updated by RFC 8174. Their special meanings apply only when written in all capitals.", language: en }
+    source:
+      - rfc:rfc2119
+      - rfc:rfc8174
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: MUST
+  namespace: bcp14
+spec:
+  rdf:
+    type:
+      - bcp14:Keyword
+      - skos:Concept
+  skos:
+    inScheme: bcp14:KeywordScheme
+    prefLabel: { value: "MUST", language: en }
+    notation: "MUST"
+    definition: { value: "An absolute requirement.", language: en }
+  dcterms:
+    source: rfc:rfc2119
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: MUST_NOT
+  namespace: bcp14
+spec:
+  rdf:
+    type:
+      - bcp14:Keyword
+      - skos:Concept
+  skos:
+    inScheme: bcp14:KeywordScheme
+    prefLabel: { value: "MUST NOT", language: en }
+    notation: "MUST NOT"
+    definition: { value: "An absolute prohibition.", language: en }
+  dcterms:
+    source: rfc:rfc2119
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: REQUIRED
+  namespace: bcp14
+spec:
+  rdf:
+    type:
+      - bcp14:Keyword
+      - skos:Concept
+  skos:
+    inScheme: bcp14:KeywordScheme
+    prefLabel: { value: "REQUIRED", language: en }
+    notation: "REQUIRED"
+    exactMatch: bcp14:MUST
+  dcterms:
+    source: rfc:rfc2119
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: SHALL
+  namespace: bcp14
+spec:
+  rdf:
+    type:
+      - bcp14:Keyword
+      - skos:Concept
+  skos:
+    inScheme: bcp14:KeywordScheme
+    prefLabel: { value: "SHALL", language: en }
+    notation: "SHALL"
+    exactMatch: bcp14:MUST
+  dcterms:
+    source: rfc:rfc2119
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: SHALL_NOT
+  namespace: bcp14
+spec:
+  rdf:
+    type:
+      - bcp14:Keyword
+      - skos:Concept
+  skos:
+    inScheme: bcp14:KeywordScheme
+    prefLabel: { value: "SHALL NOT", language: en }
+    notation: "SHALL NOT"
+    exactMatch: bcp14:MUST_NOT
+  dcterms:
+    source: rfc:rfc2119
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: SHOULD
+  namespace: bcp14
+spec:
+  rdf:
+    type:
+      - bcp14:Keyword
+      - skos:Concept
+  skos:
+    inScheme: bcp14:KeywordScheme
+    prefLabel: { value: "SHOULD", language: en }
+    notation: "SHOULD"
+    definition: { value: "A recommendation that may be ignored when valid reasons exist and the implications are understood.", language: en }
+  dcterms:
+    source: rfc:rfc2119
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: RECOMMENDED
+  namespace: bcp14
+spec:
+  rdf:
+    type:
+      - bcp14:Keyword
+      - skos:Concept
+  skos:
+    inScheme: bcp14:KeywordScheme
+    prefLabel: { value: "RECOMMENDED", language: en }
+    notation: "RECOMMENDED"
+    exactMatch: bcp14:SHOULD
+  dcterms:
+    source: rfc:rfc2119
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: SHOULD_NOT
+  namespace: bcp14
+spec:
+  rdf:
+    type:
+      - bcp14:Keyword
+      - skos:Concept
+  skos:
+    inScheme: bcp14:KeywordScheme
+    prefLabel: { value: "SHOULD NOT", language: en }
+    notation: "SHOULD NOT"
+    definition: { value: "A behavior is discouraged, though valid reasons may make it acceptable after careful consideration of the implications.", language: en }
+  dcterms:
+    source: rfc:rfc2119
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: NOT_RECOMMENDED
+  namespace: bcp14
+spec:
+  rdf:
+    type:
+      - bcp14:Keyword
+      - skos:Concept
+  skos:
+    inScheme: bcp14:KeywordScheme
+    prefLabel: { value: "NOT RECOMMENDED", language: en }
+    notation: "NOT RECOMMENDED"
+    exactMatch: bcp14:SHOULD_NOT
+  dcterms:
+    source: rfc:rfc8174
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: MAY
+  namespace: bcp14
+spec:
+  rdf:
+    type:
+      - bcp14:Keyword
+      - skos:Concept
+  skos:
+    inScheme: bcp14:KeywordScheme
+    prefLabel: { value: "MAY", language: en }
+    notation: "MAY"
+    definition: { value: "An item is truly optional.", language: en }
+  dcterms:
+    source: rfc:rfc2119
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: OPTIONAL
+  namespace: bcp14
+spec:
+  rdf:
+    type:
+      - bcp14:Keyword
+      - skos:Concept
+  skos:
+    inScheme: bcp14:KeywordScheme
+    prefLabel: { value: "OPTIONAL", language: en }
+    notation: "OPTIONAL"
+    exactMatch: bcp14:MAY
+  dcterms:
+    source: rfc:rfc2119

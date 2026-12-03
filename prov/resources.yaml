@@ -1,0 +1,3307 @@
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: prov
+  namespace: prov
+spec:
+  rdf:
+    type: owl:Ontology
+  rdfs:
+    comment: { value: "This document is published by the Provenance Working Group (http://www.w3.org/2011/prov/wiki/Main_Page).\n\nIf you wish to make comments regarding this document, please send them to public-prov-comments@w3.org (subscribe public-prov-comments-request@w3.org, archives http://lists.w3.org/\nArchives/Public/public-prov-comments/). All feedback is welcome.", language: en }
+    isDefinedBy: prov:prov
+    label: { value: "W3C PROVenance Interchange", language: en }
+    seeAlso: "http://www.w3.org/TR/prov-overview/"
+  owl:
+    imports:
+      - prov:prov-aq
+      - prov:prov-dc
+      - prov:prov-dictionary
+      - prov:prov-links
+      - prov:prov-o
+      - prov:prov-o-inverses
+    versionIRI: "http://www.w3.org/ns/prov-20130430"
+  prov:
+    wasDerivedFrom:
+      - prov:prov-aq
+      - prov:prov-dc
+      - prov:prov-dictionary
+      - prov:prov-links
+      - prov:prov-o
+      - prov:prov-o-inverses
+    wasRevisionOf: "http://www.w3.org/ns/prov-20130312"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Activity
+  namespace: prov
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    isDefinedBy: prov:prov-o
+    label: "Activity"
+  owl:
+    disjointWith: prov:Entity
+  prov:
+    category: "starting-point"
+    component: "entities-activities"
+    constraints: { value: "http://www.w3.org/TR/2013/REC-prov-constraints-20130430/#prov-dm-constraints-fig", datatype: xsd:anyURI }
+    definition: "An activity is something that occurs over a period of time and acts upon or with entities; it may include consuming, processing, transforming, modifying, relocating, using, or generating entities."
+    dm: { value: "http://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-Activity", datatype: xsd:anyURI }
+    n: { value: "http://www.w3.org/TR/2013/REC-prov-n-20130430/#expression-Activity", datatype: xsd:anyURI }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: ActivityInfluence
+  namespace: prov
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    comment:
+      - { value: "ActivityInfluence provides additional descriptions of an Activity's binary influence upon any other kind of resource. Instances of ActivityInfluence use the prov:activity property to cite the influencing Activity.", language: en }
+      - { value: "It is not recommended that the type ActivityInfluence be asserted without also asserting one of its more specific subclasses.", language: en }
+    isDefinedBy: prov:prov-o
+    label: "ActivityInfluence"
+    seeAlso: prov:activity
+    subClassOf:
+      - prov:Influence
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"maxCardinality":{"value":"0","datatype":"xsd:nonNegativeInteger"},"onProperty":"prov:hadActivity"}}
+  owl:
+    disjointWith: prov:EntityInfluence
+  prov:
+    category: "qualified"
+    editorsDefinition: { value: "ActivitiyInfluence is the capacity of an activity to have an effect on the character, development, or behavior of another by means of generation, invalidation, communication, or other.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Agent
+  namespace: prov
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    isDefinedBy: prov:prov-o
+    label: "Agent"
+  owl:
+    disjointWith: prov:InstantaneousEvent
+  prov:
+    category: "starting-point"
+    component: "agents-responsibility"
+    definition: { value: "An agent is something that bears some form of responsibility for an activity taking place, for the existence of an entity, or for another agent's activity. ", language: en }
+    dm: { value: "http://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-agent", datatype: xsd:anyURI }
+    n: { value: "http://www.w3.org/TR/2013/REC-prov-n-20130430/#expression-Agent", datatype: xsd:anyURI }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: AgentInfluence
+  namespace: prov
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    comment:
+      - { value: "AgentInfluence provides additional descriptions of an Agent's binary influence upon any other kind of resource. Instances of AgentInfluence use the prov:agent property to cite the influencing Agent.", language: en }
+      - { value: "It is not recommended that the type AgentInfluence be asserted without also asserting one of its more specific subclasses.", language: en }
+    isDefinedBy: prov:prov-o
+    label: "AgentInfluence"
+    seeAlso: prov:agent
+    subClassOf: prov:Influence
+  prov:
+    category: "qualified"
+    editorsDefinition: { value: "AgentInfluence is the capacity of an agent to have an effect on the character, development, or behavior of another by means of attribution, association, delegation, or other.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Association
+  namespace: prov
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    comment: { value: "An instance of prov:Association provides additional descriptions about the binary prov:wasAssociatedWith relation from an prov:Activity to some prov:Agent that had some responsiblity for it. For example, :baking prov:wasAssociatedWith :baker; prov:qualifiedAssociation [ a prov:Association; prov:agent :baker; :foo :bar ].", language: en }
+    isDefinedBy: prov:prov-o
+    label: "Association"
+    subClassOf: prov:AgentInfluence
+  prov:
+    category: "qualified"
+    component: "agents-responsibility"
+    definition: { value: "An activity association is an assignment of responsibility to an agent for an activity, indicating that the agent had a role in the activity. It further allows for a plan to be specified, which is the plan intended by the agent to achieve some goals in the context of this activity.", language: en }
+    dm: { value: "http://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-Association", datatype: xsd:anyURI }
+    n: { value: "http://www.w3.org/TR/2013/REC-prov-n-20130430/#expression-Association", datatype: xsd:anyURI }
+    unqualifiedForm: prov:wasAssociatedWith
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Attribution
+  namespace: prov
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    comment: { value: "An instance of prov:Attribution provides additional descriptions about the binary prov:wasAttributedTo relation from an prov:Entity to some prov:Agent that had some responsible for it. For example, :cake prov:wasAttributedTo :baker; prov:qualifiedAttribution [ a prov:Attribution; prov:entity :baker; :foo :bar ].", language: en }
+    isDefinedBy: prov:prov-o
+    label: "Attribution"
+    subClassOf: prov:AgentInfluence
+  prov:
+    category: "qualified"
+    component: "agents-responsibility"
+    constraints: { value: "http://www.w3.org/TR/2013/REC-prov-constraints-20130430/#prov-dm-constraints-fig", datatype: xsd:anyURI }
+    definition: { value: "Attribution is the ascribing of an entity to an agent.\n\nWhen an entity e is attributed to agent ag, entity e was generated by some unspecified activity that in turn was associated to agent ag. Thus, this relation is useful when the activity is not known, or irrelevant.", language: en }
+    dm: { value: "http://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-attribution", datatype: xsd:anyURI }
+    n: { value: "http://www.w3.org/TR/2013/REC-prov-n-20130430/#expression-attribution", datatype: xsd:anyURI }
+    unqualifiedForm: prov:wasAttributedTo
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Bundle
+  namespace: prov
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    comment: { value: "Note that there are kinds of bundles (e.g. handwritten letters, audio recordings, etc.) that are not expressed in PROV-O, but can be still be described by PROV-O.", language: en }
+    isDefinedBy: prov:prov-o
+    label: "Bundle"
+    subClassOf: prov:Entity
+  prov:
+    category: "expanded"
+    definition: { value: "A bundle is a named set of provenance descriptions, and is itself an Entity, so allowing provenance of provenance to be expressed.", language: en }
+    dm: { value: "http://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-bundle-entity", datatype: xsd:anyURI }
+    n: { value: "http://www.w3.org/TR/2013/REC-prov-n-20130430/#expression-bundle-declaration", datatype: xsd:anyURI }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Collection
+  namespace: prov
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    isDefinedBy: prov:prov-o
+    label: "Collection"
+    subClassOf: prov:Entity
+  prov:
+    category: "expanded"
+    component: "collections"
+    definition: { value: "A collection is an entity that provides a structure to some constituents, which are themselves entities. These constituents are said to be member of the collections.", language: en }
+    dm: { value: "http://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-collection", datatype: xsd:anyURI }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Communication
+  namespace: prov
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    comment: { value: "An instance of prov:Communication provides additional descriptions about the binary prov:wasInformedBy relation from an informed prov:Activity to the prov:Activity that informed it. For example, :you_jumping_off_bridge prov:wasInformedBy :everyone_else_jumping_off_bridge; prov:qualifiedCommunication [ a prov:Communication; prov:activity :everyone_else_jumping_off_bridge; :foo :bar ].", language: en }
+    isDefinedBy: prov:prov-o
+    label: "Communication"
+    subClassOf: prov:ActivityInfluence
+  prov:
+    category: "qualified"
+    component: "entities-activities"
+    constraints: { value: "http://www.w3.org/TR/2013/REC-prov-constraints-20130430/#prov-dm-constraints-fig", datatype: xsd:anyURI }
+    definition: "Communication is the exchange of an entity by two activities, one activity using the entity generated by the other."
+    dm: { value: "http://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-Communication", datatype: xsd:anyURI }
+    n: { value: "http://www.w3.org/TR/2013/REC-prov-n-20130430/#expression-wasInformedBy", datatype: xsd:anyURI }
+    unqualifiedForm: prov:wasInformedBy
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Delegation
+  namespace: prov
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    comment: { value: "An instance of prov:Delegation provides additional descriptions about the binary prov:actedOnBehalfOf relation from a performing prov:Agent to some prov:Agent for whom it was performed. For example, :mixing prov:wasAssociatedWith :toddler . :toddler prov:actedOnBehalfOf :mother; prov:qualifiedDelegation [ a prov:Delegation; prov:entity :mother; :foo :bar ].", language: en }
+    isDefinedBy: prov:prov-o
+    label: "Delegation"
+    subClassOf: prov:AgentInfluence
+  prov:
+    category: "qualified"
+    component: "agents-responsibility"
+    definition: { value: "Delegation is the assignment of authority and responsibility to an agent (by itself or by another agent) to carry out a specific activity as a delegate or representative, while the agent it acts on behalf of retains some responsibility for the outcome of the delegated work.\n\nFor example, a student acted on behalf of his supervisor, who acted on behalf of the department chair, who acted on behalf of the university; all those agents are responsible in some way for the activity that took place but we do not say explicitly who bears responsibility and to what degree.", language: en }
+    dm: { value: "http://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-delegation", datatype: xsd:anyURI }
+    n: { value: "http://www.w3.org/TR/2013/REC-prov-n-20130430/#expression-delegation", datatype: xsd:anyURI }
+    unqualifiedForm: prov:actedOnBehalfOf
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Derivation
+  namespace: prov
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    comment:
+      - { value: "An instance of prov:Derivation provides additional descriptions about the binary prov:wasDerivedFrom relation from some derived prov:Entity to another prov:Entity from which it was derived. For example, :chewed_bubble_gum prov:wasDerivedFrom :unwrapped_bubble_gum; prov:qualifiedDerivation [ a prov:Derivation; prov:entity :unwrapped_bubble_gum; :foo :bar ].", language: en }
+      - { value: "The more specific forms of prov:Derivation (i.e., prov:Revision, prov:Quotation, prov:PrimarySource) should be asserted if they apply.", language: en }
+    isDefinedBy: prov:prov-o
+    label: "Derivation"
+    subClassOf: prov:EntityInfluence
+  prov:
+    category: "qualified"
+    component: "derivations"
+    constraints: { value: "http://www.w3.org/TR/2013/REC-prov-constraints-20130430/#prov-dm-constraints-fig", datatype: xsd:anyURI }
+    definition: { value: "A derivation is a transformation of an entity into another, an update of an entity resulting in a new one, or the construction of a new entity based on a pre-existing entity.", language: en }
+    dm: { value: "http://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-Derivation", datatype: xsd:anyURI }
+    n: { value: "http://www.w3.org/TR/2013/REC-prov-n-20130430/#Derivation-Relation", datatype: xsd:anyURI }
+    unqualifiedForm: prov:wasDerivedFrom
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: EmptyCollection
+  namespace: prov
+spec:
+  rdf:
+    type:
+      - owl:Class
+      - owl:NamedIndividual
+  rdfs:
+    isDefinedBy: prov:prov-o
+    label: { value: "EmptyCollection", language: en }
+    subClassOf: prov:Collection
+  prov:
+    category: "expanded"
+    component: "collections"
+    definition: { value: "An empty collection is a collection without members.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: End
+  namespace: prov
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    comment: { value: "An instance of prov:End provides additional descriptions about the binary prov:wasEndedBy relation from some ended prov:Activity to an prov:Entity that ended it. For example, :ball_game prov:wasEndedBy :buzzer; prov:qualifiedEnd [ a prov:End; prov:entity :buzzer; :foo :bar; prov:atTime '2012-03-09T08:05:08-05:00'^^xsd:dateTime ].", language: en }
+    isDefinedBy: prov:prov-o
+    label: "End"
+    subClassOf:
+      - prov:EntityInfluence
+      - prov:InstantaneousEvent
+  prov:
+    category: "qualified"
+    component: "entities-activities"
+    constraints: { value: "http://www.w3.org/TR/2013/REC-prov-constraints-20130430/#prov-dm-constraints-fig", datatype: xsd:anyURI }
+    definition: { value: "End is when an activity is deemed to have been ended by an entity, known as trigger. The activity no longer exists after its end. Any usage, generation, or invalidation involving an activity precedes the activity's end. An end may refer to a trigger entity that terminated the activity, or to an activity, known as ender that generated the trigger.", language: en }
+    dm: { value: "http://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-End", datatype: xsd:anyURI }
+    n: { value: "http://www.w3.org/TR/2013/REC-prov-n-20130430/#expression-End", datatype: xsd:anyURI }
+    unqualifiedForm: prov:wasEndedBy
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Entity
+  namespace: prov
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    isDefinedBy: prov:prov-o
+    label: "Entity"
+  owl:
+    disjointWith: prov:InstantaneousEvent
+  prov:
+    category: "starting-point"
+    component: "entities-activities"
+    constraints: { value: "http://www.w3.org/TR/2013/REC-prov-constraints-20130430/#prov-dm-constraints-fig", datatype: xsd:anyURI }
+    definition: { value: "An entity is a physical, digital, conceptual, or other kind of thing with some fixed aspects; entities may be real or imaginary. ", language: en }
+    dm: { value: "http://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-entity", datatype: xsd:anyURI }
+    n: { value: "http://www.w3.org/TR/2013/REC-prov-n-20130430/#expression-Entity", datatype: xsd:anyURI }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: EntityInfluence
+  namespace: prov
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    comment:
+      - { value: "EntityInfluence provides additional descriptions of an Entity's binary influence upon any other kind of resource. Instances of EntityInfluence use the prov:entity property to cite the influencing Entity.", language: en }
+      - { value: "It is not recommended that the type EntityInfluence be asserted without also asserting one of its more specific subclasses.", language: en }
+    isDefinedBy: prov:prov-o
+    label: "EntityInfluence"
+    seeAlso: prov:entity
+    subClassOf: prov:Influence
+  prov:
+    category: "qualified"
+    editorsDefinition: { value: "EntityInfluence is the capacity of an entity to have an effect on the character, development, or behavior of another by means of usage, start, end, derivation, or other. ", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Generation
+  namespace: prov
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    comment: { value: "An instance of prov:Generation provides additional descriptions about the binary prov:wasGeneratedBy relation from a generated prov:Entity to the prov:Activity that generated it. For example, :cake prov:wasGeneratedBy :baking; prov:qualifiedGeneration [ a prov:Generation; prov:activity :baking; :foo :bar ].", language: en }
+    isDefinedBy: prov:prov-o
+    label: "Generation"
+    subClassOf:
+      - prov:ActivityInfluence
+      - prov:InstantaneousEvent
+  prov:
+    category: "qualified"
+    component: "entities-activities"
+    constraints: { value: "http://www.w3.org/TR/2013/REC-prov-constraints-20130430/#prov-dm-constraints-fig", datatype: xsd:anyURI }
+    definition: { value: "Generation is the completion of production of a new entity by an activity. This entity did not exist before generation and becomes available for usage after this generation.", language: en }
+    dm: { value: "http://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-Generation", datatype: xsd:anyURI }
+    n: { value: "http://www.w3.org/TR/2013/REC-prov-n-20130430/#expression-Generation", datatype: xsd:anyURI }
+    unqualifiedForm: prov:wasGeneratedBy
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Influence
+  namespace: prov
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    comment:
+      - { value: "An instance of prov:Influence provides additional descriptions about the binary prov:wasInfluencedBy relation from some influenced Activity, Entity, or Agent to the influencing Activity, Entity, or Agent. For example, :stomach_ache prov:wasInfluencedBy :spoon; prov:qualifiedInfluence [ a prov:Influence; prov:entity :spoon; :foo :bar ] . Because prov:Influence is a broad relation, the more specific relations (Communication, Delegation, End, etc.) should be used when applicable.", language: en }
+      - { value: "Because prov:Influence is a broad relation, its most specific subclasses (e.g. prov:Communication, prov:Delegation, prov:End, prov:Revision, etc.) should be used when applicable.", language: en }
+    isDefinedBy: prov:prov-o
+    label: "Influence"
+  prov:
+    category: "qualified"
+    component: "derivations"
+    definition: { value: "Influence is the capacity of an entity, activity, or agent to have an effect on the character, development, or behavior of another by means of usage, start, end, generation, invalidation, communication, derivation, attribution, association, or delegation.", language: en }
+    dm: { value: "http://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-influence", datatype: xsd:anyURI }
+    n: { value: "http://www.w3.org/TR/2013/REC-prov-n-20130430/#expression-influence", datatype: xsd:anyURI }
+    unqualifiedForm: prov:wasInfluencedBy
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: InstantaneousEvent
+  namespace: prov
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    comment: { value: "An instantaneous event, or event for short, happens in the world and marks a change in the world, in its activities and in its entities. The term 'event' is commonly used in process algebra with a similar meaning. Events represent communications or interactions; they are assumed to be atomic and instantaneous.", language: en }
+    isDefinedBy: prov:prov-o
+    label: "InstantaneousEvent"
+  prov:
+    category: "qualified"
+    component: "entities-activities"
+    constraints: { value: "http://www.w3.org/TR/2013/REC-prov-constraints-20130430/#dfn-event", datatype: xsd:anyURI }
+    definition: { value: "The PROV data model is implicitly based on a notion of instantaneous events (or just events), that mark transitions in the world. Events include generation, usage, or invalidation of entities, as well as starting or ending of activities. This notion of event is not first-class in the data model, but it is useful for explaining its other concepts and its semantics.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Invalidation
+  namespace: prov
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    comment: { value: "An instance of prov:Invalidation provides additional descriptions about the binary prov:wasInvalidatedBy relation from an invalidated prov:Entity to the prov:Activity that invalidated it. For example, :uncracked_egg prov:wasInvalidatedBy :baking; prov:qualifiedInvalidation [ a prov:Invalidation; prov:activity :baking; :foo :bar ].", language: en }
+    isDefinedBy: prov:prov-o
+    label: "Invalidation"
+    subClassOf:
+      - prov:ActivityInfluence
+      - prov:InstantaneousEvent
+  prov:
+    category: "qualified"
+    component: "entities-activities"
+    constraints: { value: "http://www.w3.org/TR/2013/REC-prov-constraints-20130430/#prov-dm-constraints-fig", datatype: xsd:anyURI }
+    definition: "Invalidation is the start of the destruction, cessation, or expiry of an existing entity by an activity. The entity is no longer available for use (or further invalidation) after invalidation. Any generation or usage of an entity precedes its invalidation."
+    dm: { value: "http://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-Invalidation", datatype: xsd:anyURI }
+    n: { value: "http://www.w3.org/TR/2013/REC-prov-n-20130430/#expression-Invalidation", datatype: xsd:anyURI }
+    unqualifiedForm: prov:wasInvalidatedBy
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Location
+  namespace: prov
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    isDefinedBy: prov:prov-o
+    label: "Location"
+    seeAlso: prov:atLocation
+  prov:
+    category: "expanded"
+    definition: { value: "A location can be an identifiable geographic place (ISO 19112), but it can also be a non-geographic place such as a directory, row, or column. As such, there are numerous ways in which location can be expressed, such as by a coordinate, address, landmark, and so forth.", language: en }
+    dm: { value: "http://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-attribute-location", datatype: xsd:anyURI }
+    n: { value: "http://www.w3.org/TR/2013/REC-prov-n-20130430/#expression-attribute", datatype: xsd:anyURI }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Organization
+  namespace: prov
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    isDefinedBy: prov:prov-o
+    label: "Organization"
+    subClassOf: prov:Agent
+  prov:
+    category: "expanded"
+    component: "agents-responsibility"
+    definition: "An organization is a social or legal institution such as a company, society, etc."
+    dm: { value: "http://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-agent", datatype: xsd:anyURI }
+    n: { value: "http://www.w3.org/TR/2013/REC-prov-n-20130430/#expression-types", datatype: xsd:anyURI }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Person
+  namespace: prov
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    isDefinedBy: prov:prov-o
+    label: "Person"
+    subClassOf: prov:Agent
+  prov:
+    category: "expanded"
+    component: "agents-responsibility"
+    definition: { value: "Person agents are people.", language: en }
+    dm: { value: "http://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-agent", datatype: xsd:anyURI }
+    n: { value: "http://www.w3.org/TR/2013/REC-prov-n-20130430/#expression-types", datatype: xsd:anyURI }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Plan
+  namespace: prov
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    comment: { value: "There exist no prescriptive requirement on the nature of plans, their representation, the actions or steps they consist of, or their intended goals. Since plans may evolve over time, it may become necessary to track their provenance, so plans themselves are entities. Representing the plan explicitly in the provenance can be useful for various tasks: for example, to validate the execution as represented in the provenance record, to manage expectation failures, or to provide explanations.", language: en }
+    isDefinedBy: prov:prov-o
+    label: "Plan"
+    subClassOf: prov:Entity
+  prov:
+    category:
+      - "expanded"
+      - "qualified"
+    component: "agents-responsibility"
+    definition: "A plan is an entity that represents a set of actions or steps intended by one or more agents to achieve some goals."
+    dm: { value: "http://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-Association", datatype: xsd:anyURI }
+    n: { value: "http://www.w3.org/TR/2013/REC-prov-n-20130430/#expression-Association", datatype: xsd:anyURI }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: PrimarySource
+  namespace: prov
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    comment: { value: "An instance of prov:PrimarySource provides additional descriptions about the binary prov:hadPrimarySource relation from some secondary prov:Entity to an earlier, primary prov:Entity. For example, :blog prov:hadPrimarySource :newsArticle; prov:qualifiedPrimarySource [ a prov:PrimarySource; prov:entity :newsArticle; :foo :bar ] .", language: en }
+    isDefinedBy: prov:prov-o
+    label: "PrimarySource"
+    subClassOf: prov:Derivation
+  prov:
+    category: "qualified"
+    component: "derivations"
+    definition: { value: "A primary source for a topic refers to something produced by some agent with direct experience and knowledge about the topic, at the time of the topic's study, without benefit from hindsight.\n\nBecause of the directness of primary sources, they 'speak for themselves' in ways that cannot be captured through the filter of secondary sources. As such, it is important for secondary sources to reference those primary sources from which they were derived, so that their reliability can be investigated.\n\nA primary source relation is a particular case of derivation of secondary materials from their primary sources. It is recognized that the determination of primary sources can be up to interpretation, and should be done according to conventions accepted within the application's domain.", language: en }
+    dm: { value: "http://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-primary-source", datatype: xsd:anyURI }
+    n: { value: "http://www.w3.org/TR/2013/REC-prov-n-20130430/#expression-original-source", datatype: xsd:anyURI }
+    unqualifiedForm: prov:hadPrimarySource
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Quotation
+  namespace: prov
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    comment: { value: "An instance of prov:Quotation provides additional descriptions about the binary prov:wasQuotedFrom relation from some taken prov:Entity from an earlier, larger prov:Entity. For example, :here_is_looking_at_you_kid prov:wasQuotedFrom :casablanca_script; prov:qualifiedQuotation [ a prov:Quotation; prov:entity :casablanca_script; :foo :bar ].", language: en }
+    isDefinedBy: prov:prov-o
+    label: "Quotation"
+    subClassOf: prov:Derivation
+  prov:
+    category: "qualified"
+    component: "derivations"
+    definition: { value: "A quotation is the repeat of (some or all of) an entity, such as text or image, by someone who may or may not be its original author. Quotation is a particular case of derivation.", language: en }
+    dm: { value: "http://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-quotation", datatype: xsd:anyURI }
+    n: { value: "http://www.w3.org/TR/2013/REC-prov-n-20130430/#expression-quotation", datatype: xsd:anyURI }
+    unqualifiedForm: prov:wasQuotedFrom
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Revision
+  namespace: prov
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    comment: { value: "An instance of prov:Revision provides additional descriptions about the binary prov:wasRevisionOf relation from some newer prov:Entity to an earlier prov:Entity. For example, :draft_2 prov:wasRevisionOf :draft_1; prov:qualifiedRevision [ a prov:Revision; prov:entity :draft_1; :foo :bar ].", language: en }
+    isDefinedBy: prov:prov-o
+    label: "Revision"
+    subClassOf: prov:Derivation
+  prov:
+    category: "qualified"
+    component: "derivations"
+    definition: { value: "A revision is a derivation for which the resulting entity is a revised version of some original. The implication here is that the resulting entity contains substantial content from the original. Revision is a particular case of derivation.", language: en }
+    dm: { value: "http://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-revision", datatype: xsd:anyURI }
+    n: { value: "http://www.w3.org/TR/2013/REC-prov-n-20130430/#expression-Revision", datatype: xsd:anyURI }
+    unqualifiedForm: prov:wasRevisionOf
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Role
+  namespace: prov
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    isDefinedBy: prov:prov-o
+    label: "Role"
+    seeAlso: prov:hadRole
+  prov:
+    category: "qualified"
+    component: "agents-responsibility"
+    definition: { value: "A role is the function of an entity or agent with respect to an activity, in the context of a usage, generation, invalidation, association, start, and end.", language: en }
+    dm: { value: "http://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-attribute-role", datatype: xsd:anyURI }
+    n: { value: "http://www.w3.org/TR/2013/REC-prov-n-20130430/#expression-attribute", datatype: xsd:anyURI }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: SoftwareAgent
+  namespace: prov
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    isDefinedBy:
+      - prov:prov-o
+      - prov:prov
+    label: "SoftwareAgent"
+    subClassOf:
+      - prov:Agent
+      - owl:Thing
+  prov:
+    category: "expanded"
+    component: "agents-responsibility"
+    definition: { value: "A software agent is running software.", language: en }
+    dm:
+      - { value: "http://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-agent", datatype: xsd:anyURI }
+      - { value: "http://www.w3.org/TR/2012/WD-prov-dm-20120703/prov-dm.html#term-agent", datatype: xsd:anyURI }
+    n:
+      - { value: "http://www.w3.org/TR/2013/REC-prov-n-20130430/#expression-types", datatype: xsd:anyURI }
+      - { value: "http://www.w3.org/TR/2012/WD-prov-dm-20120703/prov-n.html#expression-types", datatype: xsd:anyURI }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Start
+  namespace: prov
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    comment: { value: "An instance of prov:Start provides additional descriptions about the binary prov:wasStartedBy relation from some started prov:Activity to an prov:Entity that started it. For example, :foot_race prov:wasStartedBy :bang; prov:qualifiedStart [ a prov:Start; prov:entity :bang; :foo :bar; prov:atTime '2012-03-09T08:05:08-05:00'^^xsd:dateTime ] .", language: en }
+    isDefinedBy: prov:prov-o
+    label: "Start"
+    subClassOf:
+      - prov:EntityInfluence
+      - prov:InstantaneousEvent
+  prov:
+    category: "qualified"
+    component: "entities-activities"
+    constraints: { value: "http://www.w3.org/TR/2013/REC-prov-constraints-20130430/#prov-dm-constraints-fig", datatype: xsd:anyURI }
+    definition: { value: "Start is when an activity is deemed to have been started by an entity, known as trigger. The activity did not exist before its start. Any usage, generation, or invalidation involving an activity follows the activity's start. A start may refer to a trigger entity that set off the activity, or to an activity, known as starter, that generated the trigger.", language: en }
+    dm: { value: "http://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-Start", datatype: xsd:anyURI }
+    n: { value: "http://www.w3.org/TR/2013/REC-prov-n-20130430/#expression-Start", datatype: xsd:anyURI }
+    unqualifiedForm: prov:wasStartedBy
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Usage
+  namespace: prov
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    comment: { value: "An instance of prov:Usage provides additional descriptions about the binary prov:used relation from some prov:Activity to an prov:Entity that it used. For example, :keynote prov:used :podium; prov:qualifiedUsage [ a prov:Usage; prov:entity :podium; :foo :bar ].", language: en }
+    isDefinedBy: prov:prov-o
+    label: "Usage"
+    subClassOf:
+      - prov:EntityInfluence
+      - prov:InstantaneousEvent
+  prov:
+    category: "qualified"
+    component: "entities-activities"
+    constraints: { value: "http://www.w3.org/TR/2013/REC-prov-constraints-20130430/#prov-dm-constraints-fig", datatype: xsd:anyURI }
+    definition: { value: "Usage is the beginning of utilizing an entity by an activity. Before usage, the activity had not begun to utilize this entity and could not have been affected by the entity.", language: en }
+    dm: { value: "http://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-Usage", datatype: xsd:anyURI }
+    n: { value: "http://www.w3.org/TR/2013/REC-prov-n-20130430/#expression-Usage", datatype: xsd:anyURI }
+    unqualifiedForm: prov:used
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: actedOnBehalfOf
+  namespace: prov
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    comment: { value: "An object property to express the accountability of an agent towards another agent. The subordinate agent acted on behalf of the responsible agent in an actual activity. ", language: en }
+    domain: prov:Agent
+    isDefinedBy: prov:prov-o
+    label: "actedOnBehalfOf"
+    range: prov:Agent
+    subPropertyOf: prov:wasInfluencedBy
+  owl:
+    propertyChainAxiom: {"@list":["prov:qualifiedDelegation","prov:agent"]}
+  prov:
+    category: "starting-point"
+    component: "agents-responsibility"
+    inverse: "hadDelegate"
+    qualifiedForm:
+      - prov:Delegation
+      - prov:qualifiedDelegation
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: activity-2
+  namespace: prov
+  annotations:
+    rdf.chthonios.org/curie: prov:activity
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    domain: prov:ActivityInfluence
+    isDefinedBy: prov:prov-o
+    label: "activity"
+    range: prov:Activity
+    subPropertyOf: prov:influencer
+  prov:
+    category: "qualified"
+    editorialNote: { value: "This property behaves in spirit like rdf:object; it references the object of a prov:wasInfluencedBy triple.", language: en }
+    editorsDefinition: "The prov:activity property references an prov:Activity which influenced a resource. This property applies to an prov:ActivityInfluence, which is given by a subproperty of prov:qualifiedInfluence from the influenced prov:Entity, prov:Activity or prov:Agent."
+    inverse: "activityOfInfluence"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: agent-2
+  namespace: prov
+  annotations:
+    rdf.chthonios.org/curie: prov:agent
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    domain: prov:AgentInfluence
+    isDefinedBy: prov:prov-o
+    label: "agent"
+    range: prov:Agent
+    subPropertyOf: prov:influencer
+  prov:
+    category: "qualified"
+    editorialNote: { value: "This property behaves in spirit like rdf:object; it references the object of a prov:wasInfluencedBy triple.", language: en }
+    editorsDefinition: { value: "The prov:agent property references an prov:Agent which influenced a resource. This property applies to an prov:AgentInfluence, which is given by a subproperty of prov:qualifiedInfluence from the influenced prov:Entity, prov:Activity or prov:Agent.", language: en }
+    inverse: "agentOfInfluence"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: alternateOf
+  namespace: prov
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    domain: prov:Entity
+    isDefinedBy:
+      - prov:prov-o
+      - prov:prov-o-inverses
+    label: "alternateOf"
+    range: prov:Entity
+    seeAlso: prov:specializationOf
+  prov:
+    category: "expanded"
+    component: "alternate"
+    constraints: { value: "http://www.w3.org/TR/2013/REC-prov-constraints-20130430/#prov-dm-constraints-fig", datatype: xsd:anyURI }
+    definition: { value: "Two alternate entities present aspects of the same thing. These aspects may be the same or different, and the alternate entities may or may not overlap in time.", language: en }
+    dm: { value: "http://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-alternate", datatype: xsd:anyURI }
+    inverse: "alternateOf"
+    n: { value: "http://www.w3.org/TR/2013/REC-prov-n-20130430/#expression-alternate", datatype: xsd:anyURI }
+  owl:
+    inverseOf: prov:alternateOf
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: aq
+  namespace: prov
+spec:
+  rdf:
+    type: owl:AnnotationProperty
+  rdfs:
+    isDefinedBy:
+      - prov:prov-o
+      - prov:prov
+    subPropertyOf: rdfs:seeAlso
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: atLocation
+  namespace: prov
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    comment:
+      - { value: "The Location of any resource.", language: en }
+      - "This property has multiple RDFS domains to suit multiple OWL Profiles. See <a href=\"#owl-profile\">PROV-O OWL Profile</a>."
+    domain: {"rdf":{"type":"owl:Class"},"owl":{"unionOf":{"@list":["prov:Activity","prov:Agent","prov:Entity","prov:InstantaneousEvent"]}}}
+    isDefinedBy: prov:prov-o
+    label: "atLocation"
+    range: prov:Location
+  prov:
+    category: "expanded"
+    editorialNote:
+      - { value: "The naming of prov:atLocation parallels prov:atTime, and is not named prov:hadLocation to avoid conflicting with the convention that prov:had* properties are used on prov:Influence classes.", language: en }
+      - { value: "This property is not functional because the many values could be at a variety of granularies (In this building, in this room, in that chair).", language: en }
+    inverse: "locationOf"
+    sharesDefinitionWith: prov:Location
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: atTime
+  namespace: prov
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    comment: { value: "The time at which an InstantaneousEvent occurred, in the form of xsd:dateTime.", language: en }
+    domain: prov:InstantaneousEvent
+    isDefinedBy: prov:prov-o
+    label: "atTime"
+    range: xsd:dateTime
+  prov:
+    category: "qualified"
+    component: "entities-activities"
+    sharesDefinitionWith: prov:InstantaneousEvent
+    unqualifiedForm:
+      - prov:endedAtTime
+      - prov:generatedAtTime
+      - prov:invalidatedAtTime
+      - prov:startedAtTime
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: category
+  namespace: prov
+spec:
+  rdf:
+    type: owl:AnnotationProperty
+  rdfs:
+    comment: { value: "Classify prov-o terms into three categories, including 'starting-point', 'qualifed', and 'extended'. This classification is used by the prov-o html document to gently introduce prov-o terms to its users. ", language: en }
+    isDefinedBy:
+      - prov:prov-o
+      - prov:prov
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: component
+  namespace: prov
+spec:
+  rdf:
+    type: owl:AnnotationProperty
+  rdfs:
+    comment: { value: "Classify prov-o terms into six components according to prov-dm, including 'agents-responsibility', 'alternate', 'annotations', 'collections', 'derivations', and 'entities-activities'. This classification is used so that readers of prov-o specification can find its correspondence with the prov-dm specification.", language: en }
+    isDefinedBy:
+      - prov:prov-o
+      - prov:prov
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: constraints
+  namespace: prov
+spec:
+  rdf:
+    type: owl:AnnotationProperty
+  rdfs:
+    comment: { value: "A reference to the principal section of the PROV-CONSTRAINTS document that describes this concept.", language: en }
+    isDefinedBy:
+      - prov:prov-o
+      - prov:prov
+    subPropertyOf: rdfs:seeAlso
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: definition
+  namespace: prov
+spec:
+  rdf:
+    type: owl:AnnotationProperty
+  rdfs:
+    comment: { value: "A definition quoted from PROV-DM or PROV-CONSTRAINTS that describes the concept expressed with this OWL term.", language: en }
+    isDefinedBy:
+      - prov:prov-o
+      - prov:prov
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: dm
+  namespace: prov
+spec:
+  rdf:
+    type: owl:AnnotationProperty
+  rdfs:
+    comment: { value: "A reference to the principal section of the PROV-DM document that describes this concept.", language: en }
+    isDefinedBy:
+      - prov:prov-o
+      - prov:prov
+    subPropertyOf: rdfs:seeAlso
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: editorialNote
+  namespace: prov
+spec:
+  rdf:
+    type: owl:AnnotationProperty
+  rdfs:
+    comment: { value: "A note by the OWL development team about how this term expresses the PROV-DM concept, or how it should be used in context of semantic web or linked data.", language: en }
+    isDefinedBy:
+      - prov:prov-o
+      - prov:prov
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: editorsDefinition
+  namespace: prov
+spec:
+  rdf:
+    type: owl:AnnotationProperty
+  rdfs:
+    comment: { value: "When the prov-o term does not have a definition drawn from prov-dm, and the prov-o editor provides one.", language: en }
+    isDefinedBy:
+      - prov:prov-o
+      - prov:prov
+    subPropertyOf: prov:definition
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: endedAtTime
+  namespace: prov
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    comment: { value: "The time at which an activity ended. See also prov:startedAtTime.", language: en }
+    domain: prov:Activity
+    isDefinedBy: prov:prov-o
+    label: "endedAtTime"
+    range: xsd:dateTime
+  prov:
+    category: "starting-point"
+    component: "entities-activities"
+    editorialNote: { value: "It is the intent that the property chain holds: (prov:qualifiedEnd o prov:atTime) rdfs:subPropertyOf prov:endedAtTime.", language: en }
+    qualifiedForm:
+      - prov:End
+      - prov:atTime
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: entity-2
+  namespace: prov
+  annotations:
+    rdf.chthonios.org/curie: prov:entity
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    domain: prov:EntityInfluence
+    isDefinedBy: prov:prov-o
+    label: "entity"
+    range: prov:Entity
+    subPropertyOf: prov:influencer
+  prov:
+    category: "qualified"
+    editorialNote: { value: "This property behaves in spirit like rdf:object; it references the object of a prov:wasInfluencedBy triple.", language: en }
+    editorsDefinition: "The prov:entity property references an prov:Entity which influenced a resource. This property applies to an prov:EntityInfluence, which is given by a subproperty of prov:qualifiedInfluence from the influenced prov:Entity, prov:Activity or prov:Agent."
+    inverse: "entityOfInfluence"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: generated
+  namespace: prov
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    domain: prov:Activity
+    isDefinedBy:
+      - prov:prov-o
+      - prov:prov-o-inverses
+    label: "generated"
+    range: prov:Entity
+    subPropertyOf: prov:influenced
+  owl:
+    inverseOf: prov:wasGeneratedBy
+  prov:
+    category: "expanded"
+    component: "entities-activities"
+    editorialNote: { value: "prov:generated is one of few inverse property defined, to allow Activity-oriented assertions in addition to Entity-oriented assertions.", language: en }
+    inverse: "wasGeneratedBy"
+    sharesDefinitionWith: prov:Generation
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: generatedAtTime
+  namespace: prov
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    comment: { value: "The time at which an entity was completely created and is available for use.", language: en }
+    domain: prov:Entity
+    isDefinedBy: prov:prov-o
+    label: "generatedAtTime"
+    range: xsd:dateTime
+  prov:
+    category: "expanded"
+    component: "entities-activities"
+    editorialNote: { value: "It is the intent that the property chain holds: (prov:qualifiedGeneration o prov:atTime) rdfs:subPropertyOf prov:generatedAtTime.", language: en }
+    qualifiedForm:
+      - prov:Generation
+      - prov:atTime
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: hadActivity
+  namespace: prov
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    comment:
+      - { value: "The _optional_ Activity of an Influence, which used, generated, invalidated, or was the responsibility of some Entity. This property is _not_ used by ActivityInfluence (use prov:activity instead).", language: en }
+      - "This property has multiple RDFS domains to suit multiple OWL Profiles. See <a href=\"#owl-profile\">PROV-O OWL Profile</a>."
+    domain:
+      - prov:Influence
+      - {"rdf":{"type":"owl:Class"},"owl":{"unionOf":{"@list":["prov:Delegation","prov:Derivation","prov:End","prov:Start"]}}}
+    isDefinedBy: prov:prov-o
+    label: "hadActivity"
+    range: prov:Activity
+  prov:
+    category: "qualified"
+    component: "derivations"
+    editorialNote: { value: "The multiple rdfs:domain assertions are intended. One is simpler and works for OWL-RL, the union is more specific but is not recognized by OWL-RL.", language: en }
+    inverse: "wasActivityOfInfluence"
+    sharesDefinitionWith: prov:Activity
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: hadGeneration
+  namespace: prov
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    comment: { value: "The _optional_ Generation involved in an Entity's Derivation.", language: en }
+    domain: prov:Derivation
+    isDefinedBy: prov:prov-o
+    label: "hadGeneration"
+    range: prov:Generation
+  prov:
+    category: "qualified"
+    component: "derivations"
+    inverse: "generatedAsDerivation"
+    sharesDefinitionWith: prov:Generation
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: hadMember
+  namespace: prov
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    domain: prov:Collection
+    isDefinedBy: prov:prov-o
+    label: "hadMember"
+    range: prov:Entity
+    subPropertyOf: prov:wasInfluencedBy
+  prov:
+    category: "expanded"
+    component: "expanded"
+    inverse: "wasMemberOf"
+    sharesDefinitionWith: prov:Collection
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: hadPlan
+  namespace: prov
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    comment: { value: "The _optional_ Plan adopted by an Agent in Association with some Activity. Plan specifications are out of the scope of this specification.", language: en }
+    domain: prov:Association
+    isDefinedBy: prov:prov-o
+    label: "hadPlan"
+    range: prov:Plan
+  prov:
+    category: "qualified"
+    component: "agents-responsibility"
+    inverse: "wasPlanOf"
+    sharesDefinitionWith: prov:Plan
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: hadPrimarySource
+  namespace: prov
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    domain: prov:Entity
+    isDefinedBy: prov:prov-o
+    label: "hadPrimarySource"
+    range: prov:Entity
+    subPropertyOf: prov:wasDerivedFrom
+  owl:
+    propertyChainAxiom: {"@list":["prov:qualifiedPrimarySource","prov:entity"]}
+  prov:
+    category: "expanded"
+    component: "derivations"
+    inverse: "wasPrimarySourceOf"
+    qualifiedForm:
+      - prov:PrimarySource
+      - prov:qualifiedPrimarySource
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: hadRole
+  namespace: prov
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    comment:
+      - { value: "The _optional_ Role that an Entity assumed in the context of an Activity. For example, :baking prov:used :spoon; prov:qualified [ a prov:Usage; prov:entity :spoon; prov:hadRole roles:mixing_implement ].", language: en }
+      - "This property has multiple RDFS domains to suit multiple OWL Profiles. See <a href=\"#owl-profile\">PROV-O OWL Profile</a>."
+    domain:
+      - prov:Influence
+      - {"rdf":{"type":"owl:Class"},"owl":{"unionOf":{"@list":["prov:Association","prov:InstantaneousEvent"]}}}
+    isDefinedBy: prov:prov-o
+    label: "hadRole"
+    range: prov:Role
+  prov:
+    category: "qualified"
+    component: "agents-responsibility"
+    editorsDefinition: { value: "prov:hadRole references the Role (i.e. the function of an entity with respect to an activity), in the context of an instantaneous usage, generation, association, start, and end.", language: en }
+    inverse: "wasRoleIn"
+    sharesDefinitionWith: prov:Role
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: hadUsage
+  namespace: prov
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    comment: { value: "The _optional_ Usage involved in an Entity's Derivation.", language: en }
+    domain: prov:Derivation
+    isDefinedBy:
+      - prov:prov-o
+      - prov:prov
+    label: "hadUsage"
+    range: prov:Usage
+  prov:
+    category: "qualified"
+    component: "derivations"
+    inverse: "wasUsedInDerivation"
+    sharesDefinitionWith: prov:Usage
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: influenced
+  namespace: prov
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    isDefinedBy:
+      - prov:prov-o
+      - prov:prov-o-inverses
+    label: "influenced"
+  owl:
+    inverseOf: prov:wasInfluencedBy
+  prov:
+    category: "expanded"
+    component: "agents-responsibility"
+    inverse: "wasInfluencedBy"
+    sharesDefinitionWith: prov:Influence
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: influencer
+  namespace: prov
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    comment: { value: "Subproperties of prov:influencer are used to cite the object of an unqualified PROV-O triple whose predicate is a subproperty of prov:wasInfluencedBy (e.g. prov:used, prov:wasGeneratedBy). prov:influencer is used much like rdf:object is used.", language: en }
+    domain: prov:Influence
+    isDefinedBy: prov:prov-o
+    label: "influencer"
+    range: owl:Thing
+  prov:
+    category: "qualified"
+    dm: { value: "http://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-influence", datatype: xsd:anyURI }
+    editorialNote: { value: "This property and its subproperties are used in the same way as the rdf:object property, i.e. to reference the object of an unqualified prov:wasInfluencedBy or prov:influenced triple.", language: en }
+    editorsDefinition: { value: "This property is used as part of the qualified influence pattern. Subclasses of prov:Influence use these subproperties to reference the resource (Entity, Agent, or Activity) whose influence is being qualified.", language: en }
+    inverse: "hadInfluence"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: invalidated
+  namespace: prov
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    domain: prov:Activity
+    isDefinedBy:
+      - prov:prov-o
+      - prov:prov-o-inverses
+    label: "invalidated"
+    range: prov:Entity
+    subPropertyOf: prov:influenced
+  owl:
+    inverseOf: prov:wasInvalidatedBy
+  prov:
+    category: "expanded"
+    component: "entities-activities"
+    editorialNote: { value: "prov:invalidated is one of few inverse property defined, to allow Activity-oriented assertions in addition to Entity-oriented assertions.", language: en }
+    inverse: "wasInvalidatedBy"
+    sharesDefinitionWith: prov:Invalidation
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: invalidatedAtTime
+  namespace: prov
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    comment: { value: "The time at which an entity was invalidated (i.e., no longer usable).", language: en }
+    domain: prov:Entity
+    isDefinedBy: prov:prov-o
+    label: "invalidatedAtTime"
+    range: xsd:dateTime
+  prov:
+    category: "expanded"
+    component: "entities-activities"
+    editorialNote: { value: "It is the intent that the property chain holds: (prov:qualifiedInvalidation o prov:atTime) rdfs:subPropertyOf prov:invalidatedAtTime.", language: en }
+    qualifiedForm:
+      - prov:Invalidation
+      - prov:atTime
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: inverse
+  namespace: prov
+spec:
+  rdf:
+    type: owl:AnnotationProperty
+  rdfs:
+    comment: { value: "PROV-O does not define all property inverses. The directionalities defined in PROV-O should be given preference over those not defined. However, if users wish to name the inverse of a PROV-O property, the local name given by prov:inverse should be used.", language: en }
+    isDefinedBy:
+      - prov:prov-o
+      - prov:prov
+    seeAlso: "http://www.w3.org/TR/prov-o/#names-of-inverse-properties"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: n
+  namespace: prov
+spec:
+  rdf:
+    type: owl:AnnotationProperty
+  rdfs:
+    comment:
+      - { value: "A reference to the principal section of the PROV-DM document that describes this concept.", language: en }
+      - { value: "A reference to the principal section of the PROV-M document that describes this concept.", language: en }
+    isDefinedBy:
+      - prov:prov-o
+      - prov:prov
+    subPropertyOf: rdfs:seeAlso
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: order
+  namespace: prov
+spec:
+  rdf:
+    type: owl:AnnotationProperty
+  rdfs:
+    comment: { value: "The position that this OWL term should be listed within documentation. The scope of the documentation (e.g., among all terms, among terms within a prov:category, among properties applying to a particular class, etc.) is unspecified.", language: en }
+    isDefinedBy: prov:prov-o
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: qualifiedAssociation
+  namespace: prov
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    comment: { value: "If this Activity prov:wasAssociatedWith Agent :ag, then it can qualify the Association using prov:qualifiedAssociation [ a prov:Association;  prov:agent :ag; :foo :bar ].", language: en }
+    domain: prov:Activity
+    isDefinedBy: prov:prov-o
+    label: "qualifiedAssociation"
+    range: prov:Association
+    subPropertyOf: prov:qualifiedInfluence
+  prov:
+    category: "qualified"
+    component: "agents-responsibility"
+    inverse: "qualifiedAssociationOf"
+    sharesDefinitionWith: prov:Association
+    unqualifiedForm: prov:wasAssociatedWith
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: qualifiedAttribution
+  namespace: prov
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    comment: { value: "If this Entity prov:wasAttributedTo Agent :ag, then it can qualify how it was influenced using prov:qualifiedAttribution [ a prov:Attribution;  prov:agent :ag; :foo :bar ].", language: en }
+    domain: prov:Entity
+    isDefinedBy: prov:prov-o
+    label: "qualifiedAttribution"
+    range: prov:Attribution
+    subPropertyOf: prov:qualifiedInfluence
+  prov:
+    category: "qualified"
+    component: "agents-responsibility"
+    inverse: "qualifiedAttributionOf"
+    sharesDefinitionWith: prov:Attribution
+    unqualifiedForm: prov:wasAttributedTo
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: qualifiedCommunication
+  namespace: prov
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    comment: { value: "If this Activity prov:wasInformedBy Activity :a, then it can qualify how it was influenced using prov:qualifiedCommunication [ a prov:Communication;  prov:activity :a; :foo :bar ].", language: en }
+    domain: prov:Activity
+    isDefinedBy: prov:prov-o
+    label: "qualifiedCommunication"
+    range: prov:Communication
+    subPropertyOf: prov:qualifiedInfluence
+  prov:
+    category: "qualified"
+    component: "entities-activities"
+    inverse: "qualifiedCommunicationOf"
+    qualifiedForm: prov:Communication
+    sharesDefinitionWith: prov:Communication
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: qualifiedDelegation
+  namespace: prov
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    comment: { value: "If this Agent prov:actedOnBehalfOf Agent :ag, then it can qualify how with prov:qualifiedResponsibility [ a prov:Responsibility;  prov:agent :ag; :foo :bar ].", language: en }
+    domain: prov:Agent
+    isDefinedBy: prov:prov-o
+    label: "qualifiedDelegation"
+    range: prov:Delegation
+    subPropertyOf: prov:qualifiedInfluence
+  prov:
+    category: "qualified"
+    component: "agents-responsibility"
+    inverse: "qualifiedDelegationOf"
+    sharesDefinitionWith: prov:Delegation
+    unqualifiedForm: prov:actedOnBehalfOf
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: qualifiedDerivation
+  namespace: prov
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    comment: { value: "If this Entity prov:wasDerivedFrom Entity :e, then it can qualify how it was derived using prov:qualifiedDerivation [ a prov:Derivation;  prov:entity :e; :foo :bar ].", language: en }
+    domain: prov:Entity
+    isDefinedBy: prov:prov-o
+    label: "qualifiedDerivation"
+    range: prov:Derivation
+    subPropertyOf: prov:qualifiedInfluence
+  prov:
+    category: "qualified"
+    component: "derivations"
+    inverse: "qualifiedDerivationOf"
+    sharesDefinitionWith: prov:Derivation
+    unqualifiedForm: prov:wasDerivedFrom
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: qualifiedEnd
+  namespace: prov
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    comment: { value: "If this Activity prov:wasEndedBy Entity :e1, then it can qualify how it was ended using prov:qualifiedEnd [ a prov:End;  prov:entity :e1; :foo :bar ].", language: en }
+    domain: prov:Activity
+    isDefinedBy: prov:prov-o
+    label: "qualifiedEnd"
+    range: prov:End
+    subPropertyOf: prov:qualifiedInfluence
+  prov:
+    category: "qualified"
+    component: "entities-activities"
+    inverse: "qualifiedEndOf"
+    sharesDefinitionWith: prov:End
+    unqualifiedForm: prov:wasEndedBy
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: qualifiedForm
+  namespace: prov
+spec:
+  rdf:
+    type: owl:AnnotationProperty
+  rdfs:
+    comment: { value: "This annotation property links a subproperty of prov:wasInfluencedBy with the subclass of prov:Influence and the qualifying property that are used to qualify it. \n\nExample annotation:\n\n    prov:wasGeneratedBy prov:qualifiedForm prov:qualifiedGeneration, prov:Generation .\n\nThen this unqualified assertion:\n\n    :entity1 prov:wasGeneratedBy :activity1 .\n\ncan be qualified by adding:\n\n   :entity1 prov:qualifiedGeneration :entity1Gen .\n   :entity1Gen \n       a prov:Generation, prov:Influence;\n       prov:activity :activity1;\n       :customValue 1337 .\n\nNote how the value of the unqualified influence (prov:wasGeneratedBy :activity1) is mirrored as the value of the prov:activity (or prov:entity, or prov:agent) property on the influence class.", language: en }
+    isDefinedBy:
+      - prov:prov-o
+      - prov:prov
+    subPropertyOf: rdfs:seeAlso
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: qualifiedGeneration
+  namespace: prov
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    comment: { value: "If this Activity prov:generated Entity :e, then it can qualify how it performed the Generation using prov:qualifiedGeneration [ a prov:Generation;  prov:entity :e; :foo :bar ].", language: en }
+    domain: prov:Entity
+    isDefinedBy: prov:prov-o
+    label: "qualifiedGeneration"
+    range: prov:Generation
+    subPropertyOf: prov:qualifiedInfluence
+  prov:
+    category: "qualified"
+    component: "entities-activities"
+    inverse: "qualifiedGenerationOf"
+    sharesDefinitionWith: prov:Generation
+    unqualifiedForm: prov:wasGeneratedBy
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: qualifiedInfluence
+  namespace: prov
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    comment: { value: "Because prov:qualifiedInfluence is a broad relation, the more specific relations (qualifiedCommunication, qualifiedDelegation, qualifiedEnd, etc.) should be used when applicable.", language: en }
+    domain: {"rdf":{"type":"owl:Class"},"owl":{"unionOf":{"@list":["prov:Activity","prov:Agent","prov:Entity"]}}}
+    isDefinedBy: prov:prov-o
+    label: "qualifiedInfluence"
+    range: prov:Influence
+  prov:
+    category: "qualified"
+    component: "derivations"
+    inverse: "qualifiedInfluenceOf"
+    sharesDefinitionWith: prov:Influence
+    unqualifiedForm: prov:wasInfluencedBy
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: qualifiedInvalidation
+  namespace: prov
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    comment: { value: "If this Entity prov:wasInvalidatedBy Activity :a, then it can qualify how it was invalidated using prov:qualifiedInvalidation [ a prov:Invalidation;  prov:activity :a; :foo :bar ].", language: en }
+    domain: prov:Entity
+    isDefinedBy: prov:prov-o
+    label: "qualifiedInvalidation"
+    range: prov:Invalidation
+    subPropertyOf: prov:qualifiedInfluence
+  prov:
+    category: "qualified"
+    component: "entities-activities"
+    inverse: "qualifiedInvalidationOf"
+    sharesDefinitionWith: prov:Invalidation
+    unqualifiedForm: prov:wasInvalidatedBy
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: qualifiedPrimarySource
+  namespace: prov
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    comment: { value: "If this Entity prov:hadPrimarySource Entity :e, then it can qualify how using prov:qualifiedPrimarySource [ a prov:PrimarySource; prov:entity :e; :foo :bar ].", language: en }
+    domain: prov:Entity
+    isDefinedBy: prov:prov-o
+    label: "qualifiedPrimarySource"
+    range: prov:PrimarySource
+    subPropertyOf: prov:qualifiedInfluence
+  prov:
+    category: "qualified"
+    component: "derivations"
+    inverse: "qualifiedSourceOf"
+    sharesDefinitionWith: prov:PrimarySource
+    unqualifiedForm: prov:hadPrimarySource
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: qualifiedQuotation
+  namespace: prov
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    comment: { value: "If this Entity prov:wasQuotedFrom Entity :e, then it can qualify how using prov:qualifiedQuotation [ a prov:Quotation;  prov:entity :e; :foo :bar ].", language: en }
+    domain: prov:Entity
+    isDefinedBy: prov:prov-o
+    label: "qualifiedQuotation"
+    range: prov:Quotation
+    subPropertyOf: prov:qualifiedInfluence
+  prov:
+    category: "qualified"
+    component: "derivations"
+    inverse: "qualifiedQuotationOf"
+    sharesDefinitionWith: prov:Quotation
+    unqualifiedForm: prov:wasQuotedFrom
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: qualifiedRevision
+  namespace: prov
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    comment: { value: "If this Entity prov:wasRevisionOf Entity :e, then it can qualify how it was revised using prov:qualifiedRevision [ a prov:Revision;  prov:entity :e; :foo :bar ].", language: en }
+    domain: prov:Entity
+    isDefinedBy: prov:prov-o
+    label: "qualifiedRevision"
+    range: prov:Revision
+    subPropertyOf: prov:qualifiedInfluence
+  prov:
+    category: "qualified"
+    component: "derivations"
+    inverse: "revisedEntity"
+    sharesDefinitionWith: prov:Revision
+    unqualifiedForm: prov:wasRevisionOf
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: qualifiedStart
+  namespace: prov
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    comment: { value: "If this Activity prov:wasStartedBy Entity :e1, then it can qualify how it was started using prov:qualifiedStart [ a prov:Start;  prov:entity :e1; :foo :bar ].", language: en }
+    domain: prov:Activity
+    isDefinedBy: prov:prov-o
+    label: "qualifiedStart"
+    range: prov:Start
+    subPropertyOf: prov:qualifiedInfluence
+  prov:
+    category: "qualified"
+    component: "entities-activities"
+    inverse: "qualifiedStartOf"
+    sharesDefinitionWith: prov:Start
+    unqualifiedForm: prov:wasStartedBy
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: qualifiedUsage
+  namespace: prov
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    comment: { value: "If this Activity prov:used Entity :e, then it can qualify how it used it using prov:qualifiedUsage [ a prov:Usage; prov:entity :e; :foo :bar ].", language: en }
+    domain: prov:Activity
+    isDefinedBy: prov:prov-o
+    label: "qualifiedUsage"
+    range: prov:Usage
+    subPropertyOf: prov:qualifiedInfluence
+  prov:
+    category: "qualified"
+    component: "entities-activities"
+    inverse: "qualifiedUsingActivity"
+    sharesDefinitionWith: prov:Usage
+    unqualifiedForm: prov:used
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: sharesDefinitionWith
+  namespace: prov
+spec:
+  rdf:
+    type: owl:AnnotationProperty
+  rdfs:
+    isDefinedBy:
+      - prov:prov-o
+      - prov:prov
+    subPropertyOf: rdfs:seeAlso
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: specializationOf
+  namespace: prov
+spec:
+  rdf:
+    type:
+      - owl:AnnotationProperty
+      - owl:ObjectProperty
+  rdfs:
+    domain: prov:Entity
+    isDefinedBy:
+      - prov:prov-o
+      - prov:prov
+    label: "specializationOf"
+    range: prov:Entity
+    seeAlso: prov:alternateOf
+    subPropertyOf:
+      - prov:alternateOf
+      - owl:topObjectProperty
+  prov:
+    category: "expanded"
+    component: "alternate"
+    constraints:
+      - { value: "http://www.w3.org/TR/2013/REC-prov-constraints-20130430/#prov-dm-constraints-fig", datatype: xsd:anyURI }
+      - { value: "http://www.w3.org/TR/2012/WD-prov-dm-20120703/prov-constraints.html#prov-dm-constraints-fig", datatype: xsd:anyURI }
+    definition: { value: "An entity that is a specialization of another shares all aspects of the latter, and additionally presents more specific aspects of the same thing as the latter. In particular, the lifetime of the entity being specialized contains that of any specialization. Examples of aspects include a time period, an abstraction, and a context associated with the entity.", language: en }
+    dm:
+      - { value: "http://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-specialization", datatype: xsd:anyURI }
+      - { value: "http://www.w3.org/TR/2012/WD-prov-dm-20120703/prov-dm.html#term-specialization", datatype: xsd:anyURI }
+    inverse: "generalizationOf"
+    n:
+      - { value: "http://www.w3.org/TR/2013/REC-prov-n-20130430/#expression-specialization", datatype: xsd:anyURI }
+      - { value: "http://www.w3.org/TR/2012/WD-prov-dm-20120703/prov-n.html#expression-specialization", datatype: xsd:anyURI }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: startedAtTime
+  namespace: prov
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    comment: { value: "The time at which an activity started. See also prov:endedAtTime.", language: en }
+    domain: prov:Activity
+    isDefinedBy: prov:prov-o
+    label: "startedAtTime"
+    range: xsd:dateTime
+  prov:
+    category: "starting-point"
+    component: "entities-activities"
+    editorialNote: { value: "It is the intent that the property chain holds: (prov:qualifiedStart o prov:atTime) rdfs:subPropertyOf prov:startedAtTime.", language: en }
+    qualifiedForm:
+      - prov:Start
+      - prov:atTime
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: todo
+  namespace: prov
+spec:
+  rdf:
+    type: owl:AnnotationProperty
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: unqualifiedForm
+  namespace: prov
+spec:
+  rdf:
+    type: owl:AnnotationProperty
+  rdfs:
+    comment: { value: "Classes and properties used to qualify relationships are annotated with prov:unqualifiedForm to indicate the property used to assert an unqualified provenance relation.", language: en }
+    isDefinedBy:
+      - prov:prov-o
+      - prov:prov
+    subPropertyOf: rdfs:seeAlso
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: used
+  namespace: prov
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    comment: { value: "A prov:Entity that was used by this prov:Activity. For example, :baking prov:used :spoon, :egg, :oven .", language: en }
+    domain: prov:Activity
+    isDefinedBy: prov:prov-o
+    label: "used"
+    range: prov:Entity
+    subPropertyOf: prov:wasInfluencedBy
+  owl:
+    propertyChainAxiom: {"@list":["prov:qualifiedUsage","prov:entity"]}
+  prov:
+    category: "starting-point"
+    component: "entities-activities"
+    inverse: "wasUsedBy"
+    qualifiedForm:
+      - prov:Usage
+      - prov:qualifiedUsage
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: value
+  namespace: prov
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    domain: prov:Entity
+    isDefinedBy: prov:prov-o
+    label: "value"
+  prov:
+    category: "expanded"
+    component: "entities-activities"
+    definition: { value: "Provides a value that is a direct representation of an entity.", language: en }
+    dm: { value: "http://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-attribute-value", datatype: xsd:anyURI }
+    editorialNote:
+      - "The editor's definition comes from http://www.w3.org/TR/rdf-primer/#rdfvalue"
+      - { value: "This property serves the same purpose as rdf:value, but has been reintroduced to avoid some of the definitional ambiguity in the RDF specification (specifically, 'may be used in describing structured values').", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: wasAssociatedWith
+  namespace: prov
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    comment: { value: "An prov:Agent that had some (unspecified) responsibility for the occurrence of this prov:Activity.", language: en }
+    domain: prov:Activity
+    isDefinedBy: prov:prov-o
+    label: "wasAssociatedWith"
+    range: prov:Agent
+    subPropertyOf: prov:wasInfluencedBy
+  owl:
+    propertyChainAxiom: {"@list":["prov:qualifiedAssociation","prov:agent"]}
+  prov:
+    category: "starting-point"
+    component: "agents-responsibility"
+    inverse: "wasAssociateFor"
+    qualifiedForm:
+      - prov:Association
+      - prov:qualifiedAssociation
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: wasAttributedTo
+  namespace: prov
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    comment: { value: "Attribution is the ascribing of an entity to an agent.", language: en }
+    domain: prov:Entity
+    isDefinedBy: prov:prov-o
+    label: "wasAttributedTo"
+    range: prov:Agent
+    subPropertyOf: prov:wasInfluencedBy
+  owl:
+    propertyChainAxiom: {"@list":["prov:qualifiedAttribution","prov:agent"]}
+  prov:
+    category: "starting-point"
+    component: "agents-responsibility"
+    definition: { value: "Attribution is the ascribing of an entity to an agent.", language: en }
+    inverse: "contributed"
+    qualifiedForm:
+      - prov:Attribution
+      - prov:qualifiedAttribution
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: wasDerivedFrom
+  namespace: prov
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    comment: { value: "The more specific subproperties of prov:wasDerivedFrom (i.e., prov:wasQuotedFrom, prov:wasRevisionOf, prov:hadPrimarySource) should be used when applicable.", language: en }
+    domain: prov:Entity
+    isDefinedBy: prov:prov-o
+    label: "wasDerivedFrom"
+    range: prov:Entity
+    subPropertyOf: prov:wasInfluencedBy
+  owl:
+    propertyChainAxiom: {"@list":["prov:qualifiedDerivation","prov:entity"]}
+  prov:
+    category: "starting-point"
+    component: "derivations"
+    definition: { value: "A derivation is a transformation of an entity into another, an update of an entity resulting in a new one, or the construction of a new entity based on a pre-existing entity.", language: en }
+    inverse: "hadDerivation"
+    qualifiedForm:
+      - prov:Derivation
+      - prov:qualifiedDerivation
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: wasEndedBy
+  namespace: prov
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    comment: { value: "End is when an activity is deemed to have ended. An end may refer to an entity, known as trigger, that terminated the activity.", language: en }
+    domain: prov:Activity
+    isDefinedBy: prov:prov-o
+    label: "wasEndedBy"
+    range: prov:Entity
+    subPropertyOf: prov:wasInfluencedBy
+  owl:
+    propertyChainAxiom: {"@list":["prov:qualifiedEnd","prov:entity"]}
+  prov:
+    category: "expanded"
+    component: "entities-activities"
+    inverse: "ended"
+    qualifiedForm:
+      - prov:End
+      - prov:qualifiedEnd
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: wasGeneratedBy
+  namespace: prov
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    domain: prov:Entity
+    isDefinedBy:
+      - prov:prov-o
+      - prov:prov-o-inverses
+    label: "wasGeneratedBy"
+    range: prov:Activity
+    subPropertyOf: prov:wasInfluencedBy
+  owl:
+    propertyChainAxiom: {"@list":["prov:qualifiedGeneration","prov:activity"]}
+    inverseOf: prov:generated
+  prov:
+    category: "starting-point"
+    component: "entities-activities"
+    inverse: "generated"
+    qualifiedForm:
+      - prov:Generation
+      - prov:qualifiedGeneration
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: wasInfluencedBy
+  namespace: prov
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    comment:
+      - { value: "Because prov:wasInfluencedBy is a broad relation, its more specific subproperties (e.g. prov:wasInformedBy, prov:actedOnBehalfOf, prov:wasEndedBy, etc.) should be used when applicable.", language: en }
+      - "This property has multiple RDFS domains to suit multiple OWL Profiles. See <a href=\"#owl-profile\">PROV-O OWL Profile</a>."
+    domain: {"rdf":{"type":"owl:Class"},"owl":{"unionOf":{"@list":["prov:Activity","prov:Agent","prov:Entity"]}}}
+    isDefinedBy:
+      - prov:prov-o
+      - prov:prov-o-inverses
+    label: "wasInfluencedBy"
+    range: {"rdf":{"type":"owl:Class"},"owl":{"unionOf":{"@list":["prov:Activity","prov:Agent","prov:Entity"]}}}
+  prov:
+    category: "qualified"
+    component: "agents-responsibility"
+    editorialNote: { value: "The sub-properties of prov:wasInfluencedBy can be elaborated in more detail using the Qualification Pattern. For example, the binary relation :baking prov:used :spoon can be qualified by asserting :baking prov:qualifiedUsage [ a prov:Usage; prov:entity :spoon; prov:atLocation :kitchen ] .\n\nSubproperties of prov:wasInfluencedBy may also be asserted directly without being qualified.\n\nprov:wasInfluencedBy should not be used without also using one of its subproperties. \n", language: en }
+    inverse: "influenced"
+    qualifiedForm:
+      - prov:Influence
+      - prov:qualifiedInfluence
+    sharesDefinitionWith: prov:Influence
+  owl:
+    inverseOf: prov:influenced
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: wasInformedBy
+  namespace: prov
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    comment: { value: "An activity a2 is dependent on or informed by another activity a1, by way of some unspecified entity that is generated by a1 and used by a2.", language: en }
+    domain: prov:Activity
+    isDefinedBy: prov:prov-o
+    label: "wasInformedBy"
+    range: prov:Activity
+    subPropertyOf: prov:wasInfluencedBy
+  owl:
+    propertyChainAxiom: {"@list":["prov:qualifiedCommunication","prov:activity"]}
+  prov:
+    category: "starting-point"
+    component: "entities-activities"
+    inverse: "informed"
+    qualifiedForm:
+      - prov:Communication
+      - prov:qualifiedCommunication
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: wasInvalidatedBy
+  namespace: prov
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    domain: prov:Entity
+    isDefinedBy:
+      - prov:prov-o
+      - prov:prov-o-inverses
+    label: "wasInvalidatedBy"
+    range: prov:Activity
+    subPropertyOf: prov:wasInfluencedBy
+  owl:
+    propertyChainAxiom: {"@list":["prov:qualifiedInvalidation","prov:activity"]}
+    inverseOf: prov:invalidated
+  prov:
+    category: "expanded"
+    component: "entities-activities"
+    inverse: "invalidated"
+    qualifiedForm:
+      - prov:Invalidation
+      - prov:qualifiedInvalidation
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: wasQuotedFrom
+  namespace: prov
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    comment: { value: "An entity is derived from an original entity by copying, or 'quoting', some or all of it.", language: en }
+    domain: prov:Entity
+    isDefinedBy: prov:prov-o
+    label: "wasQuotedFrom"
+    range: prov:Entity
+    subPropertyOf: prov:wasDerivedFrom
+  owl:
+    propertyChainAxiom: {"@list":["prov:qualifiedQuotation","prov:entity"]}
+  prov:
+    category: "expanded"
+    component: "derivations"
+    inverse: "quotedAs"
+    qualifiedForm:
+      - prov:Quotation
+      - prov:qualifiedQuotation
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: wasRevisionOf
+  namespace: prov
+spec:
+  rdf:
+    type:
+      - owl:AnnotationProperty
+      - owl:ObjectProperty
+  rdfs:
+    comment: { value: "A revision is a derivation that revises an entity into a revised version.", language: en }
+    domain: prov:Entity
+    isDefinedBy: prov:prov-o
+    label: "wasRevisionOf"
+    range: prov:Entity
+    subPropertyOf: prov:wasDerivedFrom
+  owl:
+    propertyChainAxiom: {"@list":["prov:qualifiedRevision","prov:entity"]}
+  prov:
+    category: "expanded"
+    component: "derivations"
+    inverse: "hadRevision"
+    qualifiedForm:
+      - prov:Revision
+      - prov:qualifiedRevision
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: wasStartedBy
+  namespace: prov
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    comment: { value: "Start is when an activity is deemed to have started. A start may refer to an entity, known as trigger, that initiated the activity.", language: en }
+    domain: prov:Activity
+    isDefinedBy: prov:prov-o
+    label: "wasStartedBy"
+    range: prov:Entity
+    subPropertyOf: prov:wasInfluencedBy
+  owl:
+    propertyChainAxiom: {"@list":["prov:qualifiedStart","prov:entity"]}
+  prov:
+    category: "expanded"
+    component: "entities-activities"
+    inverse: "started"
+    qualifiedForm:
+      - prov:Start
+      - prov:qualifiedStart
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: prov-o
+  namespace: prov
+spec:
+  rdf:
+    type: owl:Ontology
+  rdfs:
+    comment: { value: "This document is published by the Provenance Working Group (http://www.w3.org/2011/prov/wiki/Main_Page). \n\nIf you wish to make comments regarding this document, please send them to public-prov-comments@w3.org (subscribe public-prov-comments-request@w3.org, archives http://lists.w3.org/Archives/Public/public-prov-comments/). All feedback is welcome.", language: en }
+    label: { value: "W3C PROVenance Interchange Ontology (PROV-O)", language: en }
+    seeAlso:
+      - "http://www.w3.org/TR/prov-o/"
+      - prov:prov
+  owl:
+    versionIRI: "http://www.w3.org/ns/prov-o-20130430"
+    versionInfo: { value: "Recommendation version 2013-04-30", language: en }
+  prov:
+    specializationOf: "http://www.w3.org/ns/prov-o"
+    wasRevisionOf: "http://www.w3.org/ns/prov-o-20120312"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: prov-o-inverses
+  namespace: prov
+spec:
+  rdf:
+    type: owl:Ontology
+  owl:
+    versionIRI: "http://www.w3.org/ns/prov-o-inverses-20130430"
+    imports: prov:prov-o
+  prov:
+    wasRevisionOf: "http://www.w3.org/ns/prov-o-inverses-20120312"
+    specializationOf: "http://www.w3.org/ns/prov-o-inverses"
+    wasDerivedFrom: "http://www.w3.org/ns/prov-o-20130430"
+  rdfs:
+    seeAlso: "http://www.w3.org/TR/prov-o/#names-of-inverse-properties"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: hadDelegate
+  namespace: prov
+spec:
+  rdfs:
+    label: "hadDelegate"
+    isDefinedBy: prov:prov-o-inverses
+  owl:
+    inverseOf: prov:actedOnBehalfOf
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: activityOfInfluence
+  namespace: prov
+spec:
+  rdfs:
+    label: "activityOfInfluence"
+    isDefinedBy: prov:prov-o-inverses
+  owl:
+    inverseOf: prov:activity
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: agentOfInfluence
+  namespace: prov
+spec:
+  rdfs:
+    label: "agentOfInfluence"
+    isDefinedBy: prov:prov-o-inverses
+  owl:
+    inverseOf: prov:agent
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: locationOf
+  namespace: prov
+spec:
+  rdfs:
+    label: "locationOf"
+    isDefinedBy: prov:prov-o-inverses
+  owl:
+    inverseOf: prov:atLocation
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: entityOfInfluence
+  namespace: prov
+spec:
+  rdfs:
+    label: "entityOfInfluence"
+    isDefinedBy: prov:prov-o-inverses
+  owl:
+    inverseOf: prov:entity
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: wasActivityOfInfluence
+  namespace: prov
+spec:
+  rdfs:
+    label: "wasActivityOfInfluence"
+    isDefinedBy: prov:prov-o-inverses
+  owl:
+    inverseOf: prov:hadActivity
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: generatedAsDerivation
+  namespace: prov
+spec:
+  rdfs:
+    label: "generatedAsDerivation"
+    isDefinedBy: prov:prov-o-inverses
+  owl:
+    inverseOf: prov:hadGeneration
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: wasMemberOf
+  namespace: prov
+spec:
+  rdfs:
+    label: "wasMemberOf"
+    isDefinedBy: prov:prov-o-inverses
+  owl:
+    inverseOf: prov:hadMember
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: wasPlanOf
+  namespace: prov
+spec:
+  rdfs:
+    label: "wasPlanOf"
+    isDefinedBy: prov:prov-o-inverses
+  owl:
+    inverseOf: prov:hadPlan
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: wasPrimarySourceOf
+  namespace: prov
+spec:
+  rdfs:
+    label: "wasPrimarySourceOf"
+    isDefinedBy: prov:prov-o-inverses
+  owl:
+    inverseOf: prov:hadPrimarySource
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: wasRoleIn
+  namespace: prov
+spec:
+  rdfs:
+    label: "wasRoleIn"
+    isDefinedBy: prov:prov-o-inverses
+  owl:
+    inverseOf: prov:hadRole
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: wasUsedInDerivation
+  namespace: prov
+spec:
+  rdfs:
+    label: "wasUsedInDerivation"
+    isDefinedBy: prov:prov-o-inverses
+  owl:
+    inverseOf: prov:hadUsage
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: hadInfluence
+  namespace: prov
+spec:
+  rdfs:
+    label: "hadInfluence"
+    isDefinedBy: prov:prov-o-inverses
+  owl:
+    inverseOf: prov:influencer
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: qualifiedAssociationOf
+  namespace: prov
+spec:
+  rdfs:
+    label: "qualifiedAssociationOf"
+    isDefinedBy: prov:prov-o-inverses
+  owl:
+    inverseOf: prov:qualifiedAssociation
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: qualifiedAttributionOf
+  namespace: prov
+spec:
+  rdfs:
+    label: "qualifiedAttributionOf"
+    isDefinedBy: prov:prov-o-inverses
+  owl:
+    inverseOf: prov:qualifiedAttribution
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: qualifiedCommunicationOf
+  namespace: prov
+spec:
+  rdfs:
+    label: "qualifiedCommunicationOf"
+    isDefinedBy: prov:prov-o-inverses
+  owl:
+    inverseOf: prov:qualifiedCommunication
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: qualifiedDelegationOf
+  namespace: prov
+spec:
+  rdfs:
+    label: "qualifiedDelegationOf"
+    isDefinedBy: prov:prov-o-inverses
+  owl:
+    inverseOf: prov:qualifiedDelegation
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: qualifiedDerivationOf
+  namespace: prov
+spec:
+  rdfs:
+    label: "qualifiedDerivationOf"
+    isDefinedBy: prov:prov-o-inverses
+  owl:
+    inverseOf: prov:qualifiedDerivation
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: qualifiedEndOf
+  namespace: prov
+spec:
+  rdfs:
+    label: "qualifiedEndOf"
+    isDefinedBy: prov:prov-o-inverses
+  owl:
+    inverseOf: prov:qualifiedEnd
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: qualifiedGenerationOf
+  namespace: prov
+spec:
+  rdfs:
+    label: "qualifiedGenerationOf"
+    isDefinedBy: prov:prov-o-inverses
+  owl:
+    inverseOf: prov:qualifiedGeneration
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: qualifiedInfluenceOf
+  namespace: prov
+spec:
+  rdfs:
+    label: "qualifiedInfluenceOf"
+    isDefinedBy: prov:prov-o-inverses
+  owl:
+    inverseOf: prov:qualifiedInfluence
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: qualifiedInvalidationOf
+  namespace: prov
+spec:
+  rdfs:
+    label: "qualifiedInvalidationOf"
+    isDefinedBy: prov:prov-o-inverses
+  owl:
+    inverseOf: prov:qualifiedInvalidation
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: qualifiedSourceOf
+  namespace: prov
+spec:
+  rdfs:
+    label: "qualifiedSourceOf"
+    isDefinedBy: prov:prov-o-inverses
+  owl:
+    inverseOf: prov:qualifiedPrimarySource
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: qualifiedQuotationOf
+  namespace: prov
+spec:
+  rdfs:
+    label: "qualifiedQuotationOf"
+    isDefinedBy: prov:prov-o-inverses
+  owl:
+    inverseOf: prov:qualifiedQuotation
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: revisedEntity
+  namespace: prov
+spec:
+  rdfs:
+    label: "revisedEntity"
+    isDefinedBy: prov:prov-o-inverses
+  owl:
+    inverseOf: prov:qualifiedRevision
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: qualifiedStartOf
+  namespace: prov
+spec:
+  rdfs:
+    label: "qualifiedStartOf"
+    isDefinedBy: prov:prov-o-inverses
+  owl:
+    inverseOf: prov:qualifiedStart
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: qualifiedUsingActivity
+  namespace: prov
+spec:
+  rdfs:
+    label: "qualifiedUsingActivity"
+    isDefinedBy: prov:prov-o-inverses
+  owl:
+    inverseOf: prov:qualifiedUsage
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: generalizationOf
+  namespace: prov
+spec:
+  rdfs:
+    label: "generalizationOf"
+    isDefinedBy: prov:prov-o-inverses
+  owl:
+    inverseOf: prov:specializationOf
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: wasUsedBy
+  namespace: prov
+spec:
+  rdfs:
+    label: "wasUsedBy"
+    isDefinedBy: prov:prov-o-inverses
+  owl:
+    inverseOf: prov:used
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: wasAssociateFor
+  namespace: prov
+spec:
+  rdfs:
+    label: "wasAssociateFor"
+    isDefinedBy: prov:prov-o-inverses
+  owl:
+    inverseOf: prov:wasAssociatedWith
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: contributed
+  namespace: prov
+spec:
+  rdfs:
+    label: "contributed"
+    isDefinedBy: prov:prov-o-inverses
+  owl:
+    inverseOf: prov:wasAttributedTo
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: hadDerivation
+  namespace: prov
+spec:
+  rdfs:
+    label: "hadDerivation"
+    isDefinedBy: prov:prov-o-inverses
+  owl:
+    inverseOf: prov:wasDerivedFrom
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: ended
+  namespace: prov
+spec:
+  rdfs:
+    label: "ended"
+    isDefinedBy: prov:prov-o-inverses
+  owl:
+    inverseOf: prov:wasEndedBy
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: informed
+  namespace: prov
+spec:
+  rdfs:
+    label: "informed"
+    isDefinedBy: prov:prov-o-inverses
+  owl:
+    inverseOf: prov:wasInformedBy
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: quotedAs
+  namespace: prov
+spec:
+  rdfs:
+    label: "quotedAs"
+    isDefinedBy: prov:prov-o-inverses
+  owl:
+    inverseOf: prov:wasQuotedFrom
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: hadRevision
+  namespace: prov
+spec:
+  rdfs:
+    label: "hadRevision"
+    isDefinedBy: prov:prov-o-inverses
+  owl:
+    inverseOf: prov:wasRevisionOf
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: started
+  namespace: prov
+spec:
+  rdfs:
+    label: "started"
+    isDefinedBy: prov:prov-o-inverses
+  owl:
+    inverseOf: prov:wasStartedBy
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: prov-aq
+  namespace: prov
+spec:
+  rdf:
+    type: owl:Ontology
+  rdfs:
+    comment:
+      - "0.2"
+      - { value: "This document is published by the Provenance Working Group (http://www.w3.org/2011/prov/wiki/Main_Page). \n\nIf you wish to make comments regarding this document, please send them to public-prov-comments@w3.org (subscribe public-prov-comments-request@w3.org, archives http://lists.w3.org/Archives/Public/public-prov-comments/). All feedback is welcome.", language: en }
+    label: { value: "PROV Access and Query Ontology", language: en }
+    seeAlso:
+      - prov:prov
+      - "http://www.w3.org/TR/prov-aq/"
+  owl:
+    versionIRI: "http://www.w3.org/TR/2013/NOTE-prov-aq-20130430/"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: ServiceDescription
+  namespace: prov
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    comment: "Type for a generic provenance query service. Mainly for use in RDF provenance query service descriptions, to facilitate discovery in linked data environments."
+    isDefinedBy: prov:prov
+    label: "ServiceDescription"
+    subClassOf: prov:SoftwareAgent
+  prov:
+    aq: { value: "http://www.w3.org/TR/2013/NOTE-prov-aq-20130430/#provenance-query-service-discovery", datatype: xsd:anyURI }
+    category: "access-and-query"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: DirectQueryService
+  namespace: prov
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    comment: "Type for a generic provenance query service. Mainly for use in RDF provenance query service descriptions, to facilitate discovery in linked data environments."
+    isDefinedBy: prov:prov
+    label: "ProvenanceService"
+    subClassOf: prov:SoftwareAgent
+  prov:
+    aq: { value: "http://www.w3.org/TR/2013/NOTE-prov-aq-20130430/#provenance-query-service-discovery", datatype: xsd:anyURI }
+    category: "access-and-query"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: has_anchor
+  namespace: prov
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    comment: { value: "Indicates anchor URI for a potentially dynamic resource instance.", language: en }
+    isDefinedBy: prov:prov
+    label: "has_anchor"
+  prov:
+    aq: { value: "http://www.w3.org/TR/2013/NOTE-prov-aq-20130430/#resource-represented-as-html", datatype: xsd:anyURI }
+    category: "access-and-query"
+    inverse: "anchorOf"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: has_provenance
+  namespace: prov
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    comment: { value: "Indicates a provenance-URI for a resource; the resource identified by this property presents a provenance record about its subject or anchor resource.", language: en }
+    isDefinedBy: prov:prov
+    label: "has_provenance"
+  prov:
+    aq: { value: "http://www.w3.org/TR/2013/NOTE-prov-aq-20130430/#resource-represented-as-html", datatype: xsd:anyURI }
+    category: "access-and-query"
+    inverse: "provenanceOf"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: has_query_service
+  namespace: prov
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    comment: { value: "Indicates a provenance query service that can access provenance related to its subject or anchor resource.", language: en }
+    isDefinedBy: prov:prov
+    label: "hasProvenanceService"
+  prov:
+    aq: { value: "http://www.w3.org/TR/2013/NOTE-prov-aq-20130430/", datatype: xsd:anyURI }
+    category: "access-and-query"
+    inverse: "provenanceQueryServiceOf"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: describesService
+  namespace: prov
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    comment: { value: "relates a generic provenance query service resource (type prov:ServiceDescription) to a specific query service description (e.g. a prov:DirectQueryService or a sd:Service).", language: en }
+    isDefinedBy: prov:prov
+    label: "describesService"
+  prov:
+    aq: { value: "http://www.w3.org/TR/2013/NOTE-prov-aq-20130430/rovenance-query-service-description", datatype: xsd:anyURI }
+    category: "access-and-query"
+    inverse: "serviceDescribedBy"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: provenanceUriTemplate
+  namespace: prov
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    comment: { value: "Relates a provenance service to a URI template string for constructing provenance-URIs.", language: en }
+    isDefinedBy: prov:prov
+    label: "provenanceUriTemplate"
+  prov:
+    aq: { value: "http://www.w3.org/TR/2013/NOTE-prov-aq-20130430/", datatype: xsd:anyURI }
+    category: "access-and-query"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: pingback
+  namespace: prov
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    comment: { value: "Relates a resource to a provenance pingback service that may receive additional provenance links about the resource.", language: en }
+    isDefinedBy: prov:prov
+    label: "provenance pingback"
+  prov:
+    aq: { value: "http://www.w3.org/TR/2013/NOTE-prov-aq-20130430/#provenance-pingback", datatype: xsd:anyURI }
+    category: "access-and-query"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: prov-dc
+  namespace: prov
+spec:
+  rdf:
+    type: owl:Ontology
+  rdfs:
+    label: { value: "Dublin Core extensions of the W3C PROVenance Interchange Ontology (PROV-O) ", language: en }
+    comment: { value: "This document is published by the Provenance Working Group (http://www.w3.org/2011/prov/wiki/Main_Page). \n\nIf you wish to make comments regarding this document, please send them to public-prov-comments@w3.org (subscribe public-prov-comments-request@w3.org, archives http://lists.w3.org/Archives/Public/public-prov-comments/). All feedback is welcome.", language: en }
+  owl:
+    imports: prov:prov-o
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Accept
+  namespace: prov
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    label: { value: "Accept", language: en }
+    subClassOf: prov:Activity
+  prov:
+    definition: { value: "Activity that identifies the acceptance of a resource (e.g., an article in a conference)", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Contribute
+  namespace: prov
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    label: { value: "Contribute\n", language: en }
+    subClassOf: prov:Activity
+  prov:
+    definition: { value: "Activity that identifies any contribution of an agent to a resource. ", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Contributor
+  namespace: prov
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    label: { value: "Contributor", language: en }
+    subClassOf: prov:Role
+  prov:
+    definition: { value: "Role with the function of having responsibility for making contributions to a resource. The Agent assigned to this role is associated with a Modify or Create Activities", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Copyright
+  namespace: prov
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    label: { value: "Copyright", language: en }
+    subClassOf: prov:Activity
+  prov:
+    definition: { value: "Activity that identifies the Copyrighting activity associated to a resource.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Create
+  namespace: prov
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    label: { value: "Create", language: en }
+    subClassOf: prov:Contribute
+  prov:
+    definition: { value: "Activity that identifies the creation of a resource", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Creator
+  namespace: prov
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    label: { value: "Creator", language: en }
+    subClassOf: prov:Contributor
+  prov:
+    definition: { value: "Role with the function of creating a resource. The Agent assigned to this role is associated with a Create Activity", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Modify
+  namespace: prov
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    label: { value: "Modify", language: en }
+    subClassOf: prov:Activity
+  prov:
+    definition: { value: "Activity that identifies the modification of a resource. ", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Publish
+  namespace: prov
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    label: { value: "Publish", language: en }
+    subClassOf: prov:Activity
+  prov:
+    definition: { value: "Activity that identifies the publication of a resource", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Publisher
+  namespace: prov
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    label: { value: "Publisher", language: en }
+    subClassOf: prov:Role
+  prov:
+    definition: { value: "Role with the function of publishing a resource. The Agent assigned to this role is associated with a Publish Activity", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Replace
+  namespace: prov
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    label: { value: "Replace", language: en }
+    subClassOf: prov:Activity
+  prov:
+    definition: { value: "Activity that identifies the replacement of a resource.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: RightsAssignment
+  namespace: prov
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    label: { value: "RightsAssignment", language: en }
+    subClassOf: prov:Activity
+  prov:
+    definition: { value: "Activity that identifies the rights assignment of a resource.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: RightsHolder
+  namespace: prov
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    label: { value: "RightsHolder", language: en }
+    subClassOf: prov:Role
+  prov:
+    definition: { value: "Role with the function of owning or managing rights over a resource. The Agent assigned to this role is associated with a RightsAssignment Activity", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Submit
+  namespace: prov
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    label: { value: "Submit", language: en }
+    subClassOf: prov:Activity
+  prov:
+    definition: { value: "Activity that identifies the issuance (e.g., publication) of a resource. ", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: prov-dictionary
+  namespace: prov
+spec:
+  rdf:
+    type: owl:Ontology
+  rdfs:
+    comment: { value: "This document is published by the Provenance Working Group (http://www.w3.org/2011/prov/wiki/Main_Page). \n\nIf you wish to make comments regarding this document, please send them to public-prov-comments@w3.org (subscribe public-prov-comments-request@w3.org, archives http://lists.w3.org/Archives/Public/public-prov-comments/). All feedback is welcome.", language: en }
+    label: { value: "W3C PROVenance Interchange Ontology (PROV-O) Dictionary Extension", language: en }
+    seeAlso:
+      - "http://www.w3.org/TR/prov-dictionary/"
+      - prov:prov
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Dictionary
+  namespace: prov
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    isDefinedBy: prov:prov
+    label: "Dictionary"
+    comment:
+      - "This concept allows for the provenance of the dictionary, but also of its constituents to be expressed. Such a notion of dictionary corresponds to a wide variety of concrete data structures, such as a maps or associative arrays."
+      - "A given dictionary forms a given structure for its members. A different structure (obtained either by insertion or removal of members) constitutes a different dictionary."
+  prov:
+    definition: "A dictionary is an entity that provides a structure to some constituents, which are themselves entities. These constituents are said to be member of the dictionary."
+    category: "collections"
+    component: "collections"
+    dm: { value: "http://www.w3.org/TR/2013/NOTE-prov-dictionary-20130430/#dictionary-conceptual-definition", datatype: xsd:anyURI }
+    n: { value: "http://www.w3.org/TR/2013/NOTE-prov-dictionary-20130430/#expression-dictionary", datatype: xsd:anyURI }
+    constraints: { value: "http://www.w3.org/TR/2013/NOTE-prov-dictionary-20130430/#dictionary-constraints", datatype: xsd:anyURI }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: EmptyDictionary
+  namespace: prov
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    isDefinedBy: prov:prov
+    label: "Empty Dictionary"
+    subClassOf:
+      - prov:EmptyCollection
+      - prov:Dictionary
+  prov:
+    definition: "An empty dictionary (i.e. has no members)."
+    category: "collections"
+    component: "collections"
+    dm: { value: "http://www.w3.org/TR/2013/NOTE-prov-dictionary-20130430/#dictionary-conceptual-definition", datatype: xsd:anyURI }
+    n: { value: "http://www.w3.org/TR/2013/NOTE-prov-dictionary-20130430/#expression-dictionary", datatype: xsd:anyURI }
+    constraints: { value: "http://www.w3.org/TR/2013/NOTE-prov-dictionary-20130430/#dictionary-constraints", datatype: xsd:anyURI }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: KeyEntityPair
+  namespace: prov
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    isDefinedBy: prov:prov
+    label: "Key-Entity Pair"
+    subClassOf:
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"prov:pairKey","cardinality":{"value":"1","datatype":"xsd:int"}}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"prov:pairEntity","cardinality":{"value":"1","datatype":"xsd:int"}}}
+  prov:
+    definition: "A key-entity pair. Part of a prov:Dictionary through prov:hadDictionaryMember. The key is any RDF Literal, the value is a prov:Entity."
+    category: "collections"
+    component: "collections"
+    dm: { value: "http://www.w3.org/TR/2013/NOTE-prov-dictionary-20130430/#term-dictionary-membership", datatype: xsd:anyURI }
+    n: { value: "http://www.w3.org/TR/2013/NOTE-prov-dictionary-20130430/#expression-dictionary-membership", datatype: xsd:anyURI }
+    constraints: { value: "http://www.w3.org/TR/2013/NOTE-prov-dictionary-20130430/#dictionary-constraints", datatype: xsd:anyURI }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Insertion
+  namespace: prov
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    isDefinedBy: prov:prov
+    label: "Insertion"
+    subClassOf:
+      - prov:Derivation
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"prov:dictionary","cardinality":{"value":"1","datatype":"xsd:int"}}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"prov:insertedKeyEntityPair","minCardinality":{"value":"1","datatype":"xsd:int"}}}
+  prov:
+    definition: "Insertion is a derivation that transforms a dictionary into another, by insertion of one or more key-entity pairs."
+    category: "collections"
+    component: "collections"
+    dm: { value: "http://www.w3.org/TR/2013/NOTE-prov-dictionary-20130430/#term-dictionary-insertion", datatype: xsd:anyURI }
+    n: { value: "http://www.w3.org/TR/2013/NOTE-prov-dictionary-20130430/#expression-dictionary-insertion", datatype: xsd:anyURI }
+    constraints: { value: "http://www.w3.org/TR/2013/NOTE-prov-dictionary-20130430/#dictionary-constraints", datatype: xsd:anyURI }
+    unqualifiedForm: prov:derivedByInsertionFrom
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Removal
+  namespace: prov
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    isDefinedBy: prov:prov
+    label: "Removal"
+    subClassOf:
+      - prov:Derivation
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"prov:dictionary","cardinality":{"value":"1","datatype":"xsd:int"}}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"prov:removedKey","minCardinality":{"value":"1","datatype":"xsd:int"}}}
+  prov:
+    definition: "Removal is a derivation that transforms a dictionary into another, by removing one or more key-entity pairs."
+    category: "collections"
+    component: "collections"
+    dm: { value: "http://www.w3.org/TR/2013/NOTE-prov-dictionary-20130430/#term-dictionary-removal", datatype: xsd:anyURI }
+    n: { value: "http://www.w3.org/TR/2013/NOTE-prov-dictionary-20130430/#expression-dictionary-removal", datatype: xsd:anyURI }
+    constraints: { value: "http://www.w3.org/TR/2013/NOTE-prov-dictionary-20130430/#dictionary-constraints", datatype: xsd:anyURI }
+    unqualifiedForm: prov:derivedByRemovalFrom
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: dictionary-2
+  namespace: prov
+  annotations:
+    rdf.chthonios.org/curie: prov:dictionary
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    isDefinedBy: prov:prov
+    label: "dictionary"
+    subPropertyOf: prov:entity
+    domain:
+      - prov:Insertion
+      - prov:Removal
+    range: prov:Dictionary
+  prov:
+    definition: "The property used by a prov:Insertion and prov:Removal to cite the prov:Dictionary that was prov:derivedByInsertionFrom or prov:derivedByRemovalFrom another dictionary."
+    category: "collections"
+    component: "collections"
+    dm:
+      - { value: "http://www.w3.org/TR/2013/NOTE-prov-dictionary-20130430/#term-dictionary-insertion", datatype: xsd:anyURI }
+      - { value: "http://www.w3.org/TR/2013/NOTE-prov-dictionary-20130430/#term-dictionary-removal", datatype: xsd:anyURI }
+    n:
+      - { value: "http://www.w3.org/TR/2013/NOTE-prov-dictionary-20130430/#expression-dictionary-insertion", datatype: xsd:anyURI }
+      - { value: "http://www.w3.org/TR/2013/NOTE-prov-dictionary-20130430/#expression-dictionary-removal", datatype: xsd:anyURI }
+    constraints: { value: "http://www.w3.org/TR/2013/NOTE-prov-dictionary-20130430/#dictionary-constraints", datatype: xsd:anyURI }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: derivedByInsertionFrom
+  namespace: prov
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    isDefinedBy: prov:prov
+    label: "derivedByInsertionFrom"
+    subPropertyOf: prov:wasDerivedFrom
+    domain: prov:Dictionary
+    range: prov:Dictionary
+  prov:
+    definition: "The dictionary was derived from the other by insertion. prov:qualifiedInsertion shows details of the insertion, in particular the inserted key-entity pairs."
+    category: "collections"
+    component: "collections"
+    dm: { value: "http://www.w3.org/TR/2013/NOTE-prov-dictionary-20130430/#term-dictionary-insertion", datatype: xsd:anyURI }
+    n: { value: "http://www.w3.org/TR/2013/NOTE-prov-dictionary-20130430/#expression-dictionary-insertion", datatype: xsd:anyURI }
+    constraints: { value: "http://www.w3.org/TR/2013/NOTE-prov-dictionary-20130430/#dictionary-constraints", datatype: xsd:anyURI }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: derivedByRemovalFrom
+  namespace: prov
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    isDefinedBy: prov:prov
+    label: "derivedByRemovalFrom"
+    subPropertyOf: prov:wasDerivedFrom
+    domain: prov:Dictionary
+    range: prov:Dictionary
+  prov:
+    definition: "The dictionary was derived from the other by removal. prov:qualifiedRemoval shows details of the removal, in particular the removed key-entity pairs."
+    category: "collections"
+    component: "collections"
+    dm: { value: "http://www.w3.org/TR/2013/NOTE-prov-dictionary-20130430/#term-dictionary-removal", datatype: xsd:anyURI }
+    n: { value: "http://www.w3.org/TR/2013/NOTE-prov-dictionary-20130430/#expression-dictionary-removal", datatype: xsd:anyURI }
+    constraints: { value: "http://www.w3.org/TR/2013/NOTE-prov-dictionary-20130430/#dictionary-constraints", datatype: xsd:anyURI }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: insertedKeyEntityPair
+  namespace: prov
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    isDefinedBy: prov:prov
+    label: "insertedKeyEntityPair"
+    domain: prov:Insertion
+    range: prov:KeyEntityPair
+  prov:
+    definition: "An object property to refer to the prov:KeyEntityPair inserted into a prov:Dictionary."
+    category: "collections"
+    component: "collections"
+    dm: { value: "http://www.w3.org/TR/2013/NOTE-prov-dictionary-20130430/#term-dictionary-insertion", datatype: xsd:anyURI }
+    n: { value: "http://www.w3.org/TR/2013/NOTE-prov-dictionary-20130430/#expression-dictionary-insertion", datatype: xsd:anyURI }
+    constraints: { value: "http://www.w3.org/TR/2013/NOTE-prov-dictionary-20130430/#dictionary-constraints", datatype: xsd:anyURI }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: hadDictionaryMember
+  namespace: prov
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    isDefinedBy: prov:prov
+    label: "hadDictionaryMember"
+    domain: prov:Dictionary
+    range: prov:KeyEntityPair
+  prov:
+    definition: "Describes the key-entity pair that was member of a prov:Dictionary. A dictionary can have multiple members."
+    category: "collections"
+    component: "collections"
+    dm: { value: "http://www.w3.org/TR/2013/NOTE-prov-dictionary-20130430/#term-dictionary-membership", datatype: xsd:anyURI }
+    n: { value: "http://www.w3.org/TR/2013/NOTE-prov-dictionary-20130430/#expression-dictionary-membership", datatype: xsd:anyURI }
+    constraints: { value: "http://www.w3.org/TR/2013/NOTE-prov-dictionary-20130430/#dictionary-constraints", datatype: xsd:anyURI }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: pairKey
+  namespace: prov
+spec:
+  rdf:
+    type:
+      - owl:DatatypeProperty
+      - owl:FunctionalProperty
+  rdfs:
+    isDefinedBy: prov:prov
+    label: "pairKey"
+    domain: prov:KeyEntityPair
+    range: rdfs:Literal
+  prov:
+    definition: "The key of a KeyEntityPair, which is an element of a prov:Dictionary."
+    category: "collections"
+    component: "collections"
+    dm: { value: "http://www.w3.org/TR/2013/NOTE-prov-dictionary-20130430/#term-dictionary-membership", datatype: xsd:anyURI }
+    n: { value: "http://www.w3.org/TR/2013/NOTE-prov-dictionary-20130430/#expression-dictionary-membership", datatype: xsd:anyURI }
+    constraints: { value: "http://www.w3.org/TR/2013/NOTE-prov-dictionary-20130430/#dictionary-constraints", datatype: xsd:anyURI }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: pairEntity
+  namespace: prov
+spec:
+  rdf:
+    type:
+      - owl:ObjectProperty
+      - owl:FunctionalProperty
+  rdfs:
+    isDefinedBy: prov:prov
+    label: "pairKey"
+    domain: prov:KeyEntityPair
+    range: prov:Entity
+  prov:
+    definition: "The value of a KeyEntityPair."
+    category: "collections"
+    component: "collections"
+    dm: { value: "http://www.w3.org/TR/2013/NOTE-prov-dictionary-20130430/#term-dictionary-membership", datatype: xsd:anyURI }
+    n: { value: "http://www.w3.org/TR/2013/NOTE-prov-dictionary-20130430/#expression-dictionary-membership", datatype: xsd:anyURI }
+    constraints: { value: "http://www.w3.org/TR/2013/NOTE-prov-dictionary-20130430/#dictionary-constraints", datatype: xsd:anyURI }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: qualifiedInsertion
+  namespace: prov
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    isDefinedBy: prov:prov
+    label: "qualifiedInsertion"
+    subPropertyOf: prov:qualifiedDerivation
+    domain: prov:Dictionary
+    range: prov:Insertion
+  prov:
+    definition: "The dictionary was derived from the other by insertion. prov:qualifiedInsertion shows details of the insertion, in particular the inserted key-entity pairs."
+    category: "collections"
+    component: "collections"
+    dm: { value: "http://www.w3.org/TR/2013/NOTE-prov-dictionary-20130430/#term-dictionary-insertion", datatype: xsd:anyURI }
+    n: { value: "http://www.w3.org/TR/2013/NOTE-prov-dictionary-20130430/#expression-dictionary-insertion", datatype: xsd:anyURI }
+    constraints: { value: "http://www.w3.org/TR/2013/NOTE-prov-dictionary-20130430/#dictionary-constraints", datatype: xsd:anyURI }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: qualifiedRemoval
+  namespace: prov
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    isDefinedBy: prov:prov
+    label: "qualifiedRemoval"
+    subPropertyOf: prov:qualifiedDerivation
+    domain: prov:Dictionary
+    range: prov:Removal
+  prov:
+    definition: "The dictionary was derived from the other by removal. prov:qualifiedRemoval shows details of the removal, in particular the removed keys."
+    category: "collections"
+    component: "collections"
+    dm: { value: "http://www.w3.org/TR/2013/NOTE-prov-dictionary-20130430/#term-dictionary-removal", datatype: xsd:anyURI }
+    n: { value: "http://www.w3.org/TR/2013/NOTE-prov-dictionary-20130430/#expression-dictionary-removal", datatype: xsd:anyURI }
+    constraints: { value: "http://www.w3.org/TR/2013/NOTE-prov-dictionary-20130430/#dictionary-constraints", datatype: xsd:anyURI }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: removedKey
+  namespace: prov
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    isDefinedBy: prov:prov
+    label: "removedKey"
+    domain: prov:Removal
+    range: rdfs:Literal
+  prov:
+    definition: "The key removed in a Removal."
+    category: "collections"
+    component: "collections"
+    dm: { value: "http://www.w3.org/TR/2013/NOTE-prov-dictionary-20130430/#term-dictionary-removal", datatype: xsd:anyURI }
+    n: { value: "http://www.w3.org/TR/2013/NOTE-prov-dictionary-20130430/#expression-dictionary-removal", datatype: xsd:anyURI }
+    constraints: { value: "http://www.w3.org/TR/2013/NOTE-prov-dictionary-20130430/#dictionary-constraints", datatype: xsd:anyURI }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: prov-links
+  namespace: prov
+spec:
+  rdf:
+    type: owl:Ontology
+  owl:
+    imports: prov:prov-o
+    versionIRI: "http://www.w3.org/ns/prov-links-20130430"
+    versionInfo: { value: "Working Group Note version 2013-04-30", language: en }
+  rdfs:
+    comment: { value: "This document is published by the Provenance Working Group (http://www.w3.org/2011/prov/wiki/Main_Page). If you wish to make comments regarding this document, please send them to public-prov-comments@w3.org (subscribe public-prov-comments-request@w3.org, archives http://lists.w3.org/Archives/Public/public-prov-comments/\n). All feedback is welcome.", language: en }
+    label: { value: "W3C PROV Linking Across Provenance Bundles Ontology (PROV-LINKS)", language: en }
+    seeAlso:
+      - "http://www.w3.org/TR/prov-links/"
+      - prov:prov
+  prov:
+    specializationOf: "http://www.w3.org/ns/prov-links"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: asInBundle
+  namespace: prov
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "asInBundle"
+    isDefinedBy: prov:prov-links
+    comment: { value: "prov:asInBundle is used to specify which bundle the general entity of a prov:mentionOf property is described.\n\nWhen :x prov:mentionOf :y and :y is described in Bundle :b, the triple :x prov:asInBundle :b is also asserted to cite the Bundle in which :y was described.", language: en }
+    domain: prov:Entity
+    range: prov:Bundle
+  prov:
+    inverse: "contextOf"
+    sharesDefinitionWith: prov:mentionOf
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: mentionOf
+  namespace: prov
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    isDefinedBy: prov:prov-links
+    label: "mentionOf"
+    comment: { value: "prov:mentionOf is used to specialize an entity as described in another bundle. It is to be used in conjuction with prov:asInBundle.\n\nprov:asInBundle is used to cite the Bundle in which the generalization was mentioned.", language: en }
+    domain: prov:Entity
+    range: prov:Entity
+    subPropertyOf: prov:specializationOf
+  prov:
+    inverse: "hadMention"

@@ -1,0 +1,19 @@
+meta {
+  name: BIBO: namespaces
+  type: http
+  seq: 141
+}
+
+post {
+  url: {{iac-base-url}}/apply
+  body: file
+  auth: none
+}
+
+headers {
+  Content-Type: application/yaml
+}
+
+body:file {
+  file: @file(../default/Namespace/index.yaml) @contentType(application/yaml)
+}

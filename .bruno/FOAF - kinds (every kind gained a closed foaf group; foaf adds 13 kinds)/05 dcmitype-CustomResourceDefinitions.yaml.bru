@@ -1,0 +1,23 @@
+meta {
+  name: 05 dcmitype/CustomResourceDefinitions.yaml
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{iac-base-url}}/apply
+  body: file
+  auth: none
+}
+
+headers {
+  Content-Type: application/yaml
+}
+
+body:file {
+  file: @file(../dcmitype/CustomResourceDefinitions.yaml) @contentType(application/yaml)
+}
+
+docs {
+  Part 5 of 9 of "FOAF: kinds (every kind gained a closed foaf group; foaf adds 13 kinds)".
+}

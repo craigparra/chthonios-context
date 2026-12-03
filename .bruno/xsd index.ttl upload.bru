@@ -1,0 +1,15 @@
+meta {
+  name: xsd index.ttl upload
+  type: http
+  seq: 48
+}
+
+post {
+  url: {{iac-base-url}}/documents/xsd
+  body: multipartForm
+  auth: none
+}
+
+body:multipart-form {
+  document: @file(../xsd/index.ttl) @contentType(text/turtle)
+}

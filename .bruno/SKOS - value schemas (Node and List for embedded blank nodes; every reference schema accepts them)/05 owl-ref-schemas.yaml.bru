@@ -1,0 +1,23 @@
+meta {
+  name: 05 owl/ref-schemas.yaml
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{iac-base-url}}/apply
+  body: file
+  auth: none
+}
+
+headers {
+  Content-Type: application/yaml
+}
+
+body:file {
+  file: @file(../owl/ref-schemas.yaml) @contentType(application/yaml)
+}
+
+docs {
+  Part 5 of 7 of "SKOS: value schemas (Node and List for embedded blank nodes; every reference schema accepts them)".
+}

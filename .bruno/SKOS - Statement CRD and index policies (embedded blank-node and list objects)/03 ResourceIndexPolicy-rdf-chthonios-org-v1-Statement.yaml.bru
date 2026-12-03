@@ -1,0 +1,23 @@
+meta {
+  name: 03 ResourceIndexPolicy/rdf-chthonios-org-v1-Statement.yaml
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{iac-base-url}}/apply
+  body: file
+  auth: none
+}
+
+headers {
+  Content-Type: application/yaml
+}
+
+body:file {
+  file: @file(../default/ResourceIndexPolicy/rdf-chthonios-org-v1-Statement.yaml) @contentType(application/yaml)
+}
+
+docs {
+  Part 3 of 3 of "SKOS: Statement CRD and index policies (embedded blank-node and list objects)".
+}

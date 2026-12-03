@@ -1,0 +1,132 @@
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX owl:     <http://www.w3.org/2002/07/owl#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX rfc:     <https://github.com/alt-code-ai/semantic-web/ont/rfc#>
+PREFIX skos:    <http://www.w3.org/2004/02/skos/core#>
+PREFIX vann:    <http://purl.org/vocab/vann/>
+
+<https://github.com/alt-code-ai/semantic-web/ont/rfc>
+    a owl:Ontology ;
+    dcterms:title "RFC document and process vocabulary" ;
+    dcterms:description "A small vocabulary for RFC resource kinds, publication streams, publication categories, Standards Track maturity, and series membership." ;
+    vann:preferredNamespacePrefix "rfc" ;
+    vann:preferredNamespaceUri "https://github.com/alt-code-ai/semantic-web/ont/rfc#" ;
+    owl:versionInfo "0.1-prototype" ;
+    dcterms:source <https://www.rfc-editor.org/info/rfc6410/>,
+                   <https://www.rfc-editor.org/info/rfc9920/> .
+
+# Resource kinds
+
+rfc:RfcDocument a owl:Class ;
+    rdfs:label "RFC document" ;
+    rdfs:comment "A document published in the RFC Series." .
+
+rfc:InternetDraft a owl:Class ;
+    rdfs:label "Internet-Draft" ;
+    rdfs:comment "A working document that may be revised, replaced, or expire before RFC publication." .
+
+rfc:Erratum a owl:Class ;
+    rdfs:label "RFC erratum" ;
+    rdfs:comment "A report about an error in a published RFC." .
+
+rfc:Series a owl:Class ;
+    rdfs:label "RFC series" ;
+    rdfs:comment "A numbered group of related RFC documents, such as the BCP series." .
+
+# Separate classification axes
+
+rfc:PublicationStream a owl:Class ;
+    rdfs:subClassOf skos:Concept ;
+    rdfs:label "RFC publication stream" .
+
+rfc:PublicationCategory a owl:Class ;
+    rdfs:subClassOf skos:Concept ;
+    rdfs:label "RFC publication category" ;
+    rdfs:comment "The document category assigned at publication; it is not the publication stream or Standards Track maturity." .
+
+rfc:StandardsMaturity a owl:Class ;
+    rdfs:subClassOf skos:Concept ;
+    rdfs:label "Standards Track maturity level" ;
+    rdfs:comment "A maturity level for a Standards Track specification. Omit this value for documents outside the Standards Track." .
+
+rfc:PublicationStreamScheme a skos:ConceptScheme ;
+    dcterms:title "RFC publication streams" ;
+    dcterms:source <https://www.rfc-editor.org/info/rfc9920/>,
+                   <https://www.rfc-editor.org/series/rfc/> .
+
+rfc:PublicationCategoryScheme a skos:ConceptScheme ;
+    dcterms:title "RFC publication categories" ;
+    dcterms:source <https://www.rfc-editor.org/series/rfc/> .
+
+rfc:StandardsMaturityScheme a skos:ConceptScheme ;
+    dcterms:title "Standards Track maturity levels" ;
+    dcterms:source <https://www.rfc-editor.org/info/rfc6410/> .
+
+# Properties
+
+rfc:publicationStream a owl:ObjectProperty ;
+    rdfs:label "publication stream" ;
+    rdfs:comment "The stream whose process produced or published the RFC." ;
+    rdfs:domain rfc:RfcDocument ; rdfs:range rfc:PublicationStream .
+
+rfc:publicationCategory a owl:ObjectProperty ;
+    rdfs:label "publication category" ;
+    rdfs:comment "The category assigned to the RFC at publication." ;
+    rdfs:domain rfc:RfcDocument ; rdfs:range rfc:PublicationCategory .
+
+rfc:standardsMaturity a owl:ObjectProperty ;
+    rdfs:label "Standards Track maturity" ;
+    rdfs:domain rfc:RfcDocument ; rdfs:range rfc:StandardsMaturity .
+
+rfc:seriesMembership a owl:ObjectProperty ;
+    rdfs:label "series membership" ;
+    rdfs:domain rfc:RfcDocument ; rdfs:range rfc:Series .
+
+rfc:updates a owl:ObjectProperty ;
+    rdfs:label "updates" ;
+    rdfs:comment "The RFC whose specification this RFC updates." ;
+    rdfs:domain rfc:RfcDocument ; rdfs:range rfc:RfcDocument .
+
+# Publication stream concepts
+
+rfc:IETFStream a rfc:PublicationStream ; skos:inScheme rfc:PublicationStreamScheme ;
+    skos:prefLabel "IETF"@en ; skos:notation "IETF" .
+rfc:IRTFStream a rfc:PublicationStream ; skos:inScheme rfc:PublicationStreamScheme ;
+    skos:prefLabel "IRTF"@en ; skos:notation "IRTF" .
+rfc:IABStream a rfc:PublicationStream ; skos:inScheme rfc:PublicationStreamScheme ;
+    skos:prefLabel "IAB"@en ; skos:notation "IAB" .
+rfc:IndependentStream a rfc:PublicationStream ; skos:inScheme rfc:PublicationStreamScheme ;
+    skos:prefLabel "Independent"@en ; skos:notation "independent" .
+rfc:EditorialStream a rfc:PublicationStream ; skos:inScheme rfc:PublicationStreamScheme ;
+    skos:prefLabel "Editorial"@en ; skos:notation "editorial" .
+rfc:LegacyStream a rfc:PublicationStream ; skos:inScheme rfc:PublicationStreamScheme ;
+    skos:prefLabel "Legacy"@en ; skos:notation "legacy" .
+
+# Publication category concepts
+
+rfc:StandardsTrack a rfc:PublicationCategory ; skos:inScheme rfc:PublicationCategoryScheme ;
+    skos:prefLabel "Standards Track"@en ; skos:notation "std" .
+rfc:BestCurrentPractice a rfc:PublicationCategory ; skos:inScheme rfc:PublicationCategoryScheme ;
+    skos:prefLabel "Best Current Practice"@en ; skos:notation "bcp" .
+rfc:Experimental a rfc:PublicationCategory ; skos:inScheme rfc:PublicationCategoryScheme ;
+    skos:prefLabel "Experimental"@en ; skos:notation "exp" .
+rfc:Informational a rfc:PublicationCategory ; skos:inScheme rfc:PublicationCategoryScheme ;
+    skos:prefLabel "Informational"@en ; skos:notation "info" .
+rfc:Historic a rfc:PublicationCategory ; skos:inScheme rfc:PublicationCategoryScheme ;
+    skos:prefLabel "Historic"@en ; skos:notation "historic" .
+
+# Standards Track maturity concepts; Draft Standard is retained as historical.
+
+rfc:ProposedStandard a rfc:StandardsMaturity ; skos:inScheme rfc:StandardsMaturityScheme ;
+    skos:prefLabel "Proposed Standard"@en ; skos:notation "proposed-standard" .
+rfc:InternetStandard a rfc:StandardsMaturity ; skos:inScheme rfc:StandardsMaturityScheme ;
+    skos:prefLabel "Internet Standard"@en ; skos:notation "internet-standard" .
+rfc:DraftStandard a rfc:StandardsMaturity ; skos:inScheme rfc:StandardsMaturityScheme ;
+    skos:prefLabel "Draft Standard"@en ; skos:notation "draft-standard" ;
+    skos:scopeNote "Historical maturity level retained for RFCs that have not been explicitly reclassified."@en .
+
+# RFC Series identifiers
+
+rfc:BCP14 a rfc:Series ;
+    dcterms:identifier "BCP 14" ;
+    dcterms:title "Best Current Practice 14" .

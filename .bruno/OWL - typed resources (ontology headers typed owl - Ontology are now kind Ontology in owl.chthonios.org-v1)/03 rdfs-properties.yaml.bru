@@ -1,0 +1,23 @@
+meta {
+  name: 03 rdfs/properties.yaml
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{iac-base-url}}/apply
+  body: file
+  auth: none
+}
+
+headers {
+  Content-Type: application/yaml
+}
+
+body:file {
+  file: @file(../rdfs/properties.yaml) @contentType(application/yaml)
+}
+
+docs {
+  Part 3 of 21 of "OWL: typed resources (ontology headers typed owl:Ontology are now kind Ontology in owl.chthonios.org/v1)".
+}

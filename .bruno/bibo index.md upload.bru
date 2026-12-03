@@ -1,0 +1,15 @@
+meta {
+  name: bibo index.md upload
+  type: http
+  seq: 146
+}
+
+post {
+  url: {{iac-base-url}}/documents/bibo
+  body: multipartForm
+  auth: none
+}
+
+body:multipart-form {
+  document: @file(../bibo/index.md) @contentType(text/markdown)
+}

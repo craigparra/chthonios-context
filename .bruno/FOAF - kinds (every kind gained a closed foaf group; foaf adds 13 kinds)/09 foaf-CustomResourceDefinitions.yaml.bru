@@ -1,0 +1,23 @@
+meta {
+  name: 09 foaf/CustomResourceDefinitions.yaml
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{iac-base-url}}/apply
+  body: file
+  auth: none
+}
+
+headers {
+  Content-Type: application/yaml
+}
+
+body:file {
+  file: @file(../foaf/CustomResourceDefinitions.yaml) @contentType(application/yaml)
+}
+
+docs {
+  Part 9 of 9 of "FOAF: kinds (every kind gained a closed foaf group; foaf adds 13 kinds)".
+}

@@ -1,0 +1,19 @@
+meta {
+  name: Dublin Core: Statement CRD (re-apply: object now takes {value, language|datatype})
+  type: http
+  seq: 28
+}
+
+post {
+  url: {{iac-base-url}}/apply
+  body: file
+  auth: none
+}
+
+headers {
+  Content-Type: application/yaml
+}
+
+body:file {
+  file: @file(../default/CustomResourceDefinitions/Statement.yaml) @contentType(application/yaml)
+}

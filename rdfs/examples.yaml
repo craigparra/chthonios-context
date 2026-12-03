@@ -1,0 +1,84 @@
+---
+# rdfs:Class itself, as an instance of the Class kind (rdfs.chthonios.org/v1) (compare the Resource entry in resources.yaml).
+apiVersion: rdfs.chthonios.org/v1
+kind: Class
+metadata:
+  name: Class
+  namespace: rdfs
+spec:
+  rdfs:
+    isDefinedBy: rdfs:rdf-schema
+    label: "Class"
+    comment: "The class of classes."
+    subClassOf: rdfs:Resource
+---
+# rdfs:Datatype, using the checked reference form for subClassOf and a language-tagged label.
+apiVersion: rdfs.chthonios.org/v1
+kind: Class
+metadata:
+  name: Datatype
+  namespace: rdfs
+spec:
+  rdfs:
+    isDefinedBy:
+      namespace: rdfs
+      apiVersion: rdfs.chthonios.org/v1
+      kind: Resource
+      name: rdf-schema
+    label:
+      - "Datatype"
+      - value: "Type de données"
+        language: fr
+    comment: "The class of RDF datatypes."
+    subClassOf:
+      namespace: rdfs
+      apiVersion: rdfs.chthonios.org/v1
+      kind: Class
+      name: Class
+---
+# The ontology resource: a Resource (rdfs.chthonios.org/v1) with an extra rdf:type and a dcterms group (open world).
+apiVersion: rdfs.chthonios.org/v1
+kind: Resource
+metadata:
+  name: rdf-schema
+  namespace: rdfs
+spec:
+  rdf:
+    type: owl:Ontology
+  dcterms:
+    title: "The RDF Schema vocabulary (RDFS)"
+---
+# rdf:_1 as used in an rdf:Seq. Named seq_1 because chthonios names can't start with "_";
+# the RDF name is kept in rdfs:label (see "Deviation: container membership property names" in index.md).
+apiVersion: rdfs.chthonios.org/v1
+kind: ContainerMembershipProperty
+metadata:
+  name: seq_1
+  namespace: rdf
+spec:
+  rdfs:
+    label: "_1"
+    comment: "The first member of an rdf:Seq (rdf:_1)."
+    subPropertyOf:
+      namespace: rdfs
+      apiVersion: rdf.chthonios.org/v1
+      kind: Property
+      name: member
+    domain: rdf:Seq
+---
+# rdf:_1 as used in an rdf:Alt, where the first member is the default choice.
+apiVersion: rdfs.chthonios.org/v1
+kind: ContainerMembershipProperty
+metadata:
+  name: alt_1
+  namespace: rdf
+spec:
+  rdfs:
+    label: "_1"
+    comment: "The first (default) member of an rdf:Alt (rdf:_1)."
+    subPropertyOf:
+      namespace: rdfs
+      apiVersion: rdf.chthonios.org/v1
+      kind: Property
+      name: member
+    domain: rdf:Alt

@@ -1,0 +1,23 @@
+meta {
+  name: 12 dcterms/instances.yaml
+  type: http
+  seq: 12
+}
+
+post {
+  url: {{iac-base-url}}/apply
+  body: file
+  auth: none
+}
+
+headers {
+  Content-Type: application/yaml
+}
+
+body:file {
+  file: @file(../dcterms/instances.yaml) @contentType(application/yaml)
+}
+
+docs {
+  Part 12 of 21 of "OWL: typed resources (ontology headers typed owl:Ontology are now kind Ontology in owl.chthonios.org/v1)".
+}

@@ -1,0 +1,1160 @@
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: owl
+  namespace: owl
+spec:
+  rdf:
+    type: owl:Ontology
+  dc:
+    title: "The OWL 2 Schema vocabulary (OWL 2)"
+  rdfs:
+    comment: "\n  This ontology partially describes the built-in classes and\n  properties that together form the basis of the RDF/XML syntax of OWL 2.\n  The content of this ontology is based on Tables 6.1 and 6.2\n  in Section 6.4 of the OWL 2 RDF-Based Semantics specification,\n  available at http://www.w3.org/TR/owl2-rdf-based-semantics/.\n  Please note that those tables do not include the different annotations\n  (labels, comments and rdfs:isDefinedBy links) used in this file.\n  Also note that the descriptions provided in this ontology do not\n  provide a complete and correct formal description of either the syntax\n  or the semantics of the introduced terms (please see the OWL 2\n  recommendations for the complete and normative specifications).\n  Furthermore, the information provided by this ontology may be\n  misleading if not used with care. This ontology SHOULD NOT be imported\n  into OWL ontologies. Importing this file into an OWL 2 DL ontology\n  will cause it to become an OWL 2 Full ontology and may have other,\n  unexpected, consequences.\n   "
+    isDefinedBy:
+      - "http://www.w3.org/TR/owl2-mapping-to-rdf/"
+      - "http://www.w3.org/TR/owl2-rdf-based-semantics/"
+      - "http://www.w3.org/TR/owl2-syntax/"
+    seeAlso:
+      - "http://www.w3.org/TR/owl2-rdf-based-semantics/#table-axiomatic-classes"
+      - "http://www.w3.org/TR/owl2-rdf-based-semantics/#table-axiomatic-properties"
+  owl:
+    imports: rdfs:rdf-schema
+    versionIRI: owl:owl
+    versionInfo: "$Date: 2009/11/15 10:54:12 $"
+  grddl:
+    namespaceTransformation: "http://dev.w3.org/cvsweb/2009/owl-grddl/owx2rdf.xsl"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: AllDifferent
+  namespace: owl
+spec:
+  rdf:
+    type: rdfs:Class
+  rdfs:
+    label: "AllDifferent"
+    comment: "The class of collections of pairwise different individuals."
+    isDefinedBy: owl:owl
+    subClassOf: rdfs:Resource
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: AllDisjointClasses
+  namespace: owl
+spec:
+  rdf:
+    type: rdfs:Class
+  rdfs:
+    label: "AllDisjointClasses"
+    comment: "The class of collections of pairwise disjoint classes."
+    isDefinedBy: owl:owl
+    subClassOf: rdfs:Resource
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: AllDisjointProperties
+  namespace: owl
+spec:
+  rdf:
+    type: rdfs:Class
+  rdfs:
+    label: "AllDisjointProperties"
+    comment: "The class of collections of pairwise disjoint properties."
+    isDefinedBy: owl:owl
+    subClassOf: rdfs:Resource
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Annotation
+  namespace: owl
+spec:
+  rdf:
+    type: rdfs:Class
+  rdfs:
+    label: "Annotation"
+    comment: "The class of annotated annotations for which the RDF serialization consists of an annotated subject, predicate and object."
+    isDefinedBy: owl:owl
+    subClassOf: rdfs:Resource
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: AnnotationProperty
+  namespace: owl
+spec:
+  rdf:
+    type: rdfs:Class
+  rdfs:
+    label: "AnnotationProperty"
+    comment: "The class of annotation properties."
+    isDefinedBy: owl:owl
+    subClassOf: rdf:Property
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: AsymmetricProperty
+  namespace: owl
+spec:
+  rdf:
+    type: rdfs:Class
+  rdfs:
+    label: "AsymmetricProperty"
+    comment: "The class of asymmetric properties."
+    isDefinedBy: owl:owl
+    subClassOf: owl:ObjectProperty
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Axiom
+  namespace: owl
+spec:
+  rdf:
+    type: rdfs:Class
+  rdfs:
+    label: "Axiom"
+    comment: "The class of annotated axioms for which the RDF serialization consists of an annotated subject, predicate and object."
+    isDefinedBy: owl:owl
+    subClassOf: rdfs:Resource
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Class
+  namespace: owl
+spec:
+  rdf:
+    type: rdfs:Class
+  rdfs:
+    label: "Class"
+    comment: "The class of OWL classes."
+    isDefinedBy: owl:owl
+    subClassOf: rdfs:Class
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: DataRange
+  namespace: owl
+spec:
+  rdf:
+    type: rdfs:Class
+  rdfs:
+    label: "DataRange"
+    comment: "The class of OWL data ranges, which are special kinds of datatypes. Note: The use of the IRI owl:DataRange has been deprecated as of OWL 2. The IRI rdfs:Datatype SHOULD be used instead."
+    isDefinedBy: owl:owl
+    subClassOf: rdfs:Datatype
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: DatatypeProperty
+  namespace: owl
+spec:
+  rdf:
+    type: rdfs:Class
+  rdfs:
+    label: "DatatypeProperty"
+    comment: "The class of data properties."
+    isDefinedBy: owl:owl
+    subClassOf: rdf:Property
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: DeprecatedClass
+  namespace: owl
+spec:
+  rdf:
+    type: rdfs:Class
+  rdfs:
+    label: "DeprecatedClass"
+    comment: "The class of deprecated classes."
+    isDefinedBy: owl:owl
+    subClassOf: rdfs:Class
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: DeprecatedProperty
+  namespace: owl
+spec:
+  rdf:
+    type: rdfs:Class
+  rdfs:
+    label: "DeprecatedProperty"
+    comment: "The class of deprecated properties."
+    isDefinedBy: owl:owl
+    subClassOf: rdf:Property
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: FunctionalProperty
+  namespace: owl
+spec:
+  rdf:
+    type: rdfs:Class
+  rdfs:
+    label: "FunctionalProperty"
+    comment: "The class of functional properties."
+    isDefinedBy: owl:owl
+    subClassOf: rdf:Property
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: InverseFunctionalProperty
+  namespace: owl
+spec:
+  rdf:
+    type: rdfs:Class
+  rdfs:
+    label: "InverseFunctionalProperty"
+    comment: "The class of inverse-functional properties."
+    isDefinedBy: owl:owl
+    subClassOf: owl:ObjectProperty
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: IrreflexiveProperty
+  namespace: owl
+spec:
+  rdf:
+    type: rdfs:Class
+  rdfs:
+    label: "IrreflexiveProperty"
+    comment: "The class of irreflexive properties."
+    isDefinedBy: owl:owl
+    subClassOf: owl:ObjectProperty
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: NamedIndividual
+  namespace: owl
+spec:
+  rdf:
+    type: rdfs:Class
+  rdfs:
+    label: "NamedIndividual"
+    comment: "The class of named individuals."
+    isDefinedBy: owl:owl
+    subClassOf: owl:Thing
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: NegativePropertyAssertion
+  namespace: owl
+spec:
+  rdf:
+    type: rdfs:Class
+  rdfs:
+    label: "NegativePropertyAssertion"
+    comment: "The class of negative property assertions."
+    isDefinedBy: owl:owl
+    subClassOf: rdfs:Resource
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Nothing
+  namespace: owl
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    label: "Nothing"
+    comment: "This is the empty class."
+    isDefinedBy: owl:owl
+    subClassOf: owl:Thing
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: ObjectProperty
+  namespace: owl
+spec:
+  rdf:
+    type: rdfs:Class
+  rdfs:
+    label: "ObjectProperty"
+    comment: "The class of object properties."
+    isDefinedBy: owl:owl
+    subClassOf: rdf:Property
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Ontology
+  namespace: owl
+spec:
+  rdf:
+    type: rdfs:Class
+  rdfs:
+    label: "Ontology"
+    comment: "The class of ontologies."
+    isDefinedBy: owl:owl
+    subClassOf: rdfs:Resource
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: OntologyProperty
+  namespace: owl
+spec:
+  rdf:
+    type: rdfs:Class
+  rdfs:
+    label: "OntologyProperty"
+    comment: "The class of ontology properties."
+    isDefinedBy: owl:owl
+    subClassOf: rdf:Property
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: ReflexiveProperty
+  namespace: owl
+spec:
+  rdf:
+    type: rdfs:Class
+  rdfs:
+    label: "ReflexiveProperty"
+    comment: "The class of reflexive properties."
+    isDefinedBy: owl:owl
+    subClassOf: owl:ObjectProperty
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Restriction
+  namespace: owl
+spec:
+  rdf:
+    type: rdfs:Class
+  rdfs:
+    label: "Restriction"
+    comment: "The class of property restrictions."
+    isDefinedBy: owl:owl
+    subClassOf: owl:Class
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: SymmetricProperty
+  namespace: owl
+spec:
+  rdf:
+    type: rdfs:Class
+  rdfs:
+    label: "SymmetricProperty"
+    comment: "The class of symmetric properties."
+    isDefinedBy: owl:owl
+    subClassOf: owl:ObjectProperty
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: TransitiveProperty
+  namespace: owl
+spec:
+  rdf:
+    type: rdfs:Class
+  rdfs:
+    label: "TransitiveProperty"
+    comment: "The class of transitive properties."
+    isDefinedBy: owl:owl
+    subClassOf: owl:ObjectProperty
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Thing
+  namespace: owl
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    label: "Thing"
+    comment: "The class of OWL individuals."
+    isDefinedBy: owl:owl
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: allValuesFrom
+  namespace: owl
+spec:
+  rdf:
+    type: rdf:Property
+  rdfs:
+    label: "allValuesFrom"
+    comment: "The property that determines the class that a universal property restriction refers to."
+    domain: owl:Restriction
+    isDefinedBy: owl:owl
+    range: rdfs:Class
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: annotatedProperty
+  namespace: owl
+spec:
+  rdf:
+    type: rdf:Property
+  rdfs:
+    label: "annotatedProperty"
+    comment: "The property that determines the predicate of an annotated axiom or annotated annotation."
+    domain: rdfs:Resource
+    isDefinedBy: owl:owl
+    range: rdfs:Resource
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: annotatedSource
+  namespace: owl
+spec:
+  rdf:
+    type: rdf:Property
+  rdfs:
+    label: "annotatedSource"
+    comment: "The property that determines the subject of an annotated axiom or annotated annotation."
+    domain: rdfs:Resource
+    isDefinedBy: owl:owl
+    range: rdfs:Resource
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: annotatedTarget
+  namespace: owl
+spec:
+  rdf:
+    type: rdf:Property
+  rdfs:
+    label: "annotatedTarget"
+    comment: "The property that determines the object of an annotated axiom or annotated annotation."
+    domain: rdfs:Resource
+    isDefinedBy: owl:owl
+    range: rdfs:Resource
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: assertionProperty
+  namespace: owl
+spec:
+  rdf:
+    type: rdf:Property
+  rdfs:
+    label: "assertionProperty"
+    comment: "The property that determines the predicate of a negative property assertion."
+    domain: owl:NegativePropertyAssertion
+    isDefinedBy: owl:owl
+    range: rdf:Property
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: backwardCompatibleWith
+  namespace: owl
+spec:
+  rdf:
+    type:
+      - owl:AnnotationProperty
+      - owl:OntologyProperty
+  rdfs:
+    label: "backwardCompatibleWith"
+    comment: "The annotation property that indicates that a given ontology is backward compatible with another ontology."
+    domain: owl:Ontology
+    isDefinedBy: owl:owl
+    range: owl:Ontology
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: bottomDataProperty
+  namespace: owl
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "bottomDataProperty"
+    comment: "The data property that does not relate any individual to any data value."
+    domain: owl:Thing
+    isDefinedBy: owl:owl
+    range: rdfs:Literal
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: bottomObjectProperty
+  namespace: owl
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "bottomObjectProperty"
+    comment: "The object property that does not relate any two individuals."
+    domain: owl:Thing
+    isDefinedBy: owl:owl
+    range: owl:Thing
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: cardinality
+  namespace: owl
+spec:
+  rdf:
+    type: rdf:Property
+  rdfs:
+    label: "cardinality"
+    comment: "The property that determines the cardinality of an exact cardinality restriction."
+    domain: owl:Restriction
+    isDefinedBy: owl:owl
+    range: xsd:nonNegativeInteger
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: complementOf
+  namespace: owl
+spec:
+  rdf:
+    type: rdf:Property
+  rdfs:
+    label: "complementOf"
+    comment: "The property that determines that a given class is the complement of another class."
+    domain: owl:Class
+    isDefinedBy: owl:owl
+    range: owl:Class
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: datatypeComplementOf
+  namespace: owl
+spec:
+  rdf:
+    type: rdf:Property
+  rdfs:
+    label: "datatypeComplementOf"
+    comment: "The property that determines that a given data range is the complement of another data range with respect to the data domain."
+    domain: rdfs:Datatype
+    isDefinedBy: owl:owl
+    range: rdfs:Datatype
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: deprecated
+  namespace: owl
+spec:
+  rdf:
+    type: owl:AnnotationProperty
+  rdfs:
+    label: "deprecated"
+    comment: "The annotation property that indicates that a given entity has been deprecated."
+    domain: rdfs:Resource
+    isDefinedBy: owl:owl
+    range: rdfs:Resource
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: differentFrom
+  namespace: owl
+spec:
+  rdf:
+    type: rdf:Property
+  rdfs:
+    label: "differentFrom"
+    comment: "The property that determines that two given individuals are different."
+    domain: owl:Thing
+    isDefinedBy: owl:owl
+    range: owl:Thing
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: disjointUnionOf
+  namespace: owl
+spec:
+  rdf:
+    type: rdf:Property
+  rdfs:
+    label: "disjointUnionOf"
+    comment: "The property that determines that a given class is equivalent to the disjoint union of a collection of other classes."
+    domain: owl:Class
+    isDefinedBy: owl:owl
+    range: rdf:List
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: disjointWith
+  namespace: owl
+spec:
+  rdf:
+    type: rdf:Property
+  rdfs:
+    label: "disjointWith"
+    comment: "The property that determines that two given classes are disjoint."
+    domain: owl:Class
+    isDefinedBy: owl:owl
+    range: owl:Class
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: distinctMembers
+  namespace: owl
+spec:
+  rdf:
+    type: rdf:Property
+  rdfs:
+    label: "distinctMembers"
+    comment: "The property that determines the collection of pairwise different individuals in a owl:AllDifferent axiom."
+    domain: owl:AllDifferent
+    isDefinedBy: owl:owl
+    range: rdf:List
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: equivalentClass
+  namespace: owl
+spec:
+  rdf:
+    type: rdf:Property
+  rdfs:
+    label: "equivalentClass"
+    comment: "The property that determines that two given classes are equivalent, and that is used to specify datatype definitions."
+    domain: rdfs:Class
+    isDefinedBy: owl:owl
+    range: rdfs:Class
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: equivalentProperty
+  namespace: owl
+spec:
+  rdf:
+    type: rdf:Property
+  rdfs:
+    label: "equivalentProperty"
+    comment: "The property that determines that two given properties are equivalent."
+    domain: rdf:Property
+    isDefinedBy: owl:owl
+    range: rdf:Property
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: hasKey
+  namespace: owl
+spec:
+  rdf:
+    type: rdf:Property
+  rdfs:
+    label: "hasKey"
+    comment: "The property that determines the collection of properties that jointly build a key."
+    domain: owl:Class
+    isDefinedBy: owl:owl
+    range: rdf:List
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: hasSelf
+  namespace: owl
+spec:
+  rdf:
+    type: rdf:Property
+  rdfs:
+    label: "hasSelf"
+    comment: "The property that determines the property that a self restriction refers to."
+    domain: owl:Restriction
+    isDefinedBy: owl:owl
+    range: rdfs:Resource
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: hasValue
+  namespace: owl
+spec:
+  rdf:
+    type: rdf:Property
+  rdfs:
+    label: "hasValue"
+    comment: "The property that determines the individual that a has-value restriction refers to."
+    domain: owl:Restriction
+    isDefinedBy: owl:owl
+    range: rdfs:Resource
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: imports
+  namespace: owl
+spec:
+  rdf:
+    type: owl:OntologyProperty
+  rdfs:
+    label: "imports"
+    comment: "The property that is used for importing other ontologies into a given ontology."
+    domain: owl:Ontology
+    isDefinedBy: owl:owl
+    range: owl:Ontology
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: incompatibleWith
+  namespace: owl
+spec:
+  rdf:
+    type:
+      - owl:AnnotationProperty
+      - owl:OntologyProperty
+  rdfs:
+    label: "incompatibleWith"
+    comment: "The annotation property that indicates that a given ontology is incompatible with another ontology."
+    domain: owl:Ontology
+    isDefinedBy: owl:owl
+    range: owl:Ontology
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: intersectionOf
+  namespace: owl
+spec:
+  rdf:
+    type: rdf:Property
+  rdfs:
+    label: "intersectionOf"
+    comment: "The property that determines the collection of classes or data ranges that build an intersection."
+    domain: rdfs:Class
+    isDefinedBy: owl:owl
+    range: rdf:List
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: inverseOf
+  namespace: owl
+spec:
+  rdf:
+    type: rdf:Property
+  rdfs:
+    label: "inverseOf"
+    comment: "The property that determines that two given properties are inverse."
+    domain: owl:ObjectProperty
+    isDefinedBy: owl:owl
+    range: owl:ObjectProperty
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: maxCardinality
+  namespace: owl
+spec:
+  rdf:
+    type: rdf:Property
+  rdfs:
+    label: "maxCardinality"
+    comment: "The property that determines the cardinality of a maximum cardinality restriction."
+    domain: owl:Restriction
+    isDefinedBy: owl:owl
+    range: xsd:nonNegativeInteger
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: maxQualifiedCardinality
+  namespace: owl
+spec:
+  rdf:
+    type: rdf:Property
+  rdfs:
+    label: "maxQualifiedCardinality"
+    comment: "The property that determines the cardinality of a maximum qualified cardinality restriction."
+    domain: owl:Restriction
+    isDefinedBy: owl:owl
+    range: xsd:nonNegativeInteger
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: members
+  namespace: owl
+spec:
+  rdf:
+    type: rdf:Property
+  rdfs:
+    label: "members"
+    comment: "The property that determines the collection of members in either a owl:AllDifferent, owl:AllDisjointClasses or owl:AllDisjointProperties axiom."
+    domain: rdfs:Resource
+    isDefinedBy: owl:owl
+    range: rdf:List
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: minCardinality
+  namespace: owl
+spec:
+  rdf:
+    type: rdf:Property
+  rdfs:
+    label: "minCardinality"
+    comment: "The property that determines the cardinality of a minimum cardinality restriction."
+    domain: owl:Restriction
+    isDefinedBy: owl:owl
+    range: xsd:nonNegativeInteger
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: minQualifiedCardinality
+  namespace: owl
+spec:
+  rdf:
+    type: rdf:Property
+  rdfs:
+    label: "minQualifiedCardinality"
+    comment: "The property that determines the cardinality of a minimum qualified cardinality restriction."
+    domain: owl:Restriction
+    isDefinedBy: owl:owl
+    range: xsd:nonNegativeInteger
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: onClass
+  namespace: owl
+spec:
+  rdf:
+    type: rdf:Property
+  rdfs:
+    label: "onClass"
+    comment: "The property that determines the class that a qualified object cardinality restriction refers to."
+    domain: owl:Restriction
+    isDefinedBy: owl:owl
+    range: owl:Class
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: onDataRange
+  namespace: owl
+spec:
+  rdf:
+    type: rdf:Property
+  rdfs:
+    label: "onDataRange"
+    comment: "The property that determines the data range that a qualified data cardinality restriction refers to."
+    domain: owl:Restriction
+    isDefinedBy: owl:owl
+    range: rdfs:Datatype
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: onDatatype
+  namespace: owl
+spec:
+  rdf:
+    type: rdf:Property
+  rdfs:
+    label: "onDatatype"
+    comment: "The property that determines the datatype that a datatype restriction refers to."
+    domain: rdfs:Datatype
+    isDefinedBy: owl:owl
+    range: rdfs:Datatype
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: oneOf
+  namespace: owl
+spec:
+  rdf:
+    type: rdf:Property
+  rdfs:
+    label: "oneOf"
+    comment: "The property that determines the collection of individuals or data values that build an enumeration."
+    domain: rdfs:Class
+    isDefinedBy: owl:owl
+    range: rdf:List
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: onProperties
+  namespace: owl
+spec:
+  rdf:
+    type: rdf:Property
+  rdfs:
+    label: "onProperties"
+    comment: "The property that determines the n-tuple of properties that a property restriction on an n-ary data range refers to."
+    domain: owl:Restriction
+    isDefinedBy: owl:owl
+    range: rdf:List
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: onProperty
+  namespace: owl
+spec:
+  rdf:
+    type: rdf:Property
+  rdfs:
+    label: "onProperty"
+    comment: "The property that determines the property that a property restriction refers to."
+    domain: owl:Restriction
+    isDefinedBy: owl:owl
+    range: rdf:Property
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: priorVersion
+  namespace: owl
+spec:
+  rdf:
+    type:
+      - owl:AnnotationProperty
+      - owl:OntologyProperty
+  rdfs:
+    label: "priorVersion"
+    comment: "The annotation property that indicates the predecessor ontology of a given ontology."
+    domain: owl:Ontology
+    isDefinedBy: owl:owl
+    range: owl:Ontology
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: propertyChainAxiom
+  namespace: owl
+spec:
+  rdf:
+    type: rdf:Property
+  rdfs:
+    label: "propertyChainAxiom"
+    comment: "The property that determines the n-tuple of properties that build a sub property chain of a given property."
+    domain: owl:ObjectProperty
+    isDefinedBy: owl:owl
+    range: rdf:List
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: propertyDisjointWith
+  namespace: owl
+spec:
+  rdf:
+    type: rdf:Property
+  rdfs:
+    label: "propertyDisjointWith"
+    comment: "The property that determines that two given properties are disjoint."
+    domain: rdf:Property
+    isDefinedBy: owl:owl
+    range: rdf:Property
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: qualifiedCardinality
+  namespace: owl
+spec:
+  rdf:
+    type: rdf:Property
+  rdfs:
+    label: "qualifiedCardinality"
+    comment: "The property that determines the cardinality of an exact qualified cardinality restriction."
+    domain: owl:Restriction
+    isDefinedBy: owl:owl
+    range: xsd:nonNegativeInteger
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: sameAs
+  namespace: owl
+spec:
+  rdf:
+    type: rdf:Property
+  rdfs:
+    label: "sameAs"
+    comment: "The property that determines that two given individuals are equal."
+    domain: owl:Thing
+    isDefinedBy: owl:owl
+    range: owl:Thing
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: someValuesFrom
+  namespace: owl
+spec:
+  rdf:
+    type: rdf:Property
+  rdfs:
+    label: "someValuesFrom"
+    comment: "The property that determines the class that an existential property restriction refers to."
+    domain: owl:Restriction
+    isDefinedBy: owl:owl
+    range: rdfs:Class
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: sourceIndividual
+  namespace: owl
+spec:
+  rdf:
+    type: rdf:Property
+  rdfs:
+    label: "sourceIndividual"
+    comment: "The property that determines the subject of a negative property assertion."
+    domain: owl:NegativePropertyAssertion
+    isDefinedBy: owl:owl
+    range: owl:Thing
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: targetIndividual
+  namespace: owl
+spec:
+  rdf:
+    type: rdf:Property
+  rdfs:
+    label: "targetIndividual"
+    comment: "The property that determines the object of a negative object property assertion."
+    domain: owl:NegativePropertyAssertion
+    isDefinedBy: owl:owl
+    range: owl:Thing
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: targetValue
+  namespace: owl
+spec:
+  rdf:
+    type: rdf:Property
+  rdfs:
+    label: "targetValue"
+    comment: "The property that determines the value of a negative data property assertion."
+    domain: owl:NegativePropertyAssertion
+    isDefinedBy: owl:owl
+    range: rdfs:Literal
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: topDataProperty
+  namespace: owl
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "topDataProperty"
+    comment: "The data property that relates every individual to every data value."
+    domain: owl:Thing
+    isDefinedBy: owl:owl
+    range: rdfs:Literal
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: topObjectProperty
+  namespace: owl
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "topObjectProperty"
+    comment: "The object property that relates every two individuals."
+    domain: owl:Thing
+    isDefinedBy: owl:owl
+    range: owl:Thing
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: unionOf
+  namespace: owl
+spec:
+  rdf:
+    type: rdf:Property
+  rdfs:
+    label: "unionOf"
+    comment: "The property that determines the collection of classes or data ranges that build a union."
+    domain: rdfs:Class
+    isDefinedBy: owl:owl
+    range: rdf:List
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: versionInfo
+  namespace: owl
+spec:
+  rdf:
+    type: owl:AnnotationProperty
+  rdfs:
+    label: "versionInfo"
+    comment: "The annotation property that provides version information for an ontology or another OWL construct."
+    domain: rdfs:Resource
+    isDefinedBy: owl:owl
+    range: rdfs:Resource
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: versionIRI
+  namespace: owl
+spec:
+  rdf:
+    type: owl:OntologyProperty
+  rdfs:
+    label: "versionIRI"
+    comment: "The property that identifies the version IRI of an ontology."
+    domain: owl:Ontology
+    isDefinedBy: owl:owl
+    range: owl:Ontology
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: withRestrictions
+  namespace: owl
+spec:
+  rdf:
+    type: rdf:Property
+  rdfs:
+    label: "withRestrictions"
+    comment: "The property that determines the collection of facet-value pairs that define a datatype restriction."
+    domain: rdfs:Datatype
+    isDefinedBy: owl:owl
+    range: rdf:List

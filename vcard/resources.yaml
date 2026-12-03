@@ -1,0 +1,2139 @@
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: ns
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:Ontology
+  rdfs:
+    comment: { value: "Ontology for vCard based on RFC6350", language: en }
+    label: { value: "Ontology for vCard", language: en }
+  owl:
+    versionInfo: { value: "Final", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Acquaintance
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    isDefinedBy: vcard:ns
+    label: { value: "Acquaintance", language: en }
+    subClassOf: vcard:RelatedType
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Address
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    comment: { value: "To specify the components of the delivery address for the  object", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "Address", language: en }
+  owl:
+    equivalentClass: {"rdf":{"type":"owl:Class"},"owl":{"unionOf":{"@list":[{"rdf":{"type":"owl:Class"},"owl":{"intersectionOf":{"@list":[{"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"vcard:country-name","someValuesFrom":"xsd:string"}},{"rdf":{"type":"owl:Restriction"},"owl":{"maxCardinality":{"value":"1","datatype":"xsd:nonNegativeInteger"},"onProperty":"vcard:country-name"}}]}}},{"rdf":{"type":"owl:Class"},"owl":{"intersectionOf":{"@list":[{"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"vcard:locality","someValuesFrom":"xsd:string"}},{"rdf":{"type":"owl:Restriction"},"owl":{"maxCardinality":{"value":"1","datatype":"xsd:nonNegativeInteger"},"onProperty":"vcard:locality"}}]}}},{"rdf":{"type":"owl:Class"},"owl":{"intersectionOf":{"@list":[{"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"vcard:postal-code","someValuesFrom":"xsd:string"}},{"rdf":{"type":"owl:Restriction"},"owl":{"maxCardinality":{"value":"1","datatype":"xsd:nonNegativeInteger"},"onProperty":"vcard:postal-code"}}]}}},{"rdf":{"type":"owl:Class"},"owl":{"intersectionOf":{"@list":[{"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"vcard:region","someValuesFrom":"xsd:string"}},{"rdf":{"type":"owl:Restriction"},"owl":{"maxCardinality":{"value":"1","datatype":"xsd:nonNegativeInteger"},"onProperty":"vcard:region"}}]}}},{"rdf":{"type":"owl:Class"},"owl":{"intersectionOf":{"@list":[{"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"vcard:street-address","someValuesFrom":"xsd:string"}},{"rdf":{"type":"owl:Restriction"},"owl":{"maxCardinality":{"value":"1","datatype":"xsd:nonNegativeInteger"},"onProperty":"vcard:street-address"}}]}}}]}}}
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: AddressBook
+  namespace: vcard
+spec:
+  rdfs:
+    comment: { value: "This term is not part of vCard as defined by the IETF", language: en }
+    isDefinedBy: "https://raw.githack.com/solid/contacts/refs/heads/main/vcard-extension-addressbook.ttl"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Agent
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    isDefinedBy: vcard:ns
+    label: { value: "Agent", language: en }
+    subClassOf: vcard:RelatedType
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: BBS
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    comment: { value: "This class is deprecated", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "BBS", language: en }
+    subClassOf: vcard:TelephoneType
+  owl:
+    deprecated: true
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Car
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    comment: { value: "This class is deprecated", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "Car", language: en }
+    subClassOf: vcard:TelephoneType
+  owl:
+    deprecated: true
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Cell
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    comment: { value: "Also called mobile telephone", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "Cell", language: en }
+    subClassOf: vcard:TelephoneType
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Child
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    isDefinedBy: vcard:ns
+    label: { value: "Child", language: en }
+    subClassOf: vcard:RelatedType
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Colleague
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    isDefinedBy: vcard:ns
+    label: { value: "Colleague", language: en }
+    subClassOf: vcard:RelatedType
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Contact
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    isDefinedBy: vcard:ns
+    label: { value: "Contact", language: en }
+    subClassOf: vcard:RelatedType
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Coresident
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    isDefinedBy: vcard:ns
+    label: { value: "Coresident", language: en }
+    subClassOf: vcard:RelatedType
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Coworker
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    isDefinedBy: vcard:ns
+    label: { value: "Coworker", language: en }
+    subClassOf: vcard:RelatedType
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Crush
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    isDefinedBy: vcard:ns
+    label: { value: "Crush", language: en }
+    subClassOf: vcard:RelatedType
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Date
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    isDefinedBy: vcard:ns
+    label: { value: "Date", language: en }
+    subClassOf: vcard:RelatedType
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Dom
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    comment: { value: "This class is deprecated", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "Dom", language: en }
+    subClassOf: vcard:Type
+  owl:
+    deprecated: true
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Email
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    comment: { value: "To specify the electronic mail address for communication with the object the vCard represents. Use the hasEmail object property.", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "Email", language: en }
+  owl:
+    deprecated: true
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Emergency
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    isDefinedBy: vcard:ns
+    label: { value: "Emergency", language: en }
+    subClassOf: vcard:RelatedType
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Fax
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    isDefinedBy: vcard:ns
+    label: { value: "Fax", language: en }
+    subClassOf: vcard:TelephoneType
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Female
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    isDefinedBy: vcard:ns
+    label: { value: "Female", language: en }
+    subClassOf: vcard:Gender
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Friend
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    isDefinedBy: vcard:ns
+    label: { value: "Friend", language: en }
+    subClassOf: vcard:RelatedType
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Gender
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    comment: { value: "Used for gender codes. The URI of the gender code must be used as the value for Gender.", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "Gender", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Group
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    comment: { value: "Object representing a group of persons or entities.  A group object will usually contain hasMember properties to specify the members of the group.", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "Group", language: en }
+    subClassOf: vcard:Kind
+  owl:
+    disjointWith:
+      - vcard:Individual
+      - vcard:Location
+      - vcard:Organization
+    equivalentClass: {"rdf":{"type":"owl:Class"},"owl":{"intersectionOf":{"@list":[{"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"vcard:hasMember","someValuesFrom":"vcard:Kind"}},{"rdf":{"type":"owl:Restriction"},"owl":{"minQualifiedCardinality":{"value":"1","datatype":"xsd:nonNegativeInteger"},"onClass":"vcard:Kind","onProperty":"vcard:hasMember"}}]}}}
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Home
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    comment: { value: "This implies that the property is related to an individual's personal life", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "Home", language: en }
+    subClassOf: vcard:Type
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: ISDN
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    comment: { value: "This class is deprecated", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "ISDN", language: en }
+    subClassOf: vcard:Type
+  owl:
+    deprecated: true
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Individual
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    comment: { value: "An object representing a single person or entity", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "Individual", language: en }
+    subClassOf: vcard:Kind
+  owl:
+    disjointWith:
+      - vcard:Location
+      - vcard:Organization
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Internet
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    comment: { value: "This class is deprecated", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "Internet", language: en }
+    subClassOf: vcard:Type
+  owl:
+    deprecated: true
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Intl
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    comment: { value: "This class is deprecated", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "Intl", language: en }
+    subClassOf: vcard:Type
+  owl:
+    deprecated: true
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Kin
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    isDefinedBy: vcard:ns
+    label: { value: "Kin", language: en }
+    subClassOf: vcard:RelatedType
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Kind
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    comment: { value: "The parent class for all objects", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "Kind", language: en }
+  owl:
+    equivalentClass:
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"minQualifiedCardinality":{"value":"1","datatype":"xsd:nonNegativeInteger"},"onDataRange":"xsd:string","onProperty":"vcard:fn"}}
+      - vcard:VCard
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Label
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    comment: { value: "This class is deprecated", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "Label", language: en }
+    subClassOf: vcard:Type
+  owl:
+    deprecated: true
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Location
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    comment: { value: "An object representing a named geographical place", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "Location", language: en }
+    subClassOf: vcard:Kind
+  owl:
+    disjointWith: vcard:Organization
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Male
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    isDefinedBy: vcard:ns
+    label: { value: "Male", language: en }
+    subClassOf: vcard:Gender
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Me
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    isDefinedBy: vcard:ns
+    label: { value: "Me", language: en }
+    subClassOf: vcard:RelatedType
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Met
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    isDefinedBy: vcard:ns
+    label: { value: "Met", language: en }
+    subClassOf: vcard:RelatedType
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Modem
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    comment: { value: "This class is deprecated", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "Modem", language: en }
+    subClassOf: vcard:TelephoneType
+  owl:
+    deprecated: true
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Msg
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    comment: { value: "This class is deprecated", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "Msg", language: en }
+    subClassOf: vcard:TelephoneType
+  owl:
+    deprecated: true
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Muse
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    isDefinedBy: vcard:ns
+    label: { value: "Muse", language: en }
+    subClassOf: vcard:RelatedType
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Name
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    comment: { value: "To specify the components of the name of the object", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "Name", language: en }
+  owl:
+    equivalentClass: {"rdf":{"type":"owl:Class"},"owl":{"unionOf":{"@list":[{"rdf":{"type":"owl:Class"},"owl":{"intersectionOf":{"@list":[{"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"vcard:additional-name","someValuesFrom":"xsd:string"}},{"rdf":{"type":"owl:Restriction"},"owl":{"minCardinality":{"value":"0","datatype":"xsd:nonNegativeInteger"},"onProperty":"vcard:additional-name"}}]}}},{"rdf":{"type":"owl:Class"},"owl":{"intersectionOf":{"@list":[{"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"vcard:family-name","someValuesFrom":"xsd:string"}},{"rdf":{"type":"owl:Restriction"},"owl":{"maxCardinality":{"value":"1","datatype":"xsd:nonNegativeInteger"},"onProperty":"vcard:family-name"}}]}}},{"rdf":{"type":"owl:Class"},"owl":{"intersectionOf":{"@list":[{"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"vcard:given-name","someValuesFrom":"xsd:string"}},{"rdf":{"type":"owl:Restriction"},"owl":{"maxCardinality":{"value":"1","datatype":"xsd:nonNegativeInteger"},"onProperty":"vcard:given-name"}}]}}},{"rdf":{"type":"owl:Class"},"owl":{"intersectionOf":{"@list":[{"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"vcard:honorific-prefix","someValuesFrom":"xsd:string"}},{"rdf":{"type":"owl:Restriction"},"owl":{"minCardinality":{"value":"0","datatype":"xsd:nonNegativeInteger"},"onProperty":"vcard:honorific-prefix"}}]}}},{"rdf":{"type":"owl:Class"},"owl":{"intersectionOf":{"@list":[{"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"vcard:honorific-suffix","someValuesFrom":"xsd:string"}},{"rdf":{"type":"owl:Restriction"},"owl":{"minCardinality":{"value":"0","datatype":"xsd:nonNegativeInteger"},"onProperty":"vcard:honorific-suffix"}}]}}}]}}}
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Neighbor
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    isDefinedBy: vcard:ns
+    label: { value: "Neighbor", language: en }
+    subClassOf: vcard:RelatedType
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: None
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    isDefinedBy: vcard:ns
+    label: { value: "None", language: en }
+    subClassOf: vcard:Gender
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Organization
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    comment: { value: "An object representing an organization.  An organization is a single entity, and might represent a business or government, a department or division within a business or government, a club, an association, or the like.\n", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "Organization", language: en }
+    subClassOf: vcard:Kind
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Other
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    isDefinedBy: vcard:ns
+    label: { value: "Other", language: en }
+    subClassOf: vcard:Gender
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: PCS
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    comment: { value: "This class is deprecated", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "PCS", language: en }
+    subClassOf: vcard:TelephoneType
+  owl:
+    deprecated: true
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Pager
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    isDefinedBy: vcard:ns
+    label: { value: "Pager", language: en }
+    subClassOf: vcard:TelephoneType
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Parcel
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    comment: { value: "This class is deprecated", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "Parcel", language: en }
+    subClassOf: vcard:Type
+  owl:
+    deprecated: true
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Parent
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    isDefinedBy: vcard:ns
+    label: { value: "Parent", language: en }
+    subClassOf: vcard:RelatedType
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Postal
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    comment: { value: "This class is deprecated", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "Postal", language: en }
+    subClassOf: vcard:Type
+  owl:
+    deprecated: true
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Pref
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    comment: { value: "This class is deprecated", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "Pref", language: en }
+    subClassOf: vcard:Type
+  owl:
+    deprecated: true
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: RelatedType
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    comment: { value: "Used for relation type codes. The URI of the relation type code must be used as the value for the Relation Type.", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "Relation Type", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Sibling
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    isDefinedBy: vcard:ns
+    label: { value: "Sibling", language: en }
+    subClassOf: vcard:RelatedType
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Spouse
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    isDefinedBy: vcard:ns
+    label: { value: "Spouse", language: en }
+    subClassOf: vcard:RelatedType
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Sweetheart
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    isDefinedBy: vcard:ns
+    label: { value: "Sweetheart", language: en }
+    subClassOf: vcard:RelatedType
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Tel
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    comment: { value: "This class is deprecated. Use the hasTelephone object property.", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "Tel", language: en }
+  owl:
+    deprecated: true
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: TelephoneType
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    comment: { value: "Used for telephone type codes. The URI of the telephone type code must be used as the value for the Telephone Type.", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "Phone", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Text
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    comment: { value: "Also called sms telephone", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "Text", language: en }
+    subClassOf: vcard:TelephoneType
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: TextPhone
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    isDefinedBy: vcard:ns
+    label: { value: "Text phone", language: en }
+    subClassOf: vcard:TelephoneType
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Type
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    comment: { value: "Used for type codes. The URI of the type code must be used as the value for Type.", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "Type", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Unknown
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    isDefinedBy: vcard:ns
+    label: { value: "Unknown", language: en }
+    subClassOf: vcard:Gender
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: VCard
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    comment: { value: "The vCard class is  equivalent to the new Kind class, which is the parent for the four explicit types of vCards (Individual, Organization, Location, Group)", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "VCard", language: en }
+  owl:
+    equivalentClass: vcard:Kind
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Video
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    isDefinedBy: vcard:ns
+    label: { value: "Video", language: en }
+    subClassOf: vcard:TelephoneType
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Voice
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    isDefinedBy: vcard:ns
+    label: { value: "Voice", language: en }
+    subClassOf: vcard:TelephoneType
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: WebID
+  namespace: vcard
+spec:
+  rdfs:
+    comment: { value: "This term is not part of vCard as defined by the IETF", language: en }
+    isDefinedBy: "https://raw.githack.com/solid/contacts/refs/heads/main/vcard-extension-addressbook.ttl"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Work
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    comment: { value: "This implies that the property is related to an individual's work place", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "Work", language: en }
+    subClassOf: vcard:Type
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: X400
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    comment: { value: "This class is deprecated", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "X400", language: en }
+    subClassOf: vcard:Type
+  owl:
+    deprecated: true
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: additional-name
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    comment: { value: "The additional name associated with the object", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "additional name", language: en }
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: adr
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    comment: { value: "This object property has been mapped", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "address", language: en }
+  owl:
+    equivalentProperty: vcard:hasAddress
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: agent-2
+  namespace: vcard
+  annotations:
+    rdf.chthonios.org/curie: vcard:agent
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    comment: { value: "This object property has been deprecated", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "agent", language: en }
+  owl:
+    deprecated: true
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: anniversary
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    comment: { value: "The date of marriage, or equivalent, of the object", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "anniversary", language: en }
+    range: {"rdf":{"type":"rdfs:Datatype"},"owl":{"unionOf":{"@list":["xsd:dateTime","xsd:gYear"]}}}
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: bday
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    comment: { value: "To specify the birth date of the object", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "birth date", language: en }
+    range: {"rdf":{"type":"rdfs:Datatype"},"owl":{"unionOf":{"@list":["xsd:dateTime","xsd:dateTimeStamp","xsd:gYear"]}}}
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: category
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    comment: { value: "The category information about the object, also known as tags", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "category", language: en }
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: class
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    comment: { value: "This data property has been deprecated", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "class", language: en }
+  owl:
+    deprecated: true
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: country-name
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    comment: { value: "The country name associated with the address of the object", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "country name", language: en }
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: email-2
+  namespace: vcard
+  annotations:
+    rdf.chthonios.org/curie: vcard:email
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    comment: { value: "This object property has been mapped", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "email", language: en }
+  owl:
+    equivalentProperty: vcard:hasEmail
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: extended-address
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    comment: { value: "This data property has been deprecated", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "extended address", language: en }
+  owl:
+    deprecated: true
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: family-name
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    comment: { value: "The family name associated with the object", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "family name", language: en }
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: fn
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    comment: { value: "The formatted text corresponding to the name of the object", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "formatted name", language: en }
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: geo
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    comment: { value: "This object property has been mapped", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "geo", language: en }
+  owl:
+    equivalentProperty: vcard:hasGeo
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: given-name
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    comment: { value: "The given name associated with the object", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "given name", language: en }
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: groupIndex
+  namespace: vcard
+spec:
+  rdfs:
+    comment: { value: "This term is not part of vCard as defined by the IETF", language: en }
+    isDefinedBy: "https://raw.githack.com/solid/contacts/refs/heads/main/vcard-extension-addressbook.ttl"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: hasAdditionalName
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    comment: { value: "Used to support property parameters for the additional name data property", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "has additional name", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: hasAddress
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    comment: { value: "To specify the components of the delivery address for the object", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "has address", language: en }
+    range: vcard:Address
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: hasCalendarBusy
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    comment: { value: "To specify the busy time associated with the object. (Was called FBURL in RFC6350)", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "has calendar busy", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: hasCalendarLink
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    comment: { value: "To specify the calendar associated with the object. (Was called CALURI in RFC6350)", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "has calendar link", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: hasCalendarRequest
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    comment: { value: "To specify the calendar user address to which a scheduling request be sent for the object. (Was called CALADRURI in RFC6350)", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "has calendar request", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: hasCategory
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    comment: { value: "Used to support property parameters for the category data property", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "has category", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: hasCountryName
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    comment: { value: "Used to support property parameters for the country name data property", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "has country name", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: hasEmail
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    comment: { value: "To specify the electronic mail address for communication with the object", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "has email", language: en }
+    range: vcard:Email
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: hasFN
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    comment: { value: "Used to support property parameters for the formatted name data property", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "has formatted name", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: hasFamilyName
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    comment: { value: "Used to support property parameters for the family name data property", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "has family name", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: hasGender
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    comment: { value: "To specify  the sex or gender identity of the object. URIs are recommended to enable interoperable sex and gender codes to be used.", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "has gender", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: hasGeo
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    comment: { value: "To specify information related to the global positioning of the object. May also be used as a property parameter.", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "has geo", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: hasGivenName
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    comment: { value: "Used to support property parameters for the given name data property", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "has given name", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: hasHonorificPrefix
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    comment: { value: "Used to support property parameters for the honorific prefix data property", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "has honorific prefix", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: hasHonorificSuffix
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    comment: { value: "Used to support property parameters for the honorific suffix data property", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "has honorific suffix", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: hasInstantMessage
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    comment: { value: "To specify the instant messaging and presence protocol communications with the object. (Was called IMPP in RFC6350)", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "has messaging", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: hasKey
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    comment: { value: "To specify a public key or authentication certificate associated with the object", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "has key", language: en }
+  owl:
+    equivalentProperty: vcard:key
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: hasLanguage
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    comment: { value: "Used to support property parameters for the language data property", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "has language", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: hasLocality
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    comment: { value: "Used to support property parameters for the locality data property", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "has locality", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: hasLogo
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    comment: { value: "To specify a graphic image of a logo associated with the object ", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "has logo", language: en }
+  owl:
+    equivalentProperty: vcard:logo
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: hasMember
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    comment: { value: "To include a member in the group this object represents. (This property can only be used by Group individuals)", language: en }
+    domain: vcard:Group
+    isDefinedBy: vcard:ns
+    label: { value: "has member", language: en }
+    range: vcard:Kind
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: hasName
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    comment: { value: "To specify the components of the name of the object", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "has name", language: en }
+    range: vcard:Name
+  owl:
+    equivalentProperty: vcard:n
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: hasNickname
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    comment: { value: "Used to support property parameters for the nickname data property", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "has nickname", language: en }
+    seeAlso: vcard:nickname
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: hasNote
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    comment: { value: "Used to support property parameters for the note data property", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "has note", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: hasOrganizationName
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    comment: { value: "Used to support property parameters for the organization name data property", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "has organization name", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: hasOrganizationUnit
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    comment: { value: "Used to support property parameters for the organization unit name data property", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "has organization unit name", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: hasPhoto
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    comment: { value: "To specify an image or photograph information that annotates some aspect of the object", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "has photo", language: en }
+  owl:
+    equivalentProperty: vcard:photo
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: hasPostalCode
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    comment: { value: "Used to support property parameters for the postal code data property", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "has postal code", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: hasRegion
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    comment: { value: "Used to support property parameters for the region data property", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "has region", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: hasRelated
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    comment: { value: "To specify a relationship between another entity and the entity represented by this object", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "has related", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: hasRole
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    comment: { value: "Used to support property parameters for the role data property", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "has role", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: hasSound
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    comment: { value: "To specify a digital sound content information that annotates some aspect of the object", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "has sound", language: en }
+  owl:
+    equivalentProperty: vcard:sound
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: hasSource
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    comment: { value: "To identify the source of directory information of the object", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "has source", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: hasStreetAddress
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    comment: { value: "Used to support property parameters for the street address data property", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "has street address", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: hasTelephone
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    comment: { value: "To specify the telephone number for telephony communication with the object", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "has telephone", language: en }
+  owl:
+    equivalentProperty: vcard:tel
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: hasTitle
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    comment: { value: "Used to support property parameters for the title data property", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "has title", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: hasUID
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    comment: { value: "To specify a value that represents a globally unique identifier corresponding to the object", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "has uid", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: hasURL
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    comment: { value: "To specify a uniform resource locator associated with the object", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "has url", language: en }
+  owl:
+    equivalentProperty: vcard:url
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: hasValue
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    comment: { value: "Used to indicate the resource value of an object property that requires property parameters", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "has value", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: honorific-prefix
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    comment: { value: "The honorific prefix of the name associated with the object", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "honorific prefix", language: en }
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: honorific-suffix
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    comment: { value: "The honorific suffix of the name associated with the object", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "honorific suffix", language: en }
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: inAddressBook
+  namespace: vcard
+spec:
+  rdfs:
+    comment: { value: "This term is not part of vCard as defined by the IETF", language: en }
+    isDefinedBy: "https://raw.githack.com/solid/contacts/refs/heads/main/vcard-extension-addressbook.ttl"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: includesGroup
+  namespace: vcard
+spec:
+  rdfs:
+    comment: { value: "This term is not part of vCard as defined by the IETF", language: en }
+    isDefinedBy: "https://raw.githack.com/solid/contacts/refs/heads/main/vcard-extension-addressbook.ttl"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: key
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    comment: { value: "This object property has been mapped", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "key", language: en }
+  owl:
+    equivalentProperty: vcard:hasKey
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: label-2
+  namespace: vcard
+  annotations:
+    rdf.chthonios.org/curie: vcard:label
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    comment: { value: "This data property has been deprecated", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "label", language: en }
+  owl:
+    deprecated: true
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: language
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    comment: { value: "To specify the language that may be used for contacting the object. May also be used as a property parameter.", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "language", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: latitude
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    comment: { value: "This data property has been deprecated. See hasGeo", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "latitude", language: en }
+  owl:
+    deprecated: true
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: locality
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    comment: { value: "The locality (e.g. city or town) associated with the address of the object", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "locality", language: en }
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: logo
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    comment: { value: "This object property has been mapped", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "logo", language: en }
+  owl:
+    equivalentProperty: vcard:hasLogo
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: longitude
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    comment: { value: "This data property has been deprecated. See hasGeo", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "longitude", language: en }
+  owl:
+    deprecated: true
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: mailer
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    comment: { value: "This data property has been deprecated", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "mailer", language: en }
+  owl:
+    deprecated: true
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: n
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    comment: { value: "This object property has been mapped", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "name", language: en }
+  owl:
+    equivalentProperty: vcard:hasName
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: nameEmailIndex
+  namespace: vcard
+spec:
+  rdfs:
+    comment: { value: "This term is not part of vCard as defined by the IETF", language: en }
+    isDefinedBy: "https://raw.githack.com/solid/contacts/refs/heads/main/vcard-extension-addressbook.ttl"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: nickname
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    comment: { value: "The nick name associated with the object", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "nickname", language: en }
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: note
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    comment: { value: "A note associated with the object", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "note", language: en }
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: org
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    comment: { value: "This object property has been mapped. Use the organization-name data property.", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "organization", language: en }
+  owl:
+    equivalentProperty: vcard:organization-name
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: organization-name
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    comment: { value: "To specify the organizational name associated with the object", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "organization name", language: en }
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: organization-unit
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    comment: { value: "To specify the organizational unit name associated with the object", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "organizational unit name", language: en }
+    range: xsd:string
+    subPropertyOf: vcard:organization-name
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: photo
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    comment: { value: "This object property has been mapped", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "photo", language: en }
+  owl:
+    equivalentProperty: vcard:hasPhoto
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: post-office-box
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    comment: { value: "This data property has been deprecated", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "post office box", language: en }
+  owl:
+    deprecated: true
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: postal-code
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    comment: { value: "The postal code associated with the address of the object", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "postal code", language: en }
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: prodid
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    comment: { value: "To specify the identifier for the product that created the object", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "product id", language: en }
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: region
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    comment: { value: "The region (e.g. state or province) associated with the address of the object", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "region", language: en }
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: rev
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    comment: { value: "To specify revision information about the object", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "revision", language: en }
+    range: xsd:dateTime
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: role
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    comment: { value: "To specify the function or part played in a particular situation by the object", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "role", language: en }
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: sort-string
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    comment: { value: "To specify the string to be used for national-language-specific sorting. Used as a property parameter only.", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "sort as", language: en }
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: sound
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    comment: { value: "This object property has been mapped", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "sound", language: en }
+  owl:
+    equivalentProperty: vcard:hasSound
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: street-address
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    comment: { value: "The street address associated with the address of the object", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "street address", language: en }
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: tel-2
+  namespace: vcard
+  annotations:
+    rdf.chthonios.org/curie: vcard:tel
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    comment: { value: "This object property has been mapped", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "telephone", language: en }
+  owl:
+    equivalentProperty: vcard:hasTelephone
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: title
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    comment: { value: "To specify the position or job of the object", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "title", language: en }
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: tz
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    comment: { value: "To indicate time zone information that is specific to the object. May also be used as a property parameter.", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "time zone", language: en }
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: url
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    comment: { value: "This object property has been mapped", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "url", language: en }
+  owl:
+    equivalentProperty: vcard:hasURL
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: value
+  namespace: vcard
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    comment: { value: "Used to indicate the literal value of a data property that requires property parameters", language: en }
+    isDefinedBy: vcard:ns
+    label: { value: "value", language: en }

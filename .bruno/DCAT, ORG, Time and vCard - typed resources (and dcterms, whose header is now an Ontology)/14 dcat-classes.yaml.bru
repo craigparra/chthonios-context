@@ -1,0 +1,23 @@
+meta {
+  name: 14 dcat/classes.yaml
+  type: http
+  seq: 14
+}
+
+post {
+  url: {{iac-base-url}}/apply
+  body: file
+  auth: none
+}
+
+headers {
+  Content-Type: application/yaml
+}
+
+body:file {
+  file: @file(../dcat/classes.yaml) @contentType(application/yaml)
+}
+
+docs {
+  Part 14 of 15 of "DCAT, ORG, Time and vCard: typed resources (and dcterms, whose header is now an Ontology)".
+}

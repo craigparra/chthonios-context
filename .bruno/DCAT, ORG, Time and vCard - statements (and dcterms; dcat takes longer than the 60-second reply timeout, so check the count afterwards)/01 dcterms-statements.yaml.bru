@@ -1,0 +1,23 @@
+meta {
+  name: 01 dcterms/statements.yaml
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{iac-base-url}}/apply
+  body: file
+  auth: none
+}
+
+headers {
+  Content-Type: application/yaml
+}
+
+body:file {
+  file: @file(../dcterms/statements.yaml) @contentType(application/yaml)
+}
+
+docs {
+  Part 1 of 5 of "DCAT, ORG, Time and vCard: statements (and dcterms; dcat takes longer than the 60-second reply timeout, so check the count afterwards)".
+}

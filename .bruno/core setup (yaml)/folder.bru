@@ -1,0 +1,26 @@
+meta {
+  name: core setup (yaml)
+  seq: 1
+}
+
+docs {
+  Generated from the http-client.http entry "core setup (yaml)": one request per included file, in order. Run the folder to send them all.
+
+  Commented-out includes:
+
+  - `../default/Aliases/index.yaml`
+  - `../default/Role/index.yaml`
+  - `../default/RoleBinding/index.yaml`
+
+  Body notes:
+
+      apiVersion: iac.chthonios.org/v1
+      kind: Cryptograph
+      metadata:
+       name: super
+      spec:
+       key: {{iac-passphrase}}
+       passphrase: {{jasypt-encryptor-password}}
+       salt: {{jasypt-encryptor-password}}
+       iterations: 1
+}

@@ -1,0 +1,23 @@
+meta {
+  name: 01 rdfs/schemas.yaml
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{iac-base-url}}/apply
+  body: file
+  auth: none
+}
+
+headers {
+  Content-Type: application/yaml
+}
+
+body:file {
+  file: @file(../rdfs/schemas.yaml) @contentType(application/yaml)
+}
+
+docs {
+  Part 1 of 9 of "DCAT, ORG, Time and vCard: value schemas (Iri accepts mailto:, tel:, sms: and did:; new reference schemas in dcterms, foaf, prov and skos)".
+}

@@ -1,0 +1,19 @@
+meta {
+  name: rdf statements
+  type: http
+  seq: 21
+}
+
+post {
+  url: {{iac-base-url}}/apply
+  body: file
+  auth: none
+}
+
+headers {
+  Content-Type: application/yaml
+}
+
+body:file {
+  file: @file(../rdf/statements.yaml) @contentType(application/yaml)
+}

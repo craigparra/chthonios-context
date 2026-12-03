@@ -1,0 +1,23 @@
+meta {
+  name: 09 dcterms/properties.yaml
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{iac-base-url}}/apply
+  body: file
+  auth: none
+}
+
+headers {
+  Content-Type: application/yaml
+}
+
+body:file {
+  file: @file(../dcterms/properties.yaml) @contentType(application/yaml)
+}
+
+docs {
+  Part 9 of 11 of "Dublin Core: typed resources (and rdfs instances, which lost dcterms.name)".
+}

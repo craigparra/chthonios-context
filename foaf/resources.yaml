@@ -1,0 +1,1477 @@
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: foaf-0_1
+  namespace: foaf
+spec:
+  rdf:
+    type: owl:Ontology
+  dc:
+    title: "Friend of a Friend (FOAF) vocabulary"
+    description: "The Friend of a Friend (FOAF) RDF vocabulary, described using W3C RDF Schema and the Web Ontology Language."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: LabelProperty
+  namespace: foaf
+spec:
+  rdf:
+    type:
+      - rdfs:Class
+      - owl:Class
+  vs:
+    term_status: "unstable"
+  rdfs:
+    label: "Label Property"
+    comment: "A foaf:LabelProperty is any RDF property with texual values that serve as labels."
+    isDefinedBy: foaf:foaf-0_1
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Person
+  namespace: foaf
+spec:
+  rdf:
+    type:
+      - rdfs:Class
+      - owl:Class
+  rdfs:
+    label: "Person"
+    comment: "A person."
+    subClassOf:
+      - foaf:Agent
+      - "http://www.w3.org/2003/01/geo/wgs84_pos#SpatialThing"
+    isDefinedBy: foaf:foaf-0_1
+  vs:
+    term_status: "stable"
+  owl:
+    equivalentClass:
+      - schema:Person
+      - "http://www.w3.org/2000/10/swap/pim/contact#Person"
+    disjointWith:
+      - foaf:Organization
+      - foaf:Project
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Agent
+  namespace: foaf
+spec:
+  rdf:
+    type:
+      - owl:Class
+      - rdfs:Class
+  vs:
+    term_status: "stable"
+  rdfs:
+    label: "Agent"
+    comment: "An agent (eg. person, group, software or physical artifact)."
+  owl:
+    equivalentClass: dcterms:Agent
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Document
+  namespace: foaf
+spec:
+  rdf:
+    type:
+      - rdfs:Class
+      - owl:Class
+  rdfs:
+    label: "Document"
+    comment: "A document."
+    isDefinedBy: foaf:foaf-0_1
+  vs:
+    term_status: "stable"
+  owl:
+    equivalentClass: schema:CreativeWork
+    disjointWith:
+      - foaf:Organization
+      - foaf:Project
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Organization
+  namespace: foaf
+spec:
+  rdf:
+    type:
+      - rdfs:Class
+      - owl:Class
+  rdfs:
+    label: "Organization"
+    comment: "An organization."
+    subClassOf: foaf:Agent
+    isDefinedBy: foaf:foaf-0_1
+  vs:
+    term_status: "stable"
+  owl:
+    disjointWith:
+      - foaf:Person
+      - foaf:Document
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Group
+  namespace: foaf
+spec:
+  rdf:
+    type:
+      - rdfs:Class
+      - owl:Class
+  vs:
+    term_status: "stable"
+  rdfs:
+    label: "Group"
+    comment: "A class of Agents."
+    subClassOf: foaf:Agent
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Project
+  namespace: foaf
+spec:
+  rdf:
+    type:
+      - rdfs:Class
+      - owl:Class
+  vs:
+    term_status: "testing"
+  rdfs:
+    label: "Project"
+    comment: "A project (a collective endeavour of some kind)."
+    isDefinedBy: foaf:foaf-0_1
+  owl:
+    disjointWith:
+      - foaf:Person
+      - foaf:Document
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Image
+  namespace: foaf
+spec:
+  rdf:
+    type:
+      - rdfs:Class
+      - owl:Class
+  vs:
+    term_status: "stable"
+  rdfs:
+    label: "Image"
+    comment: "An image."
+    subClassOf: foaf:Document
+    isDefinedBy: foaf:foaf-0_1
+  owl:
+    equivalentClass: schema:ImageObject
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: PersonalProfileDocument
+  namespace: foaf
+spec:
+  rdf:
+    type:
+      - rdfs:Class
+      - owl:Class
+  rdfs:
+    label: "PersonalProfileDocument"
+    comment: "A personal profile RDF document."
+    subClassOf: foaf:Document
+  vs:
+    term_status: "testing"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: OnlineAccount
+  namespace: foaf
+spec:
+  rdf:
+    type:
+      - rdfs:Class
+      - owl:Class
+  vs:
+    term_status: "testing"
+  rdfs:
+    label: "Online Account"
+    comment: "An online account."
+    isDefinedBy: foaf:foaf-0_1
+    subClassOf: owl:Thing
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: OnlineGamingAccount
+  namespace: foaf
+spec:
+  rdf:
+    type:
+      - rdfs:Class
+      - owl:Class
+  vs:
+    term_status: "unstable"
+  rdfs:
+    label: "Online Gaming Account"
+    comment: "An online gaming account."
+    subClassOf: foaf:OnlineAccount
+    isDefinedBy: foaf:foaf-0_1
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: OnlineEcommerceAccount
+  namespace: foaf
+spec:
+  rdf:
+    type:
+      - rdfs:Class
+      - owl:Class
+  vs:
+    term_status: "unstable"
+  rdfs:
+    label: "Online E-commerce Account"
+    comment: "An online e-commerce account."
+    subClassOf: foaf:OnlineAccount
+    isDefinedBy: foaf:foaf-0_1
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: OnlineChatAccount
+  namespace: foaf
+spec:
+  rdf:
+    type:
+      - rdfs:Class
+      - owl:Class
+  vs:
+    term_status: "unstable"
+  rdfs:
+    label: "Online Chat Account"
+    comment: "An online chat account."
+    subClassOf: foaf:OnlineAccount
+    isDefinedBy: foaf:foaf-0_1
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: mbox
+  namespace: foaf
+spec:
+  rdf:
+    type:
+      - rdf:Property
+      - owl:InverseFunctionalProperty
+      - owl:ObjectProperty
+  vs:
+    term_status: "stable"
+  rdfs:
+    label: "personal mailbox"
+    comment: "A  personal mailbox, ie. an Internet mailbox associated with exactly one owner, the first owner of this mailbox. This is a 'static inverse functional property', in that  there is (across time and change) at most one individual that ever has any particular value for foaf:mbox."
+    domain: foaf:Agent
+    range: owl:Thing
+    isDefinedBy: foaf:foaf-0_1
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: mbox_sha1sum
+  namespace: foaf
+spec:
+  rdf:
+    type:
+      - rdf:Property
+      - owl:InverseFunctionalProperty
+      - owl:DatatypeProperty
+  vs:
+    term_status: "testing"
+  rdfs:
+    label: "sha1sum of a personal mailbox URI name"
+    comment: "The sha1sum of the URI of an Internet mailbox associated with exactly one owner, the  first owner of the mailbox."
+    domain: foaf:Agent
+    range: rdfs:Literal
+    isDefinedBy: foaf:foaf-0_1
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: gender
+  namespace: foaf
+spec:
+  rdf:
+    type:
+      - rdf:Property
+      - owl:FunctionalProperty
+      - owl:DatatypeProperty
+  vs:
+    term_status: "testing"
+  rdfs:
+    label: "gender"
+    comment: "The gender of this Agent (typically but not necessarily 'male' or 'female')."
+    domain: foaf:Agent
+    range: rdfs:Literal
+    isDefinedBy: foaf:foaf-0_1
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: geekcode
+  namespace: foaf
+spec:
+  rdf:
+    type:
+      - rdf:Property
+      - owl:DatatypeProperty
+  vs:
+    term_status: "archaic"
+  rdfs:
+    label: "geekcode"
+    comment: "A textual geekcode for this person, see http://www.geekcode.com/geek.html"
+    domain: foaf:Person
+    range: rdfs:Literal
+    isDefinedBy: foaf:foaf-0_1
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: dnaChecksum
+  namespace: foaf
+spec:
+  rdf:
+    type:
+      - rdf:Property
+      - owl:DatatypeProperty
+  vs:
+    term_status: "archaic"
+  rdfs:
+    label: "DNA checksum"
+    comment: "A checksum for the DNA of some thing. Joke."
+    isDefinedBy: foaf:foaf-0_1
+    range: rdfs:Literal
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: sha1
+  namespace: foaf
+spec:
+  rdf:
+    type:
+      - rdf:Property
+      - owl:DatatypeProperty
+  vs:
+    term_status: "unstable"
+  rdfs:
+    label: "sha1sum (hex)"
+    comment: "A sha1sum hash, in hex."
+    domain: foaf:Document
+    isDefinedBy: foaf:foaf-0_1
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: based_near
+  namespace: foaf
+spec:
+  rdf:
+    type:
+      - rdf:Property
+      - owl:ObjectProperty
+  vs:
+    term_status: "testing"
+  rdfs:
+    label: "based near"
+    comment: "A location that something is based near, for some broadly human notion of near."
+    domain: "http://www.w3.org/2003/01/geo/wgs84_pos#SpatialThing"
+    range: "http://www.w3.org/2003/01/geo/wgs84_pos#SpatialThing"
+    isDefinedBy: foaf:foaf-0_1
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: title
+  namespace: foaf
+spec:
+  rdf:
+    type:
+      - rdf:Property
+      - owl:DatatypeProperty
+  vs:
+    term_status: "testing"
+  rdfs:
+    label: "title"
+    comment: "Title (Mr, Mrs, Ms, Dr. etc)"
+    isDefinedBy: foaf:foaf-0_1
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: nick
+  namespace: foaf
+spec:
+  rdf:
+    type:
+      - rdf:Property
+      - owl:DatatypeProperty
+  vs:
+    term_status: "testing"
+  rdfs:
+    label: "nickname"
+    comment: "A short informal nickname characterising an agent (includes login identifiers, IRC and other chat nicknames)."
+    isDefinedBy: foaf:foaf-0_1
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: jabberID
+  namespace: foaf
+spec:
+  rdf:
+    type:
+      - rdf:Property
+      - owl:DatatypeProperty
+      - owl:InverseFunctionalProperty
+  vs:
+    term_status: "testing"
+  rdfs:
+    label: "jabber ID"
+    comment: "A jabber ID for something."
+    isDefinedBy: foaf:foaf-0_1
+    domain: foaf:Agent
+    range: rdfs:Literal
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: aimChatID
+  namespace: foaf
+spec:
+  rdf:
+    type:
+      - rdf:Property
+      - owl:DatatypeProperty
+      - owl:InverseFunctionalProperty
+  vs:
+    term_status: "testing"
+  rdfs:
+    label: "AIM chat ID"
+    comment: "An AIM chat ID"
+    isDefinedBy: foaf:foaf-0_1
+    subPropertyOf: foaf:nick
+    domain: foaf:Agent
+    range: rdfs:Literal
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: skypeID
+  namespace: foaf
+spec:
+  rdf:
+    type:
+      - rdf:Property
+      - owl:DatatypeProperty
+  vs:
+    term_status: "testing"
+  rdfs:
+    label: "Skype ID"
+    comment: "A Skype ID"
+    isDefinedBy: foaf:foaf-0_1
+    subPropertyOf: foaf:nick
+    domain: foaf:Agent
+    range: rdfs:Literal
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: icqChatID
+  namespace: foaf
+spec:
+  rdf:
+    type:
+      - rdf:Property
+      - owl:DatatypeProperty
+      - owl:InverseFunctionalProperty
+  vs:
+    term_status: "testing"
+  rdfs:
+    label: "ICQ chat ID"
+    comment: "An ICQ chat ID"
+    isDefinedBy: foaf:foaf-0_1
+    subPropertyOf: foaf:nick
+    domain: foaf:Agent
+    range: rdfs:Literal
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: yahooChatID
+  namespace: foaf
+spec:
+  rdf:
+    type:
+      - rdf:Property
+      - owl:DatatypeProperty
+      - owl:InverseFunctionalProperty
+  vs:
+    term_status: "testing"
+  rdfs:
+    label: "Yahoo chat ID"
+    comment: "A Yahoo chat ID"
+    isDefinedBy: foaf:foaf-0_1
+    subPropertyOf: foaf:nick
+    domain: foaf:Agent
+    range: rdfs:Literal
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: msnChatID
+  namespace: foaf
+spec:
+  rdf:
+    type:
+      - rdf:Property
+      - owl:DatatypeProperty
+      - owl:InverseFunctionalProperty
+  vs:
+    term_status: "testing"
+  rdfs:
+    label: "MSN chat ID"
+    comment: "An MSN chat ID"
+    isDefinedBy: foaf:foaf-0_1
+    subPropertyOf: foaf:nick
+    domain: foaf:Agent
+    range: rdfs:Literal
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: name
+  namespace: foaf
+spec:
+  rdf:
+    type:
+      - rdf:Property
+      - owl:DatatypeProperty
+  vs:
+    term_status: "testing"
+  rdfs:
+    label: "name"
+    comment: "A name for some thing."
+    domain: owl:Thing
+    range: rdfs:Literal
+    isDefinedBy: foaf:foaf-0_1
+    subPropertyOf: rdfs:label
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: firstName
+  namespace: foaf
+spec:
+  rdf:
+    type:
+      - rdf:Property
+      - owl:DatatypeProperty
+  vs:
+    term_status: "testing"
+  rdfs:
+    label: "firstName"
+    comment: "The first name of a person."
+    domain: foaf:Person
+    range: rdfs:Literal
+    isDefinedBy: foaf:foaf-0_1
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: lastName
+  namespace: foaf
+spec:
+  rdf:
+    type:
+      - rdf:Property
+      - owl:DatatypeProperty
+  vs:
+    term_status: "testing"
+  rdfs:
+    label: "lastName"
+    comment: "The last name of a person."
+    domain: foaf:Person
+    range: rdfs:Literal
+    isDefinedBy: foaf:foaf-0_1
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: givenName
+  namespace: foaf
+spec:
+  rdf:
+    type:
+      - rdf:Property
+      - owl:DatatypeProperty
+  vs:
+    term_status: "testing"
+  rdfs:
+    label: "Given name"
+    comment: "The given name of some person."
+    isDefinedBy: foaf:foaf-0_1
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: givenname-2
+  namespace: foaf
+  annotations:
+    rdf.chthonios.org/curie: foaf:givenname
+spec:
+  rdf:
+    type:
+      - rdf:Property
+      - owl:DatatypeProperty
+  vs:
+    term_status: "archaic"
+  rdfs:
+    label: "Given name"
+    comment: "The given name of some person."
+    isDefinedBy: foaf:foaf-0_1
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: surname
+  namespace: foaf
+spec:
+  rdf:
+    type:
+      - rdf:Property
+      - owl:DatatypeProperty
+  vs:
+    term_status: "archaic"
+  rdfs:
+    label: "Surname"
+    comment: "The surname of some person."
+    domain: foaf:Person
+    range: rdfs:Literal
+    isDefinedBy: foaf:foaf-0_1
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: family_name
+  namespace: foaf
+spec:
+  rdf:
+    type:
+      - rdf:Property
+      - owl:DatatypeProperty
+  vs:
+    term_status: "archaic"
+  rdfs:
+    label: "family_name"
+    comment: "The family name of some person."
+    domain: foaf:Person
+    range: rdfs:Literal
+    isDefinedBy: foaf:foaf-0_1
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: familyName
+  namespace: foaf
+spec:
+  rdf:
+    type:
+      - rdf:Property
+      - owl:DatatypeProperty
+  vs:
+    term_status: "testing"
+  rdfs:
+    label: "familyName"
+    comment: "The family name of some person."
+    domain: foaf:Person
+    range: rdfs:Literal
+    isDefinedBy: foaf:foaf-0_1
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: phone
+  namespace: foaf
+spec:
+  rdf:
+    type:
+      - rdf:Property
+      - owl:ObjectProperty
+  vs:
+    term_status: "testing"
+  rdfs:
+    label: "phone"
+    comment: "A phone,  specified using fully qualified tel: URI scheme (refs: http://www.w3.org/Addressing/schemes.html#tel)."
+    isDefinedBy: foaf:foaf-0_1
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: homepage
+  namespace: foaf
+spec:
+  rdf:
+    type:
+      - rdf:Property
+      - owl:ObjectProperty
+      - owl:InverseFunctionalProperty
+  vs:
+    term_status: "stable"
+  rdfs:
+    label: "homepage"
+    comment: "A homepage for some thing."
+    subPropertyOf:
+      - foaf:page
+      - foaf:isPrimaryTopicOf
+    domain: owl:Thing
+    range: foaf:Document
+    isDefinedBy: foaf:foaf-0_1
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: weblog
+  namespace: foaf
+spec:
+  rdf:
+    type:
+      - rdf:Property
+      - owl:ObjectProperty
+      - owl:InverseFunctionalProperty
+  vs:
+    term_status: "stable"
+  rdfs:
+    label: "weblog"
+    comment: "A weblog of some thing (whether person, group, company etc.)."
+    subPropertyOf: foaf:page
+    domain: foaf:Agent
+    range: foaf:Document
+    isDefinedBy: foaf:foaf-0_1
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: openid
+  namespace: foaf
+spec:
+  rdf:
+    type:
+      - rdf:Property
+      - owl:ObjectProperty
+      - owl:InverseFunctionalProperty
+  vs:
+    term_status: "testing"
+  rdfs:
+    label: "openid"
+    comment: "An OpenID for an Agent."
+    subPropertyOf: foaf:isPrimaryTopicOf
+    domain: foaf:Agent
+    range: foaf:Document
+    isDefinedBy: foaf:foaf-0_1
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: tipjar
+  namespace: foaf
+spec:
+  rdf:
+    type:
+      - rdf:Property
+      - owl:ObjectProperty
+  vs:
+    term_status: "testing"
+  rdfs:
+    label: "tipjar"
+    comment: "A tipjar document for this agent, describing means for payment and reward."
+    subPropertyOf: foaf:page
+    domain: foaf:Agent
+    range: foaf:Document
+    isDefinedBy: foaf:foaf-0_1
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: plan
+  namespace: foaf
+spec:
+  rdf:
+    type:
+      - rdf:Property
+      - owl:DatatypeProperty
+  vs:
+    term_status: "testing"
+  rdfs:
+    label: "plan"
+    comment: "A .plan comment, in the tradition of finger and '.plan' files."
+    isDefinedBy: foaf:foaf-0_1
+    domain: foaf:Person
+    range: rdfs:Literal
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: made
+  namespace: foaf
+spec:
+  rdf:
+    type:
+      - rdf:Property
+      - owl:ObjectProperty
+  vs:
+    term_status: "stable"
+  rdfs:
+    label: "made"
+    comment: "Something that was made by this agent."
+    domain: foaf:Agent
+    range: owl:Thing
+    isDefinedBy: foaf:foaf-0_1
+  owl:
+    inverseOf: foaf:maker
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: maker
+  namespace: foaf
+spec:
+  rdf:
+    type:
+      - rdf:Property
+      - owl:ObjectProperty
+  vs:
+    term_status: "stable"
+  rdfs:
+    label: "maker"
+    comment: "An agent that  made this thing."
+    domain: owl:Thing
+    range: foaf:Agent
+    isDefinedBy: foaf:foaf-0_1
+  owl:
+    equivalentProperty: dcterms:creator
+    inverseOf: foaf:made
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: img
+  namespace: foaf
+spec:
+  rdf:
+    type:
+      - rdf:Property
+      - owl:ObjectProperty
+  vs:
+    term_status: "testing"
+  rdfs:
+    label: "image"
+    comment: "An image that can be used to represent some thing (ie. those depictions which are particularly representative of something, eg. one's photo on a homepage)."
+    domain: foaf:Person
+    range: foaf:Image
+    subPropertyOf: foaf:depiction
+    isDefinedBy: foaf:foaf-0_1
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: depiction
+  namespace: foaf
+spec:
+  rdf:
+    type:
+      - rdf:Property
+      - owl:ObjectProperty
+  vs:
+    term_status: "testing"
+  rdfs:
+    label: "depiction"
+    comment: "A depiction of some thing."
+    domain: owl:Thing
+    range: foaf:Image
+    isDefinedBy: foaf:foaf-0_1
+  owl:
+    inverseOf: foaf:depicts
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: depicts
+  namespace: foaf
+spec:
+  rdf:
+    type:
+      - rdf:Property
+      - owl:ObjectProperty
+  vs:
+    term_status: "testing"
+  rdfs:
+    label: "depicts"
+    comment: "A thing depicted in this representation."
+    range: owl:Thing
+    domain: foaf:Image
+    isDefinedBy: foaf:foaf-0_1
+  owl:
+    inverseOf: foaf:depiction
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: thumbnail
+  namespace: foaf
+spec:
+  rdf:
+    type:
+      - rdf:Property
+      - owl:ObjectProperty
+  vs:
+    term_status: "testing"
+  rdfs:
+    label: "thumbnail"
+    comment: "A derived thumbnail image."
+    domain: foaf:Image
+    range: foaf:Image
+    isDefinedBy: foaf:foaf-0_1
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: myersBriggs
+  namespace: foaf
+spec:
+  rdf:
+    type:
+      - rdf:Property
+      - owl:DatatypeProperty
+  vs:
+    term_status: "testing"
+  rdfs:
+    label: "myersBriggs"
+    comment: "A Myers Briggs (MBTI) personality classification."
+    domain: foaf:Person
+    range: rdfs:Literal
+    isDefinedBy: foaf:foaf-0_1
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: workplaceHomepage
+  namespace: foaf
+spec:
+  rdf:
+    type:
+      - rdf:Property
+      - owl:ObjectProperty
+  vs:
+    term_status: "testing"
+  rdfs:
+    label: "workplace homepage"
+    comment: "A workplace homepage of some person; the homepage of an organization they work for."
+    domain: foaf:Person
+    range: foaf:Document
+    isDefinedBy: foaf:foaf-0_1
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: workInfoHomepage
+  namespace: foaf
+spec:
+  rdf:
+    type:
+      - rdf:Property
+      - owl:ObjectProperty
+  vs:
+    term_status: "testing"
+  rdfs:
+    label: "work info homepage"
+    comment: "A work info homepage of some person; a page about their work for some organization."
+    domain: foaf:Person
+    range: foaf:Document
+    isDefinedBy: foaf:foaf-0_1
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: schoolHomepage
+  namespace: foaf
+spec:
+  rdf:
+    type:
+      - rdf:Property
+      - owl:ObjectProperty
+  vs:
+    term_status: "testing"
+  rdfs:
+    label: "schoolHomepage"
+    comment: "A homepage of a school attended by the person."
+    domain: foaf:Person
+    range: foaf:Document
+    isDefinedBy: foaf:foaf-0_1
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: knows
+  namespace: foaf
+spec:
+  rdf:
+    type:
+      - rdf:Property
+      - owl:ObjectProperty
+  vs:
+    term_status: "stable"
+  rdfs:
+    label: "knows"
+    comment: "A person known by this person (indicating some level of reciprocated interaction between the parties)."
+    domain: foaf:Person
+    range: foaf:Person
+    isDefinedBy: foaf:foaf-0_1
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: interest
+  namespace: foaf
+spec:
+  rdf:
+    type:
+      - rdf:Property
+      - owl:ObjectProperty
+  vs:
+    term_status: "testing"
+  rdfs:
+    label: "interest"
+    comment: "A page about a topic of interest to this person."
+    domain: foaf:Agent
+    range: foaf:Document
+    isDefinedBy: foaf:foaf-0_1
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: topic_interest
+  namespace: foaf
+spec:
+  rdf:
+    type:
+      - rdf:Property
+      - owl:ObjectProperty
+  vs:
+    term_status: "testing"
+  rdfs:
+    label: "topic_interest"
+    comment: "A thing of interest to this person."
+    domain: foaf:Agent
+    range: owl:Thing
+    isDefinedBy: foaf:foaf-0_1
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: publications
+  namespace: foaf
+spec:
+  rdf:
+    type:
+      - rdf:Property
+      - owl:ObjectProperty
+  vs:
+    term_status: "testing"
+  rdfs:
+    label: "publications"
+    comment: "A link to the publications of this person."
+    domain: foaf:Person
+    range: foaf:Document
+    isDefinedBy: foaf:foaf-0_1
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: currentProject
+  namespace: foaf
+spec:
+  rdf:
+    type:
+      - rdf:Property
+      - owl:ObjectProperty
+  vs:
+    term_status: "testing"
+  rdfs:
+    label: "current project"
+    comment: "A current project this person works on."
+    domain: foaf:Person
+    range: owl:Thing
+    isDefinedBy: foaf:foaf-0_1
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: pastProject
+  namespace: foaf
+spec:
+  rdf:
+    type:
+      - rdf:Property
+      - owl:ObjectProperty
+  vs:
+    term_status: "testing"
+  rdfs:
+    label: "past project"
+    comment: "A project this person has previously worked on."
+    domain: foaf:Person
+    range: owl:Thing
+    isDefinedBy: foaf:foaf-0_1
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: fundedBy
+  namespace: foaf
+spec:
+  rdf:
+    type:
+      - rdf:Property
+      - owl:ObjectProperty
+  vs:
+    term_status: "archaic"
+  rdfs:
+    label: "funded by"
+    comment: "An organization funding a project or person."
+    domain: owl:Thing
+    range: owl:Thing
+    isDefinedBy: foaf:foaf-0_1
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: logo
+  namespace: foaf
+spec:
+  rdf:
+    type:
+      - rdf:Property
+      - owl:ObjectProperty
+      - owl:InverseFunctionalProperty
+  vs:
+    term_status: "testing"
+  rdfs:
+    label: "logo"
+    comment: "A logo representing some thing."
+    domain: owl:Thing
+    range: owl:Thing
+    isDefinedBy: foaf:foaf-0_1
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: topic
+  namespace: foaf
+spec:
+  rdf:
+    type:
+      - rdf:Property
+      - owl:ObjectProperty
+  vs:
+    term_status: "testing"
+  rdfs:
+    label: "topic"
+    comment: "A topic of some page or document."
+    domain: foaf:Document
+    range: owl:Thing
+    isDefinedBy: foaf:foaf-0_1
+  owl:
+    inverseOf: foaf:page
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: primaryTopic
+  namespace: foaf
+spec:
+  rdf:
+    type:
+      - rdf:Property
+      - owl:FunctionalProperty
+      - owl:ObjectProperty
+  vs:
+    term_status: "stable"
+  rdfs:
+    label: "primary topic"
+    comment: "The primary topic of some page or document."
+    domain: foaf:Document
+    range: owl:Thing
+    isDefinedBy: foaf:foaf-0_1
+  owl:
+    inverseOf: foaf:isPrimaryTopicOf
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: focus
+  namespace: foaf
+spec:
+  rdf:
+    type:
+      - rdf:Property
+      - owl:ObjectProperty
+  vs:
+    term_status: "testing"
+  rdfs:
+    label: "focus"
+    comment: "The underlying or 'focal' entity associated with some SKOS-described concept."
+    domain: skos:Concept
+    range: owl:Thing
+    isDefinedBy: foaf:foaf-0_1
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: isPrimaryTopicOf
+  namespace: foaf
+spec:
+  rdf:
+    type:
+      - rdf:Property
+      - owl:InverseFunctionalProperty
+  vs:
+    term_status: "stable"
+  rdfs:
+    label: "is primary topic of"
+    comment: "A document that this thing is the primary topic of."
+    subPropertyOf: foaf:page
+    domain: owl:Thing
+    range: foaf:Document
+    isDefinedBy: foaf:foaf-0_1
+  owl:
+    inverseOf: foaf:primaryTopic
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: page
+  namespace: foaf
+spec:
+  rdf:
+    type:
+      - rdf:Property
+      - owl:ObjectProperty
+  vs:
+    term_status: "stable"
+  rdfs:
+    label: "page"
+    comment: "A page or document about this thing."
+    domain: owl:Thing
+    range: foaf:Document
+    isDefinedBy: foaf:foaf-0_1
+  owl:
+    inverseOf: foaf:topic
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: theme
+  namespace: foaf
+spec:
+  rdf:
+    type:
+      - rdf:Property
+      - owl:ObjectProperty
+  vs:
+    term_status: "archaic"
+  rdfs:
+    label: "theme"
+    comment: "A theme."
+    domain: owl:Thing
+    range: owl:Thing
+    isDefinedBy: foaf:foaf-0_1
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: account
+  namespace: foaf
+spec:
+  rdf:
+    type:
+      - rdf:Property
+      - owl:ObjectProperty
+  vs:
+    term_status: "testing"
+  rdfs:
+    label: "account"
+    comment: "Indicates an account held by this agent."
+    domain: foaf:Agent
+    range: foaf:OnlineAccount
+    isDefinedBy: foaf:foaf-0_1
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: holdsAccount
+  namespace: foaf
+spec:
+  rdf:
+    type:
+      - rdf:Property
+      - owl:ObjectProperty
+  vs:
+    term_status: "archaic"
+  rdfs:
+    label: "account"
+    comment: "Indicates an account held by this agent."
+    domain: foaf:Agent
+    range: foaf:OnlineAccount
+    isDefinedBy: foaf:foaf-0_1
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: accountServiceHomepage
+  namespace: foaf
+spec:
+  rdf:
+    type:
+      - rdf:Property
+      - owl:ObjectProperty
+  vs:
+    term_status: "testing"
+  rdfs:
+    label: "account service homepage"
+    comment: "Indicates a homepage of the service provide for this online account."
+    domain: foaf:OnlineAccount
+    range: foaf:Document
+    isDefinedBy: foaf:foaf-0_1
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: accountName
+  namespace: foaf
+spec:
+  rdf:
+    type:
+      - rdf:Property
+      - owl:DatatypeProperty
+  vs:
+    term_status: "testing"
+  rdfs:
+    label: "account name"
+    comment: "Indicates the name (identifier) associated with this online account."
+    domain: foaf:OnlineAccount
+    range: rdfs:Literal
+    isDefinedBy: foaf:foaf-0_1
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: member
+  namespace: foaf
+spec:
+  rdf:
+    type:
+      - rdf:Property
+      - owl:ObjectProperty
+  vs:
+    term_status: "stable"
+  rdfs:
+    label: "member"
+    comment: "Indicates a member of a Group"
+    domain: foaf:Group
+    range: foaf:Agent
+    isDefinedBy: foaf:foaf-0_1
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: membershipClass
+  namespace: foaf
+spec:
+  rdf:
+    type:
+      - rdf:Property
+      - owl:AnnotationProperty
+  vs:
+    term_status: "unstable"
+  rdfs:
+    label: "membershipClass"
+    comment: "Indicates the class of individuals that are a member of a Group"
+    isDefinedBy: foaf:foaf-0_1
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: birthday
+  namespace: foaf
+spec:
+  rdf:
+    type:
+      - rdf:Property
+      - owl:FunctionalProperty
+      - owl:DatatypeProperty
+  vs:
+    term_status: "unstable"
+  rdfs:
+    label: "birthday"
+    comment: "The birthday of this Agent, represented in mm-dd string form, eg. '12-31'."
+    domain: foaf:Agent
+    range: rdfs:Literal
+    isDefinedBy: foaf:foaf-0_1
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: age
+  namespace: foaf
+spec:
+  rdf:
+    type:
+      - rdf:Property
+      - owl:FunctionalProperty
+      - owl:DatatypeProperty
+  vs:
+    term_status: "unstable"
+  rdfs:
+    label: "age"
+    comment: "The age in years of some agent."
+    domain: foaf:Agent
+    range: rdfs:Literal
+    isDefinedBy: foaf:foaf-0_1
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: status
+  namespace: foaf
+spec:
+  rdf:
+    type:
+      - rdf:Property
+      - owl:DatatypeProperty
+  vs:
+    term_status: "unstable"
+  rdfs:
+    label: "status"
+    comment: "A string expressing what the user is happy for the general public (normally) to know about their current activity."
+    domain: foaf:Agent
+    range: rdfs:Literal
+    isDefinedBy: foaf:foaf-0_1

@@ -1,0 +1,23 @@
+meta {
+  name: 03 dcam/CustomResourceDefinitions.yaml
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{iac-base-url}}/apply
+  body: file
+  auth: none
+}
+
+headers {
+  Content-Type: application/yaml
+}
+
+body:file {
+  file: @file(../dcam/CustomResourceDefinitions.yaml) @contentType(application/yaml)
+}
+
+docs {
+  Part 3 of 9 of "FOAF: kinds (every kind gained a closed foaf group; foaf adds 13 kinds)".
+}

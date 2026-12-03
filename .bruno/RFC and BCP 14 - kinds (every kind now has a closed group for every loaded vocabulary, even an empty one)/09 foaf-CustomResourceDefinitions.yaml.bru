@@ -1,0 +1,23 @@
+meta {
+  name: 09 foaf/CustomResourceDefinitions.yaml
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{iac-base-url}}/apply
+  body: file
+  auth: none
+}
+
+headers {
+  Content-Type: application/yaml
+}
+
+body:file {
+  file: @file(../foaf/CustomResourceDefinitions.yaml) @contentType(application/yaml)
+}
+
+docs {
+  Part 9 of 16 of "RFC and BCP 14: kinds (every kind now has a closed group for every loaded vocabulary, even an empty one)".
+}

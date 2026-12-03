@@ -1,0 +1,15 @@
+meta {
+  name: dcat index.md upload
+  type: http
+  seq: 126
+}
+
+post {
+  url: {{iac-base-url}}/documents/dcat
+  body: multipartForm
+  auth: none
+}
+
+body:multipart-form {
+  document: @file(../dcat/index.md) @contentType(text/markdown)
+}

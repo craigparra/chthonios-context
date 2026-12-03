@@ -1,0 +1,15 @@
+meta {
+  name: rdfs turtle upload
+  type: http
+  seq: 13
+}
+
+post {
+  url: {{iac-base-url}}/documents/rdfs
+  body: multipartForm
+  auth: none
+}
+
+body:multipart-form {
+  document: @file(../rdfs/index.ttl) @contentType(text/turtle)
+}

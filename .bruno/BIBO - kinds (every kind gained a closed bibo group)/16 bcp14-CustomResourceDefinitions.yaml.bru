@@ -1,0 +1,23 @@
+meta {
+  name: 16 bcp14/CustomResourceDefinitions.yaml
+  type: http
+  seq: 16
+}
+
+post {
+  url: {{iac-base-url}}/apply
+  body: file
+  auth: none
+}
+
+headers {
+  Content-Type: application/yaml
+}
+
+body:file {
+  file: @file(../bcp14/CustomResourceDefinitions.yaml) @contentType(application/yaml)
+}
+
+docs {
+  Part 16 of 17 of "BIBO: kinds (every kind gained a closed bibo group)".
+}

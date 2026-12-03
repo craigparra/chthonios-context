@@ -1,0 +1,19 @@
+meta {
+  name: rdf resources (redundant: the typed kinds replace these; kept for reference)
+  type: http
+  seq: 20
+}
+
+post {
+  url: {{iac-base-url}}/apply
+  body: file
+  auth: none
+}
+
+headers {
+  Content-Type: application/yaml
+}
+
+body:file {
+  ~file: @file(../rdf/resources.yaml) @contentType(application/yaml)
+}

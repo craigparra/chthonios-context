@@ -1,0 +1,23 @@
+meta {
+  name: 20 owl/classes.yaml
+  type: http
+  seq: 20
+}
+
+post {
+  url: {{iac-base-url}}/apply
+  body: file
+  auth: none
+}
+
+headers {
+  Content-Type: application/yaml
+}
+
+body:file {
+  file: @file(../owl/classes.yaml) @contentType(application/yaml)
+}
+
+docs {
+  Part 20 of 21 of "OWL: typed resources (ontology headers typed owl:Ontology are now kind Ontology in owl.chthonios.org/v1)".
+}

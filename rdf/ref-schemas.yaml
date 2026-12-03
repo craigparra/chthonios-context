@@ -1,0 +1,102 @@
+---
+# A reference whose target must be an instance of rdf:Property: a CURIE or an absolute IRI (not type-checked), an embedded
+# blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
+# ResourceReference whose apiVersion (if given) and kind are rdf:Property or one of its subclasses.
+# Generated; re-run when vocabularies are added.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: rdf-chthonios-org-v1-PropertyRef
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/rdf-chthonios-org-v1-PropertyRef'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'rdf.chthonios.org/v1/ResourceSchema/PropertyRef'
+    description: A reference to an instance of rdf:Property
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
+      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference"
+        anyOf:
+          - properties:
+              apiVersion:
+                const: 'rdf.chthonios.org/v1'
+              kind:
+                enum: [Property]
+          - properties:
+              apiVersion:
+                const: 'rdfs.chthonios.org/v1'
+              kind:
+                enum: [ContainerMembershipProperty]
+          - properties:
+              apiVersion:
+                const: 'owl.chthonios.org/v1'
+              kind:
+                enum: [AnnotationProperty, AsymmetricProperty, DatatypeProperty, DeprecatedProperty, FunctionalProperty, InverseFunctionalProperty, IrreflexiveProperty, ObjectProperty, OntologyProperty, ReflexiveProperty, SymmetricProperty, TransitiveProperty]
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: rdf-chthonios-org-v1-PropertyRefs
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/rdf-chthonios-org-v1-PropertyRefs'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'rdf.chthonios.org/v1/ResourceSchema/PropertyRefs'
+    description: One or more references to instances of rdf:Property
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/rdf-chthonios-org-v1-PropertyRef"
+      - type: array
+        minItems: 1
+        items:
+          $ref: "https://iac.chthonios.org/json-schemas/rdf-chthonios-org-v1-PropertyRef"
+---
+# A reference whose target must be an instance of rdf:List: a CURIE or an absolute IRI (not type-checked), an embedded
+# blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
+# ResourceReference whose apiVersion (if given) and kind are rdf:List or one of its subclasses.
+# Generated; re-run when vocabularies are added.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: rdf-chthonios-org-v1-ListRef
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/rdf-chthonios-org-v1-ListRef'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'rdf.chthonios.org/v1/ResourceSchema/ListRef'
+    description: A reference to an instance of rdf:List
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
+      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference"
+        anyOf:
+          - properties:
+              apiVersion:
+                const: 'rdf.chthonios.org/v1'
+              kind:
+                enum: [List]
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: rdf-chthonios-org-v1-ListRefs
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/rdf-chthonios-org-v1-ListRefs'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'rdf.chthonios.org/v1/ResourceSchema/ListRefs'
+    description: One or more references to instances of rdf:List
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/rdf-chthonios-org-v1-ListRef"
+      - type: array
+        minItems: 1
+        items:
+          $ref: "https://iac.chthonios.org/json-schemas/rdf-chthonios-org-v1-ListRef"

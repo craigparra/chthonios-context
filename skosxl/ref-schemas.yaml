@@ -1,0 +1,46 @@
+---
+# A reference whose target must be an instance of skosxl:Label: a CURIE or an absolute IRI (not type-checked), an embedded
+# blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
+# ResourceReference whose apiVersion (if given) and kind are skosxl:Label or one of its subclasses.
+# Generated; re-run when vocabularies are added.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: skosxl-chthonios-org-v1-LabelRef
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/skosxl-chthonios-org-v1-LabelRef'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'skosxl.chthonios.org/v1/ResourceSchema/LabelRef'
+    description: A reference to an instance of skosxl:Label
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
+      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference"
+        anyOf:
+          - properties:
+              apiVersion:
+                const: 'skosxl.chthonios.org/v1'
+              kind:
+                enum: [Label]
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: skosxl-chthonios-org-v1-LabelRefs
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/skosxl-chthonios-org-v1-LabelRefs'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'skosxl.chthonios.org/v1/ResourceSchema/LabelRefs'
+    description: One or more references to instances of skosxl:Label
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/skosxl-chthonios-org-v1-LabelRef"
+      - type: array
+        minItems: 1
+        items:
+          $ref: "https://iac.chthonios.org/json-schemas/skosxl-chthonios-org-v1-LabelRef"

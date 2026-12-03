@@ -1,0 +1,15 @@
+meta {
+  name: org index.md upload
+  type: http
+  seq: 124
+}
+
+post {
+  url: {{iac-base-url}}/documents/org
+  body: multipartForm
+  auth: none
+}
+
+body:multipart-form {
+  document: @file(../org/index.md) @contentType(text/markdown)
+}

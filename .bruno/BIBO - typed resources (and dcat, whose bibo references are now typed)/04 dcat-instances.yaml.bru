@@ -1,0 +1,23 @@
+meta {
+  name: 04 dcat/instances.yaml
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{iac-base-url}}/apply
+  body: file
+  auth: none
+}
+
+headers {
+  Content-Type: application/yaml
+}
+
+body:file {
+  file: @file(../dcat/instances.yaml) @contentType(application/yaml)
+}
+
+docs {
+  Part 4 of 4 of "BIBO: typed resources (and dcat, whose bibo references are now typed)".
+}

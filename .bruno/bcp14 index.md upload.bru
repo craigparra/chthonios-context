@@ -1,0 +1,15 @@
+meta {
+  name: bcp14 index.md upload
+  type: http
+  seq: 138
+}
+
+post {
+  url: {{iac-base-url}}/documents/bcp14
+  body: multipartForm
+  auth: none
+}
+
+body:multipart-form {
+  document: @file(../bcp14/index.md) @contentType(text/markdown)
+}

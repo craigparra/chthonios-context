@@ -1,0 +1,46 @@
+---
+# A reference whose target must be an instance of dcam:VocabularyEncodingScheme: a CURIE or an absolute IRI (not type-checked), an embedded
+# blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
+# ResourceReference whose apiVersion (if given) and kind are dcam:VocabularyEncodingScheme or one of its subclasses.
+# Generated; re-run when vocabularies are added.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: dcam-chthonios-org-v1-VocabularyEncodingSchemeRef
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/dcam-chthonios-org-v1-VocabularyEncodingSchemeRef'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'dcam.chthonios.org/v1/ResourceSchema/VocabularyEncodingSchemeRef'
+    description: A reference to an instance of dcam:VocabularyEncodingScheme
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
+      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference"
+        anyOf:
+          - properties:
+              apiVersion:
+                const: 'dcam.chthonios.org/v1'
+              kind:
+                enum: [VocabularyEncodingScheme]
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: dcam-chthonios-org-v1-VocabularyEncodingSchemeRefs
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/dcam-chthonios-org-v1-VocabularyEncodingSchemeRefs'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'dcam.chthonios.org/v1/ResourceSchema/VocabularyEncodingSchemeRefs'
+    description: One or more references to instances of dcam:VocabularyEncodingScheme
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/dcam-chthonios-org-v1-VocabularyEncodingSchemeRef"
+      - type: array
+        minItems: 1
+        items:
+          $ref: "https://iac.chthonios.org/json-schemas/dcam-chthonios-org-v1-VocabularyEncodingSchemeRef"

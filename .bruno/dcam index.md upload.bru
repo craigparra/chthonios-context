@@ -1,0 +1,15 @@
+meta {
+  name: dcam index.md upload
+  type: http
+  seq: 33
+}
+
+post {
+  url: {{iac-base-url}}/documents/dcam
+  body: multipartForm
+  auth: none
+}
+
+body:multipart-form {
+  document: @file(../dcam/index.md) @contentType(text/markdown)
+}

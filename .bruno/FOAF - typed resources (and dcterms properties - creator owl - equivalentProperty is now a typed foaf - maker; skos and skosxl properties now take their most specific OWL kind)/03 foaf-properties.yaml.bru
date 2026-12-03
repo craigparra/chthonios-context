@@ -1,0 +1,23 @@
+meta {
+  name: 03 foaf/properties.yaml
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{iac-base-url}}/apply
+  body: file
+  auth: none
+}
+
+headers {
+  Content-Type: application/yaml
+}
+
+body:file {
+  file: @file(../foaf/properties.yaml) @contentType(application/yaml)
+}
+
+docs {
+  Part 3 of 6 of "FOAF: typed resources (and dcterms properties: creator owl:equivalentProperty is now a typed foaf:maker; skos and skosxl properties now take their most specific OWL kind)".
+}

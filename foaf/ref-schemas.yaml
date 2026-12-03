@@ -1,0 +1,235 @@
+---
+# A reference whose target must be an instance of foaf:Document: a CURIE or an absolute IRI (not type-checked), an embedded
+# blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
+# ResourceReference whose apiVersion (if given) and kind are foaf:Document or one of its subclasses.
+# Generated; re-run when vocabularies are added.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: foaf-chthonios-org-v1-DocumentRef
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/foaf-chthonios-org-v1-DocumentRef'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'foaf.chthonios.org/v1/ResourceSchema/DocumentRef'
+    description: A reference to an instance of foaf:Document
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
+      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference"
+        anyOf:
+          - properties:
+              apiVersion:
+                const: 'foaf.chthonios.org/v1'
+              kind:
+                enum: [Document, Image, PersonalProfileDocument]
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: foaf-chthonios-org-v1-DocumentRefs
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/foaf-chthonios-org-v1-DocumentRefs'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'foaf.chthonios.org/v1/ResourceSchema/DocumentRefs'
+    description: One or more references to instances of foaf:Document
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/foaf-chthonios-org-v1-DocumentRef"
+      - type: array
+        minItems: 1
+        items:
+          $ref: "https://iac.chthonios.org/json-schemas/foaf-chthonios-org-v1-DocumentRef"
+---
+# A reference whose target must be an instance of foaf:Agent: a CURIE or an absolute IRI (not type-checked), an embedded
+# blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
+# ResourceReference whose apiVersion (if given) and kind are foaf:Agent or one of its subclasses.
+# Generated; re-run when vocabularies are added.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: foaf-chthonios-org-v1-AgentRef
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/foaf-chthonios-org-v1-AgentRef'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'foaf.chthonios.org/v1/ResourceSchema/AgentRef'
+    description: A reference to an instance of foaf:Agent
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
+      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference"
+        anyOf:
+          - properties:
+              apiVersion:
+                const: 'foaf.chthonios.org/v1'
+              kind:
+                enum: [Agent, Person, Organization, Group]
+          - properties:
+              apiVersion:
+                const: 'org.chthonios.org/v1'
+              kind:
+                enum: [Organization, FormalOrganization, OrganizationalUnit, OrganizationalCollaboration]
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: foaf-chthonios-org-v1-AgentRefs
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/foaf-chthonios-org-v1-AgentRefs'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'foaf.chthonios.org/v1/ResourceSchema/AgentRefs'
+    description: One or more references to instances of foaf:Agent
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/foaf-chthonios-org-v1-AgentRef"
+      - type: array
+        minItems: 1
+        items:
+          $ref: "https://iac.chthonios.org/json-schemas/foaf-chthonios-org-v1-AgentRef"
+---
+# A reference whose target must be an instance of foaf:Image: a CURIE or an absolute IRI (not type-checked), an embedded
+# blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
+# ResourceReference whose apiVersion (if given) and kind are foaf:Image or one of its subclasses.
+# Generated; re-run when vocabularies are added.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: foaf-chthonios-org-v1-ImageRef
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/foaf-chthonios-org-v1-ImageRef'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'foaf.chthonios.org/v1/ResourceSchema/ImageRef'
+    description: A reference to an instance of foaf:Image
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
+      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference"
+        anyOf:
+          - properties:
+              apiVersion:
+                const: 'foaf.chthonios.org/v1'
+              kind:
+                enum: [Image]
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: foaf-chthonios-org-v1-ImageRefs
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/foaf-chthonios-org-v1-ImageRefs'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'foaf.chthonios.org/v1/ResourceSchema/ImageRefs'
+    description: One or more references to instances of foaf:Image
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/foaf-chthonios-org-v1-ImageRef"
+      - type: array
+        minItems: 1
+        items:
+          $ref: "https://iac.chthonios.org/json-schemas/foaf-chthonios-org-v1-ImageRef"
+---
+# A reference whose target must be an instance of foaf:Person: a CURIE or an absolute IRI (not type-checked), an embedded
+# blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
+# ResourceReference whose apiVersion (if given) and kind are foaf:Person or one of its subclasses.
+# Generated; re-run when vocabularies are added.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: foaf-chthonios-org-v1-PersonRef
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/foaf-chthonios-org-v1-PersonRef'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'foaf.chthonios.org/v1/ResourceSchema/PersonRef'
+    description: A reference to an instance of foaf:Person
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
+      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference"
+        anyOf:
+          - properties:
+              apiVersion:
+                const: 'foaf.chthonios.org/v1'
+              kind:
+                enum: [Person]
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: foaf-chthonios-org-v1-PersonRefs
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/foaf-chthonios-org-v1-PersonRefs'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'foaf.chthonios.org/v1/ResourceSchema/PersonRefs'
+    description: One or more references to instances of foaf:Person
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/foaf-chthonios-org-v1-PersonRef"
+      - type: array
+        minItems: 1
+        items:
+          $ref: "https://iac.chthonios.org/json-schemas/foaf-chthonios-org-v1-PersonRef"
+---
+# A reference whose target must be an instance of foaf:OnlineAccount: a CURIE or an absolute IRI (not type-checked), an embedded
+# blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
+# ResourceReference whose apiVersion (if given) and kind are foaf:OnlineAccount or one of its subclasses.
+# Generated; re-run when vocabularies are added.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: foaf-chthonios-org-v1-OnlineAccountRef
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/foaf-chthonios-org-v1-OnlineAccountRef'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'foaf.chthonios.org/v1/ResourceSchema/OnlineAccountRef'
+    description: A reference to an instance of foaf:OnlineAccount
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
+      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference"
+        anyOf:
+          - properties:
+              apiVersion:
+                const: 'foaf.chthonios.org/v1'
+              kind:
+                enum: [OnlineAccount, OnlineGamingAccount, OnlineEcommerceAccount, OnlineChatAccount]
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: foaf-chthonios-org-v1-OnlineAccountRefs
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/foaf-chthonios-org-v1-OnlineAccountRefs'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'foaf.chthonios.org/v1/ResourceSchema/OnlineAccountRefs'
+    description: One or more references to instances of foaf:OnlineAccount
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/foaf-chthonios-org-v1-OnlineAccountRef"
+      - type: array
+        minItems: 1
+        items:
+          $ref: "https://iac.chthonios.org/json-schemas/foaf-chthonios-org-v1-OnlineAccountRef"

@@ -1,0 +1,23 @@
+meta {
+  name: 03 prov/instances.yaml
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{iac-base-url}}/apply
+  body: file
+  auth: none
+}
+
+headers {
+  Content-Type: application/yaml
+}
+
+body:file {
+  file: @file(../prov/instances.yaml) @contentType(application/yaml)
+}
+
+docs {
+  Part 3 of 6 of "VANN and PROV: typed resources (and foaf properties, whose repeated domains were removed)".
+}

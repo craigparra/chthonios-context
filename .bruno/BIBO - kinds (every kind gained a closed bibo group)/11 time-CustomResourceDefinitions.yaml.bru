@@ -1,0 +1,23 @@
+meta {
+  name: 11 time/CustomResourceDefinitions.yaml
+  type: http
+  seq: 11
+}
+
+post {
+  url: {{iac-base-url}}/apply
+  body: file
+  auth: none
+}
+
+headers {
+  Content-Type: application/yaml
+}
+
+body:file {
+  file: @file(../time/CustomResourceDefinitions.yaml) @contentType(application/yaml)
+}
+
+docs {
+  Part 11 of 17 of "BIBO: kinds (every kind gained a closed bibo group)".
+}

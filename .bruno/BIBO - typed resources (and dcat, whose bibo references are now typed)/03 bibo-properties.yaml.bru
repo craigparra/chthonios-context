@@ -1,0 +1,23 @@
+meta {
+  name: 03 bibo/properties.yaml
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{iac-base-url}}/apply
+  body: file
+  auth: none
+}
+
+headers {
+  Content-Type: application/yaml
+}
+
+body:file {
+  file: @file(../bibo/properties.yaml) @contentType(application/yaml)
+}
+
+docs {
+  Part 3 of 4 of "BIBO: typed resources (and dcat, whose bibo references are now typed)".
+}

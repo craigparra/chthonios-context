@@ -1,0 +1,15 @@
+meta {
+  name: rfc index.md upload
+  type: http
+  seq: 135
+}
+
+post {
+  url: {{iac-base-url}}/documents/rfc
+  body: multipartForm
+  auth: none
+}
+
+body:multipart-form {
+  document: @file(../rfc/index.md) @contentType(text/markdown)
+}

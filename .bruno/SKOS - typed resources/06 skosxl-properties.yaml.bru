@@ -1,0 +1,23 @@
+meta {
+  name: 06 skosxl/properties.yaml
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{iac-base-url}}/apply
+  body: file
+  auth: none
+}
+
+headers {
+  Content-Type: application/yaml
+}
+
+body:file {
+  file: @file(../skosxl/properties.yaml) @contentType(application/yaml)
+}
+
+docs {
+  Part 6 of 6 of "SKOS: typed resources".
+}

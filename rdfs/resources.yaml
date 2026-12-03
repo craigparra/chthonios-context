@@ -1,0 +1,244 @@
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: rdf-schema
+  namespace: rdfs
+spec:
+  rdf:
+    type: owl:Ontology
+  dcterms:
+    title: "The RDF Schema vocabulary (RDFS)"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Resource
+  namespace: rdfs
+spec:
+  rdf:
+    type: rdfs:Class
+  rdfs:
+    isDefinedBy: rdfs:rdf-schema
+    label: "Resource"
+    comment: "The class resource, everything."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Proposition
+  namespace: rdfs
+spec:
+  rdf:
+    type: rdfs:Class
+  rdfs:
+    isDefinedBy: rdfs:rdf-schema
+    label: "Proposition"
+    comment: "The class of propositions, simple logical expressions describing a relationship between two entities."
+    subClassOf: rdfs:Resource
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Class
+  namespace: rdfs
+spec:
+  rdf:
+    type: rdfs:Class
+  rdfs:
+    isDefinedBy: rdfs:rdf-schema
+    label: "Class"
+    comment: "The class of classes."
+    subClassOf: rdfs:Resource
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: subClassOf
+  namespace: rdfs
+spec:
+  rdf:
+    type: rdf:Property
+  rdfs:
+    isDefinedBy: rdfs:rdf-schema
+    label: "subClassOf"
+    comment: "The subject is a subclass of a class."
+    range: rdfs:Class
+    domain: rdfs:Class
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: subPropertyOf
+  namespace: rdfs
+spec:
+  rdf:
+    type: rdf:Property
+  rdfs:
+    isDefinedBy: rdfs:rdf-schema
+    label: "subPropertyOf"
+    comment: "The subject is a subproperty of a property."
+    range: rdf:Property
+    domain: rdf:Property
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: comment
+  namespace: rdfs
+spec:
+  rdf:
+    type: rdf:Property
+  rdfs:
+    isDefinedBy: rdfs:rdf-schema
+    label: "comment"
+    comment: "A description of the subject resource."
+    domain: rdfs:Resource
+    range: rdfs:Literal
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: label
+  namespace: rdfs
+spec:
+  rdf:
+    type: rdf:Property
+  rdfs:
+    isDefinedBy: rdfs:rdf-schema
+    label: "label"
+    comment: "A human-readable name for the subject."
+    domain: rdfs:Resource
+    range: rdfs:Literal
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: domain
+  namespace: rdfs
+spec:
+  rdf:
+    type: rdf:Property
+  rdfs:
+    isDefinedBy: rdfs:rdf-schema
+    label: "domain"
+    comment: "A domain of the subject property."
+    range: rdfs:Class
+    domain: rdf:Property
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: range
+  namespace: rdfs
+spec:
+  rdf:
+    type: rdf:Property
+  rdfs:
+    isDefinedBy: rdfs:rdf-schema
+    label: "range"
+    comment: "A range of the subject property."
+    range: rdfs:Class
+    domain: rdf:Property
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: seeAlso
+  namespace: rdfs
+spec:
+  rdf:
+    type: rdf:Property
+  rdfs:
+    isDefinedBy: rdfs:rdf-schema
+    label: "seeAlso"
+    comment: "Further information about the subject resource."
+    range: rdfs:Resource
+    domain: rdfs:Resource
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: isDefinedBy
+  namespace: rdfs
+spec:
+  rdf:
+    type: rdf:Property
+  rdfs:
+    isDefinedBy: rdfs:rdf-schema
+    subPropertyOf: rdfs:seeAlso
+    label: "isDefinedBy"
+    comment: "The definition of the subject resource."
+    range: rdfs:Resource
+    domain: rdfs:Resource
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Literal
+  namespace: rdfs
+spec:
+  rdf:
+    type: rdfs:Class
+  rdfs:
+    isDefinedBy: rdfs:rdf-schema
+    label: "Literal"
+    comment: "The class of literal values, eg. textual strings and integers."
+    subClassOf: rdfs:Resource
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Container
+  namespace: rdfs
+spec:
+  rdf:
+    type: rdfs:Class
+  rdfs:
+    isDefinedBy: rdfs:rdf-schema
+    label: "Container"
+    subClassOf: rdfs:Resource
+    comment: "The class of RDF containers."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: ContainerMembershipProperty
+  namespace: rdfs
+spec:
+  rdf:
+    type: rdfs:Class
+  rdfs:
+    isDefinedBy: rdfs:rdf-schema
+    label: "ContainerMembershipProperty"
+    comment: "The class of container membership properties, rdf:_1, rdf:_2, ..., all of which are sub-properties of 'member'."
+    subClassOf: rdf:Property
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: member
+  namespace: rdfs
+spec:
+  rdf:
+    type: rdf:Property
+  rdfs:
+    isDefinedBy: rdfs:rdf-schema
+    label: "member"
+    comment: "A member of the subject resource."
+    domain: rdfs:Resource
+    range: rdfs:Resource
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Datatype
+  namespace: rdfs
+spec:
+  rdf:
+    type: rdfs:Class
+  rdfs:
+    isDefinedBy: rdfs:rdf-schema
+    label: "Datatype"
+    comment: "The class of RDF datatypes."
+    subClassOf: rdfs:Class

@@ -1,0 +1,15 @@
+meta {
+  name: xsd index.md upload
+  type: http
+  seq: 47
+}
+
+post {
+  url: {{iac-base-url}}/documents/xsd
+  body: multipartForm
+  auth: none
+}
+
+body:multipart-form {
+  document: @file(../xsd/index.md) @contentType(text/markdown)
+}

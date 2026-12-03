@@ -1,0 +1,23 @@
+meta {
+  name: 02 rdf/CustomResourceDefinitions.yaml
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{iac-base-url}}/apply
+  body: file
+  auth: none
+}
+
+headers {
+  Content-Type: application/yaml
+}
+
+body:file {
+  file: @file(../rdf/CustomResourceDefinitions.yaml) @contentType(application/yaml)
+}
+
+docs {
+  Part 2 of 16 of "RFC and BCP 14: kinds (every kind now has a closed group for every loaded vocabulary, even an empty one)".
+}

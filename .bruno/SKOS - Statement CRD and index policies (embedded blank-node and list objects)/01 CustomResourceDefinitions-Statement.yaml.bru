@@ -1,0 +1,23 @@
+meta {
+  name: 01 CustomResourceDefinitions/Statement.yaml
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{iac-base-url}}/apply
+  body: file
+  auth: none
+}
+
+headers {
+  Content-Type: application/yaml
+}
+
+body:file {
+  file: @file(../default/CustomResourceDefinitions/Statement.yaml) @contentType(application/yaml)
+}
+
+docs {
+  Part 1 of 3 of "SKOS: Statement CRD and index policies (embedded blank-node and list objects)".
+}

@@ -1,0 +1,23 @@
+meta {
+  name: 02 skos/statements.yaml
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{iac-base-url}}/apply
+  body: file
+  auth: none
+}
+
+headers {
+  Content-Type: application/yaml
+}
+
+body:file {
+  file: @file(../skos/statements.yaml) @contentType(application/yaml)
+}
+
+docs {
+  Part 2 of 3 of "SKOS: statements (and dc, whose skos:note predicates are now typed)".
+}

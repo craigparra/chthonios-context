@@ -1,0 +1,368 @@
+---
+# A reference whose target must be an instance of org:Organization: a CURIE or an absolute IRI (not type-checked), an embedded
+# blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
+# ResourceReference whose apiVersion (if given) and kind are org:Organization or one of its subclasses.
+# Generated; re-run when vocabularies are added.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: org-chthonios-org-v1-OrganizationRef
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/org-chthonios-org-v1-OrganizationRef'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'org.chthonios.org/v1/ResourceSchema/OrganizationRef'
+    description: A reference to an instance of org:Organization
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
+      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference"
+        anyOf:
+          - properties:
+              apiVersion:
+                const: 'org.chthonios.org/v1'
+              kind:
+                enum: [Organization, FormalOrganization, OrganizationalUnit, OrganizationalCollaboration]
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: org-chthonios-org-v1-OrganizationRefs
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/org-chthonios-org-v1-OrganizationRefs'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'org.chthonios.org/v1/ResourceSchema/OrganizationRefs'
+    description: One or more references to instances of org:Organization
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/org-chthonios-org-v1-OrganizationRef"
+      - type: array
+        minItems: 1
+        items:
+          $ref: "https://iac.chthonios.org/json-schemas/org-chthonios-org-v1-OrganizationRef"
+---
+# A reference whose target must be an instance of org:OrganizationalUnit: a CURIE or an absolute IRI (not type-checked), an embedded
+# blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
+# ResourceReference whose apiVersion (if given) and kind are org:OrganizationalUnit or one of its subclasses.
+# Generated; re-run when vocabularies are added.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: org-chthonios-org-v1-OrganizationalUnitRef
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/org-chthonios-org-v1-OrganizationalUnitRef'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'org.chthonios.org/v1/ResourceSchema/OrganizationalUnitRef'
+    description: A reference to an instance of org:OrganizationalUnit
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
+      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference"
+        anyOf:
+          - properties:
+              apiVersion:
+                const: 'org.chthonios.org/v1'
+              kind:
+                enum: [OrganizationalUnit]
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: org-chthonios-org-v1-OrganizationalUnitRefs
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/org-chthonios-org-v1-OrganizationalUnitRefs'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'org.chthonios.org/v1/ResourceSchema/OrganizationalUnitRefs'
+    description: One or more references to instances of org:OrganizationalUnit
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/org-chthonios-org-v1-OrganizationalUnitRef"
+      - type: array
+        minItems: 1
+        items:
+          $ref: "https://iac.chthonios.org/json-schemas/org-chthonios-org-v1-OrganizationalUnitRef"
+---
+# A reference whose target must be an instance of org:FormalOrganization: a CURIE or an absolute IRI (not type-checked), an embedded
+# blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
+# ResourceReference whose apiVersion (if given) and kind are org:FormalOrganization or one of its subclasses.
+# Generated; re-run when vocabularies are added.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: org-chthonios-org-v1-FormalOrganizationRef
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/org-chthonios-org-v1-FormalOrganizationRef'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'org.chthonios.org/v1/ResourceSchema/FormalOrganizationRef'
+    description: A reference to an instance of org:FormalOrganization
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
+      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference"
+        anyOf:
+          - properties:
+              apiVersion:
+                const: 'org.chthonios.org/v1'
+              kind:
+                enum: [FormalOrganization]
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: org-chthonios-org-v1-FormalOrganizationRefs
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/org-chthonios-org-v1-FormalOrganizationRefs'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'org.chthonios.org/v1/ResourceSchema/FormalOrganizationRefs'
+    description: One or more references to instances of org:FormalOrganization
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/org-chthonios-org-v1-FormalOrganizationRef"
+      - type: array
+        minItems: 1
+        items:
+          $ref: "https://iac.chthonios.org/json-schemas/org-chthonios-org-v1-FormalOrganizationRef"
+---
+# A reference whose target must be an instance of org:Role: a CURIE or an absolute IRI (not type-checked), an embedded
+# blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
+# ResourceReference whose apiVersion (if given) and kind are org:Role or one of its subclasses.
+# Generated; re-run when vocabularies are added.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: org-chthonios-org-v1-RoleRef
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/org-chthonios-org-v1-RoleRef'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'org.chthonios.org/v1/ResourceSchema/RoleRef'
+    description: A reference to an instance of org:Role
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
+      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference"
+        anyOf:
+          - properties:
+              apiVersion:
+                const: 'org.chthonios.org/v1'
+              kind:
+                enum: [Role]
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: org-chthonios-org-v1-RoleRefs
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/org-chthonios-org-v1-RoleRefs'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'org.chthonios.org/v1/ResourceSchema/RoleRefs'
+    description: One or more references to instances of org:Role
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/org-chthonios-org-v1-RoleRef"
+      - type: array
+        minItems: 1
+        items:
+          $ref: "https://iac.chthonios.org/json-schemas/org-chthonios-org-v1-RoleRef"
+---
+# A reference whose target must be an instance of org:Membership: a CURIE or an absolute IRI (not type-checked), an embedded
+# blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
+# ResourceReference whose apiVersion (if given) and kind are org:Membership or one of its subclasses.
+# Generated; re-run when vocabularies are added.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: org-chthonios-org-v1-MembershipRef
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/org-chthonios-org-v1-MembershipRef'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'org.chthonios.org/v1/ResourceSchema/MembershipRef'
+    description: A reference to an instance of org:Membership
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
+      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference"
+        anyOf:
+          - properties:
+              apiVersion:
+                const: 'org.chthonios.org/v1'
+              kind:
+                enum: [Membership]
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: org-chthonios-org-v1-MembershipRefs
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/org-chthonios-org-v1-MembershipRefs'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'org.chthonios.org/v1/ResourceSchema/MembershipRefs'
+    description: One or more references to instances of org:Membership
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/org-chthonios-org-v1-MembershipRef"
+      - type: array
+        minItems: 1
+        items:
+          $ref: "https://iac.chthonios.org/json-schemas/org-chthonios-org-v1-MembershipRef"
+---
+# A reference whose target must be an instance of org:Site: a CURIE or an absolute IRI (not type-checked), an embedded
+# blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
+# ResourceReference whose apiVersion (if given) and kind are org:Site or one of its subclasses.
+# Generated; re-run when vocabularies are added.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: org-chthonios-org-v1-SiteRef
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/org-chthonios-org-v1-SiteRef'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'org.chthonios.org/v1/ResourceSchema/SiteRef'
+    description: A reference to an instance of org:Site
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
+      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference"
+        anyOf:
+          - properties:
+              apiVersion:
+                const: 'org.chthonios.org/v1'
+              kind:
+                enum: [Site]
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: org-chthonios-org-v1-SiteRefs
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/org-chthonios-org-v1-SiteRefs'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'org.chthonios.org/v1/ResourceSchema/SiteRefs'
+    description: One or more references to instances of org:Site
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/org-chthonios-org-v1-SiteRef"
+      - type: array
+        minItems: 1
+        items:
+          $ref: "https://iac.chthonios.org/json-schemas/org-chthonios-org-v1-SiteRef"
+---
+# A reference whose target must be an instance of org:ChangeEvent: a CURIE or an absolute IRI (not type-checked), an embedded
+# blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
+# ResourceReference whose apiVersion (if given) and kind are org:ChangeEvent or one of its subclasses.
+# Generated; re-run when vocabularies are added.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: org-chthonios-org-v1-ChangeEventRef
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/org-chthonios-org-v1-ChangeEventRef'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'org.chthonios.org/v1/ResourceSchema/ChangeEventRef'
+    description: A reference to an instance of org:ChangeEvent
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
+      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference"
+        anyOf:
+          - properties:
+              apiVersion:
+                const: 'org.chthonios.org/v1'
+              kind:
+                enum: [ChangeEvent]
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: org-chthonios-org-v1-ChangeEventRefs
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/org-chthonios-org-v1-ChangeEventRefs'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'org.chthonios.org/v1/ResourceSchema/ChangeEventRefs'
+    description: One or more references to instances of org:ChangeEvent
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/org-chthonios-org-v1-ChangeEventRef"
+      - type: array
+        minItems: 1
+        items:
+          $ref: "https://iac.chthonios.org/json-schemas/org-chthonios-org-v1-ChangeEventRef"
+---
+# A reference whose target must be an instance of org:Post: a CURIE or an absolute IRI (not type-checked), an embedded
+# blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
+# ResourceReference whose apiVersion (if given) and kind are org:Post or one of its subclasses.
+# Generated; re-run when vocabularies are added.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: org-chthonios-org-v1-PostRef
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/org-chthonios-org-v1-PostRef'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'org.chthonios.org/v1/ResourceSchema/PostRef'
+    description: A reference to an instance of org:Post
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
+      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference"
+        anyOf:
+          - properties:
+              apiVersion:
+                const: 'org.chthonios.org/v1'
+              kind:
+                enum: [Post]
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: org-chthonios-org-v1-PostRefs
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/org-chthonios-org-v1-PostRefs'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'org.chthonios.org/v1/ResourceSchema/PostRefs'
+    description: One or more references to instances of org:Post
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/org-chthonios-org-v1-PostRef"
+      - type: array
+        minItems: 1
+        items:
+          $ref: "https://iac.chthonios.org/json-schemas/org-chthonios-org-v1-PostRef"

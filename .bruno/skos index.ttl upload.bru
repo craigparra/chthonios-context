@@ -1,0 +1,15 @@
+meta {
+  name: skos index.ttl upload
+  type: http
+  seq: 68
+}
+
+post {
+  url: {{iac-base-url}}/documents/skos
+  body: multipartForm
+  auth: none
+}
+
+body:multipart-form {
+  document: @file(../skos/index.ttl) @contentType(text/turtle)
+}

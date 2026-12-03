@@ -1,0 +1,23 @@
+meta {
+  name: 05 dc/instances.yaml
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{iac-base-url}}/apply
+  body: file
+  auth: none
+}
+
+headers {
+  Content-Type: application/yaml
+}
+
+body:file {
+  file: @file(../dc/instances.yaml) @contentType(application/yaml)
+}
+
+docs {
+  Part 5 of 11 of "Dublin Core: typed resources (and rdfs instances, which lost dcterms.name)".
+}

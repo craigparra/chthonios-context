@@ -1,0 +1,15 @@
+meta {
+  name: rfc index.ttl upload
+  type: http
+  seq: 136
+}
+
+post {
+  url: {{iac-base-url}}/documents/rfc
+  body: multipartForm
+  auth: none
+}
+
+body:multipart-form {
+  document: @file(../rfc/index.ttl) @contentType(text/turtle)
+}

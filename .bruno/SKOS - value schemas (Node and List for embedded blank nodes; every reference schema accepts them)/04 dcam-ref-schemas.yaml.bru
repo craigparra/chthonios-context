@@ -1,0 +1,23 @@
+meta {
+  name: 04 dcam/ref-schemas.yaml
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{iac-base-url}}/apply
+  body: file
+  auth: none
+}
+
+headers {
+  Content-Type: application/yaml
+}
+
+body:file {
+  file: @file(../dcam/ref-schemas.yaml) @contentType(application/yaml)
+}
+
+docs {
+  Part 4 of 7 of "SKOS: value schemas (Node and List for embedded blank nodes; every reference schema accepts them)".
+}

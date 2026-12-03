@@ -1,0 +1,23 @@
+meta {
+  name: 01 ResourceIndexPolicy/context-chthonios-org-v1-Statement.yaml
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{iac-base-url}}/apply
+  body: file
+  auth: none
+}
+
+headers {
+  Content-Type: application/yaml
+}
+
+body:file {
+  file: @file(../default/ResourceIndexPolicy/context-chthonios-org-v1-Statement.yaml) @contentType(application/yaml)
+}
+
+docs {
+  Part 1 of 2 of "index policies for Statement".
+}

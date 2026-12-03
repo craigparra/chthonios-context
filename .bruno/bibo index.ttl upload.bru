@@ -1,0 +1,15 @@
+meta {
+  name: bibo index.ttl upload
+  type: http
+  seq: 147
+}
+
+post {
+  url: {{iac-base-url}}/documents/bibo
+  body: multipartForm
+  auth: none
+}
+
+body:multipart-form {
+  document: @file(../bibo/index.ttl) @contentType(text/turtle)
+}

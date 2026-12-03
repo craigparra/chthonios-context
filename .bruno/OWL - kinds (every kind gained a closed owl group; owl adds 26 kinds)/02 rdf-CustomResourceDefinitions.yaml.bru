@@ -1,0 +1,23 @@
+meta {
+  name: 02 rdf/CustomResourceDefinitions.yaml
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{iac-base-url}}/apply
+  body: file
+  auth: none
+}
+
+headers {
+  Content-Type: application/yaml
+}
+
+body:file {
+  file: @file(../rdf/CustomResourceDefinitions.yaml) @contentType(application/yaml)
+}
+
+docs {
+  Part 2 of 6 of "OWL: kinds (every kind gained a closed owl group; owl adds 26 kinds)".
+}

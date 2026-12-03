@@ -1,0 +1,23 @@
+meta {
+  name: 10 prov/CustomResourceDefinitions.yaml
+  type: http
+  seq: 10
+}
+
+post {
+  url: {{iac-base-url}}/apply
+  body: file
+  auth: none
+}
+
+headers {
+  Content-Type: application/yaml
+}
+
+body:file {
+  file: @file(../prov/CustomResourceDefinitions.yaml) @contentType(application/yaml)
+}
+
+docs {
+  Part 10 of 10 of "VANN and PROV: kinds (every kind gained closed vann and prov groups; prov adds 50 kinds)".
+}

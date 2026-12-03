@@ -1,0 +1,15 @@
+meta {
+  name: rfc rfc-bcp14-example.ttl upload
+  type: http
+  seq: 137
+}
+
+post {
+  url: {{iac-base-url}}/documents/rfc
+  body: multipartForm
+  auth: none
+}
+
+body:multipart-form {
+  document: @file(../rfc/rfc-bcp14-example.ttl) @contentType(text/turtle)
+}

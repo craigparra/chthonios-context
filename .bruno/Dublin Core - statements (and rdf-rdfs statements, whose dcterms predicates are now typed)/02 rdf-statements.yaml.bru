@@ -1,0 +1,23 @@
+meta {
+  name: 02 rdf/statements.yaml
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{iac-base-url}}/apply
+  body: file
+  auth: none
+}
+
+headers {
+  Content-Type: application/yaml
+}
+
+body:file {
+  file: @file(../rdf/statements.yaml) @contentType(application/yaml)
+}
+
+docs {
+  Part 2 of 6 of "Dublin Core: statements (and rdf/rdfs statements, whose dcterms predicates are now typed)".
+}

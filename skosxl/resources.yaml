@@ -1,0 +1,137 @@
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: skos-xl
+  namespace: skosxl
+spec:
+  rdf:
+    type: owl:Ontology
+  dcterms:
+    creator:
+      - "Alistair Miles"
+      - "Sean Bechhofer"
+    title: { value: "SKOS XL Vocabulary", language: en }
+    contributor: "Participants in W3C's Semantic Web Deployment Working Group."
+    description: { value: "An RDF vocabulary extending SKOS and allowing the description and linking of lexical entities.", language: en }
+  rdfs:
+    seeAlso: "http://www.w3.org/2008/05/skos"
+  owl:
+    imports: skos:core
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Label
+  namespace: skosxl
+spec:
+  rdfs:
+    label: { value: "Label", language: en }
+    isDefinedBy: skosxl:skos-xl
+    subClassOf: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"skosxl:literalForm","cardinality":{"value":"1","datatype":"xsd:nonNegativeInteger"}}}
+  skos:
+    definition: { value: "A special class of lexical entities.", language: en }
+  rdf:
+    type: owl:Class
+  owl:
+    disjointWith:
+      - skos:Concept
+      - skos:Collection
+      - skos:ConceptScheme
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: literalForm
+  namespace: skosxl
+spec:
+  rdfs:
+    label: { value: "literal form", language: en }
+    isDefinedBy: skosxl:skos-xl
+    comment:
+      - { value: "If two instances of the class skosxl:Label have the same literal form, they are not necessarily the same resource.", language: en }
+      - { value: "The range of skosxl:literalForm is the class of RDF plain literals.", language: en }
+    domain: skosxl:Label
+  skos:
+    definition: { value: "The property skosxl:literalForm is used to give the literal form of an skosxl:Label.", language: en }
+  rdf:
+    type:
+      - owl:DatatypeProperty
+      - rdf:Property
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: prefLabel
+  namespace: skosxl
+spec:
+  rdfs:
+    label: { value: "preferred label", language: en }
+    isDefinedBy: skosxl:skos-xl
+    seeAlso: skos:prefLabel
+    range: skosxl:Label
+    comment: { value: "If C skosxl:prefLabel L and L skosxl:literalForm V, then X skos:prefLabel V.", language: en }
+  skos:
+    definition: { value: "The property skosxl:prefLabel is used to associate an skosxl:Label with a skos:Concept. The property is analogous to skos:prefLabel.", language: en }
+  rdf:
+    type:
+      - owl:ObjectProperty
+      - rdf:Property
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: altLabel
+  namespace: skosxl
+spec:
+  rdfs:
+    label: { value: "alternative label", language: en }
+    isDefinedBy: skosxl:skos-xl
+    seeAlso: skos:altLabel
+    range: skosxl:Label
+    comment: { value: "If C skosxl:altLabel L and L skosxl:literalForm V, then X skos:altLabel V.", language: en }
+  skos:
+    definition: { value: "The property skosxl:altLabel is used to associate an skosxl:Label with a skos:Concept. The property is analogous to skos:altLabel.", language: en }
+  rdf:
+    type:
+      - owl:ObjectProperty
+      - rdf:Property
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: hiddenLabel
+  namespace: skosxl
+spec:
+  rdfs:
+    label: { value: "hidden label", language: en }
+    isDefinedBy: skosxl:skos-xl
+    seeAlso: skos:hiddenLabel
+    range: skosxl:Label
+    comment: { value: "If C skosxl:hiddenLabel L and L skosxl:literalForm V, then C skos:hiddenLabel V.", language: en }
+  skos:
+    definition: { value: "The property skosxl:hiddenLabel is used to associate an skosxl:Label with a skos:Concept. The property is analogous to skos:hiddenLabel.", language: en }
+  rdf:
+    type:
+      - owl:ObjectProperty
+      - rdf:Property
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: labelRelation
+  namespace: skosxl
+spec:
+  rdfs:
+    label: { value: "label relation", language: en }
+    isDefinedBy: skosxl:skos-xl
+    domain: skosxl:Label
+    range: skosxl:Label
+  skos:
+    definition: { value: "The property skosxl:labelRelation is used for representing binary ('direct') relations between instances of the class skosxl:Label.", language: en }
+    scopeNote: { value: "skosxl:labelRelation is not intended to be used directly, but rather as the basis for a design pattern which can be refined for more specific labeling scenarios.", language: en }
+  rdf:
+    type:
+      - owl:ObjectProperty
+      - owl:SymmetricProperty
+      - rdf:Property

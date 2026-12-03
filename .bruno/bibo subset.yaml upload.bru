@@ -1,0 +1,15 @@
+meta {
+  name: bibo subset.yaml upload
+  type: http
+  seq: 148
+}
+
+post {
+  url: {{iac-base-url}}/documents/bibo
+  body: multipartForm
+  auth: none
+}
+
+body:multipart-form {
+  document: @file(../bibo/subset.yaml) @contentType(application/yaml)
+}

@@ -1,0 +1,23 @@
+meta {
+  name: 14 dcat/CustomResourceDefinitions.yaml
+  type: http
+  seq: 14
+}
+
+post {
+  url: {{iac-base-url}}/apply
+  body: file
+  auth: none
+}
+
+headers {
+  Content-Type: application/yaml
+}
+
+body:file {
+  file: @file(../dcat/CustomResourceDefinitions.yaml) @contentType(application/yaml)
+}
+
+docs {
+  Part 14 of 14 of "DCAT, ORG, Time and vCard: kinds (every kind gained closed time, vcard, org and dcat groups)".
+}

@@ -1,0 +1,23 @@
+meta {
+  name: 03 dcam/statements.yaml
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{iac-base-url}}/apply
+  body: file
+  auth: none
+}
+
+headers {
+  Content-Type: application/yaml
+}
+
+body:file {
+  file: @file(../dcam/statements.yaml) @contentType(application/yaml)
+}
+
+docs {
+  Part 3 of 8 of "OWL: statements (references to the ontology headers changed kind)".
+}

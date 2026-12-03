@@ -1,0 +1,1344 @@
+###
+# @name core setup (yaml)
+POST {{iac-base-url}}/apply
+Content-Type: application/yaml
+#x-chth-iam-passphrase: {{iac-passphrase}}
+
+#apiVersion: iac.chthonios.org/v1
+#kind: Cryptograph
+#metadata:
+#  name: super
+#spec:
+#  key: {{iac-passphrase}}
+#  passphrase: {{jasypt-encryptor-password}}
+#  salt: {{jasypt-encryptor-password}}
+#  iterations: 1
+
+< ./default/ApiGroup/index.yaml
+#< ./default/Aliases/index.yaml
+< ./default/ResourceSchema/index.yaml
+< ./default/ResourceIndexPolicy/Event.yaml
+< ./default/ResourceLogPolicy/index.yaml
+#< ./default/Role/index.yaml
+#< ./default/RoleBinding/index.yaml
+
+###
+# @name CRD for Statement
+POST {{iac-base-url}}/apply
+Content-Type: application/yaml
+
+< ./default/CustomResourceDefinitions/Statement.yaml
+
+###
+# @name index policies for Statement
+# One policy per Statement kind, each with spec.apiVersion and a long-form name (needs the chthonios build with
+# ResourceIndexPolicySpec.apiVersion). Delete an older bare 'Statement' policy if one was applied: with no spec.apiVersion
+# it still applies to any Statement kind that lacks a policy of its own.
+POST {{iac-base-url}}/apply
+Content-Type: application/yaml
+
+< ./default/ResourceIndexPolicy/context-chthonios-org-v1-Statement.yaml
+< ./default/ResourceIndexPolicy/rdf-chthonios-org-v1-Statement.yaml
+
+###
+# @name NS for context
+POST {{iac-base-url}}/apply
+Content-Type: application/yaml
+
+#< ./default/Namespace/context.yaml
+< ./context/resources/index.yaml
+
+###
+# @name Markdown index upload
+POST {{iac-base-url}}/documents/context
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="document"; filename="index.md"
+Content-Type: text/markdown
+
+< ./context/index.md
+--WebAppBoundary--
+
+###
+# @name Markdown content upload
+POST {{iac-base-url}}/documents/context
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="document"; filename="context.md"
+Content-Type: text/markdown
+
+< ./context/context.md
+--WebAppBoundary--
+
+###
+# @name get CRD for Statement
+GET {{iac-base-url}}/namespaces/default/crds/Statement
+Accept: application/json
+
+###
+# @name get context resources
+GET {{iac-base-url}}/namespaces/context/-/resources
+
+###
+# @name NS for rdf, rdfs, owl and dcterms
+POST {{iac-base-url}}/apply
+Content-Type: application/yaml
+
+< ./default/Namespace/index.yaml
+
+###
+# @name rdfs resources (redundant: the typed kinds replace these; kept for reference)
+POST {{iac-base-url}}/apply
+Content-Type: application/yaml
+
+#< ./rdfs/resources.yaml
+
+###
+# @name rdfs statements
+POST {{iac-base-url}}/apply
+Content-Type: application/yaml
+
+< ./rdfs/statements.yaml
+
+###
+# @name rdfs markdown upload
+POST {{iac-base-url}}/documents/rdfs
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="document"; filename="index.md"
+Content-Type: text/markdown
+
+< ./rdfs/index.md
+--WebAppBoundary--
+
+###
+# @name rdfs turtle upload
+POST {{iac-base-url}}/documents/rdfs
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="document"; filename="index.ttl"
+Content-Type: text/turtle
+
+< ./rdfs/index.ttl
+--WebAppBoundary--
+
+###
+# @name rdf markdown upload
+POST {{iac-base-url}}/documents/rdf
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="document"; filename="index.md"
+Content-Type: text/markdown
+
+< ./rdf/index.md
+--WebAppBoundary--
+
+###
+# @name rdf turtle upload
+POST {{iac-base-url}}/documents/rdf
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="document"; filename="index.ttl"
+Content-Type: text/turtle
+
+< ./rdf/index.ttl
+--WebAppBoundary--
+
+###
+# @name get rdfs resources
+#GET {{iac-base-url}}/namespaces/rdfs/resources
+
+###
+# @name get rdfs statements
+GET {{iac-base-url}}/namespaces/rdfs/statements?apiVersion=context.chthonios.org/v1
+
+###
+# @name get statements across namespaces (one apiVersion: context and rdf both define Statement)
+GET {{iac-base-url}}/kinds/Statement?apiVersion=context.chthonios.org/v1
+
+###
+# @name get every rdf:type statement across namespaces, filtered on the predicate index column
+GET {{iac-base-url}}/kinds/Statement?apiVersion=context.chthonios.org/v1&w=predicate = rdf.chthonios.org/v1/rdf/Property/type
+
+###
+# @name rdf resources (redundant: the typed kinds replace these; kept for reference)
+POST {{iac-base-url}}/apply
+Content-Type: application/yaml
+
+#< ./rdf/resources.yaml
+
+###
+# @name rdf statements
+POST {{iac-base-url}}/apply
+Content-Type: application/yaml
+
+< ./rdf/statements.yaml
+
+###
+# @name rdf and rdfs value schemas
+# Shared value schemas first (Curie, Iri, Literal, ...), then the generated reference schemas that use them.
+POST {{iac-base-url}}/apply
+Content-Type: application/yaml
+
+< ./rdfs/schemas.yaml
+< ./rdfs/ref-schemas.yaml
+< ./rdf/ref-schemas.yaml
+
+###
+# @name rdf and rdfs kinds (CRDs)
+# Needs the value schemas above. Note: once applied, a bare kind 'Statement' is ambiguous (context and rdf);
+# pass ?apiVersion= on URL calls for Statement, Resource and Class.
+POST {{iac-base-url}}/apply
+Content-Type: application/yaml
+
+< ./rdfs/CustomResourceDefinitions.yaml
+< ./rdf/CustomResourceDefinitions.yaml
+
+###
+# @name rdfs instances
+# Needs the kinds above. Not rdfs/examples.yaml: its Class, Datatype and rdf-schema duplicate these.
+POST {{iac-base-url}}/apply
+Content-Type: application/yaml
+
+< ./rdfs/instances.yaml
+< ./rdfs/classes.yaml
+< ./rdfs/properties.yaml
+
+###
+# @name rdf instances
+POST {{iac-base-url}}/apply
+Content-Type: application/yaml
+
+< ./rdf/instances.yaml
+< ./rdf/classes.yaml
+< ./rdf/properties.yaml
+
+###
+# @name get rdfs classes
+GET {{iac-base-url}}/namespaces/rdfs/rdfs-classes?apiVersion=rdfs.chthonios.org/v1
+
+###
+# @name get rdf properties
+GET {{iac-base-url}}/namespaces/rdf/rdf-properties?apiVersion=rdf.chthonios.org/v1
+
+###
+# @name Dublin Core: Statement CRD (re-apply: object now takes {value, language|datatype})
+POST {{iac-base-url}}/apply
+Content-Type: application/yaml
+
+< ./default/CustomResourceDefinitions/Statement.yaml
+
+###
+# @name Dublin Core: namespaces (dc, dcam, dcmitype; dcterms already declared)
+POST {{iac-base-url}}/apply
+Content-Type: application/yaml
+
+< ./default/Namespace/index.yaml
+
+###
+# @name Dublin Core: value schemas and kinds
+# rdf and rdfs CRDs are re-applied: every kind gained closed dc, dcam and dcterms groups.
+# dc, dcterms and dcmitype have no reference schemas (their ref-schemas.yaml files are empty).
+POST {{iac-base-url}}/apply
+Content-Type: application/yaml
+
+< ./dcam/ref-schemas.yaml
+< ./rdfs/CustomResourceDefinitions.yaml
+< ./rdf/CustomResourceDefinitions.yaml
+< ./dcam/CustomResourceDefinitions.yaml
+< ./dcterms/CustomResourceDefinitions.yaml
+< ./dcmitype/CustomResourceDefinitions.yaml
+
+###
+# @name Dublin Core: typed resources (and rdfs instances, which lost dcterms.name)
+POST {{iac-base-url}}/apply
+Content-Type: application/yaml
+
+< ./rdfs/instances.yaml
+< ./dcam/instances.yaml
+< ./dcam/classes.yaml
+< ./dcam/properties.yaml
+< ./dc/instances.yaml
+< ./dc/properties.yaml
+< ./dcterms/instances.yaml
+< ./dcterms/classes.yaml
+< ./dcterms/properties.yaml
+< ./dcmitype/instances.yaml
+< ./dcmitype/classes.yaml
+
+###
+# @name Dublin Core: statements (and rdf/rdfs statements, whose dcterms predicates are now typed)
+POST {{iac-base-url}}/apply
+Content-Type: application/yaml
+
+< ./rdfs/statements.yaml
+< ./rdf/statements.yaml
+< ./dcam/statements.yaml
+< ./dc/statements.yaml
+< ./dcterms/statements.yaml
+< ./dcmitype/statements.yaml
+
+###
+# @name dcam index.md upload
+POST {{iac-base-url}}/documents/dcam
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="document"; filename="index.md"
+Content-Type: text/markdown
+
+< ./dcam/index.md
+--WebAppBoundary--
+
+###
+# @name dcam index.ttl upload
+POST {{iac-base-url}}/documents/dcam
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="document"; filename="index.ttl"
+Content-Type: text/turtle
+
+< ./dcam/index.ttl
+--WebAppBoundary--
+
+###
+# @name dc index.md upload
+POST {{iac-base-url}}/documents/dc
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="document"; filename="index.md"
+Content-Type: text/markdown
+
+< ./dc/index.md
+--WebAppBoundary--
+
+###
+# @name dc index.ttl upload
+POST {{iac-base-url}}/documents/dc
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="document"; filename="index.ttl"
+Content-Type: text/turtle
+
+< ./dc/index.ttl
+--WebAppBoundary--
+
+###
+# @name dcterms index.md upload
+POST {{iac-base-url}}/documents/dcterms
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="document"; filename="index.md"
+Content-Type: text/markdown
+
+< ./dcterms/index.md
+--WebAppBoundary--
+
+###
+# @name dcterms index.ttl upload
+POST {{iac-base-url}}/documents/dcterms
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="document"; filename="index.ttl"
+Content-Type: text/turtle
+
+< ./dcterms/index.ttl
+--WebAppBoundary--
+
+###
+# @name dcmitype index.md upload
+POST {{iac-base-url}}/documents/dcmitype
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="document"; filename="index.md"
+Content-Type: text/markdown
+
+< ./dcmitype/index.md
+--WebAppBoundary--
+
+###
+# @name dcmitype index.ttl upload
+POST {{iac-base-url}}/documents/dcmitype
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="document"; filename="index.ttl"
+Content-Type: text/turtle
+
+< ./dcmitype/index.ttl
+--WebAppBoundary--
+
+###
+# @name get dcmitype kinds' instances (classes)
+GET {{iac-base-url}}/namespaces/dcmitype/rdfs-classes?apiVersion=rdfs.chthonios.org/v1
+
+###
+# @name get dcterms properties
+GET {{iac-base-url}}/namespaces/dcterms/rdf-properties?apiVersion=rdf.chthonios.org/v1
+
+###
+# @name get dcterms statements
+GET {{iac-base-url}}/namespaces/dcterms/statements?apiVersion=context.chthonios.org/v1
+
+###
+# @name XSD: namespace
+POST {{iac-base-url}}/apply
+Content-Type: application/yaml
+
+< ./default/Namespace/index.yaml
+
+###
+# @name XSD: datatypes and ontology
+# No kinds: each datatype is an rdfs.chthonios.org/v1 Datatype in namespace xsd.
+POST {{iac-base-url}}/apply
+Content-Type: application/yaml
+
+< ./xsd/instances.yaml
+< ./xsd/classes.yaml
+
+###
+# @name XSD: statements
+POST {{iac-base-url}}/apply
+Content-Type: application/yaml
+
+< ./xsd/statements.yaml
+
+###
+# @name xsd index.md upload
+POST {{iac-base-url}}/documents/xsd
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="document"; filename="index.md"
+Content-Type: text/markdown
+
+< ./xsd/index.md
+--WebAppBoundary--
+
+###
+# @name xsd index.ttl upload
+POST {{iac-base-url}}/documents/xsd
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="document"; filename="index.ttl"
+Content-Type: text/turtle
+
+< ./xsd/index.ttl
+--WebAppBoundary--
+
+###
+# @name get xsd datatypes
+GET {{iac-base-url}}/namespaces/xsd/rdfs-datatypes?apiVersion=rdfs.chthonios.org/v1
+
+###
+# @name OWL: value schemas (every reference schema now also accepts an absolute IRI)
+POST {{iac-base-url}}/apply
+Content-Type: application/yaml
+
+< ./rdfs/ref-schemas.yaml
+< ./rdf/ref-schemas.yaml
+< ./dcam/ref-schemas.yaml
+< ./owl/ref-schemas.yaml
+
+###
+# @name OWL: kinds (every kind gained a closed owl group; owl adds 26 kinds)
+POST {{iac-base-url}}/apply
+Content-Type: application/yaml
+
+< ./rdfs/CustomResourceDefinitions.yaml
+< ./rdf/CustomResourceDefinitions.yaml
+< ./dcam/CustomResourceDefinitions.yaml
+< ./dcterms/CustomResourceDefinitions.yaml
+< ./dcmitype/CustomResourceDefinitions.yaml
+< ./owl/CustomResourceDefinitions.yaml
+
+###
+# @name OWL: typed resources (ontology headers typed owl:Ontology are now kind Ontology in owl.chthonios.org/v1)
+POST {{iac-base-url}}/apply
+Content-Type: application/yaml
+
+< ./rdfs/instances.yaml
+< ./rdfs/classes.yaml
+< ./rdfs/properties.yaml
+< ./rdf/instances.yaml
+< ./rdf/classes.yaml
+< ./rdf/properties.yaml
+< ./dcam/instances.yaml
+< ./dcam/classes.yaml
+< ./dcam/properties.yaml
+< ./dc/instances.yaml
+< ./dc/properties.yaml
+< ./dcterms/instances.yaml
+< ./dcterms/classes.yaml
+< ./dcterms/properties.yaml
+< ./dcmitype/instances.yaml
+< ./dcmitype/classes.yaml
+< ./xsd/instances.yaml
+< ./xsd/classes.yaml
+< ./owl/instances.yaml
+< ./owl/classes.yaml
+< ./owl/properties.yaml
+
+###
+# @name OWL: delete the old rdfs ontology header (was kind Resource, now kind Ontology)
+DELETE {{iac-base-url}}/namespaces/rdfs/rdfs-resources/rdf-schema?apiVersion=rdfs.chthonios.org/v1
+
+###
+# @name OWL: delete the old rdf ontology header (was kind Resource, now kind Ontology)
+DELETE {{iac-base-url}}/namespaces/rdf/rdfs-resources/22-rdf-syntax-ns?apiVersion=rdfs.chthonios.org/v1
+
+###
+# @name OWL: delete the old xsd ontology header (was kind Resource, now kind Ontology)
+DELETE {{iac-base-url}}/namespaces/xsd/rdfs-resources/XMLSchema?apiVersion=rdfs.chthonios.org/v1
+
+###
+# @name OWL: statements (references to the ontology headers changed kind)
+POST {{iac-base-url}}/apply
+Content-Type: application/yaml
+
+< ./rdfs/statements.yaml
+< ./rdf/statements.yaml
+< ./dcam/statements.yaml
+< ./dc/statements.yaml
+< ./dcterms/statements.yaml
+< ./dcmitype/statements.yaml
+< ./xsd/statements.yaml
+< ./owl/statements.yaml
+
+###
+# @name owl index.md upload
+POST {{iac-base-url}}/documents/owl
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="document"; filename="index.md"
+Content-Type: text/markdown
+
+< ./owl/index.md
+--WebAppBoundary--
+
+###
+# @name owl index.ttl upload
+POST {{iac-base-url}}/documents/owl
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="document"; filename="index.ttl"
+Content-Type: text/turtle
+
+< ./owl/index.ttl
+--WebAppBoundary--
+
+###
+# @name get owl kinds (CRDs)
+GET {{iac-base-url}}/kinds/CustomResourceDefinition?w=name like owl-chthonios-org-v1%
+
+###
+# @name get ontologies across namespaces
+GET {{iac-base-url}}/kinds/Ontology?apiVersion=owl.chthonios.org/v1
+
+###
+# @name SKOS: Statement CRD and index policies (embedded blank-node and list objects)
+POST {{iac-base-url}}/apply
+Content-Type: application/yaml
+
+< ./default/CustomResourceDefinitions/Statement.yaml
+< ./default/ResourceIndexPolicy/context-chthonios-org-v1-Statement.yaml
+< ./default/ResourceIndexPolicy/rdf-chthonios-org-v1-Statement.yaml
+
+###
+# @name SKOS: namespaces (skos, skosxl)
+POST {{iac-base-url}}/apply
+Content-Type: application/yaml
+
+< ./default/Namespace/index.yaml
+
+###
+# @name SKOS: value schemas (Node and List for embedded blank nodes; every reference schema accepts them)
+POST {{iac-base-url}}/apply
+Content-Type: application/yaml
+
+< ./rdfs/schemas.yaml
+< ./rdfs/ref-schemas.yaml
+< ./rdf/ref-schemas.yaml
+< ./dcam/ref-schemas.yaml
+< ./owl/ref-schemas.yaml
+< ./skos/ref-schemas.yaml
+< ./skosxl/ref-schemas.yaml
+
+###
+# @name SKOS: kinds (every kind gained closed skos and skosxl groups)
+POST {{iac-base-url}}/apply
+Content-Type: application/yaml
+
+< ./rdfs/CustomResourceDefinitions.yaml
+< ./rdf/CustomResourceDefinitions.yaml
+< ./dcam/CustomResourceDefinitions.yaml
+< ./dcterms/CustomResourceDefinitions.yaml
+< ./dcmitype/CustomResourceDefinitions.yaml
+< ./owl/CustomResourceDefinitions.yaml
+< ./skos/CustomResourceDefinitions.yaml
+< ./skosxl/CustomResourceDefinitions.yaml
+
+###
+# @name SKOS: typed resources
+POST {{iac-base-url}}/apply
+Content-Type: application/yaml
+
+< ./skos/instances.yaml
+< ./skos/classes.yaml
+< ./skos/properties.yaml
+< ./skosxl/instances.yaml
+< ./skosxl/classes.yaml
+< ./skosxl/properties.yaml
+
+###
+# @name SKOS: statements (and dc, whose skos:note predicates are now typed)
+POST {{iac-base-url}}/apply
+Content-Type: application/yaml
+
+< ./dc/statements.yaml
+< ./skos/statements.yaml
+< ./skosxl/statements.yaml
+
+###
+# @name skos index.md upload
+POST {{iac-base-url}}/documents/skos
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="document"; filename="index.md"
+Content-Type: text/markdown
+
+< ./skos/index.md
+--WebAppBoundary--
+
+###
+# @name skos index.ttl upload
+POST {{iac-base-url}}/documents/skos
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="document"; filename="index.ttl"
+Content-Type: text/turtle
+
+< ./skos/index.ttl
+--WebAppBoundary--
+
+###
+# @name skosxl index.md upload
+POST {{iac-base-url}}/documents/skosxl
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="document"; filename="index.md"
+Content-Type: text/markdown
+
+< ./skosxl/index.md
+--WebAppBoundary--
+
+###
+# @name skosxl index.ttl upload
+POST {{iac-base-url}}/documents/skosxl
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="document"; filename="index.ttl"
+Content-Type: text/turtle
+
+< ./skosxl/index.ttl
+--WebAppBoundary--
+
+###
+# @name get skos concepts (none until a concept scheme is loaded)
+GET {{iac-base-url}}/kinds/Concept?apiVersion=skos.chthonios.org/v1
+
+###
+# @name get skos object properties (SKOS properties are owl ObjectProperty, AnnotationProperty or DatatypeProperty)
+GET {{iac-base-url}}/namespaces/skos/owl-object-properties?apiVersion=owl.chthonios.org/v1
+
+###
+# @name FOAF: namespace
+POST {{iac-base-url}}/apply
+Content-Type: application/yaml
+
+< ./default/Namespace/index.yaml
+
+###
+# @name FOAF: value schemas
+POST {{iac-base-url}}/apply
+Content-Type: application/yaml
+
+< ./foaf/ref-schemas.yaml
+
+###
+# @name FOAF: kinds (every kind gained a closed foaf group; foaf adds 13 kinds)
+POST {{iac-base-url}}/apply
+Content-Type: application/yaml
+
+< ./rdfs/CustomResourceDefinitions.yaml
+< ./rdf/CustomResourceDefinitions.yaml
+< ./dcam/CustomResourceDefinitions.yaml
+< ./dcterms/CustomResourceDefinitions.yaml
+< ./dcmitype/CustomResourceDefinitions.yaml
+< ./owl/CustomResourceDefinitions.yaml
+< ./skos/CustomResourceDefinitions.yaml
+< ./skosxl/CustomResourceDefinitions.yaml
+< ./foaf/CustomResourceDefinitions.yaml
+
+###
+# @name FOAF: delete givenName/givenname, which the service merged (it matches names case-insensitively; givenname is now givenname-2)
+DELETE {{iac-base-url}}/namespaces/foaf/owl-datatype-properties/givenname?apiVersion=owl.chthonios.org/v1
+
+###
+# @name FOAF: delete merged statement givenname-a-rdf-Property
+DELETE {{iac-base-url}}/namespaces/foaf/statements/givenname-a-rdf-Property?apiVersion=context.chthonios.org/v1
+
+###
+# @name FOAF: delete merged statement givenname-a-owl-DatatypeProperty
+DELETE {{iac-base-url}}/namespaces/foaf/statements/givenname-a-owl-DatatypeProperty?apiVersion=context.chthonios.org/v1
+
+###
+# @name FOAF: delete merged statement givenname-rdfs-label
+DELETE {{iac-base-url}}/namespaces/foaf/statements/givenname-rdfs-label?apiVersion=context.chthonios.org/v1
+
+###
+# @name FOAF: delete merged statement givenname-rdfs-comment
+DELETE {{iac-base-url}}/namespaces/foaf/statements/givenname-rdfs-comment?apiVersion=context.chthonios.org/v1
+
+###
+# @name FOAF: delete merged statement givenname-vs-term_status
+DELETE {{iac-base-url}}/namespaces/foaf/statements/givenname-vs-term_status?apiVersion=context.chthonios.org/v1
+
+###
+# @name FOAF: delete merged statement givenname-rdfs-isDefinedBy-foaf-foaf-0_1
+DELETE {{iac-base-url}}/namespaces/foaf/statements/givenname-rdfs-isDefinedBy-foaf-foaf-0_1?apiVersion=context.chthonios.org/v1
+
+###
+# @name FOAF: typed resources (and dcterms properties: creator owl:equivalentProperty is now a typed foaf:maker; skos and skosxl properties now take their most specific OWL kind)
+POST {{iac-base-url}}/apply
+Content-Type: application/yaml
+
+< ./foaf/instances.yaml
+< ./foaf/classes.yaml
+< ./foaf/properties.yaml
+< ./dcterms/properties.yaml
+< ./skos/properties.yaml
+< ./skosxl/properties.yaml
+
+###
+# @name FOAF: delete the old skos:broaderTransitive (was kind ObjectProperty, now its most specific OWL kind)
+DELETE {{iac-base-url}}/namespaces/skos/owl-object-properties/broaderTransitive?apiVersion=owl.chthonios.org/v1
+
+###
+# @name FOAF: delete the old skos:narrowerTransitive (was kind ObjectProperty, now its most specific OWL kind)
+DELETE {{iac-base-url}}/namespaces/skos/owl-object-properties/narrowerTransitive?apiVersion=owl.chthonios.org/v1
+
+###
+# @name FOAF: delete the old skos:related (was kind ObjectProperty, now its most specific OWL kind)
+DELETE {{iac-base-url}}/namespaces/skos/owl-object-properties/related?apiVersion=owl.chthonios.org/v1
+
+###
+# @name FOAF: delete the old skos:closeMatch (was kind ObjectProperty, now its most specific OWL kind)
+DELETE {{iac-base-url}}/namespaces/skos/owl-object-properties/closeMatch?apiVersion=owl.chthonios.org/v1
+
+###
+# @name FOAF: delete the old skos:exactMatch (was kind ObjectProperty, now its most specific OWL kind)
+DELETE {{iac-base-url}}/namespaces/skos/owl-object-properties/exactMatch?apiVersion=owl.chthonios.org/v1
+
+###
+# @name FOAF: delete the old skos:relatedMatch (was kind ObjectProperty, now its most specific OWL kind)
+DELETE {{iac-base-url}}/namespaces/skos/owl-object-properties/relatedMatch?apiVersion=owl.chthonios.org/v1
+
+###
+# @name FOAF: delete the old skosxl:labelRelation (was kind ObjectProperty, now its most specific OWL kind)
+DELETE {{iac-base-url}}/namespaces/skosxl/owl-object-properties/labelRelation?apiVersion=owl.chthonios.org/v1
+
+###
+# @name FOAF: delete the old dcterms creator-owl-equivalentProperty statement (renamed ...-foaf-maker)
+DELETE {{iac-base-url}}/namespaces/dcterms/statements/creator-owl-equivalentProperty?apiVersion=context.chthonios.org/v1
+
+###
+# @name FOAF: statements (and dcterms, skos and skosxl, whose references changed)
+POST {{iac-base-url}}/apply
+Content-Type: application/yaml
+
+< ./dcterms/statements.yaml
+< ./skos/statements.yaml
+< ./skosxl/statements.yaml
+< ./foaf/statements.yaml
+
+###
+# @name foaf index.md upload
+POST {{iac-base-url}}/documents/foaf
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="document"; filename="index.md"
+Content-Type: text/markdown
+
+< ./foaf/index.md
+--WebAppBoundary--
+
+###
+# @name foaf index.ttl upload
+POST {{iac-base-url}}/documents/foaf
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="document"; filename="index.ttl"
+Content-Type: text/turtle
+
+< ./foaf/index.ttl
+--WebAppBoundary--
+
+###
+# @name get foaf classes
+GET {{iac-base-url}}/namespaces/foaf/owl-classes?apiVersion=owl.chthonios.org/v1
+
+###
+# @name get statements whose subject is dc:title, across namespaces (FOAF declares it an annotation property)
+GET {{iac-base-url}}/kinds/Statement?apiVersion=context.chthonios.org/v1&w=subject = rdf.chthonios.org/v1/dc/Property/title
+
+###
+# @name VANN and PROV: namespaces
+POST {{iac-base-url}}/apply
+Content-Type: application/yaml
+
+< ./default/Namespace/index.yaml
+
+###
+# @name VANN and PROV: value schemas
+POST {{iac-base-url}}/apply
+Content-Type: application/yaml
+
+< ./prov/ref-schemas.yaml
+
+###
+# @name VANN and PROV: kinds (every kind gained closed vann and prov groups; prov adds 50 kinds)
+POST {{iac-base-url}}/apply
+Content-Type: application/yaml
+
+< ./rdfs/CustomResourceDefinitions.yaml
+< ./rdf/CustomResourceDefinitions.yaml
+< ./dcam/CustomResourceDefinitions.yaml
+< ./dcterms/CustomResourceDefinitions.yaml
+< ./dcmitype/CustomResourceDefinitions.yaml
+< ./owl/CustomResourceDefinitions.yaml
+< ./skos/CustomResourceDefinitions.yaml
+< ./skosxl/CustomResourceDefinitions.yaml
+< ./foaf/CustomResourceDefinitions.yaml
+< ./prov/CustomResourceDefinitions.yaml
+
+###
+# @name VANN and PROV: typed resources (and foaf properties, whose repeated domains were removed)
+POST {{iac-base-url}}/apply
+Content-Type: application/yaml
+
+< ./vann/instances.yaml
+< ./vann/properties.yaml
+< ./prov/instances.yaml
+< ./prov/classes.yaml
+< ./prov/properties.yaml
+< ./foaf/properties.yaml
+
+###
+# @name VANN and PROV: delete skos Collection-a-owl-Class-2 (a duplicate triple; triples are now de-duplicated)
+DELETE {{iac-base-url}}/namespaces/skos/statements/Collection-a-owl-Class-2?apiVersion=context.chthonios.org/v1
+
+###
+# @name VANN and PROV: delete skos Concept-a-owl-Class-2 (a duplicate triple; triples are now de-duplicated)
+DELETE {{iac-base-url}}/namespaces/skos/statements/Concept-a-owl-Class-2?apiVersion=context.chthonios.org/v1
+
+###
+# @name VANN and PROV: delete foaf Agent-a-owl-Class-2 (a duplicate triple; triples are now de-duplicated)
+DELETE {{iac-base-url}}/namespaces/foaf/statements/Agent-a-owl-Class-2?apiVersion=context.chthonios.org/v1
+
+###
+# @name VANN and PROV: delete foaf Document-a-owl-Class-2 (a duplicate triple; triples are now de-duplicated)
+DELETE {{iac-base-url}}/namespaces/foaf/statements/Document-a-owl-Class-2?apiVersion=context.chthonios.org/v1
+
+###
+# @name VANN and PROV: delete foaf familyName-rdfs-domain-foaf-Person-2 (a duplicate triple; triples are now de-duplicated)
+DELETE {{iac-base-url}}/namespaces/foaf/statements/familyName-rdfs-domain-foaf-Person-2?apiVersion=context.chthonios.org/v1
+
+###
+# @name VANN and PROV: delete foaf family_name-rdfs-domain-foaf-Person-2 (a duplicate triple; triples are now de-duplicated)
+DELETE {{iac-base-url}}/namespaces/foaf/statements/family_name-rdfs-domain-foaf-Person-2?apiVersion=context.chthonios.org/v1
+
+###
+# @name VANN and PROV: statements (PROV axiom annotations are statements about statements, so they follow)
+POST {{iac-base-url}}/apply
+Content-Type: application/yaml
+
+< ./vann/statements.yaml
+< ./prov/statements.yaml
+
+###
+# @name vann index.md upload
+POST {{iac-base-url}}/documents/vann
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="document"; filename="index.md"
+Content-Type: text/markdown
+
+< ./vann/index.md
+--WebAppBoundary--
+
+###
+# @name vann index.ttl upload
+POST {{iac-base-url}}/documents/vann
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="document"; filename="index.ttl"
+Content-Type: text/turtle
+
+< ./vann/index.ttl
+--WebAppBoundary--
+
+###
+# @name prov index.md upload
+POST {{iac-base-url}}/documents/prov
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="document"; filename="index.md"
+Content-Type: text/markdown
+
+< ./prov/index.md
+--WebAppBoundary--
+
+###
+# @name prov index.ttl upload (112,777 bytes: needs chthonios.service.iac.document.stores.default.max.size above the old 50,000 default)
+POST {{iac-base-url}}/documents/prov
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="document"; filename="index.ttl"
+Content-Type: text/turtle
+
+< ./prov/index.ttl
+--WebAppBoundary--
+
+
+###
+# @name get prov classes
+GET {{iac-base-url}}/namespaces/prov/owl-classes?apiVersion=owl.chthonios.org/v1
+
+###
+# @name get statements about the prov wasRevisionOf subPropertyOf statement (OWL axiom annotations)
+GET {{iac-base-url}}/kinds/Statement?apiVersion=context.chthonios.org/v1&w=subject = context.chthonios.org/v1/prov/Statement/wasRevisionOf-rdfs-subPropertyOf-prov-wasDerivedFrom
+
+###
+# @name DCAT, ORG, Time and vCard: namespaces
+POST {{iac-base-url}}/apply
+Content-Type: application/yaml
+
+< ./default/Namespace/index.yaml
+
+###
+# @name DCAT, ORG, Time and vCard: value schemas (Iri accepts mailto:, tel:, sms: and did:; new reference schemas in dcterms, foaf, prov and skos)
+POST {{iac-base-url}}/apply
+Content-Type: application/yaml
+
+< ./rdfs/schemas.yaml
+< ./dcterms/ref-schemas.yaml
+< ./foaf/ref-schemas.yaml
+< ./prov/ref-schemas.yaml
+< ./skos/ref-schemas.yaml
+< ./time/ref-schemas.yaml
+< ./vcard/ref-schemas.yaml
+< ./org/ref-schemas.yaml
+< ./dcat/ref-schemas.yaml
+
+###
+# @name DCAT, ORG, Time and vCard: kinds (every kind gained closed time, vcard, org and dcat groups)
+POST {{iac-base-url}}/apply
+Content-Type: application/yaml
+
+< ./rdfs/CustomResourceDefinitions.yaml
+< ./rdf/CustomResourceDefinitions.yaml
+< ./dcam/CustomResourceDefinitions.yaml
+< ./dcterms/CustomResourceDefinitions.yaml
+< ./dcmitype/CustomResourceDefinitions.yaml
+< ./owl/CustomResourceDefinitions.yaml
+< ./skos/CustomResourceDefinitions.yaml
+< ./skosxl/CustomResourceDefinitions.yaml
+< ./foaf/CustomResourceDefinitions.yaml
+< ./prov/CustomResourceDefinitions.yaml
+< ./time/CustomResourceDefinitions.yaml
+< ./vcard/CustomResourceDefinitions.yaml
+< ./org/CustomResourceDefinitions.yaml
+< ./dcat/CustomResourceDefinitions.yaml
+
+###
+# @name DCAT, ORG, Time and vCard: delete dcterms terms as an rdfs Resource (owl:imports makes it an owl Ontology)
+DELETE {{iac-base-url}}/namespaces/dcterms/rdfs-resources/terms?apiVersion=rdfs.chthonios.org/v1
+
+###
+# @name DCAT, ORG, Time and vCard: typed resources (and dcterms, whose header is now an Ontology)
+POST {{iac-base-url}}/apply
+Content-Type: application/yaml
+
+< ./dcterms/instances.yaml
+< ./dcterms/classes.yaml
+< ./dcterms/properties.yaml
+< ./time/instances.yaml
+< ./time/classes.yaml
+< ./time/properties.yaml
+< ./vcard/instances.yaml
+< ./vcard/classes.yaml
+< ./vcard/properties.yaml
+< ./org/instances.yaml
+< ./org/classes.yaml
+< ./org/properties.yaml
+< ./dcat/instances.yaml
+< ./dcat/classes.yaml
+< ./dcat/properties.yaml
+
+###
+# @name DCAT, ORG, Time and vCard: statements (and dcterms; dcat takes longer than the 60-second reply timeout, so check the count afterwards)
+POST {{iac-base-url}}/apply
+Content-Type: application/yaml
+
+< ./dcterms/statements.yaml
+< ./time/statements.yaml
+< ./vcard/statements.yaml
+< ./org/statements.yaml
+< ./dcat/statements.yaml
+
+###
+# @name time index.md upload
+POST {{iac-base-url}}/documents/time
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="document"; filename="index.md"
+Content-Type: text/markdown
+
+< ./time/index.md
+--WebAppBoundary--
+
+###
+# @name time index.ttl upload
+POST {{iac-base-url}}/documents/time
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="document"; filename="index.ttl"
+Content-Type: text/turtle
+
+< ./time/index.ttl
+--WebAppBoundary--
+
+###
+# @name vcard index.md upload
+POST {{iac-base-url}}/documents/vcard
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="document"; filename="index.md"
+Content-Type: text/markdown
+
+< ./vcard/index.md
+--WebAppBoundary--
+
+###
+# @name vcard index.ttl upload
+POST {{iac-base-url}}/documents/vcard
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="document"; filename="index.ttl"
+Content-Type: text/turtle
+
+< ./vcard/index.ttl
+--WebAppBoundary--
+
+###
+# @name org index.md upload
+POST {{iac-base-url}}/documents/org
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="document"; filename="index.md"
+Content-Type: text/markdown
+
+< ./org/index.md
+--WebAppBoundary--
+
+###
+# @name org index.ttl upload
+POST {{iac-base-url}}/documents/org
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="document"; filename="index.ttl"
+Content-Type: text/turtle
+
+< ./org/index.ttl
+--WebAppBoundary--
+
+###
+# @name dcat index.md upload
+POST {{iac-base-url}}/documents/dcat
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="document"; filename="index.md"
+Content-Type: text/markdown
+
+< ./dcat/index.md
+--WebAppBoundary--
+
+###
+# @name dcat index.ttl upload
+POST {{iac-base-url}}/documents/dcat
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="document"; filename="index.ttl"
+Content-Type: text/turtle
+
+< ./dcat/index.ttl
+--WebAppBoundary--
+
+###
+# @name get dcat classes
+GET {{iac-base-url}}/namespaces/dcat/owl-classes?apiVersion=owl.chthonios.org/v1
+
+###
+# @name RFC and BCP 14: namespaces
+POST {{iac-base-url}}/apply
+Content-Type: application/yaml
+
+< ./default/Namespace/index.yaml
+
+###
+# @name RFC and BCP 14: value schemas
+POST {{iac-base-url}}/apply
+Content-Type: application/yaml
+
+< ./skos/ref-schemas.yaml
+< ./rfc/ref-schemas.yaml
+
+###
+# @name RFC and BCP 14: kinds (every kind now has a closed group for every loaded vocabulary, even an empty one)
+POST {{iac-base-url}}/apply
+Content-Type: application/yaml
+
+< ./rdfs/CustomResourceDefinitions.yaml
+< ./rdf/CustomResourceDefinitions.yaml
+< ./dcam/CustomResourceDefinitions.yaml
+< ./dcterms/CustomResourceDefinitions.yaml
+< ./dcmitype/CustomResourceDefinitions.yaml
+< ./owl/CustomResourceDefinitions.yaml
+< ./skos/CustomResourceDefinitions.yaml
+< ./skosxl/CustomResourceDefinitions.yaml
+< ./foaf/CustomResourceDefinitions.yaml
+< ./prov/CustomResourceDefinitions.yaml
+< ./time/CustomResourceDefinitions.yaml
+< ./vcard/CustomResourceDefinitions.yaml
+< ./org/CustomResourceDefinitions.yaml
+< ./dcat/CustomResourceDefinitions.yaml
+< ./rfc/CustomResourceDefinitions.yaml
+< ./bcp14/CustomResourceDefinitions.yaml
+
+###
+# @name RFC and BCP 14: typed resources (and dcat, whose owl:imports of prov-o is now a typed reference)
+POST {{iac-base-url}}/apply
+Content-Type: application/yaml
+
+< ./rfc/instances.yaml
+< ./rfc/classes.yaml
+< ./rfc/properties.yaml
+< ./bcp14/instances.yaml
+< ./bcp14/classes.yaml
+< ./dcat/instances.yaml
+
+###
+# @name RFC and BCP 14: delete dcat-owl-imports (the prov-o import is now dcat-owl-imports-prov-prov-o)
+DELETE {{iac-base-url}}/namespaces/dcat/statements/dcat-owl-imports?apiVersion=context.chthonios.org/v1
+
+###
+# @name RFC and BCP 14: statements (and dcat; a 504 can leave a large file partly applied, so compare the counts afterwards)
+POST {{iac-base-url}}/apply
+Content-Type: application/yaml
+
+< ./rfc/statements.yaml
+< ./bcp14/statements.yaml
+< ./dcat/statements.yaml
+
+###
+# @name rfc index.md upload
+POST {{iac-base-url}}/documents/rfc
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="document"; filename="index.md"
+Content-Type: text/markdown
+
+< ./rfc/index.md
+--WebAppBoundary--
+
+###
+# @name rfc index.ttl upload
+POST {{iac-base-url}}/documents/rfc
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="document"; filename="index.ttl"
+Content-Type: text/turtle
+
+< ./rfc/index.ttl
+--WebAppBoundary--
+
+###
+# @name rfc rfc-bcp14-example.ttl upload
+POST {{iac-base-url}}/documents/rfc
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="document"; filename="rfc-bcp14-example.ttl"
+Content-Type: text/turtle
+
+< ./rfc/rfc-bcp14-example.ttl
+--WebAppBoundary--
+
+###
+# @name bcp14 index.md upload
+POST {{iac-base-url}}/documents/bcp14
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="document"; filename="index.md"
+Content-Type: text/markdown
+
+< ./bcp14/index.md
+--WebAppBoundary--
+
+###
+# @name bcp14 index.ttl upload
+POST {{iac-base-url}}/documents/bcp14
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="document"; filename="index.ttl"
+Content-Type: text/turtle
+
+< ./bcp14/index.ttl
+--WebAppBoundary--
+
+###
+# @name get bcp14 keywords
+GET {{iac-base-url}}/namespaces/bcp14/bcp14-keywords?apiVersion=bcp14.chthonios.org/v1
+
+###
+# @name BIBO: namespaces
+POST {{iac-base-url}}/apply
+Content-Type: application/yaml
+
+< ./default/Namespace/index.yaml
+
+###
+# @name BIBO: value schemas
+POST {{iac-base-url}}/apply
+Content-Type: application/yaml
+
+< ./bibo/ref-schemas.yaml
+
+###
+# @name BIBO: kinds (every kind gained a closed bibo group)
+POST {{iac-base-url}}/apply
+Content-Type: application/yaml
+
+< ./rdfs/CustomResourceDefinitions.yaml
+< ./rdf/CustomResourceDefinitions.yaml
+< ./dcam/CustomResourceDefinitions.yaml
+< ./dcterms/CustomResourceDefinitions.yaml
+< ./dcmitype/CustomResourceDefinitions.yaml
+< ./owl/CustomResourceDefinitions.yaml
+< ./skos/CustomResourceDefinitions.yaml
+< ./skosxl/CustomResourceDefinitions.yaml
+< ./foaf/CustomResourceDefinitions.yaml
+< ./prov/CustomResourceDefinitions.yaml
+< ./time/CustomResourceDefinitions.yaml
+< ./vcard/CustomResourceDefinitions.yaml
+< ./org/CustomResourceDefinitions.yaml
+< ./dcat/CustomResourceDefinitions.yaml
+< ./rfc/CustomResourceDefinitions.yaml
+< ./bcp14/CustomResourceDefinitions.yaml
+< ./bibo/CustomResourceDefinitions.yaml
+
+###
+# @name BIBO: typed resources (and dcat, whose bibo references are now typed)
+POST {{iac-base-url}}/apply
+Content-Type: application/yaml
+
+< ./bibo/instances.yaml
+< ./bibo/classes.yaml
+< ./bibo/properties.yaml
+< ./dcat/instances.yaml
+
+###
+# @name BIBO: statements (and dcat; compare the counts afterwards)
+POST {{iac-base-url}}/apply
+Content-Type: application/yaml
+
+< ./bibo/statements.yaml
+< ./dcat/statements.yaml
+
+###
+# @name bibo index.md upload
+POST {{iac-base-url}}/documents/bibo
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="document"; filename="index.md"
+Content-Type: text/markdown
+
+< ./bibo/index.md
+--WebAppBoundary--
+
+###
+# @name bibo index.ttl upload
+POST {{iac-base-url}}/documents/bibo
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="document"; filename="index.ttl"
+Content-Type: text/turtle
+
+< ./bibo/index.ttl
+--WebAppBoundary--
+
+###
+# @name bibo subset.yaml upload
+POST {{iac-base-url}}/documents/bibo
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="document"; filename="subset.yaml"
+Content-Type: application/yaml
+
+< ./bibo/subset.yaml
+--WebAppBoundary--
+
+###
+# @name get bibo document kinds
+GET {{iac-base-url}}/kinds/CustomResourceDefinition?apiVersion=iac.chthonios.org/v1&w=name%20like%20bibo-chthonios-org-v1-%25

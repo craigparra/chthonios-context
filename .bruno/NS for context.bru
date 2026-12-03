@@ -1,0 +1,20 @@
+meta {
+  name: NS for context
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{iac-base-url}}/apply
+  body: file
+  auth: none
+}
+
+headers {
+  Content-Type: application/yaml
+}
+
+body:file {
+  file: @file(../context/resources/index.yaml) @contentType(application/yaml)
+  ~file: @file(../default/Namespace/context.yaml) @contentType(application/yaml)
+}

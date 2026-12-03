@@ -1,0 +1,15 @@
+meta {
+  name: dc index.ttl upload
+  type: http
+  seq: 36
+}
+
+post {
+  url: {{iac-base-url}}/documents/dc
+  body: multipartForm
+  auth: none
+}
+
+body:multipart-form {
+  document: @file(../dc/index.ttl) @contentType(text/turtle)
+}

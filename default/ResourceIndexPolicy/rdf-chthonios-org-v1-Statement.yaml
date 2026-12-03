@@ -1,0 +1,31 @@
+---
+# Index policy for rdf.chthonios.org/v1 Statement: spec.rdf.subject, predicate and object (RDF reification).
+# spec.apiVersion says which API version's Statement kind it indexes; the long-form name
+# (<apiVersion-with-dashes>-<Kind>) is the key chthonios looks policies up by.
+# References are indexed as "[apiVersion/]namespace/kind/name" (the apiVersion prefix only when the reference has one),
+# literal maps ({value, language|datatype}) as their value, embedded blank nodes and lists as their Map text,
+# and everything else as text.
+# String columns are varchar(512), so each value is cut to its first 512 characters (long literals such as
+# dcterms:description); the statement itself keeps the full value.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceIndexPolicy
+metadata:
+  name: rdf-chthonios-org-v1-Statement
+spec:
+  apiVersion: rdf.chthonios.org/v1
+  items:
+    - name: subject
+      column: s0
+      expression:
+        lang: groovy
+        expression: "({ x -> x instanceof Map ? (x.kind ? (x.apiVersion ? x.apiVersion + '/' : '') + (x.namespace ?: '') + '/' + x.kind + '/' + x.name : (x.containsKey('value') ? x.value?.toString() : x.toString())) : x?.toString() }).call(body?.spec?.rdf?.subject)?.take(512)"
+    - name: predicate
+      column: s1
+      expression:
+        lang: groovy
+        expression: "({ x -> x instanceof Map ? (x.kind ? (x.apiVersion ? x.apiVersion + '/' : '') + (x.namespace ?: '') + '/' + x.kind + '/' + x.name : (x.containsKey('value') ? x.value?.toString() : x.toString())) : x?.toString() }).call(body?.spec?.rdf?.predicate)?.take(512)"
+    - name: object
+      column: s2
+      expression:
+        lang: groovy
+        expression: "({ x -> x instanceof Map ? (x.kind ? (x.apiVersion ? x.apiVersion + '/' : '') + (x.namespace ?: '') + '/' + x.kind + '/' + x.name : (x.containsKey('value') ? x.value?.toString() : x.toString())) : x?.toString() }).call(body?.spec?.rdf?.object)?.take(512)"

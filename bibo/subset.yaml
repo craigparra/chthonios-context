@@ -1,0 +1,80 @@
+# BIBO for simple referencing of corporate documents: document types, citation, identifiers, locators, status.
+# Dropped: academic (theses, degrees, journals, proceedings), legal case law, media, retail identifiers.
+# Run: .venv/bin/python -I tools/subset.py bibo
+source: source/bibo.ttl
+namespace: http://purl.org/ontology/bibo/
+ontology: true
+ancestors: true
+keep:
+  # document types
+  - Document
+  - Article
+  - Report
+  - Manual
+  - Specification
+  - Standard
+  - Slideshow
+  - Slide
+  - Note
+  - Email
+  - Letter
+  - Webpage
+  - Website
+  - Book
+  - BookSection
+  - Chapter
+  - DocumentPart
+  - Excerpt
+  - Quote
+  - Patent
+  - LegalDocument
+  - Collection
+  - Series
+  # status
+  - DocumentStatus
+  - status/draft
+  - status/accepted
+  - status/published
+  - status/rejected
+  - status/unpublished
+  - status/forthcoming
+  # citation and identity
+  - cites
+  - citedBy
+  - doi
+  - uri
+  - identifier
+  - isbn13
+  - issn
+  - handle
+  - shortTitle
+  - shortDescription
+  - abstract
+  - status
+  # locators
+  - edition
+  - volume
+  - number
+  - chapter
+  - section
+  - pages
+  - pageStart
+  - pageEnd
+  - numPages
+  - locator
+  # people and relationships
+  - authorList
+  - editor
+  - translator
+  - translationOf
+  - issuer
+  - recipient
+  - reviewOf
+  - annotates
+  - reproducedIn
+# The header's creators.
+keep-iris:
+  - http://purl.org/ontology/bibo/bdarcus
+  - http://purl.org/ontology/bibo/fgiasson
+prune: []
+drop-predicates: []

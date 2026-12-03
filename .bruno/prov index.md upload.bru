@@ -1,0 +1,15 @@
+meta {
+  name: prov index.md upload
+  type: http
+  seq: 110
+}
+
+post {
+  url: {{iac-base-url}}/documents/prov
+  body: multipartForm
+  auth: none
+}
+
+body:multipart-form {
+  document: @file(../prov/index.md) @contentType(text/markdown)
+}

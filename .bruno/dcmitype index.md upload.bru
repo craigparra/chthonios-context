@@ -1,0 +1,15 @@
+meta {
+  name: dcmitype index.md upload
+  type: http
+  seq: 39
+}
+
+post {
+  url: {{iac-base-url}}/documents/dcmitype
+  body: multipartForm
+  auth: none
+}
+
+body:multipart-form {
+  document: @file(../dcmitype/index.md) @contentType(text/markdown)
+}

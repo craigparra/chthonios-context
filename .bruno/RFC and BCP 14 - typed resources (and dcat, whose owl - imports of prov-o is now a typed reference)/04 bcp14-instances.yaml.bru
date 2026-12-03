@@ -1,0 +1,23 @@
+meta {
+  name: 04 bcp14/instances.yaml
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{iac-base-url}}/apply
+  body: file
+  auth: none
+}
+
+headers {
+  Content-Type: application/yaml
+}
+
+body:file {
+  file: @file(../bcp14/instances.yaml) @contentType(application/yaml)
+}
+
+docs {
+  Part 4 of 6 of "RFC and BCP 14: typed resources (and dcat, whose owl:imports of prov-o is now a typed reference)".
+}

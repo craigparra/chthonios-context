@@ -1,0 +1,200 @@
+---
+# A resource reference: a prefixed name (CURIE) such as rdfs:Class, an absolute IRI for a resource
+# outside chthonios (https://www.w3.org/TR/...), or a chthonios reference.
+# The CURIE and IRI forms are compact but not type-checked; the reference form is.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: rdfs-chthonios-org-v1-ResourceRef
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRef'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'rdfs.chthonios.org/v1/ResourceSchema/ResourceRef'
+    description: A reference to any resource (range rdfs:Resource), or an embedded blank node or RDF list
+    anyOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
+      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference"
+        required: [kind, name]
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: rdfs-chthonios-org-v1-ResourceRefs
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'rdfs.chthonios.org/v1/ResourceSchema/ResourceRefs'
+    description: One or more resource references (RDF properties are multi-valued)
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRef"
+      - type: array
+        minItems: 1
+        items:
+          $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRef"
+---
+# A literal (range rdfs:Literal): a plain JSON scalar, or a typed / language-tagged literal.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: rdfs-chthonios-org-v1-Literal
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literal'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'rdfs.chthonios.org/v1/ResourceSchema/Literal'
+    description: A literal value (range rdfs:Literal)
+    oneOf:
+      - type: [string, number, boolean]
+      - type: object
+        additionalProperties: false
+        required: [value]
+        properties:
+          value:
+            type: [string, number, boolean]
+          datatype:
+            $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRef"
+          language:
+            type: string
+            pattern: "^[a-zA-Z]{1,8}(-[a-zA-Z0-9]{1,8})*$"
+        not:
+          required: [datatype, language]
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: rdfs-chthonios-org-v1-Literals
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'rdfs.chthonios.org/v1/ResourceSchema/Literals'
+    description: One or more literals
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literal"
+      - type: array
+        minItems: 1
+        items:
+          $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literal"
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: rdfs-chthonios-org-v1-Curie
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'rdfs.chthonios.org/v1/ResourceSchema/Curie'
+    description: A prefixed name, prefix:local, where the prefix is a chthonios namespace. As in Turtle, the local part may start with a digit (rdf:22-rdf-syntax-ns). The IRI schemes urn, mailto, tel, sms and did aren't prefixes, so tel:0123 is an Iri
+    type: string
+    maxLength: 256
+    pattern: "^(?!(urn|mailto|tel|sms|did):)[a-z][a-z0-9-]*:[A-Za-z0-9_][A-Za-z0-9_.-]*$"
+---
+# An absolute IRI for a resource that isn't held in chthonios: one with a scheme and authority (https://...), or one
+# in a scheme without an authority that vocabularies use for contact points and identifiers (urn:, mailto:, tel:,
+# sms:, did:), as in vcard:hasEmail <mailto:alice@example.org>.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: rdfs-chthonios-org-v1-Iri
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'rdfs.chthonios.org/v1/ResourceSchema/Iri'
+    description: An absolute IRI, such as https://www.w3.org/TR/rdf11-concepts/, mailto:alice@example.org or tel:+44-20-7946-0000
+    type: string
+    maxLength: 2048
+    pattern: "^([a-zA-Z][a-zA-Z0-9+.-]*://|(urn|mailto|tel|sms|did):)[^\\s<>\"{}|^`]+$"
+---
+# Any value: a literal or a resource reference. Used for properties with no rdfs:range.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: rdfs-chthonios-org-v1-Value
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Value'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'rdfs.chthonios.org/v1/ResourceSchema/Value'
+    description: A literal or a resource reference (no rdfs:range)
+    anyOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literal"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRef"
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: rdfs-chthonios-org-v1-Values
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Values'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'rdfs.chthonios.org/v1/ResourceSchema/Values'
+    description: One or more values
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Value"
+      - type: array
+        minItems: 1
+        items:
+          $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Value"
+---
+# An embedded blank node (Turtle [ ... ]): its triples as prefix groups, the same shape as a spec, for example
+# { rdf: { type: owl:Restriction }, owl: { onProperty: skosxl:literalForm } }. Written by tools/ttl-to-yaml.groovy.
+# A group's values aren't checked against the kind of the node's rdf:type: validation stops at the node.
+# Can't be confused with a ResourceReference (whose values are strings) or a literal ({value, ...}).
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: rdfs-chthonios-org-v1-Node
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'rdfs.chthonios.org/v1/ResourceSchema/Node'
+    description: An embedded blank node, as prefix groups of property values
+    type: object
+    minProperties: 1
+    propertyNames:
+      pattern: "^[a-z][a-z0-9-]*$"
+    additionalProperties:
+      type: object
+      minProperties: 1
+      additionalProperties:
+        $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Values"
+---
+# An RDF list (rdf:first/rdf:rest ... rdf:nil, Turtle ( ... )), embedded as in JSON-LD: { '@list': [ ... ] }.
+# A plain array means several values of a property, so a list needs its own marker.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: rdfs-chthonios-org-v1-List
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'rdfs.chthonios.org/v1/ResourceSchema/List'
+    description: "An embedded RDF list, { '@list': [ ... ] }"
+    type: object
+    additionalProperties: false
+    required: ['@list']
+    properties:
+      '@list':
+        type: array
+        items:
+          $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Value"

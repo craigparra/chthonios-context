@@ -1,0 +1,1155 @@
+---
+# A reference whose target must be an instance of prov:Agent: a CURIE or an absolute IRI (not type-checked), an embedded
+# blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
+# ResourceReference whose apiVersion (if given) and kind are prov:Agent or one of its subclasses.
+# Generated; re-run when vocabularies are added.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: prov-chthonios-org-v1-AgentRef
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-AgentRef'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'prov.chthonios.org/v1/ResourceSchema/AgentRef'
+    description: A reference to an instance of prov:Agent
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
+      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference"
+        anyOf:
+          - properties:
+              apiVersion:
+                const: 'prov.chthonios.org/v1'
+              kind:
+                enum: [Agent, Organization, Person, SoftwareAgent, ServiceDescription, DirectQueryService]
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: prov-chthonios-org-v1-AgentRefs
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-AgentRefs'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'prov.chthonios.org/v1/ResourceSchema/AgentRefs'
+    description: One or more references to instances of prov:Agent
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-AgentRef"
+      - type: array
+        minItems: 1
+        items:
+          $ref: "https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-AgentRef"
+---
+# A reference whose target must be an instance of prov:Activity: a CURIE or an absolute IRI (not type-checked), an embedded
+# blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
+# ResourceReference whose apiVersion (if given) and kind are prov:Activity or one of its subclasses.
+# Generated; re-run when vocabularies are added.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: prov-chthonios-org-v1-ActivityRef
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-ActivityRef'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'prov.chthonios.org/v1/ResourceSchema/ActivityRef'
+    description: A reference to an instance of prov:Activity
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
+      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference"
+        anyOf:
+          - properties:
+              apiVersion:
+                const: 'prov.chthonios.org/v1'
+              kind:
+                enum: [Activity, Accept, Contribute, Copyright, Create, Modify, Publish, Replace, RightsAssignment, Submit]
+          - properties:
+              apiVersion:
+                const: 'org.chthonios.org/v1'
+              kind:
+                enum: [ChangeEvent]
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: prov-chthonios-org-v1-ActivityRefs
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-ActivityRefs'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'prov.chthonios.org/v1/ResourceSchema/ActivityRefs'
+    description: One or more references to instances of prov:Activity
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-ActivityRef"
+      - type: array
+        minItems: 1
+        items:
+          $ref: "https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-ActivityRef"
+---
+# A reference whose target must be an instance of prov:Entity: a CURIE or an absolute IRI (not type-checked), an embedded
+# blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
+# ResourceReference whose apiVersion (if given) and kind are prov:Entity or one of its subclasses.
+# Generated; re-run when vocabularies are added.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: prov-chthonios-org-v1-EntityRef
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-EntityRef'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'prov.chthonios.org/v1/ResourceSchema/EntityRef'
+    description: A reference to an instance of prov:Entity
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
+      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference"
+        anyOf:
+          - properties:
+              apiVersion:
+                const: 'prov.chthonios.org/v1'
+              kind:
+                enum: [Entity, Bundle, Collection, EmptyCollection, Plan, EmptyDictionary]
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: prov-chthonios-org-v1-EntityRefs
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-EntityRefs'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'prov.chthonios.org/v1/ResourceSchema/EntityRefs'
+    description: One or more references to instances of prov:Entity
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-EntityRef"
+      - type: array
+        minItems: 1
+        items:
+          $ref: "https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-EntityRef"
+---
+# A reference whose target must be an instance of prov:Location: a CURIE or an absolute IRI (not type-checked), an embedded
+# blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
+# ResourceReference whose apiVersion (if given) and kind are prov:Location or one of its subclasses.
+# Generated; re-run when vocabularies are added.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: prov-chthonios-org-v1-LocationRef
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-LocationRef'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'prov.chthonios.org/v1/ResourceSchema/LocationRef'
+    description: A reference to an instance of prov:Location
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
+      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference"
+        anyOf:
+          - properties:
+              apiVersion:
+                const: 'prov.chthonios.org/v1'
+              kind:
+                enum: [Location]
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: prov-chthonios-org-v1-LocationRefs
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-LocationRefs'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'prov.chthonios.org/v1/ResourceSchema/LocationRefs'
+    description: One or more references to instances of prov:Location
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-LocationRef"
+      - type: array
+        minItems: 1
+        items:
+          $ref: "https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-LocationRef"
+---
+# A reference whose target must be an instance of prov:Generation: a CURIE or an absolute IRI (not type-checked), an embedded
+# blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
+# ResourceReference whose apiVersion (if given) and kind are prov:Generation or one of its subclasses.
+# Generated; re-run when vocabularies are added.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: prov-chthonios-org-v1-GenerationRef
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-GenerationRef'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'prov.chthonios.org/v1/ResourceSchema/GenerationRef'
+    description: A reference to an instance of prov:Generation
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
+      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference"
+        anyOf:
+          - properties:
+              apiVersion:
+                const: 'prov.chthonios.org/v1'
+              kind:
+                enum: [Generation]
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: prov-chthonios-org-v1-GenerationRefs
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-GenerationRefs'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'prov.chthonios.org/v1/ResourceSchema/GenerationRefs'
+    description: One or more references to instances of prov:Generation
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-GenerationRef"
+      - type: array
+        minItems: 1
+        items:
+          $ref: "https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-GenerationRef"
+---
+# A reference whose target must be an instance of prov:Plan: a CURIE or an absolute IRI (not type-checked), an embedded
+# blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
+# ResourceReference whose apiVersion (if given) and kind are prov:Plan or one of its subclasses.
+# Generated; re-run when vocabularies are added.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: prov-chthonios-org-v1-PlanRef
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-PlanRef'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'prov.chthonios.org/v1/ResourceSchema/PlanRef'
+    description: A reference to an instance of prov:Plan
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
+      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference"
+        anyOf:
+          - properties:
+              apiVersion:
+                const: 'prov.chthonios.org/v1'
+              kind:
+                enum: [Plan]
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: prov-chthonios-org-v1-PlanRefs
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-PlanRefs'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'prov.chthonios.org/v1/ResourceSchema/PlanRefs'
+    description: One or more references to instances of prov:Plan
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-PlanRef"
+      - type: array
+        minItems: 1
+        items:
+          $ref: "https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-PlanRef"
+---
+# A reference whose target must be an instance of prov:Role: a CURIE or an absolute IRI (not type-checked), an embedded
+# blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
+# ResourceReference whose apiVersion (if given) and kind are prov:Role or one of its subclasses.
+# Generated; re-run when vocabularies are added.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: prov-chthonios-org-v1-RoleRef
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-RoleRef'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'prov.chthonios.org/v1/ResourceSchema/RoleRef'
+    description: A reference to an instance of prov:Role
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
+      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference"
+        anyOf:
+          - properties:
+              apiVersion:
+                const: 'prov.chthonios.org/v1'
+              kind:
+                enum: [Role, Contributor, Creator, Publisher, RightsHolder]
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: prov-chthonios-org-v1-RoleRefs
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-RoleRefs'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'prov.chthonios.org/v1/ResourceSchema/RoleRefs'
+    description: One or more references to instances of prov:Role
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-RoleRef"
+      - type: array
+        minItems: 1
+        items:
+          $ref: "https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-RoleRef"
+---
+# A reference whose target must be an instance of prov:Usage: a CURIE or an absolute IRI (not type-checked), an embedded
+# blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
+# ResourceReference whose apiVersion (if given) and kind are prov:Usage or one of its subclasses.
+# Generated; re-run when vocabularies are added.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: prov-chthonios-org-v1-UsageRef
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-UsageRef'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'prov.chthonios.org/v1/ResourceSchema/UsageRef'
+    description: A reference to an instance of prov:Usage
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
+      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference"
+        anyOf:
+          - properties:
+              apiVersion:
+                const: 'prov.chthonios.org/v1'
+              kind:
+                enum: [Usage]
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: prov-chthonios-org-v1-UsageRefs
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-UsageRefs'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'prov.chthonios.org/v1/ResourceSchema/UsageRefs'
+    description: One or more references to instances of prov:Usage
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-UsageRef"
+      - type: array
+        minItems: 1
+        items:
+          $ref: "https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-UsageRef"
+---
+# A reference whose target must be an instance of prov:Association: a CURIE or an absolute IRI (not type-checked), an embedded
+# blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
+# ResourceReference whose apiVersion (if given) and kind are prov:Association or one of its subclasses.
+# Generated; re-run when vocabularies are added.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: prov-chthonios-org-v1-AssociationRef
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-AssociationRef'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'prov.chthonios.org/v1/ResourceSchema/AssociationRef'
+    description: A reference to an instance of prov:Association
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
+      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference"
+        anyOf:
+          - properties:
+              apiVersion:
+                const: 'prov.chthonios.org/v1'
+              kind:
+                enum: [Association]
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: prov-chthonios-org-v1-AssociationRefs
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-AssociationRefs'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'prov.chthonios.org/v1/ResourceSchema/AssociationRefs'
+    description: One or more references to instances of prov:Association
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-AssociationRef"
+      - type: array
+        minItems: 1
+        items:
+          $ref: "https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-AssociationRef"
+---
+# A reference whose target must be an instance of prov:Attribution: a CURIE or an absolute IRI (not type-checked), an embedded
+# blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
+# ResourceReference whose apiVersion (if given) and kind are prov:Attribution or one of its subclasses.
+# Generated; re-run when vocabularies are added.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: prov-chthonios-org-v1-AttributionRef
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-AttributionRef'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'prov.chthonios.org/v1/ResourceSchema/AttributionRef'
+    description: A reference to an instance of prov:Attribution
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
+      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference"
+        anyOf:
+          - properties:
+              apiVersion:
+                const: 'prov.chthonios.org/v1'
+              kind:
+                enum: [Attribution]
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: prov-chthonios-org-v1-AttributionRefs
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-AttributionRefs'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'prov.chthonios.org/v1/ResourceSchema/AttributionRefs'
+    description: One or more references to instances of prov:Attribution
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-AttributionRef"
+      - type: array
+        minItems: 1
+        items:
+          $ref: "https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-AttributionRef"
+---
+# A reference whose target must be an instance of prov:Communication: a CURIE or an absolute IRI (not type-checked), an embedded
+# blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
+# ResourceReference whose apiVersion (if given) and kind are prov:Communication or one of its subclasses.
+# Generated; re-run when vocabularies are added.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: prov-chthonios-org-v1-CommunicationRef
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-CommunicationRef'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'prov.chthonios.org/v1/ResourceSchema/CommunicationRef'
+    description: A reference to an instance of prov:Communication
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
+      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference"
+        anyOf:
+          - properties:
+              apiVersion:
+                const: 'prov.chthonios.org/v1'
+              kind:
+                enum: [Communication]
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: prov-chthonios-org-v1-CommunicationRefs
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-CommunicationRefs'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'prov.chthonios.org/v1/ResourceSchema/CommunicationRefs'
+    description: One or more references to instances of prov:Communication
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-CommunicationRef"
+      - type: array
+        minItems: 1
+        items:
+          $ref: "https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-CommunicationRef"
+---
+# A reference whose target must be an instance of prov:Delegation: a CURIE or an absolute IRI (not type-checked), an embedded
+# blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
+# ResourceReference whose apiVersion (if given) and kind are prov:Delegation or one of its subclasses.
+# Generated; re-run when vocabularies are added.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: prov-chthonios-org-v1-DelegationRef
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-DelegationRef'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'prov.chthonios.org/v1/ResourceSchema/DelegationRef'
+    description: A reference to an instance of prov:Delegation
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
+      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference"
+        anyOf:
+          - properties:
+              apiVersion:
+                const: 'prov.chthonios.org/v1'
+              kind:
+                enum: [Delegation]
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: prov-chthonios-org-v1-DelegationRefs
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-DelegationRefs'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'prov.chthonios.org/v1/ResourceSchema/DelegationRefs'
+    description: One or more references to instances of prov:Delegation
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-DelegationRef"
+      - type: array
+        minItems: 1
+        items:
+          $ref: "https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-DelegationRef"
+---
+# A reference whose target must be an instance of prov:Derivation: a CURIE or an absolute IRI (not type-checked), an embedded
+# blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
+# ResourceReference whose apiVersion (if given) and kind are prov:Derivation or one of its subclasses.
+# Generated; re-run when vocabularies are added.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: prov-chthonios-org-v1-DerivationRef
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-DerivationRef'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'prov.chthonios.org/v1/ResourceSchema/DerivationRef'
+    description: A reference to an instance of prov:Derivation
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
+      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference"
+        anyOf:
+          - properties:
+              apiVersion:
+                const: 'prov.chthonios.org/v1'
+              kind:
+                enum: [Derivation, PrimarySource, Quotation, Revision, Insertion, Removal]
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: prov-chthonios-org-v1-DerivationRefs
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-DerivationRefs'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'prov.chthonios.org/v1/ResourceSchema/DerivationRefs'
+    description: One or more references to instances of prov:Derivation
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-DerivationRef"
+      - type: array
+        minItems: 1
+        items:
+          $ref: "https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-DerivationRef"
+---
+# A reference whose target must be an instance of prov:End: a CURIE or an absolute IRI (not type-checked), an embedded
+# blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
+# ResourceReference whose apiVersion (if given) and kind are prov:End or one of its subclasses.
+# Generated; re-run when vocabularies are added.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: prov-chthonios-org-v1-EndRef
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-EndRef'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'prov.chthonios.org/v1/ResourceSchema/EndRef'
+    description: A reference to an instance of prov:End
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
+      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference"
+        anyOf:
+          - properties:
+              apiVersion:
+                const: 'prov.chthonios.org/v1'
+              kind:
+                enum: [End]
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: prov-chthonios-org-v1-EndRefs
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-EndRefs'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'prov.chthonios.org/v1/ResourceSchema/EndRefs'
+    description: One or more references to instances of prov:End
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-EndRef"
+      - type: array
+        minItems: 1
+        items:
+          $ref: "https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-EndRef"
+---
+# A reference whose target must be an instance of prov:Influence: a CURIE or an absolute IRI (not type-checked), an embedded
+# blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
+# ResourceReference whose apiVersion (if given) and kind are prov:Influence or one of its subclasses.
+# Generated; re-run when vocabularies are added.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: prov-chthonios-org-v1-InfluenceRef
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-InfluenceRef'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'prov.chthonios.org/v1/ResourceSchema/InfluenceRef'
+    description: A reference to an instance of prov:Influence
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
+      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference"
+        anyOf:
+          - properties:
+              apiVersion:
+                const: 'prov.chthonios.org/v1'
+              kind:
+                enum: [Influence, ActivityInfluence, AgentInfluence, Association, Attribution, Communication, Delegation, Derivation, End, EntityInfluence, Generation, Invalidation, PrimarySource, Quotation, Revision, Start, Usage, Insertion, Removal]
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: prov-chthonios-org-v1-InfluenceRefs
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-InfluenceRefs'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'prov.chthonios.org/v1/ResourceSchema/InfluenceRefs'
+    description: One or more references to instances of prov:Influence
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-InfluenceRef"
+      - type: array
+        minItems: 1
+        items:
+          $ref: "https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-InfluenceRef"
+---
+# A reference whose target must be an instance of prov:Invalidation: a CURIE or an absolute IRI (not type-checked), an embedded
+# blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
+# ResourceReference whose apiVersion (if given) and kind are prov:Invalidation or one of its subclasses.
+# Generated; re-run when vocabularies are added.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: prov-chthonios-org-v1-InvalidationRef
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-InvalidationRef'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'prov.chthonios.org/v1/ResourceSchema/InvalidationRef'
+    description: A reference to an instance of prov:Invalidation
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
+      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference"
+        anyOf:
+          - properties:
+              apiVersion:
+                const: 'prov.chthonios.org/v1'
+              kind:
+                enum: [Invalidation]
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: prov-chthonios-org-v1-InvalidationRefs
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-InvalidationRefs'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'prov.chthonios.org/v1/ResourceSchema/InvalidationRefs'
+    description: One or more references to instances of prov:Invalidation
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-InvalidationRef"
+      - type: array
+        minItems: 1
+        items:
+          $ref: "https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-InvalidationRef"
+---
+# A reference whose target must be an instance of prov:PrimarySource: a CURIE or an absolute IRI (not type-checked), an embedded
+# blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
+# ResourceReference whose apiVersion (if given) and kind are prov:PrimarySource or one of its subclasses.
+# Generated; re-run when vocabularies are added.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: prov-chthonios-org-v1-PrimarySourceRef
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-PrimarySourceRef'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'prov.chthonios.org/v1/ResourceSchema/PrimarySourceRef'
+    description: A reference to an instance of prov:PrimarySource
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
+      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference"
+        anyOf:
+          - properties:
+              apiVersion:
+                const: 'prov.chthonios.org/v1'
+              kind:
+                enum: [PrimarySource]
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: prov-chthonios-org-v1-PrimarySourceRefs
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-PrimarySourceRefs'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'prov.chthonios.org/v1/ResourceSchema/PrimarySourceRefs'
+    description: One or more references to instances of prov:PrimarySource
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-PrimarySourceRef"
+      - type: array
+        minItems: 1
+        items:
+          $ref: "https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-PrimarySourceRef"
+---
+# A reference whose target must be an instance of prov:Quotation: a CURIE or an absolute IRI (not type-checked), an embedded
+# blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
+# ResourceReference whose apiVersion (if given) and kind are prov:Quotation or one of its subclasses.
+# Generated; re-run when vocabularies are added.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: prov-chthonios-org-v1-QuotationRef
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-QuotationRef'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'prov.chthonios.org/v1/ResourceSchema/QuotationRef'
+    description: A reference to an instance of prov:Quotation
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
+      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference"
+        anyOf:
+          - properties:
+              apiVersion:
+                const: 'prov.chthonios.org/v1'
+              kind:
+                enum: [Quotation]
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: prov-chthonios-org-v1-QuotationRefs
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-QuotationRefs'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'prov.chthonios.org/v1/ResourceSchema/QuotationRefs'
+    description: One or more references to instances of prov:Quotation
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-QuotationRef"
+      - type: array
+        minItems: 1
+        items:
+          $ref: "https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-QuotationRef"
+---
+# A reference whose target must be an instance of prov:Revision: a CURIE or an absolute IRI (not type-checked), an embedded
+# blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
+# ResourceReference whose apiVersion (if given) and kind are prov:Revision or one of its subclasses.
+# Generated; re-run when vocabularies are added.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: prov-chthonios-org-v1-RevisionRef
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-RevisionRef'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'prov.chthonios.org/v1/ResourceSchema/RevisionRef'
+    description: A reference to an instance of prov:Revision
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
+      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference"
+        anyOf:
+          - properties:
+              apiVersion:
+                const: 'prov.chthonios.org/v1'
+              kind:
+                enum: [Revision]
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: prov-chthonios-org-v1-RevisionRefs
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-RevisionRefs'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'prov.chthonios.org/v1/ResourceSchema/RevisionRefs'
+    description: One or more references to instances of prov:Revision
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-RevisionRef"
+      - type: array
+        minItems: 1
+        items:
+          $ref: "https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-RevisionRef"
+---
+# A reference whose target must be an instance of prov:Start: a CURIE or an absolute IRI (not type-checked), an embedded
+# blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
+# ResourceReference whose apiVersion (if given) and kind are prov:Start or one of its subclasses.
+# Generated; re-run when vocabularies are added.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: prov-chthonios-org-v1-StartRef
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-StartRef'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'prov.chthonios.org/v1/ResourceSchema/StartRef'
+    description: A reference to an instance of prov:Start
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
+      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference"
+        anyOf:
+          - properties:
+              apiVersion:
+                const: 'prov.chthonios.org/v1'
+              kind:
+                enum: [Start]
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: prov-chthonios-org-v1-StartRefs
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-StartRefs'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'prov.chthonios.org/v1/ResourceSchema/StartRefs'
+    description: One or more references to instances of prov:Start
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-StartRef"
+      - type: array
+        minItems: 1
+        items:
+          $ref: "https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-StartRef"
+---
+# A reference whose target must be an instance of prov:Dictionary: a CURIE or an absolute IRI (not type-checked), an embedded
+# blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
+# ResourceReference whose apiVersion (if given) and kind are prov:Dictionary or one of its subclasses.
+# Generated; re-run when vocabularies are added.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: prov-chthonios-org-v1-DictionaryRef
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-DictionaryRef'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'prov.chthonios.org/v1/ResourceSchema/DictionaryRef'
+    description: A reference to an instance of prov:Dictionary
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
+      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference"
+        anyOf:
+          - properties:
+              apiVersion:
+                const: 'prov.chthonios.org/v1'
+              kind:
+                enum: [Dictionary, EmptyDictionary]
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: prov-chthonios-org-v1-DictionaryRefs
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-DictionaryRefs'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'prov.chthonios.org/v1/ResourceSchema/DictionaryRefs'
+    description: One or more references to instances of prov:Dictionary
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-DictionaryRef"
+      - type: array
+        minItems: 1
+        items:
+          $ref: "https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-DictionaryRef"
+---
+# A reference whose target must be an instance of prov:KeyEntityPair: a CURIE or an absolute IRI (not type-checked), an embedded
+# blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
+# ResourceReference whose apiVersion (if given) and kind are prov:KeyEntityPair or one of its subclasses.
+# Generated; re-run when vocabularies are added.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: prov-chthonios-org-v1-KeyEntityPairRef
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-KeyEntityPairRef'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'prov.chthonios.org/v1/ResourceSchema/KeyEntityPairRef'
+    description: A reference to an instance of prov:KeyEntityPair
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
+      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference"
+        anyOf:
+          - properties:
+              apiVersion:
+                const: 'prov.chthonios.org/v1'
+              kind:
+                enum: [KeyEntityPair]
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: prov-chthonios-org-v1-KeyEntityPairRefs
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-KeyEntityPairRefs'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'prov.chthonios.org/v1/ResourceSchema/KeyEntityPairRefs'
+    description: One or more references to instances of prov:KeyEntityPair
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-KeyEntityPairRef"
+      - type: array
+        minItems: 1
+        items:
+          $ref: "https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-KeyEntityPairRef"
+---
+# A reference whose target must be an instance of prov:Insertion: a CURIE or an absolute IRI (not type-checked), an embedded
+# blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
+# ResourceReference whose apiVersion (if given) and kind are prov:Insertion or one of its subclasses.
+# Generated; re-run when vocabularies are added.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: prov-chthonios-org-v1-InsertionRef
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-InsertionRef'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'prov.chthonios.org/v1/ResourceSchema/InsertionRef'
+    description: A reference to an instance of prov:Insertion
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
+      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference"
+        anyOf:
+          - properties:
+              apiVersion:
+                const: 'prov.chthonios.org/v1'
+              kind:
+                enum: [Insertion]
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: prov-chthonios-org-v1-InsertionRefs
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-InsertionRefs'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'prov.chthonios.org/v1/ResourceSchema/InsertionRefs'
+    description: One or more references to instances of prov:Insertion
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-InsertionRef"
+      - type: array
+        minItems: 1
+        items:
+          $ref: "https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-InsertionRef"
+---
+# A reference whose target must be an instance of prov:Removal: a CURIE or an absolute IRI (not type-checked), an embedded
+# blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
+# ResourceReference whose apiVersion (if given) and kind are prov:Removal or one of its subclasses.
+# Generated; re-run when vocabularies are added.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: prov-chthonios-org-v1-RemovalRef
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-RemovalRef'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'prov.chthonios.org/v1/ResourceSchema/RemovalRef'
+    description: A reference to an instance of prov:Removal
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
+      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference"
+        anyOf:
+          - properties:
+              apiVersion:
+                const: 'prov.chthonios.org/v1'
+              kind:
+                enum: [Removal]
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: prov-chthonios-org-v1-RemovalRefs
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-RemovalRefs'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'prov.chthonios.org/v1/ResourceSchema/RemovalRefs'
+    description: One or more references to instances of prov:Removal
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-RemovalRef"
+      - type: array
+        minItems: 1
+        items:
+          $ref: "https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-RemovalRef"
+---
+# A reference whose target must be an instance of prov:Bundle: a CURIE or an absolute IRI (not type-checked), an embedded
+# blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
+# ResourceReference whose apiVersion (if given) and kind are prov:Bundle or one of its subclasses.
+# Generated; re-run when vocabularies are added.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: prov-chthonios-org-v1-BundleRef
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-BundleRef'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'prov.chthonios.org/v1/ResourceSchema/BundleRef'
+    description: A reference to an instance of prov:Bundle
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
+      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference"
+        anyOf:
+          - properties:
+              apiVersion:
+                const: 'prov.chthonios.org/v1'
+              kind:
+                enum: [Bundle]
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: prov-chthonios-org-v1-BundleRefs
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-BundleRefs'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'prov.chthonios.org/v1/ResourceSchema/BundleRefs'
+    description: One or more references to instances of prov:Bundle
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-BundleRef"
+      - type: array
+        minItems: 1
+        items:
+          $ref: "https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-BundleRef"

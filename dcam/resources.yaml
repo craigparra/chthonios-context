@@ -1,0 +1,74 @@
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: dcam
+  namespace: dcam
+spec:
+  dcterms:
+    modified: { value: "2012-06-14", datatype: xsd:date }
+    publisher: "http://purl.org/dc/aboutdcmi#DCMI"
+    title: { value: "Metadata terms for vocabulary description", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: VocabularyEncodingScheme
+  namespace: dcam
+spec:
+  dcterms:
+    issued: { value: "2008-01-14", datatype: xsd:date }
+  rdf:
+    type: rdfs:Class
+  rdfs:
+    comment: { value: "An enumerated set of resources.", language: en }
+    isDefinedBy: dcam:dcam
+    label: { value: "Vocabulary Encoding Scheme", language: en }
+    seeAlso: "https://www.dublincore.org/specifications/dublin-core/2007/06/04/abstract-model/"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: domainIncludes
+  namespace: dcam
+spec:
+  dcterms:
+    issued: { value: "2020-01-20", datatype: xsd:date }
+  rdf:
+    type: rdf:Property
+  rdfs:
+    comment: { value: "A suggested class for subjects of this property.", language: en }
+    isDefinedBy: dcam:dcam
+    label: { value: "Domain Includes", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: memberOf
+  namespace: dcam
+spec:
+  dcterms:
+    issued: { value: "2008-01-14", datatype: xsd:date }
+  rdf:
+    type: rdf:Property
+  rdfs:
+    comment: { value: "A relationship between a resource and a vocabulary encoding scheme which indicates that the resource is a member of a set.", language: en }
+    isDefinedBy: dcam:dcam
+    label: { value: "Member Of", language: en }
+    range: dcam:VocabularyEncodingScheme
+    seeAlso: "https://www.dublincore.org/specifications/dublin-core/2007/06/04/abstract-model/"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: rangeIncludes
+  namespace: dcam
+spec:
+  dcterms:
+    issued: { value: "2020-01-20", datatype: xsd:date }
+  rdf:
+    type: rdf:Property
+  rdfs:
+    comment: { value: "A suggested class for values of this property.", language: en }
+    isDefinedBy: dcam:dcam
+    label: { value: "Range Includes", language: en }

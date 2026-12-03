@@ -1,0 +1,23 @@
+meta {
+  name: 04 owl/ref-schemas.yaml
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{iac-base-url}}/apply
+  body: file
+  auth: none
+}
+
+headers {
+  Content-Type: application/yaml
+}
+
+body:file {
+  file: @file(../owl/ref-schemas.yaml) @contentType(application/yaml)
+}
+
+docs {
+  Part 4 of 4 of "OWL: value schemas (every reference schema now also accepts an absolute IRI)".
+}

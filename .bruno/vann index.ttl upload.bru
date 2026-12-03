@@ -1,0 +1,15 @@
+meta {
+  name: vann index.ttl upload
+  type: http
+  seq: 109
+}
+
+post {
+  url: {{iac-base-url}}/documents/vann
+  body: multipartForm
+  auth: none
+}
+
+body:multipart-form {
+  document: @file(../vann/index.ttl) @contentType(text/turtle)
+}

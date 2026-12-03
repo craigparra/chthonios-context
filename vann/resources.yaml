@@ -1,0 +1,102 @@
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: vann
+  namespace: vann
+spec:
+  rdf:
+    type: owl:Ontology
+  dcterms:
+    title: { value: "VANN: A vocabulary for annotating vocabulary descriptions", language: en }
+    date: "2010-06-07"
+    description: { value: "This document describes a vocabulary for annotating descriptions of vocabularies with examples and usage notes.", language: en }
+    identifier: "http://purl.org/vocab/vann/vann-vocab-20050401"
+    isVersionOf: vann:vann
+    replaces: vann:vann-vocab-20040305
+    creator: "http://iandavis.com/id/me"
+    rights: "Copyright © 2005 Ian Davis"
+  vann:
+    preferredNamespaceUri: "http://purl.org/vocab/vann/"
+    preferredNamespacePrefix: "vann"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: changes
+  namespace: vann
+spec:
+  rdf:
+    type: owl:AnnotationProperty
+  rdfs:
+    label: { value: "Changes", language: en }
+    comment: { value: "A reference to a resource that describes changes between this version of a vocabulary and the previous.", language: en }
+    subPropertyOf: rdfs:seeAlso
+    isDefinedBy: vann:vann
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: usageNote
+  namespace: vann
+spec:
+  rdf:
+    type: owl:AnnotationProperty
+  rdfs:
+    label: { value: "Usage Note", language: en }
+    comment: { value: "A reference to a resource that provides information on how this resource is to be used.", language: en }
+    subPropertyOf: rdfs:seeAlso
+    isDefinedBy: vann:vann
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: example
+  namespace: vann
+spec:
+  rdf:
+    type: owl:AnnotationProperty
+  rdfs:
+    label: { value: "Example", language: en }
+    comment: { value: "A reference to a resource that provides an example of how this resource can be used.", language: en }
+    subPropertyOf: rdfs:seeAlso
+    isDefinedBy: vann:vann
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: preferredNamespaceUri
+  namespace: vann
+spec:
+  rdf:
+    type: owl:AnnotationProperty
+  rdfs:
+    label: { value: "Preferred Namespace Uri", language: en }
+    comment: { value: "The preferred namespace URI to use when using terms from this vocabulary in an XML document.", language: en }
+    isDefinedBy: vann:vann
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: preferredNamespacePrefix
+  namespace: vann
+spec:
+  rdf:
+    type: owl:AnnotationProperty
+  rdfs:
+    label: { value: "Preferred Namespace Prefix", language: en }
+    comment: { value: "The preferred namespace prefix to use when using terms from this vocabulary in an XML document.", language: en }
+    isDefinedBy: vann:vann
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: termGroup
+  namespace: vann
+spec:
+  rdf:
+    type: owl:AnnotationProperty
+  rdfs:
+    label: { value: "Term Group", language: en }
+    comment: { value: "A group of related terms in a vocabulary.", language: en }
+    isDefinedBy: vann:vann

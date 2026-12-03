@@ -1,0 +1,446 @@
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: rfc
+  namespace: rfc
+spec:
+  rdf:
+    type: owl:Ontology
+  dcterms:
+    title: "RFC document and process vocabulary"
+    description: "A small vocabulary for RFC resource kinds, publication streams, publication categories, Standards Track maturity, and series membership."
+    source:
+      - "https://www.rfc-editor.org/info/rfc6410/"
+      - "https://www.rfc-editor.org/info/rfc9920/"
+  vann:
+    preferredNamespacePrefix: "rfc"
+    preferredNamespaceUri: "https://github.com/alt-code-ai/semantic-web/ont/rfc#"
+  owl:
+    versionInfo: "0.1-prototype"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: RfcDocument
+  namespace: rfc
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    label: "RFC document"
+    comment: "A document published in the RFC Series."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: InternetDraft
+  namespace: rfc
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    label: "Internet-Draft"
+    comment: "A working document that may be revised, replaced, or expire before RFC publication."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Erratum
+  namespace: rfc
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    label: "RFC erratum"
+    comment: "A report about an error in a published RFC."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Series
+  namespace: rfc
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    label: "RFC series"
+    comment: "A numbered group of related RFC documents, such as the BCP series."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: PublicationStream
+  namespace: rfc
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: skos:Concept
+    label: "RFC publication stream"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: PublicationCategory
+  namespace: rfc
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: skos:Concept
+    label: "RFC publication category"
+    comment: "The document category assigned at publication; it is not the publication stream or Standards Track maturity."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: StandardsMaturity
+  namespace: rfc
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: skos:Concept
+    label: "Standards Track maturity level"
+    comment: "A maturity level for a Standards Track specification. Omit this value for documents outside the Standards Track."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: PublicationStreamScheme
+  namespace: rfc
+spec:
+  rdf:
+    type: skos:ConceptScheme
+  dcterms:
+    title: "RFC publication streams"
+    source:
+      - "https://www.rfc-editor.org/info/rfc9920/"
+      - "https://www.rfc-editor.org/series/rfc/"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: PublicationCategoryScheme
+  namespace: rfc
+spec:
+  rdf:
+    type: skos:ConceptScheme
+  dcterms:
+    title: "RFC publication categories"
+    source: "https://www.rfc-editor.org/series/rfc/"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: StandardsMaturityScheme
+  namespace: rfc
+spec:
+  rdf:
+    type: skos:ConceptScheme
+  dcterms:
+    title: "Standards Track maturity levels"
+    source: "https://www.rfc-editor.org/info/rfc6410/"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: publicationStream-2
+  namespace: rfc
+  annotations:
+    rdf.chthonios.org/curie: rfc:publicationStream
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "publication stream"
+    comment: "The stream whose process produced or published the RFC."
+    domain: rfc:RfcDocument
+    range: rfc:PublicationStream
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: publicationCategory-2
+  namespace: rfc
+  annotations:
+    rdf.chthonios.org/curie: rfc:publicationCategory
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "publication category"
+    comment: "The category assigned to the RFC at publication."
+    domain: rfc:RfcDocument
+    range: rfc:PublicationCategory
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: standardsMaturity-2
+  namespace: rfc
+  annotations:
+    rdf.chthonios.org/curie: rfc:standardsMaturity
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "Standards Track maturity"
+    domain: rfc:RfcDocument
+    range: rfc:StandardsMaturity
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: seriesMembership
+  namespace: rfc
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "series membership"
+    domain: rfc:RfcDocument
+    range: rfc:Series
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: updates
+  namespace: rfc
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "updates"
+    comment: "The RFC whose specification this RFC updates."
+    domain: rfc:RfcDocument
+    range: rfc:RfcDocument
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: IETFStream
+  namespace: rfc
+spec:
+  rdf:
+    type: rfc:PublicationStream
+  skos:
+    inScheme: rfc:PublicationStreamScheme
+    prefLabel: { value: "IETF", language: en }
+    notation: "IETF"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: IRTFStream
+  namespace: rfc
+spec:
+  rdf:
+    type: rfc:PublicationStream
+  skos:
+    inScheme: rfc:PublicationStreamScheme
+    prefLabel: { value: "IRTF", language: en }
+    notation: "IRTF"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: IABStream
+  namespace: rfc
+spec:
+  rdf:
+    type: rfc:PublicationStream
+  skos:
+    inScheme: rfc:PublicationStreamScheme
+    prefLabel: { value: "IAB", language: en }
+    notation: "IAB"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: IndependentStream
+  namespace: rfc
+spec:
+  rdf:
+    type: rfc:PublicationStream
+  skos:
+    inScheme: rfc:PublicationStreamScheme
+    prefLabel: { value: "Independent", language: en }
+    notation: "independent"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: EditorialStream
+  namespace: rfc
+spec:
+  rdf:
+    type: rfc:PublicationStream
+  skos:
+    inScheme: rfc:PublicationStreamScheme
+    prefLabel: { value: "Editorial", language: en }
+    notation: "editorial"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: LegacyStream
+  namespace: rfc
+spec:
+  rdf:
+    type: rfc:PublicationStream
+  skos:
+    inScheme: rfc:PublicationStreamScheme
+    prefLabel: { value: "Legacy", language: en }
+    notation: "legacy"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: StandardsTrack
+  namespace: rfc
+spec:
+  rdf:
+    type: rfc:PublicationCategory
+  skos:
+    inScheme: rfc:PublicationCategoryScheme
+    prefLabel: { value: "Standards Track", language: en }
+    notation: "std"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: BestCurrentPractice
+  namespace: rfc
+spec:
+  rdf:
+    type: rfc:PublicationCategory
+  skos:
+    inScheme: rfc:PublicationCategoryScheme
+    prefLabel: { value: "Best Current Practice", language: en }
+    notation: "bcp"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Experimental
+  namespace: rfc
+spec:
+  rdf:
+    type: rfc:PublicationCategory
+  skos:
+    inScheme: rfc:PublicationCategoryScheme
+    prefLabel: { value: "Experimental", language: en }
+    notation: "exp"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Informational
+  namespace: rfc
+spec:
+  rdf:
+    type: rfc:PublicationCategory
+  skos:
+    inScheme: rfc:PublicationCategoryScheme
+    prefLabel: { value: "Informational", language: en }
+    notation: "info"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Historic
+  namespace: rfc
+spec:
+  rdf:
+    type: rfc:PublicationCategory
+  skos:
+    inScheme: rfc:PublicationCategoryScheme
+    prefLabel: { value: "Historic", language: en }
+    notation: "historic"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: ProposedStandard
+  namespace: rfc
+spec:
+  rdf:
+    type: rfc:StandardsMaturity
+  skos:
+    inScheme: rfc:StandardsMaturityScheme
+    prefLabel: { value: "Proposed Standard", language: en }
+    notation: "proposed-standard"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: InternetStandard
+  namespace: rfc
+spec:
+  rdf:
+    type: rfc:StandardsMaturity
+  skos:
+    inScheme: rfc:StandardsMaturityScheme
+    prefLabel: { value: "Internet Standard", language: en }
+    notation: "internet-standard"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: DraftStandard
+  namespace: rfc
+spec:
+  rdf:
+    type: rfc:StandardsMaturity
+  skos:
+    inScheme: rfc:StandardsMaturityScheme
+    prefLabel: { value: "Draft Standard", language: en }
+    notation: "draft-standard"
+    scopeNote: { value: "Historical maturity level retained for RFCs that have not been explicitly reclassified.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: BCP14
+  namespace: rfc
+spec:
+  rdf:
+    type: rfc:Series
+  dcterms:
+    identifier: "BCP 14"
+    title: "Best Current Practice 14"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: rfc2119
+  namespace: rfc
+spec:
+  rdf:
+    type: rfc:RfcDocument
+  dcterms:
+    identifier: "RFC 2119"
+    title: "Key words for use in RFCs to Indicate Requirement Levels"
+  rfc:
+    publicationStream: rfc:IETFStream
+    publicationCategory: rfc:BestCurrentPractice
+    seriesMembership: rfc:BCP14
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: rfc8174
+  namespace: rfc
+spec:
+  rdf:
+    type: rfc:RfcDocument
+  dcterms:
+    identifier: "RFC 8174"
+    title: "Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words"
+  rfc:
+    publicationStream: rfc:IETFStream
+    publicationCategory: rfc:BestCurrentPractice
+    seriesMembership: rfc:BCP14
+    updates: rfc:rfc2119

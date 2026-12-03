@@ -1,0 +1,15 @@
+meta {
+  name: skosxl index.md upload
+  type: http
+  seq: 69
+}
+
+post {
+  url: {{iac-base-url}}/documents/skosxl
+  body: multipartForm
+  auth: none
+}
+
+body:multipart-form {
+  document: @file(../skosxl/index.md) @contentType(text/markdown)
+}

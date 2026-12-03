@@ -1,0 +1,112 @@
+---
+# A reference whose target must be an instance of skos:ConceptScheme: a CURIE or an absolute IRI (not type-checked), an embedded
+# blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
+# ResourceReference whose apiVersion (if given) and kind are skos:ConceptScheme or one of its subclasses.
+# Generated; re-run when vocabularies are added.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: skos-chthonios-org-v1-ConceptSchemeRef
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/skos-chthonios-org-v1-ConceptSchemeRef'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'skos.chthonios.org/v1/ResourceSchema/ConceptSchemeRef'
+    description: A reference to an instance of skos:ConceptScheme
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
+      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference"
+        anyOf:
+          - properties:
+              apiVersion:
+                const: 'skos.chthonios.org/v1'
+              kind:
+                enum: [ConceptScheme]
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: skos-chthonios-org-v1-ConceptSchemeRefs
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/skos-chthonios-org-v1-ConceptSchemeRefs'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'skos.chthonios.org/v1/ResourceSchema/ConceptSchemeRefs'
+    description: One or more references to instances of skos:ConceptScheme
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/skos-chthonios-org-v1-ConceptSchemeRef"
+      - type: array
+        minItems: 1
+        items:
+          $ref: "https://iac.chthonios.org/json-schemas/skos-chthonios-org-v1-ConceptSchemeRef"
+---
+# A reference whose target must be an instance of skos:Concept: a CURIE or an absolute IRI (not type-checked), an embedded
+# blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
+# ResourceReference whose apiVersion (if given) and kind are skos:Concept or one of its subclasses.
+# Generated; re-run when vocabularies are added.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: skos-chthonios-org-v1-ConceptRef
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/skos-chthonios-org-v1-ConceptRef'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'skos.chthonios.org/v1/ResourceSchema/ConceptRef'
+    description: A reference to an instance of skos:Concept
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
+      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference"
+        anyOf:
+          - properties:
+              apiVersion:
+                const: 'skos.chthonios.org/v1'
+              kind:
+                enum: [Concept]
+          - properties:
+              apiVersion:
+                const: 'org.chthonios.org/v1'
+              kind:
+                enum: [Role]
+          - properties:
+              apiVersion:
+                const: 'dcat.chthonios.org/v1'
+              kind:
+                enum: [Role]
+          - properties:
+              apiVersion:
+                const: 'rfc.chthonios.org/v1'
+              kind:
+                enum: [PublicationStream, PublicationCategory, StandardsMaturity]
+          - properties:
+              apiVersion:
+                const: 'bcp14.chthonios.org/v1'
+              kind:
+                enum: [Keyword]
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: skos-chthonios-org-v1-ConceptRefs
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/skos-chthonios-org-v1-ConceptRefs'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'skos.chthonios.org/v1/ResourceSchema/ConceptRefs'
+    description: One or more references to instances of skos:Concept
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/skos-chthonios-org-v1-ConceptRef"
+      - type: array
+        minItems: 1
+        items:
+          $ref: "https://iac.chthonios.org/json-schemas/skos-chthonios-org-v1-ConceptRef"

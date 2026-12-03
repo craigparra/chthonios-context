@@ -1,0 +1,23 @@
+meta {
+  name: 09 dcam/properties.yaml
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{iac-base-url}}/apply
+  body: file
+  auth: none
+}
+
+headers {
+  Content-Type: application/yaml
+}
+
+body:file {
+  file: @file(../dcam/properties.yaml) @contentType(application/yaml)
+}
+
+docs {
+  Part 9 of 21 of "OWL: typed resources (ontology headers typed owl:Ontology are now kind Ontology in owl.chthonios.org/v1)".
+}

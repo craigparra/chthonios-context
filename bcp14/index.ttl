@@ -1,0 +1,93 @@
+PREFIX bcp14:   <https://github.com/alt-code-ai/semantic-web/ont/bcp14#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX owl:     <http://www.w3.org/2002/07/owl#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos:    <http://www.w3.org/2004/02/skos/core#>
+PREFIX vann:    <http://purl.org/vocab/vann/>
+
+<https://github.com/alt-code-ai/semantic-web/ont/bcp14>
+    a owl:Ontology ;
+    dcterms:title "BCP 14 keyword vocabulary" ;
+    dcterms:description "A small SKOS scheme for the normative keyword phrases defined by RFC 2119 and RFC 8174." ;
+    vann:preferredNamespacePrefix "bcp14" ;
+    vann:preferredNamespaceUri "https://github.com/alt-code-ai/semantic-web/ont/bcp14#" ;
+    owl:versionInfo "0.1-prototype" ;
+    dcterms:source <https://www.rfc-editor.org/info/rfc2119/>,
+                   <https://www.rfc-editor.org/info/rfc8174/> .
+
+bcp14:Keyword a owl:Class ;
+    rdfs:subClassOf skos:Concept ;
+    rdfs:label "BCP 14 keyword phrase" ;
+    rdfs:comment "A capitalized word or phrase whose defined requirement meaning comes from BCP 14." .
+
+bcp14:KeywordScheme a skos:ConceptScheme ;
+    dcterms:title "BCP 14 keyword phrases" ;
+    dcterms:description "The keyword phrases defined by RFC 2119 as updated by RFC 8174. Their special meanings apply only when written in all capitals."@en ;
+    dcterms:source <https://www.rfc-editor.org/info/rfc2119/>,
+                   <https://www.rfc-editor.org/info/rfc8174/> .
+
+bcp14:MUST a bcp14:Keyword, skos:Concept ;
+    skos:inScheme bcp14:KeywordScheme ;
+    skos:prefLabel "MUST"@en ; skos:notation "MUST" ;
+    skos:definition "An absolute requirement."@en ;
+    dcterms:source <https://www.rfc-editor.org/info/rfc2119/> .
+
+bcp14:MUST_NOT a bcp14:Keyword, skos:Concept ;
+    skos:inScheme bcp14:KeywordScheme ;
+    skos:prefLabel "MUST NOT"@en ; skos:notation "MUST NOT" ;
+    skos:definition "An absolute prohibition."@en ;
+    dcterms:source <https://www.rfc-editor.org/info/rfc2119/> .
+
+bcp14:REQUIRED a bcp14:Keyword, skos:Concept ;
+    skos:inScheme bcp14:KeywordScheme ;
+    skos:prefLabel "REQUIRED"@en ; skos:notation "REQUIRED" ;
+    skos:exactMatch bcp14:MUST ;
+    dcterms:source <https://www.rfc-editor.org/info/rfc2119/> .
+
+bcp14:SHALL a bcp14:Keyword, skos:Concept ;
+    skos:inScheme bcp14:KeywordScheme ;
+    skos:prefLabel "SHALL"@en ; skos:notation "SHALL" ;
+    skos:exactMatch bcp14:MUST ;
+    dcterms:source <https://www.rfc-editor.org/info/rfc2119/> .
+
+bcp14:SHALL_NOT a bcp14:Keyword, skos:Concept ;
+    skos:inScheme bcp14:KeywordScheme ;
+    skos:prefLabel "SHALL NOT"@en ; skos:notation "SHALL NOT" ;
+    skos:exactMatch bcp14:MUST_NOT ;
+    dcterms:source <https://www.rfc-editor.org/info/rfc2119/> .
+
+bcp14:SHOULD a bcp14:Keyword, skos:Concept ;
+    skos:inScheme bcp14:KeywordScheme ;
+    skos:prefLabel "SHOULD"@en ; skos:notation "SHOULD" ;
+    skos:definition "A recommendation that may be ignored when valid reasons exist and the implications are understood."@en ;
+    dcterms:source <https://www.rfc-editor.org/info/rfc2119/> .
+
+bcp14:RECOMMENDED a bcp14:Keyword, skos:Concept ;
+    skos:inScheme bcp14:KeywordScheme ;
+    skos:prefLabel "RECOMMENDED"@en ; skos:notation "RECOMMENDED" ;
+    skos:exactMatch bcp14:SHOULD ;
+    dcterms:source <https://www.rfc-editor.org/info/rfc2119/> .
+
+bcp14:SHOULD_NOT a bcp14:Keyword, skos:Concept ;
+    skos:inScheme bcp14:KeywordScheme ;
+    skos:prefLabel "SHOULD NOT"@en ; skos:notation "SHOULD NOT" ;
+    skos:definition "A behavior is discouraged, though valid reasons may make it acceptable after careful consideration of the implications."@en ;
+    dcterms:source <https://www.rfc-editor.org/info/rfc2119/> .
+
+bcp14:NOT_RECOMMENDED a bcp14:Keyword, skos:Concept ;
+    skos:inScheme bcp14:KeywordScheme ;
+    skos:prefLabel "NOT RECOMMENDED"@en ; skos:notation "NOT RECOMMENDED" ;
+    skos:exactMatch bcp14:SHOULD_NOT ;
+    dcterms:source <https://www.rfc-editor.org/info/rfc8174/> .
+
+bcp14:MAY a bcp14:Keyword, skos:Concept ;
+    skos:inScheme bcp14:KeywordScheme ;
+    skos:prefLabel "MAY"@en ; skos:notation "MAY" ;
+    skos:definition "An item is truly optional."@en ;
+    dcterms:source <https://www.rfc-editor.org/info/rfc2119/> .
+
+bcp14:OPTIONAL a bcp14:Keyword, skos:Concept ;
+    skos:inScheme bcp14:KeywordScheme ;
+    skos:prefLabel "OPTIONAL"@en ; skos:notation "OPTIONAL" ;
+    skos:exactMatch bcp14:MAY ;
+    dcterms:source <https://www.rfc-editor.org/info/rfc2119/> .

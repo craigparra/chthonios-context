@@ -1,0 +1,23 @@
+meta {
+  name: 08 skosxl/CustomResourceDefinitions.yaml
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{iac-base-url}}/apply
+  body: file
+  auth: none
+}
+
+headers {
+  Content-Type: application/yaml
+}
+
+body:file {
+  file: @file(../skosxl/CustomResourceDefinitions.yaml) @contentType(application/yaml)
+}
+
+docs {
+  Part 8 of 16 of "RFC and BCP 14: kinds (every kind now has a closed group for every loaded vocabulary, even an empty one)".
+}

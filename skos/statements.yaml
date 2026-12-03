@@ -1,0 +1,5016 @@
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: core-a-owl-Ontology
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: Ontology
+    name: core
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Ontology
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: core-dcterms-title
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: Ontology
+    name: core
+  predicate:
+    namespace: dcterms
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: title
+  object: { value: "SKOS Vocabulary", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: core-dcterms-contributor
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: Ontology
+    name: core
+  predicate:
+    namespace: dcterms
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: contributor
+  object: "Dave Beckett"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: core-dcterms-contributor-2
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: Ontology
+    name: core
+  predicate:
+    namespace: dcterms
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: contributor
+  object: "Nikki Rogers"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: core-dcterms-contributor-3
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: Ontology
+    name: core
+  predicate:
+    namespace: dcterms
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: contributor
+  object: "Participants in W3C's Semantic Web Deployment Working Group."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: core-dcterms-description
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: Ontology
+    name: core
+  predicate:
+    namespace: dcterms
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: description
+  object: { value: "An RDF vocabulary for describing the basic structure and content of concept schemes such as thesauri, classification schemes, subject heading lists, taxonomies, 'folksonomies', other types of controlled vocabulary, and also concept schemes embedded in glossaries and terminologies.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: core-dcterms-creator
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: Ontology
+    name: core
+  predicate:
+    namespace: dcterms
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: creator
+  object: "Alistair Miles"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: core-dcterms-creator-2
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: Ontology
+    name: core
+  predicate:
+    namespace: dcterms
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: creator
+  object: "Sean Bechhofer"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: core-rdfs-seeAlso
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: Ontology
+    name: core
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: seeAlso
+  object: "http://www.w3.org/TR/skos-reference/"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Concept-rdfs-label
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Concept
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: { value: "Concept", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Concept-rdfs-isDefinedBy-skos-core
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Concept
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: isDefinedBy
+  object:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: Ontology
+    name: core
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Concept-skos-definition
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Concept
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: definition
+  object: { value: "An idea or notion; a unit of thought.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Concept-a-owl-Class
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Concept
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Class
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: ConceptScheme-rdfs-label
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: ConceptScheme
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: { value: "Concept Scheme", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: ConceptScheme-rdfs-isDefinedBy-skos-core
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: ConceptScheme
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: isDefinedBy
+  object:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: Ontology
+    name: core
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: ConceptScheme-skos-definition
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: ConceptScheme
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: definition
+  object: { value: "A set of concepts, optionally including statements about semantic relationships between those concepts.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: ConceptScheme-skos-scopeNote
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: ConceptScheme
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: scopeNote
+  object: { value: "A concept scheme may be defined to include concepts from different sources.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: ConceptScheme-skos-example
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: ConceptScheme
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: example
+  object: { value: "Thesauri, classification schemes, subject heading lists, taxonomies, 'folksonomies', and other types of controlled vocabulary are all examples of concept schemes. Concept schemes are also embedded in glossaries and terminologies.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: ConceptScheme-a-owl-Class
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: ConceptScheme
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Class
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: ConceptScheme-owl-disjointWith-skos-Concept
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: ConceptScheme
+  predicate:
+    namespace: owl
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: disjointWith
+  object:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Concept
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Collection-rdfs-label
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Collection
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: { value: "Collection", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Collection-rdfs-isDefinedBy-skos-core
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Collection
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: isDefinedBy
+  object:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: Ontology
+    name: core
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Collection-skos-definition
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Collection
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: definition
+  object: { value: "A meaningful collection of concepts.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Collection-skos-scopeNote
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Collection
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: scopeNote
+  object: { value: "Labelled collections can be used where you would like a set of concepts to be displayed under a 'node label' in the hierarchy.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Collection-a-owl-Class
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Collection
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Class
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Collection-owl-disjointWith-skos-Concept
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Collection
+  predicate:
+    namespace: owl
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: disjointWith
+  object:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Concept
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Collection-owl-disjointWith-skos-ConceptScheme
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Collection
+  predicate:
+    namespace: owl
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: disjointWith
+  object:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: ConceptScheme
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: OrderedCollection-rdfs-label
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: OrderedCollection
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: { value: "Ordered Collection", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: OrderedCollection-rdfs-isDefinedBy-skos-core
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: OrderedCollection
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: isDefinedBy
+  object:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: Ontology
+    name: core
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: OrderedCollection-skos-definition
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: OrderedCollection
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: definition
+  object: { value: "An ordered collection of concepts, where both the grouping and the ordering are meaningful.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: OrderedCollection-skos-scopeNote
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: OrderedCollection
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: scopeNote
+  object: { value: "Ordered collections can be used where you would like a set of concepts to be displayed in a specific order, and optionally under a 'node label'.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: OrderedCollection-a-owl-Class
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: OrderedCollection
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Class
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: OrderedCollection-rdfs-subClassOf-skos-Collection
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: OrderedCollection
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subClassOf
+  object:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Collection
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: inScheme-rdfs-label
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: inScheme
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: { value: "is in scheme", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: inScheme-rdfs-isDefinedBy-skos-core
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: inScheme
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: isDefinedBy
+  object:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: Ontology
+    name: core
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: inScheme-skos-definition
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: inScheme
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: definition
+  object: { value: "Relates a resource (for example a concept) to a concept scheme in which it is included.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: inScheme-skos-scopeNote
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: inScheme
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: scopeNote
+  object: { value: "A concept may be a member of more than one concept scheme.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: inScheme-a-owl-ObjectProperty
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: inScheme
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: ObjectProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: inScheme-rdfs-range-skos-ConceptScheme
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: inScheme
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: ConceptScheme
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: inScheme-a-rdf-Property
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: inScheme
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: rdf
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Property
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: hasTopConcept-rdfs-label
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: hasTopConcept
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: { value: "has top concept", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: hasTopConcept-rdfs-isDefinedBy-skos-core
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: hasTopConcept
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: isDefinedBy
+  object:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: Ontology
+    name: core
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: hasTopConcept-skos-definition
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: hasTopConcept
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: definition
+  object: { value: "Relates, by convention, a concept scheme to a concept which is topmost in the broader/narrower concept hierarchies for that scheme, providing an entry point to these hierarchies.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: hasTopConcept-a-owl-ObjectProperty
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: hasTopConcept
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: ObjectProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: hasTopConcept-rdfs-domain-skos-ConceptScheme
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: hasTopConcept
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: ConceptScheme
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: hasTopConcept-rdfs-range-skos-Concept
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: hasTopConcept
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Concept
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: hasTopConcept-owl-inverseOf-skos-topConceptOf
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: hasTopConcept
+  predicate:
+    namespace: owl
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: inverseOf
+  object:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: topConceptOf
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: hasTopConcept-a-rdf-Property
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: hasTopConcept
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: rdf
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Property
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: topConceptOf-rdfs-label
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: topConceptOf
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: { value: "is top concept in scheme", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: topConceptOf-rdfs-isDefinedBy-skos-core
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: topConceptOf
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: isDefinedBy
+  object:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: Ontology
+    name: core
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: topConceptOf-skos-definition
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: topConceptOf
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: definition
+  object: { value: "Relates a concept to the concept scheme that it is a top level concept of.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: topConceptOf-a-owl-ObjectProperty
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: topConceptOf
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: ObjectProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: topConceptOf-rdfs-subPropertyOf-skos-inScheme
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: topConceptOf
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subPropertyOf
+  object:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: inScheme
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: topConceptOf-owl-inverseOf-skos-hasTopConcept
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: topConceptOf
+  predicate:
+    namespace: owl
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: inverseOf
+  object:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: hasTopConcept
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: topConceptOf-a-rdf-Property
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: topConceptOf
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: rdf
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Property
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: topConceptOf-rdfs-domain-skos-Concept
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: topConceptOf
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Concept
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: topConceptOf-rdfs-range-skos-ConceptScheme
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: topConceptOf
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: ConceptScheme
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: prefLabel-rdfs-label
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: prefLabel
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: { value: "preferred label", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: prefLabel-rdfs-isDefinedBy-skos-core
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: prefLabel
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: isDefinedBy
+  object:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: Ontology
+    name: core
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: prefLabel-skos-definition
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: prefLabel
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: definition
+  object: { value: "The preferred lexical label for a resource, in a given language.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: prefLabel-a-owl-AnnotationProperty
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: prefLabel
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: AnnotationProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: prefLabel-rdfs-subPropertyOf-rdfs-label
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: prefLabel
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subPropertyOf
+  object:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: prefLabel-rdfs-comment
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: prefLabel
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: { value: "A resource has no more than one value of skos:prefLabel per language tag, and no more than one value of skos:prefLabel without language tag.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: prefLabel-rdfs-comment-2
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: prefLabel
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: { value: "The range of skos:prefLabel is the class of RDF plain literals.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: prefLabel-rdfs-comment-3
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: prefLabel
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: { value: "skos:prefLabel, skos:altLabel and skos:hiddenLabel are pairwise\n      disjoint properties.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: prefLabel-a-rdf-Property
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: prefLabel
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: rdf
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Property
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: altLabel-rdfs-label
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: altLabel
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: { value: "alternative label", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: altLabel-rdfs-isDefinedBy-skos-core
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: altLabel
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: isDefinedBy
+  object:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: Ontology
+    name: core
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: altLabel-skos-definition
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: altLabel
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: definition
+  object: { value: "An alternative lexical label for a resource.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: altLabel-skos-example
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: altLabel
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: example
+  object: { value: "Acronyms, abbreviations, spelling variants, and irregular plural/singular forms may be included among the alternative labels for a concept. Mis-spelled terms are normally included as hidden labels (see skos:hiddenLabel).", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: altLabel-a-owl-AnnotationProperty
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: altLabel
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: AnnotationProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: altLabel-rdfs-subPropertyOf-rdfs-label
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: altLabel
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subPropertyOf
+  object:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: altLabel-rdfs-comment
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: altLabel
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: { value: "The range of skos:altLabel is the class of RDF plain literals.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: altLabel-rdfs-comment-2
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: altLabel
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: { value: "skos:prefLabel, skos:altLabel and skos:hiddenLabel are pairwise disjoint properties.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: altLabel-a-rdf-Property
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: altLabel
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: rdf
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Property
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: hiddenLabel-rdfs-label
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: hiddenLabel
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: { value: "hidden label", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: hiddenLabel-rdfs-isDefinedBy-skos-core
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: hiddenLabel
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: isDefinedBy
+  object:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: Ontology
+    name: core
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: hiddenLabel-skos-definition
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: hiddenLabel
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: definition
+  object: { value: "A lexical label for a resource that should be hidden when generating visual displays of the resource, but should still be accessible to free text search operations.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: hiddenLabel-a-owl-AnnotationProperty
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: hiddenLabel
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: AnnotationProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: hiddenLabel-rdfs-subPropertyOf-rdfs-label
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: hiddenLabel
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subPropertyOf
+  object:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: hiddenLabel-rdfs-comment
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: hiddenLabel
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: { value: "The range of skos:hiddenLabel is the class of RDF plain literals.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: hiddenLabel-rdfs-comment-2
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: hiddenLabel
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: { value: "skos:prefLabel, skos:altLabel and skos:hiddenLabel are pairwise disjoint properties.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: hiddenLabel-a-rdf-Property
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: hiddenLabel
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: rdf
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Property
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: notation-rdfs-label
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: notation
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: { value: "notation", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: notation-rdfs-isDefinedBy-skos-core
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: notation
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: isDefinedBy
+  object:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: Ontology
+    name: core
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: notation-skos-definition
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: notation
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: definition
+  object: { value: "A notation, also known as classification code, is a string of characters such as \"T58.5\" or \"303.4833\" used to uniquely identify a concept within the scope of a given concept scheme.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: notation-skos-scopeNote
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: notation
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: scopeNote
+  object: { value: "By convention, skos:notation is used with a typed literal in the object position of the triple.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: notation-a-owl-DatatypeProperty
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: notation
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: DatatypeProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: notation-a-rdf-Property
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: notation
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: rdf
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Property
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: note-rdfs-label
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: note
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: { value: "note", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: note-rdfs-isDefinedBy-skos-core
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: note
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: isDefinedBy
+  object:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: Ontology
+    name: core
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: note-skos-definition
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: note
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: definition
+  object: { value: "A general note, for any purpose.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: note-skos-scopeNote
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: note
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: scopeNote
+  object: { value: "This property may be used directly, or as a super-property for more specific note types.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: note-a-owl-AnnotationProperty
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: note
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: AnnotationProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: note-a-rdf-Property
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: note
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: rdf
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Property
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: changeNote-rdfs-label
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: changeNote
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: { value: "change note", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: changeNote-rdfs-isDefinedBy-skos-core
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: changeNote
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: isDefinedBy
+  object:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: Ontology
+    name: core
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: changeNote-skos-definition
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: changeNote
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: definition
+  object: { value: "A note about a modification to a concept.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: changeNote-a-owl-AnnotationProperty
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: changeNote
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: AnnotationProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: changeNote-rdfs-subPropertyOf-skos-note
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: changeNote
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subPropertyOf
+  object:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: note
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: changeNote-a-rdf-Property
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: changeNote
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: rdf
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Property
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: definition-rdfs-label
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: definition
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: { value: "definition", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: definition-rdfs-isDefinedBy-skos-core
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: definition
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: isDefinedBy
+  object:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: Ontology
+    name: core
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: definition-skos-definition
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: definition
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: definition
+  object: { value: "A statement or formal explanation of the meaning of a concept.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: definition-a-owl-AnnotationProperty
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: definition
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: AnnotationProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: definition-rdfs-subPropertyOf-skos-note
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: definition
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subPropertyOf
+  object:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: note
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: definition-a-rdf-Property
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: definition
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: rdf
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Property
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: editorialNote-rdfs-label
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: editorialNote
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: { value: "editorial note", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: editorialNote-rdfs-isDefinedBy-skos-core
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: editorialNote
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: isDefinedBy
+  object:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: Ontology
+    name: core
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: editorialNote-skos-definition
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: editorialNote
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: definition
+  object: { value: "A note for an editor, translator or maintainer of the vocabulary.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: editorialNote-a-owl-AnnotationProperty
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: editorialNote
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: AnnotationProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: editorialNote-rdfs-subPropertyOf-skos-note
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: editorialNote
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subPropertyOf
+  object:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: note
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: editorialNote-a-rdf-Property
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: editorialNote
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: rdf
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Property
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: example-rdfs-label
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: example
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: { value: "example", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: example-rdfs-isDefinedBy-skos-core
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: example
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: isDefinedBy
+  object:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: Ontology
+    name: core
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: example-skos-definition
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: example
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: definition
+  object: { value: "An example of the use of a concept.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: example-a-owl-AnnotationProperty
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: example
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: AnnotationProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: example-rdfs-subPropertyOf-skos-note
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: example
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subPropertyOf
+  object:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: note
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: example-a-rdf-Property
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: example
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: rdf
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Property
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: historyNote-rdfs-label
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: historyNote
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: { value: "history note", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: historyNote-rdfs-isDefinedBy-skos-core
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: historyNote
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: isDefinedBy
+  object:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: Ontology
+    name: core
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: historyNote-skos-definition
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: historyNote
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: definition
+  object: { value: "A note about the past state/use/meaning of a concept.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: historyNote-a-owl-AnnotationProperty
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: historyNote
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: AnnotationProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: historyNote-rdfs-subPropertyOf-skos-note
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: historyNote
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subPropertyOf
+  object:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: note
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: historyNote-a-rdf-Property
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: historyNote
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: rdf
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Property
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: scopeNote-rdfs-label
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: scopeNote
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: { value: "scope note", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: scopeNote-rdfs-isDefinedBy-skos-core
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: scopeNote
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: isDefinedBy
+  object:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: Ontology
+    name: core
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: scopeNote-skos-definition
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: scopeNote
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: definition
+  object: { value: "A note that helps to clarify the meaning and/or the use of a concept.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: scopeNote-a-owl-AnnotationProperty
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: scopeNote
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: AnnotationProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: scopeNote-rdfs-subPropertyOf-skos-note
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: scopeNote
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subPropertyOf
+  object:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: note
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: scopeNote-a-rdf-Property
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: scopeNote
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: rdf
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Property
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: semanticRelation-rdfs-label
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: semanticRelation
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: { value: "is in semantic relation with", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: semanticRelation-rdfs-isDefinedBy-skos-core
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: semanticRelation
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: isDefinedBy
+  object:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: Ontology
+    name: core
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: semanticRelation-skos-definition
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: semanticRelation
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: definition
+  object: { value: "Links a concept to a concept related by meaning.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: semanticRelation-skos-scopeNote
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: semanticRelation
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: scopeNote
+  object: { value: "This property should not be used directly, but as a super-property for all properties denoting a relationship of meaning between concepts.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: semanticRelation-a-owl-ObjectProperty
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: semanticRelation
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: ObjectProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: semanticRelation-rdfs-domain-skos-Concept
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: semanticRelation
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Concept
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: semanticRelation-rdfs-range-skos-Concept
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: semanticRelation
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Concept
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: semanticRelation-a-rdf-Property
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: semanticRelation
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: rdf
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Property
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: broader-rdfs-label
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: broader
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: { value: "has broader", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: broader-rdfs-isDefinedBy-skos-core
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: broader
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: isDefinedBy
+  object:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: Ontology
+    name: core
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: broader-skos-definition
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: broader
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: definition
+  object: { value: "Relates a concept to a concept that is more general in meaning.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: broader-rdfs-comment
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: broader
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: { value: "Broader concepts are typically rendered as parents in a concept hierarchy (tree).", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: broader-skos-scopeNote
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: broader
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: scopeNote
+  object: { value: "By convention, skos:broader is only used to assert an immediate (i.e. direct) hierarchical link between two conceptual resources.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: broader-a-owl-ObjectProperty
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: broader
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: ObjectProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: broader-rdfs-subPropertyOf-skos-broaderTransitive
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: broader
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subPropertyOf
+  object:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: TransitiveProperty
+    name: broaderTransitive
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: broader-owl-inverseOf-skos-narrower
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: broader
+  predicate:
+    namespace: owl
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: inverseOf
+  object:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: narrower
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: broader-a-rdf-Property
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: broader
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: rdf
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Property
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: narrower-rdfs-label
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: narrower
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: { value: "has narrower", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: narrower-rdfs-isDefinedBy-skos-core
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: narrower
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: isDefinedBy
+  object:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: Ontology
+    name: core
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: narrower-skos-definition
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: narrower
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: definition
+  object: { value: "Relates a concept to a concept that is more specific in meaning.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: narrower-skos-scopeNote
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: narrower
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: scopeNote
+  object: { value: "By convention, skos:broader is only used to assert an immediate (i.e. direct) hierarchical link between two conceptual resources.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: narrower-rdfs-comment
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: narrower
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: { value: "Narrower concepts are typically rendered as children in a concept hierarchy (tree).", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: narrower-a-owl-ObjectProperty
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: narrower
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: ObjectProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: narrower-rdfs-subPropertyOf-skos-narrowerTransitive
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: narrower
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subPropertyOf
+  object:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: TransitiveProperty
+    name: narrowerTransitive
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: narrower-owl-inverseOf-skos-broader
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: narrower
+  predicate:
+    namespace: owl
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: inverseOf
+  object:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: broader
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: narrower-a-rdf-Property
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: narrower
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: rdf
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Property
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: related-rdfs-label
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: SymmetricProperty
+    name: related
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: { value: "has related", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: related-rdfs-isDefinedBy-skos-core
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: SymmetricProperty
+    name: related
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: isDefinedBy
+  object:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: Ontology
+    name: core
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: related-skos-definition
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: SymmetricProperty
+    name: related
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: definition
+  object: { value: "Relates a concept to a concept with which there is an associative semantic relationship.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: related-a-owl-ObjectProperty
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: SymmetricProperty
+    name: related
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: ObjectProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: related-rdfs-subPropertyOf-skos-semanticRelation
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: SymmetricProperty
+    name: related
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subPropertyOf
+  object:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: semanticRelation
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: related-a-owl-SymmetricProperty
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: SymmetricProperty
+    name: related
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: SymmetricProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: related-rdfs-comment
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: SymmetricProperty
+    name: related
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: { value: "skos:related is disjoint with skos:broaderTransitive", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: related-a-rdf-Property
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: SymmetricProperty
+    name: related
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: rdf
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Property
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: broaderTransitive-rdfs-label
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: TransitiveProperty
+    name: broaderTransitive
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: { value: "has broader transitive", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: broaderTransitive-rdfs-isDefinedBy-skos-core
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: TransitiveProperty
+    name: broaderTransitive
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: isDefinedBy
+  object:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: Ontology
+    name: core
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: broaderTransitive-skos-definition
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: TransitiveProperty
+    name: broaderTransitive
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: definition
+  object: "skos:broaderTransitive is a transitive superproperty of skos:broader."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: broaderTransitive-skos-scopeNote
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: TransitiveProperty
+    name: broaderTransitive
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: scopeNote
+  object: { value: "By convention, skos:broaderTransitive is not used to make assertions. Rather, the properties can be used to draw inferences about the transitive closure of the hierarchical relation, which is useful e.g. when implementing a simple query expansion algorithm in a search application.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: broaderTransitive-a-owl-ObjectProperty
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: TransitiveProperty
+    name: broaderTransitive
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: ObjectProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: broaderTransitive-rdfs-subPropertyOf-skos-semanticRelation
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: TransitiveProperty
+    name: broaderTransitive
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subPropertyOf
+  object:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: semanticRelation
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: broaderTransitive-a-owl-TransitiveProperty
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: TransitiveProperty
+    name: broaderTransitive
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: TransitiveProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: broaderTransitive-owl-inverseOf-skos-narrowerTransitive
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: TransitiveProperty
+    name: broaderTransitive
+  predicate:
+    namespace: owl
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: inverseOf
+  object:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: TransitiveProperty
+    name: narrowerTransitive
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: broaderTransitive-a-rdf-Property
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: TransitiveProperty
+    name: broaderTransitive
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: rdf
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Property
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: narrowerTransitive-rdfs-label
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: TransitiveProperty
+    name: narrowerTransitive
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: { value: "has narrower transitive", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: narrowerTransitive-rdfs-isDefinedBy-skos-core
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: TransitiveProperty
+    name: narrowerTransitive
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: isDefinedBy
+  object:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: Ontology
+    name: core
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: narrowerTransitive-skos-definition
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: TransitiveProperty
+    name: narrowerTransitive
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: definition
+  object: "skos:narrowerTransitive is a transitive superproperty of skos:narrower."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: narrowerTransitive-skos-scopeNote
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: TransitiveProperty
+    name: narrowerTransitive
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: scopeNote
+  object: { value: "By convention, skos:narrowerTransitive is not used to make assertions. Rather, the properties can be used to draw inferences about the transitive closure of the hierarchical relation, which is useful e.g. when implementing a simple query expansion algorithm in a search application.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: narrowerTransitive-a-owl-ObjectProperty
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: TransitiveProperty
+    name: narrowerTransitive
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: ObjectProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: narrowerTransitive-rdfs-subPropertyOf-skos-semanticRelation
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: TransitiveProperty
+    name: narrowerTransitive
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subPropertyOf
+  object:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: semanticRelation
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: narrowerTransitive-a-owl-TransitiveProperty
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: TransitiveProperty
+    name: narrowerTransitive
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: TransitiveProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: narrowerTransitive-owl-inverseOf-skos-broaderTransitive
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: TransitiveProperty
+    name: narrowerTransitive
+  predicate:
+    namespace: owl
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: inverseOf
+  object:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: TransitiveProperty
+    name: broaderTransitive
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: narrowerTransitive-a-rdf-Property
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: TransitiveProperty
+    name: narrowerTransitive
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: rdf
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Property
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: member-rdfs-label
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: member
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: { value: "has member", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: member-rdfs-isDefinedBy-skos-core
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: member
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: isDefinedBy
+  object:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: Ontology
+    name: core
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: member-skos-definition
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: member
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: definition
+  object: { value: "Relates a collection to one of its members.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: member-a-owl-ObjectProperty
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: member
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: ObjectProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: member-rdfs-domain-skos-Collection
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: member
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Collection
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: member-rdfs-range
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: member
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object: {"rdf":{"type":"owl:Class"},"owl":{"unionOf":{"@list":["skos:Concept","skos:Collection"]}}}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: member-a-rdf-Property
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: member
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: rdf
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Property
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: memberList-rdfs-label
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: memberList
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: { value: "has member list", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: memberList-rdfs-isDefinedBy-skos-core
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: memberList
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: isDefinedBy
+  object:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: Ontology
+    name: core
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: memberList-skos-definition
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: memberList
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: definition
+  object: { value: "Relates an ordered collection to the RDF list containing its members.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: memberList-a-owl-ObjectProperty
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: memberList
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: ObjectProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: memberList-rdfs-domain-skos-OrderedCollection
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: memberList
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: OrderedCollection
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: memberList-a-owl-FunctionalProperty
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: memberList
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: FunctionalProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: memberList-rdfs-range-rdf-List
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: memberList
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: rdf
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: List
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: memberList-rdfs-comment
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: memberList
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: { value: "For any resource, every item in the list given as the value of the\n      skos:memberList property is also a value of the skos:member property.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: memberList-a-rdf-Property
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: memberList
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: rdf
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Property
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: mappingRelation-rdfs-label
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: mappingRelation
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: { value: "is in mapping relation with", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: mappingRelation-rdfs-isDefinedBy-skos-core
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: mappingRelation
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: isDefinedBy
+  object:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: Ontology
+    name: core
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: mappingRelation-skos-definition
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: mappingRelation
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: definition
+  object: { value: "Relates two concepts coming, by convention, from different schemes, and that have comparable meanings", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: mappingRelation-rdfs-comment
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: mappingRelation
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: { value: "These concept mapping relations mirror semantic relations, and the data model defined below is similar (with the exception of skos:exactMatch) to the data model defined for semantic relations. A distinct vocabulary is provided for concept mapping relations, to provide a convenient way to differentiate links within a concept scheme from links between concept schemes. However, this pattern of usage is not a formal requirement of the SKOS data model, and relies on informal definitions of best practice.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: mappingRelation-a-owl-ObjectProperty
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: mappingRelation
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: ObjectProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: mappingRelation-rdfs-subPropertyOf-skos-semanticRelation
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: mappingRelation
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subPropertyOf
+  object:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: semanticRelation
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: mappingRelation-a-rdf-Property
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: mappingRelation
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: rdf
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Property
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: broadMatch-rdfs-label
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: broadMatch
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: { value: "has broader match", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: broadMatch-rdfs-isDefinedBy-skos-core
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: broadMatch
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: isDefinedBy
+  object:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: Ontology
+    name: core
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: broadMatch-skos-definition
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: broadMatch
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: definition
+  object: { value: "skos:broadMatch is used to state a hierarchical mapping link between two conceptual resources in different concept schemes.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: broadMatch-a-owl-ObjectProperty
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: broadMatch
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: ObjectProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: broadMatch-rdfs-subPropertyOf-skos-mappingRelation
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: broadMatch
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subPropertyOf
+  object:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: mappingRelation
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: broadMatch-rdfs-subPropertyOf-skos-broader
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: broadMatch
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subPropertyOf
+  object:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: broader
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: broadMatch-owl-inverseOf-skos-narrowMatch
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: broadMatch
+  predicate:
+    namespace: owl
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: inverseOf
+  object:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: narrowMatch
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: broadMatch-a-rdf-Property
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: broadMatch
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: rdf
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Property
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: narrowMatch-rdfs-label
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: narrowMatch
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: { value: "has narrower match", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: narrowMatch-rdfs-isDefinedBy-skos-core
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: narrowMatch
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: isDefinedBy
+  object:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: Ontology
+    name: core
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: narrowMatch-skos-definition
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: narrowMatch
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: definition
+  object: { value: "skos:narrowMatch is used to state a hierarchical mapping link between two conceptual resources in different concept schemes.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: narrowMatch-a-owl-ObjectProperty
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: narrowMatch
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: ObjectProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: narrowMatch-rdfs-subPropertyOf-skos-mappingRelation
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: narrowMatch
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subPropertyOf
+  object:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: mappingRelation
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: narrowMatch-rdfs-subPropertyOf-skos-narrower
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: narrowMatch
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subPropertyOf
+  object:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: narrower
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: narrowMatch-owl-inverseOf-skos-broadMatch
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: narrowMatch
+  predicate:
+    namespace: owl
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: inverseOf
+  object:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: broadMatch
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: narrowMatch-a-rdf-Property
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: narrowMatch
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: rdf
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Property
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: relatedMatch-rdfs-label
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: SymmetricProperty
+    name: relatedMatch
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: { value: "has related match", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: relatedMatch-rdfs-isDefinedBy-skos-core
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: SymmetricProperty
+    name: relatedMatch
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: isDefinedBy
+  object:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: Ontology
+    name: core
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: relatedMatch-skos-definition
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: SymmetricProperty
+    name: relatedMatch
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: definition
+  object: { value: "skos:relatedMatch is used to state an associative mapping link between two conceptual resources in different concept schemes.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: relatedMatch-a-owl-ObjectProperty
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: SymmetricProperty
+    name: relatedMatch
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: ObjectProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: relatedMatch-rdfs-subPropertyOf-skos-mappingRelation
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: SymmetricProperty
+    name: relatedMatch
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subPropertyOf
+  object:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: mappingRelation
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: relatedMatch-rdfs-subPropertyOf-skos-related
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: SymmetricProperty
+    name: relatedMatch
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subPropertyOf
+  object:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: SymmetricProperty
+    name: related
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: relatedMatch-a-owl-SymmetricProperty
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: SymmetricProperty
+    name: relatedMatch
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: SymmetricProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: relatedMatch-a-rdf-Property
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: SymmetricProperty
+    name: relatedMatch
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: rdf
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Property
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: exactMatch-rdfs-label
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: SymmetricProperty
+    name: exactMatch
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: { value: "has exact match", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: exactMatch-rdfs-isDefinedBy-skos-core
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: SymmetricProperty
+    name: exactMatch
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: isDefinedBy
+  object:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: Ontology
+    name: core
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: exactMatch-skos-definition
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: SymmetricProperty
+    name: exactMatch
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: definition
+  object: { value: "skos:exactMatch is used to link two concepts, indicating a high degree of confidence that the concepts can be used interchangeably across a wide range of information retrieval applications. skos:exactMatch is a transitive property, and is a sub-property of skos:closeMatch.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: exactMatch-a-owl-ObjectProperty
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: SymmetricProperty
+    name: exactMatch
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: ObjectProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: exactMatch-rdfs-subPropertyOf-skos-closeMatch
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: SymmetricProperty
+    name: exactMatch
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subPropertyOf
+  object:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: SymmetricProperty
+    name: closeMatch
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: exactMatch-a-owl-SymmetricProperty
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: SymmetricProperty
+    name: exactMatch
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: SymmetricProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: exactMatch-a-owl-TransitiveProperty
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: SymmetricProperty
+    name: exactMatch
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: TransitiveProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: exactMatch-rdfs-comment
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: SymmetricProperty
+    name: exactMatch
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: { value: "skos:exactMatch is disjoint with each of the properties skos:broadMatch and skos:relatedMatch.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: exactMatch-a-rdf-Property
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: SymmetricProperty
+    name: exactMatch
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: rdf
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Property
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: closeMatch-rdfs-label
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: SymmetricProperty
+    name: closeMatch
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: { value: "has close match", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: closeMatch-rdfs-isDefinedBy-skos-core
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: SymmetricProperty
+    name: closeMatch
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: isDefinedBy
+  object:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: Ontology
+    name: core
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: closeMatch-skos-definition
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: SymmetricProperty
+    name: closeMatch
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: definition
+  object: { value: "skos:closeMatch is used to link two concepts that are sufficiently similar that they can be used interchangeably in some information retrieval applications. In order to avoid the possibility of \"compound errors\" when combining mappings across more than two concept schemes, skos:closeMatch is not declared to be a transitive property.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: closeMatch-a-owl-ObjectProperty
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: SymmetricProperty
+    name: closeMatch
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: ObjectProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: closeMatch-rdfs-subPropertyOf-skos-mappingRelation
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: SymmetricProperty
+    name: closeMatch
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subPropertyOf
+  object:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: mappingRelation
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: closeMatch-a-owl-SymmetricProperty
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: SymmetricProperty
+    name: closeMatch
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: SymmetricProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: closeMatch-a-rdf-Property
+  namespace: skos
+spec:
+  subject:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: SymmetricProperty
+    name: closeMatch
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: rdf
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Property

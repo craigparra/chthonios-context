@@ -1,0 +1,19 @@
+meta {
+  name: NS for rdf, rdfs, owl and dcterms
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{iac-base-url}}/apply
+  body: file
+  auth: none
+}
+
+headers {
+  Content-Type: application/yaml
+}
+
+body:file {
+  file: @file(../default/Namespace/index.yaml) @contentType(application/yaml)
+}

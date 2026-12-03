@@ -1,0 +1,542 @@
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: XMLSchema
+  namespace: xsd
+spec:
+  rdf:
+    type: owl:Ontology
+  dcterms:
+    title: "RDF XSD datatypes"
+    date: "2025-09-08"
+    description: "This file is a description of the XML Schema datatypes used in RDF"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: string
+  namespace: xsd
+spec:
+  rdf:
+    type: rdfs:Datatype
+  rdfs:
+    isDefinedBy: "https://www.w3.org/TR/xmlschema11-2/#string"
+    label: "string"
+    comment: "Character strings. Value space: finite-length sequences of Unicode characters. Lexical form: any finite-length sequence of XML characters matching the XML Char production (i.e., any Unicode scalar value allowed by XML)."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: boolean
+  namespace: xsd
+spec:
+  rdf:
+    type: rdfs:Datatype
+  rdfs:
+    isDefinedBy: "https://www.w3.org/TR/xmlschema11-2/#boolean"
+    label: "boolean"
+    comment: "Two-valued logic. Lexical forms: 'true', 'false', '1', '0'. Value space: {true, false}."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: decimal
+  namespace: xsd
+spec:
+  rdf:
+    type: rdfs:Datatype
+  rdfs:
+    isDefinedBy: "https://www.w3.org/TR/xmlschema11-2/#decimal"
+    label: "decimal"
+    comment: "Arbitrary-precision decimal numbers. Value space: numbers of the form i/10^n with i and n integers (n ≥ 0). No special values (INF/NaN) and no exponential notation in lexical form. Lexical form: an optional leading sign followed by digits, with an optional fractional part using '.' as the decimal separator; no exponent is permitted (e.g., '-1.23', '210', '+100000.00')."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: integer
+  namespace: xsd
+spec:
+  rdf:
+    type: rdfs:Datatype
+  rdfs:
+    subClassOf: xsd:decimal
+    isDefinedBy: "https://www.w3.org/TR/xmlschema11-2/#integer"
+    label: "integer"
+    comment: "Signed integers of arbitrary size. Derived from xsd:decimal with fractionDigits=0. Lexical form: optional leading sign followed by one or more decimal digits; no decimal point or exponent (e.g., '-1', '0', '+100000')."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: double
+  namespace: xsd
+spec:
+  rdf:
+    type: rdfs:Datatype
+  rdfs:
+    isDefinedBy: "https://www.w3.org/TR/xmlschema11-2/#double"
+    label: "double"
+    comment: "IEEE 754 64-bit floating-point. Lexical forms use decimal or scientific notation with optional leading sign and exponent; special tokens 'INF', '+INF', '-INF', and 'NaN' are permitted; '+0' and '-0' are distinct lexical forms. Mapping from lexical forms to values is specific to this datatype and its precision. Lexical form (regex-style): (\\+|-)?([0-9]+(\\.[0-9]*)?|\\.[0-9]+)([Ee](\\+|-)?[0-9]+)? |(\\+|-)?INF|NaN."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: float
+  namespace: xsd
+spec:
+  rdf:
+    type: rdfs:Datatype
+  rdfs:
+    isDefinedBy: "https://www.w3.org/TR/xmlschema11-2/#float"
+    label: "float"
+    comment: "IEEE 754 32-bit floating-point. Lexical forms use decimal or scientific notation with optional leading sign and exponent; special tokens 'INF', '+INF', '-INF', and 'NaN' are permitted; '+0' and '-0' are distinct lexical forms. Mapping from lexical forms to values is specific to this datatype and its precision. Lexical form (regex-style): (\\+|-)?([0-9]+(\\.[0-9]*)?|\\.[0-9]+)([Ee](\\+|-)?[0-9]+)? |(\\+|-)?INF|NaN."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: date
+  namespace: xsd
+spec:
+  rdf:
+    type: rdfs:Datatype
+  rdfs:
+    isDefinedBy: "https://www.w3.org/TR/xmlschema11-2/#date"
+    label: "date"
+    comment: "Calendar dates as top-open day intervals. Lexical form: YYYY-MM-DD with optional timezone. Timezone lexical forms: 'Z' or an offset of the form ±hh:mm with 00 ≤ mm ≤ 59 and |offset| ≤ 14:00 (e.g., '2025-09-27Z', '2025-09-27+02:00')."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: time
+  namespace: xsd
+spec:
+  rdf:
+    type: rdfs:Datatype
+  rdfs:
+    isDefinedBy: "https://www.w3.org/TR/xmlschema11-2/#time"
+    label: "time"
+    comment: "Times that recur each day or occur on some day. Lexical form: hh:mm:ss(.s+)? with optional timezone. Timezone lexical forms: 'Z' or ±hh:mm with |offset| ≤ 14:00 (e.g., '23:59:59Z', '08:15:30.5-05:00')."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: dateTime
+  namespace: xsd
+spec:
+  rdf:
+    type: rdfs:Datatype
+  rdfs:
+    isDefinedBy: "https://www.w3.org/TR/xmlschema11-2/#dateTime"
+    label: "dateTime"
+    comment: "Instants of time, optionally with timezone. Lexical form: YYYY-MM-DDThh:mm:ss(.s+)? with optional timezone. Values with different explicit offsets can be equal as instants. Timezone lexical forms: 'Z' or ±hh:mm with |offset| ≤ 14:00 (e.g., '2025-09-27T14:03:00+02:00')."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: dateTimeStamp
+  namespace: xsd
+spec:
+  rdf:
+    type: rdfs:Datatype
+  rdfs:
+    subClassOf: xsd:dateTime
+    isDefinedBy: "https://www.w3.org/TR/xmlschema11-2/#dateTimeStamp"
+    label: "dateTimeStamp"
+    comment: "dateTime with a required explicit timezone offset. Lexical form: YYYY-MM-DDThh:mm:ss(.s+)?(Z|±hh:mm); the timezone offset is mandatory."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: gYear
+  namespace: xsd
+spec:
+  rdf:
+    type: rdfs:Datatype
+  rdfs:
+    isDefinedBy: "https://www.w3.org/TR/xmlschema11-2/#gYear"
+    label: "gYear"
+    comment: "Gregorian year. Lexical form: CCYY (optionally with a leading '-' for years BCE and optional timezone). Timezone lexical forms: 'Z' or ±hh:mm with |offset| ≤ 14:00; years are matched by -?([1-9][0-9]{3,}|0[0-9]{3})."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: gMonth
+  namespace: xsd
+spec:
+  rdf:
+    type: rdfs:Datatype
+  rdfs:
+    isDefinedBy: "https://www.w3.org/TR/xmlschema11-2/#gMonth"
+    label: "gMonth"
+    comment: "Gregorian month recurring each year. Lexical form: --MM with optional timezone. Timezone lexical forms: 'Z' or ±hh:mm with |offset| ≤ 14:00 (e.g., '--02Z', '--11+05:30')."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: gDay
+  namespace: xsd
+spec:
+  rdf:
+    type: rdfs:Datatype
+  rdfs:
+    isDefinedBy: "https://www.w3.org/TR/xmlschema11-2/#gDay"
+    label: "gDay"
+    comment: "Day in a month recurring each month. Lexical form: ---DD with optional timezone. Timezone lexical forms: 'Z' or ±hh:mm with |offset| ≤ 14:00 (e.g., '---05Z', '---31-03:00')."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: gYearMonth
+  namespace: xsd
+spec:
+  rdf:
+    type: rdfs:Datatype
+  rdfs:
+    isDefinedBy: "https://www.w3.org/TR/xmlschema11-2/#gYearMonth"
+    label: "gYearMonth"
+    comment: "Gregorian year and month. Lexical form: CCYY-MM with optional timezone. Timezone lexical forms: 'Z' or ±hh:mm with |offset| ≤ 14:00 (e.g., '2025-09Z', '1999-12+01:00')."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: gMonthDay
+  namespace: xsd
+spec:
+  rdf:
+    type: rdfs:Datatype
+  rdfs:
+    isDefinedBy: "https://www.w3.org/TR/xmlschema11-2/#gMonthDay"
+    label: "gMonthDay"
+    comment: "Month and day recurring each year. Lexical form: --MM-DD with optional timezone. Timezone lexical forms: 'Z' or ±hh:mm with |offset| ≤ 14:00 (e.g., '--12-31Z', '--02-29+09:00')."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: duration
+  namespace: xsd
+spec:
+  rdf:
+    type: rdfs:Datatype
+  rdfs:
+    isDefinedBy: "https://www.w3.org/TR/xmlschema11-2/#duration"
+    label: "duration"
+    comment: "Time durations per ISO 8601 (PnYnMnDTnHnMnS), optionally with a leading '-'. Value space pairs a months component and a seconds component; only a partial order is defined. Lexical form: 'P' followed by year/month/day and optionally 'T' followed by hour/minute/second fragments; at least one component must be present; a fractional part is allowed on seconds only (e.g., 'P3Y6M4DT12H30M5.5S', '-P15D')."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: yearMonthDuration
+  namespace: xsd
+spec:
+  rdf:
+    type: rdfs:Datatype
+  rdfs:
+    subClassOf: xsd:duration
+    isDefinedBy: "https://www.w3.org/TR/xmlschema11-2/#yearMonthDuration"
+    label: "yearMonthDuration"
+    comment: "Duration restricted to year and month fields (seconds component is 0). Totally ordered; lexical form uses PnYnM with optional leading '-' (e.g., 'P2Y', 'P3M', '-P1Y2M')."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: dayTimeDuration
+  namespace: xsd
+spec:
+  rdf:
+    type: rdfs:Datatype
+  rdfs:
+    subClassOf: xsd:duration
+    isDefinedBy: "https://www.w3.org/TR/xmlschema11-2/#dayTimeDuration"
+    label: "dayTimeDuration"
+    comment: "Duration restricted to day, hour, minute, second fields (months component is 0). Totally ordered; lexical form 'PnDTnHnMnS' with optional leading '-' and optional fractional seconds (e.g., 'P30D', 'PT12H30M', 'PT5.25S', '-P1DT2H')."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: byte
+  namespace: xsd
+spec:
+  rdf:
+    type: rdfs:Datatype
+  rdfs:
+    subClassOf: xsd:short
+    isDefinedBy: "https://www.w3.org/TR/xmlschema11-2/#byte"
+    label: "byte"
+    comment: "8-bit signed integer. Value space: [-128 .. 127]. Lexical form: optional sign followed by one or more digits; no decimal point or exponent (e.g., '-1', '0', '+100')."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: short
+  namespace: xsd
+spec:
+  rdf:
+    type: rdfs:Datatype
+  rdfs:
+    subClassOf: xsd:int
+    isDefinedBy: "https://www.w3.org/TR/xmlschema11-2/#short"
+    label: "short"
+    comment: "16-bit signed integer. Value space: [-32768 .. 32767]. Lexical form: optional sign followed by one or more digits; no decimal point or exponent (e.g., '-1', '0', '+10000')."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: int
+  namespace: xsd
+spec:
+  rdf:
+    type: rdfs:Datatype
+  rdfs:
+    subClassOf: xsd:long
+    isDefinedBy: "https://www.w3.org/TR/xmlschema11-2/#int"
+    label: "int"
+    comment: "32-bit signed integer. Value space: [-2147483648 .. 2147483647]. Lexical form: optional sign followed by one or more digits; no decimal point or exponent (e.g., '-1', '0', '+100000')."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: long
+  namespace: xsd
+spec:
+  rdf:
+    type: rdfs:Datatype
+  rdfs:
+    subClassOf: xsd:integer
+    isDefinedBy: "https://www.w3.org/TR/xmlschema11-2/#long"
+    label: "long"
+    comment: "64-bit signed integer. Value space: [-9223372036854775808 .. 9223372036854775807]. Lexical form: optional sign followed by one or more digits; no decimal point or exponent."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: unsignedByte
+  namespace: xsd
+spec:
+  rdf:
+    type: rdfs:Datatype
+  rdfs:
+    subClassOf: xsd:unsignedShort
+    isDefinedBy: "https://www.w3.org/TR/xmlschema11-2/#unsignedByte"
+    label: "unsignedByte"
+    comment: "8-bit unsigned integer. Value space: [0 .. 255]. Lexical form: optional sign followed by digits; if a sign is present it must be '+', except that zero may be written with an optional '+' or '-' sign in XSD 1.1 lexical space."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: unsignedShort
+  namespace: xsd
+spec:
+  rdf:
+    type: rdfs:Datatype
+  rdfs:
+    subClassOf: xsd:unsignedInt
+    isDefinedBy: "https://www.w3.org/TR/xmlschema11-2/#unsignedShort"
+    label: "unsignedShort"
+    comment: "16-bit unsigned integer. Value space: [0 .. 65535]. Lexical form: optional sign followed by digits; if a sign is present it must be '+', except that zero may be written with an optional '+' or '-' sign in XSD 1.1 lexical space."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: unsignedInt
+  namespace: xsd
+spec:
+  rdf:
+    type: rdfs:Datatype
+  rdfs:
+    subClassOf: xsd:unsignedLong
+    isDefinedBy: "https://www.w3.org/TR/xmlschema11-2/#unsignedInt"
+    label: "unsignedInt"
+    comment: "32-bit unsigned integer. Value space: [0 .. 4294967295]. Lexical form: optional sign followed by digits; if a sign is present it must be '+', except that zero may be written with an optional '+' or '-' sign in XSD 1.1 lexical space."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: unsignedLong
+  namespace: xsd
+spec:
+  rdf:
+    type: rdfs:Datatype
+  rdfs:
+    subClassOf: xsd:nonNegativeInteger
+    isDefinedBy: "https://www.w3.org/TR/xmlschema11-2/#unsignedLong"
+    label: "unsignedLong"
+    comment: "64-bit unsigned integer. Value space: [0 .. 18446744073709551615]. Lexical form: optional sign followed by digits; if a sign is present it must be '+', except that zero may be written with an optional '+' or '-' sign in XSD 1.1 lexical space."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: positiveInteger
+  namespace: xsd
+spec:
+  rdf:
+    type: rdfs:Datatype
+  rdfs:
+    subClassOf: xsd:nonNegativeInteger
+    isDefinedBy: "https://www.w3.org/TR/xmlschema11-2/#positiveInteger"
+    label: "positiveInteger"
+    comment: "Integers greater than zero. Value space: {1, 2, ...}. Derived from xsd:nonNegativeInteger with minInclusive=1. Lexical form: optional '+' sign followed by one or more digits; no zero or negative forms."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: nonNegativeInteger
+  namespace: xsd
+spec:
+  rdf:
+    type: rdfs:Datatype
+  rdfs:
+    subClassOf: xsd:integer
+    isDefinedBy: "https://www.w3.org/TR/xmlschema11-2/#nonNegativeInteger"
+    label: "nonNegativeInteger"
+    comment: "Integers greater than or equal to zero. Value space: {0, 1, 2, ...}. Lexical form: optional sign followed by digits; if a sign is present it must be '+', except that zero may be written with an optional '+' or '-' sign."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: negativeInteger
+  namespace: xsd
+spec:
+  rdf:
+    type: rdfs:Datatype
+  rdfs:
+    subClassOf: xsd:nonPositiveInteger
+    isDefinedBy: "https://www.w3.org/TR/xmlschema11-2/#negativeInteger"
+    label: "negativeInteger"
+    comment: "Integers less than zero. Value space: {..., -2, -1}. Derived from xsd:nonPositiveInteger with maxInclusive=-1. Lexical form: mandatory '-' sign followed by one or more digits."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: nonPositiveInteger
+  namespace: xsd
+spec:
+  rdf:
+    type: rdfs:Datatype
+  rdfs:
+    subClassOf: xsd:integer
+    isDefinedBy: "https://www.w3.org/TR/xmlschema11-2/#nonPositiveInteger"
+    label: "nonPositiveInteger"
+    comment: "Integers less than or equal to zero. Value space: {..., -2, -1, 0}. Lexical form: optional sign for zero, otherwise a mandatory '-' sign followed by digits."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: hexBinary
+  namespace: xsd
+spec:
+  rdf:
+    type: rdfs:Datatype
+  rdfs:
+    isDefinedBy: "https://www.w3.org/TR/xmlschema11-2/#hexBinary"
+    label: "hexBinary"
+    comment: "Arbitrary binary data encoded as pairs of hexadecimal digits; each octet is represented by two hex characters [0-9A-Fa-f]. Lexical form: an even-length sequence of hexadecimal digits; two hex digits encode each octet (e.g., '0FB7')."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: base64Binary
+  namespace: xsd
+spec:
+  rdf:
+    type: rdfs:Datatype
+  rdfs:
+    isDefinedBy: "https://www.w3.org/TR/xmlschema11-2/#base64Binary"
+    label: "base64Binary"
+    comment: "Arbitrary binary data encoded using Base64. Lexical space per RFC 2045/3548; optional whitespace allowed per XML rules. Lexical form: Base64 alphabet 'A–Z', 'a–z', '0–9', '+', '/' with optional '=' padding; whitespace is collapsed during validation."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: anyURI
+  namespace: xsd
+spec:
+  rdf:
+    type: rdfs:Datatype
+  rdfs:
+    isDefinedBy: "https://www.w3.org/TR/xmlschema11-2/#anyURI"
+    label: "anyURI"
+    comment: "Internationalized Resource Identifier (IRI) or IRI reference per RFC 3987. Lexical space is simply xsd:string (no fixed grammar is enforced by XSD); typical lexical forms include absolute or relative IRIs and optional fragment identifiers; processors may apply escaping/IRI-to-URI mapping."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: language
+  namespace: xsd
+spec:
+  rdf:
+    type: rdfs:Datatype
+  rdfs:
+    subClassOf: xsd:token
+    isDefinedBy: "https://www.w3.org/TR/xmlschema11-2/#language"
+    label: "language"
+    comment: "Natural language identifiers per BCP 47. Lexical pattern: [a-zA-Z]{1,8}(-[a-zA-Z0-9]{1,8})*."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: normalizedString
+  namespace: xsd
+spec:
+  rdf:
+    type: rdfs:Datatype
+  rdfs:
+    subClassOf: xsd:string
+    isDefinedBy: "https://www.w3.org/TR/xmlschema11-2/#normalizedString"
+    label: "normalizedString"
+    comment: "Strings with carriage return, line feed, and tab characters disallowed. Derived from xsd:string; whitespace normalized to replace those characters with spaces. Lexical form: any string not containing #xD, #xA or #x9 (per XML), i.e., with those characters replaced during normalization."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: token
+  namespace: xsd
+spec:
+  rdf:
+    type: rdfs:Datatype
+  rdfs:
+    subClassOf: xsd:normalizedString
+    isDefinedBy: "https://www.w3.org/TR/xmlschema11-2/#token"
+    label: "token"
+    comment: "Tokenized strings derived from xsd:normalizedString: no leading or trailing spaces and no internal sequences of multiple spaces. Lexical form: strings with whitespace collapsed (runs of spaces collapsed to a single space; leading/trailing spaces removed)."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: NMTOKEN
+  namespace: xsd
+spec:
+  rdf:
+    type: rdfs:Datatype
+  rdfs:
+    subClassOf: xsd:token
+    isDefinedBy: "https://www.w3.org/TR/xmlschema11-2/#NMTOKEN"
+    label: "NMTOKEN"
+    comment: "Values matching the XML Nmtoken production. Derived from xsd:token. Lexical form: one or more NameChar per XML (i.e., matches the XML Nmtoken production)."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Name
+  namespace: xsd
+spec:
+  rdf:
+    type: rdfs:Datatype
+  rdfs:
+    subClassOf: xsd:token
+    isDefinedBy: "https://www.w3.org/TR/xmlschema11-2/#Name"
+    label: "Name"
+    comment: "Values matching the XML Name production. Derived from xsd:token. Lexical form: NameStartChar followed by zero or more NameChar per XML."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: NCName
+  namespace: xsd
+spec:
+  rdf:
+    type: rdfs:Datatype
+  rdfs:
+    subClassOf: xsd:Name
+    isDefinedBy: "https://www.w3.org/TR/xmlschema11-2/#NCName"
+    label: "NCName"
+    comment: "XML 'non-colonized' names matching the NCName production (i.e., Name without the colon). Derived from xsd:Name. Lexical form: XML NCName (same as Name but disallowing ':')."

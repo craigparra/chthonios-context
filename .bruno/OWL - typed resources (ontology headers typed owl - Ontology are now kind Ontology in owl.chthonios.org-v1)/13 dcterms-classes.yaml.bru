@@ -1,0 +1,23 @@
+meta {
+  name: 13 dcterms/classes.yaml
+  type: http
+  seq: 13
+}
+
+post {
+  url: {{iac-base-url}}/apply
+  body: file
+  auth: none
+}
+
+headers {
+  Content-Type: application/yaml
+}
+
+body:file {
+  file: @file(../dcterms/classes.yaml) @contentType(application/yaml)
+}
+
+docs {
+  Part 13 of 21 of "OWL: typed resources (ontology headers typed owl:Ontology are now kind Ontology in owl.chthonios.org/v1)".
+}

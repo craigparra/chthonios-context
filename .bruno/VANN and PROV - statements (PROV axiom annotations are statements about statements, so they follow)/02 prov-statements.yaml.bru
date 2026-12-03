@@ -1,0 +1,23 @@
+meta {
+  name: 02 prov/statements.yaml
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{iac-base-url}}/apply
+  body: file
+  auth: none
+}
+
+headers {
+  Content-Type: application/yaml
+}
+
+body:file {
+  file: @file(../prov/statements.yaml) @contentType(application/yaml)
+}
+
+docs {
+  Part 2 of 2 of "VANN and PROV: statements (PROV axiom annotations are statements about statements, so they follow)".
+}

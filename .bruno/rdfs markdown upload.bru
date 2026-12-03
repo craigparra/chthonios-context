@@ -1,0 +1,15 @@
+meta {
+  name: rdfs markdown upload
+  type: http
+  seq: 12
+}
+
+post {
+  url: {{iac-base-url}}/documents/rdfs
+  body: multipartForm
+  auth: none
+}
+
+body:multipart-form {
+  document: @file(../rdfs/index.md) @contentType(text/markdown)
+}

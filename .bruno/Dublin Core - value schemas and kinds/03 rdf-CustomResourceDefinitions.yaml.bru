@@ -1,0 +1,23 @@
+meta {
+  name: 03 rdf/CustomResourceDefinitions.yaml
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{iac-base-url}}/apply
+  body: file
+  auth: none
+}
+
+headers {
+  Content-Type: application/yaml
+}
+
+body:file {
+  file: @file(../rdf/CustomResourceDefinitions.yaml) @contentType(application/yaml)
+}
+
+docs {
+  Part 3 of 6 of "Dublin Core: value schemas and kinds".
+}

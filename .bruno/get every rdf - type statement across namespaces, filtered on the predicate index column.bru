@@ -1,0 +1,16 @@
+meta {
+  name: get every rdf:type statement across namespaces, filtered on the predicate index column
+  type: http
+  seq: 19
+}
+
+get {
+  url: {{iac-base-url}}/kinds/Statement?apiVersion=context.chthonios.org/v1&w=predicate%20=%20rdf.chthonios.org/v1/rdf/Property/type
+  body: none
+  auth: none
+}
+
+params:query {
+  apiVersion: context.chthonios.org/v1
+  w: predicate = rdf.chthonios.org/v1/rdf/Property/type
+}

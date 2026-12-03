@@ -1,0 +1,23 @@
+meta {
+  name: 07 vcard/ref-schemas.yaml
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{iac-base-url}}/apply
+  body: file
+  auth: none
+}
+
+headers {
+  Content-Type: application/yaml
+}
+
+body:file {
+  file: @file(../vcard/ref-schemas.yaml) @contentType(application/yaml)
+}
+
+docs {
+  Part 7 of 9 of "DCAT, ORG, Time and vCard: value schemas (Iri accepts mailto:, tel:, sms: and did:; new reference schemas in dcterms, foaf, prov and skos)".
+}

@@ -1,0 +1,23 @@
+meta {
+  name: 03 dcat/statements.yaml
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{iac-base-url}}/apply
+  body: file
+  auth: none
+}
+
+headers {
+  Content-Type: application/yaml
+}
+
+body:file {
+  file: @file(../dcat/statements.yaml) @contentType(application/yaml)
+}
+
+docs {
+  Part 3 of 3 of "RFC and BCP 14: statements (and dcat; a 504 can leave a large file partly applied, so compare the counts afterwards)".
+}
