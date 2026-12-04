@@ -1,0 +1,679 @@
+apiVersion: eval.chthonios.org/v1
+kind: Evidence
+metadata:
+  name: web-ev-1
+  namespace: hunter-s-thompson
+spec:
+  rdfs:
+    comment:
+      value: 'Wikipedia''s article on the book: written by Thompson, published in
+        1966 by Random House'
+      language: en
+  eval:
+    basedOn:
+      namespace: eval
+      apiVersion: eval.chthonios.org/v1
+      kind: Basis
+      name: web
+    quote: is a book written by Hunter S. Thompson, published in 1966 by Random House
+    sourceKey: https://en.wikipedia.org/wiki/Hell%27s_Angels_(book)
+---
+apiVersion: eval.chthonios.org/v1
+kind: Evidence
+metadata:
+  name: web-ev-2
+  namespace: hunter-s-thompson
+spec:
+  rdfs:
+    comment:
+      value: Kirkus Reviews lists Hell's Angels by Hunter S. Thompson, released February
+        17, 1966
+      language: en
+  eval:
+    basedOn:
+      namespace: eval
+      apiVersion: eval.chthonios.org/v1
+      kind: Basis
+      name: web
+    quote: 'by Hunter S. Thompson ‧ RELEASE DATE: Feb. 17, 1966'
+    sourceKey: https://www.kirkusreviews.com/book-reviews/hunter-s-thompson/hells-angels/
+    strength: 0.9
+---
+apiVersion: eval.chthonios.org/v1
+kind: Evidence
+metadata:
+  name: web-ev-3
+  namespace: hunter-s-thompson
+spec:
+  rdfs:
+    comment:
+      value: 'Wikipedia''s article on the piece: a sports article by Thompson that
+        first appeared in Scanlan''s Monthly in June 1970'
+      language: en
+  eval:
+    basedOn:
+      namespace: eval
+      apiVersion: eval.chthonios.org/v1
+      kind: Basis
+      name: web
+    quote: is a sports article written by journalist Hunter S. Thompson on the 1970
+      Kentucky Derby, which first appeared in Scanlan's Monthly in June of that year
+    sourceKey: https://en.wikipedia.org/wiki/The_Kentucky_Derby_Is_Decadent_and_Depraved
+---
+apiVersion: eval.chthonios.org/v1
+kind: Evidence
+metadata:
+  name: web-ev-4
+  namespace: hunter-s-thompson
+spec:
+  rdfs:
+    comment:
+      value: 'Nieman Storyboard: the piece first appeared in the fourth issue of Scanlan''s
+        Monthly, in June 1970'
+      language: en
+  eval:
+    basedOn:
+      namespace: eval
+      apiVersion: eval.chthonios.org/v1
+      kind: Basis
+      name: web
+    quote: Thompson’s piece originally appeared in the fourth issue of Scanlan’s Monthly
+    sourceKey: https://niemanstoryboard.org/2013/11/12/whys-this-so-good-no-87-hunter-s-thompson-and-the-kentucky-derby/
+---
+apiVersion: eval.chthonios.org/v1
+kind: Evidence
+metadata:
+  name: web-ev-5
+  namespace: hunter-s-thompson
+spec:
+  rdfs:
+    comment:
+      value: 'Wikipedia: Scanlan''s Monthly was a monthly publication, a magazine
+        of eight issues (1970-71)'
+      language: en
+  eval:
+    basedOn:
+      namespace: eval
+      apiVersion: eval.chthonios.org/v1
+      kind: Basis
+      name: web
+    quote: Scanlan's Monthly was a New York, New York and St. Jean, Quebec monthly
+      publication that ran from March 1970 to January 1971
+    sourceKey: https://en.wikipedia.org/wiki/Scanlan%27s_Monthly
+---
+apiVersion: eval.chthonios.org/v1
+kind: Evidence
+metadata:
+  name: web-ev-6
+  namespace: hunter-s-thompson
+spec:
+  rdfs:
+    comment:
+      value: 'Wikipedia: New Journalism is a style of news writing and journalism
+        developed in the 1960s and 1970s'
+      language: en
+  eval:
+    basedOn:
+      namespace: eval
+      apiVersion: eval.chthonios.org/v1
+      kind: Basis
+      name: web
+    quote: New Journalism is a style of news writing and journalism which was developed
+      in the 1960s and 1970s
+    sourceKey: https://en.wikipedia.org/wiki/New_Journalism
+---
+apiVersion: eval.chthonios.org/v1
+kind: Evidence
+metadata:
+  name: web-ev-7
+  namespace: hunter-s-thompson
+spec:
+  rdfs:
+    comment:
+      value: 'Wikipedia: Tom Wolfe''s 1973 collection The New Journalism, which popularised
+        the term, included works by Thompson'
+      language: en
+  eval:
+    basedOn:
+      namespace: eval
+      apiVersion: eval.chthonios.org/v1
+      kind: Basis
+      name: web
+    quote: which included works by Hunter S. Thompson, Norman Mailer, Joan Didion,
+      Terry Southern and others
+    sourceKey: https://en.wikipedia.org/wiki/New_Journalism
+    strength: 0.7
+---
+apiVersion: eval.chthonios.org/v1
+kind: Evidence
+metadata:
+  name: web-ev-8
+  namespace: hunter-s-thompson
+spec:
+  rdfs:
+    comment:
+      value: 'Contemporary Thinkers: Wolfe''s anthology presents Thompson among his
+        generation''s journalistic talent'
+      language: en
+  eval:
+    basedOn:
+      namespace: eval
+      apiVersion: eval.chthonios.org/v1
+      kind: Basis
+      name: web
+    quote: Tom Wolfe introduces and exults in his generation’s journalistic talent
+    sourceKey: https://contemporarythinkers.org/tom-wolfe/book/new-journalism/
+    strength: 0.5
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: web-ev-1-supports-hells-angels-dcterms-creator-thompson
+  namespace: hunter-s-thompson
+spec:
+  subject:
+    namespace: hunter-s-thompson
+    apiVersion: eval.chthonios.org/v1
+    kind: Evidence
+    name: web-ev-1
+  predicate:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: supports
+  object:
+    namespace: hunter-s-thompson
+    apiVersion: context.chthonios.org/v1
+    kind: Statement
+    name: hells-angels-dcterms-creator-thompson
+  context:
+    namespace: hunter-s-thompson
+    apiVersion: prov.chthonios.org/v1
+    kind: Entity
+    name: g-works
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: web-ev-1-refutes-hells-angels-dcterms-issued
+  namespace: hunter-s-thompson
+spec:
+  subject:
+    namespace: hunter-s-thompson
+    apiVersion: eval.chthonios.org/v1
+    kind: Evidence
+    name: web-ev-1
+  predicate:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: refutes
+  object:
+    namespace: hunter-s-thompson
+    apiVersion: context.chthonios.org/v1
+    kind: Statement
+    name: hells-angels-dcterms-issued
+  context:
+    namespace: hunter-s-thompson
+    apiVersion: prov.chthonios.org/v1
+    kind: Entity
+    name: g-works
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: web-ev-2-supports-hells-angels-dcterms-creator-thompson
+  namespace: hunter-s-thompson
+spec:
+  subject:
+    namespace: hunter-s-thompson
+    apiVersion: eval.chthonios.org/v1
+    kind: Evidence
+    name: web-ev-2
+  predicate:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: supports
+  object:
+    namespace: hunter-s-thompson
+    apiVersion: context.chthonios.org/v1
+    kind: Statement
+    name: hells-angels-dcterms-creator-thompson
+  context:
+    namespace: hunter-s-thompson
+    apiVersion: prov.chthonios.org/v1
+    kind: Entity
+    name: g-works
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: web-ev-2-refutes-hells-angels-dcterms-issued
+  namespace: hunter-s-thompson
+spec:
+  subject:
+    namespace: hunter-s-thompson
+    apiVersion: eval.chthonios.org/v1
+    kind: Evidence
+    name: web-ev-2
+  predicate:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: refutes
+  object:
+    namespace: hunter-s-thompson
+    apiVersion: context.chthonios.org/v1
+    kind: Statement
+    name: hells-angels-dcterms-issued
+  context:
+    namespace: hunter-s-thompson
+    apiVersion: prov.chthonios.org/v1
+    kind: Entity
+    name: g-works
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: web-ev-3-supports-kentucky-derby-article-dcterms-creator-thompson
+  namespace: hunter-s-thompson
+spec:
+  subject:
+    namespace: hunter-s-thompson
+    apiVersion: eval.chthonios.org/v1
+    kind: Evidence
+    name: web-ev-3
+  predicate:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: supports
+  object:
+    namespace: hunter-s-thompson
+    apiVersion: context.chthonios.org/v1
+    kind: Statement
+    name: kentucky-derby-article-dcterms-creator-thompson
+  context:
+    namespace: hunter-s-thompson
+    apiVersion: prov.chthonios.org/v1
+    kind: Entity
+    name: g-works
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: web-ev-3-supports-kentucky-derby-article-dcterms-issued
+  namespace: hunter-s-thompson
+spec:
+  subject:
+    namespace: hunter-s-thompson
+    apiVersion: eval.chthonios.org/v1
+    kind: Evidence
+    name: web-ev-3
+  predicate:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: supports
+  object:
+    namespace: hunter-s-thompson
+    apiVersion: context.chthonios.org/v1
+    kind: Statement
+    name: kentucky-derby-article-dcterms-issued
+  context:
+    namespace: hunter-s-thompson
+    apiVersion: prov.chthonios.org/v1
+    kind: Entity
+    name: g-works
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: web-ev-3-supports-kentucky-derby-article-dcterms-isPartOf-scanlans-monthly
+  namespace: hunter-s-thompson
+spec:
+  subject:
+    namespace: hunter-s-thompson
+    apiVersion: eval.chthonios.org/v1
+    kind: Evidence
+    name: web-ev-3
+  predicate:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: supports
+  object:
+    namespace: hunter-s-thompson
+    apiVersion: context.chthonios.org/v1
+    kind: Statement
+    name: kentucky-derby-article-dcterms-isPartOf-scanlans-monthly
+  context:
+    namespace: hunter-s-thompson
+    apiVersion: prov.chthonios.org/v1
+    kind: Entity
+    name: g-works
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: web-ev-3-supports-kentucky-derby-article-rdf-type-bibo-Article
+  namespace: hunter-s-thompson
+spec:
+  subject:
+    namespace: hunter-s-thompson
+    apiVersion: eval.chthonios.org/v1
+    kind: Evidence
+    name: web-ev-3
+  predicate:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: supports
+  object:
+    namespace: hunter-s-thompson
+    apiVersion: context.chthonios.org/v1
+    kind: Statement
+    name: kentucky-derby-article-rdf-type-bibo-Article
+  context:
+    namespace: hunter-s-thompson
+    apiVersion: prov.chthonios.org/v1
+    kind: Entity
+    name: g-works
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: web-ev-4-supports-kentucky-derby-article-dcterms-creator-thompson
+  namespace: hunter-s-thompson
+spec:
+  subject:
+    namespace: hunter-s-thompson
+    apiVersion: eval.chthonios.org/v1
+    kind: Evidence
+    name: web-ev-4
+  predicate:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: supports
+  object:
+    namespace: hunter-s-thompson
+    apiVersion: context.chthonios.org/v1
+    kind: Statement
+    name: kentucky-derby-article-dcterms-creator-thompson
+  context:
+    namespace: hunter-s-thompson
+    apiVersion: prov.chthonios.org/v1
+    kind: Entity
+    name: g-works
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: web-ev-4-supports-kentucky-derby-article-dcterms-issued
+  namespace: hunter-s-thompson
+spec:
+  subject:
+    namespace: hunter-s-thompson
+    apiVersion: eval.chthonios.org/v1
+    kind: Evidence
+    name: web-ev-4
+  predicate:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: supports
+  object:
+    namespace: hunter-s-thompson
+    apiVersion: context.chthonios.org/v1
+    kind: Statement
+    name: kentucky-derby-article-dcterms-issued
+  context:
+    namespace: hunter-s-thompson
+    apiVersion: prov.chthonios.org/v1
+    kind: Entity
+    name: g-works
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: web-ev-4-supports-kentucky-derby-article-dcterms-isPartOf-scanlans-monthly
+  namespace: hunter-s-thompson
+spec:
+  subject:
+    namespace: hunter-s-thompson
+    apiVersion: eval.chthonios.org/v1
+    kind: Evidence
+    name: web-ev-4
+  predicate:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: supports
+  object:
+    namespace: hunter-s-thompson
+    apiVersion: context.chthonios.org/v1
+    kind: Statement
+    name: kentucky-derby-article-dcterms-isPartOf-scanlans-monthly
+  context:
+    namespace: hunter-s-thompson
+    apiVersion: prov.chthonios.org/v1
+    kind: Entity
+    name: g-works
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: web-ev-5-supports-scanlans-monthly-rdf-type-Magazine
+  namespace: hunter-s-thompson
+spec:
+  subject:
+    namespace: hunter-s-thompson
+    apiVersion: eval.chthonios.org/v1
+    kind: Evidence
+    name: web-ev-5
+  predicate:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: supports
+  object:
+    namespace: hunter-s-thompson
+    apiVersion: context.chthonios.org/v1
+    kind: Statement
+    name: scanlans-monthly-rdf-type-Magazine
+  context:
+    namespace: hunter-s-thompson
+    apiVersion: prov.chthonios.org/v1
+    kind: Entity
+    name: g-works
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: web-ev-5-supports-works-ev-4
+  namespace: hunter-s-thompson
+spec:
+  subject:
+    namespace: hunter-s-thompson
+    apiVersion: eval.chthonios.org/v1
+    kind: Evidence
+    name: web-ev-5
+  predicate:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: supports
+  object:
+    namespace: hunter-s-thompson
+    apiVersion: eval.chthonios.org/v1
+    kind: Evidence
+    name: works-ev-4
+  context:
+    namespace: hunter-s-thompson
+    apiVersion: prov.chthonios.org/v1
+    kind: Entity
+    name: g-works
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: web-ev-6-supports-new-journalism-rdf-type-skos-Concept
+  namespace: hunter-s-thompson
+spec:
+  subject:
+    namespace: hunter-s-thompson
+    apiVersion: eval.chthonios.org/v1
+    kind: Evidence
+    name: web-ev-6
+  predicate:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: supports
+  object:
+    namespace: hunter-s-thompson
+    apiVersion: context.chthonios.org/v1
+    kind: Statement
+    name: new-journalism-rdf-type-skos-Concept
+  context:
+    namespace: hunter-s-thompson
+    apiVersion: prov.chthonios.org/v1
+    kind: Entity
+    name: g-gonzo
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: web-ev-6-supports-gonzo-ev-6
+  namespace: hunter-s-thompson
+spec:
+  subject:
+    namespace: hunter-s-thompson
+    apiVersion: eval.chthonios.org/v1
+    kind: Evidence
+    name: web-ev-6
+  predicate:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: supports
+  object:
+    namespace: hunter-s-thompson
+    apiVersion: eval.chthonios.org/v1
+    kind: Evidence
+    name: gonzo-ev-6
+  context:
+    namespace: hunter-s-thompson
+    apiVersion: prov.chthonios.org/v1
+    kind: Entity
+    name: g-gonzo
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: web-ev-7-supports-rel-ev-2
+  namespace: hunter-s-thompson
+spec:
+  subject:
+    namespace: hunter-s-thompson
+    apiVersion: eval.chthonios.org/v1
+    kind: Evidence
+    name: web-ev-7
+  predicate:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: supports
+  object:
+    namespace: hunter-s-thompson
+    apiVersion: eval.chthonios.org/v1
+    kind: Evidence
+    name: rel-ev-2
+  context:
+    namespace: hunter-s-thompson
+    apiVersion: prov.chthonios.org/v1
+    kind: Entity
+    name: g-gonzo
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: web-ev-7-refutes-rel-ev-3
+  namespace: hunter-s-thompson
+spec:
+  subject:
+    namespace: hunter-s-thompson
+    apiVersion: eval.chthonios.org/v1
+    kind: Evidence
+    name: web-ev-7
+  predicate:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: refutes
+  object:
+    namespace: hunter-s-thompson
+    apiVersion: eval.chthonios.org/v1
+    kind: Evidence
+    name: rel-ev-3
+  context:
+    namespace: hunter-s-thompson
+    apiVersion: prov.chthonios.org/v1
+    kind: Entity
+    name: g-gonzo
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: web-ev-8-supports-thompson-hunter-s-thompson-pioneerOf-new-journalism
+  namespace: hunter-s-thompson
+spec:
+  subject:
+    namespace: hunter-s-thompson
+    apiVersion: eval.chthonios.org/v1
+    kind: Evidence
+    name: web-ev-8
+  predicate:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: supports
+  object:
+    namespace: hunter-s-thompson
+    apiVersion: context.chthonios.org/v1
+    kind: Statement
+    name: thompson-hunter-s-thompson-pioneerOf-new-journalism
+  context:
+    namespace: hunter-s-thompson
+    apiVersion: prov.chthonios.org/v1
+    kind: Entity
+    name: g-gonzo
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: web-ev-8-refutes-rel-ev-3
+  namespace: hunter-s-thompson
+spec:
+  subject:
+    namespace: hunter-s-thompson
+    apiVersion: eval.chthonios.org/v1
+    kind: Evidence
+    name: web-ev-8
+  predicate:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: refutes
+  object:
+    namespace: hunter-s-thompson
+    apiVersion: eval.chthonios.org/v1
+    kind: Evidence
+    name: rel-ev-3
+  context:
+    namespace: hunter-s-thompson
+    apiVersion: prov.chthonios.org/v1
+    kind: Entity
+    name: g-gonzo

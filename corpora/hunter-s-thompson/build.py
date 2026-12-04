@@ -177,6 +177,39 @@ def ev_relations():
          [("supports", T("gonzo", "broader", "new-journalism"))]),
     ]
 
+# Web pass (access: open). Quotes copied from the fetched pages; each page is its own source.
+W = {"wp-book": "https://en.wikipedia.org/wiki/Hell%27s_Angels_(book)", "wp-derby": "https://en.wikipedia.org/wiki/The_Kentucky_Derby_Is_Decadent_and_Depraved",
+     "wp-scanlans": "https://en.wikipedia.org/wiki/Scanlan%27s_Monthly", "wp-nj": "https://en.wikipedia.org/wiki/New_Journalism",
+     "kirkus": "https://www.kirkusreviews.com/book-reviews/hunter-s-thompson/hells-angels/",
+     "nieman": "https://niemanstoryboard.org/2013/11/12/whys-this-so-good-no-87-hunter-s-thompson-and-the-kentucky-derby/",
+     "ct": "https://contemporarythinkers.org/tom-wolfe/book/new-journalism/"}
+def ev_web():
+    ha_by, ha_date = T("hells-angels", "creator", "thompson"), T("hells-angels", "issued", "1967")
+    kd_by, kd_date, kd_in = T("kentucky-derby-article", "creator", "thompson"), T("kentucky-derby-article", "issued", "1970"), T("kentucky-derby-article", "isPartOf", "scanlans-monthly")
+    pioneer = T("thompson", "pioneerOf", "new-journalism")
+    return [
+        ("web-ev-1", "web", "Wikipedia's article on the book: written by Thompson, published in 1966 by Random House",
+         "is a book written by Hunter S. Thompson, published in 1966 by Random House", W["wp-book"], None, None, [("supports", ha_by), ("refutes", ha_date)]),
+        ("web-ev-2", "web", "Kirkus Reviews lists Hell's Angels by Hunter S. Thompson, released February 17, 1966",
+         "by Hunter S. Thompson ‧ RELEASE DATE: Feb. 17, 1966", W["kirkus"], 0.9, None, [("supports", ha_by), ("refutes", ha_date)]),
+        ("web-ev-3", "web", "Wikipedia's article on the piece: a sports article by Thompson that first appeared in Scanlan's Monthly in June 1970",
+         "is a sports article written by journalist Hunter S. Thompson on the 1970 Kentucky Derby, which first appeared in Scanlan's Monthly in June of that year",
+         W["wp-derby"], None, None, [("supports", kd_by), ("supports", kd_date), ("supports", kd_in), ("supports", T("kentucky-derby-article", "type", "Article"))]),
+        ("web-ev-4", "web", "Nieman Storyboard: the piece first appeared in the fourth issue of Scanlan's Monthly, in June 1970",
+         "Thompson’s piece originally appeared in the fourth issue of Scanlan’s Monthly", W["nieman"], None, None, [("supports", kd_by), ("supports", kd_date), ("supports", kd_in)]),
+        ("web-ev-5", "web", "Wikipedia: Scanlan's Monthly was a monthly publication, a magazine of eight issues (1970-71)",
+         "Scanlan's Monthly was a New York, New York and St. Jean, Quebec monthly publication that ran from March 1970 to January 1971", W["wp-scanlans"], None, None,
+         [("supports", T("scanlans-monthly", "type", "Magazine")), ("supports", "works-ev-4")]),
+        ("web-ev-6", "web", "Wikipedia: New Journalism is a style of news writing and journalism developed in the 1960s and 1970s",
+         "New Journalism is a style of news writing and journalism which was developed in the 1960s and 1970s", W["wp-nj"], None, None,
+         [("supports", T("new-journalism", "type", "Concept")), ("supports", "gonzo-ev-6")]),
+        ("web-ev-7", "web", "Wikipedia: Tom Wolfe's 1973 collection The New Journalism, which popularised the term, included works by Thompson",
+         "which included works by Hunter S. Thompson, Norman Mailer, Joan Didion, Terry Southern and others", W["wp-nj"], 0.7, None,
+         [("supports", "rel-ev-2"), ("refutes", "rel-ev-3")]),
+        ("web-ev-8", "web", "Contemporary Thinkers: Wolfe's anthology presents Thompson among his generation's journalistic talent",
+         "Tom Wolfe introduces and exults in his generation’s journalistic talent", W["ct"], 0.5, None, [("supports", pioneer), ("refutes", "rel-ev-3")]),
+    ]
+
 SUP, REF = r("eval", OWL, "ObjectProperty", "supports"), r("eval", OWL, "ObjectProperty", "refutes")
 def evidence_docs(rows):
     evs, links = [], []
@@ -188,9 +221,13 @@ def evidence_docs(rows):
         if cites: e["cites"] = r("eval", EV, "Heuristic", cites)
         evs.append(doc(EV, "Evidence", name, {"rdfs": {"comment": lit(comment)}, "eval": e}))
         for kind, target in targets:
-            obj = r(NS, CTX, "Statement", target)
+            if target in GRAPH_OF:
+                obj, g = r(NS, CTX, "Statement", target), GRAPH_OF[target]
+            else:   # a chain: evidence about evidence, in the graph of a Statement that evidence bears on
+                obj = r(NS, EV, "Evidence", target)
+                g = next(GRAPH_OF[t] for n, *_, ts in ev_types() + ev_relations() if n == target for _, t in ts if t in GRAPH_OF)
             links.append({"apiVersion": CTX, "kind": "Statement", "metadata": {"name": f"{name}-{kind}-{target}", "namespace": NS},
-                          "spec": {"subject": r(NS, EV, "Evidence", name), "predicate": SUP if kind == "supports" else REF, "object": obj, "context": GRAPH_OF[target]}})
+                          "spec": {"subject": r(NS, EV, "Evidence", name), "predicate": SUP if kind == "supports" else REF, "object": obj, "context": g}})
     return evs + links
 
 # Claims: every sentence accounted for
@@ -244,6 +281,7 @@ def dump(path, docs): open(path, "w").write(yaml.dump_all(docs, Dumper=NoAlias, 
 dump("resources.yaml", resources)
 dump("statements-types.yaml", st_types); dump("statements-relations.yaml", st_rel)
 dump("evidence-types.yaml", evidence_docs(ev_types())); dump("evidence-relations.yaml", evidence_docs(ev_relations()))
+dump("evidence-web.yaml", evidence_docs(ev_web()))
 for seg, (g, cs) in CLAIMS.items():
     open(f"claims/{seg}.yaml", "w").write(yaml.dump({"segment": seg, "graph": g, "claims": cs}, Dumper=NoAlias, sort_keys=False, allow_unicode=True))
 open("entities.yaml", "w").write(yaml.dump([{"name": n, "kind": {"apiVersion": OWL, "kind": "Thing"}, "label": l, "existing": None} for n, l in ENTITIES.items()],
