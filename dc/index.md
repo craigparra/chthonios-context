@@ -1,9 +1,9 @@
 ---
 okf_version: "0.3"
 type: Reference
-title: The dc namespace (Dublin Core Metadata Element Set, Version 1.1)
-description: A pointer to dcterms/index.md, which describes all four Dublin Core namespaces in chthonios.
-tags: [dc, dublin-core, vocabulary, namespace, chthonios]
+title: The dc namespace (Dublin Core elements 1.1)
+description: The 15 Dublin Core Metadata Element Set 1.1 properties in chthonios, held in the dc namespace, and why their dcterms sub-properties are preferred.
+tags: [dublin-core, dc, metadata, vocabulary, namespace, chthonios]
 status: draft
 generated:
   by: claude-code/claude-opus-5-5
@@ -12,13 +12,29 @@ sources:
   - id: dc
     resource: http://purl.org/dc/elements/1.1/
     title: Dublin Core Metadata Element Set, Version 1.1
+  - id: dcterms-index
+    resource: ../dcterms/index.md
+    title: The dcterms namespace (DCMI Metadata Terms) and Dublin Core
 ---
 
-The `dc` namespace holds Dublin Core Metadata Element Set, Version 1.1 (`http://purl.org/dc/elements/1.1/`).
+Part of the [chthonios context reference](../context/index.md). The ingested Turtle is [`index.ttl`](index.ttl).
 
-The 15 original Dublin Core elements (`title`, `creator`, `subject`, `date`, ...) as `rdf.chthonios.org/v1` `Property` resources. 107 triples, no kinds. The ontology is named `elements-1_1`, because the IRI ends in a version segment. Each element has a `dcterms` sub-property with the same name. Prefer the `dcterms` one.
+The `dc` namespace holds the original 15 Dublin Core elements (`http://purl.org/dc/elements/1.1/`): `contributor`, `coverage`, `creator`, `date`, `description`, `format`, `identifier`, `language`, `publisher`, `relation`, `rights`, `source`, `subject`, `title` and `type`.
 
-The four Dublin Core namespaces (`dcam`, `dc`, `dcterms`, `dcmitype`) were loaded together. They're described together in `dcterms/index.md`: the files, the tool changes, the kinds, the value schemas and the apply order.
+# Where it fits
+
+These are legacy elements, kept so that data and vocabularies written with `dc:` resolve. Each one has a `dcterms:` sub-property with the same name and better-defined semantics, so prefer [`dcterms`](../dcterms/index.md) in new data. Both groups are accepted on every kind, because the elements have no domain.
+
+# What's deployed
+
+| Resources | Kind | Count |
+|---|---|---|
+| Kinds | none | 0 |
+| Elements | `Property` (`rdf.chthonios.org/v1`) | 15 |
+| The ontology `elements-1_1` | `Resource` (`rdfs.chthonios.org/v1`) | 1 |
+| Statements | `Statement` (`context.chthonios.org/v1`) | 107 |
+
+The ontology is named `elements-1_1`, because the namespace IRI ends in a version segment and names can't contain `.`. Each element takes a literal or any reference. The Dublin Core vocabularies are described together in [`dcterms`](../dcterms/index.md).
 
 # Citations
 

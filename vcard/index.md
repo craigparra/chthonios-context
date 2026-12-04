@@ -2,56 +2,62 @@
 okf_version: "0.3"
 type: Reference
 title: The vcard namespace (vCard ontology)
-description: How chthonios holds the W3C vCard ontology for contact information - individuals, organisations, groups, addresses, telephones and emails - and the IRI schemes it needed.
+description: The W3C vCard ontology in chthonios - individuals, organisations, groups and locations with their addresses, telephones and email - the kinds deployed in the vcard namespace, and the mailto and tel IRIs it accepts.
 tags: [vcard, contact, address, email, telephone, vocabulary, namespace, chthonios, iri]
 status: draft
 generated:
   by: claude-code/claude-opus-5-5
   at: 2026-12-04T00:00:00Z
-verified:
-  - by: claude-code/claude-opus-5-5
-    at: 2026-12-04T00:00:00Z
 sources:
   - id: vcard-rdf
     resource: https://www.w3.org/TR/vcard-rdf/
     title: vCard Ontology - for describing People and Organizations
 ---
 
+Part of the [chthonios context reference](../context/index.md). The ingested Turtle is [`index.ttl`](index.ttl).
+
 The vCard ontology maps vCard (RFC 6350) to RDF:
 - **Contacts:** `Individual`, `Organization`, `Group` and `Location`, all kinds of `Kind`.
-- **Contact points:** `Address`, `Email`, `Tel`, `Name`.
-- **Type classes:** these qualify a contact point, for example `Home`, `Work`, `Cell` and `Fax`, and relationships such as `Friend` or `Colleague`.
+- **Contact points:** `Address`, `Email`, `Tel` and `Name`, with properties such as `street-address`, `locality`, `postal-code`, `country-name`, `hasEmail` and `hasTelephone`.
+- **Type classes:** these qualify a contact point, for example `Home`, `Work`, `Cell` and `Fax`. Others name relationships, such as `Friend` or `Colleague`.
 
-The source, `vcard/index.ttl`, is `org/w3c/vcard.ttl`, unchanged: 882 triples, 75 blank nodes (embedded). It was loaded on 2026-12-04 with DCAT, ORG and Time (PLAN item 9). Everything validated (`tools/validate.py`, 141 checks) and was applied to the local chthonios service through the Bruno collection.
+# Where it fits
 
-| File | Contents |
-|---|---|
-| `CustomResourceDefinitions.yaml` | 62 kinds in `vcard.chthonios.org/v1`: one per class, including every type class |
-| `classes.yaml` | The 62 classes, kind `owl` `Class` |
-| `properties.yaml` | 84 properties: 51 `ObjectProperty`, 33 `DatatypeProperty` |
-| `instances.yaml` | The ontology `vcard:ns` (from `http://www.w3.org/2006/vcard/ns`), and 6 untyped terms (`AddressBook`, `WebID`, `groupIndex`, `inAddressBook`, `includesGroup`, `nameEmailIndex`), kind `rdfs` `Resource` |
-| `statements.yaml` | 707 statements |
+vCard is for contact details. Use it for a site's or a person's postal address, typed telephone numbers and email addresses, alone or attached to an agent described with [FOAF](../foaf/index.md) or [ORG](../org/index.md). An `org:Site`'s address, for example, is `org.siteAddress` pointing at a vCard resource. DCAT's `contactPoint` takes a vCard `Kind`.
 
-vCard has classes `Agent`, `Email`, `Label` and `Tel`, and properties `agent`, `email`, `label` and `tel`. The properties are named `agent-2`, `email-2`, `label-2` and `tel-2` (see `foaf/index.md`). The keys in a `spec` are unchanged.
+# What's deployed
 
-# IRIs without an authority: mailto:, tel:
+| Resources | Kind | Count |
+|---|---|---|
+| Kinds in `vcard.chthonios.org/v1` | `CustomResourceDefinition` | 62, one per class, including every type class |
+| Classes | `Class` (`owl.chthonios.org/v1`) | 62 |
+| Properties | 51 `ObjectProperty`, 33 `DatatypeProperty` | 84 |
+| The ontology `ns` | `Ontology` (`owl.chthonios.org/v1`) | 1 |
+| Untyped terms | `Resource` (`rdfs.chthonios.org/v1`): `AddressBook`, `WebID`, `groupIndex`, `inAddressBook`, `includesGroup`, `nameEmailIndex` | 6 |
+| Statements | `Statement` (`context.chthonios.org/v1`) | 707 |
 
-vCard's contact properties take IRIs such as `<mailto:alice@example.org>` and `<tel:+44-20-7946-0000>`. The `Iri` schema in `rdfs/schemas.yaml` used to accept only `scheme://...` and `urn:`. It now also accepts `mailto:`, `tel:`, `sms:` and `did:`. The `Curie` schema excludes those prefixes, so a value like `tel:0123` is an IRI, not a CURIE in a namespace called `tel`. `geo:` and `data:` aren't included, because they're plausible chthonios namespace names.
+Notes:
+- **Renamed properties.** vCard has classes `Agent`, `Email`, `Label` and `Tel`, and properties `agent`, `email`, `label` and `tel`. So the properties are the resources `agent-2`, `email-2`, `label-2` and `tel-2`. In a `spec`, the keys are unchanged.
+- **Shared names.** `Agent`, `Organization`, `Group`, `Location`, `Email`, `Label` and `Text` are kind names in other vocabularies too, so always give `apiVersion: vcard.chthonios.org/v1`.
+
+# IRIs without an authority: mailto: and tel:
+
+Contact properties take IRIs such as `mailto:alice@example.org` and `tel:+44-20-7946-0000`. The IRI value schema accepts `mailto:`, `tel:`, `sms:` and `did:` as well as `scheme://...` and `urn:`. A value like `tel:0123` is an IRI, not a CURIE in a namespace called `tel`.
+
+# Using it
 
 ```yaml
 apiVersion: vcard.chthonios.org/v1
 kind: Individual
 metadata:
   name: alice-card
-  namespace: context
+  namespace: acme
 spec:
   vcard:
     fn: Alice Example
     hasEmail: mailto:alice@example.org
     hasTelephone: tel:+44-20-7946-0000
 ```
-
-`tools/validate.py` checks examples like this one.
 
 # Citations
 

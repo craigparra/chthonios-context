@@ -1,9 +1,9 @@
 ---
 okf_version: "0.3"
 type: Reference
-title: The dcam namespace (Metadata terms for vocabulary description)
-description: A pointer to dcterms/index.md, which describes all four Dublin Core namespaces in chthonios.
-tags: [dcam, dublin-core, vocabulary, namespace, chthonios]
+title: The dcam namespace (DCMI abstract model terms)
+description: The DCMI terms for vocabulary description in chthonios - VocabularyEncodingScheme, memberOf, domainIncludes and rangeIncludes - held in the dcam namespace.
+tags: [dublin-core, dcam, metadata, vocabulary, namespace, chthonios]
 status: draft
 generated:
   by: claude-code/claude-opus-5-5
@@ -12,13 +12,32 @@ sources:
   - id: dcam
     resource: http://purl.org/dc/dcam/
     title: Metadata terms for vocabulary description
+  - id: dcterms-index
+    resource: ../dcterms/index.md
+    title: The dcterms namespace (DCMI Metadata Terms) and Dublin Core
 ---
 
-The `dcam` namespace holds Metadata terms for vocabulary description (`http://purl.org/dc/dcam/`).
+Part of the [chthonios context reference](../context/index.md). The ingested Turtle is [`index.ttl`](index.ttl).
 
-The DCMI Abstract Model terms: the class `VocabularyEncodingScheme` (kind `VocabularyEncodingScheme` in `dcam.chthonios.org/v1`) and the properties `memberOf`, `domainIncludes` and `rangeIncludes`. 26 triples. The 9 schemes in `dcterms` (`DCMIType`, `DDC`, `LCSH`, ...) are instances of this kind, and every `dcmitype` class is `dcam:memberOf` `dcterms:DCMIType`.
+The `dcam` namespace holds the DCMI terms for describing vocabularies (`http://purl.org/dc/dcam/`): the class `VocabularyEncodingScheme` and the properties `memberOf`, `domainIncludes` and `rangeIncludes`.
 
-The four Dublin Core namespaces (`dcam`, `dc`, `dcterms`, `dcmitype`) were loaded together. They're described together in `dcterms/index.md`: the files, the tool changes, the kinds, the value schemas and the apply order.
+# Where it fits
+
+A vocabulary encoding scheme is a controlled list that a value comes from, such as the Library of Congress Subject Headings or the DCMI types. [`dcterms`](../dcterms/index.md) holds 9 of them (`DCMIType`, `DDC`, `IMT`, `LCC`, `LCSH`, `MESH`, `NLM`, `TGN`, `UDC`), and every [`dcmitype`](../dcmitype/index.md) class is `dcam:memberOf` `dcterms:DCMIType`. For your own controlled lists, a [`skos`](../skos/index.md) `ConceptScheme` is usually the better fit.
+
+`domainIncludes` and `rangeIncludes` suggest where a property is used. They're hints, not constraints, so they don't change any kind's schema.
+
+# What's deployed
+
+| Resources | Kind | Count |
+|---|---|---|
+| Kinds in `dcam.chthonios.org/v1` | `CustomResourceDefinition` | 1: `VocabularyEncodingScheme` |
+| Classes | `Class` (`rdfs.chthonios.org/v1`) | 1 |
+| Properties | `Property` (`rdf.chthonios.org/v1`) | 3 |
+| The ontology `dcam` | `Resource` (`rdfs.chthonios.org/v1`) | 1 |
+| Statements | `Statement` (`context.chthonios.org/v1`) | 26 |
+
+`dcam:memberOf` takes a reference to a `VocabularyEncodingScheme`. The Dublin Core vocabularies are described together in [`dcterms`](../dcterms/index.md).
 
 # Citations
 

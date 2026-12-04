@@ -2,34 +2,24 @@
 okf_version: "0.3"
 type: Reference
 title: The bcp14 namespace (BCP 14 requirement keywords)
-description: How chthonios holds the alt-code-ai BCP 14 vocabulary - the RFC 2119 and RFC 8174 requirement keywords (MUST, SHOULD, MAY, ...) as a SKOS concept scheme.
-tags: [bcp14, rfc2119, rfc8174, requirement, keyword, skos, vocabulary, namespace, chthonios]
+description: The BCP 14 (RFC 2119, RFC 8174) requirement keywords in chthonios - MUST, SHOULD, MAY and their synonyms and negations - held as a SKOS concept scheme in the bcp14 namespace, for tagging requirements with their strength.
+tags: [bcp14, rfc2119, rfc8174, requirements, skos, vocabulary, namespace, chthonios]
 status: draft
 generated:
   by: claude-code/claude-opus-5-5
   at: 2026-12-04T00:00:00Z
-verified:
-  - by: claude-code/claude-opus-5-5
-    at: 2026-12-04T00:00:00Z
 sources:
   - id: rfc2119
     resource: https://www.rfc-editor.org/info/rfc2119/
-    title: RFC 2119, Key words for use in RFCs to Indicate Requirement Levels
+    title: "RFC 2119: Key words for use in RFCs to Indicate Requirement Levels"
   - id: rfc8174
     resource: https://www.rfc-editor.org/info/rfc8174/
-    title: RFC 8174, Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words
+    title: "RFC 8174: Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words"
 ---
 
-BCP 14 (RFC 2119, updated by RFC 8174) defines the requirement keywords used in specifications. This vocabulary holds them as a SKOS scheme. It isn't published anywhere as Turtle: it was written in the `alt-code-ai/semweb` project (`src/main/ttl/bcp14.ttl`, version `0.1-prototype`), with the namespace `https://github.com/alt-code-ai/semantic-web/ont/bcp14#`. It was loaded on 2026-12-04 with `rfc`. Everything validated (`tools/validate.py`, 154 checks) and was applied to the local chthonios service through the Bruno collection.
+Part of the [chthonios context reference](../context/index.md). The ingested Turtle is [`index.ttl`](index.ttl).
 
-| File | Contents |
-|---|---|
-| `CustomResourceDefinitions.yaml` | 1 kind, `Keyword` in `bcp14.chthonios.org/v1`, a subclass of `skos:Concept` |
-| `classes.yaml` | `bcp14:Keyword`, kind `owl` `Class` |
-| `instances.yaml` | The ontology `bcp14:bcp14`, the scheme `KeywordScheme` (kind `skos` `ConceptScheme`), and 11 keywords, kind `Keyword` |
-| `statements.yaml` | 94 statements |
-
-The keywords are typed both `bcp14:Keyword` and `skos:Concept`. They're kind `Keyword`, the more specific type, and `skos:Concept` stays in `spec.rdf.type`.
+BCP 14 (RFC 2119, updated by RFC 8174) defines the keywords specifications use to state how strong a requirement is. This vocabulary holds them as a [SKOS](../skos/index.md) concept scheme, with the namespace `https://github.com/alt-code-ai/semantic-web/ont/bcp14#` (version `0.1-prototype`). It isn't published as Turtle anywhere else.
 
 | Keyword | Meaning | Synonyms (`skos:exactMatch`) |
 |---|---|---|
@@ -39,16 +29,48 @@ The keywords are typed both `bcp14:Keyword` and `skos:Concept`. They're kind `Ke
 | `SHOULD_NOT` | Discouraged, though it may be acceptable | `NOT_RECOMMENDED` |
 | `MAY` | Truly optional | `OPTIONAL` |
 
-Each keyword's `skos:notation` is the phrase as written (`MUST NOT`). Its `dcterms:source` is a typed reference to `rfc:rfc2119`, or `rfc:rfc8174` for `NOT RECOMMENDED`, through `rfc/iris.yaml` (see `rfc/index.md`).
+# Where it fits
+
+Use the keywords to tag requirements, policies and rules in your own namespaces with their strength, so they can be queried by it: find every `MUST` that applies to a system. Each keyword cites its defining RFC in [`rfc`](../rfc/index.md).
+
+# What's deployed
+
+| Resources | Kind | Count |
+|---|---|---|
+| Kinds in `bcp14.chthonios.org/v1` | `CustomResourceDefinition` | 1: `Keyword`, a subclass of `skos:Concept` |
+| Classes | `Class` (`owl.chthonios.org/v1`) | 1 |
+| The scheme `KeywordScheme` | `ConceptScheme` (`skos.chthonios.org/v1`) | 1 |
+| Keywords | `Keyword` | 11 |
+| The ontology `bcp14` | `Ontology` (`owl.chthonios.org/v1`) | 1 |
+| Statements | `Statement` (`context.chthonios.org/v1`) | 94 |
+
+Each keyword's `skos:notation` is the phrase as written (`MUST NOT`), since names can't contain spaces. Its `dcterms:source` is a reference to `rfc:rfc2119`, or to `rfc:rfc8174` for `NOT RECOMMENDED`.
 
 # Using it
 
-A requirement in your own data can point at its keyword:
+A requirement as a Statement about a system, and a second Statement giving its strength:
 
 ```yaml
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: payments-api-encrypts-at-rest
+  namespace: acme
 spec:
-  skos:
-    related: { namespace: bcp14, apiVersion: bcp14.chthonios.org/v1, kind: Keyword, name: MUST }
+  subject: { namespace: acme, apiVersion: dcat.chthonios.org/v1, kind: DataService, name: payments-api }
+  predicate: encrypts all stored card data at rest
+  object: AES-256
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: payments-api-encrypts-at-rest-strength
+  namespace: acme
+spec:
+  subject: { namespace: acme, apiVersion: context.chthonios.org/v1, kind: Statement, name: payments-api-encrypts-at-rest }
+  predicate: { namespace: dcterms, apiVersion: rdf.chthonios.org/v1, kind: Property, name: type }
+  object: { namespace: bcp14, apiVersion: bcp14.chthonios.org/v1, kind: Keyword, name: MUST }
 ```
 
 # Citations

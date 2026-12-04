@@ -1,68 +1,73 @@
 ---
 okf_version: "0.3"
 type: Reference
-title: The dcat namespace (DCAT, the Data Catalog Vocabulary)
-description: How chthonios holds DCAT 3 for catalogs, datasets, distributions and data services, and the type inference that made the DCMI Terms header an Ontology.
+title: The dcat namespace (Data Catalog Vocabulary)
+description: DCAT 3 in chthonios - catalogues, datasets, distributions, data services and dataset series - the kinds deployed in the dcat namespace, and how DCAT combines Dublin Core, FOAF, PROV, SKOS, vCard and Time to describe published data.
 tags: [dcat, catalog, dataset, distribution, data-service, vocabulary, namespace, chthonios]
 status: draft
 generated:
   by: claude-code/claude-opus-5-5
   at: 2026-12-04T00:00:00Z
-verified:
-  - by: claude-code/claude-opus-5-5
-    at: 2026-12-04T00:00:00Z
 sources:
-  - id: vocab-dcat
+  - id: dcat3
     resource: https://www.w3.org/TR/vocab-dcat-3/
     title: Data Catalog Vocabulary (DCAT) - Version 3
 ---
 
+Part of the [chthonios context reference](../context/index.md). The ingested Turtle is [`index.ttl`](index.ttl).
+
 DCAT describes data catalogues:
-- **`Catalog`** lists **resources**.
+- A **`Catalog`** lists **resources**.
 - A resource is a **`Dataset`** (published as one or more **`Distribution`s**), a **`DataService`**, or a **`DatasetSeries`**.
-- **`CatalogRecord`** describes a catalogue entry itself.
+- A **`CatalogRecord`** describes a catalogue entry itself.
 - **`Relationship`** and **`Role`** qualify links between them.
 
-Most descriptive metadata reuses DCMI Terms (`dcterms:title`, `publisher`, `issued`), FOAF, PROV, SKOS, ORG, vCard and Time, all of which are now loaded.
+# Where it fits
 
-The source, `dcat/index.ttl`, is `org/w3c/dcat.ttl`, unchanged: 1,695 triples, 24 blank nodes (embedded), with labels and definitions in several languages. It was loaded on 2026-12-04 with ORG, Time and vCard (PLAN item 9). Everything validated (`tools/validate.py`, 141 checks) and was applied to the local chthonios service through the Bruno collection.
+DCAT is for describing data: what datasets exist, who publishes them, where to download them, what services serve them and how they're themed. Most descriptive metadata comes from other loaded vocabularies:
+- [DCMI Terms](../dcterms/index.md): `title`, `publisher`, `issued`, `license`.
+- [FOAF](../foaf/index.md) and [ORG](../org/index.md): publishers and creators.
+- [vCard](../vcard/index.md): contact points.
+- [SKOS](../skos/index.md): themes and theme taxonomies.
+- [PROV](../prov/index.md): provenance.
+- [Time](../time/index.md): temporal coverage.
 
-| File | Contents |
-|---|---|
-| `CustomResourceDefinitions.yaml` | 9 kinds in `dcat.chthonios.org/v1`: `Resource`, `Catalog`, `CatalogRecord`, `Dataset`, `DatasetSeries`, `Distribution`, `DataService`, `Relationship`, `Role` |
-| `classes.yaml` | The 9 classes, kind `owl` `Class` |
-| `properties.yaml` | 43 properties: 34 `ObjectProperty`, 9 `DatatypeProperty` |
-| `instances.yaml` | The ontology `dcat:dcat` |
-| `statements.yaml` | 1,627 statements, including 6 about `foaf:homepage` and `foaf:primaryTopic` |
+# What's deployed
 
-DCAT's `Resource` kind is `dcat.chthonios.org/v1` `Resource`, separate from the `rdfs` `Resource`. DCAT has classes `Catalog`, `Dataset`, `Distribution` and `Resource`, and properties `catalog`, `dataset`, `distribution` and `resource`. The properties are named `catalog-2`, `dataset-2`, `distribution-2` and `resource-2` (see `foaf/index.md`). The keys in a `spec` are unchanged: `dcat: { distribution: ... }`.
+| Resources | Kind | Count |
+|---|---|---|
+| Kinds in `dcat.chthonios.org/v1` | `CustomResourceDefinition` | 9: `Resource`, `Catalog`, `CatalogRecord`, `Dataset`, `DatasetSeries`, `Distribution`, `DataService`, `Relationship`, `Role` |
+| Classes | `Class` (`owl.chthonios.org/v1`) | 9 |
+| Properties | 34 `ObjectProperty`, 9 `DatatypeProperty` | 43 |
+| The ontology `dcat` | `Ontology` (`owl.chthonios.org/v1`) | 1 |
+| Statements | `Statement` (`context.chthonios.org/v1`), including some about `foaf:homepage` and `foaf:primaryTopic` | 1,627 |
 
-The header's `dcat:previousVersion` has domain `dcat:Resource`, so the `Ontology` kind can't hold it. It's kept in its Statement (the rule in `prov/index.md`).
+Labels and definitions are in several languages.
 
-# Effect on other namespaces: types inferred from ranges
+Notes:
+- **Shared names.** DCAT's `Resource` kind is `dcat.chthonios.org/v1` `Resource`, separate from the `rdfs` and built-in `Resource` kinds. `Dataset` and `Role` are kind names in other vocabularies too. Always give `apiVersion: dcat.chthonios.org/v1`.
+- **Renamed properties.** `catalog`, `dataset`, `distribution` and `resource` share names with classes apart from case. So they're the resources `catalog-2`, `dataset-2`, `distribution-2` and `resource-2`. In a `spec`, the keys are unchanged: `dcat: { distribution: ... }`.
+- **Values kept only as statements.** The header's `dcat:previousVersion` has domain `dcat:Resource`, so kind `Ontology` can't hold it. It exists only as a Statement.
+- **Imported ontologies.** DCAT's header `owl:imports` the DCMI Terms and PROV-O headers, which are therefore kind `Ontology`.
 
-DCAT's header `owl:imports` the DCMI Terms header (`dcterms:terms`), which declares no `rdf:type`. The range of `owl:imports` is `owl:Ontology`, and under RDFS rule rdfs3 the object of a property is an instance of its range. So `tools/generate-crds.groovy` now gives a term with no `rdf:type` the ranges of the properties that point at it, as well as the domains of its own properties (rdfs2, added for PROV). `dcterms:terms` is now an `owl` `Ontology`, not an `rdfs` `Resource`. The http-client section deletes the old resource and re-applies DCMI Terms. No other term changed kind.
-
-DCAT's ranges (for example `dcat:mediaType`, range `dcterms:MediaType`) also added reference schemas to `dcterms`, `foaf`, `prov` and `skos`.
-
-# Using DCAT
+# Using it
 
 ```yaml
 apiVersion: dcat.chthonios.org/v1
 kind: Dataset
 metadata:
   name: sales-2026
-  namespace: context
+  namespace: acme
 spec:
   dcterms:
     title: { value: Sales 2026, language: en }
-    publisher: { namespace: context, apiVersion: foaf.chthonios.org/v1, kind: Organization, name: acme }
+    publisher: { namespace: acme, apiVersion: foaf.chthonios.org/v1, kind: Organization, name: acme }
   dcat:
-    distribution: { namespace: context, apiVersion: dcat.chthonios.org/v1, kind: Distribution, name: sales-2026-csv }
+    distribution: { namespace: acme, apiVersion: dcat.chthonios.org/v1, kind: Distribution, name: sales-2026-csv }
     keyword: [ { value: sales, language: en } ]
 ```
 
-`tools/validate.py` checks this example, and a `Distribution` with `downloadURL` and `mediaType`. It also rejects `distribution` pointing at a `Dataset`.
+The schemas reject `distribution` pointing at a `Dataset`.
 
 # Citations
 

@@ -1,52 +1,55 @@
 ---
 okf_version: "0.3"
 type: Reference
-title: The owl namespace (the OWL 2 Schema vocabulary)
-description: How chthonios holds the OWL 2 vocabulary as kinds, typed resources and statements, how OWL's domains and ranges are read under the OWL 2 RDF-Based Semantics, and what loading OWL changed in the other namespaces.
-tags: [owl, ontology, vocabulary, namespace, chthonios, statement]
+title: The owl namespace (OWL 2)
+description: The OWL 2 vocabulary in chthonios - ontology headers, OWL classes and property types, equivalence and restrictions - the kinds deployed in the owl namespace, and how OWL property types give most reference terms their kinds.
+tags: [owl, ontology, rdfs, class, property, vocabulary, namespace, chthonios]
 status: draft
 generated:
   by: claude-code/claude-opus-5-5
   at: 2026-12-04T00:00:00Z
-verified:
-  - by: claude-code/claude-opus-5-5
-    at: 2026-12-04T00:00:00Z
 sources:
   - id: owl-ns
     resource: http://www.w3.org/2002/07/owl#
     title: The OWL 2 Schema vocabulary (OWL 2)
-  - id: owl2-rdf-based-semantics
+  - id: owl2-rdf-based
     resource: http://www.w3.org/TR/owl2-rdf-based-semantics/
     title: OWL 2 Web Ontology Language RDF-Based Semantics
-  - id: owl2-mapping-to-rdf
+  - id: owl2-mapping
     resource: http://www.w3.org/TR/owl2-mapping-to-rdf/
     title: OWL 2 Web Ontology Language Mapping to RDF Graphs
 ---
 
-The `owl` namespace holds the OWL 2 Schema vocabulary: the classes and properties behind OWL ontologies, such as `owl:Class`, `owl:ObjectProperty`, `owl:sameAs`, `owl:imports` and `owl:Restriction`. The source, `owl/index.ttl`, is the W3C file `org/w3c/owl.ttl`, unchanged: 450 triples about 78 subjects, with no blank nodes.
+Part of the [chthonios context reference](../context/index.md). The ingested Turtle is [`index.ttl`](index.ttl).
 
-On 2026-12-04 every typed resource and statement validated against the CRD schemas (`tools/validate.py`, 74 checks) and was applied to the local chthonios service, through the Bruno collection.
+OWL 2 is the ontology layer above [RDFS](../rdfs/index.md). It adds ontology headers (`owl:Ontology`, `owl:imports`, `owl:versionInfo`), typed properties (`ObjectProperty`, `DatatypeProperty`, `AnnotationProperty`), property characteristics (`TransitiveProperty`, `SymmetricProperty`, `FunctionalProperty`, ...), equivalence and identity (`equivalentClass`, `equivalentProperty`, `sameAs`), disjointness, and class expressions (`Restriction`, `unionOf`, `intersectionOf`).
 
-# What's in it
+# Where it fits
 
-| File | Contents |
-|---|---|
-| `CustomResourceDefinitions.yaml` | 26 kinds in `owl.chthonios.org/v1`, one per OWL class |
-| `ref-schemas.yaml` | `OntologyRef(s)`, for the range `owl:Ontology` (`owl:imports`, `owl:priorVersion`, ...) |
-| `classes.yaml` | 26 classes: 24 typed `rdfs:Class` (stored as `rdfs` `Class`) and `owl:Thing` and `owl:Nothing`, typed `owl:Class` (stored as `owl` `Class`) |
-| `properties.yaml` | 51 properties: 40 `rdf` `Property`, 5 `owl` `AnnotationProperty`, 2 each of `owl` `ObjectProperty`, `DatatypeProperty` and `OntologyProperty` |
-| `instances.yaml` | The ontology `owl:owl`, kind `Ontology` |
-| `statements.yaml` | 450 `Statement`s |
+Most reference vocabularies type their terms with OWL, so OWL's kinds hold most of the terms in the context base:
+- Every ontology header is kind `Ontology`.
+- The classes of [`skos`](../skos/index.md), [`foaf`](../foaf/index.md), [`prov`](../prov/index.md), [`time`](../time/index.md), [`vcard`](../vcard/index.md), [`org`](../org/index.md), [`dcat`](../dcat/index.md), [`rfc`](../rfc/index.md), [`bcp14`](../bcp14/index.md) and [`bibo`](../bibo/index.md) are kind `Class` in `owl.chthonios.org/v1`.
+- Their properties are `ObjectProperty`, `DatatypeProperty`, `AnnotationProperty` or a more specific characteristic kind.
+
+In your own data, OWL properties such as `owl.sameAs`, `owl.equivalentClass` and `owl.versionInfo` can link and annotate resources. chthonios doesn't reason over them.
+
+# What's deployed
+
+| Resources | Kind | Count |
+|---|---|---|
+| Kinds in `owl.chthonios.org/v1` | `CustomResourceDefinition` | 26 |
+| Classes | `Class` (`rdfs.chthonios.org/v1`) for 24, `Class` (`owl.chthonios.org/v1`) for `Thing` and `Nothing` | 26 |
+| Properties | 40 `Property` (`rdf`), 5 `AnnotationProperty`, 2 each of `ObjectProperty`, `DatatypeProperty` and `OntologyProperty` (`owl`) | 51 |
+| The ontology `owl` | `Ontology` | 1 |
+| Statements | `Statement` (`context.chthonios.org/v1`) | 450 |
 
 The kinds are `AllDifferent`, `AllDisjointClasses`, `AllDisjointProperties`, `Annotation`, `AnnotationProperty`, `AsymmetricProperty`, `Axiom`, `Class`, `DataRange`, `DatatypeProperty`, `DeprecatedClass`, `DeprecatedProperty`, `FunctionalProperty`, `InverseFunctionalProperty`, `IrreflexiveProperty`, `NamedIndividual`, `NegativePropertyAssertion`, `Nothing`, `ObjectProperty`, `Ontology`, `OntologyProperty`, `ReflexiveProperty`, `Restriction`, `SymmetricProperty`, `TransitiveProperty` and `Thing`.
 
-`owl:Class` is a subclass of `rdfs:Class`, so the `owl` `Class` kind inherits `rdfs:subClassOf` and the other class properties, and the `rdfs` `ClassRef` schema now accepts the `owl` kinds `Class`, `DataRange`, `DeprecatedClass` and `Restriction`. `rdfs:Class` and `owl:Class` are both kind `Class`, in different API groups. Use `?apiVersion=` or a prefixed alias (`owl-class`).
+`owl:Class` is a subclass of `rdfs:Class`, so the `owl` `Class` kind has every `rdfs` class property, and a reference whose range is `rdfs:Class` accepts an `owl` `Class`. `rdfs` `Class` and `owl` `Class` are different kinds with the same name, so always give the `apiVersion`.
 
-# Decisions (gap C)
+# How OWL is read
 
-Decided on 2026-12-04.
-
-**OWL's domains and ranges follow OWL 2 Full.** The OWL 2 RDF-Based Semantics, which this file describes, gives these OWL classes the same extension as their RDF(S) counterparts. `tools/generate-crds.groovy` (`OWL_FULL`) reads them that way for domains and ranges:
+**Domains and ranges follow OWL 2 Full.** For deciding where a property may be used and what it may point at, these OWL classes are read as their RDF(S) counterparts:
 
 | OWL | Read as |
 |---|---|
@@ -55,36 +58,36 @@ Decided on 2026-12-04.
 | `owl:DataRange` | `rdfs:Datatype` |
 | `owl:ObjectProperty`, `owl:DatatypeProperty` | `rdf:Property` |
 
-So `owl:sameAs` (domain `owl:Thing`) can be used on any resource, and `owl:disjointWith` (range `owl:Class`) can point at a dcterms or rdfs class. Properties whose domain is `owl:ObjectProperty`, such as `owl:inverseOf`, are allowed on any property kind and rejected on a class. The OWL terms still get their own kinds; the equivalence only decides where a property may be used and what it may point at. Read literally (DL-style), `owl:sameAs` would have been limited to `owl` `Thing` kinds.
+So `owl:sameAs` (domain `owl:Thing`) can be used on any resource, and `owl:disjointWith` (range `owl:Class`) can point at any class.
 
-**OWL property types narrow a property that has no range.** A property typed `owl:ObjectProperty` with no `rdfs:range` takes references only (`ResourceRefs`). One typed `owl:DatatypeProperty` takes literals only (`Literals`). An explicit `rdfs:range` still wins. OWL's own `topObjectProperty` and `bottomObjectProperty` declare range `owl:Thing`, so they take `Values`. The rule matters for FOAF, PROV and the later vocabularies, where most properties have an OWL type.
+**Property types narrow a property with no range.** An `owl:ObjectProperty` with no `rdfs:range` takes references only. An `owl:DatatypeProperty` with no range takes literals only. An explicit `rdfs:range` still decides.
 
-# What changed in the tools
+**A term takes its most specific type.** FOAF types `foaf:knows` as both `rdf:Property` and `owl:ObjectProperty`, so it's kind `ObjectProperty`. SKOS's `skos:related` is `SymmetricProperty`. Its other types stay in `spec.rdf.type`.
 
-- **`ttl-to-yaml.groovy`:** a namespace IRI without its trailing `#` or `/` now names the vocabulary too. OWL's ontology subject is `<http://www.w3.org/2002/07/owl>`, without the `#`, so it's `owl:owl`, the same resource that `rdfs:isDefinedBy <…/owl#>` names. `owl:imports <http://www.w3.org/2000/01/rdf-schema>` resolves to `rdfs:rdf-schema` the same way.
-- **`generate-crds.groovy`:** adds the OWL 2 Full equivalences and the property-type narrowing above. Every typed reference schema (`<X>Ref`) now also accepts an absolute IRI, not type-checked, like a CURIE. That is how a term from a vocabulary that isn't loaded is written, for example `dcterms:creator owl:equivalentProperty <http://xmlns.com/foaf/0.1/maker>`.
-- **Statement index policies** (`default/ResourceIndexPolicy/`): the string columns are `varchar(512)`, and long literals (OWL and DC comments, `skos:note`) overflowed them with a SQL error. Each indexed value is now cut to its first 512 characters. The statement itself keeps the full literal.
+**Class expressions are embedded.** An anonymous `owl:Restriction` or `owl:unionOf` is a blank node in RDF. It's held inside the value that uses it, as a map of prefix groups, and an RDF list is held as `{'@list': [...]}`. For example, `skos:member`'s range:
 
-# Effect on the other namespaces
+```yaml
+rdfs:
+  range: { rdf: { type: "owl:Class" }, owl: { unionOf: { "@list": [ "skos:Concept", "skos:Collection" ] } } }
+```
 
-- **Ontology headers.** A header typed `owl:Ontology` (`rdfs:rdf-schema`, `rdf:22-rdf-syntax-ns`, `xsd:XMLSchema`, `owl:owl`) is now kind `Ontology` in `owl.chthonios.org/v1`, not kind `Resource` in `rdfs.chthonios.org/v1`. The three old `Resource` copies were deleted from the service. The DC headers have no `rdf:type`, so they stay `Resource`.
-- **Closed `owl` group.** Every kind gained a closed `owl` group, listing the OWL properties whose domain (read as above) applies to it.
-- **References.** `owl:Ontology`, `owl:deprecated` and `owl:equivalentProperty` are now typed references. The only CURIE strings left in any namespace are `skos:note` (15, until SKOS is loaded), `grddl:namespaceTransformation` (1) and `dcterms:Extent` (1, which DCMI never declares).
+**Axiom annotations are statements about statements.** An `owl:Axiom` that annotates a triple becomes a Statement whose subject is that triple's Statement (see [`prov`](../prov/index.md)).
 
-The OWL section of `http-client.http` (and of `bruno/`) re-applies the reference schemas, every kind, every typed resource and every statement, and deletes the three old headers. Run it in order: in Bruno, run the collection or each folder, not the files alphabetically.
+# Using it
 
-# Statements by predicate
-
-| Predicate | Statements |
-|---|---|
-| `rdf:type` | 81 |
-| `rdfs:isDefinedBy` | 80 |
-| `rdfs:comment` | 78 |
-| `rdfs:label` | 77 |
-| `rdfs:domain`, `rdfs:range` | 51 each |
-| `rdfs:subClassOf` | 25 |
-| `rdfs:seeAlso` | 2 |
-| `dc:title`, `owl:imports`, `owl:versionIRI`, `owl:versionInfo`, `grddl:namespaceTransformation` | 1 each |
+```yaml
+apiVersion: owl.chthonios.org/v1
+kind: Ontology
+metadata:
+  name: acme-model
+  namespace: acme
+spec:
+  dcterms:
+    title: { value: Acme domain model, language: en }
+  owl:
+    versionInfo: "1.0"
+    imports: { namespace: org, apiVersion: owl.chthonios.org/v1, kind: Ontology, name: org }
+```
 
 # Citations
 

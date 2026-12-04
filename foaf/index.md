@@ -2,15 +2,12 @@
 okf_version: "0.3"
 type: Reference
 title: The foaf namespace (Friend of a Friend)
-description: How chthonios holds the FOAF vocabulary for people, organisations, groups, documents and online accounts, how FOAF's statements about other vocabularies' terms are kept, and the generator changes it needed.
-tags: [foaf, person, agent, organization, vocabulary, namespace, chthonios, statement]
+description: FOAF in chthonios - people, agents, groups, documents, images and online accounts - the kinds and properties deployed in the foaf namespace, and how FOAF serves as the base agent vocabulary for ORG, PROV, DCAT and BIBO.
+tags: [foaf, person, agent, organization, document, vocabulary, namespace, chthonios]
 status: draft
 generated:
   by: claude-code/claude-opus-5-5
   at: 2026-12-04T00:00:00Z
-verified:
-  - by: claude-code/claude-opus-5-5
-    at: 2026-12-04T00:00:00Z
 sources:
   - id: foaf-ns
     resource: http://xmlns.com/foaf/0.1/
@@ -20,51 +17,63 @@ sources:
     title: FOAF Vocabulary Specification
 ---
 
-FOAF describes people and the things around them: agents (`Person`, `Organization`, `Group`), what they make and are shown in (`Document`, `Image`, `PersonalProfileDocument`), their projects and their online accounts. Its properties cover names, contact points (`mbox`, `homepage`, `phone`), relationships (`knows`, `member`) and authorship (`made`/`maker`). The source, `foaf/index.ttl`, is `com/xmlns/foaf.ttl`, unchanged: 635 triples, no blank nodes.
+Part of the [chthonios context reference](../context/index.md). The ingested Turtle is [`index.ttl`](index.ttl).
 
-On 2026-12-04 everything validated (`tools/validate.py`, 101 checks) and was applied to the local chthonios service through the Bruno collection.
+FOAF describes people and the things around them:
+- **Agents:** `Agent`, `Person`, `Organization` and `Group`.
+- **What they make or appear in:** `Document`, `Image` and `PersonalProfileDocument`.
+- **Projects and accounts:** `Project`, `OnlineAccount` and its chat, e-commerce and gaming kinds.
 
-# What's in it
+Its properties cover names (`name`, `givenName`, `familyName`, `nick`), contact points (`mbox`, `homepage`, `phone`), relationships (`knows`, `member`), interests, and authorship (`made`, `maker`).
 
-| File | Contents |
-|---|---|
-| `CustomResourceDefinitions.yaml` | 13 kinds in `foaf.chthonios.org/v1`: `Agent`, `Person`, `Organization`, `Group`, `Project`, `Document`, `Image`, `PersonalProfileDocument`, `OnlineAccount`, `OnlineChatAccount`, `OnlineEcommerceAccount`, `OnlineGamingAccount`, `LabelProperty` |
-| `ref-schemas.yaml` | `AgentRef(s)`, `PersonRef(s)`, `DocumentRef(s)`, `ImageRef(s)`, `OnlineAccountRef(s)` |
-| `classes.yaml` | The 13 classes, kind `Class` in `owl.chthonios.org/v1` |
-| `properties.yaml` | 62 properties: 27 `ObjectProperty`, 23 `DatatypeProperty`, 7 `InverseFunctionalProperty`, 4 `FunctionalProperty` and 1 `AnnotationProperty`, all in `owl.chthonios.org/v1` |
-| `instances.yaml` | The ontology `foaf:foaf-0_1` (the namespace IRI ends in the version `0.1`), kind `Ontology` |
-| `statements.yaml` | 630 `Statement`s |
+# Where it fits
 
-The value schemas show the OWL property-type rule (gap C) at work:
-- Typed references: `knows` takes `Person`, `homepage` and `page` take `Document`, `img` takes `Image`.
-- Literals only: `name`, `nick`, `age` and the other datatype properties.
-- Any reference: `based_near`, whose range `geo:SpatialThing` isn't loaded.
-- A literal or any reference: `mbox`, whose range `owl:Thing` is read as `rdfs:Resource`.
+FOAF is the base agent vocabulary. A `foaf:Person` or `foaf:Organization` is what other vocabularies point at:
+- [`org`](../org/index.md) membership and posts take a `foaf:Agent`.
+- [`dcat`](../dcat/index.md) and [`dcterms`](../dcterms/index.md) publishers and creators are agents.
+- [`bibo`](../bibo/index.md) author lists hold `foaf:Person`s.
+- [`prov`](../prov/index.md) agents can also be typed as FOAF agents.
 
-# Statements about other vocabularies' terms
+For a person, use FOAF. For organisational structure (units, posts, roles, memberships), use [ORG](../org/index.md). For postal addresses and typed telephone numbers, use [vCard](../vcard/index.md).
 
-FOAF makes 11 statements about terms it doesn't own. They're OWL-DL declarations, such as `dc:title a owl:AnnotationProperty`, `rdfs:Class a owl:Class` and `owl:Thing rdfs:label "Thing"`. They're FOAF's claims, not part of those vocabularies, so `tools/ttl-to-yaml.groovy` now treats them like this:
+# What's deployed
 
-- **Kept as statements in `foaf`** when the subject is loaded, with a typed reference to the real resource. There are 6: `dc-title-a-owl-AnnotationProperty`, `dc-description-…`, `dc-date-…`, `rdfs-Class-a-owl-Class`, `owl-Thing-rdfs-label` and `skos-Concept-rdfs-label`. A foreign subject's statement names carry its prefix, so `dc-title-…` can't clash with `foaf:title`'s own statements. So a query for statements whose subject is `dc:title` finds DC's own statements and FOAF's.
-- **Never merged** into the other vocabulary's typed resources: `dc:title` stays an `rdf` `Property`.
-- **Skipped** when the subject's vocabulary isn't loaded: `vs:term_status`, `wot:assurance` and `wot:src_assurance` (3), and `geo:SpatialThing` (2, with no prefix declared). That's why there are 630 statements for 635 triples.
+| Resources | Kind | Count |
+|---|---|---|
+| Kinds in `foaf.chthonios.org/v1` | `CustomResourceDefinition` | 13: `Agent`, `Person`, `Organization`, `Group`, `Project`, `Document`, `Image`, `PersonalProfileDocument`, `OnlineAccount`, `OnlineChatAccount`, `OnlineEcommerceAccount`, `OnlineGamingAccount`, `LabelProperty` |
+| Classes | `Class` (`owl.chthonios.org/v1`) | 13 |
+| Properties | 27 `ObjectProperty`, 23 `DatatypeProperty`, 7 `InverseFunctionalProperty`, 4 `FunctionalProperty`, 1 `AnnotationProperty` | 62 |
+| The ontology `foaf-0_1` | `Ontology` (`owl.chthonios.org/v1`) | 1 |
+| Statements | `Statement` (`context.chthonios.org/v1`) | 626 |
 
-The predicate `vs:term_status` (75 statements, the sw-vocab-status annotation) stays a CURIE string, as do its values ("stable", "testing", "unstable", "archaic").
+What the schemas check:
+- **Typed references:** `knows` takes a `Person`; `homepage` and `page` a `Document`; `img` an `Image`.
+- **Literals only:** `name`, `nick`, `age` and the other datatype properties.
+- **Any reference:** `based_near`, whose range (`geo:SpatialThing`) isn't loaded.
+- **A literal or a reference:** `mbox`, whose range is `owl:Thing`. Write mailboxes as `mailto:` IRIs.
 
-# Generator change: the most specific kind
+Notes:
+- **Renamed property.** FOAF has both `givenName` and the archaic `givenname`. chthonios matches names case-insensitively, so `givenname` is the resource `givenname-2`, with its CURIE in the annotation `rdf.chthonios.org/curie`. In a `spec`, the key is still `givenname`. Prefer `givenName`.
+- **Statements about other vocabularies' terms.** FOAF makes OWL declarations about terms it doesn't own, such as `dc:title a owl:AnnotationProperty` and `owl:Thing rdfs:label "Thing"`. They're held as statements in `foaf`, named with the subject's prefix (`dc-title-a-owl-AnnotationProperty`). They don't change the other vocabulary's resources.
+- **Status annotations.** `vs:term_status` ("stable", "testing", "unstable", "archaic") stays a CURIE predicate.
+- **Shared names.** `Agent`, `Person`, `Organization`, `Group`, `Document` and `Image` are kind names in other vocabularies too, so always give `apiVersion: foaf.chthonios.org/v1`.
 
-A term with several types is now stored as the kind of its most specific type, whatever order the file lists them in. Its other types stay in `spec.rdf.type`. FOAF lists `rdf:type rdf:Property` before `owl:ObjectProperty`, so under the old first-listed rule all 62 properties were plain `rdf` `Property`. Now they get their OWL kinds, and the classes are `owl` `Class` rather than `rdfs` `Class`. Where two types are equally specific (`owl:DatatypeProperty` and `owl:FunctionalProperty`, which are both direct subclasses of `rdf:Property`), file order still decides.
+# Using it
 
-It moved 7 SKOS properties already on the service: `related`, `closeMatch`, `exactMatch` and `relatedMatch`, and `skosxl:labelRelation`, are now `SymmetricProperty`; `broaderTransitive` and `narrowerTransitive` are `TransitiveProperty`. The FOAF section of `http-client.http` deletes their old `ObjectProperty` copies and re-applies the SKOS resources and statements.
-
-# Names that differ only in case
-
-chthonios matches resource names case-insensitively, but RDF names are case-sensitive. FOAF has both `foaf:givenName` and the archaic `foaf:givenname`, and on the first load the service merged them into one resource (and merged their 6 statements in pairs). Now, when two terms in a namespace differ only in case, the first in ASCII order keeps its name and the others get `-2`, `-3`, ... The renamed resource records its real CURIE in the annotation `rdf.chthonios.org/curie`, and both tools resolve references through it. So `foaf:givenname` is the `DatatypeProperty` `givenname-2`, and its statements are `givenname-2-…`. In a `spec`, the property key is still `givenname`. It's the only such pair in the loaded vocabularies. The FOAF section of `http-client.http` deletes the merged resource and statements before re-applying.
-
-# Effect on the other namespaces
-
-- `tools/prefixes.yaml` gained `foaf`. So DCMI's `dcterms:creator owl:equivalentProperty <http://xmlns.com/foaf/0.1/maker>` is now a typed reference to `foaf:maker`, in both the typed resource and the statement. The statement's name changed to `creator-owl-equivalentProperty-foaf-maker`, and the old `creator-owl-equivalentProperty` was deleted from the service.
-- Every kind gained a closed `foaf` group, listing the FOAF properties whose domain applies (for example, `foaf:name` on any resource; `foaf:knows` only on `Person`).
+```yaml
+apiVersion: foaf.chthonios.org/v1
+kind: Person
+metadata:
+  name: alice
+  namespace: acme
+spec:
+  foaf:
+    name: Alice Example
+    givenName: Alice
+    familyName: Example
+    mbox: mailto:alice@example.org
+    knows: { namespace: acme, apiVersion: foaf.chthonios.org/v1, kind: Person, name: bob }
+```
 
 # Citations
 

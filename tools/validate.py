@@ -12,7 +12,7 @@ os.chdir(root)
 def docs(p): return [d for d in yaml.safe_load_all(open(p)) if d]
 
 schemas = []
-VOCABS = ["rdfs", "rdf", "dcam", "dc", "dcterms", "dcmitype", "xsd", "owl", "skos", "skosxl", "foaf", "vann", "prov", "time", "vcard", "org", "dcat", "rfc", "bcp14", "bibo", "schema"]
+VOCABS = ["rdfs", "rdf", "dcam", "dc", "dcterms", "dcmitype", "xsd", "owl", "skos", "skosxl", "foaf", "vann", "prov", "time", "vcard", "org", "dcat", "rfc", "bcp14", "bibo"]
 for p in ["default/ResourceSchema/index.yaml", "rdfs/schemas.yaml"] + [f"{v}/ref-schemas.yaml" for v in VOCABS]:
     schemas += [d["spec"]["schema"] for d in docs(p) if d.get("kind") == "ResourceSchema" and "schema" in d["spec"]]
 crds = {}
@@ -158,30 +158,6 @@ check("negative: bibo:status points at a Report (range DocumentStatus)", mk(G9("
 check("negative: bibo:cites points at an rfc RfcDocument (not a bibo:Document)", mk(G9("bibo"), "Report", "q3-review", "context", {"bibo": {"cites": r9("rfc", "RfcDocument", "rfc2119")}}), False)
 _bi = {d["metadata"]["name"]: d["apiVersion"].split(".")[0] + " " + d["kind"] for d in _y.safe_load_all(open("bibo/instances.yaml")) if d}
 print(("PASS" if _bi.get("bdarcus") == "foaf Person" and _bi.get("status-draft") == "bibo DocumentStatus" else "UNEXPECTED") + f": owl:Thing and owl:NamedIndividual lose to real types -> bdarcus {_bi.get('bdarcus')}, status-draft {_bi.get('status-draft')}")
-
-# schema.org: schema:domainIncludes / rangeIncludes, data types as literals, union ranges, enumeration members
-SG = G9("schema")
-sm = lambda name: {"namespace": "schema", "apiVersion": SG, "kind": None, "name": name}
-check("schema Offer: seller Organization, itemOffered Product, price and currency literals", mk(SG, "Offer", "o1", "context", {"schema": {
-    "seller": r9("schema", "Organization", "acme"), "itemOffered": r9("schema", "Product", "widget"),
-    "price": {"value": 9.99, "datatype": "xsd:decimal"}, "priceCurrency": "GBP", "validFrom": {"value": "2026-12-01", "datatype": "xsd:date"}}}))
-check("negative: schema Offer seller is a Product (ranges Organization or Person)", mk(SG, "Offer", "o1", "context", {"schema": {"seller": r9("schema", "Product", "widget")}}), False)
-check("schema DigitalDocument author: a Person and an Organization (a union range)", mk(SG, "DigitalDocument", "r1", "context", {"schema": {
-    "author": [r9("schema", "Person", "alice"), r9("schema", "Organization", "acme")], "name": "Q3 review"}}))
-check("negative: schema DigitalDocument author is a Flight", mk(SG, "DigitalDocument", "r1", "context", {"schema": {"author": r9("schema", "Flight", "ba123")}}), False)
-check("schema Person address as text or as a PostalAddress (range PostalAddress or Text)", mk(SG, "Person", "alice", "context", {"schema": {
-    "givenName": "Alice", "worksFor": r9("schema", "Corporation", "acme"), "address": ["1 High St, London", r9("schema", "PostalAddress", "hq")]}}))
-check("schema HowTo totalTime as a Duration literal; step a HowToStep", mk(SG, "HowTo", "deploy", "context", {"schema": {
-    "totalTime": {"value": "PT30M", "datatype": "xsd:duration"}, "step": [r9("schema", "HowToStep", "s1"), r9("schema", "HowToStep", "s2")]}}))
-check("schema Order orderStatus is the OrderStatus member OrderDelivered", mk(SG, "Order", "o-1", "context", {"schema": {
-    "orderNumber": "A-1", "customer": r9("schema", "Person", "alice"), "orderStatus": dict(sm("OrderDelivered"), kind="OrderStatus")}}))
-check("schema Flight between Airports, by an Airline", mk(SG, "Flight", "ba123", "context", {"schema": {
-    "flightNumber": "BA123", "departureAirport": r9("schema", "Airport", "lhr"), "arrivalAirport": r9("schema", "Airport", "jfk"),
-    "provider": r9("schema", "Airline", "ba")}}))
-check("negative: schema Flight departureAirport is an Airline", mk(SG, "Flight", "ba123", "context", {"schema": {"departureAirport": r9("schema", "Airline", "ba")}}), False)
-check("schema ParcelDelivery partOfOrder and trackingNumber", mk(SG, "ParcelDelivery", "p1", "context", {"schema": {
-    "trackingNumber": "1Z999", "partOfOrder": r9("schema", "Order", "o-1"), "deliveryAddress": r9("schema", "PostalAddress", "hq")}}))
-check("negative: flightNumber isn't a property of a schema Person", mk(SG, "Person", "alice", "context", {"schema": {"flightNumber": "BA123"}}), False)
 
 V = Draft202012Validator(crds[(CTX, "Statement")], registry=reg)
 base = {"apiVersion": CTX, "kind": "Statement", "metadata": {"name": "t"}, "spec": {"subject": {"kind": "Resource", "name": "a"}, "predicate": "p", "object": "o"}}

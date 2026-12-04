@@ -1,9 +1,252 @@
 ---
 okf_version: "0.3"
-title: Semantic web context
-description: Context for using chthonios as a RDF-like connected knowledge graph
+type: Index
+title: The chthonios context reference
+description: Overview of the reference vocabularies loaded into chthonios, how RDF terms and triples become chthonios kinds, typed resources and Statements, how the context Statement differs from rdf:Statement, and how to build new knowledge in your own namespace on top of them.
+tags: [chthonios, context, knowledge-graph, rdf, statement, vocabulary, namespace, rbac, index]
+status: draft
+generated:
+  by: claude-code/claude-opus-5-5
+  at: 2026-12-04T00:00:00Z
+sources:
+  - id: rdf12-concepts
+    resource: https://www.w3.org/TR/rdf12-concepts/
+    title: RDF 1.2 Concepts and Abstract Syntax
+  - id: rdf-ns
+    resource: http://www.w3.org/1999/02/22-rdf-syntax-ns#
+    title: The RDF Concepts Vocabulary (RDF)
 ---
 
-# Context
+The `context` namespace is the entry point to the chthonios context base: a distributed knowledge base in which every fact is a resource. You can read it, permission it and extend it with the same API and role-based access control as everything else in chthonios.
 
-[Some context ...](context.md)
+The base has two layers:
+- **Reference data.** A curated set of W3C, DCMI and related vocabularies. Each one is loaded into a namespace of its own as kinds, typed term resources and `Statement`s.
+- **Your knowledge.** New namespaces whose resources are instances of those kinds, linked by `Statement`s that use the reference terms as predicates.
+
+Every reference namespace publishes two documents next to its resources:
+- **`index.md`**: what the vocabulary is, what's deployed and where it fits.
+- **`index.ttl`**: the Turtle that was ingested, the formal shape of the namespace.
+
+Both are served at `/iac/documents/<namespace>/<file>`, so the links on this page are relative to that path.
+
+# Reference namespaces
+
+The vocabularies are listed in dependency order: each one builds on those above it.
+
+| Namespace | Vocabulary | Role in the context base | API group | Kinds | Statements | Shape |
+|---|---|---|---|---|---|---|
+| [`rdf`](../rdf/index.md) | RDF 1.2 concepts | The data model: `type`, `Property`, lists, containers, `rdf:Statement` | `rdf.chthonios.org/v1` | 8 | 182 | [ttl](../rdf/index.ttl) |
+| [`rdfs`](../rdfs/index.md) | RDF Schema | Classes, hierarchies, domains and ranges, `label` and `comment`. Every other vocabulary describes itself with it | `rdfs.chthonios.org/v1` | 6 | 91 | [ttl](../rdfs/index.ttl) |
+| [`dcam`](../dcam/index.md) | DCMI Abstract Model | Vocabulary encoding schemes | `dcam.chthonios.org/v1` | 1 | 26 | [ttl](../dcam/index.ttl) |
+| [`dc`](../dc/index.md) | Dublin Core elements 1.1 | The 15 legacy metadata elements; prefer `dcterms` | `dc.chthonios.org/v1` | 0 | 107 | [ttl](../dc/index.ttl) |
+| [`dcterms`](../dcterms/index.md) | DCMI Metadata Terms | Descriptive metadata for anything: title, creator, date, licence, source | `dcterms.chthonios.org/v1` | 22 | 700 | [ttl](../dcterms/index.ttl) |
+| [`dcmitype`](../dcmitype/index.md) | DCMI Type Vocabulary | Coarse resource types: `Text`, `Dataset`, `Image`, `Event`, ... | `dcmitype.chthonios.org/v1` | 12 | 89 | [ttl](../dcmitype/index.ttl) |
+| [`xsd`](../xsd/index.md) | XML Schema datatypes | The datatypes of typed literals (`xsd:date`, `xsd:integer`) | none | 0 | 182 | [ttl](../xsd/index.ttl) |
+| [`owl`](../owl/index.md) | OWL 2 | Ontology headers, class and property characteristics, equivalence | `owl.chthonios.org/v1` | 26 | 450 | [ttl](../owl/index.ttl) |
+| [`skos`](../skos/index.md) | SKOS | Taxonomies, thesauri and controlled vocabularies | `skos.chthonios.org/v1` | 4 | 246 | [ttl](../skos/index.ttl) |
+| [`skosxl`](../skosxl/index.md) | SKOS-XL | Labels as resources | `skosxl.chthonios.org/v1` | 1 | 57 | [ttl](../skosxl/index.ttl) |
+| [`foaf`](../foaf/index.md) | FOAF | People, agents, documents and online accounts | `foaf.chthonios.org/v1` | 13 | 626 | [ttl](../foaf/index.ttl) |
+| [`vann`](../vann/index.md) | VANN | Annotations for vocabulary descriptions (preferred prefix, usage notes) | none | 0 | 38 | [ttl](../vann/index.ttl) |
+| [`prov`](../prov/index.md) | PROV-O | Provenance: entities, activities, agents and how they're related | `prov.chthonios.org/v1` | 50 | 1,493 | [ttl](../prov/index.ttl) |
+| [`time`](../time/index.md) | OWL-Time | Instants, intervals, durations and calendar descriptions | `time.chthonios.org/v1` | 20 | 1,103 | [ttl](../time/index.ttl) |
+| [`vcard`](../vcard/index.md) | vCard ontology | Contact details: addresses, telephones, email | `vcard.chthonios.org/v1` | 62 | 707 | [ttl](../vcard/index.ttl) |
+| [`org`](../org/index.md) | Organization Ontology | Organisations, units, posts, roles and memberships | `org.chthonios.org/v1` | 9 | 696 | [ttl](../org/index.ttl) |
+| [`dcat`](../dcat/index.md) | DCAT 3 | Catalogues, datasets, distributions and data services | `dcat.chthonios.org/v1` | 9 | 1,627 | [ttl](../dcat/index.ttl) |
+| [`rfc`](../rfc/index.md) | RFC vocabulary | IETF documents and their streams, categories and maturity | `rfc.chthonios.org/v1` | 7 | 137 | [ttl](../rfc/index.ttl) |
+| [`bcp14`](../bcp14/index.md) | BCP 14 keywords | `MUST`, `SHOULD`, `MAY` and their negations, as SKOS concepts | `bcp14.chthonios.org/v1` | 1 | 94 | [ttl](../bcp14/index.ttl) |
+| [`bibo`](../bibo/index.md) | BIBO (subset) | Corporate documents and citations: reports, specifications, standards, authorship | `bibo.chthonios.org/v1` | 25 | 432 | [ttl](../bibo/index.ttl) |
+| [`schema`](../schema/index.md) | schema.org | Not ingested. The namespace exists so `schema:` CURIEs resolve to a prefix | none | 0 | 0 | none |
+
+## What's left out, and why
+
+The set is opinionated. A vocabulary is included when it's an established standard with a clear, specific job that nothing already loaded does. Heavy or overlapping vocabularies are left out:
+
+- **schema.org** redefines types the loaded vocabularies already cover (`Person`, `Organization`, `PostalAddress`, `Dataset`). It models most things too generically for detailed work, and it's unwieldy at its size. See [`schema`](../schema/index.md).
+- **SHACL.** The kind schemas already behave like closed shapes, and further constraints belong in chthonios statement advice.
+- **VoID, UDC and IATA ONE Record.** They're out of scope. UDC is classification data rather than a schema, and IATA is a large domain model.
+- **SPARQL Service Description** isn't loaded.
+
+# How RDF becomes chthonios resources
+
+| RDF | chthonios |
+|---|---|
+| A vocabulary prefix (`foaf:`) | A `Namespace` (`foaf`) and an API group (`foaf.chthonios.org/v1`) |
+| A class (`foaf:Person`) | A kind (`Person` in `foaf.chthonios.org/v1`), whose JSON schema lists the properties whose domain the class falls in, grouped by prefix |
+| A term (class, property or individual) | A typed resource in the vocabulary's namespace, of the kind of its most specific `rdf:type`. For example, `foaf:knows` is kind `ObjectProperty` (`owl.chthonios.org/v1`) named `knows` in namespace `foaf` |
+| An instance of a class | A resource of that kind, in any namespace. Its `spec` groups values by prefix: `spec.foaf.name`, `spec.dcterms.title` |
+| A triple | A `Statement` (`context.chthonios.org/v1`) with `subject`, `predicate` and `object` |
+| A literal | A scalar, or `{value, language}` / `{value, datatype}` |
+| A blank node or RDF list | Embedded in the value that uses it: a map of prefix groups, or `{'@list': [...]}` |
+
+The kind schemas are **closed within a loaded vocabulary and open beyond it**. A misspelt `foaf.nmae` is rejected. A property outside a class's domain (`org.headOf` on a `Document`) is rejected. A structured reference must point at a resource of the range's kind or a subclass of it. A CURIE (`foaf:Person`) or an absolute IRI is accepted without that check. A group for a prefix that isn't loaded is accepted as-is.
+
+A few naming rules come from chthonios rather than RDF:
+- **Names are matched case-insensitively.** When two terms differ only in case (`org:Organization` and `org:organization`, `foaf:givenName` and `foaf:givenname`), the property is renamed `-2` (`organization-2`), and its real CURIE is recorded in the annotation `rdf.chthonios.org/curie`. The key in a `spec` stays `organization`.
+- **`.` and a leading `_` aren't allowed in names.** So `rdf:version-1.2` is `version-1_2`, and `rdf:_1` is `seq_1` or `alt_1`.
+
+Each vocabulary's terms carry RDFS and OWL facts (`subClassOf`, `domain`, `range`) as data. chthonios doesn't reason over them. The generated kind schemas are where those facts take effect.
+
+# Statements
+
+A `Statement` in `context.chthonios.org/v1` is the edge of the knowledge graph. Each one is a resource of its own: named, namespaced, permissioned, indexed and addressable.
+
+```yaml
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: <subject>-<prefix>-<predicate>-<prefix>-<object>
+  namespace: <namespace>
+spec:
+  subject:   <reference>                     # required
+  predicate: <reference> | "free text"       # required
+  object:    <reference> | literal | {value, language|datatype} | embedded node   # required
+  context:   <reference> | "free text" | null   # optional: the bounding context, as in a quad
+```
+
+A reference is `{namespace, apiVersion, kind, name}`. The service indexes every Statement by subject, predicate, object and context, so you can query across namespaces by any of them. It also records whether the statement is **bounded**: whether its predicate and object, and its context if it has one, are references rather than free text. Free text lets you capture a relationship before it's modelled ("is married to"). A bounded statement says the same thing in reference terms (`foaf:knows`), so it can be found by the term it uses and its ends can be followed.
+
+## How it differs from rdf:Statement
+
+RDF has its own `rdf:Statement` class, loaded here as kind `Statement` in `rdf.chthonios.org/v1`, with properties `rdf:subject`, `rdf:predicate` and `rdf:object`. The two are deliberately different:
+
+| | `context.chthonios.org/v1` `Statement` | `rdf.chthonios.org/v1` `Statement` |
+|---|---|---|
+| Meaning | **Asserts** the triple: it's a fact in the graph | **Describes** a triple (RDF reification). The triple it describes isn't asserted |
+| Shape | `spec.subject`, `spec.predicate`, `spec.object`, `spec.context` | `spec.rdf.subject`, `spec.rdf.predicate`, `spec.rdf.object`, like any other RDF class instance |
+| Predicate | A reference or free text | A reference to an `rdf:Property` |
+| Context | Optional, a fourth element (a quad, like a named graph) | None |
+| Use it for | Every fact you want in the graph, including statements about statements | Reproducing RDF data that uses reification |
+
+A context `Statement` can itself be the subject of other Statements. That's how provenance, confidence or sources are attached to a fact. It's the same idea as RDF 1.2's triple terms and `rdf:reifies`, without a separate reifier resource. PROV-O's own axiom annotations are held this way (see [`prov`](../prov/index.md)).
+
+## The apiVersion collision
+
+Two kinds are named `Statement`, one in `context.chthonios.org/v1` and one in `rdf.chthonios.org/v1`. A bare `Statement` is ambiguous, and the service refuses it:
+
+```text
+GET /iac/namespaces/acme/statements
+"Ambiguous unspecified apiVersion found for Statement, candidates are [[rdf.chthonios.org/v1, context.chthonios.org/v1]]."
+```
+
+The same applies to every kind name that several vocabularies define. These are common in the reference set:
+
+| Kind | API groups |
+|---|---|
+| `Statement` | `context`, `rdf` |
+| `Resource` | `iac` (built in), `rdfs`, `dcat` |
+| `Role` | `rbac` (built in), `org`, `prov`, `dcat` |
+| `Class` | `rdfs`, `owl` |
+| `Agent` | `dcterms`, `foaf`, `prov`, `vcard` |
+| `Organization` | `foaf`, `org`, `prov`, `vcard` |
+| `Person` | `foaf`, `prov` |
+| `Collection` | `bibo`, `dcmitype`, `prov`, `skos` |
+| `Location` | `dcterms`, `prov`, `vcard` |
+| `Document`, `Dataset`, `Email`, `Group`, `Image`, `Label`, `Series`, `Standard`, `Text` | two each |
+
+The `.chthonios.org/v1` suffix is left out of the API groups above. So:
+- **Always write `apiVersion`** in resources and in every reference.
+- **Always pass `?apiVersion=`** when you list, get or delete by kind, for example `/iac/namespaces/acme/Statement?apiVersion=context.chthonios.org/v1`. The plural and prefixed aliases (`statements`, `foaf-persons`) don't resolve the ambiguity.
+- **Name the API group in role rules.** RBAC rules match `apiGroup/resource`, so `apiGroups: ["context.chthonios.org"], resources: ["Statement"]` grants the context kind only. A wildcard `apiGroups: ["*"]` with `resources: ["Statement"]` covers both.
+
+# Access
+
+| What | How |
+|---|---|
+| A namespace's documents | `GET /iac/documents/<ns>/index.md`, `GET /iac/documents/<ns>/index.ttl` |
+| A term | `GET /iac/namespaces/foaf/Class/Person?apiVersion=owl.chthonios.org/v1` |
+| A namespace's terms of one kind | `GET /iac/namespaces/foaf/ObjectProperty?apiVersion=owl.chthonios.org/v1` |
+| A vocabulary's kinds | `GET /iac/kinds/CustomResourceDefinition?w=name like foaf-chthonios-org-v1%` |
+| Statements in a namespace | `GET /iac/namespaces/foaf/Statement?apiVersion=context.chthonios.org/v1` |
+| Statements about a subject, anywhere | `GET /iac/kinds/Statement?apiVersion=context.chthonios.org/v1&w=subject = owl.chthonios.org/v1/foaf/Class/Person` |
+| Statements using a predicate, anywhere | `GET /iac/kinds/Statement?apiVersion=context.chthonios.org/v1&w=predicate = owl.chthonios.org/v1/org/ObjectProperty/headOf` |
+
+The index columns hold references as `[apiVersion/]namespace/kind/name`, and literals as their value, cut to 512 characters.
+
+Namespaces are the unit of distribution and control. A team can own a namespace and bind roles in it, and its statements can reference the shared vocabularies and other teams' namespaces.
+
+# How to: model your own knowledge
+
+This example creates a namespace `acme` with an organisation, its head, a fact linking them, a source for that fact, and a role that can read the namespace's statements. It uses FOAF, ORG, DCMI Terms and the context `Statement`. Apply it with `POST /iac/apply` (`Content-Type: application/yaml`).
+
+```yaml
+---
+apiVersion: iac.chthonios.org/v1
+kind: Namespace
+metadata:
+  name: acme
+---
+# An instance of a reference kind: org:FormalOrganization, described with foaf and dcterms properties
+apiVersion: org.chthonios.org/v1
+kind: FormalOrganization
+metadata:
+  name: acme
+  namespace: acme
+spec:
+  foaf:
+    name: Acme Ltd
+  dcterms:
+    description: { value: A fictional widget maker, language: en }
+---
+# A foaf:Person. org:headOf has domain foaf:Agent and range org:Organization, so the schema checks both ends
+apiVersion: foaf.chthonios.org/v1
+kind: Person
+metadata:
+  name: alice
+  namespace: acme
+spec:
+  foaf:
+    name: Alice Example
+  org:
+    headOf: { namespace: acme, apiVersion: org.chthonios.org/v1, kind: FormalOrganization, name: acme }
+---
+# The same fact as an edge: a bounded Statement whose predicate is the org:headOf term itself
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: alice-org-headOf-acme
+  namespace: acme
+spec:
+  subject:   { namespace: acme, apiVersion: foaf.chthonios.org/v1, kind: Person, name: alice }
+  predicate: { namespace: org, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: headOf }
+  object:    { namespace: acme, apiVersion: org.chthonios.org/v1, kind: FormalOrganization, name: acme }
+---
+# A statement about that statement: where the fact came from
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: alice-org-headOf-acme-dcterms-source
+  namespace: acme
+spec:
+  subject:   { namespace: acme, apiVersion: context.chthonios.org/v1, kind: Statement, name: alice-org-headOf-acme }
+  predicate: { namespace: dcterms, apiVersion: rdf.chthonios.org/v1, kind: Property, name: source }
+  object:    { value: Companies House filing 2026, language: en }
+---
+# Read access to acme's statements only: the API group keeps it off rdf:Statement
+apiVersion: rbac.chthonios.org/v1
+kind: Role
+metadata:
+  name: acme-statement-reader
+  namespace: acme
+spec:
+  rules:
+    - apiGroups: ["context.chthonios.org"]
+      resources: ["Statement"]
+      verbs: ["get", "list"]
+```
+
+Then query it:
+
+```text
+GET /iac/namespaces/acme/Statement?apiVersion=context.chthonios.org/v1
+GET /iac/kinds/Statement?apiVersion=context.chthonios.org/v1&w=predicate = owl.chthonios.org/v1/org/ObjectProperty/headOf
+GET /iac/kinds/Statement?apiVersion=context.chthonios.org/v1&w=subject = context.chthonios.org/v1/acme/Statement/alice-org-headOf-acme
+```
+
+The schemas reject mistakes. For example, `org.headOf` pointing at a `Person` fails, because the range of `headOf` is `org:Organization`.
+
+To find the right term, start from the table above. Read the namespace's `index.md`, then list its terms by kind, or read their `rdfs.comment` and `rdfs.domain`/`range` on the term resource. To add a new type of your own, define it in your own namespace as a subclass of a reference class (`rdfs.subClassOf` pointing at, say, `foaf:Agent`). A resource can only be a kind that has been generated as a CRD, so until yours has one, use the nearest reference kind and add your class to `spec.rdf.type`.
+
+# Citations
+
+[1] [RDF 1.2 Concepts and Abstract Syntax](https://www.w3.org/TR/rdf12-concepts/)
+[2] [The RDF Concepts Vocabulary (RDF)](http://www.w3.org/1999/02/22-rdf-syntax-ns#)

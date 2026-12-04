@@ -2,8 +2,8 @@
 okf_version: "0.3"
 type: Reference
 title: The skosxl namespace (SKOS eXtension for Labels)
-description: A pointer to skos/index.md, which describes SKOS and SKOS-XL in chthonios.
-tags: [skosxl, skos, label, vocabulary, namespace, chthonios]
+description: SKOS-XL in chthonios - labels as resources of their own, kind Label - held in the skosxl namespace alongside SKOS.
+tags: [skos, skosxl, label, vocabulary, namespace, chthonios]
 status: draft
 generated:
   by: claude-code/claude-opus-5-5
@@ -12,11 +12,41 @@ sources:
   - id: skosxl-ns
     resource: http://www.w3.org/2008/05/skos-xl#
     title: SKOS XL Vocabulary
+  - id: skos-index
+    resource: ../skos/index.md
+    title: The skos namespace (SKOS) and SKOS-XL
 ---
 
-The `skosxl` namespace holds the SKOS eXtension for Labels (`http://www.w3.org/2008/05/skos-xl#`). It makes labels resources of their own: kind `Label` in `skosxl.chthonios.org/v1`, with `literalForm` and the label properties `prefLabel`, `altLabel`, `hiddenLabel` and `labelRelation`. It has 60 triples. `skosxl:Label` is a subclass of an anonymous `owl:Restriction` (exactly one `literalForm`), which is embedded in its `rdfs:subClassOf`.
+Part of the [chthonios context reference](../context/index.md). The ingested Turtle is [`index.ttl`](index.ttl).
 
-SKOS and SKOS-XL were loaded together and are described together in `skos/index.md`, including how blank nodes are embedded.
+SKOS-XL (`http://www.w3.org/2008/05/skos-xl#`) makes a label a resource, so the label itself can be described: who coined it, when it was in use, how it relates to other labels. A `skosxl:Label` has exactly one `literalForm`, and a concept points at it with `skosxl:prefLabel`, `altLabel` or `hiddenLabel` instead of the plain SKOS literal properties.
+
+# Where it fits
+
+Use plain [SKOS](../skos/index.md) labels unless you need to say something about a label, such as an acronym linked to its expansion with `labelRelation`, or a deprecated term with its own history.
+
+# What's deployed
+
+| Resources | Kind | Count |
+|---|---|---|
+| Kinds in `skosxl.chthonios.org/v1` | `CustomResourceDefinition` | 1: `Label` |
+| Classes | `Class` (`owl.chthonios.org/v1`) | 1 |
+| Properties | 3 `ObjectProperty`, 1 `SymmetricProperty` (`labelRelation`), 1 `DatatypeProperty` (`literalForm`) | 5 |
+| The ontology `skos-xl` | `Ontology` (`owl.chthonios.org/v1`) | 1 |
+| Statements | `Statement` (`context.chthonios.org/v1`) | 57 |
+
+`skosxl:Label`'s "exactly one `literalForm`" is an anonymous `owl:Restriction`, held embedded in its `rdfs:subClassOf`. `Label` is also a kind in [`vcard`](../vcard/index.md), so always give `apiVersion: skosxl.chthonios.org/v1`.
+
+```yaml
+apiVersion: skosxl.chthonios.org/v1
+kind: Label
+metadata:
+  name: label-crm
+  namespace: acme
+spec:
+  skosxl:
+    literalForm: { value: CRM, language: en }
+```
 
 # Citations
 

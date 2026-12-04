@@ -1,43 +1,52 @@
 ---
 okf_version: "0.3"
 type: Reference
-title: The vann namespace (VANN, vocabulary annotations)
-description: How chthonios holds VANN, the small vocabulary for annotating vocabulary descriptions with preferred prefixes, usage notes, examples and change notes.
+title: The vann namespace (vocabulary annotations)
+description: VANN in chthonios - six annotation properties for describing vocabularies, such as preferred prefix, usage notes and examples - held in the vann namespace and usable on any resource.
 tags: [vann, annotation, vocabulary, namespace, chthonios]
 status: draft
 generated:
   by: claude-code/claude-opus-5-5
   at: 2026-12-04T00:00:00Z
-verified:
-  - by: claude-code/claude-opus-5-5
-    at: 2026-12-04T00:00:00Z
 sources:
   - id: vann-ns
     resource: http://purl.org/vocab/vann/
     title: "VANN: A vocabulary for annotating vocabulary descriptions"
 ---
 
+Part of the [chthonios context reference](../context/index.md). The ingested Turtle is [`index.ttl`](index.ttl).
+
 VANN annotates vocabulary descriptions. It has 6 annotation properties:
-- `preferredNamespacePrefix` and `preferredNamespaceUri`
-- `example`, `usageNote` and `changes`, which are sub-properties of `rdfs:seeAlso`
-- `termGroup`
+- `preferredNamespacePrefix` and `preferredNamespaceUri`;
+- `example`, `usageNote` and `changes`, which are sub-properties of `rdfs:seeAlso`;
+- `termGroup`.
 
-The source, `vann/index.ttl`, is `org/vocab/vann.ttl`, unchanged: 49 triples, no blank nodes. On 2026-12-04 everything validated (`tools/validate.py`) and was applied to the local chthonios service through the Bruno collection.
+# Where it fits
 
-| File | Contents |
-|---|---|
-| `CustomResourceDefinitions.yaml`, `ref-schemas.yaml` | Empty: VANN defines no classes |
-| `properties.yaml` | The 6 properties, kind `AnnotationProperty` in `owl.chthonios.org/v1` |
-| `instances.yaml` | The ontology `vann:vann`, kind `Ontology` |
-| `statements.yaml` | 38 statements |
+Use VANN on the ontology header of a vocabulary you define in your own namespace, to record its preferred prefix and IRI, and on its terms to point at examples and usage notes. The properties have no domain, so every kind accepts the `vann` group.
 
-Every kind gained a closed `vann` group with all 6 properties, which have no domain. So any resource can carry, for example, `vann: { preferredNamespacePrefix: foaf }`.
+# What's deployed
 
-# What isn't loaded
+| Resources | Kind | Count |
+|---|---|---|
+| Kinds | none | 0 |
+| Properties | `AnnotationProperty` (`owl.chthonios.org/v1`) | 6 |
+| The ontology `vann` | `Ontology` (`owl.chthonios.org/v1`) | 1 |
+| Statements | `Statement` (`context.chthonios.org/v1`) | 38 |
 
-The file describes three resources that have no prefix: the author (`<http://iandavis.com/id/me>`, a `foaf:Person`), the RDF document, and its Creative Commons licence. Their 11 triples are skipped, because there's no namespace to hold them. The header's `dcterms:creator` keeps the author's IRI as a string, and `dcterms:replaces vann:vann-vocab-20040305` stays a CURIE string, because that term isn't defined.
+The source also describes its author, its RDF document and its licence. They have no prefix and no namespace to hold them, so those triples aren't loaded.
 
-The file declares DCMI Terms as both `dc:` and `dcterm:`. The canonical prefixes in `tools/prefixes.yaml` make both `dcterms:`.
+```yaml
+apiVersion: owl.chthonios.org/v1
+kind: Ontology
+metadata:
+  name: acme-model
+  namespace: acme
+spec:
+  vann:
+    preferredNamespacePrefix: acme
+    preferredNamespaceUri: https://example.org/acme#
+```
 
 # Citations
 
