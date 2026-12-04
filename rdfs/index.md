@@ -42,13 +42,15 @@ The source is the RDF 1.2 working draft. It keeps every RDF 1.1 term and adds `r
 
 # What's deployed
 
-| Resources | Kind | Count |
-|---|---|---|
-| Kinds in `rdfs.chthonios.org/v1` | `CustomResourceDefinition` | 6: `Resource`, `Class`, `Datatype`, `Container`, `ContainerMembershipProperty`, `Proposition` |
-| Classes | `Class` (`rdfs.chthonios.org/v1`) | 7 |
-| Properties | `Property` (`rdf.chthonios.org/v1`) | 9 |
-| The ontology `rdf-schema` | `Ontology` (`owl.chthonios.org/v1`) | 1 |
-| Statements | `Statement` (`context.chthonios.org/v1`) | 91 |
+| Resources | Kind | Count | Query |
+|---|---|---|---|
+| Kinds in `rdfs.chthonios.org/v1` | `CustomResourceDefinition` | 6: `Resource`, `Class`, `Datatype`, `Container`, `ContainerMembershipProperty`, `Proposition` | [list](../../kinds/CustomResourceDefinition?w=name%20like%20rdfs-chthonios-org-v1%25&offset=0&limit=25) |
+| Classes | `Class` (`rdfs.chthonios.org/v1`) | 7 | [list](../../namespaces/rdfs/Class?apiVersion=rdfs.chthonios.org/v1&offset=0&limit=25) |
+| Properties | `Property` (`rdf.chthonios.org/v1`) | 9 | [list](../../namespaces/rdfs/Property?apiVersion=rdf.chthonios.org/v1&offset=0&limit=25) |
+| The ontology `rdf-schema` | `Ontology` (`owl.chthonios.org/v1`) | 1 | [get](../../namespaces/rdfs/Ontology/rdf-schema?apiVersion=owl.chthonios.org/v1) |
+| Statements | `Statement` (`context.chthonios.org/v1`) | 91 | [list](../../namespaces/rdfs/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) |
+
+Each query link lists with `apiVersion` (required: kind names repeat across vocabularies) and pages with `offset` and `limit`. Raise `offset` by `limit` for the next page.
 
 `rdfs` `Resource` is the root kind for RDF data. It's separate from the built-in `iac.chthonios.org/v1` `Resource`, so always give its `apiVersion`. `rdfs` `Class` and `owl` `Class` are both kind `Class`, in different API groups. Datatypes, such as the [`xsd`](../xsd/index.md) ones, are stored as kind `Datatype`.
 

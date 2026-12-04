@@ -29,13 +29,15 @@ A vocabulary encoding scheme is a controlled list that a value comes from, such 
 
 # What's deployed
 
-| Resources | Kind | Count |
-|---|---|---|
-| Kinds in `dcam.chthonios.org/v1` | `CustomResourceDefinition` | 1: `VocabularyEncodingScheme` |
-| Classes | `Class` (`rdfs.chthonios.org/v1`) | 1 |
-| Properties | `Property` (`rdf.chthonios.org/v1`) | 3 |
-| The ontology `dcam` | `Resource` (`rdfs.chthonios.org/v1`) | 1 |
-| Statements | `Statement` (`context.chthonios.org/v1`) | 26 |
+| Resources | Kind | Count | Query |
+|---|---|---|---|
+| Kinds in `dcam.chthonios.org/v1` | `CustomResourceDefinition` | 1: `VocabularyEncodingScheme` | [list](../../kinds/CustomResourceDefinition?w=name%20like%20dcam-chthonios-org-v1%25&offset=0&limit=25) |
+| Classes | `Class` (`rdfs.chthonios.org/v1`) | 1 | [list](../../namespaces/dcam/Class?apiVersion=rdfs.chthonios.org/v1&offset=0&limit=25) |
+| Properties | `Property` (`rdf.chthonios.org/v1`) | 3 | [list](../../namespaces/dcam/Property?apiVersion=rdf.chthonios.org/v1&offset=0&limit=25) |
+| The ontology `dcam` | `Resource` (`rdfs.chthonios.org/v1`) | 1 | [get](../../namespaces/dcam/Resource/dcam?apiVersion=rdfs.chthonios.org/v1) |
+| Statements | `Statement` (`context.chthonios.org/v1`) | 26 | [list](../../namespaces/dcam/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) |
+
+Each query link lists with `apiVersion` (required: kind names repeat across vocabularies) and pages with `offset` and `limit`. Raise `offset` by `limit` for the next page.
 
 `dcam:memberOf` takes a reference to a `VocabularyEncodingScheme`. The Dublin Core vocabularies are described together in [`dcterms`](../dcterms/index.md).
 

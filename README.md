@@ -18,9 +18,9 @@ This README is for maintainers. It isn't uploaded. The reader-facing overview is
 | `bibo/source/`, `bibo/subset.yaml` | The full BIBO source and the curated subset list (`tools/subset.py`). |
 | `rdfs/schemas.yaml` | Shared value schemas (`Curie`, `Iri`, `Literal`, `Node`, `List`, ...). Hand-written. |
 | `default/` | Service-level resources: the `Statement` CRD, namespaces, index policies, roles. |
-| `context/` | The `context` namespace's documents and sample resources. |
+| `context/` | The `context` namespace's documents and sample resources. `context/status.yaml` is hand-written: the `context:status` property and the `StatementStatus` scheme (candidate, draft, accepted, published) used to mark a Statement's curation status. |
 | `tools/` | The pipeline. |
-| `http-client.http` | The apply sequence (JetBrains HTTP client). `.bruno/` is generated from it. |
+| `.http/` | The apply sequence (`http-client.http`, JetBrains HTTP client) and its environments. Include paths are relative to `.http/`. `.bruno/` is generated from it. |
 
 ## Pipeline
 
@@ -41,15 +41,15 @@ for ns in $VOCABS; do groovy tools/ttl-to-yaml.groovy $ns $ns $ns/*.ttl $TYPED; 
 # 4. Validate against the CRD schemas
 python3 -m venv .venv && .venv/bin/pip install jsonschema referencing pyyaml
 .venv/bin/python -I tools/validate.py .
-# 5. Regenerate the Bruno projection after any change to http-client.http
-groovy tools/http-to-bruno.groovy http-client.http .bruno
+# 5. Regenerate the Bruno projection after any change to .http/http-client.http
+groovy tools/http-to-bruno.groovy .http/http-client.http .bruno
 ```
 
 In zsh, keep file lists in arrays. A string variable isn't split into separate arguments.
 
 ## Applying
 
-For each vocabulary, `http-client.http` applies, in order:
+For each vocabulary, `.http/http-client.http` applies, in order:
 
 1. The namespace (`default/Namespace/index.yaml`).
 2. Value schemas, then kinds (every vocabulary's kinds are re-applied when one is added, because each kind has a closed group per loaded vocabulary).

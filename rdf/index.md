@@ -39,16 +39,18 @@ The source is the RDF 1.2 working draft. Compared with RDF 1.1 it adds:
 
 # What's deployed
 
-| Resources | Kind | Count |
-|---|---|---|
-| Kinds in `rdf.chthonios.org/v1` | `CustomResourceDefinition` | 8: `Property`, `Statement`, `Bag`, `Seq`, `Alt`, `List`, `CompoundLiteral`, `PropositionForm` |
-| Classes | `Class` (`rdfs.chthonios.org/v1`) | 8 |
-| Datatypes | `Datatype` (`rdfs.chthonios.org/v1`) | 6: `HTML`, `langString`, `dirLangString`, `PlainLiteral`, `XMLLiteral`, `JSON` |
-| Properties | `Property` (`rdf.chthonios.org/v1`) | 13 |
-| `nil` | `List` | 1, the empty list |
-| Version identifiers | `Resource` (`rdfs.chthonios.org/v1`) | 4 |
-| The ontology `22-rdf-syntax-ns` | `Ontology` (`owl.chthonios.org/v1`) | 1 |
-| Statements | `Statement` (`context.chthonios.org/v1`) | 182 |
+| Resources | Kind | Count | Query |
+|---|---|---|---|
+| Kinds in `rdf.chthonios.org/v1` | `CustomResourceDefinition` | 8: `Property`, `Statement`, `Bag`, `Seq`, `Alt`, `List`, `CompoundLiteral`, `PropositionForm` | [list](../../kinds/CustomResourceDefinition?w=name%20like%20rdf-chthonios-org-v1%25&offset=0&limit=25) |
+| Classes | `Class` (`rdfs.chthonios.org/v1`) | 8 | [list](../../namespaces/rdf/Class?apiVersion=rdfs.chthonios.org/v1&offset=0&limit=25) |
+| Datatypes | `Datatype` (`rdfs.chthonios.org/v1`) | 6: `HTML`, `langString`, `dirLangString`, `PlainLiteral`, `XMLLiteral`, `JSON` | [list](../../namespaces/rdf/Datatype?apiVersion=rdfs.chthonios.org/v1&offset=0&limit=25) |
+| Properties | `Property` (`rdf.chthonios.org/v1`) | 13 | [list](../../namespaces/rdf/Property?apiVersion=rdf.chthonios.org/v1&offset=0&limit=25) |
+| `nil` | `List` | 1, the empty list | [get](../../namespaces/rdf/List/nil?apiVersion=rdf.chthonios.org/v1) |
+| Version identifiers | `Resource` (`rdfs.chthonios.org/v1`) | 4 | [list](../../namespaces/rdf/Resource?apiVersion=rdfs.chthonios.org/v1&offset=0&limit=25) |
+| The ontology `22-rdf-syntax-ns` | `Ontology` (`owl.chthonios.org/v1`) | 1 | [get](../../namespaces/rdf/Ontology/22-rdf-syntax-ns?apiVersion=owl.chthonios.org/v1) |
+| Statements | `Statement` (`context.chthonios.org/v1`) | 182 | [list](../../namespaces/rdf/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) |
+
+Each query link lists with `apiVersion` (required: kind names repeat across vocabularies) and pages with `offset` and `limit`. Raise `offset` by `limit` for the next page.
 
 | Kind | Its own properties |
 |---|---|

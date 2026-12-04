@@ -38,17 +38,19 @@ Use it to reference the standards a requirement, design or document depends on, 
 
 # What's deployed
 
-| Resources | Kind | Count |
-|---|---|---|
-| Kinds in `rfc.chthonios.org/v1` | `CustomResourceDefinition` | 7: `RfcDocument`, `InternetDraft`, `Erratum`, `Series`, `PublicationStream`, `PublicationCategory`, `StandardsMaturity` |
-| Classes | `Class` (`owl.chthonios.org/v1`) | 7 |
-| Properties | `ObjectProperty`: `publicationStream`, `publicationCategory`, `standardsMaturity`, `seriesMembership`, `updates`, each with domain `RfcDocument` | 5 |
-| Concept schemes | `ConceptScheme` (`skos.chthonios.org/v1`) | 3 |
-| Concepts | `PublicationStream`, `PublicationCategory`, `StandardsMaturity` | 14 |
-| The series `BCP14` | `Series` | 1 |
-| RFC 2119 and RFC 8174 (`rfc2119`, `rfc8174`) | `RfcDocument` | 2 |
-| The ontology `rfc` | `Ontology` (`owl.chthonios.org/v1`) | 1 |
-| Statements | `Statement` (`context.chthonios.org/v1`) | 137 |
+| Resources | Kind | Count | Query |
+|---|---|---|---|
+| Kinds in `rfc.chthonios.org/v1` | `CustomResourceDefinition` | 7: `RfcDocument`, `InternetDraft`, `Erratum`, `Series`, `PublicationStream`, `PublicationCategory`, `StandardsMaturity` | [list](../../kinds/CustomResourceDefinition?w=name%20like%20rfc-chthonios-org-v1%25&offset=0&limit=25) |
+| Classes | `Class` (`owl.chthonios.org/v1`) | 7 | [list](../../namespaces/rfc/Class?apiVersion=owl.chthonios.org/v1&offset=0&limit=25) |
+| Properties | `ObjectProperty`: `publicationStream`, `publicationCategory`, `standardsMaturity`, `seriesMembership`, `updates`, each with domain `RfcDocument` | 5 | [list](../../namespaces/rfc/ObjectProperty?apiVersion=owl.chthonios.org/v1&offset=0&limit=25) |
+| Concept schemes | `ConceptScheme` (`skos.chthonios.org/v1`) | 3 | [list](../../namespaces/rfc/ConceptScheme?apiVersion=skos.chthonios.org/v1&offset=0&limit=25) |
+| Concepts | `PublicationStream`, `PublicationCategory`, `StandardsMaturity` | 14 | [PublicationStream](../../namespaces/rfc/PublicationStream?apiVersion=rfc.chthonios.org/v1&offset=0&limit=25), [PublicationCategory](../../namespaces/rfc/PublicationCategory?apiVersion=rfc.chthonios.org/v1&offset=0&limit=25), [StandardsMaturity](../../namespaces/rfc/StandardsMaturity?apiVersion=rfc.chthonios.org/v1&offset=0&limit=25) |
+| The series `BCP14` | `Series` | 1 | [get](../../namespaces/rfc/Series/BCP14?apiVersion=rfc.chthonios.org/v1) |
+| RFC 2119 and RFC 8174 (`rfc2119`, `rfc8174`) | `RfcDocument` | 2 | [list](../../namespaces/rfc/RfcDocument?apiVersion=rfc.chthonios.org/v1&offset=0&limit=25) |
+| The ontology `rfc` | `Ontology` (`owl.chthonios.org/v1`) | 1 | [get](../../namespaces/rfc/Ontology/rfc?apiVersion=owl.chthonios.org/v1) |
+| Statements | `Statement` (`context.chthonios.org/v1`) | 137 | [list](../../namespaces/rfc/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) |
+
+Each query link lists with `apiVersion` (required: kind names repeat across vocabularies) and pages with `offset` and `limit`. Raise `offset` by `limit` for the next page.
 
 Notes:
 - **Renamed properties.** `publicationStream`, `publicationCategory` and `standardsMaturity` share names with classes apart from case. So they're the resources `publicationStream-2`, `publicationCategory-2` and `standardsMaturity-2`. In a `spec`, the keys are unchanged.

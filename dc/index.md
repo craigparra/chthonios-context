@@ -27,12 +27,14 @@ These are legacy elements, kept so that data and vocabularies written with `dc:`
 
 # What's deployed
 
-| Resources | Kind | Count |
-|---|---|---|
-| Kinds | none | 0 |
-| Elements | `Property` (`rdf.chthonios.org/v1`) | 15 |
-| The ontology `elements-1_1` | `Resource` (`rdfs.chthonios.org/v1`) | 1 |
-| Statements | `Statement` (`context.chthonios.org/v1`) | 107 |
+| Resources | Kind | Count | Query |
+|---|---|---|---|
+| Kinds | none | 0 | none |
+| Elements | `Property` (`rdf.chthonios.org/v1`) | 15 | [list](../../namespaces/dc/Property?apiVersion=rdf.chthonios.org/v1&offset=0&limit=25) |
+| The ontology `elements-1_1` | `Resource` (`rdfs.chthonios.org/v1`) | 1 | [get](../../namespaces/dc/Resource/elements-1_1?apiVersion=rdfs.chthonios.org/v1) |
+| Statements | `Statement` (`context.chthonios.org/v1`) | 107 | [list](../../namespaces/dc/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) |
+
+Each query link lists with `apiVersion` (required: kind names repeat across vocabularies) and pages with `offset` and `limit`. Raise `offset` by `limit` for the next page.
 
 The ontology is named `elements-1_1`, because the namespace IRI ends in a version segment and names can't contain `.`. Each element takes a literal or any reference. The Dublin Core vocabularies are described together in [`dcterms`](../dcterms/index.md).
 

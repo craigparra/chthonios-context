@@ -27,13 +27,15 @@ Use plain [SKOS](../skos/index.md) labels unless you need to say something about
 
 # What's deployed
 
-| Resources | Kind | Count |
-|---|---|---|
-| Kinds in `skosxl.chthonios.org/v1` | `CustomResourceDefinition` | 1: `Label` |
-| Classes | `Class` (`owl.chthonios.org/v1`) | 1 |
-| Properties | 3 `ObjectProperty`, 1 `SymmetricProperty` (`labelRelation`), 1 `DatatypeProperty` (`literalForm`) | 5 |
-| The ontology `skos-xl` | `Ontology` (`owl.chthonios.org/v1`) | 1 |
-| Statements | `Statement` (`context.chthonios.org/v1`) | 57 |
+| Resources | Kind | Count | Query |
+|---|---|---|---|
+| Kinds in `skosxl.chthonios.org/v1` | `CustomResourceDefinition` | 1: `Label` | [list](../../kinds/CustomResourceDefinition?w=name%20like%20skosxl-chthonios-org-v1%25&offset=0&limit=25) |
+| Classes | `Class` (`owl.chthonios.org/v1`) | 1 | [list](../../namespaces/skosxl/Class?apiVersion=owl.chthonios.org/v1&offset=0&limit=25) |
+| Properties | 3 `ObjectProperty`, 1 `SymmetricProperty` (`labelRelation`), 1 `DatatypeProperty` (`literalForm`) | 5 | [DatatypeProperty](../../namespaces/skosxl/DatatypeProperty?apiVersion=owl.chthonios.org/v1&offset=0&limit=25), [ObjectProperty](../../namespaces/skosxl/ObjectProperty?apiVersion=owl.chthonios.org/v1&offset=0&limit=25), [SymmetricProperty](../../namespaces/skosxl/SymmetricProperty?apiVersion=owl.chthonios.org/v1&offset=0&limit=25) |
+| The ontology `skos-xl` | `Ontology` (`owl.chthonios.org/v1`) | 1 | [get](../../namespaces/skosxl/Ontology/skos-xl?apiVersion=owl.chthonios.org/v1) |
+| Statements | `Statement` (`context.chthonios.org/v1`) | 57 | [list](../../namespaces/skosxl/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) |
+
+Each query link lists with `apiVersion` (required: kind names repeat across vocabularies) and pages with `offset` and `limit`. Raise `offset` by `limit` for the next page.
 
 `skosxl:Label`'s "exactly one `literalForm`" is an anonymous `owl:Restriction`, held embedded in its `rdfs:subClassOf`. `Label` is also a kind in [`vcard`](../vcard/index.md), so always give `apiVersion: skosxl.chthonios.org/v1`.
 

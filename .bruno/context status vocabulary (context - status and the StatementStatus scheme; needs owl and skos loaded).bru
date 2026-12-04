@@ -1,0 +1,19 @@
+meta {
+  name: context status vocabulary (context:status and the StatementStatus scheme; needs owl and skos loaded)
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{iac-base-url}}/apply
+  body: file
+  auth: none
+}
+
+headers {
+  Content-Type: application/yaml
+}
+
+body:file {
+  file: @file(../context/status.yaml) @contentType(application/yaml)
+}

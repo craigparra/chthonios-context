@@ -36,14 +36,16 @@ Use it for who works where, in what role, reporting to whom, and how the organis
 
 # What's deployed
 
-| Resources | Kind | Count |
-|---|---|---|
-| Kinds in `org.chthonios.org/v1` | `CustomResourceDefinition` | 9: `Organization`, `FormalOrganization`, `OrganizationalUnit`, `OrganizationalCollaboration`, `Site`, `Post`, `Role`, `Membership`, `ChangeEvent` |
-| Classes | `Class` (`owl.chthonios.org/v1`) | 9 |
-| Properties | 30 `ObjectProperty`, 2 `DatatypeProperty`, 1 `TransitiveProperty` (`transitiveSubOrganizationOf`), 1 `AnnotationProperty`, 1 `Property` | 35 |
-| The role `Head` | `Role` (`org.chthonios.org/v1`) | 1 |
-| The ontology `org` | `Ontology` (`owl.chthonios.org/v1`) | 1 |
-| Statements | `Statement` (`context.chthonios.org/v1`) | 696 |
+| Resources | Kind | Count | Query |
+|---|---|---|---|
+| Kinds in `org.chthonios.org/v1` | `CustomResourceDefinition` | 9: `Organization`, `FormalOrganization`, `OrganizationalUnit`, `OrganizationalCollaboration`, `Site`, `Post`, `Role`, `Membership`, `ChangeEvent` | [list](../../kinds/CustomResourceDefinition?w=name%20like%20org-chthonios-org-v1%25&offset=0&limit=25) |
+| Classes | `Class` (`owl.chthonios.org/v1`) | 9 | [list](../../namespaces/org/Class?apiVersion=owl.chthonios.org/v1&offset=0&limit=25) |
+| Properties | 30 `ObjectProperty`, 2 `DatatypeProperty`, 1 `TransitiveProperty` (`transitiveSubOrganizationOf`), 1 `AnnotationProperty`, 1 `Property` | 35 | [ObjectProperty](../../namespaces/org/ObjectProperty?apiVersion=owl.chthonios.org/v1&offset=0&limit=25), [TransitiveProperty](../../namespaces/org/TransitiveProperty?apiVersion=owl.chthonios.org/v1&offset=0&limit=25), [Property](../../namespaces/org/Property?apiVersion=rdf.chthonios.org/v1&offset=0&limit=25), [DatatypeProperty](../../namespaces/org/DatatypeProperty?apiVersion=owl.chthonios.org/v1&offset=0&limit=25), [AnnotationProperty](../../namespaces/org/AnnotationProperty?apiVersion=owl.chthonios.org/v1&offset=0&limit=25) |
+| The role `Head` | `Role` (`org.chthonios.org/v1`) | 1 | [get](../../namespaces/org/Role/Head?apiVersion=org.chthonios.org/v1) |
+| The ontology `org` | `Ontology` (`owl.chthonios.org/v1`) | 1 | [get](../../namespaces/org/Ontology/org?apiVersion=owl.chthonios.org/v1) |
+| Statements | `Statement` (`context.chthonios.org/v1`) | 696 | [list](../../namespaces/org/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) |
+
+Each query link lists with `apiVersion` (required: kind names repeat across vocabularies) and pages with `offset` and `limit`. Raise `offset` by `limit` for the next page.
 
 Notes:
 - **Renamed properties.** `organization` and `role` share names with classes apart from case. So they're the resources `organization-2` and `role-2`. In a `spec`, the keys are unchanged: `org: { role: ... }`.

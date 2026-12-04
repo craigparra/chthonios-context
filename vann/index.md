@@ -27,12 +27,14 @@ Use VANN on the ontology header of a vocabulary you define in your own namespace
 
 # What's deployed
 
-| Resources | Kind | Count |
-|---|---|---|
-| Kinds | none | 0 |
-| Properties | `AnnotationProperty` (`owl.chthonios.org/v1`) | 6 |
-| The ontology `vann` | `Ontology` (`owl.chthonios.org/v1`) | 1 |
-| Statements | `Statement` (`context.chthonios.org/v1`) | 38 |
+| Resources | Kind | Count | Query |
+|---|---|---|---|
+| Kinds | none | 0 | none |
+| Properties | `AnnotationProperty` (`owl.chthonios.org/v1`) | 6 | [list](../../namespaces/vann/AnnotationProperty?apiVersion=owl.chthonios.org/v1&offset=0&limit=25) |
+| The ontology `vann` | `Ontology` (`owl.chthonios.org/v1`) | 1 | [get](../../namespaces/vann/Ontology/vann?apiVersion=owl.chthonios.org/v1) |
+| Statements | `Statement` (`context.chthonios.org/v1`) | 38 | [list](../../namespaces/vann/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) |
+
+Each query link lists with `apiVersion` (required: kind names repeat across vocabularies) and pages with `offset` and `limit`. Raise `offset` by `limit` for the next page.
 
 The source also describes its author, its RDF document and its licence. They have no prefix and no namespace to hold them, so those triples aren't loaded.
 

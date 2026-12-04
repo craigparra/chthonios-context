@@ -2,7 +2,7 @@
 /*
  * Projects the JetBrains HTTP Client file http-client.http into a Bruno collection (.bru files).
  *
- *   groovy tools/http-to-bruno.groovy [http-client.http] [bruno]
+ *   groovy tools/http-to-bruno.groovy [.http/http-client.http] [.bruno]
  *
  * http-client.http stays the source. Re-run this after every change to it: the output folder is rebuilt
  * from scratch, so requests edited in Bruno are overwritten.
@@ -40,8 +40,8 @@
 import groovy.json.JsonSlurper
 import groovy.json.JsonOutput
 
-File httpFile = new File(args.length > 0 ? args[0] : 'http-client.http')
-File target = new File(args.length > 1 ? args[1] : 'bruno')
+File httpFile = new File(args.length > 0 ? args[0] : '.http/http-client.http')
+File target = new File(args.length > 1 ? args[1] : '.bruno')
 // Build into a sibling temporary folder; the target is only replaced once everything has been written.
 File out = new File(target.absoluteFile.parentFile, ".${target.name}.tmp")
 out.deleteDir()
@@ -134,7 +134,7 @@ blocks.findAll { b -> b.any { it.trim() } }.each { List<String> lines ->
 String indent(String s, int n = 2) { s.readLines().collect { it ? (' ' * n) + it : it }.join('\n') }
 String safeFile(String s) { s.replaceAll(/\s*:\s*/, ' - ').replaceAll(/[\\\/*?"<>|]+/, '-').replaceAll(/\s+/, ' ').trim() }
 String contentTypeOf(Map e) { e.headers.find { it.enabled && it.name.equalsIgnoreCase('Content-Type') }?.value?.toLowerCase() ?: '' }
-String bruPath(String p, String up) { up + p.replaceFirst(/^\.\//, '') }
+String bruPath(String p, String up) { java.nio.file.Paths.get(up + p.replaceFirst(/^\.\//, '')).normalize().toString() }
 
 /** The docs block: the entry's comments plus generator notes. */
 String docsBlock(List<String> docs) {

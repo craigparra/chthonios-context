@@ -38,13 +38,15 @@ For a person, use FOAF. For organisational structure (units, posts, roles, membe
 
 # What's deployed
 
-| Resources | Kind | Count |
-|---|---|---|
-| Kinds in `foaf.chthonios.org/v1` | `CustomResourceDefinition` | 13: `Agent`, `Person`, `Organization`, `Group`, `Project`, `Document`, `Image`, `PersonalProfileDocument`, `OnlineAccount`, `OnlineChatAccount`, `OnlineEcommerceAccount`, `OnlineGamingAccount`, `LabelProperty` |
-| Classes | `Class` (`owl.chthonios.org/v1`) | 13 |
-| Properties | 27 `ObjectProperty`, 23 `DatatypeProperty`, 7 `InverseFunctionalProperty`, 4 `FunctionalProperty`, 1 `AnnotationProperty` | 62 |
-| The ontology `foaf-0_1` | `Ontology` (`owl.chthonios.org/v1`) | 1 |
-| Statements | `Statement` (`context.chthonios.org/v1`) | 626 |
+| Resources | Kind | Count | Query |
+|---|---|---|---|
+| Kinds in `foaf.chthonios.org/v1` | `CustomResourceDefinition` | 13: `Agent`, `Person`, `Organization`, `Group`, `Project`, `Document`, `Image`, `PersonalProfileDocument`, `OnlineAccount`, `OnlineChatAccount`, `OnlineEcommerceAccount`, `OnlineGamingAccount`, `LabelProperty` | [list](../../kinds/CustomResourceDefinition?w=name%20like%20foaf-chthonios-org-v1%25&offset=0&limit=25) |
+| Classes | `Class` (`owl.chthonios.org/v1`) | 13 | [list](../../namespaces/foaf/Class?apiVersion=owl.chthonios.org/v1&offset=0&limit=25) |
+| Properties | 27 `ObjectProperty`, 23 `DatatypeProperty`, 7 `InverseFunctionalProperty`, 4 `FunctionalProperty`, 1 `AnnotationProperty` | 62 | [InverseFunctionalProperty](../../namespaces/foaf/InverseFunctionalProperty?apiVersion=owl.chthonios.org/v1&offset=0&limit=25), [FunctionalProperty](../../namespaces/foaf/FunctionalProperty?apiVersion=owl.chthonios.org/v1&offset=0&limit=25), [DatatypeProperty](../../namespaces/foaf/DatatypeProperty?apiVersion=owl.chthonios.org/v1&offset=0&limit=25), [ObjectProperty](../../namespaces/foaf/ObjectProperty?apiVersion=owl.chthonios.org/v1&offset=0&limit=25), [AnnotationProperty](../../namespaces/foaf/AnnotationProperty?apiVersion=owl.chthonios.org/v1&offset=0&limit=25) |
+| The ontology `foaf-0_1` | `Ontology` (`owl.chthonios.org/v1`) | 1 | [get](../../namespaces/foaf/Ontology/foaf-0_1?apiVersion=owl.chthonios.org/v1) |
+| Statements | `Statement` (`context.chthonios.org/v1`) | 626 | [list](../../namespaces/foaf/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) |
+
+Each query link lists with `apiVersion` (required: kind names repeat across vocabularies) and pages with `offset` and `limit`. Raise `offset` by `limit` for the next page.
 
 What the schemas check:
 - **Typed references:** `knows` takes a `Person`; `homepage` and `page` a `Document`; `img` an `Image`.

@@ -31,30 +31,30 @@ Both are served at `/iac/documents/<namespace>/<file>`, so the links on this pag
 
 # Reference namespaces
 
-The vocabularies are listed in dependency order: each one builds on those above it.
+The vocabularies are listed in dependency order: each one builds on those above it. The Kinds and Statements counts link to the API queries that list them. Each list query takes `apiVersion` (required, because kind names collide), and `offset` and `limit` to page through the results: the links start at `offset=0&limit=25`.
 
 | Namespace | Vocabulary | Role in the context base | API group | Kinds | Statements | Shape |
 |---|---|---|---|---|---|---|
-| [`rdf`](../rdf/index.md) | RDF 1.2 concepts | The data model: `type`, `Property`, lists, containers, `rdf:Statement` | `rdf.chthonios.org/v1` | 8 | 182 | [ttl](../rdf/index.ttl) |
-| [`rdfs`](../rdfs/index.md) | RDF Schema | Classes, hierarchies, domains and ranges, `label` and `comment`. Every other vocabulary describes itself with it | `rdfs.chthonios.org/v1` | 6 | 91 | [ttl](../rdfs/index.ttl) |
-| [`dcam`](../dcam/index.md) | DCMI Abstract Model | Vocabulary encoding schemes | `dcam.chthonios.org/v1` | 1 | 26 | [ttl](../dcam/index.ttl) |
-| [`dc`](../dc/index.md) | Dublin Core elements 1.1 | The 15 legacy metadata elements; prefer `dcterms` | `dc.chthonios.org/v1` | 0 | 107 | [ttl](../dc/index.ttl) |
-| [`dcterms`](../dcterms/index.md) | DCMI Metadata Terms | Descriptive metadata for anything: title, creator, date, licence, source | `dcterms.chthonios.org/v1` | 22 | 700 | [ttl](../dcterms/index.ttl) |
-| [`dcmitype`](../dcmitype/index.md) | DCMI Type Vocabulary | Coarse resource types: `Text`, `Dataset`, `Image`, `Event`, ... | `dcmitype.chthonios.org/v1` | 12 | 89 | [ttl](../dcmitype/index.ttl) |
-| [`xsd`](../xsd/index.md) | XML Schema datatypes | The datatypes of typed literals (`xsd:date`, `xsd:integer`) | none | 0 | 182 | [ttl](../xsd/index.ttl) |
-| [`owl`](../owl/index.md) | OWL 2 | Ontology headers, class and property characteristics, equivalence | `owl.chthonios.org/v1` | 26 | 450 | [ttl](../owl/index.ttl) |
-| [`skos`](../skos/index.md) | SKOS | Taxonomies, thesauri and controlled vocabularies | `skos.chthonios.org/v1` | 4 | 246 | [ttl](../skos/index.ttl) |
-| [`skosxl`](../skosxl/index.md) | SKOS-XL | Labels as resources | `skosxl.chthonios.org/v1` | 1 | 57 | [ttl](../skosxl/index.ttl) |
-| [`foaf`](../foaf/index.md) | FOAF | People, agents, documents and online accounts | `foaf.chthonios.org/v1` | 13 | 626 | [ttl](../foaf/index.ttl) |
-| [`vann`](../vann/index.md) | VANN | Annotations for vocabulary descriptions (preferred prefix, usage notes) | none | 0 | 38 | [ttl](../vann/index.ttl) |
-| [`prov`](../prov/index.md) | PROV-O | Provenance: entities, activities, agents and how they're related | `prov.chthonios.org/v1` | 50 | 1,493 | [ttl](../prov/index.ttl) |
-| [`time`](../time/index.md) | OWL-Time | Instants, intervals, durations and calendar descriptions | `time.chthonios.org/v1` | 20 | 1,103 | [ttl](../time/index.ttl) |
-| [`vcard`](../vcard/index.md) | vCard ontology | Contact details: addresses, telephones, email | `vcard.chthonios.org/v1` | 62 | 707 | [ttl](../vcard/index.ttl) |
-| [`org`](../org/index.md) | Organization Ontology | Organisations, units, posts, roles and memberships | `org.chthonios.org/v1` | 9 | 696 | [ttl](../org/index.ttl) |
-| [`dcat`](../dcat/index.md) | DCAT 3 | Catalogues, datasets, distributions and data services | `dcat.chthonios.org/v1` | 9 | 1,627 | [ttl](../dcat/index.ttl) |
-| [`rfc`](../rfc/index.md) | RFC vocabulary | IETF documents and their streams, categories and maturity | `rfc.chthonios.org/v1` | 7 | 137 | [ttl](../rfc/index.ttl) |
-| [`bcp14`](../bcp14/index.md) | BCP 14 keywords | `MUST`, `SHOULD`, `MAY` and their negations, as SKOS concepts | `bcp14.chthonios.org/v1` | 1 | 94 | [ttl](../bcp14/index.ttl) |
-| [`bibo`](../bibo/index.md) | BIBO (subset) | Corporate documents and citations: reports, specifications, standards, authorship | `bibo.chthonios.org/v1` | 25 | 432 | [ttl](../bibo/index.ttl) |
+| [`rdf`](../rdf/index.md) | RDF 1.2 concepts | The data model: `type`, `Property`, lists, containers, `rdf:Statement` | `rdf.chthonios.org/v1` | [8](../../kinds/CustomResourceDefinition?w=name%20like%20rdf-chthonios-org-v1%25&offset=0&limit=25) | [182](../../namespaces/rdf/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) | [ttl](../rdf/index.ttl) |
+| [`rdfs`](../rdfs/index.md) | RDF Schema | Classes, hierarchies, domains and ranges, `label` and `comment`. Every other vocabulary describes itself with it | `rdfs.chthonios.org/v1` | [6](../../kinds/CustomResourceDefinition?w=name%20like%20rdfs-chthonios-org-v1%25&offset=0&limit=25) | [91](../../namespaces/rdfs/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) | [ttl](../rdfs/index.ttl) |
+| [`dcam`](../dcam/index.md) | DCMI Abstract Model | Vocabulary encoding schemes | `dcam.chthonios.org/v1` | [1](../../kinds/CustomResourceDefinition?w=name%20like%20dcam-chthonios-org-v1%25&offset=0&limit=25) | [26](../../namespaces/dcam/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) | [ttl](../dcam/index.ttl) |
+| [`dc`](../dc/index.md) | Dublin Core elements 1.1 | The 15 legacy metadata elements; prefer `dcterms` | `dc.chthonios.org/v1` | 0 | [107](../../namespaces/dc/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) | [ttl](../dc/index.ttl) |
+| [`dcterms`](../dcterms/index.md) | DCMI Metadata Terms | Descriptive metadata for anything: title, creator, date, licence, source | `dcterms.chthonios.org/v1` | [22](../../kinds/CustomResourceDefinition?w=name%20like%20dcterms-chthonios-org-v1%25&offset=0&limit=25) | [700](../../namespaces/dcterms/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) | [ttl](../dcterms/index.ttl) |
+| [`dcmitype`](../dcmitype/index.md) | DCMI Type Vocabulary | Coarse resource types: `Text`, `Dataset`, `Image`, `Event`, ... | `dcmitype.chthonios.org/v1` | [12](../../kinds/CustomResourceDefinition?w=name%20like%20dcmitype-chthonios-org-v1%25&offset=0&limit=25) | [89](../../namespaces/dcmitype/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) | [ttl](../dcmitype/index.ttl) |
+| [`xsd`](../xsd/index.md) | XML Schema datatypes | The datatypes of typed literals (`xsd:date`, `xsd:integer`) | none | 0 | [182](../../namespaces/xsd/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) | [ttl](../xsd/index.ttl) |
+| [`owl`](../owl/index.md) | OWL 2 | Ontology headers, class and property characteristics, equivalence | `owl.chthonios.org/v1` | [26](../../kinds/CustomResourceDefinition?w=name%20like%20owl-chthonios-org-v1%25&offset=0&limit=25) | [450](../../namespaces/owl/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) | [ttl](../owl/index.ttl) |
+| [`skos`](../skos/index.md) | SKOS | Taxonomies, thesauri and controlled vocabularies | `skos.chthonios.org/v1` | [4](../../kinds/CustomResourceDefinition?w=name%20like%20skos-chthonios-org-v1%25&offset=0&limit=25) | [246](../../namespaces/skos/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) | [ttl](../skos/index.ttl) |
+| [`skosxl`](../skosxl/index.md) | SKOS-XL | Labels as resources | `skosxl.chthonios.org/v1` | [1](../../kinds/CustomResourceDefinition?w=name%20like%20skosxl-chthonios-org-v1%25&offset=0&limit=25) | [57](../../namespaces/skosxl/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) | [ttl](../skosxl/index.ttl) |
+| [`foaf`](../foaf/index.md) | FOAF | People, agents, documents and online accounts | `foaf.chthonios.org/v1` | [13](../../kinds/CustomResourceDefinition?w=name%20like%20foaf-chthonios-org-v1%25&offset=0&limit=25) | [626](../../namespaces/foaf/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) | [ttl](../foaf/index.ttl) |
+| [`vann`](../vann/index.md) | VANN | Annotations for vocabulary descriptions (preferred prefix, usage notes) | none | 0 | [38](../../namespaces/vann/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) | [ttl](../vann/index.ttl) |
+| [`prov`](../prov/index.md) | PROV-O | Provenance: entities, activities, agents and how they're related | `prov.chthonios.org/v1` | [50](../../kinds/CustomResourceDefinition?w=name%20like%20prov-chthonios-org-v1%25&offset=0&limit=25) | [1,493](../../namespaces/prov/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) | [ttl](../prov/index.ttl) |
+| [`time`](../time/index.md) | OWL-Time | Instants, intervals, durations and calendar descriptions | `time.chthonios.org/v1` | [20](../../kinds/CustomResourceDefinition?w=name%20like%20time-chthonios-org-v1%25&offset=0&limit=25) | [1,103](../../namespaces/time/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) | [ttl](../time/index.ttl) |
+| [`vcard`](../vcard/index.md) | vCard ontology | Contact details: addresses, telephones, email | `vcard.chthonios.org/v1` | [62](../../kinds/CustomResourceDefinition?w=name%20like%20vcard-chthonios-org-v1%25&offset=0&limit=25) | [707](../../namespaces/vcard/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) | [ttl](../vcard/index.ttl) |
+| [`org`](../org/index.md) | Organization Ontology | Organisations, units, posts, roles and memberships | `org.chthonios.org/v1` | [9](../../kinds/CustomResourceDefinition?w=name%20like%20org-chthonios-org-v1%25&offset=0&limit=25) | [696](../../namespaces/org/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) | [ttl](../org/index.ttl) |
+| [`dcat`](../dcat/index.md) | DCAT 3 | Catalogues, datasets, distributions and data services | `dcat.chthonios.org/v1` | [9](../../kinds/CustomResourceDefinition?w=name%20like%20dcat-chthonios-org-v1%25&offset=0&limit=25) | [1,627](../../namespaces/dcat/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) | [ttl](../dcat/index.ttl) |
+| [`rfc`](../rfc/index.md) | RFC vocabulary | IETF documents and their streams, categories and maturity | `rfc.chthonios.org/v1` | [7](../../kinds/CustomResourceDefinition?w=name%20like%20rfc-chthonios-org-v1%25&offset=0&limit=25) | [137](../../namespaces/rfc/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) | [ttl](../rfc/index.ttl) |
+| [`bcp14`](../bcp14/index.md) | BCP 14 keywords | `MUST`, `SHOULD`, `MAY` and their negations, as SKOS concepts | `bcp14.chthonios.org/v1` | [1](../../kinds/CustomResourceDefinition?w=name%20like%20bcp14-chthonios-org-v1%25&offset=0&limit=25) | [94](../../namespaces/bcp14/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) | [ttl](../bcp14/index.ttl) |
+| [`bibo`](../bibo/index.md) | BIBO (subset) | Corporate documents and citations: reports, specifications, standards, authorship | `bibo.chthonios.org/v1` | [25](../../kinds/CustomResourceDefinition?w=name%20like%20bibo-chthonios-org-v1%25&offset=0&limit=25) | [432](../../namespaces/bibo/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) | [ttl](../bibo/index.ttl) |
 | [`schema`](../schema/index.md) | schema.org | Not ingested. The namespace exists so `schema:` CURIEs resolve to a prefix | none | 0 | 0 | none |
 
 ## What's left out, and why
@@ -118,6 +118,39 @@ RDF has its own `rdf:Statement` class, loaded here as kind `Statement` in `rdf.c
 | Use it for | Every fact you want in the graph, including statements about statements | Reproducing RDF data that uses reification |
 
 A context `Statement` can itself be the subject of other Statements. That's how provenance, confidence or sources are attached to a fact. It's the same idea as RDF 1.2's triple terms and `rdf:reifies`, without a separate reifier resource. PROV-O's own axiom annotations are held this way (see [`prov`](../prov/index.md)).
+
+## Curation status
+
+A Statement asserts its triple as soon as it exists, so a Statement that hasn't been reviewed yet says so with a second Statement about it. The predicate is `context:status`, and the object is a concept from the scheme `context:StatementStatus`:
+
+| Status | Meaning |
+|---|---|
+| `candidate` | Proposed, by an agent or a person, and not yet reviewed |
+| `draft` | Reviewed and kept, but changed in review or waiting on a decision |
+| `accepted` | Accepted by the responsible curator as asserting what its source means |
+| `published` | Accepted, and released for consumers to rely on |
+
+```yaml
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: alice-org-headOf-acme-status
+  namespace: acme
+spec:
+  subject:   { namespace: acme, apiVersion: context.chthonios.org/v1, kind: Statement, name: alice-org-headOf-acme }
+  predicate: { namespace: context, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: status }
+  object:    { namespace: context, apiVersion: skos.chthonios.org/v1, kind: Concept, name: candidate }
+```
+
+To add approval steps of your own, such as a legal review, define each one as a `skos:Concept` in your namespace whose `skos:broader` is the core status it refines (`acme:legal-approved` broader `context:accepted`). Anything that understands only the core lifecycle still reads it correctly.
+
+To list a namespace's unreviewed Statements, query the status Statements and follow their subjects:
+
+```text
+GET /iac/namespaces/acme/Statement?apiVersion=context.chthonios.org/v1&w=predicate = owl.chthonios.org/v1/context/ObjectProperty/status&w=object = skos.chthonios.org/v1/context/Concept/candidate
+```
+
+Repeat `w=` to combine conditions. The [property](../../namespaces/context/ObjectProperty/status?apiVersion=owl.chthonios.org/v1) and the [status concepts](../../namespaces/context/Concept?apiVersion=skos.chthonios.org/v1&offset=0&limit=25) are in the `context` namespace.
 
 ## The apiVersion collision
 

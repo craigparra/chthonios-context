@@ -35,14 +35,16 @@ Use the keywords to tag requirements, policies and rules in your own namespaces 
 
 # What's deployed
 
-| Resources | Kind | Count |
-|---|---|---|
-| Kinds in `bcp14.chthonios.org/v1` | `CustomResourceDefinition` | 1: `Keyword`, a subclass of `skos:Concept` |
-| Classes | `Class` (`owl.chthonios.org/v1`) | 1 |
-| The scheme `KeywordScheme` | `ConceptScheme` (`skos.chthonios.org/v1`) | 1 |
-| Keywords | `Keyword` | 11 |
-| The ontology `bcp14` | `Ontology` (`owl.chthonios.org/v1`) | 1 |
-| Statements | `Statement` (`context.chthonios.org/v1`) | 94 |
+| Resources | Kind | Count | Query |
+|---|---|---|---|
+| Kinds in `bcp14.chthonios.org/v1` | `CustomResourceDefinition` | 1: `Keyword`, a subclass of `skos:Concept` | [list](../../kinds/CustomResourceDefinition?w=name%20like%20bcp14-chthonios-org-v1%25&offset=0&limit=25) |
+| Classes | `Class` (`owl.chthonios.org/v1`) | 1 | [list](../../namespaces/bcp14/Class?apiVersion=owl.chthonios.org/v1&offset=0&limit=25) |
+| The scheme `KeywordScheme` | `ConceptScheme` (`skos.chthonios.org/v1`) | 1 | [get](../../namespaces/bcp14/ConceptScheme/KeywordScheme?apiVersion=skos.chthonios.org/v1) |
+| Keywords | `Keyword` | 11 | [list](../../namespaces/bcp14/Keyword?apiVersion=bcp14.chthonios.org/v1&offset=0&limit=25) |
+| The ontology `bcp14` | `Ontology` (`owl.chthonios.org/v1`) | 1 | [get](../../namespaces/bcp14/Ontology/bcp14?apiVersion=owl.chthonios.org/v1) |
+| Statements | `Statement` (`context.chthonios.org/v1`) | 94 | [list](../../namespaces/bcp14/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) |
+
+Each query link lists with `apiVersion` (required: kind names repeat across vocabularies) and pages with `offset` and `limit`. Raise `offset` by `limit` for the next page.
 
 Each keyword's `skos:notation` is the phrase as written (`MUST NOT`), since names can't contain spaces. Its `dcterms:source` is a reference to `rfc:rfc2119`, or to `rfc:rfc8174` for `NOT RECOMMENDED`.
 

@@ -24,16 +24,18 @@ Use BIBO with [DCMI Terms](../dcterms/index.md) for documents: `dcterms:title`, 
 
 # What's deployed
 
-| | |
-|---|---|
-| **Kinds** (25, `bibo.chthonios.org/v1`) | `Document`, `Article`, `Report`, `Manual`, `Specification`, `Standard`, `Slideshow`, `Slide`, `Note`, `PersonalCommunicationDocument`, `Email`, `Letter`, `Webpage`, `Website`, `Book`, `BookSection`, `Chapter`, `DocumentPart`, `Excerpt`, `Quote`, `Patent`, `LegalDocument`, `Collection`, `Series`, `DocumentStatus` |
-| **Citation and identity** | `cites`, `citedBy`, `doi`, `uri`, `identifier`, `isbn`, `isbn13`, `issn`, `handle`, `shortTitle`, `shortDescription`, `abstract`, `status` |
-| **Locators** | `edition`, `volume`, `number`, `chapter`, `section`, `pages`, `pageStart`, `pageEnd`, `numPages`, `locator` |
-| **People and relationships** | `authorList` and `contributorList` (ordered, as `{'@list': [...]}`), `editor`, `translator`, `translationOf`, `issuer`, `recipient`, `reviewOf`, `annotates`, `reproducedIn` |
-| **Status values** | `status-draft`, `status-accepted`, `status-published`, `status-rejected`, `status-unpublished`, `status-forthcoming`, kind `DocumentStatus` |
-| **Other instances** | The ontology `bibo` (kind `owl` `Ontology`), and its creators `bdarcus` and `fgiasson` (kind `foaf` `Person`) |
+| | | Query |
+|---|---|---|
+| **Kinds** (25, `bibo.chthonios.org/v1`) | `Document`, `Article`, `Report`, `Manual`, `Specification`, `Standard`, `Slideshow`, `Slide`, `Note`, `PersonalCommunicationDocument`, `Email`, `Letter`, `Webpage`, `Website`, `Book`, `BookSection`, `Chapter`, `DocumentPart`, `Excerpt`, `Quote`, `Patent`, `LegalDocument`, `Collection`, `Series`, `DocumentStatus` | [list](../../kinds/CustomResourceDefinition?w=name%20like%20bibo-chthonios-org-v1%25&offset=0&limit=25) |
+| **Citation and identity** | `cites`, `citedBy`, `doi`, `uri`, `identifier`, `isbn`, `isbn13`, `issn`, `handle`, `shortTitle`, `shortDescription`, `abstract`, `status` | [DatatypeProperty](../../namespaces/bibo/DatatypeProperty?apiVersion=owl.chthonios.org/v1&offset=0&limit=25), [ObjectProperty](../../namespaces/bibo/ObjectProperty?apiVersion=owl.chthonios.org/v1&offset=0&limit=25) |
+| **Locators** | `edition`, `volume`, `number`, `chapter`, `section`, `pages`, `pageStart`, `pageEnd`, `numPages`, `locator` | [DatatypeProperty](../../namespaces/bibo/DatatypeProperty?apiVersion=owl.chthonios.org/v1&offset=0&limit=25) |
+| **People and relationships** | `authorList` and `contributorList` (ordered, as `{'@list': [...]}`), `editor`, `translator`, `translationOf`, `issuer`, `recipient`, `reviewOf`, `annotates`, `reproducedIn` | [ObjectProperty](../../namespaces/bibo/ObjectProperty?apiVersion=owl.chthonios.org/v1&offset=0&limit=25) |
+| **Status values** | `status-draft`, `status-accepted`, `status-published`, `status-rejected`, `status-unpublished`, `status-forthcoming`, kind `DocumentStatus` | [list](../../namespaces/bibo/DocumentStatus?apiVersion=bibo.chthonios.org/v1&offset=0&limit=25) |
+| **Other instances** | The ontology `bibo` (kind `owl` `Ontology`), and its creators `bdarcus` and `fgiasson` (kind `foaf` `Person`) | [ontology](../../namespaces/bibo/Ontology/bibo?apiVersion=owl.chthonios.org/v1), [people](../../namespaces/bibo/Person?apiVersion=foaf.chthonios.org/v1&offset=0&limit=25) |
 
-That's 25 classes (`owl` `Class`), 33 properties (20 `DatatypeProperty`, 13 `ObjectProperty`) and 432 statements.
+Each query link lists with `apiVersion` (required: kind names repeat across vocabularies) and pages with `offset` and `limit`. Raise `offset` by `limit` for the next page.
+
+That's 25 classes (`owl` `Class`, [list](../../namespaces/bibo/Class?apiVersion=owl.chthonios.org/v1&offset=0&limit=25)), 33 properties (20 `DatatypeProperty`, 13 `ObjectProperty`) and 432 statements ([list](../../namespaces/bibo/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25)).
 
 Notes:
 - **Status IRIs.** BIBO's status values live under `http://purl.org/ontology/bibo/status/`. A `/` can't be part of a name, so they're `bibo:status-draft` and so on.

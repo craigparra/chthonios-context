@@ -29,15 +29,17 @@ For a single timestamp on a resource, a typed literal is enough: `dcterms.issued
 
 # What's deployed
 
-| Resources | Kind | Count |
-|---|---|---|
-| Kinds in `time.chthonios.org/v1` | `CustomResourceDefinition` | 20, for example `TemporalEntity`, `Instant`, `Interval`, `ProperInterval`, `Duration`, `DurationDescription`, `DateTimeDescription`, `TemporalUnit`, `DayOfWeek`, `MonthOfYear`, `TimeZone`, `TRS` |
-| Classes | 20 `Class` (`owl.chthonios.org/v1`), 3 `Datatype` (`rdfs.chthonios.org/v1`: `generalDay`, `generalMonth`, `generalYear`) | 23 |
-| Properties | 31 `ObjectProperty`, 25 `DatatypeProperty`, 1 `TransitiveProperty`, 1 `FunctionalProperty` | 58 |
-| Days of the week | `DayOfWeek`: `Monday` ... `Sunday` | 7 |
-| Units | `TemporalUnit`: `unitSecond`, `unitMinute`, `unitHour`, `unitDay`, `unitWeek`, `unitMonth`, `unitYear` | 7 |
-| The ontology `time` | `Ontology` (`owl.chthonios.org/v1`) | 1 |
-| Statements | `Statement` (`context.chthonios.org/v1`) | 1,103 |
+| Resources | Kind | Count | Query |
+|---|---|---|---|
+| Kinds in `time.chthonios.org/v1` | `CustomResourceDefinition` | 20, for example `TemporalEntity`, `Instant`, `Interval`, `ProperInterval`, `Duration`, `DurationDescription`, `DateTimeDescription`, `TemporalUnit`, `DayOfWeek`, `MonthOfYear`, `TimeZone`, `TRS` | [list](../../kinds/CustomResourceDefinition?w=name%20like%20time-chthonios-org-v1%25&offset=0&limit=25) |
+| Classes | 20 `Class` (`owl.chthonios.org/v1`), 3 `Datatype` (`rdfs.chthonios.org/v1`: `generalDay`, `generalMonth`, `generalYear`) | 23 | [Class](../../namespaces/time/Class?apiVersion=owl.chthonios.org/v1&offset=0&limit=25), [Datatype](../../namespaces/time/Datatype?apiVersion=rdfs.chthonios.org/v1&offset=0&limit=25) |
+| Properties | 31 `ObjectProperty`, 25 `DatatypeProperty`, 1 `TransitiveProperty`, 1 `FunctionalProperty` | 58 | [ObjectProperty](../../namespaces/time/ObjectProperty?apiVersion=owl.chthonios.org/v1&offset=0&limit=25), [TransitiveProperty](../../namespaces/time/TransitiveProperty?apiVersion=owl.chthonios.org/v1&offset=0&limit=25), [DatatypeProperty](../../namespaces/time/DatatypeProperty?apiVersion=owl.chthonios.org/v1&offset=0&limit=25), [FunctionalProperty](../../namespaces/time/FunctionalProperty?apiVersion=owl.chthonios.org/v1&offset=0&limit=25) |
+| Days of the week | `DayOfWeek`: `Monday` ... `Sunday` | 7 | [list](../../namespaces/time/DayOfWeek?apiVersion=time.chthonios.org/v1&offset=0&limit=25) |
+| Units | `TemporalUnit`: `unitSecond`, `unitMinute`, `unitHour`, `unitDay`, `unitWeek`, `unitMonth`, `unitYear` | 7 | [list](../../namespaces/time/TemporalUnit?apiVersion=time.chthonios.org/v1&offset=0&limit=25) |
+| The ontology `time` | `Ontology` (`owl.chthonios.org/v1`) | 1 | [get](../../namespaces/time/Ontology/time?apiVersion=owl.chthonios.org/v1) |
+| Statements | `Statement` (`context.chthonios.org/v1`) | 1,103 | [list](../../namespaces/time/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) |
+
+Each query link lists with `apiVersion` (required: kind names repeat across vocabularies) and pages with `offset` and `limit`. Raise `offset` by `limit` for the next page.
 
 Labels are in a dozen languages.
 

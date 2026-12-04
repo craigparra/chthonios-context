@@ -46,6 +46,18 @@ Use SKOS when the items are terms people classify things by. Use a class and a k
 | `skos` | `skos.chthonios.org/v1` | `Concept`, `ConceptScheme`, `Collection`, `OrderedCollection` | 4 classes, 28 properties, the ontology `core` | 246 |
 | [`skosxl`](../skosxl/index.md) | `skosxl.chthonios.org/v1` | `Label` | 1 class, 5 properties, the ontology `skos-xl` | 57 |
 
+The `skos` namespace itself holds:
+
+| Resources | Kind | Count | Query |
+|---|---|---|---|
+| Kinds in `skos.chthonios.org/v1` | `CustomResourceDefinition` | 4 | [list](../../kinds/CustomResourceDefinition?w=name%20like%20skos-chthonios-org-v1%25&offset=0&limit=25) |
+| Classes | `Class` (`owl.chthonios.org/v1`) | 4 | [list](../../namespaces/skos/Class?apiVersion=owl.chthonios.org/v1&offset=0&limit=25) |
+| Properties | 11 `ObjectProperty`, 10 `AnnotationProperty`, 4 `SymmetricProperty`, 2 `TransitiveProperty`, 1 `DatatypeProperty` | 28 | [ObjectProperty](../../namespaces/skos/ObjectProperty?apiVersion=owl.chthonios.org/v1&offset=0&limit=25), [AnnotationProperty](../../namespaces/skos/AnnotationProperty?apiVersion=owl.chthonios.org/v1&offset=0&limit=25), [SymmetricProperty](../../namespaces/skos/SymmetricProperty?apiVersion=owl.chthonios.org/v1&offset=0&limit=25), [TransitiveProperty](../../namespaces/skos/TransitiveProperty?apiVersion=owl.chthonios.org/v1&offset=0&limit=25), [DatatypeProperty](../../namespaces/skos/DatatypeProperty?apiVersion=owl.chthonios.org/v1&offset=0&limit=25) |
+| The ontology `core` | `Ontology` (`owl.chthonios.org/v1`) | 1 | [get](../../namespaces/skos/Ontology/core?apiVersion=owl.chthonios.org/v1) |
+| Statements | `Statement` (`context.chthonios.org/v1`) | 246 | [list](../../namespaces/skos/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) |
+
+Each query link lists with `apiVersion` (required: kind names repeat across vocabularies) and pages with `offset` and `limit`. Raise `offset` by `limit` for the next page.
+
 The classes are kind `Class` in `owl.chthonios.org/v1`. The SKOS properties are 11 `ObjectProperty`, 10 `AnnotationProperty` (the label and note properties), 4 `SymmetricProperty` (`related`, `exactMatch`, `closeMatch`, `relatedMatch`), 2 `TransitiveProperty` (`broaderTransitive`, `narrowerTransitive`) and 1 `DatatypeProperty` (`notation`).
 
 What the schemas check:

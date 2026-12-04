@@ -35,13 +35,15 @@ In your own data, OWL properties such as `owl.sameAs`, `owl.equivalentClass` and
 
 # What's deployed
 
-| Resources | Kind | Count |
-|---|---|---|
-| Kinds in `owl.chthonios.org/v1` | `CustomResourceDefinition` | 26 |
-| Classes | `Class` (`rdfs.chthonios.org/v1`) for 24, `Class` (`owl.chthonios.org/v1`) for `Thing` and `Nothing` | 26 |
-| Properties | 40 `Property` (`rdf`), 5 `AnnotationProperty`, 2 each of `ObjectProperty`, `DatatypeProperty` and `OntologyProperty` (`owl`) | 51 |
-| The ontology `owl` | `Ontology` | 1 |
-| Statements | `Statement` (`context.chthonios.org/v1`) | 450 |
+| Resources | Kind | Count | Query |
+|---|---|---|---|
+| Kinds in `owl.chthonios.org/v1` | `CustomResourceDefinition` | 26 | [list](../../kinds/CustomResourceDefinition?w=name%20like%20owl-chthonios-org-v1%25&offset=0&limit=25) |
+| Classes | `Class` (`rdfs.chthonios.org/v1`) for 24, `Class` (`owl.chthonios.org/v1`) for `Thing` and `Nothing` | 26 | [rdfs Class](../../namespaces/owl/Class?apiVersion=rdfs.chthonios.org/v1&offset=0&limit=25), [owl Class](../../namespaces/owl/Class?apiVersion=owl.chthonios.org/v1&offset=0&limit=25) |
+| Properties | 40 `Property` (`rdf`), 5 `AnnotationProperty`, 2 each of `ObjectProperty`, `DatatypeProperty` and `OntologyProperty` (`owl`) | 51 | [Property](../../namespaces/owl/Property?apiVersion=rdf.chthonios.org/v1&offset=0&limit=25), [AnnotationProperty](../../namespaces/owl/AnnotationProperty?apiVersion=owl.chthonios.org/v1&offset=0&limit=25), [DatatypeProperty](../../namespaces/owl/DatatypeProperty?apiVersion=owl.chthonios.org/v1&offset=0&limit=25), [ObjectProperty](../../namespaces/owl/ObjectProperty?apiVersion=owl.chthonios.org/v1&offset=0&limit=25), [OntologyProperty](../../namespaces/owl/OntologyProperty?apiVersion=owl.chthonios.org/v1&offset=0&limit=25) |
+| The ontology `owl` | `Ontology` | 1 | [get](../../namespaces/owl/Ontology/owl?apiVersion=owl.chthonios.org/v1) |
+| Statements | `Statement` (`context.chthonios.org/v1`) | 450 | [list](../../namespaces/owl/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) |
+
+Each query link lists with `apiVersion` (required: kind names repeat across vocabularies) and pages with `offset` and `limit`. Raise `offset` by `limit` for the next page.
 
 The kinds are `AllDifferent`, `AllDisjointClasses`, `AllDisjointProperties`, `Annotation`, `AnnotationProperty`, `AsymmetricProperty`, `Axiom`, `Class`, `DataRange`, `DatatypeProperty`, `DeprecatedClass`, `DeprecatedProperty`, `FunctionalProperty`, `InverseFunctionalProperty`, `IrreflexiveProperty`, `NamedIndividual`, `NegativePropertyAssertion`, `Nothing`, `ObjectProperty`, `Ontology`, `OntologyProperty`, `ReflexiveProperty`, `Restriction`, `SymmetricProperty`, `TransitiveProperty` and `Thing`.
 

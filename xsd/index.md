@@ -42,12 +42,14 @@ A property whose `rdfs:range` is an `xsd:` datatype takes a literal. [OWL](../ow
 
 A datatype names a set of literal values, and literals have no names, so a datatype can't be a kind: there would be nothing to store as an instance. Each datatype is a resource instead, so it can be described, referenced and listed.
 
-| Resources | Kind | Count |
-|---|---|---|
-| Kinds | none | 0 |
-| Datatypes | `Datatype` (`rdfs.chthonios.org/v1`) | 39 |
-| The ontology `XMLSchema` | `Ontology` (`owl.chthonios.org/v1`) | 1 |
-| Statements | `Statement` (`context.chthonios.org/v1`) | 182 |
+| Resources | Kind | Count | Query |
+|---|---|---|---|
+| Kinds | none | 0 | none |
+| Datatypes | `Datatype` (`rdfs.chthonios.org/v1`) | 39 | [list](../../namespaces/xsd/Datatype?apiVersion=rdfs.chthonios.org/v1&offset=0&limit=25) |
+| The ontology `XMLSchema` | `Ontology` (`owl.chthonios.org/v1`) | 1 | [get](../../namespaces/xsd/Ontology/XMLSchema?apiVersion=owl.chthonios.org/v1) |
+| Statements | `Statement` (`context.chthonios.org/v1`) | 182 | [list](../../namespaces/xsd/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) |
+
+Each query link lists with `apiVersion` (required: kind names repeat across vocabularies) and pages with `offset` and `limit`. Raise `offset` by `limit` for the next page.
 
 A literal names its datatype as a CURIE (`datatype: xsd:date`), which resolves to the `Datatype` resource `xsd/date`.
 

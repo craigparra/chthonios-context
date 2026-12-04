@@ -1,0 +1,15 @@
+meta {
+  name: schema index.md upload
+  type: http
+  seq: 159
+}
+
+post {
+  url: {{iac-base-url}}/documents/schema
+  body: multipartForm
+  auth: none
+}
+
+body:multipart-form {
+  document: @file(../schema/index.md) @contentType(text/markdown)
+}

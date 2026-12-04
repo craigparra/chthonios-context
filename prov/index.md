@@ -40,13 +40,15 @@ PROV is how the context base records where something came from, how it was made 
 
 # What's deployed
 
-| Resources | Kind | Count |
-|---|---|---|
-| Kinds in `prov.chthonios.org/v1` | `CustomResourceDefinition` | 50, for example `Entity`, `Activity`, `Agent`, `Person`, `Organization`, `SoftwareAgent`, `Plan`, `Collection`, `Bundle`, `Usage`, `Generation`, `Association`, `Dictionary` |
-| Classes | `Class` (`owl.chthonios.org/v1`) | 50 |
-| Properties | 94 `ObjectProperty`, 17 `AnnotationProperty`, 9 `DatatypeProperty` | 120 |
-| Ontologies | `Ontology` (`owl.chthonios.org/v1`): `prov`, `prov-o`, `prov-o-inverses`, `prov-aq`, `prov-dc`, `prov-dictionary`, `prov-links` | 7 |
-| Statements | `Statement` (`context.chthonios.org/v1`), 12 of them about other statements | 1,493 |
+| Resources | Kind | Count | Query |
+|---|---|---|---|
+| Kinds in `prov.chthonios.org/v1` | `CustomResourceDefinition` | 50, for example `Entity`, `Activity`, `Agent`, `Person`, `Organization`, `SoftwareAgent`, `Plan`, `Collection`, `Bundle`, `Usage`, `Generation`, `Association`, `Dictionary` | [list](../../kinds/CustomResourceDefinition?w=name%20like%20prov-chthonios-org-v1%25&offset=0&limit=25) |
+| Classes | `Class` (`owl.chthonios.org/v1`) | 50 | [list](../../namespaces/prov/Class?apiVersion=owl.chthonios.org/v1&offset=0&limit=25) |
+| Properties | 94 `ObjectProperty`, 17 `AnnotationProperty`, 9 `DatatypeProperty` | 120 | [ObjectProperty](../../namespaces/prov/ObjectProperty?apiVersion=owl.chthonios.org/v1&offset=0&limit=25), [AnnotationProperty](../../namespaces/prov/AnnotationProperty?apiVersion=owl.chthonios.org/v1&offset=0&limit=25), [DatatypeProperty](../../namespaces/prov/DatatypeProperty?apiVersion=owl.chthonios.org/v1&offset=0&limit=25) |
+| Ontologies | `Ontology` (`owl.chthonios.org/v1`): `prov`, `prov-o`, `prov-o-inverses`, `prov-aq`, `prov-dc`, `prov-dictionary`, `prov-links` | 7 | [list](../../namespaces/prov/Ontology?apiVersion=owl.chthonios.org/v1&offset=0&limit=25) |
+| Statements | `Statement` (`context.chthonios.org/v1`), 12 of them about other statements | 1,493 | [list](../../namespaces/prov/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) |
+
+Each query link lists with `apiVersion` (required: kind names repeat across vocabularies) and pages with `offset` and `limit`. Raise `offset` by `limit` for the next page.
 
 Notes:
 - **Inverse properties** (`generated`, `hadDelegate`, `generalizationOf`, ...) declare only `owl:inverseOf`. Their domain makes them `ObjectProperty`.

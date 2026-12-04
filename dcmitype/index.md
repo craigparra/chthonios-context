@@ -27,12 +27,14 @@ Use a DCMI type when a coarse classification is enough: a piece of text, an imag
 
 # What's deployed
 
-| Resources | Kind | Count |
-|---|---|---|
-| Kinds in `dcmitype.chthonios.org/v1` | `CustomResourceDefinition` | 12, one per type |
-| Classes | `Class` (`rdfs.chthonios.org/v1`) | 12 |
-| The ontology `dcmitype` | `Resource` (`rdfs.chthonios.org/v1`) | 1 |
-| Statements | `Statement` (`context.chthonios.org/v1`) | 89 |
+| Resources | Kind | Count | Query |
+|---|---|---|---|
+| Kinds in `dcmitype.chthonios.org/v1` | `CustomResourceDefinition` | 12, one per type | [list](../../kinds/CustomResourceDefinition?w=name%20like%20dcmitype-chthonios-org-v1%25&offset=0&limit=25) |
+| Classes | `Class` (`rdfs.chthonios.org/v1`) | 12 | [list](../../namespaces/dcmitype/Class?apiVersion=rdfs.chthonios.org/v1&offset=0&limit=25) |
+| The ontology `dcmitype` | `Resource` (`rdfs.chthonios.org/v1`) | 1 | [get](../../namespaces/dcmitype/Resource/dcmitype?apiVersion=rdfs.chthonios.org/v1) |
+| Statements | `Statement` (`context.chthonios.org/v1`) | 89 | [list](../../namespaces/dcmitype/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) |
+
+Each query link lists with `apiVersion` (required: kind names repeat across vocabularies) and pages with `offset` and `limit`. Raise `offset` by `limit` for the next page.
 
 Only `Collection` adds properties of its own: `dcterms:accrualMethod`, `accrualPeriodicity` and `accrualPolicy`. The other kinds take the properties every resource has.
 

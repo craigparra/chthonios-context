@@ -34,13 +34,15 @@ DCAT is for describing data: what datasets exist, who publishes them, where to d
 
 # What's deployed
 
-| Resources | Kind | Count |
-|---|---|---|
-| Kinds in `dcat.chthonios.org/v1` | `CustomResourceDefinition` | 9: `Resource`, `Catalog`, `CatalogRecord`, `Dataset`, `DatasetSeries`, `Distribution`, `DataService`, `Relationship`, `Role` |
-| Classes | `Class` (`owl.chthonios.org/v1`) | 9 |
-| Properties | 34 `ObjectProperty`, 9 `DatatypeProperty` | 43 |
-| The ontology `dcat` | `Ontology` (`owl.chthonios.org/v1`) | 1 |
-| Statements | `Statement` (`context.chthonios.org/v1`), including some about `foaf:homepage` and `foaf:primaryTopic` | 1,627 |
+| Resources | Kind | Count | Query |
+|---|---|---|---|
+| Kinds in `dcat.chthonios.org/v1` | `CustomResourceDefinition` | 9: `Resource`, `Catalog`, `CatalogRecord`, `Dataset`, `DatasetSeries`, `Distribution`, `DataService`, `Relationship`, `Role` | [list](../../kinds/CustomResourceDefinition?w=name%20like%20dcat-chthonios-org-v1%25&offset=0&limit=25) |
+| Classes | `Class` (`owl.chthonios.org/v1`) | 9 | [list](../../namespaces/dcat/Class?apiVersion=owl.chthonios.org/v1&offset=0&limit=25) |
+| Properties | 34 `ObjectProperty`, 9 `DatatypeProperty` | 43 | [ObjectProperty](../../namespaces/dcat/ObjectProperty?apiVersion=owl.chthonios.org/v1&offset=0&limit=25), [DatatypeProperty](../../namespaces/dcat/DatatypeProperty?apiVersion=owl.chthonios.org/v1&offset=0&limit=25) |
+| The ontology `dcat` | `Ontology` (`owl.chthonios.org/v1`) | 1 | [get](../../namespaces/dcat/Ontology/dcat?apiVersion=owl.chthonios.org/v1) |
+| Statements | `Statement` (`context.chthonios.org/v1`), including some about `foaf:homepage` and `foaf:primaryTopic` | 1,627 | [list](../../namespaces/dcat/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) |
+
+Each query link lists with `apiVersion` (required: kind names repeat across vocabularies) and pages with `offset` and `limit`. Raise `offset` by `limit` for the next page.
 
 Labels and definitions are in several languages.
 

@@ -27,14 +27,16 @@ vCard is for contact details. Use it for a site's or a person's postal address, 
 
 # What's deployed
 
-| Resources | Kind | Count |
-|---|---|---|
-| Kinds in `vcard.chthonios.org/v1` | `CustomResourceDefinition` | 62, one per class, including every type class |
-| Classes | `Class` (`owl.chthonios.org/v1`) | 62 |
-| Properties | 51 `ObjectProperty`, 33 `DatatypeProperty` | 84 |
-| The ontology `ns` | `Ontology` (`owl.chthonios.org/v1`) | 1 |
-| Untyped terms | `Resource` (`rdfs.chthonios.org/v1`): `AddressBook`, `WebID`, `groupIndex`, `inAddressBook`, `includesGroup`, `nameEmailIndex` | 6 |
-| Statements | `Statement` (`context.chthonios.org/v1`) | 707 |
+| Resources | Kind | Count | Query |
+|---|---|---|---|
+| Kinds in `vcard.chthonios.org/v1` | `CustomResourceDefinition` | 62, one per class, including every type class | [list](../../kinds/CustomResourceDefinition?w=name%20like%20vcard-chthonios-org-v1%25&offset=0&limit=25) |
+| Classes | `Class` (`owl.chthonios.org/v1`) | 62 | [list](../../namespaces/vcard/Class?apiVersion=owl.chthonios.org/v1&offset=0&limit=25) |
+| Properties | 51 `ObjectProperty`, 33 `DatatypeProperty` | 84 | [DatatypeProperty](../../namespaces/vcard/DatatypeProperty?apiVersion=owl.chthonios.org/v1&offset=0&limit=25), [ObjectProperty](../../namespaces/vcard/ObjectProperty?apiVersion=owl.chthonios.org/v1&offset=0&limit=25) |
+| The ontology `ns` | `Ontology` (`owl.chthonios.org/v1`) | 1 | [get](../../namespaces/vcard/Ontology/ns?apiVersion=owl.chthonios.org/v1) |
+| Untyped terms | `Resource` (`rdfs.chthonios.org/v1`): `AddressBook`, `WebID`, `groupIndex`, `inAddressBook`, `includesGroup`, `nameEmailIndex` | 6 | [list](../../namespaces/vcard/Resource?apiVersion=rdfs.chthonios.org/v1&offset=0&limit=25) |
+| Statements | `Statement` (`context.chthonios.org/v1`) | 707 | [list](../../namespaces/vcard/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) |
+
+Each query link lists with `apiVersion` (required: kind names repeat across vocabularies) and pages with `offset` and `limit`. Raise `offset` by `limit` for the next page.
 
 Notes:
 - **Renamed properties.** vCard has classes `Agent`, `Email`, `Label` and `Tel`, and properties `agent`, `email`, `label` and `tel`. So the properties are the resources `agent-2`, `email-2`, `label-2` and `tel-2`. In a `spec`, the keys are unchanged.
