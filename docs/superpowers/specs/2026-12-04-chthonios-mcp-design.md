@@ -101,7 +101,7 @@ Lookup order: `--config <file>`, then `$CHTHONIOS_MCP_CONFIG`, then `~/.config/c
 
 ### The term cache
 
-Built from the server, one file per server: `<cacheDir>/<host>_<port><path-slug>/catalogue.json`, with `builtAt`, `baseUrl` and `serverCounts`.
+Built from the server, one file per server and reference-namespace set: `<cacheDir>/<host>_<port><path-slug>_<8-hex hash of the sorted referenceNamespaces>/catalogue.json`, with `builtAt`, `baseUrl`, `serverCounts` and `missingNamespaces` (reference namespaces the server doesn't have, skipped).
 
 **Build.** For each reference namespace, list its Statements (`/namespaces/<ns>/Statement?apiVersion=context.chthonios.org/v1`, paged). The whole reference set is about 9,100 Statements. Each Statement's subject is the term's exact reference. The cache gathers, per subject:
 - `ref` `{namespace, apiVersion, kind, name}` and `curie` (from the `rdf.chthonios.org/curie` annotation if renamed, else `ns:name`),
