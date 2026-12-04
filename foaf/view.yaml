@@ -1,0 +1,199 @@
+# The view's own resource and Statements. Apply them, and upload the page to
+# /iac/documents/foaf/index.html, so the view is part of the graph it shows.
+---
+apiVersion: bibo.chthonios.org/v1
+kind: Document
+metadata:
+  name: index-html
+  namespace: foaf
+spec:
+  dcterms:
+    title: The foaf namespace (Friend of a Friend)
+    created:
+      value: '2026-12-04T03:34:04Z'
+      datatype: xsd:dateTime
+    format: text/html
+  bibo:
+    uri:
+      value: /iac/documents/foaf/index.html
+      datatype: xsd:anyURI
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: index-html-a-dcmitype-InteractiveResource
+  namespace: foaf
+spec:
+  subject:
+    namespace: foaf
+    apiVersion: bibo.chthonios.org/v1
+    kind: Document
+    name: index-html
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: dcmitype
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: InteractiveResource
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: index-html-dcterms-title
+  namespace: foaf
+spec:
+  subject:
+    namespace: foaf
+    apiVersion: bibo.chthonios.org/v1
+    kind: Document
+    name: index-html
+  predicate:
+    namespace: dcterms
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: title
+  object:
+    value: The foaf namespace (Friend of a Friend)
+    language: en
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: index-html-dcterms-created
+  namespace: foaf
+spec:
+  subject:
+    namespace: foaf
+    apiVersion: bibo.chthonios.org/v1
+    kind: Document
+    name: index-html
+  predicate:
+    namespace: dcterms
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: created
+  object:
+    value: '2026-12-04T03:34:04Z'
+    datatype: xsd:dateTime
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: index-html-dcterms-format
+  namespace: foaf
+spec:
+  subject:
+    namespace: foaf
+    apiVersion: bibo.chthonios.org/v1
+    kind: Document
+    name: index-html
+  predicate:
+    namespace: dcterms
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: format
+  object: text/html
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: index-html-dcterms-extent
+  namespace: foaf
+spec:
+  subject:
+    namespace: foaf
+    apiVersion: bibo.chthonios.org/v1
+    kind: Document
+    name: index-html
+  predicate:
+    namespace: dcterms
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: extent
+  object: 626 statements, 94 resources
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: index-html-bibo-uri
+  namespace: foaf
+spec:
+  subject:
+    namespace: foaf
+    apiVersion: bibo.chthonios.org/v1
+    kind: Document
+    name: index-html
+  predicate:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: uri
+  object:
+    value: /iac/documents/foaf/index.html
+    datatype: xsd:anyURI
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: index-html-dcterms-description
+  namespace: foaf
+spec:
+  subject:
+    namespace: foaf
+    apiVersion: bibo.chthonios.org/v1
+    kind: Document
+    name: index-html
+  predicate:
+    namespace: dcterms
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: description
+  object:
+    value: FOAF in chthonios - people, agents, groups, documents, images and online accounts - the kinds and properties deployed in the foaf namespace, and how FOAF serves as the base agent vocabulary for ORG, PROV, DCAT and BIBO.
+    language: en
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: index-html-dcterms-source
+  namespace: foaf
+spec:
+  subject:
+    namespace: foaf
+    apiVersion: bibo.chthonios.org/v1
+    kind: Document
+    name: index-html
+  predicate:
+    namespace: dcterms
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: source
+  object:
+    value: /iac/namespaces/foaf/Statement?apiVersion=context.chthonios.org/v1
+    datatype: xsd:anyURI
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: index-html-dcterms-subject
+  namespace: foaf
+spec:
+  subject:
+    namespace: foaf
+    apiVersion: bibo.chthonios.org/v1
+    kind: Document
+    name: index-html
+  predicate:
+    namespace: dcterms
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subject
+  object:
+    namespace: foaf
+    apiVersion: owl.chthonios.org/v1
+    kind: Ontology
+    name: foaf-0_1

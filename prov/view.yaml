@@ -1,0 +1,331 @@
+# The view's own resource and Statements. Apply them, and upload the page to
+# /iac/documents/prov/index.html, so the view is part of the graph it shows.
+---
+apiVersion: bibo.chthonios.org/v1
+kind: Document
+metadata:
+  name: index-html
+  namespace: prov
+spec:
+  dcterms:
+    title: The prov namespace (PROV-O)
+    created:
+      value: '2026-12-04T03:34:10Z'
+      datatype: xsd:dateTime
+    format: text/html
+  bibo:
+    uri:
+      value: /iac/documents/prov/index.html
+      datatype: xsd:anyURI
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: index-html-a-dcmitype-InteractiveResource
+  namespace: prov
+spec:
+  subject:
+    namespace: prov
+    apiVersion: bibo.chthonios.org/v1
+    kind: Document
+    name: index-html
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: dcmitype
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: InteractiveResource
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: index-html-dcterms-title
+  namespace: prov
+spec:
+  subject:
+    namespace: prov
+    apiVersion: bibo.chthonios.org/v1
+    kind: Document
+    name: index-html
+  predicate:
+    namespace: dcterms
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: title
+  object:
+    value: The prov namespace (PROV-O)
+    language: en
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: index-html-dcterms-created
+  namespace: prov
+spec:
+  subject:
+    namespace: prov
+    apiVersion: bibo.chthonios.org/v1
+    kind: Document
+    name: index-html
+  predicate:
+    namespace: dcterms
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: created
+  object:
+    value: '2026-12-04T03:34:10Z'
+    datatype: xsd:dateTime
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: index-html-dcterms-format
+  namespace: prov
+spec:
+  subject:
+    namespace: prov
+    apiVersion: bibo.chthonios.org/v1
+    kind: Document
+    name: index-html
+  predicate:
+    namespace: dcterms
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: format
+  object: text/html
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: index-html-dcterms-extent
+  namespace: prov
+spec:
+  subject:
+    namespace: prov
+    apiVersion: bibo.chthonios.org/v1
+    kind: Document
+    name: index-html
+  predicate:
+    namespace: dcterms
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: extent
+  object: 1493 statements, 201 resources
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: index-html-bibo-uri
+  namespace: prov
+spec:
+  subject:
+    namespace: prov
+    apiVersion: bibo.chthonios.org/v1
+    kind: Document
+    name: index-html
+  predicate:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: uri
+  object:
+    value: /iac/documents/prov/index.html
+    datatype: xsd:anyURI
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: index-html-dcterms-description
+  namespace: prov
+spec:
+  subject:
+    namespace: prov
+    apiVersion: bibo.chthonios.org/v1
+    kind: Document
+    name: index-html
+  predicate:
+    namespace: dcterms
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: description
+  object:
+    value: The W3C PROV Ontology in chthonios - entities, activities, agents and their qualified relationships - the kinds and properties deployed in the prov namespace, and how provenance attaches to resources and to Statements.
+    language: en
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: index-html-dcterms-source
+  namespace: prov
+spec:
+  subject:
+    namespace: prov
+    apiVersion: bibo.chthonios.org/v1
+    kind: Document
+    name: index-html
+  predicate:
+    namespace: dcterms
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: source
+  object:
+    value: /iac/namespaces/prov/Statement?apiVersion=context.chthonios.org/v1
+    datatype: xsd:anyURI
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: index-html-dcterms-subject
+  namespace: prov
+spec:
+  subject:
+    namespace: prov
+    apiVersion: bibo.chthonios.org/v1
+    kind: Document
+    name: index-html
+  predicate:
+    namespace: dcterms
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subject
+  object:
+    namespace: prov
+    apiVersion: owl.chthonios.org/v1
+    kind: Ontology
+    name: prov
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: index-html-dcterms-subject-2
+  namespace: prov
+spec:
+  subject:
+    namespace: prov
+    apiVersion: bibo.chthonios.org/v1
+    kind: Document
+    name: index-html
+  predicate:
+    namespace: dcterms
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subject
+  object:
+    namespace: prov
+    apiVersion: owl.chthonios.org/v1
+    kind: Ontology
+    name: prov-aq
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: index-html-dcterms-subject-3
+  namespace: prov
+spec:
+  subject:
+    namespace: prov
+    apiVersion: bibo.chthonios.org/v1
+    kind: Document
+    name: index-html
+  predicate:
+    namespace: dcterms
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subject
+  object:
+    namespace: prov
+    apiVersion: owl.chthonios.org/v1
+    kind: Ontology
+    name: prov-dc
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: index-html-dcterms-subject-4
+  namespace: prov
+spec:
+  subject:
+    namespace: prov
+    apiVersion: bibo.chthonios.org/v1
+    kind: Document
+    name: index-html
+  predicate:
+    namespace: dcterms
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subject
+  object:
+    namespace: prov
+    apiVersion: owl.chthonios.org/v1
+    kind: Ontology
+    name: prov-dictionary
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: index-html-dcterms-subject-5
+  namespace: prov
+spec:
+  subject:
+    namespace: prov
+    apiVersion: bibo.chthonios.org/v1
+    kind: Document
+    name: index-html
+  predicate:
+    namespace: dcterms
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subject
+  object:
+    namespace: prov
+    apiVersion: owl.chthonios.org/v1
+    kind: Ontology
+    name: prov-links
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: index-html-dcterms-subject-6
+  namespace: prov
+spec:
+  subject:
+    namespace: prov
+    apiVersion: bibo.chthonios.org/v1
+    kind: Document
+    name: index-html
+  predicate:
+    namespace: dcterms
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subject
+  object:
+    namespace: prov
+    apiVersion: owl.chthonios.org/v1
+    kind: Ontology
+    name: prov-o
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: index-html-dcterms-subject-7
+  namespace: prov
+spec:
+  subject:
+    namespace: prov
+    apiVersion: bibo.chthonios.org/v1
+    kind: Document
+    name: index-html
+  predicate:
+    namespace: dcterms
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subject
+  object:
+    namespace: prov
+    apiVersion: owl.chthonios.org/v1
+    kind: Ontology
+    name: prov-o-inverses

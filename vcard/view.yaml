@@ -1,0 +1,199 @@
+# The view's own resource and Statements. Apply them, and upload the page to
+# /iac/documents/vcard/index.html, so the view is part of the graph it shows.
+---
+apiVersion: bibo.chthonios.org/v1
+kind: Document
+metadata:
+  name: index-html
+  namespace: vcard
+spec:
+  dcterms:
+    title: The vcard namespace (vCard ontology)
+    created:
+      value: '2026-12-04T03:34:24Z'
+      datatype: xsd:dateTime
+    format: text/html
+  bibo:
+    uri:
+      value: /iac/documents/vcard/index.html
+      datatype: xsd:anyURI
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: index-html-a-dcmitype-InteractiveResource
+  namespace: vcard
+spec:
+  subject:
+    namespace: vcard
+    apiVersion: bibo.chthonios.org/v1
+    kind: Document
+    name: index-html
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: dcmitype
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: InteractiveResource
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: index-html-dcterms-title
+  namespace: vcard
+spec:
+  subject:
+    namespace: vcard
+    apiVersion: bibo.chthonios.org/v1
+    kind: Document
+    name: index-html
+  predicate:
+    namespace: dcterms
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: title
+  object:
+    value: The vcard namespace (vCard ontology)
+    language: en
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: index-html-dcterms-created
+  namespace: vcard
+spec:
+  subject:
+    namespace: vcard
+    apiVersion: bibo.chthonios.org/v1
+    kind: Document
+    name: index-html
+  predicate:
+    namespace: dcterms
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: created
+  object:
+    value: '2026-12-04T03:34:24Z'
+    datatype: xsd:dateTime
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: index-html-dcterms-format
+  namespace: vcard
+spec:
+  subject:
+    namespace: vcard
+    apiVersion: bibo.chthonios.org/v1
+    kind: Document
+    name: index-html
+  predicate:
+    namespace: dcterms
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: format
+  object: text/html
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: index-html-dcterms-extent
+  namespace: vcard
+spec:
+  subject:
+    namespace: vcard
+    apiVersion: bibo.chthonios.org/v1
+    kind: Document
+    name: index-html
+  predicate:
+    namespace: dcterms
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: extent
+  object: 707 statements, 159 resources
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: index-html-bibo-uri
+  namespace: vcard
+spec:
+  subject:
+    namespace: vcard
+    apiVersion: bibo.chthonios.org/v1
+    kind: Document
+    name: index-html
+  predicate:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: uri
+  object:
+    value: /iac/documents/vcard/index.html
+    datatype: xsd:anyURI
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: index-html-dcterms-description
+  namespace: vcard
+spec:
+  subject:
+    namespace: vcard
+    apiVersion: bibo.chthonios.org/v1
+    kind: Document
+    name: index-html
+  predicate:
+    namespace: dcterms
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: description
+  object:
+    value: The W3C vCard ontology in chthonios - individuals, organisations, groups and locations with their addresses, telephones and email - the kinds deployed in the vcard namespace, and the mailto and tel IRIs it accepts.
+    language: en
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: index-html-dcterms-source
+  namespace: vcard
+spec:
+  subject:
+    namespace: vcard
+    apiVersion: bibo.chthonios.org/v1
+    kind: Document
+    name: index-html
+  predicate:
+    namespace: dcterms
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: source
+  object:
+    value: /iac/namespaces/vcard/Statement?apiVersion=context.chthonios.org/v1
+    datatype: xsd:anyURI
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: index-html-dcterms-subject
+  namespace: vcard
+spec:
+  subject:
+    namespace: vcard
+    apiVersion: bibo.chthonios.org/v1
+    kind: Document
+    name: index-html
+  predicate:
+    namespace: dcterms
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subject
+  object:
+    namespace: vcard
+    apiVersion: owl.chthonios.org/v1
+    kind: Ontology
+    name: ns

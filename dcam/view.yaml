@@ -1,0 +1,177 @@
+# The view's own resource and Statements. Apply them, and upload the page to
+# /iac/documents/dcam/index.html, so the view is part of the graph it shows.
+---
+apiVersion: bibo.chthonios.org/v1
+kind: Document
+metadata:
+  name: index-html
+  namespace: dcam
+spec:
+  dcterms:
+    title: The dcam namespace (DCMI abstract model terms)
+    created:
+      value: '2026-12-04T03:33:57Z'
+      datatype: xsd:dateTime
+    format: text/html
+  bibo:
+    uri:
+      value: /iac/documents/dcam/index.html
+      datatype: xsd:anyURI
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: index-html-a-dcmitype-InteractiveResource
+  namespace: dcam
+spec:
+  subject:
+    namespace: dcam
+    apiVersion: bibo.chthonios.org/v1
+    kind: Document
+    name: index-html
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: dcmitype
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: InteractiveResource
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: index-html-dcterms-title
+  namespace: dcam
+spec:
+  subject:
+    namespace: dcam
+    apiVersion: bibo.chthonios.org/v1
+    kind: Document
+    name: index-html
+  predicate:
+    namespace: dcterms
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: title
+  object:
+    value: The dcam namespace (DCMI abstract model terms)
+    language: en
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: index-html-dcterms-created
+  namespace: dcam
+spec:
+  subject:
+    namespace: dcam
+    apiVersion: bibo.chthonios.org/v1
+    kind: Document
+    name: index-html
+  predicate:
+    namespace: dcterms
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: created
+  object:
+    value: '2026-12-04T03:33:57Z'
+    datatype: xsd:dateTime
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: index-html-dcterms-format
+  namespace: dcam
+spec:
+  subject:
+    namespace: dcam
+    apiVersion: bibo.chthonios.org/v1
+    kind: Document
+    name: index-html
+  predicate:
+    namespace: dcterms
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: format
+  object: text/html
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: index-html-dcterms-extent
+  namespace: dcam
+spec:
+  subject:
+    namespace: dcam
+    apiVersion: bibo.chthonios.org/v1
+    kind: Document
+    name: index-html
+  predicate:
+    namespace: dcterms
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: extent
+  object: 26 statements, 7 resources
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: index-html-bibo-uri
+  namespace: dcam
+spec:
+  subject:
+    namespace: dcam
+    apiVersion: bibo.chthonios.org/v1
+    kind: Document
+    name: index-html
+  predicate:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: uri
+  object:
+    value: /iac/documents/dcam/index.html
+    datatype: xsd:anyURI
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: index-html-dcterms-description
+  namespace: dcam
+spec:
+  subject:
+    namespace: dcam
+    apiVersion: bibo.chthonios.org/v1
+    kind: Document
+    name: index-html
+  predicate:
+    namespace: dcterms
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: description
+  object:
+    value: The DCMI terms for vocabulary description in chthonios - VocabularyEncodingScheme, memberOf, domainIncludes and rangeIncludes - held in the dcam namespace.
+    language: en
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: index-html-dcterms-source
+  namespace: dcam
+spec:
+  subject:
+    namespace: dcam
+    apiVersion: bibo.chthonios.org/v1
+    kind: Document
+    name: index-html
+  predicate:
+    namespace: dcterms
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: source
+  object:
+    value: /iac/namespaces/dcam/Statement?apiVersion=context.chthonios.org/v1
+    datatype: xsd:anyURI

@@ -1,0 +1,199 @@
+# The view's own resource and Statements. Apply them, and upload the page to
+# /iac/documents/vann/index.html, so the view is part of the graph it shows.
+---
+apiVersion: bibo.chthonios.org/v1
+kind: Document
+metadata:
+  name: index-html
+  namespace: vann
+spec:
+  dcterms:
+    title: The vann namespace (vocabulary annotations)
+    created:
+      value: '2026-12-04T03:34:22Z'
+      datatype: xsd:dateTime
+    format: text/html
+  bibo:
+    uri:
+      value: /iac/documents/vann/index.html
+      datatype: xsd:anyURI
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: index-html-a-dcmitype-InteractiveResource
+  namespace: vann
+spec:
+  subject:
+    namespace: vann
+    apiVersion: bibo.chthonios.org/v1
+    kind: Document
+    name: index-html
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: dcmitype
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: InteractiveResource
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: index-html-dcterms-title
+  namespace: vann
+spec:
+  subject:
+    namespace: vann
+    apiVersion: bibo.chthonios.org/v1
+    kind: Document
+    name: index-html
+  predicate:
+    namespace: dcterms
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: title
+  object:
+    value: The vann namespace (vocabulary annotations)
+    language: en
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: index-html-dcterms-created
+  namespace: vann
+spec:
+  subject:
+    namespace: vann
+    apiVersion: bibo.chthonios.org/v1
+    kind: Document
+    name: index-html
+  predicate:
+    namespace: dcterms
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: created
+  object:
+    value: '2026-12-04T03:34:22Z'
+    datatype: xsd:dateTime
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: index-html-dcterms-format
+  namespace: vann
+spec:
+  subject:
+    namespace: vann
+    apiVersion: bibo.chthonios.org/v1
+    kind: Document
+    name: index-html
+  predicate:
+    namespace: dcterms
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: format
+  object: text/html
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: index-html-dcterms-extent
+  namespace: vann
+spec:
+  subject:
+    namespace: vann
+    apiVersion: bibo.chthonios.org/v1
+    kind: Document
+    name: index-html
+  predicate:
+    namespace: dcterms
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: extent
+  object: 38 statements, 10 resources
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: index-html-bibo-uri
+  namespace: vann
+spec:
+  subject:
+    namespace: vann
+    apiVersion: bibo.chthonios.org/v1
+    kind: Document
+    name: index-html
+  predicate:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: uri
+  object:
+    value: /iac/documents/vann/index.html
+    datatype: xsd:anyURI
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: index-html-dcterms-description
+  namespace: vann
+spec:
+  subject:
+    namespace: vann
+    apiVersion: bibo.chthonios.org/v1
+    kind: Document
+    name: index-html
+  predicate:
+    namespace: dcterms
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: description
+  object:
+    value: VANN in chthonios - six annotation properties for describing vocabularies, such as preferred prefix, usage notes and examples - held in the vann namespace and usable on any resource.
+    language: en
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: index-html-dcterms-source
+  namespace: vann
+spec:
+  subject:
+    namespace: vann
+    apiVersion: bibo.chthonios.org/v1
+    kind: Document
+    name: index-html
+  predicate:
+    namespace: dcterms
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: source
+  object:
+    value: /iac/namespaces/vann/Statement?apiVersion=context.chthonios.org/v1
+    datatype: xsd:anyURI
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: index-html-dcterms-subject
+  namespace: vann
+spec:
+  subject:
+    namespace: vann
+    apiVersion: bibo.chthonios.org/v1
+    kind: Document
+    name: index-html
+  predicate:
+    namespace: dcterms
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subject
+  object:
+    namespace: vann
+    apiVersion: owl.chthonios.org/v1
+    kind: Ontology
+    name: vann
