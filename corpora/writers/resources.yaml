@@ -1,0 +1,130 @@
+apiVersion: iac.chthonios.org/v1
+kind: Namespace
+metadata:
+  name: writers
+---
+apiVersion: bibo.chthonios.org/v1
+kind: Note
+metadata:
+  name: writers-note
+  namespace: writers
+spec:
+  dcterms:
+    title:
+      value: Three sentences about fantasy writers
+      language: en
+    format: text/markdown
+  bibo:
+    uri:
+      value: /iac/documents/writers/writers.md
+      datatype: xsd:anyURI
+---
+apiVersion: bibo.chthonios.org/v1
+kind: DocumentPart
+metadata:
+  name: writers-note-s01
+  namespace: writers
+spec:
+  dcterms:
+    title:
+      value: Sentences 1-3
+      language: en
+    isPartOf:
+      namespace: writers
+      apiVersion: bibo.chthonios.org/v1
+      kind: Note
+      name: writers-note
+  bibo:
+    section: s01
+---
+apiVersion: prov.chthonios.org/v1
+kind: Entity
+metadata:
+  name: g-writers
+  namespace: writers
+spec:
+  dcterms:
+    title:
+      value: Fantasy writers and judgements of them
+      language: en
+    source:
+      namespace: writers
+      apiVersion: bibo.chthonios.org/v1
+      kind: DocumentPart
+      name: writers-note-s01
+---
+apiVersion: owl.chthonios.org/v1
+kind: Class
+metadata:
+  name: FantasyWriter
+  namespace: writers
+spec:
+  rdfs:
+    label:
+      value: fantasy writer
+      language: en
+    comment:
+      value: A person who writes fantasy fiction.
+      language: en
+    subClassOf:
+    - namespace: foaf
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: Person
+---
+apiVersion: owl.chthonios.org/v1
+kind: Class
+metadata:
+  name: GreatFantasyWriter
+  namespace: writers
+spec:
+  rdfs:
+    label:
+      value: great fantasy writer
+      language: en
+    comment:
+      value: A fantasy writer judged great. Membership is a value judgement.
+      language: en
+    subClassOf:
+    - namespace: writers
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: FantasyWriter
+---
+apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
+  name: betterWriterThan
+  namespace: writers
+spec:
+  rdfs:
+    label:
+      value: better writer than
+      language: en
+    comment:
+      value: The subject is judged a better writer than the object. A value judgement.
+      language: en
+    domain: foaf:Person
+    range: foaf:Person
+---
+apiVersion: owl.chthonios.org/v1
+kind: Thing
+metadata:
+  name: tolkien
+  namespace: writers
+spec:
+  rdfs:
+    label:
+      value: J. R. R. Tolkien
+      language: en
+---
+apiVersion: owl.chthonios.org/v1
+kind: Thing
+metadata:
+  name: le-guin
+  namespace: writers
+spec:
+  rdfs:
+    label:
+      value: Ursula K. Le Guin
+      language: en
