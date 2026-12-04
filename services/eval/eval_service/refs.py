@@ -1,0 +1,55 @@
+"""chthonios references and the ones eval uses."""
+
+from __future__ import annotations
+
+CTX_API = "context.chthonios.org/v1"
+EV_API = "eval.chthonios.org/v1"
+SKOS_API = "skos.chthonios.org/v1"
+OWL_API = "owl.chthonios.org/v1"
+RDF_API = "rdf.chthonios.org/v1"
+
+
+def ref(api: str, ns: str | None, kind: str, name: str) -> dict:
+    r = {"apiVersion": api, "kind": kind, "name": name}
+    if ns is not None:
+        r = {"namespace": ns, **r}
+    return r
+
+
+SUPPORTS = ref(OWL_API, "eval", "ObjectProperty", "supports")
+REFUTES = ref(OWL_API, "eval", "ObjectProperty", "refutes")
+COMPETES = ref(OWL_API, "eval", "SymmetricProperty", "competesWith")
+DISJOINT = ref(RDF_API, "owl", "Property", "disjointWith")
+RDF_TYPE = ref(RDF_API, "rdf", "Property", "type")
+STATUS = ref(OWL_API, "context", "ObjectProperty", "status")
+LINKS = {"supports": SUPPORTS, "refutes": REFUTES}
+
+
+def ref_key(r: dict) -> str:
+    """The index key chthonios stores for a reference: "[apiVersion/]namespace/kind/name"."""
+    return (r["apiVersion"] + "/" if r.get("apiVersion") else "") + (r.get("namespace") or "") + "/" + r["kind"] + "/" + r["name"]
+
+
+def of(doc: dict) -> dict:
+    """The reference to a resource document."""
+    return ref(doc["apiVersion"], doc["metadata"].get("namespace"), doc["kind"], doc["metadata"]["name"])
+
+
+def is_ref(v) -> bool:
+    return isinstance(v, dict) and "kind" in v and "name" in v
+
+
+def gate_ref(gate: str) -> dict:
+    return ref(SKOS_API, "eval", "Concept", gate)
+
+
+def is_eval_link(predicate) -> str | None:
+    """'supports' or 'refutes' when the predicate is an eval link, else None."""
+    if is_ref(predicate) and predicate.get("namespace") == "eval" and predicate["name"] in LINKS:
+        return predicate["name"]
+    return None
+
+
+def literal(v):
+    """A literal's value, whether given bare or as {value, datatype|language}."""
+    return v.get("value") if isinstance(v, dict) and "value" in v else v

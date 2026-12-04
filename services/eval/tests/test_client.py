@@ -1,0 +1,67 @@
+import httpx
+import yaml
+
+from eval_service.client import Chthonios
+from eval_service.refs import CTX_API, SUPPORTS
+
+
+def client_with(handler):
+    return Chthonios("http://iac.test/iac/", http=httpx.Client(transport=httpx.MockTransport(handler)))
+
+
+def test_get_missing_is_none_and_found_is_json():
+    seen = []
+
+    def handler(req):
+        seen.append(req.url)
+        return httpx.Response(404) if req.url.path.endswith("/nope") else httpx.Response(200, json={"kind": "Statement"})
+
+    c = client_with(handler)
+    assert c.get(CTX_API, "acme", "Statement", "nope") is None
+    assert c.get(CTX_API, "acme", "Statement", "t") == {"kind": "Statement"}
+    assert seen[1].path == "/iac/namespaces/acme/Statement/t" and seen[1].params["apiVersion"] == CTX_API
+
+
+def test_statements_filters_and_pages():
+    calls = []
+
+    def handler(req):
+        calls.append(req.url)
+        offset = int(req.url.params["offset"])
+        n = 1000 if offset == 0 else 3
+        return httpx.Response(200, json={"spec": {"items": [{"metadata": {"name": f"s{offset + i}"}} for i in range(n)]}})
+
+    c = client_with(handler)
+    items = c.statements("acme", predicate=SUPPORTS, object="context.chthonios.org/v1/acme/Statement/t")
+    assert len(items) == 1003 and len(calls) == 2
+    assert calls[0].path == "/iac/namespaces/acme/Statement"
+    assert calls[0].params.get_list("w") == ["predicate = owl.chthonios.org/v1/eval/ObjectProperty/supports",
+                                             "object = context.chthonios.org/v1/acme/Statement/t"]
+
+
+def test_statements_across_namespaces_use_kinds():
+    urls = []
+    c = client_with(lambda req: urls.append(req.url) or httpx.Response(200, json={"spec": {"items": []}}))
+    c.statements(None, predicate="x")
+    assert urls[0].path == "/iac/kinds/Statement"
+
+
+def test_apply_posts_yaml():
+    bodies = []
+
+    def handler(req):
+        bodies.append((req.url.path, req.headers["content-type"], req.content))
+        return httpx.Response(200)
+
+    c = client_with(handler)
+    c.apply([{"kind": "A"}, {"kind": "B"}])
+    c.apply([])
+    assert len(bodies) == 1
+    path, ctype, content = bodies[0]
+    assert path == "/iac/apply" and ctype == "application/yaml"
+    assert [d["kind"] for d in yaml.safe_load_all(content)] == ["A", "B"]
+
+
+def test_delete_tolerates_missing():
+    c = client_with(lambda req: httpx.Response(404))
+    c.delete("eval.chthonios.org/v1", "acme", "Assessment", "gone-assessment")

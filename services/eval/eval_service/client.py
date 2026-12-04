@@ -1,0 +1,57 @@
+"""A small client for the chthonios iac API."""
+
+from __future__ import annotations
+
+import httpx
+import yaml
+
+from .refs import CTX_API, ref_key
+
+PAGE = 1000
+
+
+class Chthonios:
+    def __init__(self, base: str, http: httpx.Client | None = None, timeout: float = 60.0):
+        self.base = base.rstrip("/")
+        self.http = http or httpx.Client(timeout=timeout)
+
+    def get(self, api: str, ns: str | None, kind: str, name: str) -> dict | None:
+        r = self.http.get(f"{self.base}/namespaces/{ns}/{kind}/{name}", params={"apiVersion": api})
+        if r.status_code == 404:
+            return None
+        r.raise_for_status()
+        return r.json()
+
+    def _paged(self, url: str, params: list[tuple[str, str]]) -> list[dict]:
+        out, offset = [], 0
+        while True:
+            r = self.http.get(url, params=params + [("limit", str(PAGE)), ("offset", str(offset))])
+            if r.status_code == 404:
+                return out
+            r.raise_for_status()
+            items = r.json().get("spec", {}).get("items", [])
+            out += items
+            if len(items) < PAGE:
+                return out
+            offset += PAGE
+
+    def list(self, api: str, ns: str, kind: str) -> list[dict]:
+        return self._paged(f"{self.base}/namespaces/{ns}/{kind}", [("apiVersion", api)])
+
+    def statements(self, ns: str | None = None, **where) -> list[dict]:
+        """Statements whose spec fields (subject, predicate, object, context) equal the given index keys."""
+        url = f"{self.base}/namespaces/{ns}/Statement" if ns else f"{self.base}/kinds/Statement"
+        params = [("apiVersion", CTX_API)] + [("w", f"{f} = {ref_key(v) if isinstance(v, dict) else v}") for f, v in where.items()]
+        return self._paged(url, params)
+
+    def apply(self, docs: list[dict]) -> None:
+        if not docs:
+            return
+        body = yaml.safe_dump_all(docs, sort_keys=False, allow_unicode=True)
+        r = self.http.post(f"{self.base}/apply", content=body.encode(), headers={"Content-Type": "application/yaml"})
+        r.raise_for_status()
+
+    def delete(self, api: str, ns: str, kind: str, name: str) -> None:
+        r = self.http.delete(f"{self.base}/namespaces/{ns}/{kind}/{name}", params={"apiVersion": api})
+        if r.status_code not in (200, 202, 204, 404):
+            r.raise_for_status()

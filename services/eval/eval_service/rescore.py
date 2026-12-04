@@ -1,0 +1,226 @@
+"""Rescoring: read a target's evidence from chthonios, score it with the method, and write its Assessment and gate.
+
+Every rescore reads stored state, so events that repeat or arrive out of order are harmless."""
+
+from __future__ import annotations
+
+import time
+from datetime import datetime, timezone
+
+from .model import Evidence, Heuristic, Link, Method
+from .refs import (COMPETES, CTX_API, DISJOINT, EV_API, LINKS, RDF_TYPE, STATUS, gate_ref, is_eval_link, is_ref,
+                   literal, of, ref, ref_key)
+from .score import gate, margins, score_node
+
+HEURISTICS_TTL, COMPETITION_TTL = 60.0, 300.0
+TYPE_KEY, STATUS_KEY = ref_key(RDF_TYPE), ref_key(STATUS)
+
+
+def _pred_key(p) -> str | None:
+    return ref_key(p) if is_ref(p) else p
+
+
+class Rescorer:
+    def __init__(self, client, method: Method, now=lambda: datetime.now(timezone.utc)):
+        self.client, self.method, self.now = client, method, now
+        self._heuristics: tuple[float, dict[str, Heuristic]] | None = None
+        self._competition: tuple[float, set[frozenset[str]]] | None = None
+
+    @property
+    def method_label(self) -> str:
+        return f"{self.method.name} {self.method.version}"
+
+    # Reference data, cached
+
+    def heuristics(self) -> dict[str, Heuristic]:
+        if self._heuristics and time.monotonic() - self._heuristics[0] < HEURISTICS_TTL:
+            return self._heuristics[1]
+        out = {}
+        for d in self.client.list(EV_API, "eval", "Heuristic"):
+            e = d.get("spec", {}).get("eval", {})
+            unless = e.get("unless") or []
+            unless = [u["name"] for u in (unless if isinstance(unless, list) else [unless]) if is_ref(u)]
+            mode = e.get("heuristicMode")
+            out[d["metadata"]["name"]] = Heuristic(
+                name=d["metadata"]["name"], weight=float(literal(e.get("weight", self.method.bases["heuristic-basis"]))),
+                mode=mode["name"] if is_ref(mode) else "advisory", unless=unless, priority=int(literal(e.get("priority", 50))))
+        self._heuristics = (time.monotonic(), out)
+        return out
+
+    def competition(self) -> set[frozenset[str]]:
+        if self._competition and time.monotonic() - self._competition[0] < COMPETITION_TTL:
+            return self._competition[1]
+        pairs = set()
+        for pred in (DISJOINT, COMPETES):
+            for st in self.client.statements(None, predicate=ref_key(pred)):
+                s, o = st["spec"].get("subject"), st["spec"].get("object")
+                if is_ref(s) and is_ref(o):
+                    pairs.add(frozenset({ref_key(s), ref_key(o)}))
+        self._competition = (time.monotonic(), pairs)
+        return pairs
+
+    # Entry points
+
+    def rescore(self, target: dict) -> list[dict]:
+        """Rescore a Statement, or, for an Evidence, every Statement it bears on (through chains)."""
+        if target.get("kind") == "Evidence":
+            docs, done = [], set()
+            for st in self._statements_under(target):
+                if ref_key(st) not in done:
+                    docs += self._rescore_statement(st, done)
+            return docs
+        return self._rescore_statement(target, set())
+
+    def rescore_namespace(self, ns: str) -> int:
+        done: set[str] = set()
+        for pred in LINKS.values():
+            for link in self.client.statements(ns, predicate=ref_key(pred)):
+                obj = link["spec"].get("object")
+                if is_ref(obj) and ref_key(obj) not in done:
+                    obj = {"namespace": ns, **obj} if not obj.get("namespace") else obj
+                    if obj["kind"] == "Evidence":
+                        for st in self._statements_under(obj):
+                            if ref_key(st) not in done:
+                                self._rescore_statement(st, done)
+                    else:
+                        self._rescore_statement(obj, done)
+        return len(done)
+
+    def publish_method(self) -> None:
+        self.client.apply([{
+            "apiVersion": EV_API, "kind": "Method", "metadata": {"name": self.method.name, "namespace": "eval"},
+            "spec": {"eval": {"version": self.method.version, "parameters": self.method.parameters_json()},
+                     "rdfs": {"label": {"value": f"eval method {self.method_label}", "language": "en"}}}}])
+
+    # Internals
+
+    def _statements_under(self, evidence: dict) -> list[dict]:
+        """The Statements an Evidence bears on, directly or through other evidence."""
+        found, seen, frontier = {}, set(), [(evidence, 0)]
+        while frontier:
+            node, depth = frontier.pop()
+            key = ref_key(node)
+            if key in seen or depth > self.method.max_depth:
+                continue
+            seen.add(key)
+            for st in self.client.statements(node.get("namespace"), subject=key):
+                obj = st["spec"].get("object")
+                if not is_eval_link(st["spec"].get("predicate")) or not is_ref(obj):
+                    continue
+                obj = {"namespace": node.get("namespace"), **obj} if not obj.get("namespace") else obj
+                if obj["kind"] == "Evidence":
+                    frontier.append((obj, depth + 1))
+                else:
+                    found[ref_key(obj)] = obj
+        return list(found.values())
+
+    def _evidence(self, key: str, doc: dict) -> Evidence:
+        e = doc.get("spec", {}).get("eval", {})
+        basis, cites = e.get("basedOn"), e.get("cites")
+        src = literal(e.get("sourceKey")) or doc.get("spec", {}).get("dcterms", {}).get("source")
+        src = ref_key(src) if is_ref(src) else (literal(src) if src else None)
+        return Evidence(name=key, basis=basis["name"] if is_ref(basis) else str(literal(basis) or ""),
+                        strength=float(literal(e.get("strength", 1.0))), source_key=src,
+                        heuristic=cites["name"] if is_ref(cites) else None)
+
+    def _graph(self, node_key: str, ns: str) -> tuple[dict[str, Evidence], list[Link]]:
+        evidence, links, seen, frontier = {}, [], set(), [(node_key, ns, 0)]
+        while frontier:
+            key, at, depth = frontier.pop()
+            if key in seen or depth >= self.method.max_depth:
+                continue
+            seen.add(key)
+            for st in self.client.statements(at, object=key):
+                kind, subj = is_eval_link(st["spec"].get("predicate")), st["spec"].get("subject")
+                if not kind or not is_ref(subj) or subj["kind"] != "Evidence":
+                    continue
+                ek, ens = ref_key(subj), subj.get("namespace") or at
+                links.append(Link(ek, key, kind))
+                if ek not in evidence:
+                    doc = self.client.get(subj.get("apiVersion", EV_API), ens, "Evidence", subj["name"])
+                    if doc:
+                        evidence[ek] = self._evidence(ek, doc)
+                        frontier.append((ek, ens, depth + 1))
+        return evidence, links
+
+    @staticmethod
+    def _is_type(doc: dict) -> bool:
+        s = doc["spec"]
+        return _pred_key(s.get("predicate")) == TYPE_KEY and is_ref(s.get("object")) and is_ref(s.get("subject"))
+
+    def _group(self, doc: dict) -> tuple[dict[str, dict], dict[str, set[str]]]:
+        """The Statement and the Statements competing with it (other types of the same subject), and who competes with whom."""
+        key = ref_key(of(doc))
+        group = {key: doc}
+        if not self._is_type(doc):
+            return group, {}
+        pairs, ns, spec = self.competition(), doc["metadata"].get("namespace"), doc["spec"]
+        for sib in self.client.statements(ns, subject=ref_key(spec["subject"]), predicate=TYPE_KEY):
+            so = sib["spec"].get("object")
+            if is_ref(so) and frozenset({ref_key(spec["object"]), ref_key(so)}) in pairs:
+                group.setdefault(ref_key(of(sib)), sib)
+        classes = {k: ref_key(d["spec"]["object"]) for k, d in group.items()}
+        rivals = {k: {o for o in group if o != k and frozenset({classes[k], classes[o]}) in pairs} for k in group}
+        return group, rivals
+
+    def _dependents(self, doc: dict) -> int:
+        ns, spec = doc["metadata"].get("namespace"), doc["spec"]
+        about = ref_key(spec["subject"]) if self._is_type(doc) else ref_key(of(doc))
+        seen = {}
+        for st in self.client.statements(ns, subject=about) + self.client.statements(ns, object=about):
+            p = st["spec"].get("predicate")
+            if is_eval_link(p) or _pred_key(p) in (TYPE_KEY, STATUS_KEY):
+                continue
+            seen[st["metadata"]["name"]] = st
+        return len(seen)
+
+    def _status(self, doc: dict, g: str) -> dict | None:
+        """The gate as the Statement's status, unless a person set it or it is already this gate."""
+        name, ns = doc["metadata"]["name"], doc["metadata"].get("namespace")
+        existing = self.client.get(CTX_API, ns, "Statement", f"{name}-status")
+        if existing:
+            o = existing["spec"].get("object")
+            if not is_ref(o):
+                return None
+            current = (o.get("namespace"), o["name"])
+            if current == ("eval", g) or not (current == ("context", "candidate") or current[0] == "eval"):
+                return None
+        spec = {"subject": of(doc), "predicate": STATUS, "object": gate_ref(g)}
+        if doc["spec"].get("context") is not None:
+            spec["context"] = doc["spec"]["context"]
+        return {"apiVersion": CTX_API, "kind": "Statement", "metadata": {"name": f"{name}-status", "namespace": ns}, "spec": spec}
+
+    def _rescore_statement(self, target: dict, done: set[str]) -> list[dict]:
+        ns, name = target.get("namespace"), target["name"]
+        doc = self.client.get(CTX_API, ns, "Statement", name)
+        if doc is None:
+            self.client.delete(EV_API, ns, "Assessment", f"{name}-assessment")
+            done.add(ref_key(target))
+            return []
+        group, rivals = self._group(doc)
+        heuristics = self.heuristics()
+        results = {}
+        for key, d in group.items():
+            evidence, links = self._graph(key, d["metadata"].get("namespace"))
+            results[key] = score_node(key, evidence, links, heuristics, self.method)
+        m = margins({k: r.score for k, r in results.items()}, rivals)
+        stamp = self.now().isoformat(timespec="seconds")
+        docs = []
+        for key, d in group.items():
+            done.add(key)
+            r, deps = results[key], self._dependents(d)
+            g = gate(r.score, m[key], deps, self.method)
+            docs.append({
+                "apiVersion": EV_API, "kind": "Assessment",
+                "metadata": {"name": f"{d['metadata']['name']}-assessment", "namespace": d["metadata"].get("namespace")},
+                "spec": {"eval": {
+                    "assesses": of(d), "score": round(r.score, 6), "fidelity": round(r.fidelity, 6),
+                    "veracity": round(r.veracity, 6), "margin": round(m[key], 6), "supportSources": r.support_sources,
+                    "refuteSources": r.refute_sources, "depth": r.depth, "dependents": deps, "gate": gate_ref(g),
+                    "computedBy": ref(EV_API, "eval", "Method", self.method.name)},
+                    "prov": {"generatedAtTime": {"value": stamp, "datatype": "xsd:dateTime"}}}})
+            st = self._status(d, g)
+            if st:
+                docs.append(st)
+        self.client.apply(docs)
+        return docs
