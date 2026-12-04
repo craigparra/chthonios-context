@@ -8,6 +8,10 @@ from typing import Any
 
 from .refs import CTX_API, is_eval_link, is_ref
 
+# chthonios publishes an event for reads too (list, get). Only writes change evidence; reacting to reads would
+# loop, since rescoring lists the very links it reads.
+WRITES = frozenset({"create", "update", "patch", "delete"})
+
 
 def _find_statement(body: Any, depth: int = 0) -> dict | None:
     if depth > 4 or not isinstance(body, dict):
@@ -23,7 +27,10 @@ def _find_statement(body: Any, depth: int = 0) -> dict | None:
 
 def targets(body: Any, headers: Mapping[str, str] | None = None) -> list[dict]:
     """The reference this event's eval link points at (a Statement or an Evidence), or [] for any other event.
-    The body may be the Statement, a wrapper holding it, or either as JSON text."""
+    The body may be the Statement, a wrapper holding it, or either as JSON text. Events for reads are ignored."""
+    verb = (headers or {}).get("x-chth-iac-event-verb")
+    if verb and verb.lower() not in WRITES:
+        return []
     if isinstance(body, (bytes, bytearray)):
         body = body.decode("utf-8", "replace")
     if isinstance(body, str):

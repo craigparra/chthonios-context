@@ -12,7 +12,7 @@ Statement write ─▶ chthonios ─ advice (Statement CRD): an eval link must r
                                                          POST {{chthonios.eval.uri}}/events ─▶ this service
 ```
 
-The topic consumer is pinned to one consumer per node (`concurrentConsumers=1&maxConcurrentConsumers=1`): the JMS component's default runs many, and each consumer of a topic is a separate subscription that receives its own copy of every event. The queue isn't transacted, so a failing service can't start a redelivery storm; a missed event is repaired by `POST /rescore`.
+The topic consumer is pinned to one consumer per node (`concurrentConsumers=1&maxConcurrentConsumers=1`): the JMS component's default runs many, and each consumer of a topic is a separate subscription that receives its own copy of every event. Only writes are forwarded (chthonios also publishes events for `list` and `get`, and the service's own reads would loop); the service ignores other verbs too. The queue isn't transacted, so a failing service can't start a redelivery storm; a missed event is repaired by `POST /rescore`.
 
 `/events` replies at once. The target is queued, a burst of events about one target is merged (`EVAL_DEBOUNCE_SECONDS`), and the rescore reads what's stored. So repeated, out-of-order or missed events are harmless; `POST /rescore` repairs anything missed.
 

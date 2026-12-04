@@ -76,6 +76,7 @@ check('the queue has bounded consumers', (defs[1].from.uri =~ /maxConcurrentCons
 check('the queue is not transacted (no redelivery storms; POST /rescore repairs)', !defs[1].from.uri.contains('transacted'))
 def simples = []; routeText.eachMatch(/simple: "([^"\n]*(?:\\"[^"\n]*)*)"/) { m -> simples << m[1] }
 check('each filter has a single condition (no && or ||)', simples && simples.every { !it.contains('&&') && !it.contains('||') })
+check('only writes are forwarded (chthonios also publishes list and get events)', routeText.contains('${header[x-chth-iac-event-verb]} in \'create,update,patch,delete\''))
 check('IAM headers are removed before the queue', routeText.contains('x-chth-iam*'))
 check('the service URI is a site property with a local default', routeText.contains('{{chthonios.eval.uri:http://localhost:8000}}/events'))
 

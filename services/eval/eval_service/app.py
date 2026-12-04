@@ -36,7 +36,10 @@ def create_app(rescorer, debouncer: Debouncer, on_start=None, similar=None) -> F
     @app.post("/events")
     async def events(request: Request):
         found = targets(await request.body(), request.headers)
+        h = request.headers
         for t in found:
+            log.info("event %s %s %s/%s -> rescore %s/%s", h.get("x-chth-iac-event-verb"), h.get("x-chth-iac-event-kind"),
+                     h.get("x-chth-iac-event-namespace"), h.get("x-chth-iac-event-name"), t.get("namespace"), t["name"])
             debouncer.add(t)
         return {"targets": len(found)}
 

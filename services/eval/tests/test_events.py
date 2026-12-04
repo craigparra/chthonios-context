@@ -36,3 +36,17 @@ def test_object_namespace_defaults_to_the_link():
     bare = json.loads(json.dumps(LINK))
     del bare["spec"]["object"]["namespace"]
     assert targets(bare, H) == [T]
+
+
+def test_reads_are_ignored():
+    for verb in ("list", "get", "execute"):
+        assert targets(LINK, {**H, "x-chth-iac-event-verb": verb}) == [], verb
+
+
+def test_writes_count():
+    for verb in ("create", "update", "patch", "delete", "CREATE"):
+        assert targets(LINK, {**H, "x-chth-iac-event-verb": verb}) == [T], verb
+
+
+def test_missing_verb_counts():
+    assert targets(LINK, {}) == [T]

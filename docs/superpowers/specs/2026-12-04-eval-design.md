@@ -78,6 +78,7 @@ writer ──create/update/delete Statement──▶ chthonios
 ```
 
 - **One copy of each event:** the topic consumer is pinned to `concurrentConsumers=1&maxConcurrentConsumers=1`, like chthonios's own topic URI. Unpinned, the JMS default ran about 160 consumers, each a separate topic subscription, and every event (including the service's own Assessment writes) was copied that many times. Filters have one condition each, and the queue isn't transacted.
+- **Writes only:** chthonios publishes events for reads (`list`, `get`) too. The Route forwards only `create`, `update`, `patch` and `delete`, and the service ignores any other verb: the service lists links while rescoring, so reacting to reads looped.
 - **No loops:** the Route passes only `eval:supports` and `eval:refutes`. The service writes Assessments (not Statements) and `context:status` Statements.
 - **At-least-once, unordered delivery is harmless:** an event only means "rescore this target", and rescoring reads stored state.
 - **Repair:** `POST /rescore?namespace=…` rescores every Statement with evidence.

@@ -24,24 +24,28 @@ spec:
           # and on a topic each consumer is a separate subscription that gets its own copy of every event.
           uri: "master:eval-evidence:jms:topic:PRIVILEGED.TOPIC.SERVICE.IAC.V1.EVENT?concurrentConsumers=1&maxConcurrentConsumers=1"
           steps:
+            # Writes only: chthonios also publishes list and get events, and the service's own reads would loop.
             - filter:
-                simple: "${header[x-chth-iac-event-kind]} == 'Statement'"
+                simple: "${header[x-chth-iac-event-verb]} in 'create,update,patch,delete'"
                 steps:
                   - filter:
-                      simple: "${header[x-chth-iac-event-api-version]} == 'context.chthonios.org/v1'"
+                      simple: "${header[x-chth-iac-event-kind]} == 'Statement'"
                       steps:
-                        - convertBodyTo:
-                            type: java.lang.String
                         - filter:
-                            simple: "${body} contains '\"namespace\":\"eval\"'"
+                            simple: "${header[x-chth-iac-event-api-version]} == 'context.chthonios.org/v1'"
                             steps:
+                              - convertBodyTo:
+                                  type: java.lang.String
                               - filter:
-                                  simple: "${body} regex '(?s).*\"name\":\"(supports|refutes)\".*'"
+                                  simple: "${body} contains '\"namespace\":\"eval\"'"
                                   steps:
-                                    - removeHeaders:
-                                        pattern: "x-chth-iam*"
-                                    - to:
-                                        uri: "jms:queue:EVAL.EVIDENCE.V1"
+                                    - filter:
+                                        simple: "${body} regex '(?s).*\"name\":\"(supports|refutes)\".*'"
+                                        steps:
+                                          - removeHeaders:
+                                              pattern: "x-chth-iam*"
+                                          - to:
+                                              uri: "jms:queue:EVAL.EVIDENCE.V1"
     - route:
         id: eval-evidence-forward
         description: eval - the eval queue to the site's eval service. Not transacted, so a failing service can't
