@@ -85,3 +85,4 @@ In `.claude/skills/`:
 |---|---|
 | `corpus-to-statements` | Turning a document or other text into curated Statements in a namespace of its own: claims with verbatim evidence, entities, vocabulary terms (`scripts/terms.py search/get/props` finds them), named graphs, a `context:status` on each Statement, and review rounds with an ontologist. `scripts/check.py` checks the result |
 | `graph-view` | Making a navigable, self-contained HTML page of any set of Statements (files, a namespace, a query). The page describes itself with Statements, so it can be uploaded and applied as part of the graph. `tools/views.py` uses it for the namespace views |
+| `neo4j-export` | Loading Statements (all, a namespace, a corpus, a query) into Neo4j to query them with Cypher: closures, paths, provenance, patterns across namespaces. A read-only projection, reloaded on demand |
