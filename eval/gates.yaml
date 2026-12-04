@@ -1,0 +1,61 @@
+# The gates the eval method sets on a Statement's context:status. Hand-written, not generated: each gate is
+# skos:broader a core status of context:StatementStatus (context/status.yaml), so tools that know only the core
+# lifecycle read them correctly. Automation moves a status only among context:candidate and these gates.
+---
+apiVersion: skos.chthonios.org/v1
+kind: ConceptScheme
+metadata:
+  name: GateScheme
+  namespace: eval
+spec:
+  skos:
+    prefLabel: { value: Eval gates, language: en }
+    definition:
+      value: The curation gates an eval method sets from a Statement's assessment.
+      language: en
+---
+apiVersion: skos.chthonios.org/v1
+kind: Concept
+metadata:
+  name: auto-accepted
+  namespace: eval
+spec:
+  skos:
+    prefLabel: { value: auto-accepted, language: en }
+    definition:
+      value: >-
+        The evidence justifies the Statement well enough, and by enough over any competing Statement, for the
+        method to accept it without a person.
+      language: en
+    inScheme: { namespace: eval, apiVersion: skos.chthonios.org/v1, kind: ConceptScheme, name: GateScheme }
+    broader: { namespace: context, apiVersion: skos.chthonios.org/v1, kind: Concept, name: accepted }
+---
+apiVersion: skos.chthonios.org/v1
+kind: Concept
+metadata:
+  name: escalated
+  namespace: eval
+spec:
+  skos:
+    prefLabel: { value: escalated, language: en }
+    definition:
+      value: >-
+        The evidence is inconclusive and other Statements depend on this one, so a person is asked. Their answer
+        is recorded as evidence with the human basis.
+      language: en
+    inScheme: { namespace: eval, apiVersion: skos.chthonios.org/v1, kind: ConceptScheme, name: GateScheme }
+    broader: { namespace: context, apiVersion: skos.chthonios.org/v1, kind: Concept, name: draft }
+---
+apiVersion: skos.chthonios.org/v1
+kind: Concept
+metadata:
+  name: insufficient
+  namespace: eval
+spec:
+  skos:
+    prefLabel: { value: insufficient, language: en }
+    definition:
+      value: The evidence doesn't yet justify the Statement, and not enough depends on it to ask a person.
+      language: en
+    inScheme: { namespace: eval, apiVersion: skos.chthonios.org/v1, kind: ConceptScheme, name: GateScheme }
+    broader: { namespace: context, apiVersion: skos.chthonios.org/v1, kind: Concept, name: candidate }

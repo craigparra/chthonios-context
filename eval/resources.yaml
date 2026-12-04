@@ -1,0 +1,742 @@
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: eval
+  namespace: eval
+spec:
+  rdf:
+    type: owl:Ontology
+  dcterms:
+    title: "Evidence and cogency vocabulary"
+    description: "Evidence for and against Statements, the deterministic assessment of how well justified each Statement is (its cogency), the methods that compute it, and the modelling heuristics evidence can cite."
+  vann:
+    preferredNamespacePrefix: "eval"
+    preferredNamespaceUri: "https://chthonios.org/ns/eval#"
+  owl:
+    versionInfo: "1.0.0"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Evidence
+  namespace: eval
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: prov:Entity
+    label: "evidence"
+    comment: "One atomic piece of evidence for or against a Statement or another piece of evidence. Its rdfs:comment states the claim in a short sentence."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Basis
+  namespace: eval
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: skos:Concept
+    label: "evidence basis"
+    comment: "Where a piece of evidence comes from: the corpus, a heuristic, a model's knowledge, the web or a person."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: basedOn
+  namespace: eval
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "based on"
+    comment: "Where the evidence comes from."
+    domain: eval:Evidence
+    range: eval:Basis
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: quote
+  namespace: eval
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "quote"
+    comment: "A verbatim passage from the source that the evidence rests on."
+    domain: eval:Evidence
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: strength
+  namespace: eval
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "strength"
+    comment: "How directly the evidence bears on its target, from 0 to 1. Without it, 1."
+    domain: eval:Evidence
+    range: xsd:decimal
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: sourceKey
+  namespace: eval
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "source key"
+    comment: "Identifies the independent source the evidence comes from, when dcterms:source doesn't. Evidence with the same source key counts once."
+    domain: eval:Evidence
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: cites
+  namespace: eval
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "cites"
+    comment: "The heuristic the evidence applies, for evidence whose basis is heuristic."
+    domain: eval:Evidence
+    range: eval:Heuristic
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: supports
+  namespace: eval
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "supports"
+    comment: "The evidence counts for a Statement, or for another piece of evidence."
+    domain: eval:Evidence
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: refutes
+  namespace: eval
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "refutes"
+    comment: "The evidence counts against a Statement, or against another piece of evidence."
+    domain: eval:Evidence
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Assessment
+  namespace: eval
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: prov:Entity
+    label: "assessment"
+    comment: "The current cogency of one Statement: how well the evidence for and against it justifies it, as computed by a method."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: assesses
+  namespace: eval
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "assesses"
+    comment: "The Statement assessed."
+    domain: eval:Assessment
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: score
+  namespace: eval
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "score"
+    comment: "Cogency over evidence of every basis, from 0 to 1. A measure of justification, not of truth."
+    domain: eval:Assessment
+    range: xsd:decimal
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: fidelity
+  namespace: eval
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "fidelity"
+    comment: "Cogency over evidence about what the text says: corpus, heuristic and human bases."
+    domain: eval:Assessment
+    range: xsd:decimal
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: veracity
+  namespace: eval
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "veracity"
+    comment: "Cogency over evidence about the world: model, web and human bases."
+    domain: eval:Assessment
+    range: xsd:decimal
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: margin
+  namespace: eval
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "margin"
+    comment: "The score less the best score among competing Statements (for a type, the competing types of the same subject). The score itself when nothing competes."
+    domain: eval:Assessment
+    range: xsd:decimal
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: supportSources
+  namespace: eval
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "supporting sources"
+    comment: "The number of distinct sources supporting the Statement."
+    domain: eval:Assessment
+    range: xsd:integer
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: refuteSources
+  namespace: eval
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "refuting sources"
+    comment: "The number of distinct sources refuting the Statement."
+    domain: eval:Assessment
+    range: xsd:integer
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: depth
+  namespace: eval
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "depth"
+    comment: "The longest chain of evidence about evidence that the score used."
+    domain: eval:Assessment
+    range: xsd:integer
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: dependents
+  namespace: eval
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "dependents"
+    comment: "The number of Statements that depend on this one: for a type, the Statements about its subject."
+    domain: eval:Assessment
+    range: xsd:integer
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: gate
+  namespace: eval
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "gate"
+    comment: "The curation gate the method chose for the Statement."
+    domain: eval:Assessment
+    range: skos:Concept
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Method
+  namespace: eval
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: prov:Plan
+    label: "scoring method"
+    comment: "A deterministic method that turns evidence into assessments, with its parameters. Site-specific."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: computedBy
+  namespace: eval
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "computed by"
+    comment: "The method, and so the version and parameters, that produced the assessment."
+    domain: eval:Assessment
+    range: eval:Method
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: version
+  namespace: eval
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "version"
+    domain: eval:Method
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: parameters
+  namespace: eval
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "parameters"
+    comment: "The method's parameters, as JSON."
+    domain: eval:Method
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Heuristic
+  namespace: eval
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: prov:Plan
+    label: "cites"
+    comment: "A modelling rule, written once, that evidence can cite. Its rdfs:comment states the rule for the agents that apply it."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Mode
+  namespace: eval
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: skos:Concept
+    label: "heuristic mode"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: appliesTo
+  namespace: eval
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "applies to"
+    comment: "The class of things the heuristic is about."
+    domain: eval:Heuristic
+    range: owl:Class
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: prefers
+  namespace: eval
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "prefers"
+    comment: "The class the heuristic chooses when it applies."
+    domain: eval:Heuristic
+    range: owl:Class
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: over
+  namespace: eval
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "over"
+    comment: "The class the heuristic chooses against when it applies."
+    domain: eval:Heuristic
+    range: owl:Class
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: unless
+  namespace: eval
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "unless"
+    comment: "An exception: when this other heuristic is also cited about the same Statement, this one doesn't count."
+    domain: eval:Heuristic
+    range: eval:Heuristic
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: priority
+  namespace: eval
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "priority"
+    comment: "Which heuristic wins when two conflict. Higher wins."
+    domain: eval:Heuristic
+    range: xsd:integer
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: weight
+  namespace: eval
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "weight"
+    comment: "How much one application of the heuristic counts as evidence, from 0 to 1."
+    domain: eval:Heuristic
+    range: xsd:decimal
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: heuristicMode
+  namespace: eval
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "heuristic mode"
+    comment: "Advisory heuristics add to a score. A constraint refuting a Statement sets its score to 0."
+    domain: eval:Heuristic
+    range: eval:Mode
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: competesWith
+  namespace: eval
+spec:
+  rdf:
+    type: owl:SymmetricProperty
+  rdfs:
+    label: "competes with"
+    comment: "Two classes are alternative choices for typing the same thing, though they aren't disjoint. Types of one subject in competing or disjoint classes are scored against each other."
+    domain: owl:Class
+    range: owl:Class
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: BasisScheme
+  namespace: eval
+spec:
+  rdf:
+    type: skos:ConceptScheme
+  dcterms:
+    title: "Evidence bases"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: corpus-verbatim
+  namespace: eval
+spec:
+  rdf:
+    type: eval:Basis
+  skos:
+    inScheme: eval:BasisScheme
+    prefLabel: { value: "corpus, verbatim", language: en }
+    notation: "corpus-verbatim"
+    definition: { value: "A passage of the corpus states it, quoted word for word.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: corpus-inferred
+  namespace: eval
+spec:
+  rdf:
+    type: eval:Basis
+  skos:
+    inScheme: eval:BasisScheme
+    prefLabel: { value: "corpus, inferred", language: en }
+    notation: "corpus-inferred"
+    definition: { value: "It follows from passages of the corpus without any of them stating it.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: heuristic-basis
+  namespace: eval
+spec:
+  rdf:
+    type: eval:Basis
+  skos:
+    inScheme: eval:BasisScheme
+    prefLabel: { value: "heuristic", language: en }
+    notation: "heuristic"
+    definition: { value: "A modelling heuristic applies; the evidence cites it.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: model
+  namespace: eval
+spec:
+  rdf:
+    type: eval:Basis
+  skos:
+    inScheme: eval:BasisScheme
+    prefLabel: { value: "model knowledge", language: en }
+    notation: "model"
+    definition: { value: "A language model's own knowledge, without a source to quote.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: web
+  namespace: eval
+spec:
+  rdf:
+    type: eval:Basis
+  skos:
+    inScheme: eval:BasisScheme
+    prefLabel: { value: "web", language: en }
+    notation: "web"
+    definition: { value: "A web page, quoted, with its address and the date it was read.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: human
+  namespace: eval
+spec:
+  rdf:
+    type: eval:Basis
+  skos:
+    inScheme: eval:BasisScheme
+    prefLabel: { value: "human", language: en }
+    notation: "human"
+    definition: { value: "A person's judgement, such as an ontologist's yes or no.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: ModeScheme
+  namespace: eval
+spec:
+  rdf:
+    type: skos:ConceptScheme
+  dcterms:
+    title: "Heuristic modes"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: advisory
+  namespace: eval
+spec:
+  rdf:
+    type: eval:Mode
+  skos:
+    inScheme: eval:ModeScheme
+    prefLabel: { value: "advisory", language: en }
+    definition: { value: "Evidence citing the heuristic adds to a score like any other evidence.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: constraint
+  namespace: eval
+spec:
+  rdf:
+    type: eval:Mode
+  skos:
+    inScheme: eval:ModeScheme
+    prefLabel: { value: "constraint", language: en }
+    definition: { value: "Evidence citing the heuristic against a Statement sets its score to 0.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: contact-only-person
+  namespace: eval
+spec:
+  rdf:
+    type: eval:Heuristic
+  rdfs:
+    label: "Contact-only people are vCard individuals"
+    comment: "When a person appears only as a contact or directory entry (name, email, telephone, address, job title) and the text gives them no actions, relationships or biography, type them vcard:Individual, not foaf:Person."
+  eval:
+    appliesTo: foaf:Agent
+    prefers: vcard:Individual
+    over: foaf:Person
+    unless: eval:actor-person
+    priority: 50
+    weight: 0.7
+    heuristicMode: eval:advisory
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: actor-person
+  namespace: eval
+spec:
+  rdf:
+    type: eval:Heuristic
+  rdfs:
+    label: "People who act are FOAF people"
+    comment: "When the text has a person act, decide, own, lead, or relate to people or organisations, type them foaf:Person."
+  eval:
+    appliesTo: foaf:Agent
+    prefers: foaf:Person
+    over: vcard:Individual
+    priority: 60
+    weight: 0.7
+    heuristicMode: eval:advisory
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: qualified-role
+  namespace: eval
+spec:
+  rdf:
+    type: eval:Heuristic
+  rdfs:
+    label: "Roles with qualifiers are memberships"
+    comment: "When the text gives a person's role in an organisation with a date, title, unit or other qualifier, model it as an org:Membership node, not a direct org:memberOf or org:headOf."
+  eval:
+    prefers: org:Membership
+    priority: 50
+    weight: 0.6
+    heuristicMode: eval:advisory
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: formal-organization
+  namespace: eval
+spec:
+  rdf:
+    type: eval:Heuristic
+  rdfs:
+    label: "Registered organisations are formal organisations"
+    comment: "When the text shows an organisation is legally registered (Ltd, Inc, GmbH, a company or charity number), type it org:FormalOrganization."
+  eval:
+    appliesTo: foaf:Organization
+    prefers: org:FormalOrganization
+    over: org:OrganizationalUnit
+    priority: 50
+    weight: 0.7
+    heuristicMode: eval:advisory
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: organizational-unit
+  namespace: eval
+spec:
+  rdf:
+    type: eval:Heuristic
+  rdfs:
+    label: "Parts of organisations are organisational units"
+    comment: "When a board, department, team or committee exists only within an organisation, type it org:OrganizationalUnit and link it with org:unitOf, not as an organisation of its own."
+  eval:
+    appliesTo: foaf:Organization
+    prefers: org:OrganizationalUnit
+    over: org:FormalOrganization
+    priority: 55
+    weight: 0.7
+    heuristicMode: eval:advisory
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: fictional-referent
+  namespace: eval
+spec:
+  rdf:
+    type: eval:Heuristic
+  rdfs:
+    label: "Fictional characters aren't people"
+    comment: "When the text, or a reliable source about this referent (not just the name), says it is fictional, it is not a foaf:Person. Cite this against the foaf:Person type."
+  eval:
+    appliesTo: foaf:Agent
+    over: foaf:Person
+    priority: 90
+    weight: 0.9
+    heuristicMode: eval:constraint
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: bcp14-requirement
+  namespace: eval
+spec:
+  rdf:
+    type: eval:Heuristic
+  rdfs:
+    label: "BCP 14 keywords make requirements"
+    comment: "When a sentence uses a BCP 14 keyword in capitals (MUST, SHOULD, MAY), its Statement is a requirement: add a dcterms:type Statement whose object is the bcp14 keyword."
+  eval:
+    priority: 50
+    weight: 0.8
+    heuristicMode: eval:advisory

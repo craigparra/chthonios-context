@@ -1,0 +1,275 @@
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX eval:    <https://chthonios.org/ns/eval#>
+PREFIX foaf:    <http://xmlns.com/foaf/0.1/>
+PREFIX org:     <http://www.w3.org/ns/org#>
+PREFIX owl:     <http://www.w3.org/2002/07/owl#>
+PREFIX prov:    <http://www.w3.org/ns/prov#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos:    <http://www.w3.org/2004/02/skos/core#>
+PREFIX vann:    <http://purl.org/vocab/vann/>
+PREFIX vcard:   <http://www.w3.org/2006/vcard/ns#>
+PREFIX xsd:     <http://www.w3.org/2001/XMLSchema#>
+
+<https://chthonios.org/ns/eval>
+    a owl:Ontology ;
+    dcterms:title "Evidence and cogency vocabulary" ;
+    dcterms:description "Evidence for and against Statements, the deterministic assessment of how well justified each Statement is (its cogency), the methods that compute it, and the modelling heuristics evidence can cite." ;
+    vann:preferredNamespacePrefix "eval" ;
+    vann:preferredNamespaceUri "https://chthonios.org/ns/eval#" ;
+    owl:versionInfo "1.0.0" .
+
+# Evidence
+
+eval:Evidence a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:label "evidence" ;
+    rdfs:comment "One atomic piece of evidence for or against a Statement or another piece of evidence. Its rdfs:comment states the claim in a short sentence." .
+
+eval:Basis a owl:Class ;
+    rdfs:subClassOf skos:Concept ;
+    rdfs:label "evidence basis" ;
+    rdfs:comment "Where a piece of evidence comes from: the corpus, a heuristic, a model's knowledge, the web or a person." .
+
+eval:basedOn a owl:ObjectProperty ;
+    rdfs:label "based on" ;
+    rdfs:comment "Where the evidence comes from." ;
+    rdfs:domain eval:Evidence ; rdfs:range eval:Basis .
+
+eval:quote a owl:DatatypeProperty ;
+    rdfs:label "quote" ;
+    rdfs:comment "A verbatim passage from the source that the evidence rests on." ;
+    rdfs:domain eval:Evidence ; rdfs:range xsd:string .
+
+eval:strength a owl:DatatypeProperty ;
+    rdfs:label "strength" ;
+    rdfs:comment "How directly the evidence bears on its target, from 0 to 1. Without it, 1." ;
+    rdfs:domain eval:Evidence ; rdfs:range xsd:decimal .
+
+eval:sourceKey a owl:DatatypeProperty ;
+    rdfs:label "source key" ;
+    rdfs:comment "Identifies the independent source the evidence comes from, when dcterms:source doesn't. Evidence with the same source key counts once." ;
+    rdfs:domain eval:Evidence ; rdfs:range xsd:string .
+
+eval:cites a owl:ObjectProperty ;
+    rdfs:label "cites" ;
+    rdfs:comment "The heuristic the evidence applies, for evidence whose basis is heuristic." ;
+    rdfs:domain eval:Evidence ; rdfs:range eval:Heuristic .
+
+eval:supports a owl:ObjectProperty ;
+    rdfs:label "supports" ;
+    rdfs:comment "The evidence counts for a Statement, or for another piece of evidence." ;
+    rdfs:domain eval:Evidence .
+
+eval:refutes a owl:ObjectProperty ;
+    rdfs:label "refutes" ;
+    rdfs:comment "The evidence counts against a Statement, or against another piece of evidence." ;
+    rdfs:domain eval:Evidence .
+
+# Assessments and methods
+
+eval:Assessment a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:label "assessment" ;
+    rdfs:comment "The current cogency of one Statement: how well the evidence for and against it justifies it, as computed by a method." .
+
+eval:assesses a owl:ObjectProperty ;
+    rdfs:label "assesses" ;
+    rdfs:comment "The Statement assessed." ;
+    rdfs:domain eval:Assessment .
+
+eval:score a owl:DatatypeProperty ;
+    rdfs:label "score" ;
+    rdfs:comment "Cogency over evidence of every basis, from 0 to 1. A measure of justification, not of truth." ;
+    rdfs:domain eval:Assessment ; rdfs:range xsd:decimal .
+
+eval:fidelity a owl:DatatypeProperty ;
+    rdfs:label "fidelity" ;
+    rdfs:comment "Cogency over evidence about what the text says: corpus, heuristic and human bases." ;
+    rdfs:domain eval:Assessment ; rdfs:range xsd:decimal .
+
+eval:veracity a owl:DatatypeProperty ;
+    rdfs:label "veracity" ;
+    rdfs:comment "Cogency over evidence about the world: model, web and human bases." ;
+    rdfs:domain eval:Assessment ; rdfs:range xsd:decimal .
+
+eval:margin a owl:DatatypeProperty ;
+    rdfs:label "margin" ;
+    rdfs:comment "The score less the best score among competing Statements (for a type, the competing types of the same subject). The score itself when nothing competes." ;
+    rdfs:domain eval:Assessment ; rdfs:range xsd:decimal .
+
+eval:supportSources a owl:DatatypeProperty ;
+    rdfs:label "supporting sources" ;
+    rdfs:comment "The number of distinct sources supporting the Statement." ;
+    rdfs:domain eval:Assessment ; rdfs:range xsd:integer .
+
+eval:refuteSources a owl:DatatypeProperty ;
+    rdfs:label "refuting sources" ;
+    rdfs:comment "The number of distinct sources refuting the Statement." ;
+    rdfs:domain eval:Assessment ; rdfs:range xsd:integer .
+
+eval:depth a owl:DatatypeProperty ;
+    rdfs:label "depth" ;
+    rdfs:comment "The longest chain of evidence about evidence that the score used." ;
+    rdfs:domain eval:Assessment ; rdfs:range xsd:integer .
+
+eval:dependents a owl:DatatypeProperty ;
+    rdfs:label "dependents" ;
+    rdfs:comment "The number of Statements that depend on this one: for a type, the Statements about its subject." ;
+    rdfs:domain eval:Assessment ; rdfs:range xsd:integer .
+
+eval:gate a owl:ObjectProperty ;
+    rdfs:label "gate" ;
+    rdfs:comment "The curation gate the method chose for the Statement." ;
+    rdfs:domain eval:Assessment ; rdfs:range skos:Concept .
+
+eval:Method a owl:Class ;
+    rdfs:subClassOf prov:Plan ;
+    rdfs:label "scoring method" ;
+    rdfs:comment "A deterministic method that turns evidence into assessments, with its parameters. Site-specific." .
+
+eval:computedBy a owl:ObjectProperty ;
+    rdfs:label "computed by" ;
+    rdfs:comment "The method, and so the version and parameters, that produced the assessment." ;
+    rdfs:domain eval:Assessment ; rdfs:range eval:Method .
+
+eval:version a owl:DatatypeProperty ;
+    rdfs:label "version" ;
+    rdfs:domain eval:Method ; rdfs:range xsd:string .
+
+eval:parameters a owl:DatatypeProperty ;
+    rdfs:label "parameters" ;
+    rdfs:comment "The method's parameters, as JSON." ;
+    rdfs:domain eval:Method ; rdfs:range xsd:string .
+
+# Heuristics
+
+eval:Heuristic a owl:Class ;
+    rdfs:subClassOf prov:Plan ;
+    rdfs:label "cites" ;
+    rdfs:comment "A modelling rule, written once, that evidence can cite. Its rdfs:comment states the rule for the agents that apply it." .
+
+eval:Mode a owl:Class ;
+    rdfs:subClassOf skos:Concept ;
+    rdfs:label "heuristic mode" .
+
+eval:appliesTo a owl:ObjectProperty ;
+    rdfs:label "applies to" ;
+    rdfs:comment "The class of things the heuristic is about." ;
+    rdfs:domain eval:Heuristic ; rdfs:range owl:Class .
+
+eval:prefers a owl:ObjectProperty ;
+    rdfs:label "prefers" ;
+    rdfs:comment "The class the heuristic chooses when it applies." ;
+    rdfs:domain eval:Heuristic ; rdfs:range owl:Class .
+
+eval:over a owl:ObjectProperty ;
+    rdfs:label "over" ;
+    rdfs:comment "The class the heuristic chooses against when it applies." ;
+    rdfs:domain eval:Heuristic ; rdfs:range owl:Class .
+
+eval:unless a owl:ObjectProperty ;
+    rdfs:label "unless" ;
+    rdfs:comment "An exception: when this other heuristic is also cited about the same Statement, this one doesn't count." ;
+    rdfs:domain eval:Heuristic ; rdfs:range eval:Heuristic .
+
+eval:priority a owl:DatatypeProperty ;
+    rdfs:label "priority" ;
+    rdfs:comment "Which heuristic wins when two conflict. Higher wins." ;
+    rdfs:domain eval:Heuristic ; rdfs:range xsd:integer .
+
+eval:weight a owl:DatatypeProperty ;
+    rdfs:label "weight" ;
+    rdfs:comment "How much one application of the heuristic counts as evidence, from 0 to 1." ;
+    rdfs:domain eval:Heuristic ; rdfs:range xsd:decimal .
+
+eval:heuristicMode a owl:ObjectProperty ;
+    rdfs:label "heuristic mode" ;
+    rdfs:comment "Advisory heuristics add to a score. A constraint refuting a Statement sets its score to 0." ;
+    rdfs:domain eval:Heuristic ; rdfs:range eval:Mode .
+
+eval:competesWith a owl:SymmetricProperty ;
+    rdfs:label "competes with" ;
+    rdfs:comment "Two classes are alternative choices for typing the same thing, though they aren't disjoint. Types of one subject in competing or disjoint classes are scored against each other." ;
+    rdfs:domain owl:Class ; rdfs:range owl:Class .
+
+# Concept schemes
+
+eval:BasisScheme a skos:ConceptScheme ;
+    dcterms:title "Evidence bases" .
+
+eval:corpus-verbatim a eval:Basis ; skos:inScheme eval:BasisScheme ;
+    skos:prefLabel "corpus, verbatim"@en ; skos:notation "corpus-verbatim" ;
+    skos:definition "A passage of the corpus states it, quoted word for word."@en .
+eval:corpus-inferred a eval:Basis ; skos:inScheme eval:BasisScheme ;
+    skos:prefLabel "corpus, inferred"@en ; skos:notation "corpus-inferred" ;
+    skos:definition "It follows from passages of the corpus without any of them stating it."@en .
+eval:heuristic-basis a eval:Basis ; skos:inScheme eval:BasisScheme ;
+    skos:prefLabel "heuristic"@en ; skos:notation "heuristic" ;
+    skos:definition "A modelling heuristic applies; the evidence cites it."@en .
+eval:model a eval:Basis ; skos:inScheme eval:BasisScheme ;
+    skos:prefLabel "model knowledge"@en ; skos:notation "model" ;
+    skos:definition "A language model's own knowledge, without a source to quote."@en .
+eval:web a eval:Basis ; skos:inScheme eval:BasisScheme ;
+    skos:prefLabel "web"@en ; skos:notation "web" ;
+    skos:definition "A web page, quoted, with its address and the date it was read."@en .
+eval:human a eval:Basis ; skos:inScheme eval:BasisScheme ;
+    skos:prefLabel "human"@en ; skos:notation "human" ;
+    skos:definition "A person's judgement, such as an ontologist's yes or no."@en .
+
+eval:ModeScheme a skos:ConceptScheme ;
+    dcterms:title "Heuristic modes" .
+
+eval:advisory a eval:Mode ; skos:inScheme eval:ModeScheme ;
+    skos:prefLabel "advisory"@en ;
+    skos:definition "Evidence citing the heuristic adds to a score like any other evidence."@en .
+eval:constraint a eval:Mode ; skos:inScheme eval:ModeScheme ;
+    skos:prefLabel "constraint"@en ;
+    skos:definition "Evidence citing the heuristic against a Statement sets its score to 0."@en .
+
+# Competing classes that aren't disjoint
+
+vcard:Individual eval:competesWith foaf:Person .
+
+# Starter heuristics
+
+eval:contact-only-person a eval:Heuristic ;
+    rdfs:label "Contact-only people are vCard individuals" ;
+    rdfs:comment "When a person appears only as a contact or directory entry (name, email, telephone, address, job title) and the text gives them no actions, relationships or biography, type them vcard:Individual, not foaf:Person." ;
+    eval:appliesTo foaf:Agent ; eval:prefers vcard:Individual ; eval:over foaf:Person ;
+    eval:unless eval:actor-person ;
+    eval:priority 50 ; eval:weight 0.7 ; eval:heuristicMode eval:advisory .
+
+eval:actor-person a eval:Heuristic ;
+    rdfs:label "People who act are FOAF people" ;
+    rdfs:comment "When the text has a person act, decide, own, lead, or relate to people or organisations, type them foaf:Person." ;
+    eval:appliesTo foaf:Agent ; eval:prefers foaf:Person ; eval:over vcard:Individual ;
+    eval:priority 60 ; eval:weight 0.7 ; eval:heuristicMode eval:advisory .
+
+eval:qualified-role a eval:Heuristic ;
+    rdfs:label "Roles with qualifiers are memberships" ;
+    rdfs:comment "When the text gives a person's role in an organisation with a date, title, unit or other qualifier, model it as an org:Membership node, not a direct org:memberOf or org:headOf." ;
+    eval:prefers org:Membership ;
+    eval:priority 50 ; eval:weight 0.6 ; eval:heuristicMode eval:advisory .
+
+eval:formal-organization a eval:Heuristic ;
+    rdfs:label "Registered organisations are formal organisations" ;
+    rdfs:comment "When the text shows an organisation is legally registered (Ltd, Inc, GmbH, a company or charity number), type it org:FormalOrganization." ;
+    eval:appliesTo foaf:Organization ; eval:prefers org:FormalOrganization ; eval:over org:OrganizationalUnit ;
+    eval:priority 50 ; eval:weight 0.7 ; eval:heuristicMode eval:advisory .
+
+eval:organizational-unit a eval:Heuristic ;
+    rdfs:label "Parts of organisations are organisational units" ;
+    rdfs:comment "When a board, department, team or committee exists only within an organisation, type it org:OrganizationalUnit and link it with org:unitOf, not as an organisation of its own." ;
+    eval:appliesTo foaf:Organization ; eval:prefers org:OrganizationalUnit ; eval:over org:FormalOrganization ;
+    eval:priority 55 ; eval:weight 0.7 ; eval:heuristicMode eval:advisory .
+
+eval:fictional-referent a eval:Heuristic ;
+    rdfs:label "Fictional characters aren't people" ;
+    rdfs:comment "When the text, or a reliable source about this referent (not just the name), says it is fictional, it is not a foaf:Person. Cite this against the foaf:Person type." ;
+    eval:appliesTo foaf:Agent ; eval:over foaf:Person ;
+    eval:priority 90 ; eval:weight 0.9 ; eval:heuristicMode eval:constraint .
+
+eval:bcp14-requirement a eval:Heuristic ;
+    rdfs:label "BCP 14 keywords make requirements" ;
+    rdfs:comment "When a sentence uses a BCP 14 keyword in capitals (MUST, SHOULD, MAY), its Statement is a requirement: add a dcterms:type Statement whose object is the bcp14 keyword." ;
+    eval:priority 50 ; eval:weight 0.8 ; eval:heuristicMode eval:advisory .

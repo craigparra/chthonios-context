@@ -21,25 +21,25 @@ Defined in `eval/index.ttl` and generated through the normal pipeline, except th
 | Term | Type | Meaning |
 |---|---|---|
 | `eval:Evidence` | Class ⊑ `prov:Entity` | One atomic piece of evidence. `rdfs:comment` holds the short claim. |
-| `eval:basis` | ObjectProperty → `skos:Concept` | Where the evidence comes from: a concept in `eval:BasisScheme` |
+| `eval:basedOn` | ObjectProperty → `skos:Concept` | Where the evidence comes from: a concept in `eval:BasisScheme` |
 | `eval:quote` | DatatypeProperty, `xsd:string` | A verbatim passage, when there is one |
 | `eval:strength` | DatatypeProperty, `xsd:decimal` in [0, 1] | How directly the evidence bears on its target (default 1) |
 | `eval:sourceKey` | DatatypeProperty, `xsd:string` | Independence group, when `dcterms:source` doesn't identify it |
-| `eval:heuristic` | ObjectProperty → `eval:Heuristic` | The heuristic applied, for basis `heuristic` |
+| `eval:cites` | ObjectProperty → `eval:Heuristic` | The heuristic applied, for basis `heuristic` |
 | `eval:supports`, `eval:refutes` | ObjectProperty, domain `eval:Evidence` | Evidence for or against a Statement or another Evidence (chains) |
 | `eval:Assessment` | Class ⊑ `prov:Entity` | The current score of one Statement, named `<statement>-assessment` |
 | `eval:assesses` | ObjectProperty | The Statement assessed |
 | `eval:score`, `eval:fidelity`, `eval:veracity`, `eval:margin` | DatatypeProperty, `xsd:decimal` | All bases; text bases (corpus, heuristic, human); world bases (model, web, human); lead over the best competing type |
 | `eval:supportSources`, `eval:refuteSources`, `eval:depth`, `eval:dependents` | DatatypeProperty, `xsd:integer` | Distinct supporting and refuting sources, deepest chain used, Statements depending on the subject's typing |
 | `eval:gate` | ObjectProperty → `skos:Concept` | The gate the method chose |
-| `eval:method` | ObjectProperty → `eval:Method` | The method and version that produced it |
+| `eval:computedBy` | ObjectProperty → `eval:Method` | The method and version that produced it |
 | `eval:Method` | Class ⊑ `prov:Plan` | A scoring method: `eval:version`, `eval:parameters` (JSON) |
 | `eval:Heuristic` | Class ⊑ `prov:Plan` | A modelling rule, written once by the ontologist |
 | `eval:appliesTo`, `eval:prefers`, `eval:over` | ObjectProperty → `owl:Class` | Where a heuristic applies, and the type it prefers over another |
 | `eval:unless` | ObjectProperty → `eval:Heuristic` | An exception: when that heuristic is also cited, this one doesn't count |
-| `eval:priority` | `xsd:integer`; `eval:weight` `xsd:decimal`; `eval:mode` → `eval:ModeScheme` (`advisory`, `constraint`) | |
+| `eval:priority` | `xsd:integer`; `eval:weight` `xsd:decimal`; `eval:heuristicMode` → `eval:ModeScheme` (`advisory`, `constraint`) | |
 | `eval:competesWith` | SymmetricProperty, `owl:Class` ↔ `owl:Class` | Two classes compete as a modelling choice, though they aren't disjoint (`vcard:Individual` and `foaf:Person`) |
-| `eval:BasisScheme` | `corpus-verbatim`, `corpus-inferred`, `heuristic`, `model`, `web`, `human` | |
+| `eval:BasisScheme` | `corpus-verbatim`, `corpus-inferred`, `heuristic-basis`, `model`, `web`, `human` | |
 | Gates (`eval/gates.yaml`) | `eval:auto-accepted` ⊑ `context:accepted`, `eval:escalated` ⊑ `context:draft`, `eval:insufficient` ⊑ `context:candidate` | |
 
 Links are Statements in the target's namespace and graph: `<evidence> eval:supports <statement>`. Evidence and Assessments are resources whose `spec` describes them fully (they are process resources, not corpus claims).

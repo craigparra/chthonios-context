@@ -12,7 +12,7 @@ os.chdir(root)
 def docs(p): return [d for d in yaml.safe_load_all(open(p)) if d]
 
 schemas = []
-VOCABS = ["rdfs", "rdf", "dcam", "dc", "dcterms", "dcmitype", "xsd", "owl", "skos", "skosxl", "foaf", "vann", "prov", "time", "vcard", "org", "dcat", "rfc", "bcp14", "bibo"]
+VOCABS = ["rdfs", "rdf", "dcam", "dc", "dcterms", "dcmitype", "xsd", "owl", "skos", "skosxl", "foaf", "vann", "prov", "time", "vcard", "org", "dcat", "rfc", "bcp14", "bibo", "eval"]
 for p in ["default/ResourceSchema/index.yaml", "rdfs/schemas.yaml"] + [f"{v}/ref-schemas.yaml" for v in VOCABS]:
     schemas += [d["spec"]["schema"] for d in docs(p) if d.get("kind") == "ResourceSchema" and "schema" in d["spec"]]
 crds = {}
@@ -38,7 +38,7 @@ def check_file(p):
     print(("PASS" if not bad else "UNEXPECTED") + f": {p}: {len(ds)-len(bad)}/{len(ds)} valid", bad[:3])
 
 for p in [f"{v}/{f}.yaml" for v in VOCABS for f in ["classes", "properties", "instances", "statements"]] + \
-         ["rdfs/examples.yaml", "context/resources/index.yaml"]:
+         ["rdfs/examples.yaml", "context/resources/index.yaml", "eval/gates.yaml"]:
     check_file(p)
 
 ex = docs("rdfs/examples.yaml")
@@ -158,6 +158,30 @@ check("negative: bibo:status points at a Report (range DocumentStatus)", mk(G9("
 check("negative: bibo:cites points at an rfc RfcDocument (not a bibo:Document)", mk(G9("bibo"), "Report", "q3-review", "context", {"bibo": {"cites": r9("rfc", "RfcDocument", "rfc2119")}}), False)
 _bi = {d["metadata"]["name"]: d["apiVersion"].split(".")[0] + " " + d["kind"] for d in _y.safe_load_all(open("bibo/instances.yaml")) if d}
 print(("PASS" if _bi.get("bdarcus") == "foaf Person" and _bi.get("status-draft") == "bibo DocumentStatus" else "UNEXPECTED") + f": owl:Thing and owl:NamedIndividual lose to real types -> bdarcus {_bi.get('bdarcus')}, status-draft {_bi.get('status-draft')}")
+
+EV = G9("eval")
+def basis(n): return {"namespace": "eval", "apiVersion": EV, "kind": "Basis", "name": n}
+check("eval Evidence with basis, quote, strength, source and attribution", mk(EV, "Evidence", "alice-ev-1", "acme", {
+    "rdfs": {"comment": {"value": "Alice is mentioned as an employee in section 3", "language": "en"}},
+    "eval": {"basedOn": basis("corpus-verbatim"), "quote": "Alice Example, an employee of Acme", "strength": 0.8},
+    "dcterms": {"source": {"namespace": "acme", "apiVersion": G9("bibo"), "kind": "DocumentPart", "name": "s3"}}}))
+check("negative: eval:basedOn points at a Person (range Basis)", mk(EV, "Evidence", "e", "acme", {"eval": {"basedOn": r9("foaf", "Person", "alice")}}), False)
+check("negative: eval:priority on Evidence (domain Heuristic)", mk(EV, "Evidence", "e", "acme", {"eval": {"priority": 5}}), False)
+check("eval Assessment with scores, counts, gate and method", mk(EV, "Assessment", "t-assessment", "acme", {
+    "eval": {"assesses": {"namespace": "acme", "apiVersion": CTX, "kind": "Statement", "name": "t"}, "score": 0.83, "fidelity": 0.9,
+             "veracity": 0.4, "margin": 0.5, "supportSources": 3, "refuteSources": 1, "depth": 2, "dependents": 4,
+             "gate": {"namespace": "eval", "apiVersion": G9("skos"), "kind": "Concept", "name": "auto-accepted"},
+             "computedBy": {"namespace": "eval", "apiVersion": EV, "kind": "Method", "name": "default"}}}))
+check("eval Heuristic with prefers, over, unless, priority, weight and mode", mk(EV, "Heuristic", "h", "eval", {
+    "eval": {"appliesTo": {"namespace": "foaf", "apiVersion": G9("owl"), "kind": "Class", "name": "Agent"},
+             "prefers": {"namespace": "vcard", "apiVersion": G9("owl"), "kind": "Class", "name": "Individual"},
+             "over": {"namespace": "foaf", "apiVersion": G9("owl"), "kind": "Class", "name": "Person"},
+             "unless": {"namespace": "eval", "apiVersion": EV, "kind": "Heuristic", "name": "actor-person"},
+             "priority": 50, "weight": 0.7, "heuristicMode": {"namespace": "eval", "apiVersion": EV, "kind": "Mode", "name": "advisory"}}}))
+_ei = {d["metadata"]["name"]: d["kind"] for d in _y.safe_load_all(open("eval/instances.yaml")) if d}
+print(("PASS" if sum(1 for k in _ei.values() if k == "Heuristic") == 7 and _ei.get("corpus-verbatim") == "Basis" else "UNEXPECTED") + f": eval has 7 starter heuristics and the basis concepts -> {sorted(_ei.items())[:4]}...")
+_cw = [d for d in _y.safe_load_all(open("eval/statements.yaml")) if d and isinstance(d["spec"]["predicate"], dict) and d["spec"]["predicate"].get("name") == "competesWith"]
+print(("PASS" if any(d["spec"]["subject"].get("name") == "Individual" and d["spec"]["object"].get("name") == "Person" for d in _cw) else "UNEXPECTED") + ": vcard:Individual eval:competesWith foaf:Person is a typed Statement")
 
 V = Draft202012Validator(crds[(CTX, "Statement")], registry=reg)
 base = {"apiVersion": CTX, "kind": "Statement", "metadata": {"name": "t"}, "spec": {"subject": {"kind": "Resource", "name": "a"}, "predicate": "p", "object": "o"}}

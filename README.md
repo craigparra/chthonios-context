@@ -27,8 +27,8 @@ This README is for maintainers. It isn't uploaded. The reader-facing overview is
 
 ```sh
 # Every loaded vocabulary, in load order. Add a new one to both lists, and its prefix to tools/prefixes.yaml.
-ALL=(rdfs/resources.yaml rdf/resources.yaml dcam/resources.yaml dc/resources.yaml dcterms/resources.yaml dcmitype/resources.yaml xsd/resources.yaml owl/resources.yaml skos/resources.yaml skosxl/resources.yaml foaf/resources.yaml vann/resources.yaml prov/resources.yaml time/resources.yaml vcard/resources.yaml org/resources.yaml dcat/resources.yaml rfc/resources.yaml bcp14/resources.yaml bibo/resources.yaml)
-VOCABS=(rdfs rdf dcam dc dcterms dcmitype xsd owl skos skosxl foaf vann prov time vcard org dcat rfc bcp14 bibo)
+ALL=(rdfs/resources.yaml rdf/resources.yaml dcam/resources.yaml dc/resources.yaml dcterms/resources.yaml dcmitype/resources.yaml xsd/resources.yaml owl/resources.yaml skos/resources.yaml skosxl/resources.yaml foaf/resources.yaml vann/resources.yaml prov/resources.yaml time/resources.yaml vcard/resources.yaml org/resources.yaml dcat/resources.yaml rfc/resources.yaml bcp14/resources.yaml bibo/resources.yaml eval/resources.yaml)
+VOCABS=(rdfs rdf dcam dc dcterms dcmitype xsd owl skos skosxl foaf vann prov time vcard org dcat rfc bcp14 bibo eval)
 
 # 0. Curated subsets (bibo): regenerate index.ttl from source/ and subset.yaml
 .venv/bin/python -I tools/subset.py bibo
@@ -66,7 +66,7 @@ An apply of about 1,000 statements or more outlasts the service's 60-second repl
 To republish only the documents:
 
 ```sh
-for ns in context rdfs rdf dcam dc dcterms dcmitype xsd owl skos skosxl foaf vann prov time vcard org dcat rfc bcp14 bibo schema; do
+for ns in context rdfs rdf dcam dc dcterms dcmitype xsd owl skos skosxl foaf vann prov time vcard org dcat rfc bcp14 bibo eval schema; do
   curl -s -F "document=@$ns/index.md;type=text/markdown" http://localhost:8080/iac/documents/$ns > /dev/null
   [ -f $ns/index.ttl ] && curl -s -F "document=@$ns/index.ttl;type=text/turtle" http://localhost:8080/iac/documents/$ns > /dev/null
 done
