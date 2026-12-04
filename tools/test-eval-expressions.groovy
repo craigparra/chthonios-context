@@ -70,9 +70,14 @@ def defs = route?.spec?.definition*.route
 check('the Route is iac Route eval/evidence-events with two routes', route.kind == 'Route' && route.metadata.namespace == 'eval' && defs?.size() == 2)
 check('the topic consumer is leader-elected (master:)', defs[0].from.uri.startsWith('master:') && defs[0].from.uri.contains('PRIVILEGED.TOPIC.SERVICE.IAC.V1.EVENT'))
 def routeText = new File('eval/routes.yaml').text
-check('only supports and refutes are forwarded', routeText.contains('"name\\":\\"supports') && routeText.contains('"name\\":\\"refutes') && !routeText.contains('score'))
+check('only supports and refutes are forwarded', routeText.readLines().findAll { it.contains('simple:') }.with { f -> f.any { it.contains('(supports|refutes)') } && !f.any { it.contains('score') || it.contains('status') } })
+check('the topic has exactly one consumer per node (concurrentConsumers=1&maxConcurrentConsumers=1)', defs[0].from.uri.contains('concurrentConsumers=1&maxConcurrentConsumers=1'))
+check('the queue has bounded consumers', (defs[1].from.uri =~ /maxConcurrentConsumers=[1-4]\b/).find())
+check('the queue is not transacted (no redelivery storms; POST /rescore repairs)', !defs[1].from.uri.contains('transacted'))
+def simples = []; routeText.eachMatch(/simple: "([^"\n]*(?:\\"[^"\n]*)*)"/) { m -> simples << m[1] }
+check('each filter has a single condition (no && or ||)', simples && simples.every { !it.contains('&&') && !it.contains('||') })
 check('IAM headers are removed before the queue', routeText.contains('x-chth-iam*'))
-check('the service URI is a site property with a local default', defs[1].from.uri.contains('transacted=true') && routeText.contains('{{chthonios.eval.uri:http://localhost:8000}}/events'))
+check('the service URI is a site property with a local default', routeText.contains('{{chthonios.eval.uri:http://localhost:8000}}/events'))
 
 println(failures ? "${failures} failed" : 'all passed')
 System.exit(failures ? 1 : 0)
