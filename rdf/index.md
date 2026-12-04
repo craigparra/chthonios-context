@@ -20,7 +20,7 @@ sources:
     title: RDF 1.2 Concepts and Abstract Syntax
 ---
 
-Part of the [chthonios context reference](../context/index.md). The ingested Turtle is [`index.ttl`](index.ttl).
+Part of the [chthonios context reference](../context/index.md). The ingested Turtle is [`index.ttl`](index.ttl). Its current statements can be browsed as a graph in [`index.html`](index.html).
 
 The RDF vocabulary holds the data model's own terms: `rdf:type`, `rdf:Property`, lists (`rdf:List`, `rdf:first`, `rdf:rest`, `rdf:nil`), containers (`rdf:Bag`, `rdf:Seq`, `rdf:Alt`), `rdf:Statement`, and the datatypes `rdf:langString`, `rdf:HTML`, `rdf:XMLLiteral` and `rdf:JSON`.
 
@@ -49,6 +49,7 @@ The source is the RDF 1.2 working draft. Compared with RDF 1.1 it adds:
 | Version identifiers | `Resource` (`rdfs.chthonios.org/v1`) | 4 | [list](../../namespaces/rdf/Resource?apiVersion=rdfs.chthonios.org/v1&offset=0&limit=25) |
 | The ontology `22-rdf-syntax-ns` | `Ontology` (`owl.chthonios.org/v1`) | 1 | [get](../../namespaces/rdf/Ontology/22-rdf-syntax-ns?apiVersion=owl.chthonios.org/v1) |
 | Statements | `Statement` (`context.chthonios.org/v1`) | 182 | [list](../../namespaces/rdf/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) |
+| The graph view `index-html`, and the Statements describing it (not counted above) | `Document` (`bibo.chthonios.org/v1`), `Statement` | 1 + 9 | [index.html](index.html), [get](../../namespaces/rdf/Document/index-html?apiVersion=bibo.chthonios.org/v1), [statements](../../kinds/Statement?apiVersion=context.chthonios.org/v1&w=subject%20=%20bibo.chthonios.org/v1/rdf/Document/index-html) |
 
 Each query link lists with `apiVersion` (required: kind names repeat across vocabularies) and pages with `offset` and `limit`. Raise `offset` by `limit` for the next page.
 

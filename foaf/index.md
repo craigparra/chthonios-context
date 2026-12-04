@@ -17,7 +17,7 @@ sources:
     title: FOAF Vocabulary Specification
 ---
 
-Part of the [chthonios context reference](../context/index.md). The ingested Turtle is [`index.ttl`](index.ttl).
+Part of the [chthonios context reference](../context/index.md). The ingested Turtle is [`index.ttl`](index.ttl). Its current statements can be browsed as a graph in [`index.html`](index.html).
 
 FOAF describes people and the things around them:
 - **Agents:** `Agent`, `Person`, `Organization` and `Group`.
@@ -45,6 +45,7 @@ For a person, use FOAF. For organisational structure (units, posts, roles, membe
 | Properties | 27 `ObjectProperty`, 23 `DatatypeProperty`, 7 `InverseFunctionalProperty`, 4 `FunctionalProperty`, 1 `AnnotationProperty` | 62 | [InverseFunctionalProperty](../../namespaces/foaf/InverseFunctionalProperty?apiVersion=owl.chthonios.org/v1&offset=0&limit=25), [FunctionalProperty](../../namespaces/foaf/FunctionalProperty?apiVersion=owl.chthonios.org/v1&offset=0&limit=25), [DatatypeProperty](../../namespaces/foaf/DatatypeProperty?apiVersion=owl.chthonios.org/v1&offset=0&limit=25), [ObjectProperty](../../namespaces/foaf/ObjectProperty?apiVersion=owl.chthonios.org/v1&offset=0&limit=25), [AnnotationProperty](../../namespaces/foaf/AnnotationProperty?apiVersion=owl.chthonios.org/v1&offset=0&limit=25) |
 | The ontology `foaf-0_1` | `Ontology` (`owl.chthonios.org/v1`) | 1 | [get](../../namespaces/foaf/Ontology/foaf-0_1?apiVersion=owl.chthonios.org/v1) |
 | Statements | `Statement` (`context.chthonios.org/v1`) | 626 | [list](../../namespaces/foaf/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) |
+| The graph view `index-html`, and the Statements describing it (not counted above) | `Document` (`bibo.chthonios.org/v1`), `Statement` | 1 + 9 | [index.html](index.html), [get](../../namespaces/foaf/Document/index-html?apiVersion=bibo.chthonios.org/v1), [statements](../../kinds/Statement?apiVersion=context.chthonios.org/v1&w=subject%20=%20bibo.chthonios.org/v1/foaf/Document/index-html) |
 
 Each query link lists with `apiVersion` (required: kind names repeat across vocabularies) and pages with `offset` and `limit`. Raise `offset` by `limit` for the next page.
 

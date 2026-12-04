@@ -1,0 +1,84 @@
+# chthonios-context: agent guide
+
+This repository stages the chthonios **context base**: the reference vocabularies (RDF, RDFS, OWL, Dublin Core, SKOS, FOAF, PROV, OWL-Time, vCard, ORG, DCAT, RFC, BCP 14, BIBO), as chthonios kinds, typed term resources and `context.chthonios.org/v1` `Statement`s, plus the documents that describe each namespace. Applying it to a chthonios service gives the service the vocabularies new knowledge is built on.
+
+- [`README.md`](README.md): the maintainers' notes. Layout, the generation pipeline, and the generator rules.
+- [`context/index.md`](context/index.md): the reader-facing overview, served at `/iac/documents/context/index.md`. Read it for the data model: kinds, references, `Statement` vs `rdf:Statement`, and the `apiVersion` collisions.
+
+## Working rules
+
+- **Run everything from the repository root.** Python is `.venv/bin/python -I` (`python3 -m venv .venv && .venv/bin/pip install jsonschema referencing pyyaml`).
+- **The service** is `http://localhost:8080/iac` by default (`.http/http-client.env.json`). Below, `BASE` is that URL. `.http/http-client.private.env.json` holds secrets: never print or commit it.
+- **Generated files aren't edited by hand.** These are `CustomResourceDefinitions.yaml`, `ref-schemas.yaml`, `classes.yaml`, `properties.yaml`, `instances.yaml`, `statements.yaml`, `resources.yaml` and `.bruno/`. Change `index.ttl`, `iris.yaml`, `tools/prefixes.yaml`, `bibo/subset.yaml` or the tools, then regenerate (README, "Pipeline"). Hand-written exceptions: `rdfs/schemas.yaml`, `context/status.yaml`, `default/`.
+- **Always give `apiVersion`**, in references and on every list, get or delete by kind (`?apiVersion=`). Kind names collide across groups (`Statement`, `Resource`, `Class`). Names are matched case-insensitively.
+- **Large applies time out.** About 1,000 documents or more outlast the service's 60-second reply and return 504, possibly partway. Use `tools/apply.py`: it batches, compares with the server and re-applies what's missing.
+- **Served documents.** Each `<ns>/index.md` (with `index.ttl` and `index.html`) is read from the service at `/iac/documents/<ns>/<file>`, not from the file system:
+  - It's OKF, and must not contain planning or build information (load dates, "applied/validated", tool changes, commands to regenerate, open questions, next steps). Those go in `README.md`.
+  - Relative links match server paths (`../foaf/index.md`, `index.ttl`, `../../namespaces/...`), and every vocabulary page links back to `../context/index.md`.
+  - After editing one, re-upload it (see step 8 below) and check its links resolve on the server.
+- **Ask before changing the service** beyond what the task asked for. Uploads and applies are visible to everyone who uses it.
+
+## Loading into a fresh, empty service
+
+The service must allow documents of a few MB: `chthonios.service.iac.document.stores.default.max.size` (the `default` profile sets 20,000,000; the code default, 50,000, refuses `prov/index.ttl` and every graph view). Load order matters: namespaces, then value schemas, then kinds, then typed resources, then Statements. Every vocabulary's kinds have a closed group for every vocabulary, so all of them are applied together.
+
+Not run end to end against an empty server: it's the order `.http/http-client.http` arrived at incrementally, without its repair steps (the deletes and re-applies of earlier generations). Check the counts in step 10.
+
+```zsh
+BASE=http://localhost:8080/iac
+apply() { .venv/bin/python -I tools/apply.py --base $BASE "$@"; }
+VOCABS=(rdfs rdf dcam dc dcterms dcmitype xsd owl skos skosxl foaf vann prov time vcard org dcat rfc bcp14 bibo)
+
+# 1. Core: API groups, the iac value schemas, event index and log policies
+apply default/ApiGroup/index.yaml default/ResourceSchema/index.yaml default/ResourceIndexPolicy/Event.yaml default/ResourceLogPolicy/index.yaml
+# 2. The Statement kind and its index policies (subject, predicate, object, context)
+apply default/CustomResourceDefinitions/Statement.yaml default/ResourceIndexPolicy/context-chthonios-org-v1-Statement.yaml default/ResourceIndexPolicy/rdf-chthonios-org-v1-Statement.yaml
+# 3. Namespaces: context, and one per vocabulary (plus schema, for schema: CURIEs)
+apply default/Namespace/context.yaml default/Namespace/index.yaml
+# 4. Value schemas: the shared ones first, then each vocabulary's reference schemas (some files are empty)
+apply rdfs/schemas.yaml $^VOCABS/ref-schemas.yaml
+# 5. Kinds
+apply $^VOCABS/CustomResourceDefinitions.yaml
+# 6. Typed term resources
+T=(); for ns in $VOCABS; do T+=($ns/instances.yaml $ns/classes.yaml $ns/properties.yaml); done; apply $T
+# 7. The context status vocabulary (needs owl and skos), then Statements (PROV's statements about statements follow its triples)
+apply context/status.yaml
+apply $^VOCABS/statements.yaml
+# 8. Documents: index.md and index.ttl per namespace (rfc also has rfc-bcp14-example.ttl)
+for ns in context $VOCABS schema; do
+  curl -s -o /dev/null -w "$ns index.md %{http_code}\n" -F "document=@$ns/index.md;type=text/markdown" $BASE/documents/$ns
+  [ -f $ns/index.ttl ] && curl -s -o /dev/null -w "$ns index.ttl %{http_code}\n" -F "document=@$ns/index.ttl;type=text/turtle" $BASE/documents/$ns
+done
+curl -s -o /dev/null -w "rfc example %{http_code}\n" -F "document=@rfc/rfc-bcp14-example.ttl;type=text/turtle" $BASE/documents/rfc
+# 9. Graph views: renders <ns>/index.html from what's now on the server, uploads it and applies its Statements
+.venv/bin/python -I tools/views.py --publish
+# 10. Check: each namespace's Statement count matches its statements.yaml (plus 8 to 15 for its graph view)
+for ns in $VOCABS; do echo "$ns $(grep -c '^kind: Statement' $ns/statements.yaml) $(curl -s "$BASE/namespaces/$ns/Statement?apiVersion=context.chthonios.org/v1&limit=1" | python3 -c 'import json,sys;print(json.load(sys.stdin)["metadata"]["count"])')"; done
+```
+
+Optional:
+- `context/resources/index.yaml` is sample data (two people and a Statement between them). Apply it after step 7 if you want an example in `context`.
+- `default/Aliases`, `Role`, `RoleBinding` and `ResourceLogPolicyBinding` aren't part of the load.
+
+Each step is idempotent: rerun the whole sequence, or any step, after a failure. To validate the YAML without a service: `.venv/bin/python -I tools/validate.py .`
+
+## Tools
+
+| Tool | Does |
+|---|---|
+| `tools/ttl-to-yaml.groovy`, `tools/generate-crds.groovy` | The generators: Turtle to resources, kinds, typed resources and Statements. They need Groovy, and Jena's `riot` on the `PATH`. See README "Pipeline" |
+| `tools/subset.py` | Regenerates `bibo/index.ttl` from `bibo/source/` and `bibo/subset.yaml` |
+| `tools/validate.py` | Validates every generated file against the CRD schemas, offline |
+| `tools/apply.py` | Applies YAML in batches and re-applies what's missing; exits 1 if anything is still missing |
+| `tools/views.py` | Renders, and with `--publish` uploads and applies, each namespace's graph view (`<ns>/index.html`, `<ns>/view.yaml`, gitignored) |
+| `tools/http-to-bruno.groovy` | Regenerates `.bruno/` from `.http/http-client.http` |
+| `.http/http-client.http` | The incremental apply history, for the JetBrains HTTP client. It records how this server got where it is, including its repair steps. Use the sequence above for a fresh server |
+
+## Skills
+
+In `.claude/skills/`:
+
+| Skill | Use it when |
+|---|---|
+| `corpus-to-statements` | Turning a document or other text into curated Statements in a namespace of its own: claims with verbatim evidence, entities, vocabulary terms (`scripts/terms.py search/get/props` finds them), named graphs, a `context:status` on each Statement, and review rounds with an ontologist. `scripts/check.py` checks the result |
+| `graph-view` | Making a navigable, self-contained HTML page of any set of Statements (files, a namespace, a query). The page describes itself with Statements, so it can be uploaded and applied as part of the graph. `tools/views.py` uses it for the namespace views |

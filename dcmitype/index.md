@@ -17,7 +17,7 @@ sources:
     title: The dcterms namespace (DCMI Metadata Terms) and Dublin Core
 ---
 
-Part of the [chthonios context reference](../context/index.md). The ingested Turtle is [`index.ttl`](index.ttl).
+Part of the [chthonios context reference](../context/index.md). The ingested Turtle is [`index.ttl`](index.ttl). Its current statements can be browsed as a graph in [`index.html`](index.html).
 
 The DCMI Type Vocabulary (`http://purl.org/dc/dcmitype/`) is a short list of general resource types: `Collection`, `Dataset`, `Event`, `Image`, `InteractiveResource`, `MovingImage`, `PhysicalObject`, `Service`, `Software`, `Sound`, `StillImage` and `Text`. `MovingImage` and `StillImage` are subclasses of `Image`.
 
@@ -33,6 +33,7 @@ Use a DCMI type when a coarse classification is enough: a piece of text, an imag
 | Classes | `Class` (`rdfs.chthonios.org/v1`) | 12 | [list](../../namespaces/dcmitype/Class?apiVersion=rdfs.chthonios.org/v1&offset=0&limit=25) |
 | The ontology `dcmitype` | `Resource` (`rdfs.chthonios.org/v1`) | 1 | [get](../../namespaces/dcmitype/Resource/dcmitype?apiVersion=rdfs.chthonios.org/v1) |
 | Statements | `Statement` (`context.chthonios.org/v1`) | 89 | [list](../../namespaces/dcmitype/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) |
+| The graph view `index-html`, and the Statements describing it (not counted above) | `Document` (`bibo.chthonios.org/v1`), `Statement` | 1 + 8 | [index.html](index.html), [get](../../namespaces/dcmitype/Document/index-html?apiVersion=bibo.chthonios.org/v1), [statements](../../kinds/Statement?apiVersion=context.chthonios.org/v1&w=subject%20=%20bibo.chthonios.org/v1/dcmitype/Document/index-html) |
 
 Each query link lists with `apiVersion` (required: kind names repeat across vocabularies) and pages with `offset` and `limit`. Raise `offset` by `limit` for the next page.
 

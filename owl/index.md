@@ -20,7 +20,7 @@ sources:
     title: OWL 2 Web Ontology Language Mapping to RDF Graphs
 ---
 
-Part of the [chthonios context reference](../context/index.md). The ingested Turtle is [`index.ttl`](index.ttl).
+Part of the [chthonios context reference](../context/index.md). The ingested Turtle is [`index.ttl`](index.ttl). Its current statements can be browsed as a graph in [`index.html`](index.html).
 
 OWL 2 is the ontology layer above [RDFS](../rdfs/index.md). It adds ontology headers (`owl:Ontology`, `owl:imports`, `owl:versionInfo`), typed properties (`ObjectProperty`, `DatatypeProperty`, `AnnotationProperty`), property characteristics (`TransitiveProperty`, `SymmetricProperty`, `FunctionalProperty`, ...), equivalence and identity (`equivalentClass`, `equivalentProperty`, `sameAs`), disjointness, and class expressions (`Restriction`, `unionOf`, `intersectionOf`).
 
@@ -42,6 +42,7 @@ In your own data, OWL properties such as `owl.sameAs`, `owl.equivalentClass` and
 | Properties | 40 `Property` (`rdf`), 5 `AnnotationProperty`, 2 each of `ObjectProperty`, `DatatypeProperty` and `OntologyProperty` (`owl`) | 51 | [Property](../../namespaces/owl/Property?apiVersion=rdf.chthonios.org/v1&offset=0&limit=25), [AnnotationProperty](../../namespaces/owl/AnnotationProperty?apiVersion=owl.chthonios.org/v1&offset=0&limit=25), [DatatypeProperty](../../namespaces/owl/DatatypeProperty?apiVersion=owl.chthonios.org/v1&offset=0&limit=25), [ObjectProperty](../../namespaces/owl/ObjectProperty?apiVersion=owl.chthonios.org/v1&offset=0&limit=25), [OntologyProperty](../../namespaces/owl/OntologyProperty?apiVersion=owl.chthonios.org/v1&offset=0&limit=25) |
 | The ontology `owl` | `Ontology` | 1 | [get](../../namespaces/owl/Ontology/owl?apiVersion=owl.chthonios.org/v1) |
 | Statements | `Statement` (`context.chthonios.org/v1`) | 450 | [list](../../namespaces/owl/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) |
+| The graph view `index-html`, and the Statements describing it (not counted above) | `Document` (`bibo.chthonios.org/v1`), `Statement` | 1 + 9 | [index.html](index.html), [get](../../namespaces/owl/Document/index-html?apiVersion=bibo.chthonios.org/v1), [statements](../../kinds/Statement?apiVersion=context.chthonios.org/v1&w=subject%20=%20bibo.chthonios.org/v1/owl/Document/index-html) |
 
 Each query link lists with `apiVersion` (required: kind names repeat across vocabularies) and pages with `offset` and `limit`. Raise `offset` by `limit` for the next page.
 

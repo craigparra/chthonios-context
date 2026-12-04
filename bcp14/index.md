@@ -17,7 +17,7 @@ sources:
     title: "RFC 8174: Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words"
 ---
 
-Part of the [chthonios context reference](../context/index.md). The ingested Turtle is [`index.ttl`](index.ttl).
+Part of the [chthonios context reference](../context/index.md). The ingested Turtle is [`index.ttl`](index.ttl). Its current statements can be browsed as a graph in [`index.html`](index.html).
 
 BCP 14 (RFC 2119, updated by RFC 8174) defines the keywords specifications use to state how strong a requirement is. This vocabulary holds them as a [SKOS](../skos/index.md) concept scheme, with the namespace `https://github.com/alt-code-ai/semantic-web/ont/bcp14#` (version `0.1-prototype`). It isn't published as Turtle anywhere else.
 
@@ -43,6 +43,7 @@ Use the keywords to tag requirements, policies and rules in your own namespaces 
 | Keywords | `Keyword` | 11 | [list](../../namespaces/bcp14/Keyword?apiVersion=bcp14.chthonios.org/v1&offset=0&limit=25) |
 | The ontology `bcp14` | `Ontology` (`owl.chthonios.org/v1`) | 1 | [get](../../namespaces/bcp14/Ontology/bcp14?apiVersion=owl.chthonios.org/v1) |
 | Statements | `Statement` (`context.chthonios.org/v1`) | 94 | [list](../../namespaces/bcp14/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) |
+| The graph view `index-html`, and the Statements describing it (not counted above) | `Document` (`bibo.chthonios.org/v1`), `Statement` | 1 + 9 | [index.html](index.html), [get](../../namespaces/bcp14/Document/index-html?apiVersion=bibo.chthonios.org/v1), [statements](../../kinds/Statement?apiVersion=context.chthonios.org/v1&w=subject%20=%20bibo.chthonios.org/v1/bcp14/Document/index-html) |
 
 Each query link lists with `apiVersion` (required: kind names repeat across vocabularies) and pages with `offset` and `limit`. Raise `offset` by `limit` for the next page.
 

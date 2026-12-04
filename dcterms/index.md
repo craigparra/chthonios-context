@@ -26,7 +26,7 @@ sources:
     title: DCMI Metadata Terms (specification)
 ---
 
-Part of the [chthonios context reference](../context/index.md). The ingested Turtle is [`index.ttl`](index.ttl).
+Part of the [chthonios context reference](../context/index.md). The ingested Turtle is [`index.ttl`](index.ttl). Its current statements can be browsed as a graph in [`index.html`](index.html).
 
 Dublin Core is the metadata layer: title, creator, date, description, subject, licence, source, rights and the relations between resources (`isPartOf`, `hasVersion`, `replaces`, `references`). Nearly every vocabulary uses it to describe itself, and it's the default way to describe anything in the context base.
 
@@ -50,6 +50,7 @@ The `dcterms` namespace itself holds:
 | Vocabulary encoding schemes | `VocabularyEncodingScheme` (`dcam.chthonios.org/v1`) | 9 | [list](../../namespaces/dcterms/VocabularyEncodingScheme?apiVersion=dcam.chthonios.org/v1&offset=0&limit=25) |
 | The ontology `terms` | `Ontology` (`owl.chthonios.org/v1`) | 1 | [get](../../namespaces/dcterms/Ontology/terms?apiVersion=owl.chthonios.org/v1) |
 | Statements | `Statement` (`context.chthonios.org/v1`) | 700 | [list](../../namespaces/dcterms/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) |
+| The graph view `index-html`, and the Statements describing it (not counted above) | `Document` (`bibo.chthonios.org/v1`), `Statement` | 1 + 8 | [index.html](index.html), [get](../../namespaces/dcterms/Document/index-html?apiVersion=bibo.chthonios.org/v1), [statements](../../kinds/Statement?apiVersion=context.chthonios.org/v1&w=subject%20=%20bibo.chthonios.org/v1/dcterms/Document/index-html) |
 
 Each query link lists with `apiVersion` (required: kind names repeat across vocabularies) and pages with `offset` and `limit`. Raise `offset` by `limit` for the next page.
 

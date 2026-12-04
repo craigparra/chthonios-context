@@ -14,7 +14,7 @@ sources:
     title: vCard Ontology - for describing People and Organizations
 ---
 
-Part of the [chthonios context reference](../context/index.md). The ingested Turtle is [`index.ttl`](index.ttl).
+Part of the [chthonios context reference](../context/index.md). The ingested Turtle is [`index.ttl`](index.ttl). Its current statements can be browsed as a graph in [`index.html`](index.html).
 
 The vCard ontology maps vCard (RFC 6350) to RDF:
 - **Contacts:** `Individual`, `Organization`, `Group` and `Location`, all kinds of `Kind`.
@@ -35,6 +35,7 @@ vCard is for contact details. Use it for a site's or a person's postal address, 
 | The ontology `ns` | `Ontology` (`owl.chthonios.org/v1`) | 1 | [get](../../namespaces/vcard/Ontology/ns?apiVersion=owl.chthonios.org/v1) |
 | Untyped terms | `Resource` (`rdfs.chthonios.org/v1`): `AddressBook`, `WebID`, `groupIndex`, `inAddressBook`, `includesGroup`, `nameEmailIndex` | 6 | [list](../../namespaces/vcard/Resource?apiVersion=rdfs.chthonios.org/v1&offset=0&limit=25) |
 | Statements | `Statement` (`context.chthonios.org/v1`) | 707 | [list](../../namespaces/vcard/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) |
+| The graph view `index-html`, and the Statements describing it (not counted above) | `Document` (`bibo.chthonios.org/v1`), `Statement` | 1 + 9 | [index.html](index.html), [get](../../namespaces/vcard/Document/index-html?apiVersion=bibo.chthonios.org/v1), [statements](../../kinds/Statement?apiVersion=context.chthonios.org/v1&w=subject%20=%20bibo.chthonios.org/v1/vcard/Document/index-html) |
 
 Each query link lists with `apiVersion` (required: kind names repeat across vocabularies) and pages with `offset` and `limit`. Raise `offset` by `limit` for the next page.
 

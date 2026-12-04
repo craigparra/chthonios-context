@@ -20,7 +20,7 @@ sources:
     title: RDF 1.2 Concepts - The XML Schema built-in datatypes
 ---
 
-Part of the [chthonios context reference](../context/index.md). The ingested Turtle is [`index.ttl`](index.ttl).
+Part of the [chthonios context reference](../context/index.md). The ingested Turtle is [`index.ttl`](index.ttl). Its current statements can be browsed as a graph in [`index.html`](index.html).
 
 The `xsd` namespace holds the XML Schema datatypes that RDF uses to type literals, such as `"2008-01-14"^^xsd:date` and `"42"^^xsd:integer`. They're the 39 datatypes that RDF 1.2 lists as compatible built-in datatypes.
 
@@ -48,6 +48,7 @@ A datatype names a set of literal values, and literals have no names, so a datat
 | Datatypes | `Datatype` (`rdfs.chthonios.org/v1`) | 39 | [list](../../namespaces/xsd/Datatype?apiVersion=rdfs.chthonios.org/v1&offset=0&limit=25) |
 | The ontology `XMLSchema` | `Ontology` (`owl.chthonios.org/v1`) | 1 | [get](../../namespaces/xsd/Ontology/XMLSchema?apiVersion=owl.chthonios.org/v1) |
 | Statements | `Statement` (`context.chthonios.org/v1`) | 182 | [list](../../namespaces/xsd/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) |
+| The graph view `index-html`, and the Statements describing it (not counted above) | `Document` (`bibo.chthonios.org/v1`), `Statement` | 1 + 9 | [index.html](index.html), [get](../../namespaces/xsd/Document/index-html?apiVersion=bibo.chthonios.org/v1), [statements](../../kinds/Statement?apiVersion=context.chthonios.org/v1&w=subject%20=%20bibo.chthonios.org/v1/xsd/Document/index-html) |
 
 Each query link lists with `apiVersion` (required: kind names repeat across vocabularies) and pages with `offset` and `limit`. Raise `offset` by `limit` for the next page.
 

@@ -20,7 +20,7 @@ sources:
     title: "OWL 2 Structural Specification: Annotations"
 ---
 
-Part of the [chthonios context reference](../context/index.md). The ingested Turtle is [`index.ttl`](index.ttl).
+Part of the [chthonios context reference](../context/index.md). The ingested Turtle is [`index.ttl`](index.ttl). Its current statements can be browsed as a graph in [`index.html`](index.html).
 
 PROV-O describes provenance. **Entities** (things) are generated and used by **activities**, and **agents** are responsible for both:
 - **Core relations:** `wasGeneratedBy`, `used`, `wasAssociatedWith`, `wasAttributedTo`, `wasDerivedFrom`, `actedOnBehalfOf`, `wasInformedBy`.
@@ -47,6 +47,7 @@ PROV is how the context base records where something came from, how it was made 
 | Properties | 94 `ObjectProperty`, 17 `AnnotationProperty`, 9 `DatatypeProperty` | 120 | [ObjectProperty](../../namespaces/prov/ObjectProperty?apiVersion=owl.chthonios.org/v1&offset=0&limit=25), [AnnotationProperty](../../namespaces/prov/AnnotationProperty?apiVersion=owl.chthonios.org/v1&offset=0&limit=25), [DatatypeProperty](../../namespaces/prov/DatatypeProperty?apiVersion=owl.chthonios.org/v1&offset=0&limit=25) |
 | Ontologies | `Ontology` (`owl.chthonios.org/v1`): `prov`, `prov-o`, `prov-o-inverses`, `prov-aq`, `prov-dc`, `prov-dictionary`, `prov-links` | 7 | [list](../../namespaces/prov/Ontology?apiVersion=owl.chthonios.org/v1&offset=0&limit=25) |
 | Statements | `Statement` (`context.chthonios.org/v1`), 12 of them about other statements | 1,493 | [list](../../namespaces/prov/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) |
+| The graph view `index-html`, and the Statements describing it (not counted above) | `Document` (`bibo.chthonios.org/v1`), `Statement` | 1 + 15 | [index.html](index.html), [get](../../namespaces/prov/Document/index-html?apiVersion=bibo.chthonios.org/v1), [statements](../../kinds/Statement?apiVersion=context.chthonios.org/v1&w=subject%20=%20bibo.chthonios.org/v1/prov/Document/index-html) |
 
 Each query link lists with `apiVersion` (required: kind names repeat across vocabularies) and pages with `offset` and `limit`. Raise `offset` by `limit` for the next page.
 

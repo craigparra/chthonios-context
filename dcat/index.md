@@ -14,7 +14,7 @@ sources:
     title: Data Catalog Vocabulary (DCAT) - Version 3
 ---
 
-Part of the [chthonios context reference](../context/index.md). The ingested Turtle is [`index.ttl`](index.ttl).
+Part of the [chthonios context reference](../context/index.md). The ingested Turtle is [`index.ttl`](index.ttl). Its current statements can be browsed as a graph in [`index.html`](index.html).
 
 DCAT describes data catalogues:
 - A **`Catalog`** lists **resources**.
@@ -41,6 +41,7 @@ DCAT is for describing data: what datasets exist, who publishes them, where to d
 | Properties | 34 `ObjectProperty`, 9 `DatatypeProperty` | 43 | [ObjectProperty](../../namespaces/dcat/ObjectProperty?apiVersion=owl.chthonios.org/v1&offset=0&limit=25), [DatatypeProperty](../../namespaces/dcat/DatatypeProperty?apiVersion=owl.chthonios.org/v1&offset=0&limit=25) |
 | The ontology `dcat` | `Ontology` (`owl.chthonios.org/v1`) | 1 | [get](../../namespaces/dcat/Ontology/dcat?apiVersion=owl.chthonios.org/v1) |
 | Statements | `Statement` (`context.chthonios.org/v1`), including some about `foaf:homepage` and `foaf:primaryTopic` | 1,627 | [list](../../namespaces/dcat/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) |
+| The graph view `index-html`, and the Statements describing it (not counted above) | `Document` (`bibo.chthonios.org/v1`), `Statement` | 1 + 9 | [index.html](index.html), [get](../../namespaces/dcat/Document/index-html?apiVersion=bibo.chthonios.org/v1), [statements](../../kinds/Statement?apiVersion=context.chthonios.org/v1&w=subject%20=%20bibo.chthonios.org/v1/dcat/Document/index-html) |
 
 Each query link lists with `apiVersion` (required: kind names repeat across vocabularies) and pages with `offset` and `limit`. Raise `offset` by `limit` for the next page.
 

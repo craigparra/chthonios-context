@@ -20,7 +20,7 @@ sources:
     title: RDF 1.2 Schema
 ---
 
-Part of the [chthonios context reference](../context/index.md). The ingested Turtle is [`index.ttl`](index.ttl).
+Part of the [chthonios context reference](../context/index.md). The ingested Turtle is [`index.ttl`](index.ttl). Its current statements can be browsed as a graph in [`index.html`](index.html).
 
 RDF Schema is the W3C vocabulary for describing classes and properties: `rdfs:Class`, `rdfs:subClassOf`, `rdfs:subPropertyOf`, `rdfs:domain`, `rdfs:range`, `rdfs:label` and `rdfs:comment`.
 
@@ -49,6 +49,7 @@ The source is the RDF 1.2 working draft. It keeps every RDF 1.1 term and adds `r
 | Properties | `Property` (`rdf.chthonios.org/v1`) | 9 | [list](../../namespaces/rdfs/Property?apiVersion=rdf.chthonios.org/v1&offset=0&limit=25) |
 | The ontology `rdf-schema` | `Ontology` (`owl.chthonios.org/v1`) | 1 | [get](../../namespaces/rdfs/Ontology/rdf-schema?apiVersion=owl.chthonios.org/v1) |
 | Statements | `Statement` (`context.chthonios.org/v1`) | 91 | [list](../../namespaces/rdfs/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) |
+| The graph view `index-html`, and the Statements describing it (not counted above) | `Document` (`bibo.chthonios.org/v1`), `Statement` | 1 + 9 | [index.html](index.html), [get](../../namespaces/rdfs/Document/index-html?apiVersion=bibo.chthonios.org/v1), [statements](../../kinds/Statement?apiVersion=context.chthonios.org/v1&w=subject%20=%20bibo.chthonios.org/v1/rdfs/Document/index-html) |
 
 Each query link lists with `apiVersion` (required: kind names repeat across vocabularies) and pages with `offset` and `limit`. Raise `offset` by `limit` for the next page.
 

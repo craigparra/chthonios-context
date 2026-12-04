@@ -14,7 +14,7 @@ sources:
     title: Time Ontology in OWL
 ---
 
-Part of the [chthonios context reference](../context/index.md). The ingested Turtle is [`index.ttl`](index.ttl).
+Part of the [chthonios context reference](../context/index.md). The ingested Turtle is [`index.ttl`](index.ttl). Its current statements can be browsed as a graph in [`index.html`](index.html).
 
 OWL-Time describes temporal entities:
 - **Instants and intervals:** `Instant`, `Interval`, `ProperInterval`, with `hasBeginning`, `hasEnd` and `inside`.
@@ -38,6 +38,7 @@ For a single timestamp on a resource, a typed literal is enough: `dcterms.issued
 | Units | `TemporalUnit`: `unitSecond`, `unitMinute`, `unitHour`, `unitDay`, `unitWeek`, `unitMonth`, `unitYear` | 7 | [list](../../namespaces/time/TemporalUnit?apiVersion=time.chthonios.org/v1&offset=0&limit=25) |
 | The ontology `time` | `Ontology` (`owl.chthonios.org/v1`) | 1 | [get](../../namespaces/time/Ontology/time?apiVersion=owl.chthonios.org/v1) |
 | Statements | `Statement` (`context.chthonios.org/v1`) | 1,103 | [list](../../namespaces/time/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) |
+| The graph view `index-html`, and the Statements describing it (not counted above) | `Document` (`bibo.chthonios.org/v1`), `Statement` | 1 + 9 | [index.html](index.html), [get](../../namespaces/time/Document/index-html?apiVersion=bibo.chthonios.org/v1), [statements](../../kinds/Statement?apiVersion=context.chthonios.org/v1&w=subject%20=%20bibo.chthonios.org/v1/time/Document/index-html) |
 
 Each query link lists with `apiVersion` (required: kind names repeat across vocabularies) and pages with `offset` and `limit`. Raise `offset` by `limit` for the next page.
 

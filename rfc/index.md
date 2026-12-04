@@ -20,7 +20,7 @@ sources:
     title: The RFC Series
 ---
 
-Part of the [chthonios context reference](../context/index.md). The ingested Turtle is [`index.ttl`](index.ttl) (the vocabulary) and [`rfc-bcp14-example.ttl`](rfc-bcp14-example.ttl) (RFC 2119 and RFC 8174).
+Part of the [chthonios context reference](../context/index.md). The ingested Turtle is [`index.ttl`](index.ttl) (the vocabulary) and [`rfc-bcp14-example.ttl`](rfc-bcp14-example.ttl) (RFC 2119 and RFC 8174). Its current statements can be browsed as a graph in [`index.html`](index.html).
 
 A small vocabulary for RFCs and the IETF publication process, with the namespace `https://github.com/alt-code-ai/semantic-web/ont/rfc#` (version `0.1-prototype`). It isn't published as Turtle anywhere else.
 
@@ -49,6 +49,7 @@ Use it to reference the standards a requirement, design or document depends on, 
 | RFC 2119 and RFC 8174 (`rfc2119`, `rfc8174`) | `RfcDocument` | 2 | [list](../../namespaces/rfc/RfcDocument?apiVersion=rfc.chthonios.org/v1&offset=0&limit=25) |
 | The ontology `rfc` | `Ontology` (`owl.chthonios.org/v1`) | 1 | [get](../../namespaces/rfc/Ontology/rfc?apiVersion=owl.chthonios.org/v1) |
 | Statements | `Statement` (`context.chthonios.org/v1`) | 137 | [list](../../namespaces/rfc/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) |
+| The graph view `index-html`, and the Statements describing it (not counted above) | `Document` (`bibo.chthonios.org/v1`), `Statement` | 1 + 9 | [index.html](index.html), [get](../../namespaces/rfc/Document/index-html?apiVersion=bibo.chthonios.org/v1), [statements](../../kinds/Statement?apiVersion=context.chthonios.org/v1&w=subject%20=%20bibo.chthonios.org/v1/rfc/Document/index-html) |
 
 Each query link lists with `apiVersion` (required: kind names repeat across vocabularies) and pages with `offset` and `limit`. Raise `offset` by `limit` for the next page.
 

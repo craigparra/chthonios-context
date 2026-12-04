@@ -14,7 +14,7 @@ sources:
     title: The Bibliographic Ontology
 ---
 
-Part of the [chthonios context reference](../context/index.md). The ingested Turtle is [`index.ttl`](index.ttl).
+Part of the [chthonios context reference](../context/index.md). The ingested Turtle is [`index.ttl`](index.ttl). Its current statements can be browsed as a graph in [`index.html`](index.html).
 
 BIBO describes documents and citations. chthonios holds a **subset** for referencing corporate documents: reports, specifications, standards, manuals, slide decks, notes, email and letters, web pages, books and their parts, patents and legal documents. It covers who wrote them (in order), what they cite, their identifiers, how to locate a passage, and their status. Academic publishing (theses, degrees, journals and issues, proceedings), case law, media and retail identifiers are left out.
 
@@ -35,7 +35,7 @@ Use BIBO with [DCMI Terms](../dcterms/index.md) for documents: `dcterms:title`, 
 
 Each query link lists with `apiVersion` (required: kind names repeat across vocabularies) and pages with `offset` and `limit`. Raise `offset` by `limit` for the next page.
 
-That's 25 classes (`owl` `Class`, [list](../../namespaces/bibo/Class?apiVersion=owl.chthonios.org/v1&offset=0&limit=25)), 33 properties (20 `DatatypeProperty`, 13 `ObjectProperty`) and 432 statements ([list](../../namespaces/bibo/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25)).
+That's 25 classes (`owl` `Class`, [list](../../namespaces/bibo/Class?apiVersion=owl.chthonios.org/v1&offset=0&limit=25)), 33 properties (20 `DatatypeProperty`, 13 `ObjectProperty`) and 432 statements ([list](../../namespaces/bibo/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25)). The graph view [`index.html`](index.html) is itself a `Document` (`bibo.chthonios.org/v1`) in the namespace, [`index-html`](../../namespaces/bibo/Document/index-html?apiVersion=bibo.chthonios.org/v1), described by 9 more statements ([list](../../kinds/Statement?apiVersion=context.chthonios.org/v1&w=subject%20=%20bibo.chthonios.org/v1/bibo/Document/index-html)).
 
 Notes:
 - **Status IRIs.** BIBO's status values live under `http://purl.org/ontology/bibo/status/`. A `/` can't be part of a name, so they're `bibo:status-draft` and so on.
