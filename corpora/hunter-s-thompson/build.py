@@ -130,6 +130,9 @@ def ev_types():
          [("supports", T("gonzo", "type", "Concept"))]),
         ("gonzo-ev-3", "corpus-inferred", "Wikipedia treats New Journalism as a movement with pioneers and subgenres", "a pioneer of New Journalism", "wikipedia", None, None,
          [("supports", T("new-journalism", "type", "Concept"))]),
+        # Escalation, review 1: the ontologist answered "prefer 1: Writer"
+        ("hst-ev-11", "human", "The ontologist prefers Writer for Thompson (review 1: prefer 1: Writer)", None, "review-1", None, None, [("supports", writer)]),
+        ("hst-ev-12", "human", "The ontologist prefers Writer over Celebrity for Thompson (review 1: prefer 1: Writer)", None, "review-1", None, None, [("refutes", celeb)]),
         # Round 1, targeted pass for the insufficient types
         ("gonzo-ev-4", "corpus-inferred", "Wikiquote calls Gonzo Journalism a writing style", "his flamboyant writing style, known as Gonzo Journalism", "wikiquote", None, None,
          [("supports", T("gonzo", "type", "Concept"))]),

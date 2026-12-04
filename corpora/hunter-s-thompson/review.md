@@ -51,3 +51,24 @@ Reuse: `/similar` offered 7 `pattern` candidates for Thompson's Person type, fro
 1. **Cross-source corroboration works.** Three summaries agreeing put Writer, Journalist, Gonzo's creator and its definition at 0.97–0.999. Each single-source claim stays at 0.90 or below.
 2. **The insufficient Statements are honest gaps in the corpus, not errors.** No summary says outright that Thompson wrote Hell's Angels, or when the Derby article was published. A web pass would settle both.
 3. **Writer or celebrity: the sources frame him as a writer.** All three lead with writer or journalist, and the only fame they mention is fame for his writing. Celebrity reaches 0.68 and is escalated because four Statements depend on Thompson.
+
+## Escalation, review 1
+
+| # | Statement | Score | Answer (verbatim) |
+|---|---|---|---|
+| 1 | `thompson rdf:type hunter-s-thompson:Celebrity` | 0.676 | "prefer 1: Writer" |
+
+Recorded as `human` evidence, `sourceKey: review-1`:
+- `hst-ev-11` supports Thompson a Writer.
+- `hst-ev-12` refutes Thompson a Celebrity.
+
+Rescored:
+
+| Type | Before | After |
+|---|---|---|
+| Thompson a Writer | 0.999 ✅ | 1.000 ✅ |
+| Thompson a Person (entailed from Writer) | 0.999 ✅ | 1.000 ✅ |
+| Thompson a Journalist | 0.994 ✅ | 0.994 ✅ (a subclass: the answer is about Writer) |
+| Thompson a Celebrity | 0.676 ⚠ | **0.034 ·** (refutation 1 − 0.76 × 0.05 = 0.96) |
+
+No general reason was given, so no heuristic is proposed. The Celebrity Statement stays on the server, gated `insufficient`, as the record of what was considered and why it lost.

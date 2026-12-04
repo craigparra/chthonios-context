@@ -332,6 +332,43 @@ spec:
 apiVersion: eval.chthonios.org/v1
 kind: Evidence
 metadata:
+  name: hst-ev-11
+  namespace: hunter-s-thompson
+spec:
+  rdfs:
+    comment:
+      value: 'The ontologist prefers Writer for Thompson (review 1: prefer 1: Writer)'
+      language: en
+  eval:
+    basedOn:
+      namespace: eval
+      apiVersion: eval.chthonios.org/v1
+      kind: Basis
+      name: human
+    sourceKey: review-1
+---
+apiVersion: eval.chthonios.org/v1
+kind: Evidence
+metadata:
+  name: hst-ev-12
+  namespace: hunter-s-thompson
+spec:
+  rdfs:
+    comment:
+      value: 'The ontologist prefers Writer over Celebrity for Thompson (review 1:
+        prefer 1: Writer)'
+      language: en
+  eval:
+    basedOn:
+      namespace: eval
+      apiVersion: eval.chthonios.org/v1
+      kind: Basis
+      name: human
+    sourceKey: review-1
+---
+apiVersion: eval.chthonios.org/v1
+kind: Evidence
+metadata:
   name: gonzo-ev-4
   namespace: hunter-s-thompson
 spec:
@@ -922,6 +959,60 @@ spec:
     apiVersion: prov.chthonios.org/v1
     kind: Entity
     name: g-gonzo
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: hst-ev-11-supports-thompson-rdf-type-Writer
+  namespace: hunter-s-thompson
+spec:
+  subject:
+    namespace: hunter-s-thompson
+    apiVersion: eval.chthonios.org/v1
+    kind: Evidence
+    name: hst-ev-11
+  predicate:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: supports
+  object:
+    namespace: hunter-s-thompson
+    apiVersion: context.chthonios.org/v1
+    kind: Statement
+    name: thompson-rdf-type-Writer
+  context:
+    namespace: hunter-s-thompson
+    apiVersion: prov.chthonios.org/v1
+    kind: Entity
+    name: g-identity
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: hst-ev-12-refutes-thompson-rdf-type-Celebrity
+  namespace: hunter-s-thompson
+spec:
+  subject:
+    namespace: hunter-s-thompson
+    apiVersion: eval.chthonios.org/v1
+    kind: Evidence
+    name: hst-ev-12
+  predicate:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: refutes
+  object:
+    namespace: hunter-s-thompson
+    apiVersion: context.chthonios.org/v1
+    kind: Statement
+    name: thompson-rdf-type-Celebrity
+  context:
+    namespace: hunter-s-thompson
+    apiVersion: prov.chthonios.org/v1
+    kind: Entity
+    name: g-identity
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
