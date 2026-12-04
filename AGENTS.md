@@ -7,7 +7,7 @@ This repository stages the chthonios **context base**: the reference vocabularie
 
 ## Working rules
 
-- **Run everything from the repository root.** Python is `.venv/bin/python -I` (`python3 -m venv .venv && .venv/bin/pip install jsonschema referencing pyyaml`).
+- **Run everything from the repository root.** Python is `.venv/bin/python -I` (`python3 -m venv .venv && .venv/bin/pip install jsonschema referencing pyyaml 'neo4j>=5,<6'`).
 - **The service** is `http://localhost:8080/iac` by default (`.http/http-client.env.json`). Below, `BASE` is that URL. `.http/http-client.private.env.json` holds secrets: never print or commit it.
 - **Generated files aren't edited by hand.** These are `CustomResourceDefinitions.yaml`, `ref-schemas.yaml`, `classes.yaml`, `properties.yaml`, `instances.yaml`, `statements.yaml`, `resources.yaml` and `.bruno/`. Change `index.ttl`, `iris.yaml`, `tools/prefixes.yaml`, `bibo/subset.yaml` or the tools, then regenerate (README, "Pipeline"). Hand-written exceptions: `rdfs/schemas.yaml`, `context/status.yaml`, `default/`.
 - **Always give `apiVersion`**, in references and on every list, get or delete by kind (`?apiVersion=`). Kind names collide across groups (`Statement`, `Resource`, `Class`). Names are matched case-insensitively.

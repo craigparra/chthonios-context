@@ -40,7 +40,7 @@ for ns in $VOCABS; do groovy tools/generate-crds.groovy $ns $ns $ALL; done
 TYPED=(); for ns in $VOCABS; do TYPED+=($ns/classes.yaml $ns/properties.yaml $ns/instances.yaml); done
 for ns in $VOCABS; do groovy tools/ttl-to-yaml.groovy $ns $ns $ns/*.ttl $TYPED; done
 # 4. Validate against the CRD schemas
-python3 -m venv .venv && .venv/bin/pip install jsonschema referencing pyyaml
+python3 -m venv .venv && .venv/bin/pip install jsonschema referencing pyyaml 'neo4j>=5,<6'
 .venv/bin/python -I tools/validate.py .
 # 5. Graph views, after the statements are applied: <ns>/index.html and <ns>/view.yaml; --publish uploads and applies them
 .venv/bin/python -I tools/views.py --publish
