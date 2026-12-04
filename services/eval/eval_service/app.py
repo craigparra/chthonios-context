@@ -1,4 +1,4 @@
-"""The eval service: POST /events (from the Route eval/evidence-events), POST /rescore, GET /health.
+"""The eval service: POST /events (from the Route eval/evidence-events), POST /rescore, GET /similar, GET /health.
 
 Run with: uvicorn eval_service.app:build --factory --host 0.0.0.0 --port 8000
 Environment: CHTHONIOS_BASE (default http://localhost:8080/iac), EVAL_DEBOUNCE_SECONDS (default 2)."""
@@ -14,13 +14,15 @@ from fastapi import FastAPI, Request
 from .client import Chthonios
 from .events import targets
 from .model import Method
+from .refs import CTX_API
 from .rescore import Rescorer
+from .similar import Similar
 from .worker import Debouncer
 
 log = logging.getLogger("eval")
 
 
-def create_app(rescorer, debouncer: Debouncer, on_start=None) -> FastAPI:
+def create_app(rescorer, debouncer: Debouncer, on_start=None, similar=None) -> FastAPI:
     @asynccontextmanager
     async def lifespan(app):
         if on_start:
@@ -42,6 +44,11 @@ def create_app(rescorer, debouncer: Debouncer, on_start=None) -> FastAPI:
     def rescore(namespace: str):
         return {"namespace": namespace, "rescored": rescorer.rescore_namespace(namespace)}
 
+    @app.get("/similar")
+    def find_similar(namespace: str, statement: str):
+        target = {"namespace": namespace, "apiVersion": CTX_API, "kind": "Statement", "name": statement}
+        return {"statement": target, "candidates": similar.find(target) if similar else []}
+
     @app.get("/health")
     def health():
         return {"status": "ok", "method": rescorer.method_label, "pending": debouncer.pending()}
@@ -51,7 +58,8 @@ def create_app(rescorer, debouncer: Debouncer, on_start=None) -> FastAPI:
 
 def build() -> FastAPI:
     logging.basicConfig(level=os.environ.get("EVAL_LOG_LEVEL", "INFO"))
-    rescorer = Rescorer(Chthonios(os.environ.get("CHTHONIOS_BASE", "http://localhost:8080/iac")), Method.default())
+    client = Chthonios(os.environ.get("CHTHONIOS_BASE", "http://localhost:8080/iac"))
+    rescorer = Rescorer(client, Method.default())
     debouncer = Debouncer(float(os.environ.get("EVAL_DEBOUNCE_SECONDS", "2")), rescorer.rescore)
 
     def on_start():
@@ -61,4 +69,4 @@ def build() -> FastAPI:
         except Exception:
             log.exception("couldn't publish the method resource; assessments will still reference it")
 
-    return create_app(rescorer, debouncer, on_start)
+    return create_app(rescorer, debouncer, on_start, Similar(client))

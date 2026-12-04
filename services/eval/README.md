@@ -22,6 +22,7 @@ The topic consumer is pinned to one consumer per node (`concurrentConsumers=1&ma
 |---|---|
 | `POST /events` | A resource event (the Statement, or a wrapper holding it, as JSON). Anything but an `eval:supports`/`eval:refutes` link is ignored. Returns `{"targets": n}` |
 | `POST /rescore?namespace=<ns>` | Rescores every Statement with evidence in the namespace. Returns `{"namespace", "rescored"}` |
+| `GET /similar?namespace=<ns>&statement=<name>` | Existing evidence that may bear on the Statement: `same-claim` (the same triple elsewhere), `same-entity` (through `owl:sameAs` or `skos:exactMatch`), `pattern` (the same predicate and object on an auto-accepted Statement; text bases only, at strength 0.4). Each with its statement, evidence, link kind, basis, comment, source key and suggested strength. Read-only: the agent decides what to link |
 | `GET /health` | `{"status": "ok", "method": "default 1.0.0", "pending": n}` |
 
 ## What a rescore writes
