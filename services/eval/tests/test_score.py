@@ -1,0 +1,121 @@
+import pytest
+
+from eval_service.model import Evidence, Heuristic, Link, Method
+from eval_service.score import gate, margins, score_node
+
+M = Method.default()
+T = "context.chthonios.org/v1/acme/Statement/t"
+
+
+def ev(name, basis, strength=1.0, source_key=None, heuristic=None):
+    return Evidence(name=name, basis=basis, strength=strength, source_key=source_key, heuristic=heuristic)
+
+
+def run(evidence, links, heuristics=None, node=T):
+    return score_node(node, {e.name: e for e in evidence}, links, heuristics or {}, M)
+
+
+def test_no_evidence_scores_zero():
+    r = run([], [])
+    assert r.score == 0 and r.support_sources == 0 and r.depth == 0
+
+
+def test_single_corpus_verbatim():
+    r = run([ev("e1", "corpus-verbatim", source_key="s3")], [Link("e1", T, "supports")])
+    assert r.score == pytest.approx(0.9)
+    assert r.fidelity == pytest.approx(0.9)
+    assert r.veracity == 0
+    assert r.support_sources == 1 and r.depth == 1
+
+
+def test_same_source_counts_once():
+    r = run([ev("e1", "corpus-verbatim", source_key="s3"), ev("e2", "corpus-verbatim", source_key="s3")],
+            [Link("e1", T, "supports"), Link("e2", T, "supports")])
+    assert r.score == pytest.approx(0.9)
+    assert r.support_sources == 1
+
+
+def test_independent_sources_noisy_or():
+    r = run([ev("e1", "model"), ev("e2", "web", source_key="https://example.org/a")],
+            [Link("e1", T, "supports"), Link("e2", T, "supports")])
+    assert r.score == pytest.approx(1 - 0.6 * 0.4)
+    assert r.veracity == pytest.approx(0.76)
+    assert r.fidelity == 0
+
+
+def test_refutation():
+    r = run([ev("e1", "model"), ev("e2", "web", source_key="a"), ev("e3", "web", source_key="b")],
+            [Link("e1", T, "supports"), Link("e2", T, "supports"), Link("e3", T, "refutes")])
+    assert r.score == pytest.approx(0.76 * 0.4)
+    assert r.refute_sources == 1
+
+
+def test_chain_refutes_evidence():
+    r = run([ev("e1", "web", source_key="a"), ev("e2", "web", source_key="b")],
+            [Link("e1", T, "supports"), Link("e2", "e1", "refutes")])
+    assert r.score == pytest.approx(0.6 * 0.4)
+    assert r.depth == 2
+
+
+def test_chain_support_raises_evidence():
+    r = run([ev("e1", "model"), ev("e2", "web", source_key="b")],
+            [Link("e1", T, "supports"), Link("e2", "e1", "supports")])
+    assert r.score == pytest.approx(0.4 + 0.6 * 0.6)
+
+
+def test_cycle_terminates():
+    r = run([ev("e1", "model"), ev("e2", "web", source_key="b")],
+            [Link("e1", "e2", "supports"), Link("e2", "e1", "supports"), Link("e1", T, "supports")])
+    assert 0 < r.score <= 1
+
+
+def test_unknown_evidence_in_link_ignored():
+    r = run([ev("e1", "model")], [Link("e1", T, "supports"), Link("missing", T, "supports")])
+    assert r.score == pytest.approx(0.4)
+
+
+def test_strength_scales_prior():
+    r = run([ev("e1", "corpus-verbatim", strength=0.5)], [Link("e1", T, "supports")])
+    assert r.score == pytest.approx(0.45)
+
+
+H = {"contact-only-person": Heuristic("contact-only-person", 0.7, "advisory", ["actor-person"], 50),
+     "actor-person": Heuristic("actor-person", 0.7, "advisory", [], 60),
+     "fictional-referent": Heuristic("fictional-referent", 0.9, "constraint", [], 90)}
+
+
+def test_heuristic_weight_is_prior():
+    r = run([ev("e1", "heuristic-basis", heuristic="actor-person")], [Link("e1", T, "supports")], H)
+    assert r.score == pytest.approx(0.7)
+    assert r.fidelity == pytest.approx(0.7)
+
+
+def test_unless_drops_heuristic():
+    r = run([ev("e1", "heuristic-basis", heuristic="contact-only-person", strength=1.0),
+             ev("e2", "heuristic-basis", heuristic="actor-person", strength=0.5)],
+            [Link("e1", T, "supports"), Link("e2", T, "supports")], H)
+    assert r.score == pytest.approx(0.35)
+    assert r.support_sources == 1
+
+
+def test_constraint_veto():
+    r = run([ev("e1", "corpus-verbatim"), ev("e2", "heuristic-basis", heuristic="fictional-referent", strength=0.2)],
+            [Link("e1", T, "supports"), Link("e2", T, "refutes")], H)
+    assert r.score == 0
+
+
+def test_gate_thresholds():
+    assert gate(0.9, 0.3, 0, M) == "auto-accepted"
+    assert gate(0.9, 0.1, 5, M) == "escalated"
+    assert gate(0.6, 0.6, 2, M) == "insufficient"
+    assert gate(0.4, 0.4, 9, M) == "insufficient"
+
+
+def test_margins():
+    m = margins({"a": 0.9, "b": 0.5, "c": 0.7}, {"a": {"b"}, "b": {"a"}})
+    assert m == pytest.approx({"a": 0.4, "b": -0.4, "c": 0.7})
+
+
+def test_default_method_parameters():
+    assert M.bases == {"corpus-verbatim": 0.9, "corpus-inferred": 0.6, "heuristic-basis": 0.5, "model": 0.4, "web": 0.6, "human": 0.95}
+    assert (M.max_depth, M.accept_score, M.accept_margin, M.escalate_score, M.escalate_dependents) == (5, 0.85, 0.2, 0.5, 3)
