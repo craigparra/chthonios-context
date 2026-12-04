@@ -1,0 +1,23 @@
+# The eval service on the chthonios docker network. Its port is published on 127.0.0.1 only, for a chthonios run
+# from the IDE (the Route's default chthonios.eval.uri is http://localhost:8000). When chthonios runs on the network
+# too, drop the port and set chthonios.eval.uri=http://chthonios-eval:8000 and CHTHONIOS_BASE=http://chthonios:8080/iac.
+#   docker compose -f services/eval/compose.yml up -d --build
+services:
+  chthonios-eval:
+    container_name: chthonios-eval
+    hostname: chthonios-eval
+    build: .
+    image: chthonios/eval:1.0.0
+    environment:
+      CHTHONIOS_BASE: ${CHTHONIOS_BASE:-http://host.docker.internal:8080/iac}
+      EVAL_DEBOUNCE_SECONDS: ${EVAL_DEBOUNCE_SECONDS:-2}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "127.0.0.1:8000:8000"
+    networks: [chthonios]
+    restart: unless-stopped
+
+networks:
+  chthonios:
+    external: true
