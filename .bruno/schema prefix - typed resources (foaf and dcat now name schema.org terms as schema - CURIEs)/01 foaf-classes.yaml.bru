@@ -1,0 +1,23 @@
+meta {
+  name: 01 foaf/classes.yaml
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{iac-base-url}}/apply
+  body: file
+  auth: none
+}
+
+headers {
+  Content-Type: application/yaml
+}
+
+body:file {
+  file: @file(../foaf/classes.yaml) @contentType(application/yaml)
+}
+
+docs {
+  Part 1 of 2 of "schema prefix: typed resources (foaf and dcat now name schema.org terms as schema: CURIEs)".
+}
