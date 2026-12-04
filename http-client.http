@@ -1342,3 +1342,74 @@ Content-Type: application/yaml
 ###
 # @name get bibo document kinds
 GET {{iac-base-url}}/kinds/CustomResourceDefinition?apiVersion=iac.chthonios.org/v1&w=name%20like%20bibo-chthonios-org-v1-%25
+
+###
+# @name schema prefix: namespaces (schema.org isn't ingested; the schema namespace is kept for schema: CURIEs)
+POST {{iac-base-url}}/apply
+Content-Type: application/yaml
+
+< ./default/Namespace/index.yaml
+
+###
+# @name schema prefix: typed resources (foaf and dcat now name schema.org terms as schema: CURIEs)
+POST {{iac-base-url}}/apply
+Content-Type: application/yaml
+
+< ./foaf/classes.yaml
+< ./dcat/properties.yaml
+
+###
+# @name schema prefix: delete foaf Document-owl-equivalentClass (now named after the schema: CURIE)
+DELETE {{iac-base-url}}/namespaces/foaf/statements/Document-owl-equivalentClass?apiVersion=context.chthonios.org/v1
+
+###
+# @name schema prefix: delete foaf Image-owl-equivalentClass (now named after the schema: CURIE)
+DELETE {{iac-base-url}}/namespaces/foaf/statements/Image-owl-equivalentClass?apiVersion=context.chthonios.org/v1
+
+###
+# @name schema prefix: delete foaf Person-owl-equivalentClass-2 (now named after the schema: CURIE)
+DELETE {{iac-base-url}}/namespaces/foaf/statements/Person-owl-equivalentClass-2?apiVersion=context.chthonios.org/v1
+
+###
+# @name schema prefix: delete dcat themeTaxonomy-sdo-rangeIncludes-owl-Ontology (now named after the schema: CURIE)
+DELETE {{iac-base-url}}/namespaces/dcat/statements/themeTaxonomy-sdo-rangeIncludes-owl-Ontology?apiVersion=context.chthonios.org/v1
+
+###
+# @name schema prefix: delete dcat themeTaxonomy-sdo-rangeIncludes-skos-Collection (now named after the schema: CURIE)
+DELETE {{iac-base-url}}/namespaces/dcat/statements/themeTaxonomy-sdo-rangeIncludes-skos-Collection?apiVersion=context.chthonios.org/v1
+
+###
+# @name schema prefix: delete dcat themeTaxonomy-sdo-rangeIncludes-skos-ConceptScheme (now named after the schema: CURIE)
+DELETE {{iac-base-url}}/namespaces/dcat/statements/themeTaxonomy-sdo-rangeIncludes-skos-ConceptScheme?apiVersion=context.chthonios.org/v1
+
+###
+# @name schema prefix: statements
+POST {{iac-base-url}}/apply
+Content-Type: application/yaml
+
+< ./foaf/statements.yaml
+< ./dcat/statements.yaml
+
+###
+# @name schema index.md upload
+POST {{iac-base-url}}/documents/schema
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="document"; filename="index.md"
+Content-Type: text/markdown
+
+< ./schema/index.md
+--WebAppBoundary--
+
+###
+# @name bibo index.md upload (updated)
+POST {{iac-base-url}}/documents/bibo
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="document"; filename="index.md"
+Content-Type: text/markdown
+
+< ./bibo/index.md
+--WebAppBoundary--
