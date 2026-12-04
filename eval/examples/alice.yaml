@@ -1,0 +1,504 @@
+# eval demo, phase 1: Alice, typed two competing ways (foaf:Person, vcard:Individual), with evidence for each.
+# Apply it, then read the assessments: /namespaces/eval-demo/eval-assessments?apiVersion=eval.chthonios.org/v1
+# Expected: both types score high but neither leads by 0.2, and three Statements depend on Alice: both escalated.
+---
+apiVersion: iac.chthonios.org/v1
+kind: Namespace
+metadata:
+  name: eval-demo
+---
+apiVersion: prov.chthonios.org/v1
+kind: Entity
+metadata:
+  name: g-people
+  namespace: eval-demo
+spec:
+  dcterms:
+    title:
+      value: People in the demo corpus
+      language: en
+---
+apiVersion: owl.chthonios.org/v1
+kind: Thing
+metadata:
+  name: alice
+  namespace: eval-demo
+spec:
+  rdfs:
+    label:
+      value: Alice Example
+      language: en
+---
+apiVersion: owl.chthonios.org/v1
+kind: Thing
+metadata:
+  name: acme
+  namespace: eval-demo
+spec:
+  rdfs:
+    label:
+      value: Acme Ltd
+      language: en
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: alice-rdf-type-foaf-Person
+  namespace: eval-demo
+spec:
+  subject:
+    namespace: eval-demo
+    apiVersion: owl.chthonios.org/v1
+    kind: Thing
+    name: alice
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: foaf
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Person
+  context:
+    namespace: eval-demo
+    apiVersion: prov.chthonios.org/v1
+    kind: Entity
+    name: g-people
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: alice-rdf-type-vcard-Individual
+  namespace: eval-demo
+spec:
+  subject:
+    namespace: eval-demo
+    apiVersion: owl.chthonios.org/v1
+    kind: Thing
+    name: alice
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: vcard
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Individual
+  context:
+    namespace: eval-demo
+    apiVersion: prov.chthonios.org/v1
+    kind: Entity
+    name: g-people
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: alice-rdf-type-foaf-Person-status
+  namespace: eval-demo
+spec:
+  subject:
+    namespace: eval-demo
+    apiVersion: context.chthonios.org/v1
+    kind: Statement
+    name: alice-rdf-type-foaf-Person
+  predicate:
+    namespace: context
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: status
+  object:
+    namespace: context
+    apiVersion: skos.chthonios.org/v1
+    kind: Concept
+    name: candidate
+  context:
+    namespace: eval-demo
+    apiVersion: prov.chthonios.org/v1
+    kind: Entity
+    name: g-people
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: alice-rdf-type-vcard-Individual-status
+  namespace: eval-demo
+spec:
+  subject:
+    namespace: eval-demo
+    apiVersion: context.chthonios.org/v1
+    kind: Statement
+    name: alice-rdf-type-vcard-Individual
+  predicate:
+    namespace: context
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: status
+  object:
+    namespace: context
+    apiVersion: skos.chthonios.org/v1
+    kind: Concept
+    name: candidate
+  context:
+    namespace: eval-demo
+    apiVersion: prov.chthonios.org/v1
+    kind: Entity
+    name: g-people
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: alice-foaf-name
+  namespace: eval-demo
+spec:
+  subject:
+    namespace: eval-demo
+    apiVersion: owl.chthonios.org/v1
+    kind: Thing
+    name: alice
+  predicate:
+    namespace: foaf
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: name
+  object: Alice Example
+  context:
+    namespace: eval-demo
+    apiVersion: prov.chthonios.org/v1
+    kind: Entity
+    name: g-people
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: alice-vcard-hasEmail
+  namespace: eval-demo
+spec:
+  subject:
+    namespace: eval-demo
+    apiVersion: owl.chthonios.org/v1
+    kind: Thing
+    name: alice
+  predicate:
+    namespace: vcard
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: hasEmail
+  object: mailto:alice@example.org
+  context:
+    namespace: eval-demo
+    apiVersion: prov.chthonios.org/v1
+    kind: Entity
+    name: g-people
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: alice-org-memberOf-acme
+  namespace: eval-demo
+spec:
+  subject:
+    namespace: eval-demo
+    apiVersion: owl.chthonios.org/v1
+    kind: Thing
+    name: alice
+  predicate:
+    namespace: org
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: memberOf
+  object:
+    namespace: eval-demo
+    apiVersion: owl.chthonios.org/v1
+    kind: Thing
+    name: acme
+  context:
+    namespace: eval-demo
+    apiVersion: prov.chthonios.org/v1
+    kind: Entity
+    name: g-people
+---
+apiVersion: eval.chthonios.org/v1
+kind: Evidence
+metadata:
+  name: alice-ev-1
+  namespace: eval-demo
+spec:
+  rdfs:
+    comment:
+      value: Alice is listed in the staff directory with an email address and a telephone
+        number
+      language: en
+  eval:
+    basedOn:
+      namespace: eval
+      apiVersion: eval.chthonios.org/v1
+      kind: Basis
+      name: corpus-verbatim
+    quote: Alice Example, alice@example.org, ext. 214
+    sourceKey: staff-directory-p2
+---
+apiVersion: eval.chthonios.org/v1
+kind: Evidence
+metadata:
+  name: alice-ev-2
+  namespace: eval-demo
+spec:
+  rdfs:
+    comment:
+      value: Alice appears as a directory entry, so the contact-only heuristic applies
+      language: en
+  eval:
+    basedOn:
+      namespace: eval
+      apiVersion: eval.chthonios.org/v1
+      kind: Basis
+      name: heuristic-basis
+    cites:
+      namespace: eval
+      apiVersion: eval.chthonios.org/v1
+      kind: Heuristic
+      name: contact-only-person
+---
+apiVersion: eval.chthonios.org/v1
+kind: Evidence
+metadata:
+  name: alice-ev-3
+  namespace: eval-demo
+spec:
+  rdfs:
+    comment:
+      value: Alice chaired the March meeting and approved the budget
+      language: en
+  eval:
+    basedOn:
+      namespace: eval
+      apiVersion: eval.chthonios.org/v1
+      kind: Basis
+      name: corpus-verbatim
+    quote: Alice Example chaired the meeting and approved the 2026 budget
+    sourceKey: minutes-2026-03
+---
+apiVersion: eval.chthonios.org/v1
+kind: Evidence
+metadata:
+  name: alice-ev-4
+  namespace: eval-demo
+spec:
+  rdfs:
+    comment:
+      value: Alice acts and decides in the minutes, so the actor heuristic applies
+      language: en
+  eval:
+    basedOn:
+      namespace: eval
+      apiVersion: eval.chthonios.org/v1
+      kind: Basis
+      name: heuristic-basis
+    cites:
+      namespace: eval
+      apiVersion: eval.chthonios.org/v1
+      kind: Heuristic
+      name: actor-person
+---
+apiVersion: eval.chthonios.org/v1
+kind: Evidence
+metadata:
+  name: alice-ev-5
+  namespace: eval-demo
+spec:
+  rdfs:
+    comment:
+      value: Alice is a common given name for people
+      language: en
+  eval:
+    basedOn:
+      namespace: eval
+      apiVersion: eval.chthonios.org/v1
+      kind: Basis
+      name: model
+---
+apiVersion: eval.chthonios.org/v1
+kind: Evidence
+metadata:
+  name: alice-ev-6
+  namespace: eval-demo
+spec:
+  rdfs:
+    comment:
+      value: Alice is also a fictional character, so the name alone doesn't show a
+        person
+      language: en
+  eval:
+    basedOn:
+      namespace: eval
+      apiVersion: eval.chthonios.org/v1
+      kind: Basis
+      name: web
+    sourceKey: https://en.wikipedia.org/wiki/Alice_(Alice%27s_Adventures_in_Wonderland)
+    strength: 0.3
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: alice-ev-1-supports-alice-rdf-type-vcard-Individual
+  namespace: eval-demo
+spec:
+  subject:
+    namespace: eval-demo
+    apiVersion: eval.chthonios.org/v1
+    kind: Evidence
+    name: alice-ev-1
+  predicate:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: supports
+  object:
+    namespace: eval-demo
+    apiVersion: context.chthonios.org/v1
+    kind: Statement
+    name: alice-rdf-type-vcard-Individual
+  context:
+    namespace: eval-demo
+    apiVersion: prov.chthonios.org/v1
+    kind: Entity
+    name: g-people
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: alice-ev-2-supports-alice-rdf-type-vcard-Individual
+  namespace: eval-demo
+spec:
+  subject:
+    namespace: eval-demo
+    apiVersion: eval.chthonios.org/v1
+    kind: Evidence
+    name: alice-ev-2
+  predicate:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: supports
+  object:
+    namespace: eval-demo
+    apiVersion: context.chthonios.org/v1
+    kind: Statement
+    name: alice-rdf-type-vcard-Individual
+  context:
+    namespace: eval-demo
+    apiVersion: prov.chthonios.org/v1
+    kind: Entity
+    name: g-people
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: alice-ev-3-supports-alice-rdf-type-foaf-Person
+  namespace: eval-demo
+spec:
+  subject:
+    namespace: eval-demo
+    apiVersion: eval.chthonios.org/v1
+    kind: Evidence
+    name: alice-ev-3
+  predicate:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: supports
+  object:
+    namespace: eval-demo
+    apiVersion: context.chthonios.org/v1
+    kind: Statement
+    name: alice-rdf-type-foaf-Person
+  context:
+    namespace: eval-demo
+    apiVersion: prov.chthonios.org/v1
+    kind: Entity
+    name: g-people
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: alice-ev-4-supports-alice-rdf-type-foaf-Person
+  namespace: eval-demo
+spec:
+  subject:
+    namespace: eval-demo
+    apiVersion: eval.chthonios.org/v1
+    kind: Evidence
+    name: alice-ev-4
+  predicate:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: supports
+  object:
+    namespace: eval-demo
+    apiVersion: context.chthonios.org/v1
+    kind: Statement
+    name: alice-rdf-type-foaf-Person
+  context:
+    namespace: eval-demo
+    apiVersion: prov.chthonios.org/v1
+    kind: Entity
+    name: g-people
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: alice-ev-5-supports-alice-rdf-type-foaf-Person
+  namespace: eval-demo
+spec:
+  subject:
+    namespace: eval-demo
+    apiVersion: eval.chthonios.org/v1
+    kind: Evidence
+    name: alice-ev-5
+  predicate:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: supports
+  object:
+    namespace: eval-demo
+    apiVersion: context.chthonios.org/v1
+    kind: Statement
+    name: alice-rdf-type-foaf-Person
+  context:
+    namespace: eval-demo
+    apiVersion: prov.chthonios.org/v1
+    kind: Entity
+    name: g-people
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: alice-ev-6-refutes-alice-ev-5
+  namespace: eval-demo
+spec:
+  subject:
+    namespace: eval-demo
+    apiVersion: eval.chthonios.org/v1
+    kind: Evidence
+    name: alice-ev-6
+  predicate:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: refutes
+  object:
+    namespace: eval-demo
+    apiVersion: eval.chthonios.org/v1
+    kind: Evidence
+    name: alice-ev-5
+  context:
+    namespace: eval-demo
+    apiVersion: prov.chthonios.org/v1
+    kind: Entity
+    name: g-people

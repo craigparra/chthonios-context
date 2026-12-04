@@ -31,19 +31,23 @@ VOCABS=(rdfs rdf dcam dc dcterms dcmitype xsd owl skos skosxl foaf vann prov tim
 
 # 1. Core: API groups, the iac value schemas, event index and log policies
 apply default/ApiGroup/index.yaml default/ResourceSchema/index.yaml default/ResourceIndexPolicy/Event.yaml default/ResourceLogPolicy/index.yaml
-# 2. The Statement kind and its index policies (subject, predicate, object, context)
+# 2. The Statement kind (with eval's link check as advice) and its index policies (subject, predicate, object, context)
 apply default/CustomResourceDefinitions/Statement.yaml default/ResourceIndexPolicy/context-chthonios-org-v1-Statement.yaml default/ResourceIndexPolicy/rdf-chthonios-org-v1-Statement.yaml
 # 3. Namespaces: context, and one per vocabulary (plus schema, for schema: CURIEs)
 apply default/Namespace/context.yaml default/Namespace/index.yaml
 # 4. Value schemas: the shared ones first, then each vocabulary's reference schemas (some files are empty)
 apply rdfs/schemas.yaml $^VOCABS/ref-schemas.yaml
-# 5. Kinds
+# 5. Kinds, then the index policy of eval's Assessments (score, gate, ...)
 apply $^VOCABS/CustomResourceDefinitions.yaml
+apply default/ResourceIndexPolicy/eval-chthonios-org-v1-Assessment.yaml
 # 6. Typed term resources
 T=(); for ns in $VOCABS; do T+=($ns/instances.yaml $ns/classes.yaml $ns/properties.yaml); done; apply $T
 # 7. The context status vocabulary (needs owl and skos), then Statements (PROV's statements about statements follow its triples)
-apply context/status.yaml
+apply context/status.yaml eval/gates.yaml
 apply $^VOCABS/statements.yaml
+# 7b. eval: the service (services/eval/README.md), then the Route that sends it evidence events
+docker compose -f services/eval/compose.yml up -d --build
+apply eval/routes.yaml
 # 8. Documents: index.md and index.ttl per namespace (rfc also has rfc-bcp14-example.ttl)
 for ns in context $VOCABS schema; do
   curl -s -o /dev/null -w "$ns index.md %{http_code}\n" -F "document=@$ns/index.md;type=text/markdown" $BASE/documents/$ns
@@ -58,6 +62,7 @@ for ns in $VOCABS; do echo "$ns $(grep -c '^kind: Statement' $ns/statements.yaml
 
 Optional:
 - `context/resources/index.yaml` is sample data (two people and a Statement between them). Apply it after step 7 if you want an example in `context`.
+- `eval/examples/alice.yaml`, then `alice-human.yaml`, demonstrate eval in the namespace `eval-demo` (after step 7b): two competing types of Alice are escalated, and the ontologist's answers, as human evidence, settle them.
 - `default/Aliases`, `Role`, `RoleBinding` and `ResourceLogPolicyBinding` aren't part of the load.
 
 Each step is idempotent: rerun the whole sequence, or any step, after a failure. To validate the YAML without a service: `.venv/bin/python -I tools/validate.py .`
@@ -72,6 +77,8 @@ Each step is idempotent: rerun the whole sequence, or any step, after a failure.
 | `tools/apply.py` | Applies YAML in batches and re-applies what's missing; exits 1 if anything is still missing |
 | `tools/views.py` | Renders, and with `--publish` uploads and applies, each namespace's graph view (`<ns>/index.html`, `<ns>/view.yaml`, gitignored) |
 | `mcp/` | The `chthonios` MCP server (Node, `cd mcp && npm install`): terms, queries, apply, status and documents as tools for an agent. See `mcp/README.md` |
+| `services/eval/` | The eval service: scores evidence for Statements and writes Assessments and gates (`eval` namespace). See `services/eval/README.md` |
+| `tools/test-eval-expressions.groovy` | Tests the Groovy that eval puts on the server (Statement advice, Assessment index policy, Route) offline |
 | `tools/http-to-bruno.groovy` | Regenerates `.bruno/` from `.http/http-client.http` |
 | `.http/http-client.http` | The incremental apply history, for the JetBrains HTTP client. It records how this server got where it is, including its repair steps. Use the sequence above for a fresh server |
 

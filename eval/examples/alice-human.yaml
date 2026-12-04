@@ -1,0 +1,92 @@
+# eval demo, phase 2: the ontologist answers the escalation, as human evidence.
+# Expected: foaf:Person auto-accepted, vcard:Individual insufficient.
+---
+apiVersion: eval.chthonios.org/v1
+kind: Evidence
+metadata:
+  name: alice-ev-7
+  namespace: eval-demo
+spec:
+  rdfs:
+    comment:
+      value: Alice acts in the minutes; she is a person
+      language: en
+  eval:
+    basedOn:
+      namespace: eval
+      apiVersion: eval.chthonios.org/v1
+      kind: Basis
+      name: human
+    sourceKey: ontologist-review-1
+---
+apiVersion: eval.chthonios.org/v1
+kind: Evidence
+metadata:
+  name: alice-ev-8
+  namespace: eval-demo
+spec:
+  rdfs:
+    comment:
+      value: A vCard individual is the wrong typing for someone who acts
+      language: en
+  eval:
+    basedOn:
+      namespace: eval
+      apiVersion: eval.chthonios.org/v1
+      kind: Basis
+      name: human
+    sourceKey: ontologist-review-1
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: alice-ev-7-supports-alice-rdf-type-foaf-Person
+  namespace: eval-demo
+spec:
+  subject:
+    namespace: eval-demo
+    apiVersion: eval.chthonios.org/v1
+    kind: Evidence
+    name: alice-ev-7
+  predicate:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: supports
+  object:
+    namespace: eval-demo
+    apiVersion: context.chthonios.org/v1
+    kind: Statement
+    name: alice-rdf-type-foaf-Person
+  context:
+    namespace: eval-demo
+    apiVersion: prov.chthonios.org/v1
+    kind: Entity
+    name: g-people
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: alice-ev-8-refutes-alice-rdf-type-vcard-Individual
+  namespace: eval-demo
+spec:
+  subject:
+    namespace: eval-demo
+    apiVersion: eval.chthonios.org/v1
+    kind: Evidence
+    name: alice-ev-8
+  predicate:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: refutes
+  object:
+    namespace: eval-demo
+    apiVersion: context.chthonios.org/v1
+    kind: Statement
+    name: alice-rdf-type-vcard-Individual
+  context:
+    namespace: eval-demo
+    apiVersion: prov.chthonios.org/v1
+    kind: Entity
+    name: g-people
