@@ -23,7 +23,7 @@ The topic consumer is pinned to one consumer per node (`concurrentConsumers=1&ma
 | `POST /events` | A resource event (the Statement, or a wrapper holding it, as JSON). Anything but an `eval:supports`/`eval:refutes` link is ignored. Returns `{"targets": n}` |
 | `POST /rescore?namespace=<ns>` | Rescores every Statement with evidence in the namespace. Returns `{"namespace", "rescored"}` |
 | `GET /similar?namespace=<ns>&statement=<name>` | Existing evidence that may bear on the Statement: `same-claim` (the same triple elsewhere), `same-entity` (through `owl:sameAs` or `skos:exactMatch`), `pattern` (the same predicate and object on an auto-accepted Statement; text bases only, at strength 0.4). Each with its statement, evidence, link kind, basis, comment, source key and suggested strength. Read-only: the agent decides what to link |
-| `GET /health` | `{"status": "ok", "method": "default 1.0.0", "pending": n}` |
+| `GET /health` | `{"status": "ok", "method": "default 1.1.0", "pending": n}` |
 
 ## What a rescore writes
 
@@ -34,7 +34,7 @@ For the target Statement, and for each Statement competing with it (another `rdf
 
 When the target no longer exists, its Assessment is deleted. Only link events trigger a rescore: after re-applying a corpus (its `-status` Statements reset the gates to `context:candidate`) or deleting an Evidence resource without its links, call `POST /rescore`. At start-up the service publishes its method as `eval/<method>` (`eval:Method`, with its version and parameters as JSON).
 
-## The method (default 1.0.0)
+## The method (default 1.1.0)
 
 | | |
 |---|---|
@@ -43,6 +43,7 @@ When the target no longer exists, its Assessment is deleted. Only link events tr
 | Support, refutation | Noisy-OR over independent sources (`eval:sourceKey`, else `dcterms:source`; all `model` evidence is one source) of the best credibility in each |
 | Score | S × (1 − R). Fidelity and veracity use the text bases and the world bases |
 | Heuristics | A heuristic's evidence doesn't count when its `unless` heuristic is cited about the same node. Refuting evidence citing a `constraint` heuristic sets the score to 0 |
+| Types | A subject's types are scored together. A type scores at least as high as any type of the same subject whose class is a subclass of its class (`rdfs:subClassOf`, transitively, from the class resources); the Assessment's `rdfs:comment` then names the entailing Statement. A type's dependents are the subject's relation Statements and its subclass types |
 | Gate | auto-accepted: score ≥ 0.85 and margin ≥ 0.2. escalated: score ≥ 0.5 and dependents ≥ 3. Otherwise insufficient |
 
 ## Running it

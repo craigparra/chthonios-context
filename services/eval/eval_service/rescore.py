@@ -12,7 +12,8 @@ from .refs import (COMPETES, CTX_API, DISJOINT, EV_API, LINKS, RDF_TYPE, STATUS,
                    literal, of, ref, ref_key)
 from .score import gate, margins, score_node
 
-HEURISTICS_TTL, COMPETITION_TTL = 60.0, 300.0
+HEURISTICS_TTL, COMPETITION_TTL, CLASSES_TTL = 60.0, 300.0, 300.0
+CLASS_APIS = ("owl.chthonios.org/v1", "rdfs.chthonios.org/v1")
 TYPE_KEY, STATUS_KEY = ref_key(RDF_TYPE), ref_key(STATUS)
 
 
@@ -20,11 +21,22 @@ def _pred_key(p) -> str | None:
     return ref_key(p) if is_ref(p) else p
 
 
+def _class_key(c) -> str | None:
+    """A class's identity, "namespace/name", from a reference or a CURIE."""
+    if is_ref(c) and c.get("namespace"):
+        return f"{c['namespace']}/{c['name']}".lower()
+    if isinstance(c, str) and ":" in c and "/" not in c:
+        p, n = c.split(":", 1)
+        return f"{p}/{n}".lower()
+    return None
+
+
 class Rescorer:
     def __init__(self, client, method: Method, now=lambda: datetime.now(timezone.utc)):
         self.client, self.method, self.now = client, method, now
         self._heuristics: tuple[float, dict[str, Heuristic]] | None = None
         self._competition: tuple[float, set[frozenset[str]]] | None = None
+        self._parents: tuple[float, dict[str, list]] = (time.monotonic(), {})
 
     @property
     def method_label(self) -> str:
@@ -58,6 +70,38 @@ class Rescorer:
                     pairs.add(frozenset({ref_key(s), ref_key(o)}))
         self._competition = (time.monotonic(), pairs)
         return pairs
+
+    def _class_parents(self, c) -> list:
+        """The rdfs:subClassOf values of a class, from its resource."""
+        stamp, cache = self._parents
+        if time.monotonic() - stamp >= CLASSES_TTL:
+            cache = {}
+            self._parents = (time.monotonic(), cache)
+        key = _class_key(c)
+        if key is None:
+            return []
+        if key not in cache:
+            ns, name = key.split("/", 1)
+            apis = [c["apiVersion"]] if is_ref(c) and c.get("apiVersion") else list(CLASS_APIS)
+            kinds = [c["kind"]] if is_ref(c) else ["Class"]
+            doc = next((d for a in apis for k in kinds if (d := self.client.get(a, ns, k, name))), None)
+            sup = (doc or {}).get("spec", {}).get("rdfs", {}).get("subClassOf") or []
+            cache[key] = sup if isinstance(sup, list) else [sup]
+        return cache[key]
+
+    def superclasses(self, c, max_depth: int = 10) -> set[str]:
+        """The keys of every class c is a subclass of, transitively (not c itself)."""
+        out, frontier = set(), [(c, 0)]
+        while frontier:
+            node, depth = frontier.pop()
+            if depth >= max_depth:
+                continue
+            for p in self._class_parents(node):
+                k = _class_key(p)
+                if k and k not in out:
+                    out.add(k)
+                    frontier.append((p, depth + 1))
+        return out
 
     # Entry points
 
@@ -149,7 +193,7 @@ class Rescorer:
         return _pred_key(s.get("predicate")) == TYPE_KEY and is_ref(s.get("object")) and is_ref(s.get("subject"))
 
     def _group(self, doc: dict) -> tuple[dict[str, dict], dict[str, set[str]]]:
-        """The Statement and the Statements competing with it (other types of the same subject), and who competes with whom."""
+        """The Statement and, for a type, every other type of the same subject, and who competes with whom."""
         key = ref_key(of(doc))
         group = {key: doc}
         if not self._is_type(doc):
@@ -157,11 +201,19 @@ class Rescorer:
         pairs, ns, spec = self.competition(), doc["metadata"].get("namespace"), doc["spec"]
         for sib in self.client.statements(ns, subject=ref_key(spec["subject"]), predicate=TYPE_KEY):
             so = sib["spec"].get("object")
-            if is_ref(so) and frozenset({ref_key(spec["object"]), ref_key(so)}) in pairs:
+            if is_ref(so) and is_ref(sib["spec"].get("subject")):
                 group.setdefault(ref_key(of(sib)), sib)
         classes = {k: ref_key(d["spec"]["object"]) for k, d in group.items()}
         rivals = {k: {o for o in group if o != k and frozenset({classes[k], classes[o]}) in pairs} for k in group}
         return group, rivals
+
+    def _entailers(self, group: dict[str, dict]) -> dict[str, list[str]]:
+        """For each type Statement, the types of the same subject whose class is a subclass of its class."""
+        if len(group) < 2 or not all(self._is_type(d) for d in group.values()):
+            return {k: [] for k in group}
+        cls = {k: d["spec"]["object"] for k, d in group.items()}
+        sup = {k: self.superclasses(c) for k, c in cls.items()}
+        return {k: sorted(j for j in group if j != k and _class_key(cls[k]) in sup[j]) for k in group}
 
     def _dependents(self, doc: dict) -> int:
         ns, spec = doc["metadata"].get("namespace"), doc["spec"]
@@ -199,16 +251,23 @@ class Rescorer:
             return []
         group, rivals = self._group(doc)
         heuristics = self.heuristics()
-        results = {}
+        own = {}
         for key, d in group.items():
             evidence, links = self._graph(key, d["metadata"].get("namespace"))
-            results[key] = score_node(key, evidence, links, heuristics, self.method)
+            own[key] = score_node(key, evidence, links, heuristics, self.method)
+        # A subtype entails its supertypes (rdfs:subClassOf): a type is at least as justified as any type that entails it.
+        entailers, results, notes = self._entailers(group), {}, {}
+        for key in group:
+            best = max([key] + entailers[key], key=lambda k: own[k].score)
+            results[key] = own[best]
+            if best != key:
+                notes[key] = f"Entailed by {group[best]['metadata']['name']} through rdfs:subClassOf"
         m = margins({k: r.score for k, r in results.items()}, rivals)
         stamp = self.now().isoformat(timespec="seconds")
         docs = []
         for key, d in group.items():
             done.add(key)
-            r, deps = results[key], self._dependents(d)
+            r, deps = results[key], self._dependents(d) + len(entailers[key])
             g = gate(r.score, m[key], deps, self.method)
             docs.append({
                 "apiVersion": EV_API, "kind": "Assessment",
@@ -218,7 +277,8 @@ class Rescorer:
                     "veracity": round(r.veracity, 6), "margin": round(m[key], 6), "supportSources": r.support_sources,
                     "refuteSources": r.refute_sources, "depth": r.depth, "dependents": deps, "gate": gate_ref(g),
                     "computedBy": ref(EV_API, "eval", "Method", self.method.name)},
-                    "prov": {"generatedAtTime": {"value": stamp, "datatype": "xsd:dateTime"}}}})
+                    "prov": {"generatedAtTime": {"value": stamp, "datatype": "xsd:dateTime"}},
+                    **({"rdfs": {"comment": {"value": notes[key], "language": "en"}}} if key in notes else {})}})
             st = self._status(d, g)
             if st:
                 docs.append(st)

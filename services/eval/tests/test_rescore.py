@@ -179,4 +179,74 @@ def test_method_published():
     fake = FakeChthonios([])
     Rescorer(fake, Method.default()).publish_method()
     m = fake.get(EV_API, "eval", "Method", "default")
-    assert m["spec"]["eval"]["version"] == "1.0.0" and '"max_depth": 5' in m["spec"]["eval"]["parameters"]
+    assert m["spec"]["eval"]["version"] == "1.1.0" and '"max_depth": 5' in m["spec"]["eval"]["parameters"]
+
+
+# Types entailed through rdfs:subClassOf, and subclass types counted as dependents
+
+W = "writers"
+PERSON_C, FW_C, GFW_C = cls("foaf", "Person"), cls(W, "FantasyWriter"), cls(W, "GreatFantasyWriter")
+
+
+def class_doc(c, *supers):
+    return {"apiVersion": OWL, "kind": "Class", "metadata": {"name": c["name"], "namespace": c["namespace"]},
+            "spec": {"rdfs": {"subClassOf": list(supers)}}}
+
+
+def assessments(docs):
+    return {d["spec"]["eval"]["assesses"]["name"]: d["spec"]["eval"] for d in of_kind(docs, "Assessment")}
+
+
+def writer_world(*extra):
+    return FakeChthonios([class_doc(FW_C, PERSON_C), class_doc(GFW_C, FW_C),
+                          stmt("t-person", ALICE, RDF_TYPE, PERSON_C), stmt("t-fw", ALICE, RDF_TYPE, FW_C), *extra])
+
+
+def test_supertype_entailed_by_subtype():
+    fake = writer_world(evidence("e1", "corpus-verbatim", source="s1"), link("e1", "supports", sref("t-fw")))
+    by = assessments(Rescorer(fake, Method.default()).rescore(sref("t-fw")))
+    assert by["t-person"]["score"] == pytest.approx(0.9) and by["t-person"]["gate"]["name"] == "auto-accepted"
+    assert by["t-fw"]["score"] == pytest.approx(0.9)
+
+
+def test_entailment_note_names_the_subtype():
+    fake = writer_world(evidence("e1", "corpus-verbatim", source="s1"), link("e1", "supports", sref("t-fw")))
+    docs = Rescorer(fake, Method.default()).rescore(sref("t-person"))
+    a = next(d for d in of_kind(docs, "Assessment") if d["metadata"]["name"] == "t-person-assessment")
+    assert "t-fw" in a["spec"]["rdfs"]["comment"]["value"]
+
+
+def test_entailment_is_transitive():
+    fake = writer_world(stmt("t-gfw", ALICE, RDF_TYPE, GFW_C),
+                        evidence("e1", "corpus-verbatim", source="s1"), link("e1", "supports", sref("t-gfw")))
+    by = assessments(Rescorer(fake, Method.default()).rescore(sref("t-gfw")))
+    assert by["t-person"]["score"] == pytest.approx(0.9) and by["t-fw"]["score"] == pytest.approx(0.9)
+
+
+def test_curie_superclass():
+    fake = FakeChthonios([class_doc(FW_C, "foaf:Person"), stmt("t-person", ALICE, RDF_TYPE, PERSON_C),
+                          stmt("t-fw", ALICE, RDF_TYPE, FW_C),
+                          evidence("e1", "corpus-verbatim", source="s1"), link("e1", "supports", sref("t-fw"))])
+    assert assessments(Rescorer(fake, Method.default()).rescore(sref("t-fw")))["t-person"]["score"] == pytest.approx(0.9)
+
+
+def test_no_entailment_downwards():
+    fake = writer_world(evidence("e1", "corpus-verbatim", source="s1"), link("e1", "supports", sref("t-person")))
+    by = assessments(Rescorer(fake, Method.default()).rescore(sref("t-person")))
+    assert by["t-person"]["score"] == pytest.approx(0.9) and by["t-fw"]["score"] == 0
+
+
+def test_own_score_kept_when_higher():
+    fake = writer_world(evidence("e1", "corpus-verbatim", source="s1"), link("e1", "supports", sref("t-person")),
+                        evidence("e2", "model"), link("e2", "supports", sref("t-fw")))
+    by = assessments(Rescorer(fake, Method.default()).rescore(sref("t-fw")))
+    assert by["t-person"]["score"] == pytest.approx(0.9)
+
+
+def test_subclass_types_are_dependents():
+    bob = ref(OWL, NS, "Thing", "bob")
+    fake = writer_world(stmt("t-gfw", ALICE, RDF_TYPE, GFW_C), stmt("better", ALICE, "betterThan", bob),
+                        evidence("e1", "model"), link("e1", "supports", sref("t-person")))
+    by = assessments(Rescorer(fake, Method.default()).rescore(sref("t-person")))
+    assert by["t-person"]["dependents"] == 3 and by["t-fw"]["dependents"] == 2 and by["t-gfw"]["dependents"] == 1
+    assert by["t-person"]["score"] == pytest.approx(0.4)

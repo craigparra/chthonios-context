@@ -74,6 +74,7 @@ The starter heuristics, each with its rule in `rdfs:comment`:
 | `organizational-unit` | `org:OrganizationalUnit` | `org:FormalOrganization` | advisory |
 | `fictional-referent` | | `foaf:Person` | constraint |
 | `bcp14-requirement` | | | advisory |
+| `evaluative-claim` (cited against unsupported value judgements) | | | advisory |
 
 Evidence cites a heuristic with `eval:cites`. A heuristic doesn't count when its `unless` heuristic is also cited about the same Statement. Refuting evidence that cites a `constraint` heuristic sets the score to 0.
 

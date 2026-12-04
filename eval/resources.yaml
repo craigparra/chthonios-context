@@ -740,3 +740,19 @@ spec:
     priority: 50
     weight: 0.8
     heuristicMode: eval:advisory
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: evaluative-claim
+  namespace: eval
+spec:
+  rdf:
+    type: eval:Heuristic
+  rdfs:
+    label: "Unsupported value judgements are opinions, not facts"
+    comment: "When a Statement's class or predicate is a value judgement (great, best, better than) and the text gives it no author, source or reasons, cite this against the Statement: the text's opinion is not a justified fact. Evidence of independent consensus (awards, critics, surveys) refutes the evidence that cites this."
+  eval:
+    priority: 70
+    weight: 0.5
+    heuristicMode: eval:advisory

@@ -179,7 +179,7 @@ check("eval Heuristic with prefers, over, unless, priority, weight and mode", mk
              "unless": {"namespace": "eval", "apiVersion": EV, "kind": "Heuristic", "name": "actor-person"},
              "priority": 50, "weight": 0.7, "heuristicMode": {"namespace": "eval", "apiVersion": EV, "kind": "Mode", "name": "advisory"}}}))
 _ei = {d["metadata"]["name"]: d["kind"] for d in _y.safe_load_all(open("eval/instances.yaml")) if d}
-print(("PASS" if sum(1 for k in _ei.values() if k == "Heuristic") == 7 and _ei.get("corpus-verbatim") == "Basis" else "UNEXPECTED") + f": eval has 7 starter heuristics and the basis concepts -> {sorted(_ei.items())[:4]}...")
+print(("PASS" if sum(1 for k in _ei.values() if k == "Heuristic") == 8 and _ei.get("corpus-verbatim") == "Basis" else "UNEXPECTED") + f": eval has 8 starter heuristics and the basis concepts -> {sorted(_ei.items())[:4]}...")
 _cw = [d for d in _y.safe_load_all(open("eval/statements.yaml")) if d and isinstance(d["spec"]["predicate"], dict) and d["spec"]["predicate"].get("name") == "competesWith"]
 print(("PASS" if any(d["spec"]["subject"].get("name") == "Individual" and d["spec"]["object"].get("name") == "Person" for d in _cw) else "UNEXPECTED") + ": vcard:Individual eval:competesWith foaf:Person is a typed Statement")
 

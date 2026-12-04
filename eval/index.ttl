@@ -273,3 +273,8 @@ eval:bcp14-requirement a eval:Heuristic ;
     rdfs:label "BCP 14 keywords make requirements" ;
     rdfs:comment "When a sentence uses a BCP 14 keyword in capitals (MUST, SHOULD, MAY), its Statement is a requirement: add a dcterms:type Statement whose object is the bcp14 keyword." ;
     eval:priority 50 ; eval:weight 0.8 ; eval:heuristicMode eval:advisory .
+
+eval:evaluative-claim a eval:Heuristic ;
+    rdfs:label "Unsupported value judgements are opinions, not facts" ;
+    rdfs:comment "When a Statement's class or predicate is a value judgement (great, best, better than) and the text gives it no author, source or reasons, cite this against the Statement: the text's opinion is not a justified fact. Evidence of independent consensus (awards, critics, surveys) refutes the evidence that cites this." ;
+    eval:priority 70 ; eval:weight 0.5 ; eval:heuristicMode eval:advisory .

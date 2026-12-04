@@ -44,7 +44,9 @@ Defined in `eval/index.ttl` and generated through the normal pipeline, except th
 
 Links are Statements in the target's namespace and graph: `<evidence> eval:supports <statement>`. Evidence and Assessments are resources whose `spec` describes them fully (they are process resources, not corpus claims).
 
-## Method (default, version 1.0.0)
+## Method (default, version 1.1.0)
+
+1.1.0 adds type entailment (a type scores at least as high as any subclass type of the same subject) and counts subclass types as a type's dependents. Found by the `writers` test corpus: writers auto-accepted as `writers:FantasyWriter` (⊑ `foaf:Person`) scored 0.74 as people.
 
 For a node N (the target Statement, or an Evidence in a chain):
 

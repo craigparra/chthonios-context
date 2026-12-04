@@ -5358,3 +5358,119 @@ spec:
     apiVersion: eval.chthonios.org/v1
     kind: Mode
     name: advisory
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: evaluative-claim-a-eval-Heuristic
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: eval.chthonios.org/v1
+    kind: Heuristic
+    name: evaluative-claim
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Heuristic
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: evaluative-claim-rdfs-label
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: eval.chthonios.org/v1
+    kind: Heuristic
+    name: evaluative-claim
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "Unsupported value judgements are opinions, not facts"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: evaluative-claim-rdfs-comment
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: eval.chthonios.org/v1
+    kind: Heuristic
+    name: evaluative-claim
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: "When a Statement's class or predicate is a value judgement (great, best, better than) and the text gives it no author, source or reasons, cite this against the Statement: the text's opinion is not a justified fact. Evidence of independent consensus (awards, critics, surveys) refutes the evidence that cites this."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: evaluative-claim-eval-priority
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: eval.chthonios.org/v1
+    kind: Heuristic
+    name: evaluative-claim
+  predicate:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: priority
+  object: 70
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: evaluative-claim-eval-weight
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: eval.chthonios.org/v1
+    kind: Heuristic
+    name: evaluative-claim
+  predicate:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: weight
+  object: 0.5
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: evaluative-claim-eval-heuristicMode-eval-advisory
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: eval.chthonios.org/v1
+    kind: Heuristic
+    name: evaluative-claim
+  predicate:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: heuristicMode
+  object:
+    namespace: eval
+    apiVersion: eval.chthonios.org/v1
+    kind: Mode
+    name: advisory
