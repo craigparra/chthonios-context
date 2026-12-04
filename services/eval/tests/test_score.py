@@ -119,3 +119,40 @@ def test_margins():
 def test_default_method_parameters():
     assert M.bases == {"corpus-verbatim": 0.9, "corpus-inferred": 0.6, "heuristic-basis": 0.5, "model": 0.4, "web": 0.6, "human": 0.95}
     assert (M.max_depth, M.accept_score, M.accept_margin, M.escalate_score, M.escalate_dependents) == (5, 0.85, 0.2, 0.5, 3)
+
+
+# 1.2.0: credibility carries its sources, so how evidence is linked doesn't change the score
+
+def test_confirmations_of_model_evidence_count_per_source():
+    r = run([ev("e1", "model"), ev("e2", "model"), ev("w1", "web", source_key="a"), ev("w2", "web", source_key="b")],
+            [Link("e1", T, "supports"), Link("e2", T, "supports"), Link("w1", "e1", "supports"), Link("w2", "e2", "supports")])
+    assert r.score == pytest.approx(1 - 0.6 * 0.4 * 0.4)
+    assert r.support_sources == 3
+
+
+def test_linking_shape_does_not_matter():
+    chained = run([ev("e1", "model"), ev("e2", "model"), ev("w1", "web", source_key="a"), ev("w2", "web", source_key="b")],
+                  [Link("e1", T, "supports"), Link("e2", T, "supports"), Link("w1", "e1", "supports"), Link("w2", "e2", "supports")])
+    direct = run([ev("e1", "model"), ev("e2", "model"), ev("w1", "web", source_key="a"), ev("w2", "web", source_key="b")],
+                 [Link("e1", T, "supports"), Link("e2", T, "supports"), Link("w1", T, "supports"), Link("w2", T, "supports")])
+    assert chained.score == pytest.approx(direct.score)
+
+
+def test_confirmation_does_not_raise_bearing():
+    r = run([ev("e1", "model", strength=0.5), ev("w1", "web", source_key="a")],
+            [Link("e1", T, "supports"), Link("w1", "e1", "supports")])
+    assert r.score == pytest.approx(1 - (1 - 0.2) * (1 - 0.3))
+
+
+def test_same_source_direct_and_chained_counts_once():
+    r = run([ev("e1", "model"), ev("w1", "web", source_key="a")],
+            [Link("e1", T, "supports"), Link("w1", T, "supports"), Link("w1", "e1", "supports")])
+    assert r.score == pytest.approx(1 - 0.6 * 0.4)
+    assert r.support_sources == 2
+
+
+def test_deep_chain_carries_sources_through():
+    r = run([ev("e1", "corpus-inferred", source_key="s"), ev("e2", "model"), ev("w", "web", source_key="a")],
+            [Link("e1", T, "supports"), Link("e2", "e1", "supports"), Link("w", "e2", "supports")])
+    assert r.score == pytest.approx(1 - 0.4 * 0.6 * 0.4)
+    assert r.support_sources == 3 and r.depth == 3

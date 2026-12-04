@@ -1,8 +1,12 @@
 """The default method: evidence to cogency, deterministically (docs/superpowers/specs/2026-12-04-eval-design.md).
 
-prior(e) = base(basis) x strength, where a heuristic's base is its weight
-cred(e)  = (prior + (1 - prior) x S(e)) x (1 - R(e))          evidence about evidence, to max_depth
-S(n), R(n) = noisy-OR over independent sources of the best credibility in each source
+Credibility carries its sources (1.2.0). Each piece of evidence e contributes, per independent source:
+  its own source:              base(e)                     (a heuristic's base is its weight)
+  each source that supports e: that source's value in e's supporters (the best per source)
+all scaled by strength(e) x (1 - R(e)), so confirming a claim never raises how much it bears on its target.
+S(n), R(n) = noisy-OR over sources of the best value each source reaches n with, directly or through evidence.
+A source reaching n by several paths counts once, so how evidence is linked doesn't change the score.
+With one path this equals cred(e) = (base + (1 - base) x S(e)) x (1 - R(e)) x strength(e).
 score(T) = S(T) x (1 - R(T)); fidelity and veracity over subsets of bases of the evidence about T
 """
 
@@ -30,6 +34,7 @@ class _Agg:
     value: float
     sources: int
     depth: int
+    by_source: dict[str, float]
 
 
 class _Scorer:
@@ -40,10 +45,13 @@ class _Scorer:
             if link.evidence in evidence:
                 self.about[link.target].append(link)
 
-    def prior(self, e: Evidence) -> float:
+    def base(self, e: Evidence) -> float:
         h = self.heuristics.get(e.heuristic) if e.heuristic else None
-        base = h.weight if (e.basis == "heuristic-basis" and h) else self.method.bases.get(e.basis, 0.0)
-        return base * min(max(e.strength, 0.0), 1.0)
+        return h.weight if (e.basis == "heuristic-basis" and h) else self.method.bases.get(e.basis, 0.0)
+
+    @staticmethod
+    def strength(e: Evidence) -> float:
+        return min(max(e.strength, 0.0), 1.0)
 
     def source(self, e: Evidence) -> str:
         if e.source_key:
@@ -68,13 +76,19 @@ class _Scorer:
             out.append(e)
         return out
 
-    def cred(self, e: Evidence, visiting: frozenset[str], depth: int) -> tuple[float, int]:
-        p = self.prior(e)
-        if depth >= self.method.max_depth:
-            return p, 0
-        inner = visiting | {e.name}
-        s, r = self.agg(e.name, "supports", inner, depth + 1, None), self.agg(e.name, "refutes", inner, depth + 1, None)
-        return (p + (1 - p) * s.value) * (1 - r.value), max(s.depth, r.depth)
+    def cred(self, e: Evidence, visiting: frozenset[str], depth: int) -> tuple[dict[str, float], int]:
+        """What e contributes to its target, per independent source."""
+        own = {self.source(e): self.base(e)}
+        refuted, d = 0.0, 0
+        if depth < self.method.max_depth:
+            inner = visiting | {e.name}
+            s = self.agg(e.name, "supports", inner, depth + 1, None)
+            r = self.agg(e.name, "refutes", inner, depth + 1, None)
+            for key, v in s.by_source.items():
+                own[key] = max(own.get(key, 0.0), v)
+            refuted, d = r.value, max(s.depth, r.depth)
+        scale = self.strength(e) * (1 - refuted)
+        return {key: v * scale for key, v in own.items()}, d
 
     def agg(self, node: str, kind: str, visiting: frozenset[str], depth: int, bases: frozenset[str] | None) -> _Agg:
         best: dict[str, float] = {}
@@ -83,13 +97,13 @@ class _Scorer:
         for e in self.counted(node, kind, visiting, bases):
             c, d = self.cred(e, visiting, depth)
             deepest = max(deepest, 1 + d)
-            key = self.source(e)
-            best[key] = max(best.get(key, 0.0), c)
+            for key, v in c.items():
+                best[key] = max(best.get(key, 0.0), v)
             h = self.heuristics.get(e.heuristic) if e.heuristic else None
-            if kind == "refutes" and h and h.mode == "constraint" and c > 0:
+            if kind == "refutes" and h and h.mode == "constraint" and any(v > 0 for v in c.values()):
                 veto = True
         value = 1.0 if veto else 1 - prod(1 - g for g in best.values())
-        return _Agg(value, len(best), deepest)
+        return _Agg(value, len(best), deepest, best)
 
     def node(self, node: str, bases: frozenset[str] | None) -> tuple[float, _Agg, _Agg]:
         s = self.agg(node, "supports", frozenset(), 0, bases)

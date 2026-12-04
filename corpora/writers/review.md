@@ -207,3 +207,22 @@ Findings:
 3. **Both comparisons collapse, and for the same reason.** The web confirms evidence on both sides, but the refutations (no consensus, an awards gap) end stronger than the support (influence, one critic). The heuristic's evidence against a comparison stays unrefuted, because no source claims consensus that one writer is better.
 4. **The rival's admiration cuts both ways.** Le Guin admiring Tolkien refuted "Le Guin is better than Tolkien". Le Guin admiring Dick supports "Dick is better than Le Guin", but only weakly (0.3), and it can't add to Dick's influence evidence, because all model evidence is one source.
 5. **Method artefact: web confirmation of model evidence stays in the model group.** dick-better-ev-1 (influence, 0.70) and dick-better-ev-4 (admiration, 0.49) are confirmed by different web pages, but count as one source (max 0.70) because both are model evidence. Independent web sources reaching the Statement through model evidence are under-counted. Linking the web evidence to the Statement directly would count them separately, so the result depends on how evidence is linked.
+
+# Method 1.2.0: credibility carried per source
+
+Finding 5 above (s02): sources that reach a Statement through model evidence collapsed into the one model source, and confirming a weakly bearing claim raised its bearing (dick-better-ev-1, strength 0.5, rose from 0.20 to 0.70). In 1.2.0 each piece of evidence passes on its own source at its base, and each source that supports it at that source's value. Everything is scaled by its strength × (1 − its refutation), and each source counts once at the Statement. With one path per source the scores are unchanged.
+
+Rescored (`assessments-s02-b.json` → `assessments-method-1.2.json`):
+
+| Statement | 1.1.0 | 1.2.0 | Support sources |
+|---|---|---|---|
+| All types (10) | 0.92–0.98 ✅ | unchanged ✅ | unchanged |
+| Tolkien a GreatFantasyWriter | 0.725 | 0.725 | 3 → 4 |
+| Le Guin a GreatFantasyWriter | 0.755 | 0.755 | 4 → 4 |
+| Le Guin a GreatScienceFictionWriter | 0.853 ✅ | 0.853 ✅ | 4 → 4 |
+| Le Guin betterWriterThan Tolkien | 0.133 | **0.234** | 3 → 4 |
+| Dick betterScienceFictionWriterThan Le Guin | 0.120 | **0.243** | 2 → 5 |
+
+- **The "great" judgements don't change.** Their chains are single strength-1 paths, so 1.2.0 gives the same value; the web source behind tolkien-ev-5 is now also counted as a source.
+- **The comparisons rise, but stay insufficient.** Both sides now count their web sources separately. But the refutations were mostly confirmed weak-bearing claims (dick-better-ev-3, the awards gap at 0.4; better-ev-4, Le Guin's admiration at 0.4), and those are now capped by their bearing instead of being lifted to 0.72–0.75. Dick better: support 0.955 (corpus, model, the Library of America, The Nation, Portland Book Review), refutation 0.745 (heuristic 0.5, model 0.24, the awards pages 0.22 and 0.14), score 0.243.
+- **The comparisons were over-refuted under 1.1.0** for the same reason they'd have been over-supported: a well-confirmed tangential claim counted as if it bore directly.

@@ -44,15 +44,18 @@ Defined in `eval/index.ttl` and generated through the normal pipeline, except th
 
 Links are Statements in the target's namespace and graph: `<evidence> eval:supports <statement>`. Evidence and Assessments are resources whose `spec` describes them fully (they are process resources, not corpus claims).
 
-## Method (default, version 1.1.0)
+## Method (default, version 1.2.0)
+
+1.2.0 carries credibility per source: web pages that confirm model evidence count as their own sources, and a claim's strength bounds it however well it's confirmed. Before, sources reaching a Statement through model evidence collapsed into the one model source, so the score depended on how evidence was linked (found by the `writers` corpus, s02).
 
 1.1.0 adds type entailment (a type scores at least as high as any subclass type of the same subject) and counts subclass types as a type's dependents. Found by the `writers` test corpus: writers auto-accepted as `writers:FantasyWriter` (⊑ `foaf:Person`) scored 0.74 as people.
 
 For a node N (the target Statement, or an Evidence in a chain):
 
-- Each evidence e has a prior `p(e) = base(basis) × strength`. For basis `heuristic-basis`, `base` is the heuristic's weight. Default bases: corpus-verbatim 0.9, corpus-inferred 0.6, heuristic-basis 0.5, model 0.4, web 0.6, human 0.95.
-- Its credibility: `cred(e) = (p + (1 − p) × S(e)) × (1 − R(e))`, where S and R are the support and refutation of e itself. With no links to e, `cred(e) = p`.
-- `S(N)` and `R(N)`: group the evidence by **source** (`eval:sourceKey`, else `dcterms:source`, else the basis for `model`, else the heuristic, else the evidence's own name). Take the maximum credibility in each group, then combine the groups with noisy-OR: `1 − Π(1 − g)`.
+- Each evidence e has a `base(basis)`. For basis `heuristic-basis`, it is the heuristic's weight. Default bases: corpus-verbatim 0.9, corpus-inferred 0.6, heuristic-basis 0.5, model 0.4, web 0.6, human 0.95.
+- Its **source**: `eval:sourceKey`, else `dcterms:source`, else `model` for the model basis, else the heuristic, else the evidence's own name.
+- Its credibility is **carried per source**: `c(e)[source(e)] = base(e)`, and for every source g that supports e, `c(e)[g] = S(e)[g]` (the best of the two when they coincide). Every value is then scaled by `strength(e) × (1 − R(e))`. With no links to e, `c(e) = {source(e): base × strength}`.
+- `S(N)[g]` and `R(N)[g]`: the best value each source g reaches N with, over the evidence about N. `S(N)` and `R(N)` combine the sources with noisy-OR: `1 − Π(1 − S(N)[g])`. A source reaching N by several paths counts once, so linking evidence directly or through other evidence gives the same score. With one path per source this equals `(base + (1 − base) × S(e)) × (1 − R(e)) × strength`.
 - `score(T) = S(T) × (1 − R(T))`. Fidelity and veracity are the same formula over their subsets of bases.
 - Chains are followed to depth 5, with a cycle guard. Depth multiplies naturally, since `cred` ≤ `p`.
 - **Heuristics:** evidence citing a heuristic whose `eval:unless` heuristic is also cited for the same node is dropped. A refuting evidence citing a `constraint` heuristic is a veto: the score is 0.
