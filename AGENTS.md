@@ -71,8 +71,11 @@ Each step is idempotent: rerun the whole sequence, or any step, after a failure.
 | `tools/validate.py` | Validates every generated file against the CRD schemas, offline |
 | `tools/apply.py` | Applies YAML in batches and re-applies what's missing; exits 1 if anything is still missing |
 | `tools/views.py` | Renders, and with `--publish` uploads and applies, each namespace's graph view (`<ns>/index.html`, `<ns>/view.yaml`, gitignored) |
+| `mcp/` | The `chthonios` MCP server (Node, `cd mcp && npm install`): terms, queries, apply, status and documents as tools for an agent. See `mcp/README.md` |
 | `tools/http-to-bruno.groovy` | Regenerates `.bruno/` from `.http/http-client.http` |
 | `.http/http-client.http` | The incremental apply history, for the JetBrains HTTP client. It records how this server got where it is, including its repair steps. Use the sequence above for a fresh server |
+
+The checked-in `.mcp.json` registers the MCP server for this repo. Its profiles (servers, auth headers) live in `~/.config/chthonios-mcp/config.json`; with none, it uses `http://localhost:8080/iac`.
 
 ## Skills
 
