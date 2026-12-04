@@ -134,3 +134,76 @@ How the R3 judgements are reached:
 3. **Chains carry web evidence to where it matters.** better-web-2 and -3 say nothing about the Statement, but they confirm the model's claim that Le Guin admired Tolkien, and that is what sinks the comparison.
 4. **Model evidence was partly wrong in its detail.** The web didn't confirm Bloom's "overwritten" (better-ev-2); it confirmed only his criticism of the style, so it was linked at 0.5. Web evidence should be able to refute model evidence on the details, and here it only half-supported it.
 5. **No quotes for web evidence.** Search summaries aren't pages: an agent should fetch each page and quote it before linking, or the web basis should be discounted when there's no quote.
+
+# writers: segment s02, science fiction (for comparison)
+
+Corpus, line 5:
+
+> Ursula Le Guin is a great science-fiction writer.  Philip K Dick is a better science finction writerg than U. Le Guin.
+
+Graph `g-science-fiction`. Method `default 1.1.0` and `eval:evaluative-claim` from the start, so this compares with fantasy rounds R2b and R3. Entity resolution (inference): "U. Le Guin" is Ursula Le Guin; "finction writerg" is read as "fiction writer". New terms: `writers:ScienceFictionWriter` ⊑ foaf:Person, `writers:GreatScienceFictionWriter` ⊑ it, and `writers:betterScienceFictionWriterThan` ⊑ `writers:betterWriterThan`.
+
+## Evidence
+
+Round A (corpus, heuristics, model):
+
+| Evidence | Basis | Strength | Claim | Link |
+|---|---|---|---|---|
+| le-guin-sf-ev-1 | corpus-verbatim | 1 | "Ursula Le Guin is a great science-fiction writer" | supports c01, c02 |
+| le-guin-sf-ev-2 | model | 1 | The Left Hand of Darkness, The Dispossessed: landmark SF | supports c01 |
+| le-guin-sf-ev-3 | model | 1 | Both won the Hugo and Nebula; first to win both twice | supports c02 |
+| le-guin-sf-judge-ev-1 | heuristic (evaluative-claim) | 1 | Called great without author, source or reasons | refutes c02 |
+| dick-ev-1 | heuristic (actor-person) | 0.8 | The text has Dick write science fiction | supports c03 |
+| dick-ev-2 | model | 1 | Dick (1928–1982) was an American writer | supports c03 |
+| dick-ev-3 | corpus-verbatim | 1 | "Philip K Dick is a better science finction writerg than U. Le Guin" | supports c04, c05 |
+| dick-ev-4 | model | 1 | Do Androids Dream of Electric Sheep?, The Man in the High Castle | supports c04 |
+| dick-better-ev-1 | model | 0.5 | Often called the most influential late-20th-century SF writer | supports c05 |
+| dick-better-ev-2 | model | 0.6 | No consensus ranks Dick above Le Guin; Dick for influence, Le Guin for craft | refutes c05 |
+| dick-better-ev-3 | model | 0.4 | Le Guin won far more Hugos and Nebulas; Dick won one Hugo | refutes c05 |
+| dick-better-ev-4 | model | 0.3 | Le Guin herself praised Dick as an overlooked master | supports c05 |
+| dick-judge-ev-1 | heuristic (evaluative-claim) | 1 | Ranked without author, source or reasons | refutes c05 |
+
+Round B (web; search summaries, no quotes):
+
+| Evidence | Source | Strength | Claim | Link |
+|---|---|---|---|---|
+| le-guin-sf-web-1 | wikipedia (The Left Hand of Darkness) | 0.9 | Both novels won Hugo and Nebula for best novel | supports c02; **refutes le-guin-sf-judge-ev-1**; supports **dick-better-ev-3** |
+| le-guin-sf-web-2 | sf-encyclopedia.com | 0.7 | Clute: she presided over American SF for nearly half a century | supports c02; **refutes le-guin-sf-judge-ev-1** |
+| le-guin-web-1 (reused from s01) | britannica.com | 1 | Best known for science fiction and fantasy | supports c01 |
+| dick-web-1 | britannica.com | 1 | American science-fiction writer (1928–1982) | supports c03, c04 |
+| dick-web-2 | loa.org | 0.6 | First SF writer in the Library of America (2007) | supports **dick-better-ev-1** |
+| dick-web-3 | thenation.com | 0.7 | "Most influential and prophetic"; Lem: the only American SF writer who mattered | supports **dick-better-ev-1** |
+| dick-web-4 | thehugoawards.org | 0.6 | High Castle won the 1963 Hugo; no Nebula for Dick found | supports **dick-better-ev-3** |
+| dick-web-5 | portlandbookreview.com | 0.7 | Le Guin: "our own homegrown Borges", overlooked by critics | supports **dick-better-ev-4** |
+
+Reuse: `/similar` offered `dick-ev-3` as a `pattern` for Le Guin's ScienceFictionWriter type. It's about Dick, so it wasn't reused. `le-guin-web-1` was reused directly, since its source bears on both genres.
+
+## Scores
+
+| Statement | A (no web) | B (+web) |
+|---|---|---|
+| Le Guin a ScienceFictionWriter | 0.94 ✅ | 0.98 ✅ |
+| Le Guin a GreatScienceFictionWriter | 0.47 · | **0.85 ✅** |
+| Dick a Person (entailed from ScienceFictionWriter) | 0.94 ✅ | 0.98 ✅ |
+| Dick a ScienceFictionWriter | 0.94 ✅ | 0.98 ✅ |
+| Dick betterScienceFictionWriterThan Le Guin | 0.35 · | 0.12 · |
+
+- **Le Guin great (SF), 0.853.** The heuristic evidence (0.5) is refuted by two independent consensus sources (0.54 and 0.42), leaving 0.5 × 0.46 × 0.58 = 0.13. Support is 1 − 0.1 × 0.6 × 0.46 × 0.58 = 0.984, so 0.984 × 0.867 = 0.853.
+- **Dick better, 0.120.** The web raises both sides through their model evidence: Dick's influence (dick-better-ev-1, 0.20 → 0.70) and Le Guin's awards (dick-better-ev-3, 0.16 → 0.75). Support is 0.970. Refutation is 1 − 0.5 (heuristic, unrefuted) × 0.247 = 0.876.
+
+## Fantasy against science fiction
+
+| Judgement | Without web | With web | Gate |
+|---|---|---|---|
+| Tolkien a great fantasy writer | 0.47 | 0.73 | insufficient |
+| Le Guin a great fantasy writer | 0.47 | 0.76 | insufficient |
+| **Le Guin a great science-fiction writer** | 0.47 | **0.85** | **auto-accepted** |
+| Le Guin better (writer) than Tolkien | 0.33 | 0.13 | insufficient |
+| Dick better (SF writer) than Le Guin | 0.35 | 0.12 | insufficient |
+
+Findings:
+1. **The method is consistent.** Every judgement starts at 0.47, or 0.33–0.35 for a comparison, from the text and the heuristic alone. Every type is accepted. The web separates them.
+2. **"Great" passes with two independent consensus sources and fails with one.** That is the only difference between Le Guin's two "great" judgements. It reflects the search, not Le Guin: the fantasy pass found only the general NBF medal, not fantasy-specific consensus (the Earthsea awards). **Scores measure the evidence gathered, so uneven effort gives uneven scores.** A fair comparison needs the same passes on both sides.
+3. **Both comparisons collapse, and for the same reason.** The web confirms evidence on both sides, but the refutations (no consensus, an awards gap) end stronger than the support (influence, one critic). The heuristic's evidence against a comparison stays unrefuted, because no source claims consensus that one writer is better.
+4. **The rival's admiration cuts both ways.** Le Guin admiring Tolkien refuted "Le Guin is better than Tolkien". Le Guin admiring Dick supports "Dick is better than Le Guin", but only weakly (0.3), and it can't add to Dick's influence evidence, because all model evidence is one source.
+5. **Method artefact: web confirmation of model evidence stays in the model group.** dick-better-ev-1 (influence, 0.70) and dick-better-ev-4 (admiration, 0.49) are confirmed by different web pages, but count as one source (max 0.70) because both are model evidence. Independent web sources reaching the Statement through model evidence are under-counted. Linking the web evidence to the Statement directly would count them separately, so the result depends on how evidence is linked.

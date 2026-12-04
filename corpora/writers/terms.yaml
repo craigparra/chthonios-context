@@ -17,3 +17,15 @@
   anchor: none (no loaded comparative property); domain and range foaf:Person
 - concept: class membership
   chosen: { namespace: rdf, apiVersion: rdf.chthonios.org/v1, kind: Property, name: type }
+- concept: a person whose writing is science fiction
+  chosen: { namespace: writers, apiVersion: owl.chthonios.org/v1, kind: Class, name: ScienceFictionWriter }
+  new: true
+  anchor: foaf:Person
+- concept: a science-fiction writer judged great
+  chosen: { namespace: writers, apiVersion: owl.chthonios.org/v1, kind: Class, name: GreatScienceFictionWriter }
+  new: true
+  anchor: writers:ScienceFictionWriter
+- concept: one writer judged a better science-fiction writer than another
+  chosen: { namespace: writers, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: betterScienceFictionWriterThan }
+  new: true
+  anchor: writers:betterWriterThan (subPropertyOf); domain and range foaf:Person
