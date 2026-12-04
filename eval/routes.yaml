@@ -1,0 +1,52 @@
+# The asynchronous half of eval (eval/index.md): one consumer in the cluster takes the resource event topic,
+# keeps the events about eval:supports and eval:refutes Statements, and forwards them through a durable queue
+# to the site's eval service (services/eval). Hand-written and site-specific: a site sets chthonios.eval.uri,
+# or replaces this Route with its own.
+#
+# The filters here are coarse (the event body's wrapper isn't fixed): the kind header, then the body text. The
+# service filters exactly and ignores anything else. Only supports and refutes pass, never the assessments and
+# status Statements the service writes, so its writes don't come back to it.
+---
+apiVersion: iac.chthonios.org/v1
+kind: Route
+metadata:
+  namespace: eval
+  name: evidence-events
+spec:
+  id: eval-evidence-events
+  dsl: yaml
+  definition:
+    - route:
+        id: eval-evidence-topic
+        description: eval - evidence links from the resource event topic to the eval queue
+        from:
+          uri: "master:eval-evidence:jms:topic:PRIVILEGED.TOPIC.SERVICE.IAC.V1.EVENT"
+          steps:
+            - filter:
+                simple: "${header[x-chth-iac-event-kind]} == 'Statement' && ${header[x-chth-iac-event-api-version]} == 'context.chthonios.org/v1'"
+                steps:
+                  - convertBodyTo:
+                      type: java.lang.String
+                  - filter:
+                      simple: "${body} contains '\"namespace\":\"eval\"'"
+                      steps:
+                        - filter:
+                            simple: "${body} contains '\"name\":\"supports\"' || ${body} contains '\"name\":\"refutes\"'"
+                            steps:
+                              - removeHeaders:
+                                  pattern: "x-chth-iam*"
+                              - to:
+                                  uri: "jms:queue:EVAL.EVIDENCE.V1"
+    - route:
+        id: eval-evidence-forward
+        description: eval - the eval queue to the site's eval service; a failed POST is redelivered
+        from:
+          uri: "jms:queue:EVAL.EVIDENCE.V1?transacted=true"
+          steps:
+            - removeHeaders:
+                pattern: "JMS*"
+            - setHeader:
+                name: Content-Type
+                constant: application/json
+            - to:
+                uri: "{{chthonios.eval.uri:http://localhost:8000}}/events?httpMethod=POST"

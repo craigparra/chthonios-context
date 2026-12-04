@@ -10,6 +10,27 @@ spec:
   kind: Statement
   aliases: ['statements', 'triple', 'triples', 'quad', 'quads', 'edge', 'edges','relation','relations']
   verbs: ['create', 'update', 'delete', 'delete-collection', 'get', 'list']
+  # Synchronous eval check (eval/index.md): an eval:supports or eval:refutes link must run from an eval Evidence
+  # to a Statement or another Evidence. Every other Statement passes unchanged. Scoring is asynchronous: the
+  # Route eval/evidence-events (eval/routes.yaml) forwards these links to the site's eval service.
+  # Tested by tools/test-eval-expressions.groovy.
+  advice:
+    - advice: before
+      verbs: ['create', 'update']
+      actions:
+        - expression:
+            lang: groovy
+            expression: |-
+              def p = body?.spec?.predicate
+              if (p instanceof Map && p.namespace == 'eval' && (p.name == 'supports' || p.name == 'refutes')) {
+                def s = body.spec.subject
+                def o = body.spec.object
+                if (!(s instanceof Map && s.apiVersion == 'eval.chthonios.org/v1' && s.kind == 'Evidence' && s.name))
+                  throw new IllegalArgumentException("eval:${p.name} needs an eval.chthonios.org/v1 Evidence subject")
+                if (!(o instanceof Map && (o.kind == 'Statement' || o.kind == 'Evidence') && o.name))
+                  throw new IllegalArgumentException("eval:${p.name} needs a Statement or Evidence object")
+              }
+              body
   schema:
     type: 'https://json-schema.org/draft/2020-12/schema'
     schema:

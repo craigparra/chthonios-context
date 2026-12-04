@@ -1,0 +1,62 @@
+---
+# Index policy for eval.chthonios.org/v1 Assessment (eval/index.md), so assessments can be selected by score and gate:
+#   /namespaces/<ns>/eval-assessments?apiVersion=eval.chthonios.org/v1&w=score > 0.8
+# References are indexed as in the Statement policy ("apiVersion/namespace/kind/name"); literals given as
+# {value, datatype} are indexed as their value. Tested by tools/test-eval-expressions.groovy.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceIndexPolicy
+metadata:
+  name: eval-chthonios-org-v1-Assessment
+spec:
+  apiVersion: eval.chthonios.org/v1
+  items:
+    - name: assesses
+      column: s0
+      expression:
+        lang: groovy
+        expression: "({ x -> x instanceof Map ? (x.kind ? (x.apiVersion ? x.apiVersion + '/' : '') + (x.namespace ?: '') + '/' + x.kind + '/' + x.name : (x.containsKey('value') ? x.value?.toString() : x.toString())) : x?.toString() }).call(body?.spec?.eval?.assesses)?.take(512)"
+    - name: gate
+      column: s1
+      expression:
+        lang: groovy
+        expression: "({ x -> x instanceof Map ? (x.kind ? (x.apiVersion ? x.apiVersion + '/' : '') + (x.namespace ?: '') + '/' + x.kind + '/' + x.name : (x.containsKey('value') ? x.value?.toString() : x.toString())) : x?.toString() }).call(body?.spec?.eval?.gate)?.take(512)"
+    - name: score
+      column: f0
+      expression:
+        lang: groovy
+        expression: "({ x -> x == null ? null : ((x instanceof Map ? x.value : x) as Double) }).call(body?.spec?.eval?.score)"
+    - name: fidelity
+      column: f1
+      expression:
+        lang: groovy
+        expression: "({ x -> x == null ? null : ((x instanceof Map ? x.value : x) as Double) }).call(body?.spec?.eval?.fidelity)"
+    - name: veracity
+      column: f2
+      expression:
+        lang: groovy
+        expression: "({ x -> x == null ? null : ((x instanceof Map ? x.value : x) as Double) }).call(body?.spec?.eval?.veracity)"
+    - name: margin
+      column: f3
+      expression:
+        lang: groovy
+        expression: "({ x -> x == null ? null : ((x instanceof Map ? x.value : x) as Double) }).call(body?.spec?.eval?.margin)"
+    - name: supportSources
+      column: i0
+      expression:
+        lang: groovy
+        expression: "({ x -> x == null ? null : ((x instanceof Map ? x.value : x) as Long) }).call(body?.spec?.eval?.supportSources)"
+    - name: refuteSources
+      column: i1
+      expression:
+        lang: groovy
+        expression: "({ x -> x == null ? null : ((x instanceof Map ? x.value : x) as Long) }).call(body?.spec?.eval?.refuteSources)"
+    - name: depth
+      column: i2
+      expression:
+        lang: groovy
+        expression: "({ x -> x == null ? null : ((x instanceof Map ? x.value : x) as Long) }).call(body?.spec?.eval?.depth)"
+    - name: dependents
+      column: i3
+      expression:
+        lang: groovy
+        expression: "({ x -> x == null ? null : ((x instanceof Map ? x.value : x) as Long) }).call(body?.spec?.eval?.dependents)"
