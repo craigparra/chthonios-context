@@ -36,6 +36,8 @@ if (expr?.expression) {
     check('evidence refuting evidence passes', run(e, stmt(evidence, ref(OWL, 'eval', 'ObjectProperty', 'refutes'), ref(EV, 'acme', 'Evidence', 'e2'))) != null)
     check('an eval link whose subject is not Evidence is rejected', throwsIAE { run(e, stmt(ref('foaf.chthonios.org/v1', 'acme', 'Person', 'alice'), supports, target)) })
     check('an eval link whose object is a literal is rejected', throwsIAE { run(e, stmt(evidence, supports, 'yes')) })
+    check('an eval link whose object has no apiVersion is rejected', throwsIAE { run(e, stmt(evidence, supports, [namespace: 'acme', kind: 'Statement', name: 't'])) })
+    check('an eval link to a Statement in the wrong API group is rejected', throwsIAE { run(e, stmt(evidence, supports, ref('rdf.chthonios.org/v1', 'acme', 'Statement', 't'))) })
     check('an eval link whose object is a Person is rejected', throwsIAE { run(e, stmt(evidence, supports, ref('foaf.chthonios.org/v1', 'acme', 'Person', 'alice'))) })
     def other = stmt(evidence, ref(OWL, 'eval', 'ObjectProperty', 'quote'), 'x')
     check('another eval predicate passes', run(e, other).is(other))

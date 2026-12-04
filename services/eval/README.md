@@ -29,7 +29,7 @@ For the target Statement, and for each Statement competing with it (another `rdf
 - `eval.chthonios.org/v1` `Assessment` `<statement>-assessment`: `score`, `fidelity`, `veracity`, `margin`, `supportSources`, `refuteSources`, `depth`, `dependents`, `gate`, `computedBy`, `prov.generatedAtTime`.
 - `<statement>-status`, a `context:status` Statement whose object is the gate (`eval:auto-accepted`, `eval:escalated`, `eval:insufficient`), in the Statement's graph. Only when the current status is missing, `context:candidate` or another eval gate: a status a person set (`draft`, `accepted`, `published`) is never changed.
 
-When the target no longer exists, its Assessment is deleted. At start-up the service publishes its method as `eval/<method>` (`eval:Method`, with its version and parameters as JSON).
+When the target no longer exists, its Assessment is deleted. Only link events trigger a rescore: after re-applying a corpus (its `-status` Statements reset the gates to `context:candidate`) or deleting an Evidence resource without its links, call `POST /rescore`. At start-up the service publishes its method as `eval/<method>` (`eval:Method`, with its version and parameters as JSON).
 
 ## The method (default 1.0.0)
 

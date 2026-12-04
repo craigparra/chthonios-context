@@ -25,7 +25,7 @@ Defined in `eval/index.ttl` and generated through the normal pipeline, except th
 | `eval:quote` | DatatypeProperty, `xsd:string` | A verbatim passage, when there is one |
 | `eval:strength` | DatatypeProperty, `xsd:decimal` in [0, 1] | How directly the evidence bears on its target (default 1) |
 | `eval:sourceKey` | DatatypeProperty, `xsd:string` | Independence group, when `dcterms:source` doesn't identify it |
-| `eval:cites` | ObjectProperty → `eval:Heuristic` | The heuristic applied, for basis `heuristic` |
+| `eval:cites` | ObjectProperty → `eval:Heuristic` | The heuristic applied, for basis `heuristic-basis` |
 | `eval:supports`, `eval:refutes` | ObjectProperty, domain `eval:Evidence` | Evidence for or against a Statement or another Evidence (chains) |
 | `eval:Assessment` | Class ⊑ `prov:Entity` | The current score of one Statement, named `<statement>-assessment` |
 | `eval:assesses` | ObjectProperty | The Statement assessed |
@@ -48,7 +48,7 @@ Links are Statements in the target's namespace and graph: `<evidence> eval:suppo
 
 For a node N (the target Statement, or an Evidence in a chain):
 
-- Each evidence e has a prior `p(e) = base(basis) × strength`. For basis `heuristic`, `base` is the heuristic's weight. Default bases: corpus-verbatim 0.9, corpus-inferred 0.6, heuristic 0.5, model 0.4, web 0.6, human 0.95.
+- Each evidence e has a prior `p(e) = base(basis) × strength`. For basis `heuristic-basis`, `base` is the heuristic's weight. Default bases: corpus-verbatim 0.9, corpus-inferred 0.6, heuristic-basis 0.5, model 0.4, web 0.6, human 0.95.
 - Its credibility: `cred(e) = (p + (1 − p) × S(e)) × (1 − R(e))`, where S and R are the support and refutation of e itself. With no links to e, `cred(e) = p`.
 - `S(N)` and `R(N)`: group the evidence by **source** (`eval:sourceKey`, else `dcterms:source`, else the basis for `model`, else the heuristic, else the evidence's own name). Take the maximum credibility in each group, then combine the groups with noisy-OR: `1 − Π(1 − g)`.
 - `score(T) = S(T) × (1 − R(T))`. Fidelity and veracity are the same formula over their subsets of bases.

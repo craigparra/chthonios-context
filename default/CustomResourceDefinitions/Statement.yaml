@@ -27,8 +27,8 @@ spec:
                 def o = body.spec.object
                 if (!(s instanceof Map && s.apiVersion == 'eval.chthonios.org/v1' && s.kind == 'Evidence' && s.name))
                   throw new IllegalArgumentException("eval:${p.name} needs an eval.chthonios.org/v1 Evidence subject")
-                if (!(o instanceof Map && (o.kind == 'Statement' || o.kind == 'Evidence') && o.name))
-                  throw new IllegalArgumentException("eval:${p.name} needs a Statement or Evidence object")
+                if (!(o instanceof Map && o.name && ((o.kind == 'Statement' && o.apiVersion == 'context.chthonios.org/v1') || (o.kind == 'Evidence' && o.apiVersion == 'eval.chthonios.org/v1'))))
+                  throw new IllegalArgumentException("eval:${p.name} needs a context.chthonios.org/v1 Statement or eval.chthonios.org/v1 Evidence object, with its apiVersion")
               }
               body
   schema:
