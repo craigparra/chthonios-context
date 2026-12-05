@@ -27,11 +27,11 @@ This README is for maintainers. It isn't uploaded. The reader-facing overview is
 
 ```sh
 # Every loaded vocabulary, in load order. Add a new one to both lists, and its prefix to tools/prefixes.yaml.
-ALL=(rdfs/resources.yaml rdf/resources.yaml dcam/resources.yaml dc/resources.yaml dcterms/resources.yaml dcmitype/resources.yaml xsd/resources.yaml owl/resources.yaml skos/resources.yaml skosxl/resources.yaml foaf/resources.yaml vann/resources.yaml prov/resources.yaml time/resources.yaml vcard/resources.yaml org/resources.yaml dcat/resources.yaml rfc/resources.yaml bcp14/resources.yaml bibo/resources.yaml eval/resources.yaml)
-VOCABS=(rdfs rdf dcam dc dcterms dcmitype xsd owl skos skosxl foaf vann prov time vcard org dcat rfc bcp14 bibo eval)
+ALL=(rdfs/resources.yaml rdf/resources.yaml dcam/resources.yaml dc/resources.yaml dcterms/resources.yaml dcmitype/resources.yaml xsd/resources.yaml owl/resources.yaml skos/resources.yaml skosxl/resources.yaml foaf/resources.yaml vann/resources.yaml prov/resources.yaml time/resources.yaml vcard/resources.yaml org/resources.yaml dcat/resources.yaml rfc/resources.yaml bcp14/resources.yaml bibo/resources.yaml eval/resources.yaml oslc/resources.yaml oslc-rm/resources.yaml oslc-qm/resources.yaml oslc-cm/resources.yaml oslc-config/resources.yaml sdlc/resources.yaml)
+VOCABS=(rdfs rdf dcam dc dcterms dcmitype xsd owl skos skosxl foaf vann prov time vcard org dcat rfc bcp14 bibo eval oslc oslc-rm oslc-qm oslc-cm oslc-config sdlc)
 
-# 0. Curated subsets (bibo): regenerate index.ttl from source/ and subset.yaml
-.venv/bin/python -I tools/subset.py bibo
+# 0. Curated subsets (bibo, and OSLC with domains from its shapes): regenerate index.ttl from source/ and subset.yaml
+for ns in bibo oslc oslc-rm oslc-qm oslc-cm oslc-config; do .venv/bin/python -I tools/subset.py $ns; done
 # 1. Untyped pass: resources.yaml (needs Jena's riot on the PATH)
 for ns in $VOCABS; do groovy tools/ttl-to-yaml.groovy $ns $ns $ns/*.ttl; done
 # 2. Kinds and typed resources, every vocabulary loaded each time

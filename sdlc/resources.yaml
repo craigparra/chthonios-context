@@ -1,0 +1,1884 @@
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: sdlc
+  namespace: sdlc
+spec:
+  rdf:
+    type: owl:Ontology
+  dcterms:
+    title: "Software delivery traceability vocabulary"
+    description: "The formal structure of agile delivery artefacts (user stories, acceptance criteria, reusable clauses and their boolean combinations, step patterns and step definitions), the decisions, constraints and qualities around them, the targets and increments that realise them, and the findings (drift, ambiguity, conflict, gaps) and coverage of a trace from requirements to test results. Builds on OSLC Requirements, Quality, Change and Configuration Management, PROV and SKOS."
+  vann:
+    preferredNamespacePrefix: "sdlc"
+    preferredNamespaceUri: "https://chthonios.org/ns/sdlc#"
+  owl:
+    versionInfo: "1.0.0"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: BusinessRequirement
+  namespace: sdlc
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: oslc-rm:Requirement
+    label: "business requirement"
+    comment: "A numbered business requirement. Its number is its dcterms:identifier (BR-12)."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: UserStory
+  namespace: sdlc
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: oslc-rm:Requirement
+    label: "user story"
+    comment: "As a persona, I want an expression, so that a business value. It elaborates (oslc-rm:elaborates) the business requirements it serves."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: asA
+  namespace: sdlc
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "as a"
+    comment: "The persona the story is told from."
+    domain: sdlc:UserStory
+    range: sdlc:Persona
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: iWant
+  namespace: sdlc
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "I want"
+    comment: "What the persona wants: a clause, or a boolean combination of clauses."
+    domain: sdlc:UserStory
+    range: sdlc:Expression
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: soThat
+  namespace: sdlc
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "so that"
+    comment: "The business value the story delivers."
+    domain: sdlc:UserStory
+    range: sdlc:BusinessValue
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: BusinessValue
+  namespace: sdlc
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: prov:Entity
+    label: "business value"
+    comment: "A reusable statement of value (customers don't abandon their basket). Immutable: a change is a new value that replaces it (dcterms:isReplacedBy)."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Persona
+  namespace: sdlc
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: foaf:Agent
+    label: "persona"
+    comment: "An archetype a story is told from, or that a pipeline acts as (with prov:actedOnBehalfOf the person it acts for). Immutable: a change is a replacement."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: AcceptanceCriterion
+  namespace: sdlc
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: oslc-rm:Requirement
+    label: "acceptance criterion"
+    comment: "Given an expression, when an expression, then an expression. It elaborates (oslc-rm:elaborates) its user story."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: given
+  namespace: sdlc
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "given"
+    comment: "The preconditions: a clause, or a boolean combination of clauses."
+    domain: sdlc:AcceptanceCriterion
+    range: sdlc:Expression
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: when
+  namespace: sdlc
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "when"
+    comment: "The triggering events: a clause, or a boolean combination of clauses."
+    domain: sdlc:AcceptanceCriterion
+    range: sdlc:Expression
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: then
+  namespace: sdlc
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "then"
+    comment: "The expected outcomes: a clause, or a boolean combination of clauses."
+    domain: sdlc:AcceptanceCriterion
+    range: sdlc:Expression
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: QualityRequirement
+  namespace: sdlc
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: oslc-rm:Requirement
+    label: "quality requirement"
+    comment: "A non-functional requirement, classified by the quality characteristic it concerns."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: quality
+  namespace: sdlc
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "quality"
+    comment: "The ISO/IEC 25010 quality characteristic the requirement concerns."
+    domain: sdlc:QualityRequirement
+    range: sdlc:QualityCharacteristic
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Constraint
+  namespace: sdlc
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: oslc-rm:Requirement
+    label: "constraint"
+    comment: "A technical requirement imposed on the solution: a language, a runtime, a platform, a cloud. It constrains (oslc-rm:constrains) the requirements, targets or increments it applies to."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: constraintType
+  namespace: sdlc
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "constraint type"
+    comment: "What kind of constraint it is."
+    domain: sdlc:Constraint
+    range: sdlc:ConstraintCategory
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: strength
+  namespace: sdlc
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "strength"
+    comment: "The BCP 14 keyword the requirement is stated with: MUST, SHOULD, MAY and their negations."
+    domain: oslc-rm:Requirement
+    range: bcp14:Keyword
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Expression
+  namespace: sdlc
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: prov:Entity
+    label: "expression"
+    comment: "What a story's want, or a criterion's given, when or then, points to: a clause or a boolean combination. Immutable: a change is a new expression that replaces it (dcterms:isReplacedBy)."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Clause
+  namespace: sdlc
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: sdlc:Expression
+    label: "clause"
+    comment: "One atomic statement (I clicked login), its wording the rdfs:label. Written once and reused by every story and criterion that needs it."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: AllOf
+  namespace: sdlc
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: sdlc:Expression
+    label: "all of"
+    comment: "A conjunction: every operand holds. Gherkin's And and But. Named from its operands, so the same combination is one shared resource."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: AnyOf
+  namespace: sdlc
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: sdlc:Expression
+    label: "any of"
+    comment: "A disjunction: at least one operand holds. An extension of Gherkin."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Not
+  namespace: sdlc
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: sdlc:Expression
+    label: "not"
+    comment: "A negation of one expression. An extension of Gherkin."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: operand
+  namespace: sdlc
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "operand"
+    comment: "One member of a combination. One Statement per member, so that the members can be queried."
+    range: sdlc:Expression
+  schema:
+    domainIncludes:
+      - sdlc:AllOf
+      - sdlc:AnyOf
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: operands
+  namespace: sdlc
+spec:
+  rdf:
+    type: rdf:Property
+  rdfs:
+    label: "operands"
+    comment: "The members of a combination in step order, when the order of Gherkin steps matters. Optional, alongside sdlc:operand."
+    range: rdf:List
+  schema:
+    domainIncludes:
+      - sdlc:AllOf
+      - sdlc:AnyOf
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: negates
+  namespace: sdlc
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "negates"
+    comment: "The expression a negation negates."
+    domain: sdlc:Not
+    range: sdlc:Expression
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: StepPattern
+  namespace: sdlc
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: prov:Entity
+    label: "step pattern"
+    comment: "A Cucumber expression or regular expression that clauses instantiate and step definitions implement (I clicked {string})."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: pattern
+  namespace: sdlc
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "pattern"
+    comment: "The Cucumber expression or regular expression."
+    domain: sdlc:StepPattern
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: instantiates
+  namespace: sdlc
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "instantiates"
+    comment: "The step pattern a concrete clause is an instance of."
+    domain: sdlc:Clause
+    range: sdlc:StepPattern
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: arguments
+  namespace: sdlc
+spec:
+  rdf:
+    type: rdf:Property
+  rdfs:
+    label: "arguments"
+    comment: "The clause's argument values for its pattern's parameters, in order, as an RDF list of literals."
+    domain: sdlc:Clause
+    range: rdf:List
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: StepDefinition
+  namespace: sdlc
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: oslc-qm:TestScript
+    label: "step definition"
+    comment: "Glue code that implements a step pattern in one language, at one version of its file."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: implements
+  namespace: sdlc
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "implements"
+    comment: "The step pattern the step definition implements."
+    domain: sdlc:StepDefinition
+    range: sdlc:StepPattern
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: language
+  namespace: sdlc
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "language"
+    comment: "The programming language."
+    range: sdlc:ProgrammingLanguage
+  schema:
+    domainIncludes:
+      - sdlc:StepDefinition
+      - sdlc:Target
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: atRevision
+  namespace: sdlc
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "at revision"
+    comment: "The source revision (a git commit SHA) a test result or run was made against."
+    range: xsd:string
+  schema:
+    domainIncludes:
+      - oslc-qm:TestResult
+      - oslc-qm:TestExecutionRecord
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: states
+  namespace: sdlc
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "states"
+    comment: "A version of a source item (a ticket, a page, an email, a transcript) states a version of a requirement, story, criterion, decision or constraint. The same artefact can be stated in several places, and they can disagree."
+  schema:
+    domainIncludes:
+      - foaf:Document
+      - oslc-cm:ChangeRequest
+      - oslc-config:VersionResource
+    rangeIncludes:
+      - oslc-rm:Requirement
+      - sdlc:Decision
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Decision
+  namespace: sdlc
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: prov:Entity
+    label: "decision"
+    comment: "An architecture decision record: its context, the options considered, the one chosen, its consequences and its status. Made in an activity (a meeting, a session, a thread) and attributed to agents. A superseded decision is dcterms:isReplacedBy the one that replaced it."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Option
+  namespace: sdlc
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: prov:Entity
+    label: "option"
+    comment: "An alternative considered in a decision."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: decisionContext
+  namespace: sdlc
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "decision context"
+    comment: "The forces and circumstances that call for the decision."
+    domain: sdlc:Decision
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: considered
+  namespace: sdlc
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "considered"
+    comment: "An option considered."
+    domain: sdlc:Decision
+    range: sdlc:Option
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: chose
+  namespace: sdlc
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "chose"
+    comment: "The option chosen."
+    domain: sdlc:Decision
+    range: sdlc:Option
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: consequence
+  namespace: sdlc
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "consequence"
+    comment: "A consequence of the decision, good or bad."
+    domain: sdlc:Decision
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: decisionStatus
+  namespace: sdlc
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "decision status"
+    comment: "Where the decision stands: proposed, accepted, superseded, deprecated or rejected."
+    domain: sdlc:Decision
+    range: sdlc:DecisionState
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Target
+  namespace: sdlc
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: prov:Entity
+    label: "target"
+    comment: "A stack that requirements are realised in (a Python class, a Java CLI, a TypeScript API), described by the constraints that constrain it (oslc-rm:constrains). Its dcterms:source is its repository. The same requirements can be cycled against several targets."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: forTarget
+  namespace: sdlc
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "for target"
+    comment: "The target an increment, test run or step definition belongs to. Coverage and findings are per target."
+    range: sdlc:Target
+  schema:
+    domainIncludes:
+      - sdlc:Increment
+      - oslc-qm:TestExecutionRecord
+      - sdlc:StepDefinition
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Increment
+  namespace: sdlc
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: prov:Entity
+    label: "increment"
+    comment: "One delivered layer of a solution in a target (a class, then a CLI, an API, a web app, a mobile app). The requirement versions it meets are oslc-rm:satisfiedBy it; its parts are dcterms:hasPart."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: extends
+  namespace: sdlc
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "extends"
+    comment: "The previous increment, in the same target, that this one builds on."
+    domain: sdlc:Increment
+    range: sdlc:Increment
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: baseline
+  namespace: sdlc
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "baseline"
+    comment: "The frozen set of versions the increment was built from."
+    domain: sdlc:Increment
+    range: oslc-config:Baseline
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Methodology
+  namespace: sdlc
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: skos:Concept
+    label: "methodology"
+    comment: "An agile flavour, or an artefact one names, in sdlc:MethodologyScheme."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Finding
+  namespace: sdlc
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: prov:Entity
+    label: "finding"
+    comment: "One detected problem in the trace: drift, ambiguity, conflict or a gap. Its rdfs:comment explains it; evidence supports or refutes it, and it's curated with context:status like any claim. A gap is asserted as a finding, so an accepted gap stays recorded."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: findingType
+  namespace: sdlc
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "finding type"
+    comment: "What kind of problem it is."
+    domain: sdlc:Finding
+    range: sdlc:FindingCategory
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: concerns
+  namespace: sdlc
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "concerns"
+    comment: "A version or resource the finding is about."
+    domain: sdlc:Finding
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: coverage
+  namespace: sdlc
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "coverage"
+    comment: "How far a requirement version is covered, from specified to verified. Computed, then confirmed by a curator."
+    domain: oslc-rm:Requirement
+    range: sdlc:CoverageLevel
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: QualityCharacteristic
+  namespace: sdlc
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: skos:Concept
+    label: "quality characteristic"
+    comment: "A product quality characteristic, in sdlc:QualityScheme."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: ConstraintCategory
+  namespace: sdlc
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: skos:Concept
+    label: "constraint type"
+    comment: "A kind of technical constraint, in sdlc:ConstraintScheme."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: ProgrammingLanguage
+  namespace: sdlc
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: skos:Concept
+    label: "programming language"
+    comment: "A programming language, in sdlc:LanguageScheme."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Result
+  namespace: sdlc
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: skos:Concept
+    label: "test result"
+    comment: "A test outcome, in sdlc:ResultScheme. Its skos:notation is the value of oslc-qm:status."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: DecisionState
+  namespace: sdlc
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: skos:Concept
+    label: "decision status"
+    comment: "Where a decision stands, in sdlc:DecisionStatusScheme."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: FindingCategory
+  namespace: sdlc
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: skos:Concept
+    label: "finding type"
+    comment: "A kind of finding, in sdlc:FindingScheme."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: CoverageLevel
+  namespace: sdlc
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: skos:Concept
+    label: "coverage"
+    comment: "A coverage level, in sdlc:CoverageScheme."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: QualityScheme
+  namespace: sdlc
+spec:
+  rdf:
+    type: skos:ConceptScheme
+  dcterms:
+    title: "Product quality characteristics (ISO/IEC 25010)"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: functional-suitability
+  namespace: sdlc
+spec:
+  rdf:
+    type: sdlc:QualityCharacteristic
+  skos:
+    inScheme: sdlc:QualityScheme
+    prefLabel: { value: "functional suitability", language: en }
+    notation: "functional-suitability"
+    definition: { value: "The functions meet stated and implied needs.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: performance-efficiency
+  namespace: sdlc
+spec:
+  rdf:
+    type: sdlc:QualityCharacteristic
+  skos:
+    inScheme: sdlc:QualityScheme
+    prefLabel: { value: "performance efficiency", language: en }
+    notation: "performance-efficiency"
+    definition: { value: "Performance relative to the resources used: time, resources, capacity.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: compatibility
+  namespace: sdlc
+spec:
+  rdf:
+    type: sdlc:QualityCharacteristic
+  skos:
+    inScheme: sdlc:QualityScheme
+    prefLabel: { value: "compatibility", language: en }
+    notation: "compatibility"
+    definition: { value: "Exchanges information with, and coexists with, other systems.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: usability
+  namespace: sdlc
+spec:
+  rdf:
+    type: sdlc:QualityCharacteristic
+  skos:
+    inScheme: sdlc:QualityScheme
+    prefLabel: { value: "usability", language: en }
+    notation: "usability"
+    definition: { value: "Specified users can use it effectively, efficiently and with satisfaction.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: reliability
+  namespace: sdlc
+spec:
+  rdf:
+    type: sdlc:QualityCharacteristic
+  skos:
+    inScheme: sdlc:QualityScheme
+    prefLabel: { value: "reliability", language: en }
+    notation: "reliability"
+    definition: { value: "Performs specified functions under specified conditions for a specified time.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: security
+  namespace: sdlc
+spec:
+  rdf:
+    type: sdlc:QualityCharacteristic
+  skos:
+    inScheme: sdlc:QualityScheme
+    prefLabel: { value: "security", language: en }
+    notation: "security"
+    definition: { value: "Protects information and data so that access matches authorisation.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: maintainability
+  namespace: sdlc
+spec:
+  rdf:
+    type: sdlc:QualityCharacteristic
+  skos:
+    inScheme: sdlc:QualityScheme
+    prefLabel: { value: "maintainability", language: en }
+    notation: "maintainability"
+    definition: { value: "Can be modified effectively and efficiently.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: portability
+  namespace: sdlc
+spec:
+  rdf:
+    type: sdlc:QualityCharacteristic
+  skos:
+    inScheme: sdlc:QualityScheme
+    prefLabel: { value: "portability", language: en }
+    notation: "portability"
+    definition: { value: "Can be transferred from one environment to another.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: ConstraintScheme
+  namespace: sdlc
+spec:
+  rdf:
+    type: skos:ConceptScheme
+  dcterms:
+    title: "Constraint types"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: language-constraint
+  namespace: sdlc
+spec:
+  rdf:
+    type: sdlc:ConstraintCategory
+  skos:
+    inScheme: sdlc:ConstraintScheme
+    prefLabel: { value: "language", language: en }
+    notation: "language"
+    definition: { value: "The programming language the solution must be written in.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: runtime-constraint
+  namespace: sdlc
+spec:
+  rdf:
+    type: sdlc:ConstraintCategory
+  skos:
+    inScheme: sdlc:ConstraintScheme
+    prefLabel: { value: "runtime", language: en }
+    notation: "runtime"
+    definition: { value: "The runtime or framework it must run on.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: platform-constraint
+  namespace: sdlc
+spec:
+  rdf:
+    type: sdlc:ConstraintCategory
+  skos:
+    inScheme: sdlc:ConstraintScheme
+    prefLabel: { value: "platform", language: en }
+    notation: "platform"
+    definition: { value: "The platform it must be delivered on: CLI, web, mobile, desktop.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: hosting-constraint
+  namespace: sdlc
+spec:
+  rdf:
+    type: sdlc:ConstraintCategory
+  skos:
+    inScheme: sdlc:ConstraintScheme
+    prefLabel: { value: "hosting", language: en }
+    notation: "hosting"
+    definition: { value: "Where it must be hosted: a cloud, a region, on premises.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: data-store-constraint
+  namespace: sdlc
+spec:
+  rdf:
+    type: sdlc:ConstraintCategory
+  skos:
+    inScheme: sdlc:ConstraintScheme
+    prefLabel: { value: "data store", language: en }
+    notation: "data-store"
+    definition: { value: "The data store it must use.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: interface-constraint
+  namespace: sdlc
+spec:
+  rdf:
+    type: sdlc:ConstraintCategory
+  skos:
+    inScheme: sdlc:ConstraintScheme
+    prefLabel: { value: "interface", language: en }
+    notation: "interface"
+    definition: { value: "An interface, protocol or format it must provide or use.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: regulatory-constraint
+  namespace: sdlc
+spec:
+  rdf:
+    type: sdlc:ConstraintCategory
+  skos:
+    inScheme: sdlc:ConstraintScheme
+    prefLabel: { value: "regulatory", language: en }
+    notation: "regulatory"
+    definition: { value: "A law, regulation or standard it must comply with.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: LanguageScheme
+  namespace: sdlc
+spec:
+  rdf:
+    type: skos:ConceptScheme
+  dcterms:
+    title: "Programming languages"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: java
+  namespace: sdlc
+spec:
+  rdf:
+    type: sdlc:ProgrammingLanguage
+  skos:
+    inScheme: sdlc:LanguageScheme
+    prefLabel: { value: "Java", language: en }
+    notation: "java"
+    definition: { value: "The Java language.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: python
+  namespace: sdlc
+spec:
+  rdf:
+    type: sdlc:ProgrammingLanguage
+  skos:
+    inScheme: sdlc:LanguageScheme
+    prefLabel: { value: "Python", language: en }
+    notation: "python"
+    definition: { value: "The Python language.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: typescript
+  namespace: sdlc
+spec:
+  rdf:
+    type: sdlc:ProgrammingLanguage
+  skos:
+    inScheme: sdlc:LanguageScheme
+    prefLabel: { value: "TypeScript", language: en }
+    notation: "typescript"
+    definition: { value: "The TypeScript language.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: javascript
+  namespace: sdlc
+spec:
+  rdf:
+    type: sdlc:ProgrammingLanguage
+  skos:
+    inScheme: sdlc:LanguageScheme
+    prefLabel: { value: "JavaScript", language: en }
+    notation: "javascript"
+    definition: { value: "The JavaScript language.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: ruby
+  namespace: sdlc
+spec:
+  rdf:
+    type: sdlc:ProgrammingLanguage
+  skos:
+    inScheme: sdlc:LanguageScheme
+    prefLabel: { value: "Ruby", language: en }
+    notation: "ruby"
+    definition: { value: "The Ruby language.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: go
+  namespace: sdlc
+spec:
+  rdf:
+    type: sdlc:ProgrammingLanguage
+  skos:
+    inScheme: sdlc:LanguageScheme
+    prefLabel: { value: "Go", language: en }
+    notation: "go"
+    definition: { value: "The Go language.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: csharp
+  namespace: sdlc
+spec:
+  rdf:
+    type: sdlc:ProgrammingLanguage
+  skos:
+    inScheme: sdlc:LanguageScheme
+    prefLabel: { value: "C#", language: en }
+    notation: "csharp"
+    definition: { value: "The C# language.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: kotlin
+  namespace: sdlc
+spec:
+  rdf:
+    type: sdlc:ProgrammingLanguage
+  skos:
+    inScheme: sdlc:LanguageScheme
+    prefLabel: { value: "Kotlin", language: en }
+    notation: "kotlin"
+    definition: { value: "The Kotlin language.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: swift
+  namespace: sdlc
+spec:
+  rdf:
+    type: sdlc:ProgrammingLanguage
+  skos:
+    inScheme: sdlc:LanguageScheme
+    prefLabel: { value: "Swift", language: en }
+    notation: "swift"
+    definition: { value: "The Swift language.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: ResultScheme
+  namespace: sdlc
+spec:
+  rdf:
+    type: skos:ConceptScheme
+  dcterms:
+    title: "Test results"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: passed
+  namespace: sdlc
+spec:
+  rdf:
+    type: sdlc:Result
+  skos:
+    inScheme: sdlc:ResultScheme
+    prefLabel: { value: "passed", language: en }
+    notation: "passed"
+    definition: { value: "The test ran and passed.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: failed
+  namespace: sdlc
+spec:
+  rdf:
+    type: sdlc:Result
+  skos:
+    inScheme: sdlc:ResultScheme
+    prefLabel: { value: "failed", language: en }
+    notation: "failed"
+    definition: { value: "The test ran and an assertion failed.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: skipped
+  namespace: sdlc
+spec:
+  rdf:
+    type: sdlc:Result
+  skos:
+    inScheme: sdlc:ResultScheme
+    prefLabel: { value: "skipped", language: en }
+    notation: "skipped"
+    definition: { value: "The test didn't run: skipped, pending or undefined.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: error
+  namespace: sdlc
+spec:
+  rdf:
+    type: sdlc:Result
+  skos:
+    inScheme: sdlc:ResultScheme
+    prefLabel: { value: "error", language: en }
+    notation: "error"
+    definition: { value: "The test couldn't complete: an exception outside its assertions.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: DecisionStatusScheme
+  namespace: sdlc
+spec:
+  rdf:
+    type: skos:ConceptScheme
+  dcterms:
+    title: "Decision statuses"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: proposed
+  namespace: sdlc
+spec:
+  rdf:
+    type: sdlc:DecisionState
+  skos:
+    inScheme: sdlc:DecisionStatusScheme
+    prefLabel: { value: "proposed", language: en }
+    notation: "proposed"
+    definition: { value: "Put forward and not yet decided.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: accepted
+  namespace: sdlc
+spec:
+  rdf:
+    type: sdlc:DecisionState
+  skos:
+    inScheme: sdlc:DecisionStatusScheme
+    prefLabel: { value: "accepted", language: en }
+    notation: "accepted"
+    definition: { value: "Decided, and in force.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: superseded
+  namespace: sdlc
+spec:
+  rdf:
+    type: sdlc:DecisionState
+  skos:
+    inScheme: sdlc:DecisionStatusScheme
+    prefLabel: { value: "superseded", language: en }
+    notation: "superseded"
+    definition: { value: "Replaced by a later decision (dcterms:isReplacedBy).", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: deprecated
+  namespace: sdlc
+spec:
+  rdf:
+    type: sdlc:DecisionState
+  skos:
+    inScheme: sdlc:DecisionStatusScheme
+    prefLabel: { value: "deprecated", language: en }
+    notation: "deprecated"
+    definition: { value: "No longer in force, and not replaced.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: rejected
+  namespace: sdlc
+spec:
+  rdf:
+    type: sdlc:DecisionState
+  skos:
+    inScheme: sdlc:DecisionStatusScheme
+    prefLabel: { value: "rejected", language: en }
+    notation: "rejected"
+    definition: { value: "Considered and not adopted.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: FindingScheme
+  namespace: sdlc
+spec:
+  rdf:
+    type: skos:ConceptScheme
+  dcterms:
+    title: "Finding types"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: drift
+  namespace: sdlc
+spec:
+  rdf:
+    type: sdlc:FindingCategory
+  skos:
+    inScheme: sdlc:FindingScheme
+    prefLabel: { value: "drift", language: en }
+    notation: "drift"
+    definition: { value: "One end of a trace changed and the other didn't follow.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: ambiguity
+  namespace: sdlc
+spec:
+  rdf:
+    type: sdlc:FindingCategory
+  skos:
+    inScheme: sdlc:FindingScheme
+    prefLabel: { value: "ambiguity", language: en }
+    notation: "ambiguity"
+    definition: { value: "An artefact can be read more than one way, or is missing a part it needs.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: conflict
+  namespace: sdlc
+spec:
+  rdf:
+    type: sdlc:FindingCategory
+  skos:
+    inScheme: sdlc:FindingScheme
+    prefLabel: { value: "conflict", language: en }
+    notation: "conflict"
+    definition: { value: "Two artefacts can't both hold.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: gap
+  namespace: sdlc
+spec:
+  rdf:
+    type: sdlc:FindingCategory
+  skos:
+    inScheme: sdlc:FindingScheme
+    prefLabel: { value: "gap", language: en }
+    notation: "gap"
+    definition: { value: "A link in the trace is missing.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: unelaborated-requirement
+  namespace: sdlc
+spec:
+  rdf:
+    type: sdlc:FindingCategory
+  skos:
+    inScheme: sdlc:FindingScheme
+    broader: sdlc:gap
+    prefLabel: { value: "unelaborated requirement", language: en }
+    notation: "unelaborated-requirement"
+    definition: { value: "A business requirement no user story elaborates.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: no-acceptance-criteria
+  namespace: sdlc
+spec:
+  rdf:
+    type: sdlc:FindingCategory
+  skos:
+    inScheme: sdlc:FindingScheme
+    broader: sdlc:gap
+    prefLabel: { value: "no acceptance criteria", language: en }
+    notation: "no-acceptance-criteria"
+    definition: { value: "A user story with no acceptance criteria.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: undefined-step
+  namespace: sdlc
+spec:
+  rdf:
+    type: sdlc:FindingCategory
+  skos:
+    inScheme: sdlc:FindingScheme
+    broader: sdlc:gap
+    prefLabel: { value: "undefined step", language: en }
+    notation: "undefined-step"
+    definition: { value: "A clause with no step definition in one of the target's languages.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: unvalidated-criterion
+  namespace: sdlc
+spec:
+  rdf:
+    type: sdlc:FindingCategory
+  skos:
+    inScheme: sdlc:FindingScheme
+    broader: sdlc:gap
+    prefLabel: { value: "unvalidated criterion", language: en }
+    notation: "unvalidated-criterion"
+    definition: { value: "An acceptance criterion no test case validates.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: unexecuted-test
+  namespace: sdlc
+spec:
+  rdf:
+    type: sdlc:FindingCategory
+  skos:
+    inScheme: sdlc:FindingScheme
+    broader: sdlc:gap
+    prefLabel: { value: "unexecuted test", language: en }
+    notation: "unexecuted-test"
+    definition: { value: "A test case with no result at the latest revision.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: failing-test
+  namespace: sdlc
+spec:
+  rdf:
+    type: sdlc:FindingCategory
+  skos:
+    inScheme: sdlc:FindingScheme
+    broader: sdlc:gap
+    prefLabel: { value: "failing test", language: en }
+    notation: "failing-test"
+    definition: { value: "A test case whose latest result isn't passed.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: orphan-test
+  namespace: sdlc
+spec:
+  rdf:
+    type: sdlc:FindingCategory
+  skos:
+    inScheme: sdlc:FindingScheme
+    broader: sdlc:gap
+    prefLabel: { value: "orphan test", language: en }
+    notation: "orphan-test"
+    definition: { value: "A test case or script that validates no requirement.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: stale-trace
+  namespace: sdlc
+spec:
+  rdf:
+    type: sdlc:FindingCategory
+  skos:
+    inScheme: sdlc:FindingScheme
+    broader: sdlc:drift
+    prefLabel: { value: "stale trace", language: en }
+    notation: "stale-trace"
+    definition: { value: "A trace link to a version that isn't the latest, or to an expression that has been replaced.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: contradicting-outcome
+  namespace: sdlc
+spec:
+  rdf:
+    type: sdlc:FindingCategory
+  skos:
+    inScheme: sdlc:FindingScheme
+    broader: sdlc:conflict
+    prefLabel: { value: "contradicting outcome", language: en }
+    notation: "contradicting-outcome"
+    definition: { value: "Two criteria with the same given and when, and contradictory thens.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: superseded-decision-in-use
+  namespace: sdlc
+spec:
+  rdf:
+    type: sdlc:FindingCategory
+  skos:
+    inScheme: sdlc:FindingScheme
+    broader: sdlc:drift
+    prefLabel: { value: "superseded decision in use", language: en }
+    notation: "superseded-decision-in-use"
+    definition: { value: "An artefact still follows a decision that has been superseded.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: vague-term
+  namespace: sdlc
+spec:
+  rdf:
+    type: sdlc:FindingCategory
+  skos:
+    inScheme: sdlc:FindingScheme
+    broader: sdlc:ambiguity
+    prefLabel: { value: "vague term", language: en }
+    notation: "vague-term"
+    definition: { value: "A term with no testable meaning (fast, user-friendly), or one that can be read several ways.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: missing-strength
+  namespace: sdlc
+spec:
+  rdf:
+    type: sdlc:FindingCategory
+  skos:
+    inScheme: sdlc:FindingScheme
+    broader: sdlc:ambiguity
+    prefLabel: { value: "missing strength", language: en }
+    notation: "missing-strength"
+    definition: { value: "A requirement with no BCP 14 strength.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: missing-value
+  namespace: sdlc
+spec:
+  rdf:
+    type: sdlc:FindingCategory
+  skos:
+    inScheme: sdlc:FindingScheme
+    broader: sdlc:ambiguity
+    prefLabel: { value: "missing value", language: en }
+    notation: "missing-value"
+    definition: { value: "A user story with no business value.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: missing-persona
+  namespace: sdlc
+spec:
+  rdf:
+    type: sdlc:FindingCategory
+  skos:
+    inScheme: sdlc:FindingScheme
+    broader: sdlc:ambiguity
+    prefLabel: { value: "missing persona", language: en }
+    notation: "missing-persona"
+    definition: { value: "A user story with no persona.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: inconsistent-statement
+  namespace: sdlc
+spec:
+  rdf:
+    type: sdlc:FindingCategory
+  skos:
+    inScheme: sdlc:FindingScheme
+    broader: sdlc:conflict
+    prefLabel: { value: "inconsistent statement", language: en }
+    notation: "inconsistent-statement"
+    definition: { value: "The same artefact is stated differently in two places.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: CoverageScheme
+  namespace: sdlc
+spec:
+  rdf:
+    type: skos:ConceptScheme
+  dcterms:
+    title: "Coverage levels"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: specified
+  namespace: sdlc
+spec:
+  rdf:
+    type: sdlc:CoverageLevel
+  skos:
+    inScheme: sdlc:CoverageScheme
+    prefLabel: { value: "specified", language: en }
+    notation: "specified"
+    definition: { value: "The requirement is recorded.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: elaborated
+  namespace: sdlc
+spec:
+  rdf:
+    type: sdlc:CoverageLevel
+  skos:
+    inScheme: sdlc:CoverageScheme
+    prefLabel: { value: "elaborated", language: en }
+    notation: "elaborated"
+    definition: { value: "User stories elaborate it.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: criteria-defined
+  namespace: sdlc
+spec:
+  rdf:
+    type: sdlc:CoverageLevel
+  skos:
+    inScheme: sdlc:CoverageScheme
+    prefLabel: { value: "criteria defined", language: en }
+    notation: "criteria-defined"
+    definition: { value: "Every story has acceptance criteria.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: implemented
+  namespace: sdlc
+spec:
+  rdf:
+    type: sdlc:CoverageLevel
+  skos:
+    inScheme: sdlc:CoverageScheme
+    prefLabel: { value: "implemented", language: en }
+    notation: "implemented"
+    definition: { value: "Every clause has a step definition in each of the target's languages.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: verified
+  namespace: sdlc
+spec:
+  rdf:
+    type: sdlc:CoverageLevel
+  skos:
+    inScheme: sdlc:CoverageScheme
+    prefLabel: { value: "verified", language: en }
+    notation: "verified"
+    definition: { value: "Every test case passes at the latest revision.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: MethodologyScheme
+  namespace: sdlc
+spec:
+  rdf:
+    type: skos:ConceptScheme
+  dcterms:
+    title: "Agile methodologies and the artefacts they name"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: scrum
+  namespace: sdlc
+spec:
+  rdf:
+    type: sdlc:Methodology
+  skos:
+    inScheme: sdlc:MethodologyScheme
+    prefLabel: { value: "Scrum", language: en }
+    notation: "scrum"
+    definition: { value: "Iterative delivery in fixed-length sprints, from a product backlog, producing an increment each sprint.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: kanban
+  namespace: sdlc
+spec:
+  rdf:
+    type: sdlc:Methodology
+  skos:
+    inScheme: sdlc:MethodologyScheme
+    prefLabel: { value: "Kanban", language: en }
+    notation: "kanban"
+    definition: { value: "Continuous flow of work items, with limits on work in progress.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: xp
+  namespace: sdlc
+spec:
+  rdf:
+    type: sdlc:Methodology
+  skos:
+    inScheme: sdlc:MethodologyScheme
+    prefLabel: { value: "Extreme Programming", language: en }
+    notation: "xp"
+    definition: { value: "Short releases, user stories, pair programming and test-first development.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: bdd
+  namespace: sdlc
+spec:
+  rdf:
+    type: sdlc:Methodology
+  skos:
+    inScheme: sdlc:MethodologyScheme
+    prefLabel: { value: "Behaviour-driven development", language: en }
+    notation: "bdd"
+    definition: { value: "Behaviour specified as Given/When/Then scenarios that run as tests.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: tdd
+  namespace: sdlc
+spec:
+  rdf:
+    type: sdlc:Methodology
+  skos:
+    inScheme: sdlc:MethodologyScheme
+    prefLabel: { value: "Test-driven development", language: en }
+    notation: "tdd"
+    definition: { value: "Each change starts with a failing test.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: scrum-increment
+  namespace: sdlc
+spec:
+  rdf:
+    type: sdlc:Methodology
+  skos:
+    inScheme: sdlc:MethodologyScheme
+    broader: sdlc:scrum
+    prefLabel: { value: "increment (Scrum)", language: en }
+    notation: "scrum-increment"
+    definition: { value: "A usable step towards the product goal, produced in a sprint.", language: en }
+  rdfs:
+    seeAlso: sdlc:Increment
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: product-backlog-item
+  namespace: sdlc
+spec:
+  rdf:
+    type: sdlc:Methodology
+  skos:
+    inScheme: sdlc:MethodologyScheme
+    broader: sdlc:scrum
+    prefLabel: { value: "product backlog item", language: en }
+    notation: "product-backlog-item"
+    definition: { value: "An item of work on the product backlog.", language: en }
+  rdfs:
+    seeAlso: sdlc:UserStory
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: user-story-xp
+  namespace: sdlc
+spec:
+  rdf:
+    type: sdlc:Methodology
+  skos:
+    inScheme: sdlc:MethodologyScheme
+    broader: sdlc:xp
+    prefLabel: { value: "user story (XP)", language: en }
+    notation: "user-story-xp"
+    definition: { value: "A short description of a feature from a user's point of view.", language: en }
+  rdfs:
+    seeAlso: sdlc:UserStory
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: scenario
+  namespace: sdlc
+spec:
+  rdf:
+    type: sdlc:Methodology
+  skos:
+    inScheme: sdlc:MethodologyScheme
+    broader: sdlc:bdd
+    prefLabel: { value: "scenario (BDD)", language: en }
+    notation: "scenario"
+    definition: { value: "A Given/When/Then example of behaviour.", language: en }
+  rdfs:
+    seeAlso:
+      - sdlc:AcceptanceCriterion
+      - oslc-qm:TestCase
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: step-definition-bdd
+  namespace: sdlc
+spec:
+  rdf:
+    type: sdlc:Methodology
+  skos:
+    inScheme: sdlc:MethodologyScheme
+    broader: sdlc:bdd
+    prefLabel: { value: "step definition (BDD)", language: en }
+    notation: "step-definition-bdd"
+    definition: { value: "Glue code that binds a step's text to code.", language: en }
+  rdfs:
+    seeAlso: sdlc:StepDefinition
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: work-item
+  namespace: sdlc
+spec:
+  rdf:
+    type: sdlc:Methodology
+  skos:
+    inScheme: sdlc:MethodologyScheme
+    broader: sdlc:kanban
+    prefLabel: { value: "work item (Kanban)", language: en }
+    notation: "work-item"
+    definition: { value: "A card on the board.", language: en }
+  rdfs:
+    seeAlso: oslc-cm:ChangeRequest

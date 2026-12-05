@@ -1,0 +1,380 @@
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: qm
+  namespace: oslc-qm
+spec:
+  rdf:
+    type: owl:Ontology
+  dcterms:
+    title: "OSLC Quality Management (QM) Vocabulary"
+    description: { value: "All vocabulary URIs defined in the OSLC Quality Management (QM) namespace.", datatype: rdf:XMLLiteral }
+    publisher: "https://open-services.net/about/"
+    license: "http://www.apache.org/licenses/LICENSE-2.0"
+    issued: { value: "2022-01-19", datatype: xsd:date }
+    source: "https://docs.oasis-open-projects.org/oslc-op/qm/v2.1/os/quality-management-vocab.ttl"
+    isPartOf: "https://docs.oasis-open-projects.org/oslc-op/qm/v2.1/os/quality-management-spec.html"
+    hasVersion: "OS"
+  rdfs:
+    label: "OSLC Quality Management (QM) Vocabulary"
+    seeAlso: "https://github.com/oslc-op/oslc-specs/blob/master/specs/qm/quality-management-vocab.ttl"
+  vann:
+    preferredNamespacePrefix: "oslc_qm"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: TestCase
+  namespace: oslc-qm
+spec:
+  rdf:
+    type: rdfs:Class
+  rdfs:
+    comment: "The QM Test Case resource."
+    isDefinedBy: oslc-qm:qm
+    label: "TestCase"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: TestExecutionRecord
+  namespace: oslc-qm
+spec:
+  rdf:
+    type: rdfs:Class
+  rdfs:
+    comment: "The QM Test Execution Record resource."
+    isDefinedBy: oslc-qm:qm
+    label: "TestExecutionRecord"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: TestPlan
+  namespace: oslc-qm
+spec:
+  rdf:
+    type: rdfs:Class
+  rdfs:
+    comment: "The QM Test Plan resource."
+    isDefinedBy: oslc-qm:qm
+    label: "TestPlan"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: TestResult
+  namespace: oslc-qm
+spec:
+  rdf:
+    type: rdfs:Class
+  rdfs:
+    comment: "The QM Test Result resource."
+    isDefinedBy: oslc-qm:qm
+    label: "TestResult"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: TestScript
+  namespace: oslc-qm
+spec:
+  rdf:
+    type: rdfs:Class
+  rdfs:
+    comment: "The QM Test Script resource."
+    isDefinedBy: oslc-qm:qm
+    label: "TestScript"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: affectedByChangeRequest
+  namespace: oslc-qm
+spec:
+  rdf:
+    type: rdf:Property
+  rdfs:
+    comment: "Change request that affects the Test Result. It is likely that the target resource will be an oslc_cm:ChangeRequest but that is not necessarily the case."
+    isDefinedBy: oslc-qm:qm
+    label: "affectedByChangeRequest"
+  oslc:
+    inverseLabel: "affects"
+  schema:
+    domainIncludes: oslc-qm:TestResult
+    rangeIncludes: oslc-cm:ChangeRequest
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: blockedByChangeRequest
+  namespace: oslc-qm
+spec:
+  rdf:
+    type: rdf:Property
+  rdfs:
+    comment: "Change Request that prevents execution of the Test Execution Record. It is likely that the target resource will be an oslc_cm:ChangeRequest but that is not necessarily the case."
+    isDefinedBy: oslc-qm:qm
+    label: "blockedByChangeRequest"
+  oslc:
+    inverseLabel: "blocks"
+  schema:
+    domainIncludes: oslc-qm:TestExecutionRecord
+    rangeIncludes: oslc-cm:ChangeRequest
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: executesTestScript
+  namespace: oslc-qm
+spec:
+  rdf:
+    type: rdf:Property
+  rdfs:
+    comment: "Test Script executed to produce the Test Result. It is likely that the target resource will be an oslc_qm:TestScript but that is not necessarily the case."
+    isDefinedBy: oslc-qm:qm
+    label: "executesTestScript"
+  oslc:
+    inverseLabel: "executed by"
+  schema:
+    domainIncludes:
+      - oslc-qm:TestResult
+      - oslc-qm:TestExecutionRecord
+    rangeIncludes: oslc-qm:TestScript
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: executionInstructions
+  namespace: oslc-qm
+spec:
+  rdf:
+    type: rdf:Property
+  rdfs:
+    comment: "Instructions for executing the test script. Note that the value of Occurs is undefined. The resource shape document provided by the QM service provider may be consulted for its value."
+    isDefinedBy: oslc-qm:qm
+    label: "executionInstructions"
+  schema:
+    domainIncludes: oslc-qm:TestScript
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: producedByTestExecutionRecord
+  namespace: oslc-qm
+spec:
+  rdf:
+    type: rdf:Property
+  rdfs:
+    comment: "Test Execution Record that the Test Result was produced by. It is likely that the target resource will be an oslc_qm:TestExecutionRecord but that is not necessarily the case."
+    isDefinedBy: oslc-qm:qm
+    label: "producedByTestExecutionRecord"
+  schema:
+    domainIncludes: oslc-qm:TestResult
+    rangeIncludes: oslc-qm:TestExecutionRecord
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: relatedChangeRequest
+  namespace: oslc-qm
+spec:
+  rdf:
+    type: rdf:Property
+  rdfs:
+    comment: "A related change request. It is likely that the target resource will be an oslc_cm:ChangeRequest but that is not necessarily the case."
+    isDefinedBy: oslc-qm:qm
+    label: "relatedChangeRequest"
+  oslc:
+    inverseLabel: "relates to"
+  schema:
+    domainIncludes:
+      - oslc-qm:TestScript
+      - oslc-qm:TestExecutionRecord
+      - oslc-qm:TestPlan
+      - oslc-qm:TestCase
+    rangeIncludes: oslc-cm:ChangeRequest
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: reportsOnTestCase
+  namespace: oslc-qm
+spec:
+  rdf:
+    type: rdf:Property
+  rdfs:
+    comment: "Test Case that the Test Result reports on. It is likely that the target resource will be an oslc_qm:TestCase but that is not necessarily the case."
+    isDefinedBy: oslc-qm:qm
+    label: "reportsOnTestCase"
+  oslc:
+    inverseLabel: "reported by"
+  schema:
+    domainIncludes: oslc-qm:TestResult
+    rangeIncludes: oslc-qm:TestCase
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: reportsOnTestPlan
+  namespace: oslc-qm
+spec:
+  rdf:
+    type: rdf:Property
+  rdfs:
+    comment: "Test Plan that a test or execution record reports on. It is likely that the target resource will be an oslc_qm:TestPlan but that is not necessarily the case."
+    isDefinedBy: oslc-qm:qm
+    label: "reportsOnTestPlan"
+  oslc:
+    inverseLabel: "reported by"
+  schema:
+    domainIncludes:
+      - oslc-qm:TestResult
+      - oslc-qm:TestExecutionRecord
+    rangeIncludes: oslc-qm:TestPlan
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: runsOnTestEnvironment
+  namespace: oslc-qm
+spec:
+  rdf:
+    type: rdf:Property
+  rdfs:
+    comment: "Indicates the environment details of the test case for this execution record."
+    isDefinedBy: oslc-qm:qm
+    label: "runsOnTestEnvironment"
+  schema:
+    domainIncludes:
+      - oslc-qm:TestResult
+      - oslc-qm:TestExecutionRecord
+      - oslc-qm:TestPlan
+    rangeIncludes: oslc-qm:TestExecutionRecord
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: runsTestCase
+  namespace: oslc-qm
+spec:
+  rdf:
+    type: rdf:Property
+  rdfs:
+    comment: "Test Case run by the Test Execution Record. It is likely that the target resource will be an oslc_qm:TestCase but that is not necessarily the case."
+    isDefinedBy: oslc-qm:qm
+    label: "runsTestCase"
+  oslc:
+    inverseLabel: "run by"
+  schema:
+    domainIncludes: oslc-qm:TestExecutionRecord
+    rangeIncludes: oslc-qm:TestCase
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: status
+  namespace: oslc-qm
+spec:
+  rdf:
+    type: rdf:Property
+  rdfs:
+    comment: "Used to indicate the state of the Test Result based on values defined by the service provider."
+    isDefinedBy: oslc-qm:qm
+    label: "status"
+  schema:
+    domainIncludes: oslc-qm:TestResult
+    rangeIncludes: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: testsChangeRequest
+  namespace: oslc-qm
+spec:
+  rdf:
+    type: rdf:Property
+  rdfs:
+    comment: "Change Request tested by the Test Case. It is likely that the target resource will be an oslc_cm:ChangeRequest but that is not necessarily the case."
+    isDefinedBy: oslc-qm:qm
+    label: "testsChangeRequest"
+  oslc:
+    inverseLabel: "tested by"
+  schema:
+    domainIncludes: oslc-qm:TestCase
+    rangeIncludes: oslc-cm:ChangeRequest
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: usesTestCase
+  namespace: oslc-qm
+spec:
+  rdf:
+    type: rdf:Property
+  rdfs:
+    comment: "Test Case used by the Test Plan. It is likely that the target resource will be an oslc_qm:TestCase but that is not necessarily the case."
+    isDefinedBy: oslc-qm:qm
+    label: "usesTestCase"
+  oslc:
+    inverseLabel: "used by"
+  schema:
+    domainIncludes: oslc-qm:TestPlan
+    rangeIncludes: oslc-qm:TestCase
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: usesTestScript
+  namespace: oslc-qm
+spec:
+  rdf:
+    type: rdf:Property
+  rdfs:
+    comment: "Test Script used by the Test Case. It is likely that the target resource will be an oslc_qm:TestScript but that is not necessarily the case."
+    isDefinedBy: oslc-qm:qm
+    label: "usesTestScript"
+  oslc:
+    inverseLabel: "used by"
+  schema:
+    domainIncludes: oslc-qm:TestCase
+    rangeIncludes: oslc-qm:TestScript
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: validatesRequirement
+  namespace: oslc-qm
+spec:
+  rdf:
+    type: rdf:Property
+  rdfs:
+    comment: "Requirement that is validated by the Test Case. It is likely that the target resource will be an oslc_rm:Requirement but that is not necessarily the case."
+    isDefinedBy: oslc-qm:qm
+    label: "validatesRequirement"
+  oslc:
+    inverseLabel: "validated by"
+  schema:
+    domainIncludes:
+      - oslc-qm:TestScript
+      - oslc-qm:TestCase
+    rangeIncludes: oslc-rm:Requirement
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: validatesRequirementCollection
+  namespace: oslc-qm
+spec:
+  rdf:
+    type: rdf:Property
+  rdfs:
+    comment: "Requirement Collection that is validated by the Test Plan. It is likely that the target resource will be an oslc_rm:RequirementCollection but that is not necessarily the case."
+    isDefinedBy: oslc-qm:qm
+    label: "validatesRequirementCollection"
+  oslc:
+    inverseLabel: "validated by"
+  schema:
+    domainIncludes: oslc-qm:TestPlan
+    rangeIncludes: oslc-rm:RequirementCollection

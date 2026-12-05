@@ -182,3 +182,95 @@ spec:
         minItems: 1
         items:
           $ref: "https://iac.chthonios.org/json-schemas/eval-chthonios-org-v1-ModeRef"
+---
+# A reference whose target must be an instance of eval:CorpusGenre: a CURIE or an absolute IRI (not type-checked), an embedded
+# blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
+# ResourceReference whose apiVersion (if given) and kind are eval:CorpusGenre or one of its subclasses.
+# Generated; re-run when vocabularies are added.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: eval-chthonios-org-v1-CorpusGenreRef
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/eval-chthonios-org-v1-CorpusGenreRef'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'eval.chthonios.org/v1/ResourceSchema/CorpusGenreRef'
+    description: A reference to an instance of eval:CorpusGenre
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
+      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference"
+        anyOf:
+          - properties:
+              apiVersion:
+                const: 'eval.chthonios.org/v1'
+              kind:
+                enum: [CorpusGenre]
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: eval-chthonios-org-v1-CorpusGenreRefs
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/eval-chthonios-org-v1-CorpusGenreRefs'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'eval.chthonios.org/v1/ResourceSchema/CorpusGenreRefs'
+    description: One or more references to instances of eval:CorpusGenre
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/eval-chthonios-org-v1-CorpusGenreRef"
+      - type: array
+        minItems: 1
+        items:
+          $ref: "https://iac.chthonios.org/json-schemas/eval-chthonios-org-v1-CorpusGenreRef"
+---
+# A reference whose target must be an instance of eval:Corpus: a CURIE or an absolute IRI (not type-checked), an embedded
+# blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
+# ResourceReference whose apiVersion (if given) and kind are eval:Corpus or one of its subclasses.
+# Generated; re-run when vocabularies are added.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: eval-chthonios-org-v1-CorpusRef
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/eval-chthonios-org-v1-CorpusRef'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'eval.chthonios.org/v1/ResourceSchema/CorpusRef'
+    description: A reference to an instance of eval:Corpus
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
+      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference"
+        anyOf:
+          - properties:
+              apiVersion:
+                const: 'eval.chthonios.org/v1'
+              kind:
+                enum: [Corpus]
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: eval-chthonios-org-v1-CorpusRefs
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/eval-chthonios-org-v1-CorpusRefs'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'eval.chthonios.org/v1/ResourceSchema/CorpusRefs'
+    description: One or more references to instances of eval:Corpus
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/eval-chthonios-org-v1-CorpusRef"
+      - type: array
+        minItems: 1
+        items:
+          $ref: "https://iac.chthonios.org/json-schemas/eval-chthonios-org-v1-CorpusRef"

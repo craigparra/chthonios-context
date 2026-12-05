@@ -1,0 +1,147 @@
+---
+# A reference whose target must be an instance of oslc:Comment: a CURIE or an absolute IRI (not type-checked), an embedded
+# blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
+# ResourceReference whose apiVersion (if given) and kind are oslc:Comment or one of its subclasses.
+# Generated; re-run when vocabularies are added.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: oslc-chthonios-org-v1-CommentRef
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/oslc-chthonios-org-v1-CommentRef'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'oslc.chthonios.org/v1/ResourceSchema/CommentRef'
+    description: A reference to an instance of oslc:Comment
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
+      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference"
+        anyOf:
+          - properties:
+              apiVersion:
+                const: 'oslc.chthonios.org/v1'
+              kind:
+                enum: [Comment]
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: oslc-chthonios-org-v1-CommentRefs
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/oslc-chthonios-org-v1-CommentRefs'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'oslc.chthonios.org/v1/ResourceSchema/CommentRefs'
+    description: One or more references to instances of oslc:Comment
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/oslc-chthonios-org-v1-CommentRef"
+      - type: array
+        minItems: 1
+        items:
+          $ref: "https://iac.chthonios.org/json-schemas/oslc-chthonios-org-v1-CommentRef"
+---
+# A reference whose target must be an instance of oslc:Discussion: a CURIE or an absolute IRI (not type-checked), an embedded
+# blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
+# ResourceReference whose apiVersion (if given) and kind are oslc:Discussion or one of its subclasses.
+# Generated; re-run when vocabularies are added.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: oslc-chthonios-org-v1-DiscussionRef
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/oslc-chthonios-org-v1-DiscussionRef'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'oslc.chthonios.org/v1/ResourceSchema/DiscussionRef'
+    description: A reference to an instance of oslc:Discussion
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
+      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference"
+        anyOf:
+          - properties:
+              apiVersion:
+                const: 'oslc.chthonios.org/v1'
+              kind:
+                enum: [Discussion]
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: oslc-chthonios-org-v1-DiscussionRefs
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/oslc-chthonios-org-v1-DiscussionRefs'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'oslc.chthonios.org/v1/ResourceSchema/DiscussionRefs'
+    description: One or more references to instances of oslc:Discussion
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/oslc-chthonios-org-v1-DiscussionRef"
+      - type: array
+        minItems: 1
+        items:
+          $ref: "https://iac.chthonios.org/json-schemas/oslc-chthonios-org-v1-DiscussionRef"
+---
+# A value of oslc:modifiedBy, whose ranges are foaf:Person, foaf:Agent: a CURIE or an absolute IRI (not
+# type-checked), an embedded blank node or RDF list (not type-checked), or a ResourceReference to an instance of one
+# of the class ranges or their subclasses. Generated; re-run when vocabularies are added.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: oslc-chthonios-org-v1-ModifiedByValue
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/oslc-chthonios-org-v1-ModifiedByValue'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'oslc.chthonios.org/v1/ResourceSchema/ModifiedByValue'
+    description: 'A value of oslc:modifiedBy: foaf:Person or foaf:Agent'
+    anyOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
+      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference"
+        anyOf:
+          - properties:
+              apiVersion:
+                const: 'foaf.chthonios.org/v1'
+              kind:
+                enum: [Agent, Group, Organization, Person]
+          - properties:
+              apiVersion:
+                const: 'org.chthonios.org/v1'
+              kind:
+                enum: [FormalOrganization, Organization, OrganizationalCollaboration, OrganizationalUnit]
+          - properties:
+              apiVersion:
+                const: 'sdlc.chthonios.org/v1'
+              kind:
+                enum: [Persona]
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: oslc-chthonios-org-v1-ModifiedByValues
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/oslc-chthonios-org-v1-ModifiedByValues'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'oslc.chthonios.org/v1/ResourceSchema/ModifiedByValues'
+    description: 'One or more values of oslc:modifiedBy'
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/oslc-chthonios-org-v1-ModifiedByValue"
+      - type: array
+        minItems: 1
+        items:
+          $ref: "https://iac.chthonios.org/json-schemas/oslc-chthonios-org-v1-ModifiedByValue"

@@ -77,6 +77,11 @@ spec:
                 const: 'org.chthonios.org/v1'
               kind:
                 enum: [ChangeEvent]
+          - properties:
+              apiVersion:
+                const: 'eval.chthonios.org/v1'
+              kind:
+                enum: [Session]
 ---
 apiVersion: iac.chthonios.org/v1
 kind: ResourceSchema
@@ -127,7 +132,12 @@ spec:
               apiVersion:
                 const: 'eval.chthonios.org/v1'
               kind:
-                enum: [Evidence, Assessment, Method, Heuristic]
+                enum: [Evidence, Assessment, Method, Heuristic, Corpus]
+          - properties:
+              apiVersion:
+                const: 'sdlc.chthonios.org/v1'
+              kind:
+                enum: [BusinessValue, Expression, Clause, AllOf, AnyOf, Not, StepPattern, Decision, Option, Target, Increment, Finding]
 ---
 apiVersion: iac.chthonios.org/v1
 kind: ResourceSchema

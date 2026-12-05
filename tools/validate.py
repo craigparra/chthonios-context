@@ -12,7 +12,7 @@ os.chdir(root)
 def docs(p): return [d for d in yaml.safe_load_all(open(p)) if d]
 
 schemas = []
-VOCABS = ["rdfs", "rdf", "dcam", "dc", "dcterms", "dcmitype", "xsd", "owl", "skos", "skosxl", "foaf", "vann", "prov", "time", "vcard", "org", "dcat", "rfc", "bcp14", "bibo", "eval"]
+VOCABS = ["rdfs", "rdf", "dcam", "dc", "dcterms", "dcmitype", "xsd", "owl", "skos", "skosxl", "foaf", "vann", "prov", "time", "vcard", "org", "dcat", "rfc", "bcp14", "bibo", "eval", "oslc", "oslc-rm", "oslc-qm", "oslc-cm", "oslc-config", "sdlc"]
 for p in ["default/ResourceSchema/index.yaml", "rdfs/schemas.yaml"] + [f"{v}/ref-schemas.yaml" for v in VOCABS]:
     schemas += [d["spec"]["schema"] for d in docs(p) if d.get("kind") == "ResourceSchema" and "schema" in d["spec"]]
 crds = {}
@@ -193,3 +193,7 @@ t("statement: object boolean", {"object": True}, True)
 t("statement: context null", {"context": None}, True)
 t("statement: object ref missing name", {"object": {"kind": "Resource"}}, False)
 t("statement: predicate number", {"predicate": 5}, False)
+FOAF, RM = "foaf.chthonios.org/v1", "oslc-rm.chthonios.org/v1"
+req = {"namespace": "context", "apiVersion": RM, "kind": "Requirement", "name": "br-1"}
+check("negative: an OSLC RM link on a foaf Person (domain from the RM shapes)", mk(FOAF, "Person", "p", "context", {"oslc-rm": {"validatedBy": req}}), False)
+check("an OSLC RM link on a Requirement", mk(RM, "Requirement", "br-2", "context", {"oslc-rm": {"validatedBy": req}}))

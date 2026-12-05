@@ -1,0 +1,46 @@
+---
+# A reference whose target must be an instance of bcp14:Keyword: a CURIE or an absolute IRI (not type-checked), an embedded
+# blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
+# ResourceReference whose apiVersion (if given) and kind are bcp14:Keyword or one of its subclasses.
+# Generated; re-run when vocabularies are added.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: bcp14-chthonios-org-v1-KeywordRef
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/bcp14-chthonios-org-v1-KeywordRef'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'bcp14.chthonios.org/v1/ResourceSchema/KeywordRef'
+    description: A reference to an instance of bcp14:Keyword
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
+      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference"
+        anyOf:
+          - properties:
+              apiVersion:
+                const: 'bcp14.chthonios.org/v1'
+              kind:
+                enum: [Keyword]
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: bcp14-chthonios-org-v1-KeywordRefs
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/bcp14-chthonios-org-v1-KeywordRefs'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'bcp14.chthonios.org/v1/ResourceSchema/KeywordRefs'
+    description: One or more references to instances of bcp14:Keyword
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/bcp14-chthonios-org-v1-KeywordRef"
+      - type: array
+        minItems: 1
+        items:
+          $ref: "https://iac.chthonios.org/json-schemas/bcp14-chthonios-org-v1-KeywordRef"

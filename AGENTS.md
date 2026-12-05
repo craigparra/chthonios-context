@@ -27,7 +27,7 @@ Not run end to end against an empty server: it's the order `.http/http-client.ht
 ```zsh
 BASE=http://localhost:8080/iac
 apply() { .venv/bin/python -I tools/apply.py --base $BASE "$@"; }
-VOCABS=(rdfs rdf dcam dc dcterms dcmitype xsd owl skos skosxl foaf vann prov time vcard org dcat rfc bcp14 bibo eval)
+VOCABS=(rdfs rdf dcam dc dcterms dcmitype xsd owl skos skosxl foaf vann prov time vcard org dcat rfc bcp14 bibo eval oslc oslc-rm oslc-qm oslc-cm oslc-config sdlc)
 
 # 1. Core: API groups, the iac value schemas, event index and log policies
 apply default/ApiGroup/index.yaml default/ResourceSchema/index.yaml default/ResourceIndexPolicy/Event.yaml default/ResourceLogPolicy/index.yaml

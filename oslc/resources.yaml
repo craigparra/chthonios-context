@@ -1,0 +1,312 @@
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: core
+  namespace: oslc
+spec:
+  rdf:
+    type: owl:Ontology
+  dcterms:
+    title: "The OSLC Core Vocabulary"
+    description: { value: "All vocabulary URIs defined in the OSLC Core namespace.", datatype: rdf:XMLLiteral }
+    publisher: "https://open-services.net/about/"
+    source: "https://github.com/oslc-op/oslc-specs/blob/master/specs/core/core-vocab.ttl"
+    hasVersion: "OS"
+    issued: { value: "2021-08-26", datatype: xsd:date }
+    isPartOf: "https://docs.oasis-open-projects.org/oslc-op/core/v3.0/os/oslc-core.html"
+    license: "http://www.apache.org/licenses/LICENSE-2.0"
+  rdfs:
+    label: "The OSLC Core Vocabulary"
+  vann:
+    preferredNamespacePrefix: "oslc"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Comment
+  namespace: oslc
+spec:
+  rdf:
+    type: rdfs:Class
+  rdfs:
+    isDefinedBy: oslc:core
+    label: "Comment"
+    comment: "A Comment resource represents a single note, or comment, in a discussion thread."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Discussion
+  namespace: oslc
+spec:
+  rdf:
+    type: rdfs:Class
+  rdfs:
+    isDefinedBy: oslc:core
+    label: "Discussion"
+    comment: "A Discussion resource is intended to represent a sequence of comments or notes regarding the associated resource."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: ImpactFollowsLink
+  namespace: oslc
+spec:
+  rdf:
+    type: oslc:ImpactType
+  rdfs:
+    comment: "The property represents a dependency from subject to object."
+    isDefinedBy: oslc:core
+    label: "ImpactFollowsLink"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: ImpactOppositeLink
+  namespace: oslc
+spec:
+  rdf:
+    type: oslc:ImpactType
+  rdfs:
+    comment: "The property represents a dependency from object to subject."
+    isDefinedBy: oslc:core
+    label: "ImpactOppositeLink"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: ImpactType
+  namespace: oslc
+spec:
+  rdf:
+    type: rdfs:Class
+  rdfs:
+    isDefinedBy: oslc:core
+    label: "ImpactType"
+    comment: "An enumeration of specifying different impact types or a property."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: NoImpact
+  namespace: oslc
+spec:
+  rdf:
+    type: oslc:ImpactType
+  rdfs:
+    comment: "The property does not represent a dependency."
+    isDefinedBy: oslc:core
+    label: "NoImpact"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: SymmetricImpact
+  namespace: oslc
+spec:
+  rdf:
+    type: oslc:ImpactType
+  rdfs:
+    comment: "The property represents a dependency from both subject to object and object to subject."
+    isDefinedBy: oslc:core
+    label: "SymmetricImpact"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: comment-2
+  namespace: oslc
+  annotations:
+    rdf.chthonios.org/curie: oslc:comment
+spec:
+  rdf:
+    type: rdf:Property
+  rdfs:
+    isDefinedBy: oslc:core
+    label: "comment"
+    comment: "Comment about the resource."
+  schema:
+    domainIncludes: oslc:Discussion
+    rangeIncludes: oslc:Comment
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: discussedBy
+  namespace: oslc
+spec:
+  rdf:
+    type: rdf:Property
+  rdfs:
+    isDefinedBy: oslc:core
+    label: "discussedBy"
+    comment: "A series of notes and comments about this resource."
+  schema:
+    domainIncludes:
+      - oslc-cm:ChangeRequest
+      - oslc-cm:ChangeNotice
+      - oslc-cm:Defect
+      - oslc-cm:Enhancement
+      - oslc-cm:ReviewTask
+      - oslc-cm:Task
+    rangeIncludes: oslc:Discussion
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: discussionAbout
+  namespace: oslc
+spec:
+  rdf:
+    type: rdf:Property
+  rdfs:
+    isDefinedBy: oslc:core
+    label: "discussionAbout"
+    comment: "Reference to associated resource."
+  schema:
+    domainIncludes: oslc:Discussion
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: impactType-2
+  namespace: oslc
+  annotations:
+    rdf.chthonios.org/curie: oslc:impactType
+spec:
+  rdf:
+    type: rdf:Property
+  rdfs:
+    comment: "Asserts that the subject property is a dependency relation and gives the direction of impact."
+    isDefinedBy: oslc:core
+    label: "impactType"
+  schema:
+    domainIncludes: rdf:Property
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: inReplyTo
+  namespace: oslc
+spec:
+  rdf:
+    type: rdf:Property
+  rdfs:
+    isDefinedBy: oslc:core
+    label: "inReplyTo"
+    comment: "Reference to comment this comment is in reply to."
+  schema:
+    domainIncludes: oslc:Comment
+    rangeIncludes: oslc:Comment
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: inverseLabel
+  namespace: oslc
+spec:
+  rdf:
+    type: rdf:Property
+  rdfs:
+    comment: "Provides a human-readable label for the inverse of the subject property."
+    isDefinedBy: oslc:core
+    label: "inverseLabel"
+  schema:
+    domainIncludes: rdf:Property
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: modifiedBy
+  namespace: oslc
+spec:
+  rdf:
+    type: rdf:Property
+  rdfs:
+    isDefinedBy: oslc:core
+    label: "modifiedBy"
+    comment: "The URI of a resource describing the entity that most recently modified this resource.  The link target is usually a foaf:Person or foaf:Agent, but could be any type.  This is modeled after dcterms:creator, but Dublin Core currently has no equivalent property."
+  schema:
+    domainIncludes:
+      - oslc-config:Component
+      - oslc-config:Baseline
+      - oslc-config:Stream
+      - oslc-config:ChangeSet
+      - oslc-config:VersionResource
+    rangeIncludes:
+      - foaf:Person
+      - foaf:Agent
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: partOfDiscussion
+  namespace: oslc
+spec:
+  rdf:
+    type: rdf:Property
+  rdfs:
+    isDefinedBy: oslc:core
+    label: "partOfDiscussion"
+    comment: "Reference to owning Discussion resource ."
+  schema:
+    domainIncludes: oslc:Comment
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: shortId
+  namespace: oslc
+spec:
+  rdf:
+    type: rdf:Property
+  rdfs:
+    isDefinedBy: oslc:core
+    label: "shortId"
+    comment: "A short, human-readable, plain text value. This value should be unique in some context that is apparent to human users of a service."
+  schema:
+    domainIncludes:
+      - oslc-qm:TestScript
+      - oslc-qm:TestResult
+      - oslc-qm:TestExecutionRecord
+      - oslc-qm:TestPlan
+      - oslc-qm:TestCase
+      - oslc-config:Component
+      - oslc-config:Baseline
+      - oslc-config:Stream
+      - oslc-config:ChangeSet
+      - oslc-config:VersionResource
+    rangeIncludes:
+      - xsd:integer
+      - xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: shortTitle
+  namespace: oslc
+spec:
+  rdf:
+    type: rdf:Property
+  rdfs:
+    isDefinedBy: oslc:core
+    label: "shortTitle"
+    comment: "Shorter form of dcterms:title for the resource."
+  schema:
+    domainIncludes:
+      - oslc:Compact
+      - oslc-rm:Requirement
+      - oslc-rm:RequirementCollection
+      - oslc-cm:ChangeRequest
+      - oslc-cm:ChangeNotice
+      - oslc-cm:Defect
+      - oslc-cm:Enhancement
+      - oslc-cm:ReviewTask
+      - oslc-cm:Task
+      - oslc-config:Component
+      - oslc-config:Baseline
+      - oslc-config:Stream
+      - oslc-config:ChangeSet
+      - oslc-config:VersionResource
+    rangeIncludes: xsd:string

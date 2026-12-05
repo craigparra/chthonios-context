@@ -1,0 +1,97 @@
+---
+# A reference whose target must be an instance of oslc-rm:Requirement: a CURIE or an absolute IRI (not type-checked), an embedded
+# blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
+# ResourceReference whose apiVersion (if given) and kind are oslc-rm:Requirement or one of its subclasses.
+# Generated; re-run when vocabularies are added.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: oslc-rm-chthonios-org-v1-RequirementRef
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/oslc-rm-chthonios-org-v1-RequirementRef'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'oslc-rm.chthonios.org/v1/ResourceSchema/RequirementRef'
+    description: A reference to an instance of oslc-rm:Requirement
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
+      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference"
+        anyOf:
+          - properties:
+              apiVersion:
+                const: 'oslc-rm.chthonios.org/v1'
+              kind:
+                enum: [Requirement]
+          - properties:
+              apiVersion:
+                const: 'sdlc.chthonios.org/v1'
+              kind:
+                enum: [BusinessRequirement, UserStory, AcceptanceCriterion, QualityRequirement, Constraint]
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: oslc-rm-chthonios-org-v1-RequirementRefs
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/oslc-rm-chthonios-org-v1-RequirementRefs'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'oslc-rm.chthonios.org/v1/ResourceSchema/RequirementRefs'
+    description: One or more references to instances of oslc-rm:Requirement
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/oslc-rm-chthonios-org-v1-RequirementRef"
+      - type: array
+        minItems: 1
+        items:
+          $ref: "https://iac.chthonios.org/json-schemas/oslc-rm-chthonios-org-v1-RequirementRef"
+---
+# A reference whose target must be an instance of oslc-rm:RequirementCollection: a CURIE or an absolute IRI (not type-checked), an embedded
+# blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
+# ResourceReference whose apiVersion (if given) and kind are oslc-rm:RequirementCollection or one of its subclasses.
+# Generated; re-run when vocabularies are added.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: oslc-rm-chthonios-org-v1-RequirementCollectionRef
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/oslc-rm-chthonios-org-v1-RequirementCollectionRef'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'oslc-rm.chthonios.org/v1/ResourceSchema/RequirementCollectionRef'
+    description: A reference to an instance of oslc-rm:RequirementCollection
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
+      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference"
+        anyOf:
+          - properties:
+              apiVersion:
+                const: 'oslc-rm.chthonios.org/v1'
+              kind:
+                enum: [RequirementCollection]
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: oslc-rm-chthonios-org-v1-RequirementCollectionRefs
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/oslc-rm-chthonios-org-v1-RequirementCollectionRefs'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'oslc-rm.chthonios.org/v1/ResourceSchema/RequirementCollectionRefs'
+    description: One or more references to instances of oslc-rm:RequirementCollection
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/oslc-rm-chthonios-org-v1-RequirementCollectionRef"
+      - type: array
+        minItems: 1
+        items:
+          $ref: "https://iac.chthonios.org/json-schemas/oslc-rm-chthonios-org-v1-RequirementCollectionRef"

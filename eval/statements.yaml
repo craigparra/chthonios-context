@@ -3348,6 +3348,708 @@ spec:
 apiVersion: context.chthonios.org/v1
 kind: Statement
 metadata:
+  name: Corpus-a-owl-Class
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Corpus
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Class
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Corpus-rdfs-subClassOf-dcmitype-Collection
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Corpus
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subClassOf
+  object:
+    namespace: dcmitype
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Collection
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Corpus-rdfs-subClassOf-prov-Entity
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Corpus
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subClassOf
+  object:
+    namespace: prov
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Entity
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Corpus-rdfs-label
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Corpus
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "corpus"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Corpus-rdfs-comment
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Corpus
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: "A body of source material that Statements are made from. Versioned like any artefact (dcterms:isVersionOf, prov:wasRevisionOf), with its members dcterms:hasPart. Each member has an eval:genre and dcterms:accessRights. The corpus's effective access, at a version, is the most restrictive of its members'."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: CorpusGenre-a-owl-Class
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: CorpusGenre
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Class
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: CorpusGenre-rdfs-subClassOf-skos-Concept
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: CorpusGenre
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subClassOf
+  object:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Concept
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: CorpusGenre-rdfs-label
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: CorpusGenre
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "corpus genre"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: CorpusGenre-rdfs-comment
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: CorpusGenre
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: "What kind of source a corpus member is, in eval:GenreScheme."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: genre-a-owl-ObjectProperty
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: genre
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: ObjectProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: genre-rdfs-label
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: genre
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "genre"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: genre-rdfs-comment
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: genre
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: "What kind of source a corpus member is: a transcript, meeting notes, an email thread, a ticket, a page, a commit, a test."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: genre-schema-domainIncludes-foaf-Document
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: genre
+  predicate: schema:domainIncludes
+  object:
+    namespace: foaf
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Document
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: genre-schema-domainIncludes-prov-Entity
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: genre
+  predicate: schema:domainIncludes
+  object:
+    namespace: prov
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Entity
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: genre-schema-domainIncludes-oslc-cm-ChangeRequest
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: genre
+  predicate: schema:domainIncludes
+  object:
+    namespace: oslc-cm
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: ChangeRequest
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: genre-rdfs-range-eval-CorpusGenre
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: genre
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: CorpusGenre
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Access-a-owl-Class
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Access
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Class
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Access-rdfs-subClassOf-skos-Concept
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Access
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subClassOf
+  object:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Concept
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Access-rdfs-subClassOf-dcterms-RightsStatement
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Access
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subClassOf
+  object:
+    namespace: dcterms
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: RightsStatement
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Access-rdfs-label
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Access
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "access"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Access-rdfs-comment
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Access
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: "Whether words from a corpus member may leave it, in eval:AccessScheme. The value of dcterms:accessRights."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Session-a-owl-Class
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Session
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Class
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Session-rdfs-subClassOf-prov-Activity
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Session
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subClassOf
+  object:
+    namespace: prov
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Activity
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Session-rdfs-label
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Session
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "session"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Session-rdfs-comment
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Session
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: "One curation session. Its driver is prov:wasAssociatedWith it: the ontologist, or a persona a pipeline acts as, which prov:actedOnBehalfOf a person. Research in the session may reach the driver's connections, the public web and models."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: connectedTo-a-owl-ObjectProperty
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: connectedTo
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: ObjectProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: connectedTo-rdfs-label
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: connectedTo
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "connected to"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: connectedTo-rdfs-comment
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: connectedTo
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: "An authenticated source reachable in the session through an MCP server or plugin: an Atlassian site, a SharePoint tenant, a GitLab instance (dcat:endpointURL)."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: connectedTo-rdfs-domain-eval-Session
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: connectedTo
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Session
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: connectedTo-rdfs-range-dcat-DataService
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: connectedTo
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: dcat
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: DataService
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: againstCorpus-a-owl-ObjectProperty
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: againstCorpus
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: ObjectProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: againstCorpus-rdfs-label
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: againstCorpus
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "against corpus"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: againstCorpus-rdfs-comment
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: againstCorpus
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: "The corpus version an assessment was computed against."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: againstCorpus-rdfs-domain-eval-Assessment
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: againstCorpus
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Assessment
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: againstCorpus-rdfs-range-eval-Corpus
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: againstCorpus
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Corpus
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
   name: BasisScheme-a-skos-ConceptScheme
   namespace: eval
 spec:
@@ -3874,6 +4576,104 @@ spec:
     kind: AnnotationProperty
     name: definition
   object: { value: "A web page, quoted, with its address and the date it was read.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: authenticated-a-eval-Basis
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: eval.chthonios.org/v1
+    kind: Basis
+    name: authenticated
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Basis
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: authenticated-skos-inScheme-eval-BasisScheme
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: eval.chthonios.org/v1
+    kind: Basis
+    name: authenticated
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: inScheme
+  object:
+    namespace: eval
+    apiVersion: skos.chthonios.org/v1
+    kind: ConceptScheme
+    name: BasisScheme
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: authenticated-skos-prefLabel
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: eval.chthonios.org/v1
+    kind: Basis
+    name: authenticated
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: prefLabel
+  object: { value: "authenticated source", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: authenticated-skos-notation
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: eval.chthonios.org/v1
+    kind: Basis
+    name: authenticated
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: notation
+  object: "authenticated"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: authenticated-skos-definition
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: eval.chthonios.org/v1
+    kind: Basis
+    name: authenticated
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: definition
+  object: { value: "A source that needs credentials to read: a corporate system, a private repository, a paywalled publication. The evidence names the item (dcterms:source, its URL or key) and the session it was found in (prov:wasGeneratedBy).", language: en }
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
@@ -5474,3 +6274,1455 @@ spec:
     apiVersion: eval.chthonios.org/v1
     kind: Mode
     name: advisory
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: GenreScheme-a-skos-ConceptScheme
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: skos.chthonios.org/v1
+    kind: ConceptScheme
+    name: GenreScheme
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: ConceptScheme
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: GenreScheme-dcterms-title
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: skos.chthonios.org/v1
+    kind: ConceptScheme
+    name: GenreScheme
+  predicate:
+    namespace: dcterms
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: title
+  object: "Corpus genres"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: agent-transcript-a-eval-CorpusGenre
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: eval.chthonios.org/v1
+    kind: CorpusGenre
+    name: agent-transcript
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: CorpusGenre
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: agent-transcript-skos-inScheme-eval-GenreScheme
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: eval.chthonios.org/v1
+    kind: CorpusGenre
+    name: agent-transcript
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: inScheme
+  object:
+    namespace: eval
+    apiVersion: skos.chthonios.org/v1
+    kind: ConceptScheme
+    name: GenreScheme
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: agent-transcript-skos-prefLabel
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: eval.chthonios.org/v1
+    kind: CorpusGenre
+    name: agent-transcript
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: prefLabel
+  object: { value: "agent transcript", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: agent-transcript-skos-notation
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: eval.chthonios.org/v1
+    kind: CorpusGenre
+    name: agent-transcript
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: notation
+  object: "agent-transcript"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: agent-transcript-skos-definition
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: eval.chthonios.org/v1
+    kind: CorpusGenre
+    name: agent-transcript
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: definition
+  object: { value: "A transcript of a session with an AI agent.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: meeting-notes-a-eval-CorpusGenre
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: eval.chthonios.org/v1
+    kind: CorpusGenre
+    name: meeting-notes
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: CorpusGenre
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: meeting-notes-skos-inScheme-eval-GenreScheme
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: eval.chthonios.org/v1
+    kind: CorpusGenre
+    name: meeting-notes
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: inScheme
+  object:
+    namespace: eval
+    apiVersion: skos.chthonios.org/v1
+    kind: ConceptScheme
+    name: GenreScheme
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: meeting-notes-skos-prefLabel
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: eval.chthonios.org/v1
+    kind: CorpusGenre
+    name: meeting-notes
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: prefLabel
+  object: { value: "meeting notes", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: meeting-notes-skos-notation
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: eval.chthonios.org/v1
+    kind: CorpusGenre
+    name: meeting-notes
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: notation
+  object: "meeting-notes"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: meeting-notes-skos-definition
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: eval.chthonios.org/v1
+    kind: CorpusGenre
+    name: meeting-notes
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: definition
+  object: { value: "Notes or a transcript of a meeting.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: email-thread-a-eval-CorpusGenre
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: eval.chthonios.org/v1
+    kind: CorpusGenre
+    name: email-thread
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: CorpusGenre
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: email-thread-skos-inScheme-eval-GenreScheme
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: eval.chthonios.org/v1
+    kind: CorpusGenre
+    name: email-thread
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: inScheme
+  object:
+    namespace: eval
+    apiVersion: skos.chthonios.org/v1
+    kind: ConceptScheme
+    name: GenreScheme
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: email-thread-skos-prefLabel
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: eval.chthonios.org/v1
+    kind: CorpusGenre
+    name: email-thread
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: prefLabel
+  object: { value: "email thread", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: email-thread-skos-notation
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: eval.chthonios.org/v1
+    kind: CorpusGenre
+    name: email-thread
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: notation
+  object: "email-thread"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: email-thread-skos-definition
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: eval.chthonios.org/v1
+    kind: CorpusGenre
+    name: email-thread
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: definition
+  object: { value: "One or more emails in a thread.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: chat-a-eval-CorpusGenre
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: eval.chthonios.org/v1
+    kind: CorpusGenre
+    name: chat
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: CorpusGenre
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: chat-skos-inScheme-eval-GenreScheme
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: eval.chthonios.org/v1
+    kind: CorpusGenre
+    name: chat
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: inScheme
+  object:
+    namespace: eval
+    apiVersion: skos.chthonios.org/v1
+    kind: ConceptScheme
+    name: GenreScheme
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: chat-skos-prefLabel
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: eval.chthonios.org/v1
+    kind: CorpusGenre
+    name: chat
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: prefLabel
+  object: { value: "chat", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: chat-skos-notation
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: eval.chthonios.org/v1
+    kind: CorpusGenre
+    name: chat
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: notation
+  object: "chat"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: chat-skos-definition
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: eval.chthonios.org/v1
+    kind: CorpusGenre
+    name: chat
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: definition
+  object: { value: "Messages in a chat channel or thread.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: ticket-a-eval-CorpusGenre
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: eval.chthonios.org/v1
+    kind: CorpusGenre
+    name: ticket
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: CorpusGenre
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: ticket-skos-inScheme-eval-GenreScheme
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: eval.chthonios.org/v1
+    kind: CorpusGenre
+    name: ticket
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: inScheme
+  object:
+    namespace: eval
+    apiVersion: skos.chthonios.org/v1
+    kind: ConceptScheme
+    name: GenreScheme
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: ticket-skos-prefLabel
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: eval.chthonios.org/v1
+    kind: CorpusGenre
+    name: ticket
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: prefLabel
+  object: { value: "ticket", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: ticket-skos-notation
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: eval.chthonios.org/v1
+    kind: CorpusGenre
+    name: ticket
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: notation
+  object: "ticket"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: ticket-skos-definition
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: eval.chthonios.org/v1
+    kind: CorpusGenre
+    name: ticket
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: definition
+  object: { value: "An issue, ticket or card in a tracker (Jira, GitLab, Trello).", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: wiki-page-a-eval-CorpusGenre
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: eval.chthonios.org/v1
+    kind: CorpusGenre
+    name: wiki-page
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: CorpusGenre
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: wiki-page-skos-inScheme-eval-GenreScheme
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: eval.chthonios.org/v1
+    kind: CorpusGenre
+    name: wiki-page
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: inScheme
+  object:
+    namespace: eval
+    apiVersion: skos.chthonios.org/v1
+    kind: ConceptScheme
+    name: GenreScheme
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: wiki-page-skos-prefLabel
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: eval.chthonios.org/v1
+    kind: CorpusGenre
+    name: wiki-page
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: prefLabel
+  object: { value: "wiki page", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: wiki-page-skos-notation
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: eval.chthonios.org/v1
+    kind: CorpusGenre
+    name: wiki-page
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: notation
+  object: "wiki-page"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: wiki-page-skos-definition
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: eval.chthonios.org/v1
+    kind: CorpusGenre
+    name: wiki-page
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: definition
+  object: { value: "A page in a wiki or collaboration site (Confluence, SharePoint).", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: document-a-eval-CorpusGenre
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: eval.chthonios.org/v1
+    kind: CorpusGenre
+    name: document
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: CorpusGenre
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: document-skos-inScheme-eval-GenreScheme
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: eval.chthonios.org/v1
+    kind: CorpusGenre
+    name: document
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: inScheme
+  object:
+    namespace: eval
+    apiVersion: skos.chthonios.org/v1
+    kind: ConceptScheme
+    name: GenreScheme
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: document-skos-prefLabel
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: eval.chthonios.org/v1
+    kind: CorpusGenre
+    name: document
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: prefLabel
+  object: { value: "document", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: document-skos-notation
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: eval.chthonios.org/v1
+    kind: CorpusGenre
+    name: document
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: notation
+  object: "document"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: document-skos-definition
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: eval.chthonios.org/v1
+    kind: CorpusGenre
+    name: document
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: definition
+  object: { value: "A document: a report, a specification, a slide deck.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: commit-a-eval-CorpusGenre
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: eval.chthonios.org/v1
+    kind: CorpusGenre
+    name: commit
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: CorpusGenre
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: commit-skos-inScheme-eval-GenreScheme
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: eval.chthonios.org/v1
+    kind: CorpusGenre
+    name: commit
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: inScheme
+  object:
+    namespace: eval
+    apiVersion: skos.chthonios.org/v1
+    kind: ConceptScheme
+    name: GenreScheme
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: commit-skos-prefLabel
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: eval.chthonios.org/v1
+    kind: CorpusGenre
+    name: commit
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: prefLabel
+  object: { value: "commit", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: commit-skos-notation
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: eval.chthonios.org/v1
+    kind: CorpusGenre
+    name: commit
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: notation
+  object: "commit"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: commit-skos-definition
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: eval.chthonios.org/v1
+    kind: CorpusGenre
+    name: commit
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: definition
+  object: { value: "A commit in a version control system, with its message and changes.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: feature-file-a-eval-CorpusGenre
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: eval.chthonios.org/v1
+    kind: CorpusGenre
+    name: feature-file
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: CorpusGenre
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: feature-file-skos-inScheme-eval-GenreScheme
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: eval.chthonios.org/v1
+    kind: CorpusGenre
+    name: feature-file
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: inScheme
+  object:
+    namespace: eval
+    apiVersion: skos.chthonios.org/v1
+    kind: ConceptScheme
+    name: GenreScheme
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: feature-file-skos-prefLabel
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: eval.chthonios.org/v1
+    kind: CorpusGenre
+    name: feature-file
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: prefLabel
+  object: { value: "feature file", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: feature-file-skos-notation
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: eval.chthonios.org/v1
+    kind: CorpusGenre
+    name: feature-file
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: notation
+  object: "feature-file"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: feature-file-skos-definition
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: eval.chthonios.org/v1
+    kind: CorpusGenre
+    name: feature-file
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: definition
+  object: { value: "A Gherkin feature file.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: test-code-a-eval-CorpusGenre
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: eval.chthonios.org/v1
+    kind: CorpusGenre
+    name: test-code
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: CorpusGenre
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: test-code-skos-inScheme-eval-GenreScheme
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: eval.chthonios.org/v1
+    kind: CorpusGenre
+    name: test-code
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: inScheme
+  object:
+    namespace: eval
+    apiVersion: skos.chthonios.org/v1
+    kind: ConceptScheme
+    name: GenreScheme
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: test-code-skos-prefLabel
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: eval.chthonios.org/v1
+    kind: CorpusGenre
+    name: test-code
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: prefLabel
+  object: { value: "test code", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: test-code-skos-notation
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: eval.chthonios.org/v1
+    kind: CorpusGenre
+    name: test-code
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: notation
+  object: "test-code"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: test-code-skos-definition
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: eval.chthonios.org/v1
+    kind: CorpusGenre
+    name: test-code
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: definition
+  object: { value: "Unit tests, step definitions or other test code.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: test-report-a-eval-CorpusGenre
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: eval.chthonios.org/v1
+    kind: CorpusGenre
+    name: test-report
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: CorpusGenre
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: test-report-skos-inScheme-eval-GenreScheme
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: eval.chthonios.org/v1
+    kind: CorpusGenre
+    name: test-report
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: inScheme
+  object:
+    namespace: eval
+    apiVersion: skos.chthonios.org/v1
+    kind: ConceptScheme
+    name: GenreScheme
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: test-report-skos-prefLabel
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: eval.chthonios.org/v1
+    kind: CorpusGenre
+    name: test-report
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: prefLabel
+  object: { value: "test report", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: test-report-skos-notation
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: eval.chthonios.org/v1
+    kind: CorpusGenre
+    name: test-report
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: notation
+  object: "test-report"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: test-report-skos-definition
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: eval.chthonios.org/v1
+    kind: CorpusGenre
+    name: test-report
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: definition
+  object: { value: "The results of a test run.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: web-page-a-eval-CorpusGenre
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: eval.chthonios.org/v1
+    kind: CorpusGenre
+    name: web-page
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: CorpusGenre
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: web-page-skos-inScheme-eval-GenreScheme
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: eval.chthonios.org/v1
+    kind: CorpusGenre
+    name: web-page
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: inScheme
+  object:
+    namespace: eval
+    apiVersion: skos.chthonios.org/v1
+    kind: ConceptScheme
+    name: GenreScheme
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: web-page-skos-prefLabel
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: eval.chthonios.org/v1
+    kind: CorpusGenre
+    name: web-page
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: prefLabel
+  object: { value: "web page", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: web-page-skos-notation
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: eval.chthonios.org/v1
+    kind: CorpusGenre
+    name: web-page
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: notation
+  object: "web-page"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: web-page-skos-definition
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: eval.chthonios.org/v1
+    kind: CorpusGenre
+    name: web-page
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: definition
+  object: { value: "A public web page.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: AccessScheme-a-skos-ConceptScheme
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: skos.chthonios.org/v1
+    kind: ConceptScheme
+    name: AccessScheme
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: ConceptScheme
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: AccessScheme-dcterms-title
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: skos.chthonios.org/v1
+    kind: ConceptScheme
+    name: AccessScheme
+  predicate:
+    namespace: dcterms
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: title
+  object: "Corpus access"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: open-a-eval-Access
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: eval.chthonios.org/v1
+    kind: Access
+    name: open
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Access
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: open-skos-inScheme-eval-AccessScheme
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: eval.chthonios.org/v1
+    kind: Access
+    name: open
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: inScheme
+  object:
+    namespace: eval
+    apiVersion: skos.chthonios.org/v1
+    kind: ConceptScheme
+    name: AccessScheme
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: open-skos-prefLabel
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: eval.chthonios.org/v1
+    kind: Access
+    name: open
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: prefLabel
+  object: { value: "open", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: open-skos-notation
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: eval.chthonios.org/v1
+    kind: Access
+    name: open
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: notation
+  object: "open"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: open-skos-definition
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: eval.chthonios.org/v1
+    kind: Access
+    name: open
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: definition
+  object: { value: "Words from it may leave the corpus: web research may run. The default.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: closed-a-eval-Access
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: eval.chthonios.org/v1
+    kind: Access
+    name: closed
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Access
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: closed-skos-inScheme-eval-AccessScheme
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: eval.chthonios.org/v1
+    kind: Access
+    name: closed
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: inScheme
+  object:
+    namespace: eval
+    apiVersion: skos.chthonios.org/v1
+    kind: ConceptScheme
+    name: AccessScheme
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: closed-skos-prefLabel
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: eval.chthonios.org/v1
+    kind: Access
+    name: closed
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: prefLabel
+  object: { value: "closed", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: closed-skos-notation
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: eval.chthonios.org/v1
+    kind: Access
+    name: closed
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: notation
+  object: "closed"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: closed-skos-definition
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: eval.chthonios.org/v1
+    kind: Access
+    name: closed
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: definition
+  object: { value: "Words from it must not leave the corpus: no web research. Set only by the ontologist, under an NDA for example.", language: en }

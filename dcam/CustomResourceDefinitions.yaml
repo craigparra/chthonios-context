@@ -7,7 +7,7 @@ metadata:
     iac.chthonios.org/version: '1.0.0'
     dcam.chthonios.org/class: 'dcam:VocabularyEncodingScheme'
     dcam.chthonios.org/super-classes: 'rdfs:Resource'
-    dcam.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml'
+    dcam.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml'
 spec:
   apiVersion: 'dcam.chthonios.org/v1'
   kind: VocabularyEncodingScheme
@@ -456,6 +456,31 @@ spec:
                 role:
                   $ref: "https://iac.chthonios.org/json-schemas/org-chthonios-org-v1-RoleRefs"
                   description: 'role (org:role, domain rdfs:Resource, range org:Role, no declared domain)'
+            oslc:
+              type: object
+              description: 'oslc properties whose domain is dcam:VocabularyEncodingScheme or one of its super-classes'
+              additionalProperties: false
+              properties: {}
+            oslc-cm:
+              type: object
+              description: 'oslc-cm properties whose domain is dcam:VocabularyEncodingScheme or one of its super-classes'
+              additionalProperties: false
+              properties: {}
+            oslc-config:
+              type: object
+              description: 'oslc-config properties whose domain is dcam:VocabularyEncodingScheme or one of its super-classes'
+              additionalProperties: false
+              properties: {}
+            oslc-qm:
+              type: object
+              description: 'oslc-qm properties whose domain is dcam:VocabularyEncodingScheme or one of its super-classes'
+              additionalProperties: false
+              properties: {}
+            oslc-rm:
+              type: object
+              description: 'oslc-rm properties whose domain is dcam:VocabularyEncodingScheme or one of its super-classes'
+              additionalProperties: false
+              properties: {}
             owl:
               type: object
               description: 'owl properties whose domain is dcam:VocabularyEncodingScheme or one of its super-classes'
@@ -711,6 +736,11 @@ spec:
             rfc:
               type: object
               description: 'rfc properties whose domain is dcam:VocabularyEncodingScheme or one of its super-classes'
+              additionalProperties: false
+              properties: {}
+            sdlc:
+              type: object
+              description: 'sdlc properties whose domain is dcam:VocabularyEncodingScheme or one of its super-classes'
               additionalProperties: false
               properties: {}
             skos:
