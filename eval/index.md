@@ -22,6 +22,8 @@ A Statement in a context namespace asserts its triple. `eval` records **why** it
 | `Assessment` (⊑ `prov:Entity`) | The current cogency of one Statement, named `<statement>-assessment` | `eval.assesses`, `score`, `fidelity`, `veracity`, `margin`, `supportSources`, `refuteSources`, `depth`, `dependents`, `gate`, `computedBy` |
 | `Method` (⊑ `prov:Plan`) | The deterministic method that computes assessments, with its version and parameters | `eval.version`, `eval.parameters` (JSON) |
 | `Heuristic` (⊑ `prov:Plan`) | A modelling rule, written once, that evidence can cite | `rdfs.comment` (the rule), `eval.appliesTo`, `prefers`, `over`, `unless`, `priority`, `weight`, `heuristicMode` |
+| `Corpus` (⊑ `dcmitype:Collection`, `prov:Entity`) | The source material Statements are made from, versioned as members are added | `dcterms.hasPart` (its members), `dcterms.isVersionOf`, `prov.wasRevisionOf` |
+| `Session` (⊑ `prov:Activity`) | One curation session | `prov.wasAssociatedWith` (its driver), `eval.connectedTo` (a `dcat:DataService` per authenticated source reachable in the session) |
 
 Evidence is linked to what it bears on by Statements in the target's namespace and graph:
 
@@ -41,9 +43,21 @@ Each piece of evidence has one basis, a concept in `BasisScheme`:
 | `heuristic-basis` | A modelling heuristic applies; the evidence cites it |
 | `model` | A language model's own knowledge, without a source to quote |
 | `web` | A web page, quoted, with its address and the date it was read |
+| `authenticated` | A source that needs credentials to read, such as a corporate system, a private repository or a paywalled publication. The evidence names the item (`dcterms:source`) and the session it was found in (`prov:wasGeneratedBy`) |
 | `human` | A person's judgement, such as an ontologist's yes or no |
 
-`fidelity` is computed from evidence about what the text says (corpus, heuristic and human bases), `veracity` from evidence about the world (model, web and human), and `score` from all of it.
+`fidelity` is computed from evidence about what the text says (corpus, heuristic and human bases), `veracity` from evidence about the world (model, web, authenticated and human), and `score` from all of it.
+
+## Corpora, sessions and access
+
+Each member of a corpus has an `eval:genre`, a concept in `GenreScheme` (`agent-transcript`, `meeting-notes`, `email-thread`, `chat`, `ticket`, `wiki-page`, `document`, `commit`, `feature-file`, `test-code`, `test-report`, `web-page`), and `dcterms:accessRights`, a concept in `AccessScheme`:
+
+| Access | Meaning |
+|---|---|
+| `open` | Words from it may leave the corpus, so web research may run. The default |
+| `closed` | Words from it must not leave the corpus. Set by the ontologist, not inferred from markings |
+
+A corpus is closed at a version if any member is. A session's driver is the ontologist, or a persona a pipeline acts as (`prov:actedOnBehalfOf` a person). Research in a session may use the driver's connections (`eval:connectedTo`), whatever the access, and, on an open corpus, the web and models. An assessment records the corpus version it was computed against (`eval:againstCorpus`).
 
 ## Gates
 
