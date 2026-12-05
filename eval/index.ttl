@@ -1,3 +1,5 @@
+PREFIX dcat:    <http://www.w3.org/ns/dcat#>
+PREFIX dcmitype: <http://purl.org/dc/dcmitype/>
 PREFIX dcterms: <http://purl.org/dc/terms/>
 PREFIX eval:    <https://chthonios.org/ns/eval#>
 PREFIX foaf:    <http://xmlns.com/foaf/0.1/>
@@ -5,6 +7,7 @@ PREFIX org:     <http://www.w3.org/ns/org#>
 PREFIX owl:     <http://www.w3.org/2002/07/owl#>
 PREFIX prov:    <http://www.w3.org/ns/prov#>
 PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema:  <http://schema.org/>
 PREFIX skos:    <http://www.w3.org/2004/02/skos/core#>
 PREFIX vann:    <http://purl.org/vocab/vann/>
 PREFIX vcard:   <http://www.w3.org/2006/vcard/ns#>
@@ -192,6 +195,44 @@ eval:competesWith a owl:SymmetricProperty ;
     rdfs:comment "Two classes are alternative choices for typing the same thing, though they aren't disjoint. Types of one subject in competing or disjoint classes are scored against each other." ;
     rdfs:domain owl:Class ; rdfs:range owl:Class .
 
+# Corpora and sessions
+
+eval:Corpus a owl:Class ;
+    rdfs:subClassOf dcmitype:Collection, prov:Entity ;
+    rdfs:label "corpus" ;
+    rdfs:comment "A body of source material that Statements are made from. Versioned like any artefact (dcterms:isVersionOf, prov:wasRevisionOf), with its members dcterms:hasPart. Each member has an eval:genre and dcterms:accessRights. The corpus's effective access, at a version, is the most restrictive of its members'." .
+
+eval:CorpusGenre a owl:Class ;
+    rdfs:subClassOf skos:Concept ;
+    rdfs:label "corpus genre" ;
+    rdfs:comment "What kind of source a corpus member is, in eval:GenreScheme." .
+
+eval:genre a owl:ObjectProperty ;
+    rdfs:label "genre" ;
+    rdfs:comment "What kind of source a corpus member is: a transcript, meeting notes, an email thread, a ticket, a page, a commit, a test." ;
+    schema:domainIncludes foaf:Document, prov:Entity, <http://open-services.net/ns/cm#ChangeRequest> ;
+    rdfs:range eval:CorpusGenre .
+
+eval:Access a owl:Class ;
+    rdfs:subClassOf skos:Concept, dcterms:RightsStatement ;
+    rdfs:label "access" ;
+    rdfs:comment "Whether words from a corpus member may leave it, in eval:AccessScheme. The value of dcterms:accessRights." .
+
+eval:Session a owl:Class ;
+    rdfs:subClassOf prov:Activity ;
+    rdfs:label "session" ;
+    rdfs:comment "One curation session. Its driver is prov:wasAssociatedWith it: the ontologist, or a persona a pipeline acts as, which prov:actedOnBehalfOf a person. Research in the session may reach the driver's connections, the public web and models." .
+
+eval:connectedTo a owl:ObjectProperty ;
+    rdfs:label "connected to" ;
+    rdfs:comment "An authenticated source reachable in the session through an MCP server or plugin: an Atlassian site, a SharePoint tenant, a GitLab instance (dcat:endpointURL)." ;
+    rdfs:domain eval:Session ; rdfs:range dcat:DataService .
+
+eval:againstCorpus a owl:ObjectProperty ;
+    rdfs:label "against corpus" ;
+    rdfs:comment "The corpus version an assessment was computed against." ;
+    rdfs:domain eval:Assessment ; rdfs:range eval:Corpus .
+
 # Concept schemes
 
 eval:BasisScheme a skos:ConceptScheme ;
@@ -212,6 +253,9 @@ eval:model a eval:Basis ; skos:inScheme eval:BasisScheme ;
 eval:web a eval:Basis ; skos:inScheme eval:BasisScheme ;
     skos:prefLabel "web"@en ; skos:notation "web" ;
     skos:definition "A web page, quoted, with its address and the date it was read."@en .
+eval:authenticated a eval:Basis ; skos:inScheme eval:BasisScheme ;
+    skos:prefLabel "authenticated source"@en ; skos:notation "authenticated" ;
+    skos:definition "A source that needs credentials to read: a corporate system, a private repository, a paywalled publication. The evidence names the item (dcterms:source, its URL or key) and the session it was found in (prov:wasGeneratedBy)."@en .
 eval:human a eval:Basis ; skos:inScheme eval:BasisScheme ;
     skos:prefLabel "human"@en ; skos:notation "human" ;
     skos:definition "A person's judgement, such as an ontologist's yes or no."@en .
@@ -278,3 +322,52 @@ eval:evaluative-claim a eval:Heuristic ;
     rdfs:label "Unsupported value judgements are opinions, not facts" ;
     rdfs:comment "When a Statement's class or predicate is a value judgement (great, best, better than) and the text gives it no author, source or reasons, cite this against the Statement: the text's opinion is not a justified fact. Evidence of independent consensus (awards, critics, surveys) refutes the evidence that cites this." ;
     eval:priority 70 ; eval:weight 0.5 ; eval:heuristicMode eval:advisory .
+
+eval:GenreScheme a skos:ConceptScheme ;
+    dcterms:title "Corpus genres" .
+eval:agent-transcript a eval:CorpusGenre ; skos:inScheme eval:GenreScheme ;
+    skos:prefLabel "agent transcript"@en ; skos:notation "agent-transcript" ;
+    skos:definition "A transcript of a session with an AI agent."@en .
+eval:meeting-notes a eval:CorpusGenre ; skos:inScheme eval:GenreScheme ;
+    skos:prefLabel "meeting notes"@en ; skos:notation "meeting-notes" ;
+    skos:definition "Notes or a transcript of a meeting."@en .
+eval:email-thread a eval:CorpusGenre ; skos:inScheme eval:GenreScheme ;
+    skos:prefLabel "email thread"@en ; skos:notation "email-thread" ;
+    skos:definition "One or more emails in a thread."@en .
+eval:chat a eval:CorpusGenre ; skos:inScheme eval:GenreScheme ;
+    skos:prefLabel "chat"@en ; skos:notation "chat" ;
+    skos:definition "Messages in a chat channel or thread."@en .
+eval:ticket a eval:CorpusGenre ; skos:inScheme eval:GenreScheme ;
+    skos:prefLabel "ticket"@en ; skos:notation "ticket" ;
+    skos:definition "An issue, ticket or card in a tracker (Jira, GitLab, Trello)."@en .
+eval:wiki-page a eval:CorpusGenre ; skos:inScheme eval:GenreScheme ;
+    skos:prefLabel "wiki page"@en ; skos:notation "wiki-page" ;
+    skos:definition "A page in a wiki or collaboration site (Confluence, SharePoint)."@en .
+eval:document a eval:CorpusGenre ; skos:inScheme eval:GenreScheme ;
+    skos:prefLabel "document"@en ; skos:notation "document" ;
+    skos:definition "A document: a report, a specification, a slide deck."@en .
+eval:commit a eval:CorpusGenre ; skos:inScheme eval:GenreScheme ;
+    skos:prefLabel "commit"@en ; skos:notation "commit" ;
+    skos:definition "A commit in a version control system, with its message and changes."@en .
+eval:feature-file a eval:CorpusGenre ; skos:inScheme eval:GenreScheme ;
+    skos:prefLabel "feature file"@en ; skos:notation "feature-file" ;
+    skos:definition "A Gherkin feature file."@en .
+eval:test-code a eval:CorpusGenre ; skos:inScheme eval:GenreScheme ;
+    skos:prefLabel "test code"@en ; skos:notation "test-code" ;
+    skos:definition "Unit tests, step definitions or other test code."@en .
+eval:test-report a eval:CorpusGenre ; skos:inScheme eval:GenreScheme ;
+    skos:prefLabel "test report"@en ; skos:notation "test-report" ;
+    skos:definition "The results of a test run."@en .
+eval:web-page a eval:CorpusGenre ; skos:inScheme eval:GenreScheme ;
+    skos:prefLabel "web page"@en ; skos:notation "web-page" ;
+    skos:definition "A public web page."@en .
+
+eval:AccessScheme a skos:ConceptScheme ;
+    dcterms:title "Corpus access" .
+
+eval:open a eval:Access ; skos:inScheme eval:AccessScheme ;
+    skos:prefLabel "open"@en ; skos:notation "open" ;
+    skos:definition "Words from it may leave the corpus: web research may run. The default."@en .
+eval:closed a eval:Access ; skos:inScheme eval:AccessScheme ;
+    skos:prefLabel "closed"@en ; skos:notation "closed" ;
+    skos:definition "Words from it must not leave the corpus: no web research. Set only by the ontologist, under an NDA for example."@en .

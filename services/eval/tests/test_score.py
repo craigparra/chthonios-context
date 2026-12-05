@@ -117,7 +117,7 @@ def test_margins():
 
 
 def test_default_method_parameters():
-    assert M.bases == {"corpus-verbatim": 0.9, "corpus-inferred": 0.6, "heuristic-basis": 0.5, "model": 0.4, "web": 0.6, "human": 0.95}
+    assert M.bases == {"corpus-verbatim": 0.9, "corpus-inferred": 0.6, "heuristic-basis": 0.5, "model": 0.4, "web": 0.6, "authenticated": 0.75, "human": 0.95}
     assert (M.max_depth, M.accept_score, M.accept_margin, M.escalate_score, M.escalate_dependents) == (5, 0.85, 0.2, 0.5, 3)
 
 
@@ -156,3 +156,15 @@ def test_deep_chain_carries_sources_through():
             [Link("e1", T, "supports"), Link("e2", "e1", "supports"), Link("w", "e2", "supports")])
     assert r.score == pytest.approx(1 - 0.4 * 0.6 * 0.4)
     assert r.support_sources == 3 and r.depth == 3
+
+
+def test_authenticated_base():
+    m = Method.default()
+    assert m.bases["authenticated"] == 0.75
+    assert m.version == "1.3.0"
+
+
+def test_authenticated_is_veracity():
+    r = run([ev("e1", "authenticated", source_key="jira:PROJ-1")], [Link("e1", T, "supports")])
+    assert r.veracity == pytest.approx(0.75)
+    assert r.fidelity == 0

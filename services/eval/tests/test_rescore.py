@@ -179,7 +179,7 @@ def test_method_published():
     fake = FakeChthonios([])
     Rescorer(fake, Method.default()).publish_method()
     m = fake.get(EV_API, "eval", "Method", "default")
-    assert m["spec"]["eval"]["version"] == "1.2.0" and '"max_depth": 5' in m["spec"]["eval"]["parameters"]
+    assert m["spec"]["eval"]["version"] == "1.3.0" and '"max_depth": 5' in m["spec"]["eval"]["parameters"]
 
 
 # Types entailed through rdfs:subClassOf, and subclass types counted as dependents

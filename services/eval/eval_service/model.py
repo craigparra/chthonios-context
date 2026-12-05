@@ -8,7 +8,7 @@ from dataclasses import asdict, dataclass, field
 from typing import Literal
 
 FIDELITY_BASES = frozenset({"corpus-verbatim", "corpus-inferred", "heuristic-basis", "human"})
-VERACITY_BASES = frozenset({"model", "web", "human"})
+VERACITY_BASES = frozenset({"authenticated", "model", "web", "human"})
 
 
 @dataclass(frozen=True)
@@ -49,9 +49,9 @@ class Method:
 
     @staticmethod
     def default() -> "Method":
-        return Method(name="default", version="1.2.0",
+        return Method(name="default", version="1.3.0",
                       bases={"corpus-verbatim": 0.9, "corpus-inferred": 0.6, "heuristic-basis": 0.5,
-                             "model": 0.4, "web": 0.6, "human": 0.95},
+                             "model": 0.4, "web": 0.6, "authenticated": 0.75, "human": 0.95},
                       max_depth=5, accept_score=0.85, accept_margin=0.2, escalate_score=0.5, escalate_dependents=3)
 
     def parameters_json(self) -> str:
