@@ -22,6 +22,12 @@ subset.yaml:
     members: false                    # also keep the namespace's instances of kept classes (enumeration members)
     no-members: []                    # classes whose instances aren't kept even so (schema:Boolean's True and False)
     exclude-if: []                    # predicates that disqualify a member or ancestor (schema:supersededBy, schema:isPartOf)
+    shapes: []                        # OSLC resource-shape files (relative to the folder): each kept property of the
+                                      # namespace gets schema:domainIncludes the classes whose shapes list it, and
+                                      # schema:rangeIncludes their oslc:range (or xsd: oslc:valueType). keep: all keeps
+                                      # every subject in the namespace
+    domains: {}                       # local name -> [local names or <IRIs>]: schema:domainIncludes given by hand
+    require-domain: false             # fail, listing them, when a kept property has no rdfs:domain or domainIncludes
     require: []                       # predicates every kept subject that had them must keep at least one of after
                                       # pruning (schema:domainIncludes: a property left with no domain applies everywhere)
 
@@ -53,18 +59,57 @@ def iri(curie: str) -> str:
     return f"<{PREFIXES[p]}{l}>" if p in PREFIXES else curie
 
 
+OSLC = "http://open-services.net/ns/core#"
+XSD = "http://www.w3.org/2001/XMLSchema#"
+# Ranges that say nothing about the value's class: no schema:rangeIncludes for them.
+OPEN_RANGES = {f"<{OSLC}Any>", f"<{OSLC}Resource>", f"<{OSLC}LocalResource>", "<http://www.w3.org/2000/01/rdf-schema#Resource>"}
+
+
+def read_nt(path: Path) -> list[tuple]:
+    nt = subprocess.run(["riot", "--output=nt", str(path)], check=True, capture_output=True, text=True).stdout
+    return [LINE.match(l.strip()).groups() for l in nt.splitlines() if l.strip() and not l.startswith("#")]
+
+
+def shape_triples(shapes_nt: list[tuple], ns: str, keep: "set | None" = None) -> list[tuple]:
+    """schema:domainIncludes and schema:rangeIncludes for the namespace's own properties, from OSLC resource shapes.
+
+    A shape (oslc:describes C; oslc:property P) gives each P's oslc:propertyDefinition the domain C, and its oslc:range
+    values the ranges, except the open ones (oslc:Any, oslc:Resource, ...). With no usable range, an xsd: oslc:valueType
+    is the range. Properties of other vocabularies (dcterms:title) are left alone, as are properties not kept.
+    """
+    by_s = defaultdict(list)
+    for s, p, o in shapes_nt:
+        by_s[s].append((p, o))
+    val = lambda s, p: [o for p_, o in by_s.get(s, []) if p_ == f"<{OSLC}{p}>"]
+    out = []
+    for shape in list(by_s):
+        for cls in val(shape, "describes"):
+            for node in val(shape, "property"):
+                for prop in val(node, "propertyDefinition"):
+                    if not prop.startswith(f"<{ns}") or (keep is not None and prop not in keep):
+                        continue
+                    out.append((prop, "<http://schema.org/domainIncludes>", cls))
+                    ranges = [r for r in val(node, "range") if r not in OPEN_RANGES]
+                    if not ranges:
+                        ranges = [t for t in val(node, "valueType") if t.startswith(f"<{XSD}")]
+                    out += [(prop, "<http://schema.org/rangeIncludes>", r) for r in ranges]
+    return list(dict.fromkeys(out))
+
+
 def main(folder: Path) -> None:
     conf = yaml.safe_load((folder / "subset.yaml").read_text())
     ns = conf["namespace"]
     src = folder / conf["source"]
-    nt = subprocess.run(["riot", "--output=nt", str(src)], check=True, capture_output=True, text=True).stdout
-    triples = [LINE.match(l.strip()).groups() for l in nt.splitlines() if l.strip() and not l.startswith("#")]
+    triples = read_nt(src)
 
     by_subject = defaultdict(list)
     for t in triples:
         by_subject[t[0]].append(t)
 
-    keep = {f"<{ns}{n}>" for n in conf.get("keep", [])}
+    if conf.get("keep") == "all":
+        keep = {x for x in by_subject if x.startswith(f"<{ns}") and x not in (f"<{ns}>", f"<{ns.rstrip('#/')}>")}
+    else:
+        keep = {f"<{ns}{n}>" for n in conf.get("keep", [])}
     keep |= {f"<{i}>" for i in conf.get("keep-iris", [])}
     if conf.get("ontology"):
         header = [h for h in (f"<{ns}>", f"<{ns.rstrip('#/')}>") if h in by_subject]
@@ -133,11 +178,30 @@ def main(folder: Path) -> None:
     stranded = sorted(x for x in keep for r in require
                       if any(p == r for _, p, _ in by_subject.get(x, [])) and r not in kept_preds[x])
 
+    derived = shape_triples([t for sh in conf.get("shapes", []) for t in read_nt(folder / sh)], ns, keep)
+    for local, domains in (conf.get("domains") or {}).items():
+        for d in domains:
+            derived.append((f"<{ns}{local}>", iri("schema:domainIncludes"), d if d.startswith("<") else f"<{ns}{d}>"))
+    derived = [t for t in dict.fromkeys(derived) if t not in set(out)]
+    out += derived
+
+    if conf.get("require-domain"):
+        prop_types = {iri(c) for c in ("rdf:Property", "owl:ObjectProperty", "owl:DatatypeProperty",
+                                       "owl:AnnotationProperty", "owl:FunctionalProperty")}
+        has_domain = {s_ for s_, p_, _ in out if p_ in (iri("rdfs:domain"), iri("schema:domainIncludes"))}
+        no_domain = sorted(x for x in keep if x not in has_domain
+                           and any(p == iri("rdf:type") and o in prop_types for _, p, o in by_subject.get(x, [])))
+        if no_domain:
+            sys.exit("no domain: " + ", ".join(x.replace(f"<{ns}", "").rstrip(">") for x in no_domain))
+
     target = folder / "index.ttl"
     with target.open("w") as f:
         f.write(f"# Generated by tools/subset.py from {conf['source']} and subset.yaml; don't edit by hand.\n")
         f.write(f"# {len(keep)} subjects kept ({len(added)} added as ancestors), {len(out)} of {len(triples)} triples, "
                 f"{pruned} pruned references.\n")
+        if derived:
+            f.write(f"# {len(derived)} triples derived from {', '.join(conf.get('shapes', [])) or 'subset.yaml'}"
+                    f" (schema:domainIncludes, schema:rangeIncludes).\n")
         # The source's own prefix declarations, so its other vocabularies' terms (vs:term_status) stay CURIEs.
         for m in re.finditer(r"(?im)^\s*(?:@prefix|prefix)\s+([A-Za-z][\w-]*)?:\s*<([^>]+)>", src.read_text()):
             f.write(f"@prefix {m.group(1) or ''}: <{m.group(2)}> .\n")
