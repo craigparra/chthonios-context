@@ -1,0 +1,14 @@
+# OSLC cm: the whole vocabulary, with domains and ranges from the OASIS resource shapes
+# (schema:domainIncludes, schema:rangeIncludes), since the vocabulary declares none.
+# Run: .venv/bin/python -I tools/subset.py oslc-cm
+source: source/change-mgt-vocab.ttl
+namespace: http://open-services.net/ns/cm#
+ontology: true
+keep: all
+members: true
+shapes: [source/change-mgt-shapes.ttl]
+require-domain: true
+# Archaic terms (vs:term_status "archaic"): the old CM-to-QM links, superseded by QM's own links, and status,
+# superseded by the state properties.
+drop: [affectsTestResult, blocksTestExecutionRecord, relatedTestCase, relatedTestExecutionRecord, relatedTestPlan,
+       relatedTestScript, status, testedByTestCase]

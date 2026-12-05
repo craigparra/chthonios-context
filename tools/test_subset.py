@@ -54,6 +54,7 @@ class ShapesTest(unittest.TestCase):
         out = run()
         self.assertFalse(any(l.startswith(f"<{V}q> {RNG} <http://open-services.net/ns/core#Any>") for l in out))
         self.assertTrue(has(out, f"<{V}q>", RNG, "<http://www.w3.org/2001/XMLSchema#string>"))
+        self.assertFalse(any(l.startswith(f"<{V}s> {RNG}") for l in out))
 
     def test_foreign_properties_ignored(self):
         self.assertFalse(any(l.startswith("<http://purl.org/dc/terms/title>") for l in run()))
@@ -67,6 +68,10 @@ class ShapesTest(unittest.TestCase):
     def test_hand_domain(self):
         out = run(**{"require-domain": True, "domains": {"r": ["A"]}})
         self.assertTrue(has(out, f"<{V}r>", DOM, f"<{V}A>"))
+
+    def test_drop(self):
+        out = run(**{"require-domain": True, "drop": ["r"]})
+        self.assertFalse(any(l.startswith(f"<{V}r> ") for l in out))
 
     def test_keep_all(self):
         out = run()

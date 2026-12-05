@@ -1,0 +1,16 @@
+# OSLC config: the whole vocabulary, with domains and ranges from the OASIS resource shapes
+# (schema:domainIncludes, schema:rangeIncludes), since the vocabulary declares none.
+# Run: .venv/bin/python -I tools/subset.py oslc-config
+source: source/config-vocab.ttl
+namespace: http://open-services.net/ns/config#
+ontology: true
+keep: all
+members: true
+shapes: [source/config-shapes.ttl]
+require-domain: true
+# Archaic terms (vs:term_status "archaic"), and configurationSettings, which is service discovery like the parts of
+# OSLC Core that aren't loaded.
+drop: [derivedFrom, mutable, configurationSettings]
+# The shapes give oslc:release (Core) rather than oslc_config:release; its comment and the spec put it on configurations.
+domains:
+  release: [Configuration]

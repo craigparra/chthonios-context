@@ -1,0 +1,38 @@
+# OSLC Core, the subset the context base needs: discussions and comments, short identifiers and titles, link impact
+# types, and inverseLabel (used by the RM and QM link properties). Service discovery, dialogs, OAuth, previews and
+# resource shapes themselves aren't loaded. Domains and ranges come from the OASIS resource shapes: Core's own,
+# and the RM, QM, CM and Config shapes, which list Core properties (shortTitle, discussedBy) on their classes.
+# Run: .venv/bin/python -I tools/subset.py oslc
+source: source/core-vocab.ttl
+namespace: http://open-services.net/ns/core#
+ontology: true
+keep:
+  - Discussion
+  - Comment
+  - discussedBy
+  - discussionAbout
+  - partOfDiscussion
+  - inReplyTo
+  - comment
+  - shortId
+  - shortTitle
+  - modifiedBy
+  - ImpactType
+  - impactType
+  - ImpactFollowsLink
+  - ImpactOppositeLink
+  - SymmetricImpact
+  - NoImpact
+  - inverseLabel
+shapes:
+  - source/core-shapes.ttl
+  - ../oslc-rm/source/requirements-management-shapes.ttl
+  - ../oslc-qm/source/quality-management-shapes.ttl
+  - ../oslc-cm/source/change-mgt-shapes.ttl
+  - ../oslc-config/source/config-shapes.ttl
+require-domain: true
+# Not in any shape: impactType and inverseLabel describe link properties; partOfDiscussion is a Comment's.
+domains:
+  impactType: ['<http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>']
+  inverseLabel: ['<http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>']
+  partOfDiscussion: [Comment]

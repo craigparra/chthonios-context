@@ -26,6 +26,7 @@ subset.yaml:
                                       # namespace gets schema:domainIncludes the classes whose shapes list it, and
                                       # schema:rangeIncludes their oslc:range (or xsd: oslc:valueType). keep: all keeps
                                       # every subject in the namespace
+    drop: []                          # local names never kept, even by keep: all (archaic terms)
     domains: {}                       # local name -> [local names or <IRIs>]: schema:domainIncludes given by hand
     require-domain: false             # fail, listing them, when a kept property has no rdfs:domain or domainIncludes
     require: []                       # predicates every kept subject that had them must keep at least one of after
@@ -62,7 +63,7 @@ def iri(curie: str) -> str:
 OSLC = "http://open-services.net/ns/core#"
 XSD = "http://www.w3.org/2001/XMLSchema#"
 # Ranges that say nothing about the value's class: no schema:rangeIncludes for them.
-OPEN_RANGES = {f"<{OSLC}Any>", f"<{OSLC}Resource>", f"<{OSLC}LocalResource>", "<http://www.w3.org/2000/01/rdf-schema#Resource>"}
+OPEN_RANGES = {f"<{OSLC}Any>", f"<{OSLC}AnyResource>", f"<{OSLC}Resource>", f"<{OSLC}LocalResource>", "<http://www.w3.org/2000/01/rdf-schema#Resource>"}
 
 
 def read_nt(path: Path) -> list[tuple]:
@@ -110,6 +111,7 @@ def main(folder: Path) -> None:
         keep = {x for x in by_subject if x.startswith(f"<{ns}") and x not in (f"<{ns}>", f"<{ns.rstrip('#/')}>")}
     else:
         keep = {f"<{ns}{n}>" for n in conf.get("keep", [])}
+    keep -= {f"<{ns}{n}>" for n in conf.get("drop", [])}
     keep |= {f"<{i}>" for i in conf.get("keep-iris", [])}
     if conf.get("ontology"):
         header = [h for h in (f"<{ns}>", f"<{ns.rstrip('#/')}>") if h in by_subject]
