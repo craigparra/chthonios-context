@@ -1,0 +1,439 @@
+PREFIX bcp14:       <https://github.com/alt-code-ai/semantic-web/ont/bcp14#>
+PREFIX bibo:        <http://purl.org/ontology/bibo/>
+PREFIX dcterms:     <http://purl.org/dc/terms/>
+PREFIX foaf:        <http://xmlns.com/foaf/0.1/>
+PREFIX oslc-cm:     <http://open-services.net/ns/cm#>
+PREFIX oslc-config: <http://open-services.net/ns/config#>
+PREFIX oslc-qm:     <http://open-services.net/ns/qm#>
+PREFIX oslc-rm:     <http://open-services.net/ns/rm#>
+PREFIX owl:         <http://www.w3.org/2002/07/owl#>
+PREFIX prov:        <http://www.w3.org/ns/prov#>
+PREFIX rdf:         <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:        <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema:      <http://schema.org/>
+PREFIX sdlc:        <https://chthonios.org/ns/sdlc#>
+PREFIX skos:        <http://www.w3.org/2004/02/skos/core#>
+PREFIX vann:        <http://purl.org/vocab/vann/>
+PREFIX xsd:         <http://www.w3.org/2001/XMLSchema#>
+
+<https://chthonios.org/ns/sdlc>
+    a owl:Ontology ;
+    dcterms:title "Software delivery traceability vocabulary" ;
+    dcterms:description "The formal structure of agile delivery artefacts (user stories, acceptance criteria, reusable clauses and their boolean combinations, step patterns and step definitions), the decisions, constraints and qualities around them, the targets and increments that realise them, and the findings (drift, ambiguity, conflict, gaps) and coverage of a trace from requirements to test results. Builds on OSLC Requirements, Quality, Change and Configuration Management, PROV and SKOS." ;
+    vann:preferredNamespacePrefix "sdlc" ;
+    vann:preferredNamespaceUri "https://chthonios.org/ns/sdlc#" ;
+    owl:versionInfo "1.0.0" .
+
+# Requirements
+
+sdlc:BusinessRequirement a owl:Class ;
+    rdfs:subClassOf oslc-rm:Requirement ;
+    rdfs:label "business requirement" ;
+    rdfs:comment "A numbered business requirement. Its number is its dcterms:identifier (BR-12)." .
+
+sdlc:UserStory a owl:Class ;
+    rdfs:subClassOf oslc-rm:Requirement ;
+    rdfs:label "user story" ;
+    rdfs:comment "As a persona, I want an expression, so that a business value. It elaborates (oslc-rm:elaborates) the business requirements it serves." .
+
+sdlc:asA a owl:ObjectProperty ;
+    rdfs:label "as a" ;
+    rdfs:comment "The persona the story is told from." ;
+    rdfs:domain sdlc:UserStory ; rdfs:range sdlc:Persona .
+
+sdlc:iWant a owl:ObjectProperty ;
+    rdfs:label "I want" ;
+    rdfs:comment "What the persona wants: a clause, or a boolean combination of clauses." ;
+    rdfs:domain sdlc:UserStory ; rdfs:range sdlc:Expression .
+
+sdlc:soThat a owl:ObjectProperty ;
+    rdfs:label "so that" ;
+    rdfs:comment "The business value the story delivers." ;
+    rdfs:domain sdlc:UserStory ; rdfs:range sdlc:BusinessValue .
+
+sdlc:BusinessValue a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:label "business value" ;
+    rdfs:comment "A reusable statement of value (customers don't abandon their basket). Immutable: a change is a new value that replaces it (dcterms:isReplacedBy)." .
+
+sdlc:Persona a owl:Class ;
+    rdfs:subClassOf foaf:Agent ;
+    rdfs:label "persona" ;
+    rdfs:comment "An archetype a story is told from, or that a pipeline acts as (with prov:actedOnBehalfOf the person it acts for). Immutable: a change is a replacement." .
+
+sdlc:AcceptanceCriterion a owl:Class ;
+    rdfs:subClassOf oslc-rm:Requirement ;
+    rdfs:label "acceptance criterion" ;
+    rdfs:comment "Given an expression, when an expression, then an expression. It elaborates (oslc-rm:elaborates) its user story." .
+
+sdlc:given a owl:ObjectProperty ;
+    rdfs:label "given" ;
+    rdfs:comment "The preconditions: a clause, or a boolean combination of clauses." ;
+    rdfs:domain sdlc:AcceptanceCriterion ; rdfs:range sdlc:Expression .
+
+sdlc:when a owl:ObjectProperty ;
+    rdfs:label "when" ;
+    rdfs:comment "The triggering events: a clause, or a boolean combination of clauses." ;
+    rdfs:domain sdlc:AcceptanceCriterion ; rdfs:range sdlc:Expression .
+
+sdlc:then a owl:ObjectProperty ;
+    rdfs:label "then" ;
+    rdfs:comment "The expected outcomes: a clause, or a boolean combination of clauses." ;
+    rdfs:domain sdlc:AcceptanceCriterion ; rdfs:range sdlc:Expression .
+
+sdlc:QualityRequirement a owl:Class ;
+    rdfs:subClassOf oslc-rm:Requirement ;
+    rdfs:label "quality requirement" ;
+    rdfs:comment "A non-functional requirement, classified by the quality characteristic it concerns." .
+
+sdlc:quality a owl:ObjectProperty ;
+    rdfs:label "quality" ;
+    rdfs:comment "The ISO/IEC 25010 quality characteristic the requirement concerns." ;
+    rdfs:domain sdlc:QualityRequirement ; rdfs:range sdlc:QualityCharacteristic .
+
+sdlc:Constraint a owl:Class ;
+    rdfs:subClassOf oslc-rm:Requirement ;
+    rdfs:label "constraint" ;
+    rdfs:comment "A technical requirement imposed on the solution: a language, a runtime, a platform, a cloud. It constrains (oslc-rm:constrains) the requirements, targets or increments it applies to." .
+
+sdlc:constraintType a owl:ObjectProperty ;
+    rdfs:label "constraint type" ;
+    rdfs:comment "What kind of constraint it is." ;
+    rdfs:domain sdlc:Constraint ; rdfs:range sdlc:ConstraintCategory .
+
+sdlc:strength a owl:ObjectProperty ;
+    rdfs:label "strength" ;
+    rdfs:comment "The BCP 14 keyword the requirement is stated with: MUST, SHOULD, MAY and their negations." ;
+    rdfs:domain oslc-rm:Requirement ; rdfs:range bcp14:Keyword .
+
+# Expressions
+
+sdlc:Expression a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:label "expression" ;
+    rdfs:comment "What a story's want, or a criterion's given, when or then, points to: a clause or a boolean combination. Immutable: a change is a new expression that replaces it (dcterms:isReplacedBy)." .
+
+sdlc:Clause a owl:Class ;
+    rdfs:subClassOf sdlc:Expression ;
+    rdfs:label "clause" ;
+    rdfs:comment "One atomic statement (I clicked login), its wording the rdfs:label. Written once and reused by every story and criterion that needs it." .
+
+sdlc:AllOf a owl:Class ;
+    rdfs:subClassOf sdlc:Expression ;
+    rdfs:label "all of" ;
+    rdfs:comment "A conjunction: every operand holds. Gherkin's And and But. Named from its operands, so the same combination is one shared resource." .
+
+sdlc:AnyOf a owl:Class ;
+    rdfs:subClassOf sdlc:Expression ;
+    rdfs:label "any of" ;
+    rdfs:comment "A disjunction: at least one operand holds. An extension of Gherkin." .
+
+sdlc:Not a owl:Class ;
+    rdfs:subClassOf sdlc:Expression ;
+    rdfs:label "not" ;
+    rdfs:comment "A negation of one expression. An extension of Gherkin." .
+
+sdlc:operand a owl:ObjectProperty ;
+    rdfs:label "operand" ;
+    rdfs:comment "One member of a combination. One Statement per member, so that the members can be queried." ;
+    schema:domainIncludes sdlc:AllOf, sdlc:AnyOf ; rdfs:range sdlc:Expression .
+
+sdlc:operands a rdf:Property ;
+    rdfs:label "operands" ;
+    rdfs:comment "The members of a combination in step order, when the order of Gherkin steps matters. Optional, alongside sdlc:operand." ;
+    schema:domainIncludes sdlc:AllOf, sdlc:AnyOf ; rdfs:range rdf:List .
+
+sdlc:negates a owl:ObjectProperty ;
+    rdfs:label "negates" ;
+    rdfs:comment "The expression a negation negates." ;
+    rdfs:domain sdlc:Not ; rdfs:range sdlc:Expression .
+
+sdlc:StepPattern a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:label "step pattern" ;
+    rdfs:comment "A Cucumber expression or regular expression that clauses instantiate and step definitions implement (I clicked {string})." .
+
+sdlc:pattern a owl:DatatypeProperty ;
+    rdfs:label "pattern" ;
+    rdfs:comment "The Cucumber expression or regular expression." ;
+    rdfs:domain sdlc:StepPattern ; rdfs:range xsd:string .
+
+sdlc:instantiates a owl:ObjectProperty ;
+    rdfs:label "instantiates" ;
+    rdfs:comment "The step pattern a concrete clause is an instance of." ;
+    rdfs:domain sdlc:Clause ; rdfs:range sdlc:StepPattern .
+
+sdlc:arguments a rdf:Property ;
+    rdfs:label "arguments" ;
+    rdfs:comment "The clause's argument values for its pattern's parameters, in order, as an RDF list of literals." ;
+    rdfs:domain sdlc:Clause ; rdfs:range rdf:List .
+
+sdlc:StepDefinition a owl:Class ;
+    rdfs:subClassOf oslc-qm:TestScript ;
+    rdfs:label "step definition" ;
+    rdfs:comment "Glue code that implements a step pattern in one language, at one version of its file." .
+
+sdlc:implements a owl:ObjectProperty ;
+    rdfs:label "implements" ;
+    rdfs:comment "The step pattern the step definition implements." ;
+    rdfs:domain sdlc:StepDefinition ; rdfs:range sdlc:StepPattern .
+
+sdlc:language a owl:ObjectProperty ;
+    rdfs:label "language" ;
+    rdfs:comment "The programming language." ;
+    schema:domainIncludes sdlc:StepDefinition, sdlc:Target ; rdfs:range sdlc:ProgrammingLanguage .
+
+sdlc:atRevision a owl:DatatypeProperty ;
+    rdfs:label "at revision" ;
+    rdfs:comment "The source revision (a git commit SHA) a test result or run was made against." ;
+    schema:domainIncludes oslc-qm:TestResult, oslc-qm:TestExecutionRecord ; rdfs:range xsd:string .
+
+# Where artefacts live
+
+sdlc:states a owl:ObjectProperty ;
+    rdfs:label "states" ;
+    rdfs:comment "A version of a source item (a ticket, a page, an email, a transcript) states a version of a requirement, story, criterion, decision or constraint. The same artefact can be stated in several places, and they can disagree." ;
+    schema:domainIncludes foaf:Document, oslc-cm:ChangeRequest, oslc-config:VersionResource ;
+    schema:rangeIncludes oslc-rm:Requirement, sdlc:Decision .
+
+# Decisions, targets and increments
+
+sdlc:Decision a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:label "decision" ;
+    rdfs:comment "An architecture decision record: its context, the options considered, the one chosen, its consequences and its status. Made in an activity (a meeting, a session, a thread) and attributed to agents. A superseded decision is dcterms:isReplacedBy the one that replaced it." .
+
+sdlc:Option a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:label "option" ;
+    rdfs:comment "An alternative considered in a decision." .
+
+sdlc:decisionContext a owl:DatatypeProperty ;
+    rdfs:label "decision context" ;
+    rdfs:comment "The forces and circumstances that call for the decision." ;
+    rdfs:domain sdlc:Decision ; rdfs:range xsd:string .
+
+sdlc:considered a owl:ObjectProperty ;
+    rdfs:label "considered" ;
+    rdfs:comment "An option considered." ;
+    rdfs:domain sdlc:Decision ; rdfs:range sdlc:Option .
+
+sdlc:chose a owl:ObjectProperty ;
+    rdfs:label "chose" ;
+    rdfs:comment "The option chosen." ;
+    rdfs:domain sdlc:Decision ; rdfs:range sdlc:Option .
+
+sdlc:consequence a owl:DatatypeProperty ;
+    rdfs:label "consequence" ;
+    rdfs:comment "A consequence of the decision, good or bad." ;
+    rdfs:domain sdlc:Decision ; rdfs:range xsd:string .
+
+sdlc:decisionStatus a owl:ObjectProperty ;
+    rdfs:label "decision status" ;
+    rdfs:comment "Where the decision stands: proposed, accepted, superseded, deprecated or rejected." ;
+    rdfs:domain sdlc:Decision ; rdfs:range sdlc:DecisionState .
+
+sdlc:Target a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:label "target" ;
+    rdfs:comment "A stack that requirements are realised in (a Python class, a Java CLI, a TypeScript API), described by the constraints that constrain it (oslc-rm:constrains). Its dcterms:source is its repository. The same requirements can be cycled against several targets." .
+
+sdlc:forTarget a owl:ObjectProperty ;
+    rdfs:label "for target" ;
+    rdfs:comment "The target an increment, test run or step definition belongs to. Coverage and findings are per target." ;
+    schema:domainIncludes sdlc:Increment, oslc-qm:TestExecutionRecord, sdlc:StepDefinition ; rdfs:range sdlc:Target .
+
+sdlc:Increment a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:label "increment" ;
+    rdfs:comment "One delivered layer of a solution in a target (a class, then a CLI, an API, a web app, a mobile app). The requirement versions it meets are oslc-rm:satisfiedBy it; its parts are dcterms:hasPart." .
+
+sdlc:extends a owl:ObjectProperty ;
+    rdfs:label "extends" ;
+    rdfs:comment "The previous increment, in the same target, that this one builds on." ;
+    rdfs:domain sdlc:Increment ; rdfs:range sdlc:Increment .
+
+sdlc:baseline a owl:ObjectProperty ;
+    rdfs:label "baseline" ;
+    rdfs:comment "The frozen set of versions the increment was built from." ;
+    rdfs:domain sdlc:Increment ; rdfs:range oslc-config:Baseline .
+
+sdlc:Methodology a owl:Class ;
+    rdfs:subClassOf skos:Concept ;
+    rdfs:label "methodology" ;
+    rdfs:comment "An agile flavour, or an artefact one names, in sdlc:MethodologyScheme." .
+
+# Findings and coverage
+
+sdlc:Finding a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:label "finding" ;
+    rdfs:comment "One detected problem in the trace: drift, ambiguity, conflict or a gap. Its rdfs:comment explains it; evidence supports or refutes it, and it's curated with context:status like any claim. A gap is asserted as a finding, so an accepted gap stays recorded." .
+
+sdlc:findingType a owl:ObjectProperty ;
+    rdfs:label "finding type" ;
+    rdfs:comment "What kind of problem it is." ;
+    rdfs:domain sdlc:Finding ; rdfs:range sdlc:FindingCategory .
+
+sdlc:concerns a owl:ObjectProperty ;
+    rdfs:label "concerns" ;
+    rdfs:comment "A version or resource the finding is about." ;
+    rdfs:domain sdlc:Finding .
+
+sdlc:coverage a owl:ObjectProperty ;
+    rdfs:label "coverage" ;
+    rdfs:comment "How far a requirement version is covered, from specified to verified. Computed, then confirmed by a curator." ;
+    rdfs:domain oslc-rm:Requirement ; rdfs:range sdlc:CoverageLevel .
+
+# Concept classes
+
+sdlc:QualityCharacteristic a owl:Class ; rdfs:subClassOf skos:Concept ;
+    rdfs:label "quality characteristic" ; rdfs:comment "A product quality characteristic, in sdlc:QualityScheme." .
+sdlc:ConstraintCategory a owl:Class ; rdfs:subClassOf skos:Concept ;
+    rdfs:label "constraint type" ; rdfs:comment "A kind of technical constraint, in sdlc:ConstraintScheme." .
+sdlc:ProgrammingLanguage a owl:Class ; rdfs:subClassOf skos:Concept ;
+    rdfs:label "programming language" ; rdfs:comment "A programming language, in sdlc:LanguageScheme." .
+sdlc:Result a owl:Class ; rdfs:subClassOf skos:Concept ;
+    rdfs:label "test result" ; rdfs:comment "A test outcome, in sdlc:ResultScheme. Its skos:notation is the value of oslc-qm:status." .
+sdlc:DecisionState a owl:Class ; rdfs:subClassOf skos:Concept ;
+    rdfs:label "decision status" ; rdfs:comment "Where a decision stands, in sdlc:DecisionStatusScheme." .
+sdlc:FindingCategory a owl:Class ; rdfs:subClassOf skos:Concept ;
+    rdfs:label "finding type" ; rdfs:comment "A kind of finding, in sdlc:FindingScheme." .
+sdlc:CoverageLevel a owl:Class ; rdfs:subClassOf skos:Concept ;
+    rdfs:label "coverage" ; rdfs:comment "A coverage level, in sdlc:CoverageScheme." .
+
+# Concept schemes
+
+sdlc:QualityScheme a skos:ConceptScheme ; dcterms:title "Product quality characteristics (ISO/IEC 25010)" .
+sdlc:functional-suitability a sdlc:QualityCharacteristic ; skos:inScheme sdlc:QualityScheme ; skos:prefLabel "functional suitability"@en ; skos:notation "functional-suitability" ;
+    skos:definition "The functions meet stated and implied needs."@en .
+sdlc:performance-efficiency a sdlc:QualityCharacteristic ; skos:inScheme sdlc:QualityScheme ; skos:prefLabel "performance efficiency"@en ; skos:notation "performance-efficiency" ;
+    skos:definition "Performance relative to the resources used: time, resources, capacity."@en .
+sdlc:compatibility a sdlc:QualityCharacteristic ; skos:inScheme sdlc:QualityScheme ; skos:prefLabel "compatibility"@en ; skos:notation "compatibility" ;
+    skos:definition "Exchanges information with, and coexists with, other systems."@en .
+sdlc:usability a sdlc:QualityCharacteristic ; skos:inScheme sdlc:QualityScheme ; skos:prefLabel "usability"@en ; skos:notation "usability" ;
+    skos:definition "Specified users can use it effectively, efficiently and with satisfaction."@en .
+sdlc:reliability a sdlc:QualityCharacteristic ; skos:inScheme sdlc:QualityScheme ; skos:prefLabel "reliability"@en ; skos:notation "reliability" ;
+    skos:definition "Performs specified functions under specified conditions for a specified time."@en .
+sdlc:security a sdlc:QualityCharacteristic ; skos:inScheme sdlc:QualityScheme ; skos:prefLabel "security"@en ; skos:notation "security" ;
+    skos:definition "Protects information and data so that access matches authorisation."@en .
+sdlc:maintainability a sdlc:QualityCharacteristic ; skos:inScheme sdlc:QualityScheme ; skos:prefLabel "maintainability"@en ; skos:notation "maintainability" ;
+    skos:definition "Can be modified effectively and efficiently."@en .
+sdlc:portability a sdlc:QualityCharacteristic ; skos:inScheme sdlc:QualityScheme ; skos:prefLabel "portability"@en ; skos:notation "portability" ;
+    skos:definition "Can be transferred from one environment to another."@en .
+
+sdlc:ConstraintScheme a skos:ConceptScheme ; dcterms:title "Constraint types" .
+sdlc:language-constraint a sdlc:ConstraintCategory ; skos:inScheme sdlc:ConstraintScheme ; skos:prefLabel "language"@en ; skos:notation "language" ;
+    skos:definition "The programming language the solution must be written in."@en .
+sdlc:runtime-constraint a sdlc:ConstraintCategory ; skos:inScheme sdlc:ConstraintScheme ; skos:prefLabel "runtime"@en ; skos:notation "runtime" ;
+    skos:definition "The runtime or framework it must run on."@en .
+sdlc:platform-constraint a sdlc:ConstraintCategory ; skos:inScheme sdlc:ConstraintScheme ; skos:prefLabel "platform"@en ; skos:notation "platform" ;
+    skos:definition "The platform it must be delivered on: CLI, web, mobile, desktop."@en .
+sdlc:hosting-constraint a sdlc:ConstraintCategory ; skos:inScheme sdlc:ConstraintScheme ; skos:prefLabel "hosting"@en ; skos:notation "hosting" ;
+    skos:definition "Where it must be hosted: a cloud, a region, on premises."@en .
+sdlc:data-store-constraint a sdlc:ConstraintCategory ; skos:inScheme sdlc:ConstraintScheme ; skos:prefLabel "data store"@en ; skos:notation "data-store" ;
+    skos:definition "The data store it must use."@en .
+sdlc:interface-constraint a sdlc:ConstraintCategory ; skos:inScheme sdlc:ConstraintScheme ; skos:prefLabel "interface"@en ; skos:notation "interface" ;
+    skos:definition "An interface, protocol or format it must provide or use."@en .
+sdlc:regulatory-constraint a sdlc:ConstraintCategory ; skos:inScheme sdlc:ConstraintScheme ; skos:prefLabel "regulatory"@en ; skos:notation "regulatory" ;
+    skos:definition "A law, regulation or standard it must comply with."@en .
+
+sdlc:LanguageScheme a skos:ConceptScheme ; dcterms:title "Programming languages" .
+sdlc:java a sdlc:ProgrammingLanguage ; skos:inScheme sdlc:LanguageScheme ; skos:prefLabel "Java"@en ; skos:notation "java" ; skos:definition "The Java language."@en .
+sdlc:python a sdlc:ProgrammingLanguage ; skos:inScheme sdlc:LanguageScheme ; skos:prefLabel "Python"@en ; skos:notation "python" ; skos:definition "The Python language."@en .
+sdlc:typescript a sdlc:ProgrammingLanguage ; skos:inScheme sdlc:LanguageScheme ; skos:prefLabel "TypeScript"@en ; skos:notation "typescript" ; skos:definition "The TypeScript language."@en .
+sdlc:javascript a sdlc:ProgrammingLanguage ; skos:inScheme sdlc:LanguageScheme ; skos:prefLabel "JavaScript"@en ; skos:notation "javascript" ; skos:definition "The JavaScript language."@en .
+sdlc:ruby a sdlc:ProgrammingLanguage ; skos:inScheme sdlc:LanguageScheme ; skos:prefLabel "Ruby"@en ; skos:notation "ruby" ; skos:definition "The Ruby language."@en .
+sdlc:go a sdlc:ProgrammingLanguage ; skos:inScheme sdlc:LanguageScheme ; skos:prefLabel "Go"@en ; skos:notation "go" ; skos:definition "The Go language."@en .
+sdlc:csharp a sdlc:ProgrammingLanguage ; skos:inScheme sdlc:LanguageScheme ; skos:prefLabel "C#"@en ; skos:notation "csharp" ; skos:definition "The C# language."@en .
+sdlc:kotlin a sdlc:ProgrammingLanguage ; skos:inScheme sdlc:LanguageScheme ; skos:prefLabel "Kotlin"@en ; skos:notation "kotlin" ; skos:definition "The Kotlin language."@en .
+sdlc:swift a sdlc:ProgrammingLanguage ; skos:inScheme sdlc:LanguageScheme ; skos:prefLabel "Swift"@en ; skos:notation "swift" ; skos:definition "The Swift language."@en .
+
+sdlc:ResultScheme a skos:ConceptScheme ; dcterms:title "Test results" .
+sdlc:passed a sdlc:Result ; skos:inScheme sdlc:ResultScheme ; skos:prefLabel "passed"@en ; skos:notation "passed" ; skos:definition "The test ran and passed."@en .
+sdlc:failed a sdlc:Result ; skos:inScheme sdlc:ResultScheme ; skos:prefLabel "failed"@en ; skos:notation "failed" ; skos:definition "The test ran and an assertion failed."@en .
+sdlc:skipped a sdlc:Result ; skos:inScheme sdlc:ResultScheme ; skos:prefLabel "skipped"@en ; skos:notation "skipped" ; skos:definition "The test didn't run: skipped, pending or undefined."@en .
+sdlc:error a sdlc:Result ; skos:inScheme sdlc:ResultScheme ; skos:prefLabel "error"@en ; skos:notation "error" ; skos:definition "The test couldn't complete: an exception outside its assertions."@en .
+
+sdlc:DecisionStatusScheme a skos:ConceptScheme ; dcterms:title "Decision statuses" .
+sdlc:proposed a sdlc:DecisionState ; skos:inScheme sdlc:DecisionStatusScheme ; skos:prefLabel "proposed"@en ; skos:notation "proposed" ; skos:definition "Put forward and not yet decided."@en .
+sdlc:accepted a sdlc:DecisionState ; skos:inScheme sdlc:DecisionStatusScheme ; skos:prefLabel "accepted"@en ; skos:notation "accepted" ; skos:definition "Decided, and in force."@en .
+sdlc:superseded a sdlc:DecisionState ; skos:inScheme sdlc:DecisionStatusScheme ; skos:prefLabel "superseded"@en ; skos:notation "superseded" ; skos:definition "Replaced by a later decision (dcterms:isReplacedBy)."@en .
+sdlc:deprecated a sdlc:DecisionState ; skos:inScheme sdlc:DecisionStatusScheme ; skos:prefLabel "deprecated"@en ; skos:notation "deprecated" ; skos:definition "No longer in force, and not replaced."@en .
+sdlc:rejected a sdlc:DecisionState ; skos:inScheme sdlc:DecisionStatusScheme ; skos:prefLabel "rejected"@en ; skos:notation "rejected" ; skos:definition "Considered and not adopted."@en .
+
+sdlc:FindingScheme a skos:ConceptScheme ; dcterms:title "Finding types" .
+sdlc:drift a sdlc:FindingCategory ; skos:inScheme sdlc:FindingScheme ; skos:prefLabel "drift"@en ; skos:notation "drift" ;
+    skos:definition "One end of a trace changed and the other didn't follow."@en .
+sdlc:ambiguity a sdlc:FindingCategory ; skos:inScheme sdlc:FindingScheme ; skos:prefLabel "ambiguity"@en ; skos:notation "ambiguity" ;
+    skos:definition "An artefact can be read more than one way, or is missing a part it needs."@en .
+sdlc:conflict a sdlc:FindingCategory ; skos:inScheme sdlc:FindingScheme ; skos:prefLabel "conflict"@en ; skos:notation "conflict" ;
+    skos:definition "Two artefacts can't both hold."@en .
+sdlc:gap a sdlc:FindingCategory ; skos:inScheme sdlc:FindingScheme ; skos:prefLabel "gap"@en ; skos:notation "gap" ;
+    skos:definition "A link in the trace is missing."@en .
+sdlc:unelaborated-requirement a sdlc:FindingCategory ; skos:inScheme sdlc:FindingScheme ; skos:broader sdlc:gap ; skos:prefLabel "unelaborated requirement"@en ; skos:notation "unelaborated-requirement" ;
+    skos:definition "A business requirement no user story elaborates."@en .
+sdlc:no-acceptance-criteria a sdlc:FindingCategory ; skos:inScheme sdlc:FindingScheme ; skos:broader sdlc:gap ; skos:prefLabel "no acceptance criteria"@en ; skos:notation "no-acceptance-criteria" ;
+    skos:definition "A user story with no acceptance criteria."@en .
+sdlc:undefined-step a sdlc:FindingCategory ; skos:inScheme sdlc:FindingScheme ; skos:broader sdlc:gap ; skos:prefLabel "undefined step"@en ; skos:notation "undefined-step" ;
+    skos:definition "A clause with no step definition in one of the target's languages."@en .
+sdlc:unvalidated-criterion a sdlc:FindingCategory ; skos:inScheme sdlc:FindingScheme ; skos:broader sdlc:gap ; skos:prefLabel "unvalidated criterion"@en ; skos:notation "unvalidated-criterion" ;
+    skos:definition "An acceptance criterion no test case validates."@en .
+sdlc:unexecuted-test a sdlc:FindingCategory ; skos:inScheme sdlc:FindingScheme ; skos:broader sdlc:gap ; skos:prefLabel "unexecuted test"@en ; skos:notation "unexecuted-test" ;
+    skos:definition "A test case with no result at the latest revision."@en .
+sdlc:failing-test a sdlc:FindingCategory ; skos:inScheme sdlc:FindingScheme ; skos:broader sdlc:gap ; skos:prefLabel "failing test"@en ; skos:notation "failing-test" ;
+    skos:definition "A test case whose latest result isn't passed."@en .
+sdlc:orphan-test a sdlc:FindingCategory ; skos:inScheme sdlc:FindingScheme ; skos:broader sdlc:gap ; skos:prefLabel "orphan test"@en ; skos:notation "orphan-test" ;
+    skos:definition "A test case or script that validates no requirement."@en .
+sdlc:stale-trace a sdlc:FindingCategory ; skos:inScheme sdlc:FindingScheme ; skos:broader sdlc:drift ; skos:prefLabel "stale trace"@en ; skos:notation "stale-trace" ;
+    skos:definition "A trace link to a version that isn't the latest, or to an expression that has been replaced."@en .
+sdlc:contradicting-outcome a sdlc:FindingCategory ; skos:inScheme sdlc:FindingScheme ; skos:broader sdlc:conflict ; skos:prefLabel "contradicting outcome"@en ; skos:notation "contradicting-outcome" ;
+    skos:definition "Two criteria with the same given and when, and contradictory thens."@en .
+sdlc:superseded-decision-in-use a sdlc:FindingCategory ; skos:inScheme sdlc:FindingScheme ; skos:broader sdlc:drift ; skos:prefLabel "superseded decision in use"@en ; skos:notation "superseded-decision-in-use" ;
+    skos:definition "An artefact still follows a decision that has been superseded."@en .
+sdlc:vague-term a sdlc:FindingCategory ; skos:inScheme sdlc:FindingScheme ; skos:broader sdlc:ambiguity ; skos:prefLabel "vague term"@en ; skos:notation "vague-term" ;
+    skos:definition "A term with no testable meaning (fast, user-friendly), or one that can be read several ways."@en .
+sdlc:missing-strength a sdlc:FindingCategory ; skos:inScheme sdlc:FindingScheme ; skos:broader sdlc:ambiguity ; skos:prefLabel "missing strength"@en ; skos:notation "missing-strength" ;
+    skos:definition "A requirement with no BCP 14 strength."@en .
+sdlc:missing-value a sdlc:FindingCategory ; skos:inScheme sdlc:FindingScheme ; skos:broader sdlc:ambiguity ; skos:prefLabel "missing value"@en ; skos:notation "missing-value" ;
+    skos:definition "A user story with no business value."@en .
+sdlc:missing-persona a sdlc:FindingCategory ; skos:inScheme sdlc:FindingScheme ; skos:broader sdlc:ambiguity ; skos:prefLabel "missing persona"@en ; skos:notation "missing-persona" ;
+    skos:definition "A user story with no persona."@en .
+sdlc:inconsistent-statement a sdlc:FindingCategory ; skos:inScheme sdlc:FindingScheme ; skos:broader sdlc:conflict ; skos:prefLabel "inconsistent statement"@en ; skos:notation "inconsistent-statement" ;
+    skos:definition "The same artefact is stated differently in two places."@en .
+
+sdlc:CoverageScheme a skos:ConceptScheme ; dcterms:title "Coverage levels" .
+sdlc:specified a sdlc:CoverageLevel ; skos:inScheme sdlc:CoverageScheme ; skos:prefLabel "specified"@en ; skos:notation "specified" ;
+    skos:definition "The requirement is recorded."@en .
+sdlc:elaborated a sdlc:CoverageLevel ; skos:inScheme sdlc:CoverageScheme ; skos:prefLabel "elaborated"@en ; skos:notation "elaborated" ;
+    skos:definition "User stories elaborate it."@en .
+sdlc:criteria-defined a sdlc:CoverageLevel ; skos:inScheme sdlc:CoverageScheme ; skos:prefLabel "criteria defined"@en ; skos:notation "criteria-defined" ;
+    skos:definition "Every story has acceptance criteria."@en .
+sdlc:implemented a sdlc:CoverageLevel ; skos:inScheme sdlc:CoverageScheme ; skos:prefLabel "implemented"@en ; skos:notation "implemented" ;
+    skos:definition "Every clause has a step definition in each of the target's languages."@en .
+sdlc:verified a sdlc:CoverageLevel ; skos:inScheme sdlc:CoverageScheme ; skos:prefLabel "verified"@en ; skos:notation "verified" ;
+    skos:definition "Every test case passes at the latest revision."@en .
+
+sdlc:MethodologyScheme a skos:ConceptScheme ; dcterms:title "Agile methodologies and the artefacts they name" .
+sdlc:scrum a sdlc:Methodology ; skos:inScheme sdlc:MethodologyScheme ; skos:prefLabel "Scrum"@en ; skos:notation "scrum" ;
+    skos:definition "Iterative delivery in fixed-length sprints, from a product backlog, producing an increment each sprint."@en .
+sdlc:kanban a sdlc:Methodology ; skos:inScheme sdlc:MethodologyScheme ; skos:prefLabel "Kanban"@en ; skos:notation "kanban" ;
+    skos:definition "Continuous flow of work items, with limits on work in progress."@en .
+sdlc:xp a sdlc:Methodology ; skos:inScheme sdlc:MethodologyScheme ; skos:prefLabel "Extreme Programming"@en ; skos:notation "xp" ;
+    skos:definition "Short releases, user stories, pair programming and test-first development."@en .
+sdlc:bdd a sdlc:Methodology ; skos:inScheme sdlc:MethodologyScheme ; skos:prefLabel "Behaviour-driven development"@en ; skos:notation "bdd" ;
+    skos:definition "Behaviour specified as Given/When/Then scenarios that run as tests."@en .
+sdlc:tdd a sdlc:Methodology ; skos:inScheme sdlc:MethodologyScheme ; skos:prefLabel "Test-driven development"@en ; skos:notation "tdd" ;
+    skos:definition "Each change starts with a failing test."@en .
+sdlc:scrum-increment a sdlc:Methodology ; skos:inScheme sdlc:MethodologyScheme ; skos:broader sdlc:scrum ; skos:prefLabel "increment (Scrum)"@en ; skos:notation "scrum-increment" ;
+    skos:definition "A usable step towards the product goal, produced in a sprint."@en ; skos:related sdlc:Increment .
+sdlc:product-backlog-item a sdlc:Methodology ; skos:inScheme sdlc:MethodologyScheme ; skos:broader sdlc:scrum ; skos:prefLabel "product backlog item"@en ; skos:notation "product-backlog-item" ;
+    skos:definition "An item of work on the product backlog."@en ; skos:related sdlc:UserStory .
+sdlc:user-story-xp a sdlc:Methodology ; skos:inScheme sdlc:MethodologyScheme ; skos:broader sdlc:xp ; skos:prefLabel "user story (XP)"@en ; skos:notation "user-story-xp" ;
+    skos:definition "A short description of a feature from a user's point of view."@en ; skos:related sdlc:UserStory .
+sdlc:scenario a sdlc:Methodology ; skos:inScheme sdlc:MethodologyScheme ; skos:broader sdlc:bdd ; skos:prefLabel "scenario (BDD)"@en ; skos:notation "scenario" ;
+    skos:definition "A Given/When/Then example of behaviour."@en ; skos:related sdlc:AcceptanceCriterion, oslc-qm:TestCase .
+sdlc:step-definition-bdd a sdlc:Methodology ; skos:inScheme sdlc:MethodologyScheme ; skos:broader sdlc:bdd ; skos:prefLabel "step definition (BDD)"@en ; skos:notation "step-definition-bdd" ;
+    skos:definition "Glue code that binds a step's text to code."@en ; skos:related sdlc:StepDefinition .
+sdlc:work-item a sdlc:Methodology ; skos:inScheme sdlc:MethodologyScheme ; skos:broader sdlc:kanban ; skos:prefLabel "work item (Kanban)"@en ; skos:notation "work-item" ;
+    skos:definition "A card on the board."@en ; skos:related oslc-cm:ChangeRequest .
