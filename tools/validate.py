@@ -3,7 +3,7 @@
 #   .venv/bin/python -I tools/validate.py .
 # Edit the file lists below when a vocabulary is added.
 
-import sys, yaml, copy, glob, os
+import sys, yaml, copy, glob, os, re
 from jsonschema import Draft202012Validator
 from referencing import Registry, Resource
 
@@ -197,3 +197,17 @@ FOAF, RM = "foaf.chthonios.org/v1", "oslc-rm.chthonios.org/v1"
 req = {"namespace": "context", "apiVersion": RM, "kind": "Requirement", "name": "br-1"}
 check("negative: an OSLC RM link on a foaf Person (domain from the RM shapes)", mk(FOAF, "Person", "p", "context", {"oslc-rm": {"validatedBy": req}}), False)
 check("an OSLC RM link on a Requirement", mk(RM, "Requirement", "br-2", "context", {"oslc-rm": {"validatedBy": req}}))
+BIBO, EVAL = "bibo.chthonios.org/v1", "eval.chthonios.org/v1"
+genre = {"namespace": "eval", "apiVersion": EVAL, "kind": "CorpusGenre", "name": "email-thread"}
+check("an eval genre on a bibo Email (bibo:Document is a corpus member)", mk(BIBO, "Email", "e1", "context", {"eval": {"genre": genre}}))
+check("sdlc states on a bibo Webpage", mk(BIBO, "Webpage", "w1", "context", {"sdlc": {"states": {"namespace": "context", "apiVersion": "sdlc.chthonios.org/v1", "kind": "UserStory", "name": "us-1"}}}))
+
+# The sdlc example pins every trace to versions, and its result has a status.
+exs = docs("sdlc/examples/example.yaml")
+stm = [d["spec"] for d in exs if d["kind"] == "Statement"]
+def has_st(subj, pred):
+    return any(s["subject"].get("name") == subj and isinstance(s["predicate"], dict) and s["predicate"]["name"] == pred for s in stm)
+versions = [d["metadata"]["name"] for d in exs if d["kind"] != "Statement" and re.search(r"-v\d+$", d["metadata"]["name"])]
+unpinned = [v for v in versions if not (has_st(v, "isVersionOf") and has_st(v, "versionId"))]
+print(("PASS" if versions and not unpinned else "UNEXPECTED") + f": sdlc example: {len(versions)} versions, unpinned {unpinned}")
+print(("PASS" if has_st("tr-1", "status") else "UNEXPECTED") + ": sdlc example: tr-1 has an oslc-qm status")

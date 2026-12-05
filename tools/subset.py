@@ -89,8 +89,11 @@ def shape_triples(shapes_nt: list[tuple], ns: str, keep: "set | None" = None) ->
                 for prop in val(node, "propertyDefinition"):
                     if not prop.startswith(f"<{ns}") or (keep is not None and prop not in keep):
                         continue
-                    out.append((prop, "<http://schema.org/domainIncludes>", cls))
-                    ranges = [r for r in val(node, "range") if r not in OPEN_RANGES]
+                    # A class of this namespace that isn't kept (oslc:Compact) would dangle: leave it out.
+                    dangles = lambda c: keep is not None and c.startswith(f"<{ns}") and c not in keep
+                    if not dangles(cls):
+                        out.append((prop, "<http://schema.org/domainIncludes>", cls))
+                    ranges = [r for r in val(node, "range") if r not in OPEN_RANGES and not dangles(r)]
                     if not ranges:
                         ranges = [t for t in val(node, "valueType") if t.startswith(f"<{XSD}")]
                     out += [(prop, "<http://schema.org/rangeIncludes>", r) for r in ranges]

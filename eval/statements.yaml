@@ -3606,6 +3606,24 @@ spec:
 apiVersion: context.chthonios.org/v1
 kind: Statement
 metadata:
+  name: genre-schema-domainIncludes-bibo-Document
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: genre
+  predicate: schema:domainIncludes
+  object:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Document
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
   name: genre-schema-domainIncludes-prov-Entity
   namespace: eval
 spec:

@@ -73,6 +73,11 @@ class ShapesTest(unittest.TestCase):
         out = run(**{"require-domain": True, "drop": ["r"]})
         self.assertFalse(any(l.startswith(f"<{V}r> ") for l in out))
 
+    def test_no_domain_or_range_to_terms_not_kept(self):
+        out = run(drop=["B"])
+        self.assertFalse(any(l.endswith(f"<{V}B> .") and (DOM in l or RNG in l) for l in out))
+        self.assertTrue(has(out, f"<{V}p>", DOM, f"<{V}A>"))
+
     def test_keep_all(self):
         out = run()
         for n in ("A", "B", "p", "q", "r"):

@@ -1,4 +1,5 @@
 # sdlc worked example: a version-pinned trace from a business requirement to a test result, with a finding.
+# Every requirement, story, criterion, step definition and test case is a version (VersionResource, isVersionOf, versionId).
 # Two acceptance criteria share the clause c-i-clicked-login; ac-2-v1's when is a shared AllOf.
 # Apply after the vocabularies. Acceptance query (both criteria):
 #   $BASE/namespaces/sdlc-demo/statements?apiVersion=context.chthonios.org/v1&w=predicate = owl.chthonios.org/v1/sdlc/ObjectProperty/given&w=object = sdlc.chthonios.org/v1/sdlc-demo/Clause/c-i-clicked-login
@@ -383,6 +384,17 @@ spec:
 apiVersion: sdlc.chthonios.org/v1
 kind: UserStory
 metadata:
+  name: us-1
+  namespace: sdlc-demo
+spec:
+  rdfs:
+    label:
+      value: Log in to see my basket
+      language: en
+---
+apiVersion: sdlc.chthonios.org/v1
+kind: UserStory
+metadata:
   name: us-1-v1
   namespace: sdlc-demo
 spec:
@@ -729,12 +741,34 @@ spec:
 apiVersion: sdlc.chthonios.org/v1
 kind: AcceptanceCriterion
 metadata:
+  name: ac-1
+  namespace: sdlc-demo
+spec:
+  rdfs:
+    label:
+      value: Login prompts for a password
+      language: en
+---
+apiVersion: sdlc.chthonios.org/v1
+kind: AcceptanceCriterion
+metadata:
   name: ac-1-v1
   namespace: sdlc-demo
 spec:
   rdfs:
     label:
       value: Login prompts for a password (version 1)
+      language: en
+---
+apiVersion: sdlc.chthonios.org/v1
+kind: AcceptanceCriterion
+metadata:
+  name: ac-2
+  namespace: sdlc-demo
+spec:
+  rdfs:
+    label:
+      value: Logging in shows the basket
       language: en
 ---
 apiVersion: sdlc.chthonios.org/v1
@@ -1255,7 +1289,18 @@ spec:
 apiVersion: sdlc.chthonios.org/v1
 kind: StepDefinition
 metadata:
-  name: sd-clicked-java-a1b2c3
+  name: sd-clicked-java
+  namespace: sdlc-demo
+spec:
+  rdfs:
+    label:
+      value: LoginSteps.java
+      language: en
+---
+apiVersion: sdlc.chthonios.org/v1
+kind: StepDefinition
+metadata:
+  name: sd-clicked-java-v1
   namespace: sdlc-demo
 spec:
   rdfs:
@@ -1266,14 +1311,14 @@ spec:
 apiVersion: context.chthonios.org/v1
 kind: Statement
 metadata:
-  name: sd-clicked-java-a1b2c3-sdlc-implements-sp-i-clicked-string
+  name: sd-clicked-java-v1-sdlc-implements-sp-i-clicked-string
   namespace: sdlc-demo
 spec:
   subject:
     namespace: sdlc-demo
     apiVersion: sdlc.chthonios.org/v1
     kind: StepDefinition
-    name: sd-clicked-java-a1b2c3
+    name: sd-clicked-java-v1
   predicate:
     namespace: sdlc
     apiVersion: owl.chthonios.org/v1
@@ -1293,14 +1338,14 @@ spec:
 apiVersion: context.chthonios.org/v1
 kind: Statement
 metadata:
-  name: sd-clicked-java-a1b2c3-sdlc-implements-sp-i-clicked-string-status
+  name: sd-clicked-java-v1-sdlc-implements-sp-i-clicked-string-status
   namespace: sdlc-demo
 spec:
   subject:
     namespace: sdlc-demo
     apiVersion: context.chthonios.org/v1
     kind: Statement
-    name: sd-clicked-java-a1b2c3-sdlc-implements-sp-i-clicked-string
+    name: sd-clicked-java-v1-sdlc-implements-sp-i-clicked-string
   predicate:
     namespace: context
     apiVersion: owl.chthonios.org/v1
@@ -1320,14 +1365,14 @@ spec:
 apiVersion: context.chthonios.org/v1
 kind: Statement
 metadata:
-  name: sd-clicked-java-a1b2c3-sdlc-language-java
+  name: sd-clicked-java-v1-sdlc-language-java
   namespace: sdlc-demo
 spec:
   subject:
     namespace: sdlc-demo
     apiVersion: sdlc.chthonios.org/v1
     kind: StepDefinition
-    name: sd-clicked-java-a1b2c3
+    name: sd-clicked-java-v1
   predicate:
     namespace: sdlc
     apiVersion: owl.chthonios.org/v1
@@ -1347,14 +1392,14 @@ spec:
 apiVersion: context.chthonios.org/v1
 kind: Statement
 metadata:
-  name: sd-clicked-java-a1b2c3-sdlc-language-java-status
+  name: sd-clicked-java-v1-sdlc-language-java-status
   namespace: sdlc-demo
 spec:
   subject:
     namespace: sdlc-demo
     apiVersion: context.chthonios.org/v1
     kind: Statement
-    name: sd-clicked-java-a1b2c3-sdlc-language-java
+    name: sd-clicked-java-v1-sdlc-language-java
   predicate:
     namespace: context
     apiVersion: owl.chthonios.org/v1
@@ -1374,14 +1419,14 @@ spec:
 apiVersion: context.chthonios.org/v1
 kind: Statement
 metadata:
-  name: sd-clicked-java-a1b2c3-sdlc-forTarget-t-java
+  name: sd-clicked-java-v1-sdlc-forTarget-t-java
   namespace: sdlc-demo
 spec:
   subject:
     namespace: sdlc-demo
     apiVersion: sdlc.chthonios.org/v1
     kind: StepDefinition
-    name: sd-clicked-java-a1b2c3
+    name: sd-clicked-java-v1
   predicate:
     namespace: sdlc
     apiVersion: owl.chthonios.org/v1
@@ -1401,14 +1446,14 @@ spec:
 apiVersion: context.chthonios.org/v1
 kind: Statement
 metadata:
-  name: sd-clicked-java-a1b2c3-sdlc-forTarget-t-java-status
+  name: sd-clicked-java-v1-sdlc-forTarget-t-java-status
   namespace: sdlc-demo
 spec:
   subject:
     namespace: sdlc-demo
     apiVersion: context.chthonios.org/v1
     kind: Statement
-    name: sd-clicked-java-a1b2c3-sdlc-forTarget-t-java
+    name: sd-clicked-java-v1-sdlc-forTarget-t-java
   predicate:
     namespace: context
     apiVersion: owl.chthonios.org/v1
@@ -1436,17 +1481,28 @@ spec:
       value: 'Scenario: login prompts for a password'
       language: en
 ---
+apiVersion: oslc-qm.chthonios.org/v1
+kind: TestCase
+metadata:
+  name: tc-1-v1
+  namespace: sdlc-demo
+spec:
+  rdfs:
+    label:
+      value: 'Scenario: login prompts for a password'
+      language: en
+---
 apiVersion: context.chthonios.org/v1
 kind: Statement
 metadata:
-  name: tc-1-oslc-qm-validatesRequirement-ac-1-v1
+  name: tc-1-v1-oslc-qm-validatesRequirement-ac-1-v1
   namespace: sdlc-demo
 spec:
   subject:
     namespace: sdlc-demo
     apiVersion: oslc-qm.chthonios.org/v1
     kind: TestCase
-    name: tc-1
+    name: tc-1-v1
   predicate:
     namespace: oslc-qm
     apiVersion: rdf.chthonios.org/v1
@@ -1466,14 +1522,14 @@ spec:
 apiVersion: context.chthonios.org/v1
 kind: Statement
 metadata:
-  name: tc-1-oslc-qm-validatesRequirement-ac-1-v1-status
+  name: tc-1-v1-oslc-qm-validatesRequirement-ac-1-v1-status
   namespace: sdlc-demo
 spec:
   subject:
     namespace: sdlc-demo
     apiVersion: context.chthonios.org/v1
     kind: Statement
-    name: tc-1-oslc-qm-validatesRequirement-ac-1-v1
+    name: tc-1-v1-oslc-qm-validatesRequirement-ac-1-v1
   predicate:
     namespace: context
     apiVersion: owl.chthonios.org/v1
@@ -1498,13 +1554,13 @@ metadata:
 spec:
   rdfs:
     label:
-      value: tc-1 at a1b2c3
+      value: tc-1-v1 at a1b2c3
       language: en
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
 metadata:
-  name: tr-1-oslc-qm-reportsOnTestCase-tc-1
+  name: tr-1-oslc-qm-reportsOnTestCase-tc-1-v1
   namespace: sdlc-demo
 spec:
   subject:
@@ -1521,7 +1577,7 @@ spec:
     namespace: sdlc-demo
     apiVersion: oslc-qm.chthonios.org/v1
     kind: TestCase
-    name: tc-1
+    name: tc-1-v1
   context:
     namespace: sdlc-demo
     apiVersion: prov.chthonios.org/v1
@@ -1531,14 +1587,14 @@ spec:
 apiVersion: context.chthonios.org/v1
 kind: Statement
 metadata:
-  name: tr-1-oslc-qm-reportsOnTestCase-tc-1-status
+  name: tr-1-oslc-qm-reportsOnTestCase-tc-1-v1-status
   namespace: sdlc-demo
 spec:
   subject:
     namespace: sdlc-demo
     apiVersion: context.chthonios.org/v1
     kind: Statement
-    name: tr-1-oslc-qm-reportsOnTestCase-tc-1
+    name: tr-1-oslc-qm-reportsOnTestCase-tc-1-v1
   predicate:
     namespace: context
     apiVersion: owl.chthonios.org/v1
@@ -1759,6 +1815,796 @@ spec:
     apiVersion: context.chthonios.org/v1
     kind: Statement
     name: f-1-sdlc-concerns-br-1-v1
+  predicate:
+    namespace: context
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: status
+  object:
+    namespace: context
+    apiVersion: skos.chthonios.org/v1
+    kind: Concept
+    name: candidate
+  context:
+    namespace: sdlc-demo
+    apiVersion: prov.chthonios.org/v1
+    kind: Entity
+    name: g-trace
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: us-1-v1-rdf-type-VersionResource
+  namespace: sdlc-demo
+spec:
+  subject:
+    namespace: sdlc-demo
+    apiVersion: sdlc.chthonios.org/v1
+    kind: UserStory
+    name: us-1-v1
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: oslc-config
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: VersionResource
+  context:
+    namespace: sdlc-demo
+    apiVersion: prov.chthonios.org/v1
+    kind: Entity
+    name: g-trace
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: us-1-v1-rdf-type-VersionResource-status
+  namespace: sdlc-demo
+spec:
+  subject:
+    namespace: sdlc-demo
+    apiVersion: context.chthonios.org/v1
+    kind: Statement
+    name: us-1-v1-rdf-type-VersionResource
+  predicate:
+    namespace: context
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: status
+  object:
+    namespace: context
+    apiVersion: skos.chthonios.org/v1
+    kind: Concept
+    name: candidate
+  context:
+    namespace: sdlc-demo
+    apiVersion: prov.chthonios.org/v1
+    kind: Entity
+    name: g-trace
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: us-1-v1-dcterms-isVersionOf-us-1
+  namespace: sdlc-demo
+spec:
+  subject:
+    namespace: sdlc-demo
+    apiVersion: sdlc.chthonios.org/v1
+    kind: UserStory
+    name: us-1-v1
+  predicate:
+    namespace: dcterms
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: isVersionOf
+  object:
+    namespace: sdlc-demo
+    apiVersion: sdlc.chthonios.org/v1
+    kind: UserStory
+    name: us-1
+  context:
+    namespace: sdlc-demo
+    apiVersion: prov.chthonios.org/v1
+    kind: Entity
+    name: g-trace
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: us-1-v1-dcterms-isVersionOf-us-1-status
+  namespace: sdlc-demo
+spec:
+  subject:
+    namespace: sdlc-demo
+    apiVersion: context.chthonios.org/v1
+    kind: Statement
+    name: us-1-v1-dcterms-isVersionOf-us-1
+  predicate:
+    namespace: context
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: status
+  object:
+    namespace: context
+    apiVersion: skos.chthonios.org/v1
+    kind: Concept
+    name: candidate
+  context:
+    namespace: sdlc-demo
+    apiVersion: prov.chthonios.org/v1
+    kind: Entity
+    name: g-trace
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: us-1-v1-oslc-config-versionId
+  namespace: sdlc-demo
+spec:
+  subject:
+    namespace: sdlc-demo
+    apiVersion: sdlc.chthonios.org/v1
+    kind: UserStory
+    name: us-1-v1
+  predicate:
+    namespace: oslc-config
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: versionId
+  object: '3'
+  context:
+    namespace: sdlc-demo
+    apiVersion: prov.chthonios.org/v1
+    kind: Entity
+    name: g-trace
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: us-1-v1-oslc-config-versionId-status
+  namespace: sdlc-demo
+spec:
+  subject:
+    namespace: sdlc-demo
+    apiVersion: context.chthonios.org/v1
+    kind: Statement
+    name: us-1-v1-oslc-config-versionId
+  predicate:
+    namespace: context
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: status
+  object:
+    namespace: context
+    apiVersion: skos.chthonios.org/v1
+    kind: Concept
+    name: candidate
+  context:
+    namespace: sdlc-demo
+    apiVersion: prov.chthonios.org/v1
+    kind: Entity
+    name: g-trace
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: ac-1-v1-rdf-type-VersionResource
+  namespace: sdlc-demo
+spec:
+  subject:
+    namespace: sdlc-demo
+    apiVersion: sdlc.chthonios.org/v1
+    kind: AcceptanceCriterion
+    name: ac-1-v1
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: oslc-config
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: VersionResource
+  context:
+    namespace: sdlc-demo
+    apiVersion: prov.chthonios.org/v1
+    kind: Entity
+    name: g-trace
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: ac-1-v1-rdf-type-VersionResource-status
+  namespace: sdlc-demo
+spec:
+  subject:
+    namespace: sdlc-demo
+    apiVersion: context.chthonios.org/v1
+    kind: Statement
+    name: ac-1-v1-rdf-type-VersionResource
+  predicate:
+    namespace: context
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: status
+  object:
+    namespace: context
+    apiVersion: skos.chthonios.org/v1
+    kind: Concept
+    name: candidate
+  context:
+    namespace: sdlc-demo
+    apiVersion: prov.chthonios.org/v1
+    kind: Entity
+    name: g-trace
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: ac-1-v1-dcterms-isVersionOf-ac-1
+  namespace: sdlc-demo
+spec:
+  subject:
+    namespace: sdlc-demo
+    apiVersion: sdlc.chthonios.org/v1
+    kind: AcceptanceCriterion
+    name: ac-1-v1
+  predicate:
+    namespace: dcterms
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: isVersionOf
+  object:
+    namespace: sdlc-demo
+    apiVersion: sdlc.chthonios.org/v1
+    kind: AcceptanceCriterion
+    name: ac-1
+  context:
+    namespace: sdlc-demo
+    apiVersion: prov.chthonios.org/v1
+    kind: Entity
+    name: g-trace
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: ac-1-v1-dcterms-isVersionOf-ac-1-status
+  namespace: sdlc-demo
+spec:
+  subject:
+    namespace: sdlc-demo
+    apiVersion: context.chthonios.org/v1
+    kind: Statement
+    name: ac-1-v1-dcterms-isVersionOf-ac-1
+  predicate:
+    namespace: context
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: status
+  object:
+    namespace: context
+    apiVersion: skos.chthonios.org/v1
+    kind: Concept
+    name: candidate
+  context:
+    namespace: sdlc-demo
+    apiVersion: prov.chthonios.org/v1
+    kind: Entity
+    name: g-trace
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: ac-1-v1-oslc-config-versionId
+  namespace: sdlc-demo
+spec:
+  subject:
+    namespace: sdlc-demo
+    apiVersion: sdlc.chthonios.org/v1
+    kind: AcceptanceCriterion
+    name: ac-1-v1
+  predicate:
+    namespace: oslc-config
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: versionId
+  object: '3'
+  context:
+    namespace: sdlc-demo
+    apiVersion: prov.chthonios.org/v1
+    kind: Entity
+    name: g-trace
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: ac-1-v1-oslc-config-versionId-status
+  namespace: sdlc-demo
+spec:
+  subject:
+    namespace: sdlc-demo
+    apiVersion: context.chthonios.org/v1
+    kind: Statement
+    name: ac-1-v1-oslc-config-versionId
+  predicate:
+    namespace: context
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: status
+  object:
+    namespace: context
+    apiVersion: skos.chthonios.org/v1
+    kind: Concept
+    name: candidate
+  context:
+    namespace: sdlc-demo
+    apiVersion: prov.chthonios.org/v1
+    kind: Entity
+    name: g-trace
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: ac-2-v1-rdf-type-VersionResource
+  namespace: sdlc-demo
+spec:
+  subject:
+    namespace: sdlc-demo
+    apiVersion: sdlc.chthonios.org/v1
+    kind: AcceptanceCriterion
+    name: ac-2-v1
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: oslc-config
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: VersionResource
+  context:
+    namespace: sdlc-demo
+    apiVersion: prov.chthonios.org/v1
+    kind: Entity
+    name: g-trace
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: ac-2-v1-rdf-type-VersionResource-status
+  namespace: sdlc-demo
+spec:
+  subject:
+    namespace: sdlc-demo
+    apiVersion: context.chthonios.org/v1
+    kind: Statement
+    name: ac-2-v1-rdf-type-VersionResource
+  predicate:
+    namespace: context
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: status
+  object:
+    namespace: context
+    apiVersion: skos.chthonios.org/v1
+    kind: Concept
+    name: candidate
+  context:
+    namespace: sdlc-demo
+    apiVersion: prov.chthonios.org/v1
+    kind: Entity
+    name: g-trace
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: ac-2-v1-dcterms-isVersionOf-ac-2
+  namespace: sdlc-demo
+spec:
+  subject:
+    namespace: sdlc-demo
+    apiVersion: sdlc.chthonios.org/v1
+    kind: AcceptanceCriterion
+    name: ac-2-v1
+  predicate:
+    namespace: dcterms
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: isVersionOf
+  object:
+    namespace: sdlc-demo
+    apiVersion: sdlc.chthonios.org/v1
+    kind: AcceptanceCriterion
+    name: ac-2
+  context:
+    namespace: sdlc-demo
+    apiVersion: prov.chthonios.org/v1
+    kind: Entity
+    name: g-trace
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: ac-2-v1-dcterms-isVersionOf-ac-2-status
+  namespace: sdlc-demo
+spec:
+  subject:
+    namespace: sdlc-demo
+    apiVersion: context.chthonios.org/v1
+    kind: Statement
+    name: ac-2-v1-dcterms-isVersionOf-ac-2
+  predicate:
+    namespace: context
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: status
+  object:
+    namespace: context
+    apiVersion: skos.chthonios.org/v1
+    kind: Concept
+    name: candidate
+  context:
+    namespace: sdlc-demo
+    apiVersion: prov.chthonios.org/v1
+    kind: Entity
+    name: g-trace
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: ac-2-v1-oslc-config-versionId
+  namespace: sdlc-demo
+spec:
+  subject:
+    namespace: sdlc-demo
+    apiVersion: sdlc.chthonios.org/v1
+    kind: AcceptanceCriterion
+    name: ac-2-v1
+  predicate:
+    namespace: oslc-config
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: versionId
+  object: '3'
+  context:
+    namespace: sdlc-demo
+    apiVersion: prov.chthonios.org/v1
+    kind: Entity
+    name: g-trace
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: ac-2-v1-oslc-config-versionId-status
+  namespace: sdlc-demo
+spec:
+  subject:
+    namespace: sdlc-demo
+    apiVersion: context.chthonios.org/v1
+    kind: Statement
+    name: ac-2-v1-oslc-config-versionId
+  predicate:
+    namespace: context
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: status
+  object:
+    namespace: context
+    apiVersion: skos.chthonios.org/v1
+    kind: Concept
+    name: candidate
+  context:
+    namespace: sdlc-demo
+    apiVersion: prov.chthonios.org/v1
+    kind: Entity
+    name: g-trace
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: sd-clicked-java-v1-rdf-type-VersionResource
+  namespace: sdlc-demo
+spec:
+  subject:
+    namespace: sdlc-demo
+    apiVersion: sdlc.chthonios.org/v1
+    kind: StepDefinition
+    name: sd-clicked-java-v1
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: oslc-config
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: VersionResource
+  context:
+    namespace: sdlc-demo
+    apiVersion: prov.chthonios.org/v1
+    kind: Entity
+    name: g-trace
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: sd-clicked-java-v1-rdf-type-VersionResource-status
+  namespace: sdlc-demo
+spec:
+  subject:
+    namespace: sdlc-demo
+    apiVersion: context.chthonios.org/v1
+    kind: Statement
+    name: sd-clicked-java-v1-rdf-type-VersionResource
+  predicate:
+    namespace: context
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: status
+  object:
+    namespace: context
+    apiVersion: skos.chthonios.org/v1
+    kind: Concept
+    name: candidate
+  context:
+    namespace: sdlc-demo
+    apiVersion: prov.chthonios.org/v1
+    kind: Entity
+    name: g-trace
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: sd-clicked-java-v1-dcterms-isVersionOf-sd-clicked-java
+  namespace: sdlc-demo
+spec:
+  subject:
+    namespace: sdlc-demo
+    apiVersion: sdlc.chthonios.org/v1
+    kind: StepDefinition
+    name: sd-clicked-java-v1
+  predicate:
+    namespace: dcterms
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: isVersionOf
+  object:
+    namespace: sdlc-demo
+    apiVersion: sdlc.chthonios.org/v1
+    kind: StepDefinition
+    name: sd-clicked-java
+  context:
+    namespace: sdlc-demo
+    apiVersion: prov.chthonios.org/v1
+    kind: Entity
+    name: g-trace
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: sd-clicked-java-v1-dcterms-isVersionOf-sd-clicked-java-status
+  namespace: sdlc-demo
+spec:
+  subject:
+    namespace: sdlc-demo
+    apiVersion: context.chthonios.org/v1
+    kind: Statement
+    name: sd-clicked-java-v1-dcterms-isVersionOf-sd-clicked-java
+  predicate:
+    namespace: context
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: status
+  object:
+    namespace: context
+    apiVersion: skos.chthonios.org/v1
+    kind: Concept
+    name: candidate
+  context:
+    namespace: sdlc-demo
+    apiVersion: prov.chthonios.org/v1
+    kind: Entity
+    name: g-trace
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: sd-clicked-java-v1-oslc-config-versionId
+  namespace: sdlc-demo
+spec:
+  subject:
+    namespace: sdlc-demo
+    apiVersion: sdlc.chthonios.org/v1
+    kind: StepDefinition
+    name: sd-clicked-java-v1
+  predicate:
+    namespace: oslc-config
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: versionId
+  object: a1b2c3
+  context:
+    namespace: sdlc-demo
+    apiVersion: prov.chthonios.org/v1
+    kind: Entity
+    name: g-trace
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: sd-clicked-java-v1-oslc-config-versionId-status
+  namespace: sdlc-demo
+spec:
+  subject:
+    namespace: sdlc-demo
+    apiVersion: context.chthonios.org/v1
+    kind: Statement
+    name: sd-clicked-java-v1-oslc-config-versionId
+  predicate:
+    namespace: context
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: status
+  object:
+    namespace: context
+    apiVersion: skos.chthonios.org/v1
+    kind: Concept
+    name: candidate
+  context:
+    namespace: sdlc-demo
+    apiVersion: prov.chthonios.org/v1
+    kind: Entity
+    name: g-trace
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: tc-1-v1-rdf-type-VersionResource
+  namespace: sdlc-demo
+spec:
+  subject:
+    namespace: sdlc-demo
+    apiVersion: oslc-qm.chthonios.org/v1
+    kind: TestCase
+    name: tc-1-v1
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: oslc-config
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: VersionResource
+  context:
+    namespace: sdlc-demo
+    apiVersion: prov.chthonios.org/v1
+    kind: Entity
+    name: g-trace
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: tc-1-v1-rdf-type-VersionResource-status
+  namespace: sdlc-demo
+spec:
+  subject:
+    namespace: sdlc-demo
+    apiVersion: context.chthonios.org/v1
+    kind: Statement
+    name: tc-1-v1-rdf-type-VersionResource
+  predicate:
+    namespace: context
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: status
+  object:
+    namespace: context
+    apiVersion: skos.chthonios.org/v1
+    kind: Concept
+    name: candidate
+  context:
+    namespace: sdlc-demo
+    apiVersion: prov.chthonios.org/v1
+    kind: Entity
+    name: g-trace
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: tc-1-v1-dcterms-isVersionOf-tc-1
+  namespace: sdlc-demo
+spec:
+  subject:
+    namespace: sdlc-demo
+    apiVersion: oslc-qm.chthonios.org/v1
+    kind: TestCase
+    name: tc-1-v1
+  predicate:
+    namespace: dcterms
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: isVersionOf
+  object:
+    namespace: sdlc-demo
+    apiVersion: oslc-qm.chthonios.org/v1
+    kind: TestCase
+    name: tc-1
+  context:
+    namespace: sdlc-demo
+    apiVersion: prov.chthonios.org/v1
+    kind: Entity
+    name: g-trace
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: tc-1-v1-dcterms-isVersionOf-tc-1-status
+  namespace: sdlc-demo
+spec:
+  subject:
+    namespace: sdlc-demo
+    apiVersion: context.chthonios.org/v1
+    kind: Statement
+    name: tc-1-v1-dcterms-isVersionOf-tc-1
+  predicate:
+    namespace: context
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: status
+  object:
+    namespace: context
+    apiVersion: skos.chthonios.org/v1
+    kind: Concept
+    name: candidate
+  context:
+    namespace: sdlc-demo
+    apiVersion: prov.chthonios.org/v1
+    kind: Entity
+    name: g-trace
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: tc-1-v1-oslc-config-versionId
+  namespace: sdlc-demo
+spec:
+  subject:
+    namespace: sdlc-demo
+    apiVersion: oslc-qm.chthonios.org/v1
+    kind: TestCase
+    name: tc-1-v1
+  predicate:
+    namespace: oslc-config
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: versionId
+  object: a1b2c3
+  context:
+    namespace: sdlc-demo
+    apiVersion: prov.chthonios.org/v1
+    kind: Entity
+    name: g-trace
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: tc-1-v1-oslc-config-versionId-status
+  namespace: sdlc-demo
+spec:
+  subject:
+    namespace: sdlc-demo
+    apiVersion: context.chthonios.org/v1
+    kind: Statement
+    name: tc-1-v1-oslc-config-versionId
   predicate:
     namespace: context
     apiVersion: owl.chthonios.org/v1

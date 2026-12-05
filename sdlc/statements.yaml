@@ -3202,6 +3202,24 @@ spec:
 apiVersion: context.chthonios.org/v1
 kind: Statement
 metadata:
+  name: states-schema-domainIncludes-bibo-Document
+  namespace: sdlc
+spec:
+  subject:
+    namespace: sdlc
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: states
+  predicate: schema:domainIncludes
+  object:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Document
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
   name: states-schema-domainIncludes-oslc-cm-ChangeRequest
   namespace: sdlc
 spec:
