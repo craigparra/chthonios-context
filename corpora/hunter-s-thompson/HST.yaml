@@ -1,0 +1,263 @@
+# The view's own resource and Statements. Apply them, and upload the page to
+# /iac/documents/hunter-s-thompson/HST.html, so the view is part of the graph it shows.
+---
+apiVersion: bibo.chthonios.org/v1
+kind: Document
+metadata:
+  name: hst-html
+  namespace: hunter-s-thompson
+spec:
+  dcterms:
+    title: 'Hunter S. Thompson: accepted Statements'
+    created:
+      value: '2026-12-04T13:04:24Z'
+      datatype: xsd:dateTime
+    format: text/html
+  bibo:
+    uri:
+      value: /iac/documents/hunter-s-thompson/HST.html
+      datatype: xsd:anyURI
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: hst-html-a-dcmitype-InteractiveResource
+  namespace: hunter-s-thompson
+spec:
+  subject:
+    namespace: hunter-s-thompson
+    apiVersion: bibo.chthonios.org/v1
+    kind: Document
+    name: hst-html
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: dcmitype
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: InteractiveResource
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: hst-html-dcterms-title
+  namespace: hunter-s-thompson
+spec:
+  subject:
+    namespace: hunter-s-thompson
+    apiVersion: bibo.chthonios.org/v1
+    kind: Document
+    name: hst-html
+  predicate:
+    namespace: dcterms
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: title
+  object:
+    value: 'Hunter S. Thompson: accepted Statements'
+    language: en
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: hst-html-dcterms-created
+  namespace: hunter-s-thompson
+spec:
+  subject:
+    namespace: hunter-s-thompson
+    apiVersion: bibo.chthonios.org/v1
+    kind: Document
+    name: hst-html
+  predicate:
+    namespace: dcterms
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: created
+  object:
+    value: '2026-12-04T13:04:24Z'
+    datatype: xsd:dateTime
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: hst-html-dcterms-format
+  namespace: hunter-s-thompson
+spec:
+  subject:
+    namespace: hunter-s-thompson
+    apiVersion: bibo.chthonios.org/v1
+    kind: Document
+    name: hst-html
+  predicate:
+    namespace: dcterms
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: format
+  object: text/html
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: hst-html-dcterms-extent
+  namespace: hunter-s-thompson
+spec:
+  subject:
+    namespace: hunter-s-thompson
+    apiVersion: bibo.chthonios.org/v1
+    kind: Document
+    name: hst-html
+  predicate:
+    namespace: dcterms
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: extent
+  object: 32 statements, 30 resources
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: hst-html-bibo-uri
+  namespace: hunter-s-thompson
+spec:
+  subject:
+    namespace: hunter-s-thompson
+    apiVersion: bibo.chthonios.org/v1
+    kind: Document
+    name: hst-html
+  predicate:
+    namespace: bibo
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: uri
+  object:
+    value: /iac/documents/hunter-s-thompson/HST.html
+    datatype: xsd:anyURI
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: hst-html-dcterms-description
+  namespace: hunter-s-thompson
+spec:
+  subject:
+    namespace: hunter-s-thompson
+    apiVersion: bibo.chthonios.org/v1
+    kind: Document
+    name: hst-html
+  predicate:
+    namespace: dcterms
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: description
+  object:
+    value: The 16 Statements of the hunter-s-thompson corpus accepted by the eval service (gate auto-accepted, method default 1.2.0), from three Wikimedia summaries, a web pass and one ontologist review, with their status Statements.
+    language: en
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: hst-html-dcterms-source
+  namespace: hunter-s-thompson
+spec:
+  subject:
+    namespace: hunter-s-thompson
+    apiVersion: bibo.chthonios.org/v1
+    kind: Document
+    name: hst-html
+  predicate:
+    namespace: dcterms
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: source
+  object: /private/tmp/claude-501/s/872311780124/scratchpad/hst-accepted.json
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: hst-html-dcterms-subject
+  namespace: hunter-s-thompson
+spec:
+  subject:
+    namespace: hunter-s-thompson
+    apiVersion: bibo.chthonios.org/v1
+    kind: Document
+    name: hst-html
+  predicate:
+    namespace: dcterms
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subject
+  object:
+    namespace: hunter-s-thompson
+    apiVersion: owl.chthonios.org/v1
+    kind: Thing
+    name: thompson
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: hst-html-dcterms-references
+  namespace: hunter-s-thompson
+spec:
+  subject:
+    namespace: hunter-s-thompson
+    apiVersion: bibo.chthonios.org/v1
+    kind: Document
+    name: hst-html
+  predicate:
+    namespace: dcterms
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: references
+  object:
+    namespace: hunter-s-thompson
+    apiVersion: prov.chthonios.org/v1
+    kind: Entity
+    name: g-gonzo
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: hst-html-dcterms-references-2
+  namespace: hunter-s-thompson
+spec:
+  subject:
+    namespace: hunter-s-thompson
+    apiVersion: bibo.chthonios.org/v1
+    kind: Document
+    name: hst-html
+  predicate:
+    namespace: dcterms
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: references
+  object:
+    namespace: hunter-s-thompson
+    apiVersion: prov.chthonios.org/v1
+    kind: Entity
+    name: g-works
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: hst-html-dcterms-references-3
+  namespace: hunter-s-thompson
+spec:
+  subject:
+    namespace: hunter-s-thompson
+    apiVersion: bibo.chthonios.org/v1
+    kind: Document
+    name: hst-html
+  predicate:
+    namespace: dcterms
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: references
+  object:
+    namespace: hunter-s-thompson
+    apiVersion: prov.chthonios.org/v1
+    kind: Entity
+    name: g-identity
