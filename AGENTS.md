@@ -37,8 +37,8 @@ apply default/CustomResourceDefinitions/Statement.yaml default/ResourceIndexPoli
 apply default/Namespace/context.yaml default/Namespace/index.yaml
 # 4. Value schemas: the shared ones first, then each vocabulary's reference schemas (some files are empty)
 apply rdfs/schemas.yaml $^VOCABS/ref-schemas.yaml
-# 5. Kinds, then the index policy of eval's Assessments (score, gate, ...)
-apply $^VOCABS/CustomResourceDefinitions.yaml
+# 5. Kinds, 10 per request (each kind is large: 150 at a time can exceed a server's request size and break the connection), then the index policy of eval's Assessments (score, gate, ...)
+apply --batch 10 $^VOCABS/CustomResourceDefinitions.yaml
 apply default/ResourceIndexPolicy/eval-chthonios-org-v1-Assessment.yaml
 # 6. Typed term resources
 T=(); for ns in $VOCABS; do T+=($ns/instances.yaml $ns/classes.yaml $ns/properties.yaml); done; apply $T
