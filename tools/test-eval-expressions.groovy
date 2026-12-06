@@ -1,6 +1,6 @@
 // Tests the Groovy expressions eval puts on the server, outside the server: the Statement CRD's advice
 // (default/CustomResourceDefinitions/Statement.yaml) and the Assessment index policy
-// (default/ResourceIndexPolicy/eval-chthonios-org-v1-Assessment.yaml). Each expression is evaluated with `body`
+// (deploy/eval/assessment-index-policy.yaml). Each expression is evaluated with `body`
 // bound to a resource, as chthonios binds it. Exits 1 on any failure.
 //   groovy tools/test-eval-expressions.groovy
 
@@ -45,7 +45,7 @@ if (expr?.expression) {
 }
 
 // The Assessment index policy
-def policy = new YamlSlurper().parse(new File('default/ResourceIndexPolicy/eval-chthonios-org-v1-Assessment.yaml'))
+def policy = new YamlSlurper().parse(new File('deploy/eval/assessment-index-policy.yaml'))
 check('the policy indexes eval.chthonios.org/v1 Assessment', policy.metadata.name == 'eval-chthonios-org-v1-Assessment' && policy.spec.apiVersion == EV)
 def cols = policy.spec.items.collectEntries { [(it.name): it] }
 def expected = [assesses: 's0', gate: 's1', score: 'f0', fidelity: 'f1', veracity: 'f2', margin: 'f3',
@@ -65,20 +65,22 @@ check('counts are Longs', val('supportSources') == 3L && val('refuteSources') ==
 def empty = [apiVersion: EV, kind: 'Assessment', metadata: [name: 'x'], spec: [:]]
 check('an empty Assessment indexes nulls', cols.values().every { run(it.expression.expression, empty) == null })
 
-// The Route (eval/routes.yaml): structure only; the routes themselves run in chthonios
-def route = new YamlSlurper().parse(new File('eval/routes.yaml'))
+// The Route (deploy/eval/routes.yaml.tmpl), rendered for the full stack: structure only; the routes run in chthonios.
+// deploy/eval/test_render.py checks the standalone rendering.
+def routeText = ['deploy/eval/render.sh', 'deploy/eval/full.env'].execute().text
+def route = new YamlSlurper().parseText(routeText)
 def defs = route?.spec?.definition*.route
-check('the Route is iac Route eval/evidence-events with two routes', route.kind == 'Route' && route.metadata.namespace == 'eval' && defs?.size() == 2)
+check('the Route is iac Route eval/evidence-events with three routes', route.kind == 'Route' && route.metadata.namespace == 'eval' && defs?.size() == 3)
 check('the topic consumer is leader-elected (master:)', defs[0].from.uri.startsWith('master:') && defs[0].from.uri.contains('PRIVILEGED.TOPIC.SERVICE.IAC.V1.EVENT'))
-def routeText = new File('eval/routes.yaml').text
 check('only supports and refutes are forwarded', routeText.readLines().findAll { it.contains('simple:') }.with { f -> f.any { it.contains('(supports|refutes)') } && !f.any { it.contains('score') || it.contains('status') } })
 check('the topic has exactly one consumer per node (concurrentConsumers=1&maxConcurrentConsumers=1)', defs[0].from.uri.contains('concurrentConsumers=1&maxConcurrentConsumers=1'))
 check('the queue has bounded consumers', (defs[1].from.uri =~ /maxConcurrentConsumers=[1-4]\b/).find())
-check('the queue is not transacted (no redelivery storms; POST /rescore repairs)', !defs[1].from.uri.contains('transacted'))
+check('the queue is not transacted (no redelivery storms; the rescore verb repairs)', !defs[1].from.uri.contains('transacted'))
 def simples = []; routeText.eachMatch(/simple: "([^"\n]*(?:\\"[^"\n]*)*)"/) { m -> simples << m[1] }
 check('each filter has a single condition (no && or ||)', simples && simples.every { !it.contains('&&') && !it.contains('||') })
 check('only writes are forwarded (chthonios also publishes list and get events)', routeText.contains('${header[x-chth-iac-event-verb]} in \'create,update,patch,delete\''))
 check('IAM headers are removed before the queue', routeText.contains('x-chth-iam*'))
+check('the verbs route goes to the service\'s /verbs', defs[2].from.uri == 'direct:eval-statement-verbs' && routeText.contains('/verbs?httpMethod=POST&bridgeEndpoint=true'))
 check('the service URI is a site property with a local default', routeText.contains('{{chthonios.eval.uri:http://localhost:8000}}/events'))
 
 println(failures ? "${failures} failed" : 'all passed')

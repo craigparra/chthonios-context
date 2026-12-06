@@ -1,11 +1,16 @@
-# The asynchronous half of eval (eval/index.md): one consumer in the cluster takes the resource event topic,
-# keeps the events about eval:supports and eval:refutes Statements, and forwards them through a queue
-# to the site's eval service (services/eval). Hand-written and site-specific: a site sets chthonios.eval.uri,
-# or replaces this Route with its own.
+# The eval deployment's Route (eval/index.md, deploy/README.md), a template: render it with deploy/eval/render.sh and
+# an env file (standalone.env or full.env), since a deployed Route is fixed and can't know the architecture it runs in.
+#
+# Two routes carry evidence links: one consumer in the cluster takes the resource event topic, keeps the events about
+# eval:supports and eval:refutes Statements, and forwards them through a queue to the eval service. A third answers
+# the Statement kind's extended verbs, similar and rescore, whose advice sends them to direct:eval-statement-verbs.
 #
 # The filters here are coarse (the event body's wrapper isn't fixed): the kind header, then the body text. The
 # service filters exactly and ignores anything else. Only supports and refutes pass, never the assessments and
 # status Statements the service writes, so its writes don't come back to it.
+#
+# Variables: EVAL_TOPIC_URI (the resource event topic, one consumer), EVAL_QUEUE_URI (the queue between the two, with
+# its consumer options), EVAL_URI (the eval service).
 ---
 apiVersion: iac.chthonios.org/v1
 kind: Route
@@ -22,7 +27,7 @@ spec:
         from:
           # One consumer per node, as chthonios's own topic URI pins it: the JMS component's default runs many,
           # and on a topic each consumer is a separate subscription that gets its own copy of every event.
-          uri: "master:eval-evidence:jms:topic:PRIVILEGED.TOPIC.SERVICE.IAC.V1.EVENT?concurrentConsumers=1&maxConcurrentConsumers=1"
+          uri: "$EVAL_TOPIC_URI"
           steps:
             # Writes only: chthonios also publishes list and get events, and the service's own reads would loop.
             - filter:
@@ -45,13 +50,13 @@ spec:
                                           - removeHeaders:
                                               pattern: "x-chth-iam*"
                                           - to:
-                                              uri: "jms:queue:EVAL.EVIDENCE.V1"
+                                              uri: "$EVAL_QUEUE_URI"
     - route:
         id: eval-evidence-forward
         description: eval - the eval queue to the site's eval service. Not transacted, so a failing service can't
-          start a redelivery storm; a missed event is repaired by the service's POST /rescore.
+          start a redelivery storm; a missed event is repaired by the rescore verb.
         from:
-          uri: "jms:queue:EVAL.EVIDENCE.V1?concurrentConsumers=1&maxConcurrentConsumers=2"
+          uri: "$EVAL_QUEUE_URI"
           steps:
             - removeHeaders:
                 pattern: "JMS*"
@@ -59,4 +64,20 @@ spec:
                 name: Content-Type
                 constant: application/json
             - to:
-                uri: "{{chthonios.eval.uri:http://localhost:8000}}/events?httpMethod=POST"
+                uri: "$EVAL_URI/events?httpMethod=POST"
+    - route:
+        id: eval-statement-verbs
+        description: eval - the Statement kind's similar and rescore verbs, from its advice to the eval service, which
+          dispatches on x-chth-iac-event-verb and replies with JSON. The x-chth-iac-event-* headers go with them.
+        from:
+          uri: "direct:eval-statement-verbs"
+          steps:
+            - removeHeaders:
+                pattern: "x-chth-iam*"
+            - removeHeaders:
+                pattern: "CamelHttp*"
+            - setHeader:
+                name: Content-Type
+                constant: application/json
+            - to:
+                uri: "$EVAL_URI/verbs?httpMethod=POST&bridgeEndpoint=true"

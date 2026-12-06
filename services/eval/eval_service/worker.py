@@ -39,7 +39,7 @@ class Debouncer:
             try:
                 self.handle(t)
             except Exception:
-                log.exception("rescoring %s failed; POST /rescore repairs it", ref_key(t))
+                log.exception("rescoring %s failed; the rescore verb repairs it", ref_key(t))
 
     def flush(self) -> None:
         self._run(self._take(everything=True))

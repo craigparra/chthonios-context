@@ -7,20 +7,26 @@ Scores the evidence for chthonios context Statements and records the result. Age
 ```
 Statement write ─▶ chthonios ─ advice (Statement CRD): an eval link must run from Evidence to Statement|Evidence
                       │
-                 event topic ─▶ Route eval/evidence-events (leader-elected) ─▶ jms:queue:EVAL.EVIDENCE.V1
-                                                                                 │ (one topic consumer per node; not transacted)
-                                                         POST {{chthonios.eval.uri}}/events ─▶ this service
+                 event topic ─▶ Route eval/evidence-events (one consumer) ─▶ the eval queue
+                                                                                 │ (not transacted)
+                                                                 POST $EVAL_URI/events ─▶ this service
+
+POST .../Statement/<name>/similar|rescore ─▶ advice (Statement CRD) ─▶ direct:eval-statement-verbs
+                                                                 POST $EVAL_URI/verbs ─▶ this service ─▶ the reply
 ```
 
-The topic consumer is pinned to one consumer per node (`concurrentConsumers=1&maxConcurrentConsumers=1`): the JMS component's default runs many, and each consumer of a topic is a separate subscription that receives its own copy of every event. Only writes are forwarded (chthonios also publishes events for `list` and `get`, and the service's own reads would loop); the service ignores other verbs too. The queue isn't transacted, so a failing service can't start a redelivery storm; a missed event is repaired by `POST /rescore`.
+The Route is a template, [`deploy/eval/routes.yaml.tmpl`](../../deploy/eval/routes.yaml.tmpl), rendered for each deployment by `deploy/eval/render.sh` with `standalone.env` (the in-process topic and queue of the standalone image) or `full.env` (a leader-elected JMS topic consumer and a JMS queue). See [`deploy/README.md`](../../deploy/README.md).
 
-`/events` replies at once. The target is queued, a burst of events about one target is merged (`EVAL_DEBOUNCE_SECONDS`), and the rescore reads what's stored. So repeated, out-of-order or missed events are harmless; `POST /rescore` repairs anything missed.
+The topic consumer is pinned to one consumer (in `full.env`, `concurrentConsumers=1&maxConcurrentConsumers=1`): the JMS component's default runs many, and each consumer of a topic is a separate subscription that receives its own copy of every event. Only writes are forwarded (chthonios also publishes events for `list` and `get`, and the service's own reads would loop); the service ignores other verbs too. The queue isn't transacted, so a failing service can't start a redelivery storm; a missed event is repaired by the `rescore` verb.
+
+`/events` replies at once. The target is queued, a burst of events about one target is merged (`EVAL_DEBOUNCE_SECONDS`), and the rescore reads what's stored. So repeated, out-of-order or missed events are harmless; the `rescore` verb repairs anything missed.
 
 ## Endpoints
 
 | | |
 |---|---|
 | `POST /events` | A resource event (the Statement, or a wrapper holding it, as JSON). Anything but an `eval:supports`/`eval:refutes` link is ignored. Returns `{"targets": n}` |
+| `POST /verbs` | The Statement kind's extended verbs, from the Route: `x-chth-iac-event-verb` is `similar` or `rescore`, with the Statement in `x-chth-iac-event-namespace` and `x-chth-iac-event-name`. Replies as `GET /similar` or `POST /rescore` do; 400 for another verb or no namespace. Agents call the verbs on chthonios (`POST /namespaces/<ns>/Statement/<name>/similar?apiVersion=context.chthonios.org/v1`), never this service |
 | `POST /rescore?namespace=<ns>` | Rescores every Statement with evidence in the namespace. Returns `{"namespace", "rescored"}` |
 | `GET /similar?namespace=<ns>&statement=<name>` | Existing evidence that may bear on the Statement: `same-claim` (the same triple elsewhere), `same-entity` (through `owl:sameAs` or `skos:exactMatch`), `pattern` (the same predicate and object on an auto-accepted Statement; text bases only, at strength 0.4). Each with its statement, evidence, link kind, basis, comment, source key and suggested strength. Read-only: the agent decides what to link |
 | `GET /health` | `{"status": "ok", "method": "default 1.3.0", "pending": n}` |
@@ -32,7 +38,7 @@ For the target Statement, and for each Statement competing with it (another `rdf
 - `eval.chthonios.org/v1` `Assessment` `<statement>-assessment`: `score`, `fidelity`, `veracity`, `margin`, `supportSources`, `refuteSources`, `depth`, `dependents`, `gate`, `computedBy`, `prov.generatedAtTime`.
 - `<statement>-status`, a `context:status` Statement whose object is the gate (`eval:auto-accepted`, `eval:escalated`, `eval:insufficient`), in the Statement's graph. Only when the current status is missing, `context:candidate` or another eval gate: a status a person set (`draft`, `accepted`, `published`) is never changed.
 
-When the target no longer exists, its Assessment is deleted. Only link events trigger a rescore: after re-applying a corpus (its `-status` Statements reset the gates to `context:candidate`) or deleting an Evidence resource without its links, call `POST /rescore`. At start-up the service publishes its method as `eval/<method>` (`eval:Method`, with its version and parameters as JSON).
+When the target no longer exists, its Assessment is deleted. Only link events trigger a rescore: after re-applying a corpus (its `-status` Statements reset the gates to `context:candidate`) or deleting an Evidence resource without its links, call the `rescore` verb. At start-up the service publishes its method as `eval/<method>` (`eval:Method`, with its version and parameters as JSON).
 
 ## The method (default 1.3.0)
 
@@ -66,5 +72,5 @@ curl -s localhost:8000/health
 
 Everything site-specific is outside the vocabulary:
 
-- **Where events go:** the Spring property `chthonios.eval.uri` (default `http://localhost:8000`) in the Route `eval/evidence-events` ([`eval/routes.yaml`](../../eval/routes.yaml)). In a cluster, `http://chthonios-eval:8000`, with the published port dropped.
+- **Where events and verbs go:** `EVAL_URI` in the Route's env file: `http://eval:8000` beside the standalone image, or the Spring property `chthonios.eval.uri` (default `http://localhost:8000`) in the full stack. The service publishes no port outside the deployment.
 - **How scores are computed:** this image, or another one that honours the same contract (`POST /events`, Assessments and gates written back). A different method publishes itself under its own name and version, and every Assessment says which method made it.
