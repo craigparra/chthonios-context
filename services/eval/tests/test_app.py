@@ -83,3 +83,57 @@ def test_handler_error_does_not_stop_worker():
     deb.add(T)
     deb.flush()
     assert len(calls) == 2
+
+
+class FakeSimilar:
+    def __init__(self, found=None):
+        self.found, self.asked = found or [], []
+
+    def find(self, target):
+        self.asked.append(target)
+        return self.found
+
+
+def make_verbs(similar=None, rescored=7):
+    rec = Recorder()
+    rec.rescore_namespace = lambda ns: (rec.namespaces.append(ns), rescored)[1]
+    deb = Debouncer(60.0, rec.rescore)
+    return rec, TestClient(create_app(rec, deb, similar=similar or FakeSimilar([{"name": "e-1"}])))
+
+
+def verb(v, ns="acme", name="s-1"):
+    h = {"x-chth-iac-event-verb": v, "x-chth-iac-event-name": name}
+    if ns:
+        h["x-chth-iac-event-namespace"] = ns
+    return h
+
+
+def test_verbs_similar_matches_get():
+    rec, client = make_verbs()
+    r = client.post("/verbs", json={}, headers=verb("similar"))
+    g = client.get("/similar", params={"namespace": "acme", "statement": "s-1"})
+    assert r.status_code == 200 and r.json() == g.json() and r.json()["candidates"] == [{"name": "e-1"}]
+
+
+def test_verbs_rescore_matches_post():
+    rec, client = make_verbs()
+    r = client.post("/verbs", json={}, headers=verb("rescore"))
+    assert r.status_code == 200 and r.json() == {"namespace": "acme", "rescored": 7} and rec.namespaces == ["acme"]
+
+
+def test_verbs_unknown_is_400():
+    rec, client = make_verbs()
+    r = client.post("/verbs", json={}, headers=verb("explode"))
+    assert r.status_code == 400 and r.json() == {"error": "unknown verb explode"}
+
+
+def test_verbs_missing_namespace_is_400():
+    rec, client = make_verbs()
+    r = client.post("/verbs", json={}, headers=verb("similar", ns=None))
+    assert r.status_code == 400 and "namespace" in r.json()["error"]
+
+
+def test_verbs_empty_namespace():
+    rec, client = make_verbs(similar=FakeSimilar([]), rescored=0)
+    assert client.post("/verbs", json={}, headers=verb("similar", ns="empty")).json()["candidates"] == []
+    assert client.post("/verbs", json={}, headers=verb("rescore", ns="empty")).json()["rescored"] == 0

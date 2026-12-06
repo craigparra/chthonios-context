@@ -1,4 +1,5 @@
-"""The eval service: POST /events (from the Route eval/evidence-events), POST /rescore, GET /similar, GET /health.
+"""The eval service: POST /events (from the Route eval/evidence-events), POST /verbs (the Statement kind's similar and
+rescore verbs, through the same Route), POST /rescore, GET /similar, GET /health.
 
 Run with: uvicorn eval_service.app:build --factory --host 0.0.0.0 --port 8000
 Environment: CHTHONIOS_BASE (default http://localhost:8080/iac), EVAL_DEBOUNCE_SECONDS (default 2)."""
@@ -10,6 +11,7 @@ import os
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request
+from fastapi.responses import JSONResponse
 
 from .client import Chthonios
 from .events import targets
@@ -51,6 +53,21 @@ def create_app(rescorer, debouncer: Debouncer, on_start=None, similar=None) -> F
     def find_similar(namespace: str, statement: str):
         target = {"namespace": namespace, "apiVersion": CTX_API, "kind": "Statement", "name": statement}
         return {"statement": target, "candidates": similar.find(target) if similar else []}
+
+    @app.post("/verbs")
+    def verbs(request: Request):
+        """The Statement kind's similar and rescore verbs, forwarded by the eval deployment's Route."""
+        h = request.headers
+        v, ns, name = h.get("x-chth-iac-event-verb"), h.get("x-chth-iac-event-namespace"), h.get("x-chth-iac-event-name")
+        if not ns:
+            return JSONResponse({"error": "no x-chth-iac-event-namespace header"}, status_code=400)
+        if v == "similar":
+            if not name:
+                return JSONResponse({"error": "no x-chth-iac-event-name header"}, status_code=400)
+            return find_similar(ns, name)
+        if v == "rescore":
+            return rescore(ns)
+        return JSONResponse({"error": f"unknown verb {v}"}, status_code=400)
 
     @app.get("/health")
     def health():
