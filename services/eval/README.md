@@ -7,7 +7,7 @@ Scores the evidence for chthonios context Statements and records the result. Age
 ```
 Statement write ─▶ chthonios ─ advice (Statement CRD): an eval link must run from Evidence to Statement|Evidence
                       │
-                 event topic ─▶ Route eval/evidence-events (one consumer) ─▶ the eval queue
+                 event topic ─▶ Route eval/evidence-topic (one consumer) ─▶ the eval queue ─▶ Route eval/evidence-forward
                                                                                  │ (not transacted)
                                                                  POST $EVAL_URI/events ─▶ this service
 

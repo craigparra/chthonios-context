@@ -15,8 +15,12 @@ def render(env):
     return subprocess.run([str(HERE / "render.sh"), str(HERE / env)], check=True, capture_output=True, text=True).stdout
 
 
+def resources(text):
+    return [d for d in yaml.safe_load_all(text) if d]
+
+
 def routes(text):
-    return {r["route"]["id"]: r["route"] for r in yaml.safe_load(text)["spec"]["definition"]}
+    return {r["route"]["id"]: r["route"] for d in resources(text) for r in d["spec"]["definition"]}
 
 
 class RenderTest(unittest.TestCase):
@@ -51,6 +55,19 @@ class RenderTest(unittest.TestCase):
             self.assertIn("(supports|refutes)", text)
             self.assertIn('pattern: "x-chth-iam*"', text)
             self.assertIn("${header[x-chth-iac-event-api-version]} == 'context.chthonios.org/v1'", text)
+
+    def test_one_route_per_resource(self):
+        # chthonios's RouteOperator finds, replaces and removes a Route's Camel route by spec.id: a resource holding
+        # several routes, or a spec.id that isn't its route's id, is reloaded on its own create event (stopping the
+        # running consumer) and never removed on delete.
+        for text in self.out.values():
+            rs = resources(text)
+            self.assertEqual(sorted(d["metadata"]["name"] for d in rs), ["evidence-forward", "evidence-topic", "statement-verbs"])
+            for d in rs:
+                self.assertEqual(d["kind"], "Route")
+                self.assertEqual(d["metadata"]["namespace"], "eval")
+                self.assertEqual(len(d["spec"]["definition"]), 1)
+                self.assertEqual(d["spec"]["id"], d["spec"]["definition"][0]["route"]["id"])
 
     def test_verbs_route(self):
         for env, text in self.out.items():

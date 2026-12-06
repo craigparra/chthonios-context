@@ -7,7 +7,7 @@ chthonios and the eval service run together on a private network. chthonios is p
 | `compose.yml` | chthonios (`craigparra/chthonios:${CHTHONIOS_TAG:-unstable}`, profile `standalone`, port `${CHTHONIOS_PORT:-8080}`) and eval (built from `services/eval`, `chthonios/eval:${EVAL_TAG:-dev}`), with no eval port |
 | `compose.dev.yml` | Development only: adds `127.0.0.1:8000` for eval, for debugging |
 | `k8s/` | The same for minikube, as a kustomization. Both Services are ClusterIP |
-| `eval/routes.yaml.tmpl` | The Route `eval/evidence-events`, a template. A deployed Route is fixed and can't know the architecture it runs in, so it's rendered for each deployment |
+| `eval/routes.yaml.tmpl` | The Routes `eval/evidence-topic`, `evidence-forward` and `statement-verbs`, a template. A deployed Route is fixed and can't know the architecture it runs in, so it's rendered for each deployment. One Camel route per Route resource, with `spec.id` its route's id: chthonios finds, replaces and removes a Route's Camel route by `spec.id` |
 | `eval/standalone.env`, `eval/full.env` | The renderings' variables: `EVAL_TOPIC_URI`, `EVAL_QUEUE_URI`, `EVAL_URI`. Standalone uses the image's in-process topic (`disruptor:`) and queue (`seda:`); the full stack a leader-elected JMS topic consumer, a JMS queue and the property `chthonios.eval.uri` |
 | `eval/render.sh` | `render.sh <env-file>`: the rendered Route on stdout (`envsubst` of the three variables only) |
 | `eval/assessment-index-policy.yaml` | The index policy of eval's Assessments (score, gate, ...) |

@@ -1,4 +1,4 @@
-"""Resource events from the Route eval/evidence-events: which targets an event asks to rescore."""
+"""Resource events from the Routes eval/evidence-topic and evidence-forward: which targets an event asks to rescore."""
 
 from __future__ import annotations
 

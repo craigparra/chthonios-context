@@ -1,4 +1,4 @@
-"""The eval service: POST /events (from the Route eval/evidence-events), POST /verbs (the Statement kind's similar and
+"""The eval service: POST /events (from the Routes eval/evidence-topic and evidence-forward), POST /verbs (the Statement kind's similar and
 rescore verbs, through the same Route), POST /rescore, GET /similar, GET /health.
 
 Run with: uvicorn eval_service.app:build --factory --host 0.0.0.0 --port 8000

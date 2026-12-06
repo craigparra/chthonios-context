@@ -68,9 +68,9 @@ check('an empty Assessment indexes nulls', cols.values().every { run(it.expressi
 // The Route (deploy/eval/routes.yaml.tmpl), rendered for the full stack: structure only; the routes run in chthonios.
 // deploy/eval/test_render.py checks the standalone rendering.
 def routeText = ['deploy/eval/render.sh', 'deploy/eval/full.env'].execute().text
-def route = new YamlSlurper().parseText(routeText)
-def defs = route?.spec?.definition*.route
-check('the Route is iac Route eval/evidence-events with three routes', route.kind == 'Route' && route.metadata.namespace == 'eval' && defs?.size() == 3)
+def routeDocs = routeText.split(/(?m)^---\s*$/).findAll { it.trim() && !it.readLines().every { l -> l.trim().startsWith('#') || !l.trim() } }.collect { new YamlSlurper().parseText(it) }
+def defs = routeDocs.collect { it.spec.definition[0].route }
+check('three iac Routes in eval, one Camel route each, spec.id the route id', routeDocs.size() == 3 && routeDocs.every { it.kind == 'Route' && it.metadata.namespace == 'eval' && it.spec.definition.size() == 1 && it.spec.id == it.spec.definition[0].route.id })
 check('the topic consumer is leader-elected (master:)', defs[0].from.uri.startsWith('master:') && defs[0].from.uri.contains('PRIVILEGED.TOPIC.SERVICE.IAC.V1.EVENT'))
 check('only supports and refutes are forwarded', routeText.readLines().findAll { it.contains('simple:') }.with { f -> f.any { it.contains('(supports|refutes)') } && !f.any { it.contains('score') || it.contains('status') } })
 check('the topic has exactly one consumer per node (concurrentConsumers=1&maxConcurrentConsumers=1)', defs[0].from.uri.contains('concurrentConsumers=1&maxConcurrentConsumers=1'))

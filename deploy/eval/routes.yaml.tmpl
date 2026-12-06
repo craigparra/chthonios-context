@@ -1,4 +1,4 @@
-# The eval deployment's Route (eval/index.md, deploy/README.md), a template: render it with deploy/eval/render.sh and
+# The eval deployment's Routes (eval/index.md, deploy/README.md), a template: render it with deploy/eval/render.sh and
 # an env file (standalone.env or full.env), since a deployed Route is fixed and can't know the architecture it runs in.
 #
 # Two routes carry evidence links: one consumer in the cluster takes the resource event topic, keeps the events about
@@ -11,14 +11,18 @@
 #
 # Variables: EVAL_TOPIC_URI (the resource event topic, one consumer), EVAL_QUEUE_URI (the queue between the two, with
 # its consumer options), EVAL_URI (the eval service).
+#
+# One Camel route per Route resource, with spec.id its route's id: chthonios finds, replaces and removes a Route's
+# Camel route by spec.id, so a resource holding several routes is reloaded on its own create event (stopping the
+# running consumer) and never removed on delete.
 ---
 apiVersion: iac.chthonios.org/v1
 kind: Route
 metadata:
   namespace: eval
-  name: evidence-events
+  name: evidence-topic
 spec:
-  id: eval-evidence-events
+  id: eval-evidence-topic
   dsl: yaml
   definition:
     - route:
@@ -51,6 +55,16 @@ spec:
                                               pattern: "x-chth-iam*"
                                           - to:
                                               uri: "$EVAL_QUEUE_URI"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Route
+metadata:
+  namespace: eval
+  name: evidence-forward
+spec:
+  id: eval-evidence-forward
+  dsl: yaml
+  definition:
     - route:
         id: eval-evidence-forward
         description: eval - the eval queue to the site's eval service. Not transacted, so a failing service can't
@@ -65,6 +79,16 @@ spec:
                 constant: application/json
             - to:
                 uri: "$EVAL_URI/events?httpMethod=POST"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Route
+metadata:
+  namespace: eval
+  name: statement-verbs
+spec:
+  id: eval-statement-verbs
+  dsl: yaml
+  definition:
     - route:
         id: eval-statement-verbs
         description: eval - the Statement kind's similar and rescore verbs, from its advice to the eval service, which
