@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Render each namespace's graph view, <ns>/index.html, from the Statements the service holds now, with the
-graph-view skill, and optionally publish it.
+pack's copy of the graph-view renderer (tools/graph_view/), and optionally publish it.
 
     .venv/bin/python -I tools/views.py [--base URL] [--publish] [<ns> ...]
 
@@ -22,7 +22,7 @@ from pathlib import Path
 
 import yaml
 
-RENDER = Path(".claude/skills/graph-view/scripts/render.py")
+RENDER = Path("tools/graph_view/render.py")
 PY = sys.executable
 
 
