@@ -9,7 +9,7 @@ spec:
   apiVersion: 'context.chthonios.org/v1'
   kind: Statement
   aliases: ['statements', 'triple', 'triples', 'quad', 'quads', 'edge', 'edges','relation','relations']
-  verbs: ['create', 'update', 'delete', 'delete-collection', 'get', 'list']
+  verbs: ['create', 'update', 'delete', 'delete-collection', 'get', 'list', 'similar', 'rescore']
   # Synchronous eval check (eval/index.md): an eval:supports or eval:refutes link must run from an eval Evidence
   # to a Statement or another Evidence. Every other Statement passes unchanged. Scoring is asynchronous: the
   # Route eval/evidence-events (eval/routes.yaml) forwards these links to the site's eval service.
@@ -31,6 +31,14 @@ spec:
                   throw new IllegalArgumentException("eval:${p.name} needs a context.chthonios.org/v1 Statement or eval.chthonios.org/v1 Evidence object, with its apiVersion")
               }
               body
+    # Extended verbs, answered by the eval service (eval/index.md): POST .../Statement/<name>/similar returns existing
+    # evidence that may bear on the Statement, and .../rescore rescores its namespace. They need the eval deployment
+    # (deploy/), whose Route consumes direct:eval-statement-verbs. Without it they fail at once with a 500, "No consumers
+    # available on endpoint: direct://eval-statement-verbs"; every other verb works.
+    - advice: before
+      verbs: ['similar', 'rescore']
+      actions:
+        - uri: 'direct:eval-statement-verbs?block=false'
   schema:
     type: 'https://json-schema.org/draft/2020-12/schema'
     schema:

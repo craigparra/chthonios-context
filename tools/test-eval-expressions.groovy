@@ -22,7 +22,8 @@ def target = ref(CTX, 'acme', 'Statement', 'alice-rdf-type-foaf-Person')
 // The Statement CRD's advice
 def crd = new YamlSlurper().parse(new File('default/CustomResourceDefinitions/Statement.yaml'))
 def advice = crd.spec.advice ?: []
-check('Statement CRD has one advice entry, before create and update', advice.size() == 1 && advice[0].advice == 'before' && advice[0].verbs as Set == ['create', 'update'] as Set)
+check('Statement CRD: the first advice entry is before create and update (the link check)', advice.size() >= 1 && advice[0].advice == 'before' && advice[0].verbs as Set == ['create', 'update'] as Set)
+check('Statement CRD: the second advice entry sends similar and rescore to the eval deployment', advice.size() == 2 && advice[1].advice == 'before' && advice[1].verbs as Set == ['similar', 'rescore'] as Set && advice[1].actions[0].uri == 'direct:eval-statement-verbs?block=false')
 def expr = advice ? advice[0].actions[0].expression : null
 check('the advice action is an inline groovy expression', expr?.lang == 'groovy' && expr?.expression)
 if (expr?.expression) {

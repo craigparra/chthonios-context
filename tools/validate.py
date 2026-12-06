@@ -211,3 +211,10 @@ versions = [d["metadata"]["name"] for d in exs if d["kind"] != "Statement" and r
 unpinned = [v for v in versions if not (has_st(v, "isVersionOf") and has_st(v, "versionId"))]
 print(("PASS" if versions and not unpinned else "UNEXPECTED") + f": sdlc example: {len(versions)} versions, unpinned {unpinned}")
 print(("PASS" if has_st("tr-1", "status") else "UNEXPECTED") + ": sdlc example: tr-1 has an oslc-qm status")
+
+# The Statement kind's extended verbs: similar and rescore, advised to the eval deployment's route
+_sk = docs("default/CustomResourceDefinitions/Statement.yaml")[0]["spec"]
+_vok = {"similar", "rescore"} <= set(_sk.get("verbs", [])) and any(
+    {"similar", "rescore"} <= set(a.get("verbs", [])) and any(str(x.get("uri", "")).startswith("direct:eval-statement-verbs") for x in a.get("actions", []))
+    for a in _sk.get("advice", []))
+print(("PASS" if _vok else "UNEXPECTED") + ": Statement kind: similar and rescore verbs advised to direct:eval-statement-verbs")
