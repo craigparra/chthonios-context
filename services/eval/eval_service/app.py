@@ -84,9 +84,6 @@ def build() -> FastAPI:
 
     def on_start():
         debouncer.start()
-        try:
-            rescorer.publish_method()
-        except Exception:
-            log.exception("couldn't publish the method resource; assessments will still reference it")
+        rescorer.ensure_method()  # retried at each rescore until it lands (chthonios may not be ready yet)
 
     return create_app(rescorer, debouncer, on_start, Similar(client))

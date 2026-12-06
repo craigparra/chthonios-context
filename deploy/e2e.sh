@@ -1,7 +1,7 @@
 #!/bin/sh
 # End-to-end check of the eval deployment, on a fresh standalone deployment with the context pack and the eval wiring
 # loaded (deploy/README.md). Applies eval/examples/alice.yaml and checks that:
-#   - both of Alice's competing types are assessed and escalated, through the event Route
+#   - both of Alice's competing types are assessed and escalated, through the event Route, and the method is published
 #   - each evidence link reaches eval exactly once, and eval's own writes don't come back (no flood)
 #   - the Statement verbs similar and rescore answer through chthonios
 #   - without the verbs Route, the verbs fail at once with a clear error (the Routes are re-applied afterwards)
@@ -49,6 +49,9 @@ for _ in range(30):
     if all(f"{t}-assessment" in gates for t in TYPES):
         break
     time.sleep(1)
+s, body, _ = call("GET", f"/namespaces/eval/eval-methods?apiVersion={EV}")
+methods = [i["metadata"]["name"] for i in json.loads(body)["spec"]["items"]] if s == 200 else []
+check("the eval method every Assessment names is published", "default" in methods, f"{s} {methods}")
 for t in TYPES:
     g = gates.get(f"{t}-assessment")
     check(f"{t} is assessed and escalated", isinstance(g, dict) and g.get("name") == "escalated", g)

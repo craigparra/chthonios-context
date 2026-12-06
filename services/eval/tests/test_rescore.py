@@ -250,3 +250,31 @@ def test_subclass_types_are_dependents():
     by = assessments(Rescorer(fake, Method.default()).rescore(sref("t-person")))
     assert by["t-person"]["dependents"] == 3 and by["t-fw"]["dependents"] == 2 and by["t-gfw"]["dependents"] == 1
     assert by["t-person"]["score"] == pytest.approx(0.4)
+
+
+class FlakyApply(FakeChthonios):
+    """A server that refuses applies until it's ready (eval starts before chthonios has the pack loaded)."""
+
+    def __init__(self, docs, fail_times):
+        super().__init__(docs)
+        self.fail_times, self.method_applies = fail_times, 0
+
+    def apply(self, docs):
+        if any(d.get("kind") == "Method" for d in docs):
+            if self.fail_times:
+                self.fail_times -= 1
+                raise RuntimeError("no kind eval.chthonios.org/v1 Method yet")
+            self.method_applies += 1
+        return super().apply(docs)
+
+
+def test_method_published_lazily_and_retried():
+    fake = FlakyApply([stmt("t", ALICE, "likes", "tea"), evidence("e1", "model"), link("e1", "supports", sref("t"))],
+                      fail_times=1)
+    r = Rescorer(fake, Method.default())
+    r.rescore(sref("t"))  # the publish fails: the rescore still runs
+    assert fake.get(EV_API, "eval", "Method", "default") is None
+    r.rescore_namespace(NS)  # retried, and now it lands
+    assert fake.get(EV_API, "eval", "Method", "default")["spec"]["eval"]["version"] == "1.3.0"
+    r.rescore(sref("t"))
+    assert fake.method_applies == 1  # once published, not again

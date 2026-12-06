@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Copied from the graph-view skill (chthonios-context-agents, skills/graph-view/scripts/render.py) at fd4e453. The pack's
+# Copied from the graph-view skill (chthonios-context-agents, skills/graph-view/scripts/render.py) at c129339. The pack's
 # copy only renders the namespace views (tools/views.py); the two may drift.
 """Render a set of chthonios context Statements as one self-contained, navigable HTML page.
 

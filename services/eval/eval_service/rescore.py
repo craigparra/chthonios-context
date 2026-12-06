@@ -4,6 +4,7 @@ Every rescore reads stored state, so events that repeat or arrive out of order a
 
 from __future__ import annotations
 
+import logging
 import time
 from datetime import datetime, timezone
 
@@ -11,6 +12,8 @@ from .model import Evidence, Heuristic, Link, Method
 from .refs import (COMPETES, CTX_API, DISJOINT, EV_API, LINKS, RDF_TYPE, STATUS, gate_ref, is_eval_link, is_ref,
                    literal, of, ref, ref_key)
 from .score import gate, margins, score_node
+
+log = logging.getLogger("eval")
 
 HEURISTICS_TTL, COMPETITION_TTL, CLASSES_TTL = 60.0, 300.0, 300.0
 CLASS_APIS = ("owl.chthonios.org/v1", "rdfs.chthonios.org/v1")
@@ -37,6 +40,7 @@ class Rescorer:
         self._heuristics: tuple[float, dict[str, Heuristic]] | None = None
         self._competition: tuple[float, set[frozenset[str]]] | None = None
         self._parents: tuple[float, dict[str, list]] = (time.monotonic(), {})
+        self._method_published = False
 
     @property
     def method_label(self) -> str:
@@ -107,6 +111,7 @@ class Rescorer:
 
     def rescore(self, target: dict) -> list[dict]:
         """Rescore a Statement, or, for an Evidence, every Statement it bears on (through chains)."""
+        self.ensure_method()
         if target.get("kind") == "Evidence":
             docs, done = [], set()
             for st in self._statements_under(target):
@@ -116,6 +121,7 @@ class Rescorer:
         return self._rescore_statement(target, set())
 
     def rescore_namespace(self, ns: str) -> int:
+        self.ensure_method()
         done: set[str] = set()
         for pred in LINKS.values():
             for link in self.client.statements(ns, predicate=ref_key(pred)):
@@ -130,11 +136,22 @@ class Rescorer:
                         self._rescore_statement(obj, done)
         return len(done)
 
+    def ensure_method(self) -> None:
+        """Publish the method resource every Assessment's computedBy names, once it can be: the service may start
+        before chthonios is up or has the eval kinds, so a failure is logged and retried at the next rescore."""
+        if self._method_published:
+            return
+        try:
+            self.publish_method()
+        except Exception:
+            log.warning("couldn't publish the method resource yet; retrying at the next rescore", exc_info=True)
+
     def publish_method(self) -> None:
         self.client.apply([{
             "apiVersion": EV_API, "kind": "Method", "metadata": {"name": self.method.name, "namespace": "eval"},
             "spec": {"eval": {"version": self.method.version, "parameters": self.method.parameters_json()},
                      "rdfs": {"label": {"value": f"eval method {self.method_label}", "language": "en"}}}}])
+        self._method_published = True
 
     # Internals
 
