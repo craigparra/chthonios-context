@@ -2,7 +2,7 @@
 okf_version: "0.3"
 type: Reference
 title: The oslc-config namespace (OSLC Configuration Management)
-description: OSLC Configuration Management in chthonios. Versions of resources, and the sets of versions that make up a configuration: streams (changing), baselines (frozen), change sets, components and contributions.
+description: "OSLC Configuration Management in chthonios. Versions of resources, and the sets of versions that make up a configuration: streams (changing), baselines (frozen), change sets, components and contributions."
 tags: [oslc, oslc-config, lifecycle, traceability, vocabulary, namespace, chthonios]
 status: draft
 generated:

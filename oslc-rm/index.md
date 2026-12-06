@@ -2,7 +2,7 @@
 okf_version: "0.3"
 type: Reference
 title: The oslc-rm namespace (OSLC Requirements Management)
-description: OSLC Requirements Management in chthonios. Requirements, collections of requirements, and the trace links between them and the rest of the lifecycle: what a requirement elaborates, decomposes, specifies, satisfies or constrains, and what validates, implements, tracks or affects it.
+description: "OSLC Requirements Management in chthonios. Requirements, collections of requirements, and the trace links between them and the rest of the lifecycle: what a requirement elaborates, decomposes, specifies, satisfies or constrains, and what validates, implements, tracks or affects it."
 tags: [oslc, oslc-rm, lifecycle, traceability, vocabulary, namespace, chthonios]
 status: draft
 generated:

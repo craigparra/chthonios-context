@@ -2,7 +2,7 @@
 okf_version: "0.3"
 type: Reference
 title: The oslc-cm namespace (OSLC Change Management)
-description: OSLC Change Management in chthonios. Change requests (tickets, issues, cards): defects, enhancements, tasks, review tasks and change notices, with their state, priority and severity, and their links to requirements, test cases, plan items and change sets.
+description: "OSLC Change Management in chthonios. Change requests (tickets, issues, cards): defects, enhancements, tasks, review tasks and change notices, with their state, priority and severity, and their links to requirements, test cases, plan items and change sets."
 tags: [oslc, oslc-cm, lifecycle, traceability, vocabulary, namespace, chthonios]
 status: draft
 generated:
