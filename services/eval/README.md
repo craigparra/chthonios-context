@@ -58,13 +58,13 @@ When the target no longer exists, its Assessment is deleted. Only link events tr
 cd services/eval
 /opt/homebrew/bin/python3.12 -m venv .venv && .venv/bin/pip install -e '.[test]'
 .venv/bin/pytest -q                                              # the tests
-docker compose -f compose.yml up -d --build                      # on the chthonios network, port 127.0.0.1:8000
-curl -s localhost:8000/health
+cd ../.. && docker compose -f deploy/compose.yml up -d --build  # beside chthonios, with no published port (deploy/README.md)
+docker compose -f deploy/compose.yml exec eval python -c "import urllib.request;print(urllib.request.urlopen('http://localhost:8000/health').read().decode())"
 ```
 
 | Variable | Default | |
 |---|---|---|
-| `CHTHONIOS_BASE` | `http://host.docker.internal:8080/iac` in compose (chthonios run from the IDE); `http://chthonios:8080/iac` in the image | The iac API |
+| `CHTHONIOS_BASE` | `http://localhost:8080/iac`; `http://chthonios:8080/iac` in the deployment | The iac API |
 | `EVAL_DEBOUNCE_SECONDS` | `2` | Quiet time before a target is rescored |
 | `EVAL_LOG_LEVEL` | `INFO` | |
 

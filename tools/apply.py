@@ -10,7 +10,8 @@ the file touches and re-applies anything missing, once. It prints the counts, an
 missing.
 
 Statements are listed at /namespaces/<ns>/statements; other kinds at /namespaces/<ns>/<group>-<kinds>, the
-plural the service uses (owl ObjectProperty -> owl-object-properties). Cluster-scoped kinds (CRDs, Namespaces,
+plural the service uses (owl ObjectProperty -> owl-object-properties); iac kinds (Route) at
+/namespaces/<ns>/<Kind>. Cluster-scoped kinds (CRDs, Namespaces,
 ResourceSchemas) are applied but not counted.
 
 The base URL defaults to http://localhost:8080/iac.
@@ -42,8 +43,16 @@ def post(base: str, docs: list) -> int:
         return e.code
 
 
+def list_path(api: str, kind: str) -> str:
+    if kind == "Statement":
+        return "statements"
+    if api.startswith("iac."):
+        return kind
+    return f"{api.split('.')[0]}-{plural(kind)}"
+
+
 def names_on_server(base: str, ns: str, api: str, kind: str) -> set:
-    path = "statements" if kind == "Statement" else f"{api.split('.')[0]}-{plural(kind)}"
+    path = list_path(api, kind)
     have, offset = set(), 0
     while True:
         u = f"{base}/namespaces/{ns}/{path}?apiVersion={api}&limit=1000&offset={offset}"

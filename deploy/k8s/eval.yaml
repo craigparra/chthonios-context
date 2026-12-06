@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: eval
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: eval } }
+  template:
+    metadata: { labels: { app: eval } }
+    spec:
+      containers:
+        - name: eval
+          image: chthonios/eval:dev
+          imagePullPolicy: Never   # built into minikube: minikube image build -t chthonios/eval:dev services/eval
+          env:
+            - { name: CHTHONIOS_BASE, value: "http://chthonios:8080/iac" }
+            - { name: EVAL_DEBOUNCE_SECONDS, value: "2" }
+          ports: [{ containerPort: 8000 }]
+---
+# Internal only: no NodePort, LoadBalancer or Ingress.
+apiVersion: v1
+kind: Service
+metadata:
+  name: eval
+spec:
+  type: ClusterIP
+  selector: { app: eval }
+  ports: [{ port: 8000, targetPort: 8000 }]

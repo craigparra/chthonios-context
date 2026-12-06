@@ -31,23 +31,19 @@ VOCABS=(rdfs rdf dcam dc dcterms dcmitype xsd owl skos skosxl foaf vann prov tim
 
 # 1. Core: API groups, the iac value schemas, event index and log policies
 apply default/ApiGroup/index.yaml default/ResourceSchema/index.yaml default/ResourceIndexPolicy/Event.yaml default/ResourceLogPolicy/index.yaml
-# 2. The Statement kind (with eval's link check as advice) and its index policies (subject, predicate, object, context)
+# 2. The Statement kind (eval's link check, and its similar and rescore verbs, as advice) and its index policies (subject, predicate, object, context)
 apply default/CustomResourceDefinitions/Statement.yaml default/ResourceIndexPolicy/context-chthonios-org-v1-Statement.yaml default/ResourceIndexPolicy/rdf-chthonios-org-v1-Statement.yaml
 # 3. Namespaces: context, and one per vocabulary (plus schema, for schema: CURIEs)
 apply default/Namespace/context.yaml default/Namespace/index.yaml
 # 4. Value schemas: the shared ones first, then each vocabulary's reference schemas (some files are empty)
 apply rdfs/schemas.yaml $^VOCABS/ref-schemas.yaml
-# 5. Kinds, 10 per request (each kind is large: 150 at a time can exceed a server's request size and break the connection), then the index policy of eval's Assessments (score, gate, ...)
+# 5. Kinds, 10 per request (each kind is large: 150 at a time can exceed a server's request size and break the connection)
 apply --batch 10 $^VOCABS/CustomResourceDefinitions.yaml
-apply default/ResourceIndexPolicy/eval-chthonios-org-v1-Assessment.yaml
 # 6. Typed term resources
 T=(); for ns in $VOCABS; do T+=($ns/instances.yaml $ns/classes.yaml $ns/properties.yaml); done; apply $T
 # 7. The context status vocabulary (needs owl and skos), then Statements (PROV's statements about statements follow its triples)
 apply context/status.yaml eval/gates.yaml
 apply $^VOCABS/statements.yaml
-# 7b. eval: the service (services/eval/README.md), then the Route that sends it evidence events
-docker compose -f services/eval/compose.yml up -d --build
-apply eval/routes.yaml
 # 8. Documents: index.md and index.ttl per namespace (rfc also has rfc-bcp14-example.ttl)
 for ns in context $VOCABS schema; do
   curl -s -o /dev/null -w "$ns index.md %{http_code}\n" -F "document=@$ns/index.md;type=text/markdown" $BASE/documents/$ns
@@ -60,9 +56,20 @@ curl -s -o /dev/null -w "rfc example %{http_code}\n" -F "document=@rfc/rfc-bcp14
 for ns in $VOCABS; do echo "$ns $(grep -c '^kind: Statement' $ns/statements.yaml) $(curl -s "$BASE/namespaces/$ns/Statement?apiVersion=context.chthonios.org/v1&limit=1" | python3 -c 'import json,sys;print(json.load(sys.stdin)["metadata"]["count"])')"; done
 ```
 
+### The eval deployment
+
+The pack loads, validates and serves documents without eval: a server without it has no scoring, and the Statement verbs `similar` and `rescore` fail at once. The eval service runs beside chthonios on a private network and is never published outside it ([`deploy/README.md`](deploy/README.md)). For a new local deployment, start both, load the pack above, then wire eval:
+
+```zsh
+docker compose -f deploy/compose.yml up -d --build          # chthonios (standalone) and eval; CHTHONIOS_PORT, CHTHONIOS_TAG
+deploy/apply-eval.sh $BASE deploy/eval/standalone.env       # the Route (rendered for this deployment) and the Assessment index policy
+```
+
+On the full, broker-backed stack, render with `deploy/eval/full.env` instead. Tests: `.venv/bin/python -I deploy/eval/test_render.py`, `groovy tools/test-eval-expressions.groovy`, and `deploy/e2e.sh` end to end.
+
 Optional:
 - `context/resources/index.yaml` is sample data (two people and a Statement between them). Apply it after step 7 if you want an example in `context`.
-- `eval/examples/alice.yaml`, then `alice-human.yaml`, demonstrate eval in the namespace `eval-demo` (after step 7b): two competing types of Alice are escalated, and the ontologist's answers, as human evidence, settle them.
+- `eval/examples/alice.yaml`, then `alice-human.yaml`, demonstrate eval in the namespace `eval-demo` (with the eval deployment): two competing types of Alice are escalated, and the ontologist's answers, as human evidence, settle them.
 - `default/Aliases`, `Role`, `RoleBinding` and `ResourceLogPolicyBinding` aren't part of the load.
 
 Each step is idempotent: rerun the whole sequence, or any step, after a failure. To validate the YAML without a service: `.venv/bin/python -I tools/validate.py .`

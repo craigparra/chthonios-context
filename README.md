@@ -21,6 +21,8 @@ This README is for maintainers. It isn't uploaded. The reader-facing overview is
 | `default/` | Service-level resources: the `Statement` CRD, namespaces, index policies, roles. |
 | `context/` | The `context` namespace's documents and sample resources. `context/status.yaml` is hand-written: the `context:status` property and the `StatementStatus` scheme (candidate, draft, accepted, published) used to mark a Statement's curation status. |
 | `tools/` | The pipeline. |
+| `services/eval/` | The eval service (Python): scores evidence for Statements. Its own image. |
+| `deploy/` | The eval deployment: chthonios and eval in compose (`compose.yml`, `compose.dev.yml`) and minikube (`k8s/`), the Route template and its renderings (`eval/`), and `apply-eval.sh`. See `deploy/README.md`. |
 | `.http/` | The apply sequence (`http-client.http`, JetBrains HTTP client) and its environments. Include paths are relative to `.http/`. `.bruno/` is generated from it. |
 
 ## Pipeline

@@ -1,0 +1,6 @@
+# Development only: publishes the eval service on 127.0.0.1:8000 for debugging. Not part of the deployment.
+#   docker compose -f deploy/compose.yml -f deploy/compose.dev.yml up -d --build
+services:
+  eval:
+    ports:
+      - "127.0.0.1:8000:8000"
