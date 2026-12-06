@@ -11,8 +11,8 @@ Inputs, in any mix:
   - a YAML or JSON file: multi-document Statements (statements.yaml), or a ResourceList
   - an API URL that lists Statements; every page is fetched (offset/limit, metadata.continue)
 
-Usage (from the chthonios-context repository root):
-  .venv/bin/python -I .claude/skills/graph-view/scripts/render.py INPUT [INPUT ...] --title "..." --out view.html
+Usage (from the repository root):
+  .venv/bin/python -I tools/graph_view/render.py INPUT [INPUT ...] --title "..." --out view.html
       [--namespace NS] [--name VIEW-NAME] [--base http://localhost:8080/iac]
       [--document-path /iac/documents/NS/view.html] [--emit view-statements.yaml]
       [--description "..."] [--created 2026-12-04T12:00:00Z]

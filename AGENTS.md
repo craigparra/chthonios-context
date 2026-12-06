@@ -2,6 +2,16 @@
 
 This repository stages the chthonios **context base**: the reference vocabularies (RDF, RDFS, OWL, Dublin Core, SKOS, FOAF, PROV, OWL-Time, vCard, ORG, DCAT, RFC, BCP 14, BIBO), as chthonios kinds, typed term resources and `context.chthonios.org/v1` `Statement`s, plus the documents that describe each namespace. Applying it to a chthonios service gives the service the vocabularies new knowledge is built on.
 
+It's one of three repositories:
+
+| Repository | Holds |
+|---|---|
+| `chthonios-context` (this one) | The server side: the context pack (vocabularies, kinds, served documents, load sequence) and the eval deployment (`services/eval/`, `deploy/`) |
+| `chthonios-context-agents` | The client side: the skills and the `chthonios` MCP server that use a server with the pack loaded. They reach the vocabularies only through the service |
+| `chthonios-context-bench` | Benchmark corpora with expected results, and (later) the harness that measures the agents on a clean server and workspace |
+
+Corpus work doesn't happen here: an agent turning a corpus into Statements works in the corpus's own workspace, with the toolkit installed.
+
 - [`README.md`](README.md): the maintainers' notes. Layout, the generation pipeline, and the generator rules.
 - [`context/index.md`](context/index.md): the reader-facing overview, served at `/iac/documents/context/index.md`. Read it for the data model: kinds, references, `Statement` vs `rdf:Statement`, and the `apiVersion` collisions.
 
@@ -82,21 +92,9 @@ Each step is idempotent: rerun the whole sequence, or any step, after a failure.
 | `tools/subset.py` | Regenerates `bibo/index.ttl` from `bibo/source/` and `bibo/subset.yaml` |
 | `tools/validate.py` | Validates every generated file against the CRD schemas, offline |
 | `tools/apply.py` | Applies YAML in batches and re-applies what's missing; exits 1 if anything is still missing |
-| `tools/views.py` | Renders, and with `--publish` uploads and applies, each namespace's graph view (`<ns>/index.html`, `<ns>/view.yaml`, gitignored) |
-| `mcp/` | The `chthonios` MCP server (Node, `cd mcp && npm install`): terms, queries, apply, status and documents as tools for an agent. See `mcp/README.md` |
+| `tools/views.py` | Renders, and with `--publish` uploads and applies, each namespace's graph view (`<ns>/index.html`, `<ns>/view.yaml`, gitignored), with the pack's copy of the graph-view renderer (`tools/graph_view/`) |
+| `deploy/` | The eval deployment: compose, minikube, the Route template, `apply-eval.sh` and `e2e.sh`. See `deploy/README.md` |
 | `services/eval/` | The eval service: scores evidence for Statements and writes Assessments and gates (`eval` namespace). See `services/eval/README.md` |
-| `tools/test-eval-expressions.groovy` | Tests the Groovy that eval puts on the server (Statement advice, Assessment index policy, Route) offline |
+| `tools/test-eval-expressions.groovy` | Tests the Groovy that eval puts on the server (Statement advice, Assessment index policy, the rendered Routes) offline |
 | `tools/http-to-bruno.groovy` | Regenerates `.bruno/` from `.http/http-client.http` |
 | `.http/http-client.http` | The incremental apply history, for the JetBrains HTTP client. It records how this server got where it is, including its repair steps. Use the sequence above for a fresh server |
-
-The checked-in `.mcp.json` registers the MCP server for this repo. Its profiles (servers, auth headers) live in `~/.config/chthonios-mcp/config.json`; with none, it uses `http://localhost:8080/iac`.
-
-## Skills
-
-In `.claude/skills/`:
-
-| Skill | Use it when |
-|---|---|
-| `corpus-to-statements` | Turning a document or other text into curated Statements in a namespace of its own: claims with verbatim evidence, entities, vocabulary terms (`scripts/terms.py search/get/props` finds them), named graphs, a `context:status` on each Statement, and review rounds with an ontologist. `scripts/check.py` checks the result |
-| `graph-view` | Making a navigable, self-contained HTML page of any set of Statements (files, a namespace, a query). The page describes itself with Statements, so it can be uploaded and applied as part of the graph. `tools/views.py` uses it for the namespace views |
-| `neo4j-export` | Loading Statements (all, a namespace, a corpus, a query) into Neo4j to query them with Cypher: closures, paths, provenance, patterns across namespaces. A read-only projection, reloaded on demand |
