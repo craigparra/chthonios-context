@@ -7,6 +7,7 @@ import { execFile, spawn } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { promisify } from 'node:util';
 import { fileURLToPath } from 'node:url';
+import { parseAllDocuments } from 'yaml';
 import { createClient } from '../src/client.js';
 
 const enabled = process.env.CHTHONIOS_IT === '1';
@@ -131,7 +132,20 @@ it('uninstall --force --yes', async () => {
     assert.deepEqual(await client.listNamespace(e.name, 10), [], `namespace ${e.name} still lists resources`);
     assert.equal(await client.exists(IAC, 'Namespace', null, e.name), false, `Namespace ${e.name} remains`);
   }
-  const res = await fetch(`${BASE}/namespaces/default/ApiGroup/iac.chthonios.org?apiVersion=${encodeURIComponent(IAC)}`);
-  await res.arrayBuffer();
-  assert.equal(res.status, 200);
+  assert.equal(await client.exists(IAC, 'ApiGroup', null, 'iac.chthonios.org'), true);
+
+  // The API groups the pack's CRDs created went with them, and so did the pack's own -context schemas.
+  const crds = readJson('plan.json').steps.filter((s) => s.type === 'apply').flatMap((s) => s.files)
+    .flatMap((f) => parseAllDocuments(readFileSync(`${BUNDLE}${f}`, 'utf8')).map((d) => d.toJS()))
+    .filter((d) => d?.apiVersion === IAC && d.kind === 'CustomResourceDefinition');
+  const groups = [...new Set(crds.map((d) => d.spec.apiVersion.split('/')[0]))];
+  assert.ok(groups.includes('rdfs.chthonios.org'));
+  const leftGroups = [];
+  for (const g of groups) if (await client.exists(IAC, 'ApiGroup', null, g)) leftGroups.push(g);
+  assert.deepEqual(leftGroups, [], 'ApiGroups left behind');
+  const schemas = readJson('manifest.json').entries.filter((e) => e.kind === 'ResourceSchema' && /-context$/i.test(e.name));
+  assert.ok(schemas.length > 0);
+  const leftSchemas = [];
+  for (const e of schemas) if (await client.exists(IAC, 'ResourceSchema', null, e.name)) leftSchemas.push(e.name);
+  assert.deepEqual(leftSchemas, [], '-context ResourceSchemas left behind');
 }, 15 * MINUTE);
