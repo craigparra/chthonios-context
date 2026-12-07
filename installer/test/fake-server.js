@@ -16,6 +16,7 @@ export async function startFakeServer({ maxDocumentSize = Infinity } = {}) {
   const documents = new Map(); // "ns/filename" -> { contentType, body: Buffer }
   const requests = [];
   const failures = [];
+  const deleteFailures = [];
   const events = []; // { op: 'create' | 'update' | 'delete', apiVersion, kind, namespace, name }
   const state = { resources, documents, requests, events };
 
@@ -138,6 +139,11 @@ export async function startFakeServer({ maxDocumentSize = Infinity } = {}) {
         const found = inNamespace(ns).find((r) => r.apiVersion === apiVersion
           && r.kind.toLowerCase() === seg.toLowerCase() && r.metadata.name.toLowerCase() === name.toLowerCase());
         if (!found) return sendJson(res, 404, {});
+        if (method === 'DELETE' && deleteFailures.length > 0) {
+          const f = deleteFailures[0];
+          if (--f.n === 0) deleteFailures.shift();
+          return sendJson(res, f.status, {});
+        }
         if (method === 'DELETE') remove(found);
         if (method === 'GET' || method === 'DELETE') return sendJson(res, 200, found);
       }
@@ -155,6 +161,8 @@ export async function startFakeServer({ maxDocumentSize = Infinity } = {}) {
     state,
     // The next n applies answer `status`. With land: false their documents are not stored.
     failNext(n, status, { land = true } = {}) { failures.push({ n, status, land }); },
+    // The next n deletes of an existing resource answer `status` and delete nothing.
+    failDeleteNext(n, status) { deleteFailures.push({ n, status }); },
     close: () => new Promise((resolve) => { server.close(resolve); server.closeAllConnections(); }),
   };
 }

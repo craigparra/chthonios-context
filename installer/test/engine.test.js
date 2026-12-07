@@ -68,7 +68,7 @@ test('apply reports what is still missing', async () => {
 test('kinds before instances', async () => {
   const plan = { steps: [kinds, instances()] };
   const result = await runPlan(client, dir, plan, { eval: 'none' });
-  assert.deepEqual(result, { ok: true, missing: [] });
+  assert.deepEqual(result, { ok: true, missing: [], errors: [] });
   assert.ok(fake.state.resources.has([IAC, 'CustomResourceDefinition', 'default', crd.metadata.name.toLowerCase()].join('\u0000')));
   assert.deepEqual(things(), ['a', 'b', 'c']);
 });
@@ -121,11 +121,53 @@ test('routes are deleted and created, never updated', async () => {
   }
 });
 
+test('a route whose delete fails is not applied and is reported missing', async () => {
+  write('assessment.yaml', policy);
+  write('routes-standalone.yaml', route('r1'), route('r2'));
+  const opts = { eval: 'standalone' };
+  await runStep(client, dir, evalStep, opts);
+  fake.failDeleteNext(1, 500); // r1's delete
+  const result = await runStep(client, dir, evalStep, opts);
+  assert.equal(result.ok, false);
+  assert.deepEqual(result.missing, [{ step: 'eval', apiVersion: IAC, kind: 'Route', namespace: 'eval', name: 'r1' }]);
+  assert.deepEqual(result.errors.map((e) => [e.file, e.status]), [['routes-standalone.yaml', 500]]);
+  const ops = (name) => fake.state.events.filter((e) => e.kind === 'Route' && e.name === name).map((e) => e.op);
+  assert.deepEqual(ops('r1'), ['create']); // not deleted, not updated
+  assert.deepEqual(ops('r2'), ['create', 'delete', 'create']);
+});
+
+test('apply errors are reported with their status', async () => {
+  await runStep(client, dir, kinds, { eval: 'none' });
+  fake.failNext(99, 400, { land: false });
+  const result = await runStep(client, dir, instances(), { eval: 'none' });
+  assert.equal(result.ok, false);
+  assert.deepEqual(result.errors, [{ step: 'things', file: 'things.yaml', status: 400, message: 'HTTP 400' }]);
+});
+
+test('a listing failure is reported, not just counted missing', async () => {
+  // the kind has no CRD, so the server refuses both the apply and the listing with 400
+  const result = await runStep(client, dir, instances(), { eval: 'none' });
+  assert.equal(result.ok, false);
+  assert.equal(result.missing.length, 3);
+  assert.equal(result.errors.length, 1);
+  assert.equal(result.errors[0].file, 'things.yaml');
+  assert.equal(result.errors[0].status, 400);
+  assert.match(result.errors[0].message, /GET .*answered 400/);
+});
+
+test('an upload that throws is reported', async () => {
+  const step = { id: 'documents', type: 'upload', documents: [{ file: 'ex/absent.md', namespace: 'ex', contentType: 'text/markdown' }] };
+  const result = await runStep(client, dir, step, { eval: 'none' });
+  assert.equal(result.ok, false);
+  assert.equal(result.errors[0].document, 'absent.md');
+  assert.match(result.errors[0].message, /ENOENT/);
+});
+
 test('the eval step is skipped without eval', async () => {
   write('assessment.yaml', policy);
   write('routes-standalone.yaml', route('r1'));
   const result = await runStep(client, dir, evalStep, { eval: 'none' });
-  assert.deepEqual(result, { ok: true, missing: [] });
+  assert.deepEqual(result, { ok: true, missing: [], errors: [] });
   assert.equal(applies(), 0);
   assert.equal([...fake.state.resources.values()].some((r) => r.kind === 'Route' || r.kind === 'ResourceIndexPolicy'), false);
 });
