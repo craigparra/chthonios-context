@@ -85,7 +85,9 @@ export function createClient({ base, headers = {}, timeoutMs = 180000 }) {
 
     deleteDocument: (namespace, filename) => client.deleteResource(IAC, 'Document', namespace, filename),
 
-    async probe() {
+    // Reachability, and that it's chthonios. With `write`, also uploads and deletes a scratch document of `size`
+    // bytes, to learn the document limit; only commands that write the server pass it.
+    async probe({ write = false, size = 1024 * 1024 } = {}) {
       let res;
       try {
         res = await request(`/namespaces/default/ApiGroup/iac.chthonios.org?apiVersion=${enc(IAC)}`);
@@ -99,11 +101,12 @@ export function createClient({ base, headers = {}, timeoutMs = 180000 }) {
       if (group?.metadata?.name?.toLowerCase() !== 'iac.chthonios.org') {
         return { ok: false, reason: `${root} is not a chthonios server (answered ${res.status} for the iac ApiGroup)` };
       }
-      const code = await client.upload('iac-system', PROBE_FILE, 'text/plain', Buffer.alloc(1024 * 1024, 'x'));
+      if (!write) return { ok: true };
+      const code = await client.upload('iac-system', PROBE_FILE, 'text/plain', Buffer.alloc(size, 'x'));
       if (code < 200 || code >= 300) {
         return {
           ok: false,
-          reason: `the server refused a 1 MB document (HTTP ${code}); raise ${SIZE_PROPERTY} (the pack needs about 20,000,000)`,
+          reason: `the server refused a ${size.toLocaleString('en-US')}-byte document (HTTP ${code}); raise ${SIZE_PROPERTY} to at least ${size.toLocaleString('en-US')} (about 20,000,000 is comfortable)`,
         };
       }
       await client.deleteDocument('iac-system', PROBE_FILE);

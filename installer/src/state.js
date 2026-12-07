@@ -1,3 +1,6 @@
+import { statSync } from 'node:fs';
+import { join } from 'node:path';
+
 // Server state: the canary CRD and the installed-manifest document are the only record of an install.
 const NAMESPACE = 'context';
 export const FILENAME = 'installed-manifest.json';
@@ -46,4 +49,15 @@ export function compareVersions(a, b) {
     if (d !== 0) return d > 0 ? 1 : -1;
   }
   return 0;
+}
+
+// The largest document the server must accept for this bundle: its biggest uploaded document, or the installed
+// manifest (a marker lists old and new entries, so allow for a pretty-printed one), with a little headroom.
+export function requiredDocumentSize({ bundleDir, plan, manifest }) {
+  const FLOOR = 1024 * 1024;
+  let largest = Buffer.byteLength(JSON.stringify({ entries: manifest.entries, padding: 'x'.repeat(1024) }));
+  for (const step of plan.steps) {
+    for (const d of step.documents ?? []) largest = Math.max(largest, statSync(join(bundleDir, d.file)).size);
+  }
+  return Math.max(FLOOR, Math.ceil(largest * 1.1));
 }

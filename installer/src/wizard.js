@@ -1,6 +1,6 @@
 // The interactive flow (spec, "The wizard"). offerFor is the decision logic and is pure; the rest is prompts.
 import * as p from '@clack/prompts';
-import { compareVersions, readState } from './state.js';
+import { compareVersions, readState, requiredDocumentSize } from './state.js';
 import { plan, install, upgrade, status } from './commands.js';
 
 export const DEFAULT_SERVER = 'http://localhost:8080/iac';
@@ -18,6 +18,12 @@ export function offerFor(state, cliVersion) {
     case 'empty':
       return { action: 'install', message: `Nothing is installed here: install ${cliVersion}.` };
     case 'resumable':
+      if (state.installed?.version && compareVersions(state.installed.version, cliVersion) > 0) {
+        return {
+          action: 'none', code: 6,
+          message: `An interrupted install of ${state.installed.version} is on this server, newer than this installer (${cliVersion}). Resume it with ${state.installed.version} or newer.`,
+        };
+      }
       return { action: 'install', message: `An earlier install or upgrade was interrupted: resume it with ${cliVersion}.` };
     case 'installed': {
       const cmp = compareVersions(state.installed.version, cliVersion);
@@ -76,7 +82,7 @@ export async function runWizard({ server = DEFAULT_SERVER, makeCtx, banner }) {
     p.outro('Nothing was changed.');
     return 1;
   }
-  checking.stop('The server is reachable and takes large documents');
+  checking.stop('The server is reachable');
 
   const offer = offerFor(state, ctx.bundle.version);
   p.log.info(offer.message);
@@ -109,6 +115,12 @@ export async function runWizard({ server = DEFAULT_SERVER, makeCtx, banner }) {
     return 0;
   }
 
+  const sizing = await ctx.client.probe({ write: true, size: requiredDocumentSize(ctx) });
+  if (!sizing.ok) {
+    p.log.error(sizing.reason);
+    p.outro('Nothing was changed.');
+    return 1;
+  }
   const spin = p.spinner();
   ctx.onProgress = ({ step, phase, done, total }) => spin.message(`${step}: ${phase} ${done}/${total}`);
   lines.length = 0;

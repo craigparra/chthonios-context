@@ -78,6 +78,9 @@ export const install = guarded(async (ctx, opts) => {
   const state = await readState(ctx.client, ctx.bundle.canary);
   if (state.kind !== 'empty' && state.kind !== 'resumable') return refuse(ctx, state);
   const previous = state.kind === 'resumable' ? state.installed : null;
+  if (previous && compareVersions(previous.version, ctx.bundle.version) > 0) {
+    return fail(ctx, 6, `an interrupted install of ${previous.version} is on this server, newer than this installer (${ctx.bundle.version}); resume it with ${previous.version} or newer`);
+  }
   return run(ctx, opts.eval ?? previous?.eval ?? 'none', previous);
 });
 

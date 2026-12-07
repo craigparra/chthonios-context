@@ -4,6 +4,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createClient } from './client.js';
+import { requiredDocumentSize } from './state.js';
 import * as commands from './commands.js';
 import { composeFile } from './compose.js';
 import { runWizard, DEFAULT_SERVER } from './wizard.js';
@@ -156,7 +157,9 @@ export async function main(argv, { env = process.env, out = process.stdout, err 
 
   human(banner);
   const ctx = makeCtx(o.server);
-  const probe = await ctx.client.probe();
+  // Only commands that write run the upload probe; the others just check it's chthonios.
+  const writes = ['install', 'upgrade', 'uninstall', 'eval'].includes(o.command);
+  const probe = await ctx.client.probe(writes ? { write: true, size: requiredDocumentSize(ctx) } : {});
   if (!probe.ok) {
     human(probe.reason);
     if (o.json) out.write(`${JSON.stringify({ message: probe.reason })}\n`);

@@ -333,3 +333,23 @@ test('emptyNamespace on a namespace that is already gone', async () => {
   await emptyNamespace(client, 'rdfs');
   assert.ok(!has(fake, 'Namespace', 'default', 'rdfs'));
 });
+
+test('install and upgrade refuse to resume an interrupted install of a newer version (exit 6)', async () => {
+  const { fake, client } = await server();
+  await install(ctxOf(client, bundle('0.1.0')), { eval: 'none' });
+  const newer = bundle('0.2.0', { statements: ['s1', 's2', 's4'] });
+  const first = await upgrade(ctxOf(failAtStatements(fake, client), newer), { eval: 'none' });
+  assert.equal(first.code, 1);
+  assert.equal(await stateOf(client), 'resumable');
+  fake.clearFailures();
+  const before = keys(fake);
+  for (const command of [install, upgrade]) {
+    const result = await command(ctxOf(client, bundle('0.1.0')), {});
+    assert.equal(result.code, 6, command.name);
+    assert.match(result.summary.message, /0\.2\.0/);
+    assert.match(result.summary.message, /resume it with 0\.2\.0 or newer/);
+  }
+  assert.deepEqual(keys(fake), before, 'nothing changed');
+  assert.equal(await stateOf(client), 'resumable');
+  assert.equal((await install(ctxOf(client, newer), {})).code, 0, 'the same or a newer CLI resumes');
+});

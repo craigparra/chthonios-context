@@ -30,6 +30,11 @@ test('the wizard offers only what each state allows', () => {
   assert.equal(offerFor({ kind: 'empty' }, '0.2.0').action, 'install');
   assert.equal(offerFor({ kind: 'resumable', installed: {} }, '0.2.0').action, 'install');
   assert.match(offerFor({ kind: 'resumable', installed: {} }, '0.2.0').message, /resume/);
+  const resumableAt = (v) => ({ kind: 'resumable', installed: { version: v } });
+  assert.equal(offerFor(resumableAt('0.2.0'), '0.2.0').action, 'install');
+  assert.equal(offerFor(resumableAt('0.1.0'), '0.2.0').action, 'install');
+  assert.deepEqual([offerFor(resumableAt('0.3.0'), '0.2.0').action, offerFor(resumableAt('0.3.0'), '0.2.0').code], ['none', 6]);
+  assert.match(offerFor(resumableAt('0.3.0'), '0.2.0').message, /0\.3\.0/);
   assert.equal(offerFor(at('0.1.0'), '0.2.0').action, 'upgrade');
   assert.deepEqual([offerFor(at('0.2.0'), '0.2.0').action, offerFor(at('0.2.0'), '0.2.0').code], ['none', 0]);
   assert.deepEqual([offerFor(at('0.3.0'), '0.2.0').action, offerFor(at('0.3.0'), '0.2.0').code], ['none', 6]);

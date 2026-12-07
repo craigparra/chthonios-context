@@ -85,9 +85,20 @@ test('documents, namespaces and collections round-trip', async () => {
 test('probe passes on a fresh server and leaves no scratch document', async () => {
   const fake = await startFakeServer();
   try {
-    const result = await createClient({ base: fake.base }).probe();
+    const result = await createClient({ base: fake.base }).probe({ write: true });
     assert.equal(result.ok, true);
     assert.equal(fake.state.documents.size, 0);
+  } finally {
+    await fake.close();
+  }
+});
+
+test('a read-only probe checks the server is chthonios and uploads nothing', async () => {
+  const fake = await startFakeServer({ maxDocumentSize: 50000 });
+  try {
+    const result = await createClient({ base: fake.base }).probe();
+    assert.equal(result.ok, true);
+    assert.deepEqual(fake.state.requests.filter((r) => r.method !== 'GET'), []);
   } finally {
     await fake.close();
   }
@@ -112,12 +123,13 @@ test('probe reports an unreachable server', async () => {
   assert.match(result.reason, /127\.0\.0\.1:1/);
 });
 
-test('probe reports the document size limit', async () => {
+test('probe reports the document size limit and how large it needs', async () => {
   const fake = await startFakeServer({ maxDocumentSize: 50000 });
   try {
-    const result = await createClient({ base: fake.base }).probe();
+    const result = await createClient({ base: fake.base }).probe({ write: true, size: 2500000 });
     assert.equal(result.ok, false);
     assert.match(result.reason, /chthonios\.service\.iac\.document\.stores\.default\.max\.size/);
+    assert.match(result.reason, /2,500,000/);
   } finally {
     await fake.close();
   }
@@ -162,7 +174,7 @@ test('headers are sent on every request', async () => {
   const fake = await startFakeServer();
   try {
     const client = createClient({ base: fake.base, headers: { Authorization: 'Bearer t' } });
-    await client.probe();
+    await client.probe({ write: true });
     await client.apply([]);
     await client.listNames('default', 'iac.chthonios.org/v1', 'ApiGroup');
     assert.ok(fake.state.requests.length >= 5);
