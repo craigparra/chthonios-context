@@ -1,0 +1,65 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { readVocabularies } from '../src/build/vocabularies.js';
+import { buildPlan } from '../src/build/plan.js';
+import { buildManifest } from '../src/build/manifest.js';
+import { buildBundle } from '../src/build/bundle.js';
+
+const root = fileURLToPath(new URL('../..', import.meta.url));
+const vocabs = readVocabularies(root);
+const manifest = buildManifest(root, buildPlan(root, vocabs));
+const opts = { repoRoot: root, version: '0.1.0', commit: 'abc', serverImage: 'craigparra/chthonios:unstable' };
+
+test('the manifest lists the canary', () => {
+  assert.ok(manifest.entries.some((e) => e.apiVersion === 'iac.chthonios.org/v1'
+    && e.kind === 'CustomResourceDefinition' && e.namespace === null
+    && e.name === 'rdfs-chthonios-org-v1-Class' && e.step === 'kinds'));
+});
+
+test('the manifest counts every Statement', () => {
+  let expected = 0;
+  for (const v of vocabs) {
+    expected += (readFileSync(join(root, v, 'statements.yaml'), 'utf8').match(/^kind: Statement/gm) ?? []).length;
+  }
+  const got = manifest.entries.filter((e) => e.kind === 'Statement' && e.step === 'statements').length;
+  assert.equal(got, expected);
+});
+
+test('routes render only the EVAL variables', async () => {
+  const tmp = mkdtempSync(join(tmpdir(), 'bundle-'));
+  try {
+    await buildBundle({ ...opts, outDir: tmp });
+    const out = readFileSync(join(tmp, 'eval/routes-standalone.yaml'), 'utf8');
+    const tmpl = readFileSync(join(root, 'deploy/eval/routes.yaml.tmpl'), 'utf8');
+    assert.match(out, /seda:EVAL\.EVIDENCE\.V1/);
+    assert.ok(!/\$\{EVAL_/.test(out));
+    for (const survivor of ['${body}', '${header[']) {
+      if (tmpl.includes(survivor)) assert.ok(out.includes(survivor), survivor);
+    }
+    assert.match(readFileSync(join(tmp, 'eval/routes-full.yaml'), 'utf8'), /master:eval-evidence:jms:topic/);
+  } finally {
+    rmSync(tmp, { recursive: true, force: true });
+  }
+});
+
+test('the bundle hash is stable', async () => {
+  const a = mkdtempSync(join(tmpdir(), 'bundle-a-'));
+  const b = mkdtempSync(join(tmpdir(), 'bundle-b-'));
+  try {
+    const x = await buildBundle({ ...opts, outDir: a });
+    const y = await buildBundle({ ...opts, outDir: b });
+    assert.equal(x.hash, y.hash);
+    assert.match(x.hash, /^[0-9a-f]{64}$/);
+    const info = JSON.parse(readFileSync(join(a, 'bundle.json'), 'utf8'));
+    assert.equal(info.hash, x.hash);
+    assert.equal(info.evalImage, 'chthonios/context-eval:0.1.0');
+    assert.equal(info.canary.name, 'rdfs-chthonios-org-v1-Class');
+  } finally {
+    rmSync(a, { recursive: true, force: true });
+    rmSync(b, { recursive: true, force: true });
+  }
+});
