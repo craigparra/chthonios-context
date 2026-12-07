@@ -81,6 +81,11 @@ export async function startFakeServer({ maxDocumentSize = Infinity } = {}) {
     return 200;
   }
 
+  // iac kinds are built in; any other kind exists only while its CRD does. seg is a kind or a list path.
+  const knownKind = (apiVersion, seg) => apiVersion.startsWith('iac.') || [...resources.values()].some((r) =>
+    r.kind === 'CustomResourceDefinition' && r.spec.apiVersion === apiVersion
+    && [r.spec.kind, listPath(apiVersion, r.spec.kind)].some((n) => n.toLowerCase() === seg.toLowerCase()));
+
   async function handle(req, res) {
     const url = new URL(req.url, 'http://fake');
     const q = url.searchParams;
@@ -113,6 +118,8 @@ export async function startFakeServer({ maxDocumentSize = Infinity } = {}) {
         if (own) remove(own);
         return sendJson(res, 200, {});
       }
+      if (parts.length >= 3 && !apiVersion) return sendJson(res, 400, { error: 'apiVersion is required' });
+      if (parts.length >= 3 && !knownKind(apiVersion, seg)) return sendJson(res, 400, { error: 'unknown kind' });
       if (parts.length === 3) {
         const items = inNamespace(ns).filter((r) => r.apiVersion === apiVersion
           && listPath(r.apiVersion, r.kind).toLowerCase() === seg.toLowerCase());

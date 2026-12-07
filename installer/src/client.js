@@ -26,7 +26,7 @@ export function createClient({ base, headers = {}, timeoutMs = 180000 }) {
   };
   const listJson = async (path) => {
     const res = await request(path);
-    if (!res.ok) throw new Error(`GET ${path} answered ${res.status}`);
+    if (!res.ok) throw Object.assign(new Error(`GET ${path} answered ${res.status}`), { status: res.status });
     return (await res.json()).spec.items;
   };
 

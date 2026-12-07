@@ -121,6 +121,41 @@ test('probe reports the document size limit', async () => {
   }
 });
 
+test('listNames on an unknown kind throws with status 400', async () => {
+  const fake = await startFakeServer();
+  try {
+    const client = createClient({ base: fake.base });
+    await assert.rejects(client.listNames('x', V, 'Property'), (e) => e.status === 400);
+    await client.apply([crd]);
+    assert.equal((await client.listNames('x', V, 'Property')).size, 0);
+    await client.deleteResource('iac.chthonios.org/v1', 'CustomResourceDefinition', null, crd.metadata.name);
+    await assert.rejects(client.listNames('x', V, 'Property'), (e) => e.status === 400);
+  } finally {
+    await fake.close();
+  }
+});
+
+test('exists on an unknown kind is false', async () => {
+  const fake = await startFakeServer();
+  try {
+    assert.equal(await createClient({ base: fake.base }).exists(V, 'Property', 'x', 'p'), false);
+  } finally {
+    await fake.close();
+  }
+});
+
+test('a request without apiVersion is rejected by the fake', async () => {
+  const fake = await startFakeServer();
+  try {
+    for (const [method, path] of [['GET', 'Namespace'], ['GET', 'Namespace/iac-system'], ['DELETE', 'Namespace/iac-system'], ['DELETE', 'Namespace']]) {
+      const res = await fetch(`${fake.base}/namespaces/default/${path}`, { method });
+      assert.equal(res.status, 400, `${method} ${path}`);
+    }
+  } finally {
+    await fake.close();
+  }
+});
+
 test('headers are sent on every request', async () => {
   const fake = await startFakeServer();
   try {
