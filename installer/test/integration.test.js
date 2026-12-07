@@ -1,0 +1,137 @@
+// End to end against a real chthonios container. Opt-in: CHTHONIOS_IT=1 (npm run test:integration), after
+// npm run bundle. CHTHONIOS_IT_IMAGE overrides the bundle's server image. The tests run in order and share
+// the container; the container's logs are never read (they carry a generated passphrase).
+import { test, before, after } from 'node:test';
+import assert from 'node:assert/strict';
+import { execFile, spawn } from 'node:child_process';
+import { existsSync, readFileSync } from 'node:fs';
+import { promisify } from 'node:util';
+import { fileURLToPath } from 'node:url';
+import { createClient } from '../src/client.js';
+
+const enabled = process.env.CHTHONIOS_IT === '1';
+const run = promisify(execFile);
+const BIN = fileURLToPath(new URL('../bin/chthonios-context.js', import.meta.url));
+const BUNDLE = fileURLToPath(new URL('../bundle/', import.meta.url));
+const NAME = 'ctx-installer-it';
+const PORT = 8190;
+const BASE = `http://localhost:${PORT}/iac`;
+const IAC = 'iac.chthonios.org/v1';
+const CTX = 'context.chthonios.org/v1';
+const NOTE = 'it.chthonios.org/v1';
+const MINUTE = 60 * 1000;
+
+const readJson = (f) => JSON.parse(readFileSync(new URL(`../bundle/${f}`, import.meta.url), 'utf8'));
+const client = createClient({ base: BASE });
+
+// Runs the CLI against the container; its output goes to the test's diagnostics only on failure.
+const cli = (...args) => new Promise((resolve) => {
+  const child = spawn(process.execPath, [BIN, ...args, '--server', BASE], { stdio: ['ignore', 'pipe', 'pipe'] });
+  let output = '';
+  child.stdout.on('data', (d) => { output += d; });
+  child.stderr.on('data', (d) => { output += d; });
+  child.on('close', (code) => resolve({ code, output }));
+});
+const assertExit = (r, code) => assert.equal(r.code, code, `exit ${r.code}, wanted ${code}:\n${r.output.slice(-4000)}`);
+
+const docker = (...args) => run('docker', args, { maxBuffer: 1024 * 1024 });
+const removeContainer = () => docker('rm', '-f', NAME).catch(() => {});
+
+if (enabled) {
+  before(async () => {
+    assert.ok(existsSync(`${BUNDLE}bundle.json`), 'no bundle: run npm run bundle first');
+    const image = process.env.CHTHONIOS_IT_IMAGE ?? readJson('bundle.json').serverImage;
+    await removeContainer();
+    await docker('run', '-d', '--rm', '--name', NAME, '-p', `${PORT}:8080`,
+      '-e', 'CHTHONIOS_SERVICE_IAC_DOCUMENT_STORES_DEFAULT_MAX_SIZE=20000000', image);
+    const deadline = Date.now() + 180 * 1000;
+    let last = null;
+    while (Date.now() < deadline) {
+      last = await client.probe().catch((e) => ({ ok: false, reason: e.message }));
+      if (last.ok) return;
+      await new Promise((r) => setTimeout(r, 2000));
+    }
+    throw new Error(`${image} on :${PORT} was not ready in 180 s: ${last?.reason}`);
+  }, { timeout: 5 * MINUTE });
+
+  after(removeContainer, { timeout: MINUTE });
+}
+
+const it = (name, fn, timeout = 5 * MINUTE) => test(name, { skip: !enabled && 'set CHTHONIOS_IT=1', timeout }, fn);
+
+it("the client's assumptions hold", async () => {
+  const ns = 'it-check';
+  assert.equal(await client.apply([{ apiVersion: IAC, kind: 'Namespace', metadata: { name: ns } }]), 200);
+
+  // A JSON document uploads, reads back, is replaced by a re-upload and deletes.
+  assert.equal(await client.upload(ns, 'a.json', 'application/json', JSON.stringify({ v: 1 })), 200);
+  assert.deepEqual(JSON.parse(await client.getDocument(ns, 'a.json')), { v: 1 });
+  assert.equal(await client.upload(ns, 'a.json', 'application/json', JSON.stringify({ v: 2 })), 200);
+  assert.deepEqual(JSON.parse(await client.getDocument(ns, 'a.json')), { v: 2 });
+  assert.equal(await client.deleteDocument(ns, 'a.json'), 200);
+  assert.equal(await client.getDocument(ns, 'a.json'), null);
+  assert.equal(await client.deleteDocument(ns, 'a.json'), 404);
+
+  // listNamespace lists every kind in the namespace; deleteCollection removes one kind, by its list path (the
+  // pack's CRDs carry it as an alias) for a custom kind.
+  const crd = { apiVersion: IAC, kind: 'CustomResourceDefinition', metadata: { name: 'it-chthonios-org-v1-Note' },
+    spec: { apiVersion: NOTE, kind: 'Note', aliases: ['it-note', 'it-notes'] } };
+  assert.equal(await client.apply([crd]), 200);
+  const note = (name) => ({ apiVersion: NOTE, kind: 'Note', metadata: { name, namespace: ns }, spec: { text: name } });
+  assert.equal(await client.apply([note('n1'), note('n2')]), 200);
+  for (const f of ['b.txt', 'c.txt']) assert.equal(await client.upload(ns, f, 'text/plain', f), 200);
+  const names = async () => (await client.listNamespace(ns, 100)).map((i) => `${i.kind}/${i.name}`).sort();
+  assert.deepEqual(await names(), ['Document/b.txt', 'Document/c.txt', 'Note/n1', 'Note/n2']);
+  assert.deepEqual([...await client.listNames(ns, NOTE, 'Note')].sort(), ['n1', 'n2']);
+  assert.equal(await client.deleteCollection(ns, NOTE, 'Note', 100), 200);
+  assert.deepEqual(await names(), ['Document/b.txt', 'Document/c.txt']);
+  assert.equal(await client.deleteCollection(ns, IAC, 'Document', 1), 200);
+  assert.equal((await names()).length, 1, 'a collection delete takes at most limit items');
+  assert.equal(await client.apply([note('n3')]), 200);
+
+  // deleteNamespace takes the rest and the Namespace; a namespace that is gone lists empty and deletes as 404.
+  const code = await client.deleteNamespace(ns);
+  assert.ok(code >= 200 && code < 300, `deleteNamespace answered ${code}`);
+  assert.equal(await client.exists(IAC, 'Namespace', null, ns), false);
+  assert.deepEqual(await client.listNamespace(ns, 100), []);
+  assert.equal(await client.deleteNamespace(ns), 404);
+  assert.equal(await client.deleteResource(IAC, 'CustomResourceDefinition', null, crd.metadata.name), 200);
+});
+
+it('install --eval none --yes', async () => {
+  assertExit(await cli('install', '--eval', 'none', '--yes'), 0);
+  assertExit(await cli('verify', '--yes'), 0);
+
+  const expected = {};
+  for (const e of readJson('manifest.json').entries) {
+    if (e.kind === 'Statement' && e.apiVersion === CTX && (e.step === 'statements' || e.step === 'views')) {
+      expected[e.namespace] = (expected[e.namespace] ?? 0) + 1;
+    }
+  }
+  const actual = {};
+  for (const ns of Object.keys(expected)) {
+    const res = await fetch(`${BASE}/namespaces/${ns}/Statement?apiVersion=${encodeURIComponent(CTX)}&limit=1`);
+    assert.equal(res.status, 200, `listing ${ns} Statements answered ${res.status}`);
+    actual[ns] = (await res.json()).metadata.count;
+  }
+  assert.deepEqual(actual, expected);
+}, 30 * MINUTE);
+
+it('install again is refused', async () => {
+  assertExit(await cli('install', '--eval', 'none', '--yes'), 3);
+});
+
+it('uninstall --force --yes', async () => {
+  assertExit(await cli('uninstall', '--force', '--yes'), 0);
+  const { canary } = readJson('bundle.json');
+  assert.equal(await client.exists(canary.apiVersion, canary.kind, null, canary.name), false);
+  const namespaces = readJson('manifest.json').entries.filter((e) => e.apiVersion === IAC && e.kind === 'Namespace');
+  assert.ok(namespaces.length > 0);
+  for (const e of namespaces) {
+    assert.deepEqual(await client.listNamespace(e.name, 10), [], `namespace ${e.name} still lists resources`);
+    assert.equal(await client.exists(IAC, 'Namespace', null, e.name), false, `Namespace ${e.name} remains`);
+  }
+  const res = await fetch(`${BASE}/namespaces/default/ApiGroup/iac.chthonios.org?apiVersion=${encodeURIComponent(IAC)}`);
+  await res.arrayBuffer();
+  assert.equal(res.status, 200);
+}, 15 * MINUTE);
