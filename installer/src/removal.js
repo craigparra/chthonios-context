@@ -37,8 +37,9 @@ export function countBy(entries) {
 // Deletes a namespace's contents a page per kind at a time (DELETE /namespaces/<ns> removes one page only),
 // then the namespace. A namespace that no longer lists, or whose delete answers 404, is already gone. A pass that
 // changes nothing is an error. Items `keep` accepts are left for the namespace delete to remove with the
-// Namespace (their kind is deleted one item at a time instead of by collection).
-export async function emptyNamespace(client, ns, keep = () => false) {
+// Namespace (their kind is deleted one item at a time instead of by collection). With `deleteNamespace: false` the
+// namespace and the kept items stay.
+export async function emptyNamespace(client, ns, keep = () => false, { deleteNamespace = true } = {}) {
   let previous = null;
   let lastFailure = '';
   const note = (code, what) => {
@@ -71,6 +72,7 @@ export async function emptyNamespace(client, ns, keep = () => false) {
       }
     }
   }
+  if (!deleteNamespace) return;
   const code = await client.deleteNamespace(ns);
   if (!ok2xx(code) && code !== 404) throw new Error(`deleting namespace ${ns} answered ${code}`);
 }

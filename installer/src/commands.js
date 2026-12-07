@@ -94,7 +94,9 @@ export const upgrade = guarded(async (ctx, opts) => {
 
 // Every pack namespace is emptied and deleted, then the cluster-scoped entries (CRDs after their instances are
 // gone), then `context` last: it holds the installed manifest, which goes only with the `context` Namespace
-// itself, so an interrupted uninstall can be rerun.
+// itself, so an interrupted uninstall can be rerun. `context` is emptied (all but the manifest) first, since it
+// holds instances of pack kinds too, and a namespace holding an instance whose CRD is gone can't be listed or
+// deleted.
 export const uninstall = guarded(async (ctx, opts) => {
   const { client, plan, log } = ctx;
   const state = await readState(client, ctx.bundle.canary);
@@ -108,9 +110,11 @@ export const uninstall = guarded(async (ctx, opts) => {
     return fail(ctx, 2, `uninstall would delete ${entries.length} entries and everything in the pack's namespaces: rerun with --force`, { counts });
   }
   const isContext = (e) => isNamespace(e) && e.name.toLowerCase() === 'context';
+  const hasContext = entries.some(isContext);
+  if (hasContext) await emptyNamespace(client, 'context', isInstalledManifest, { deleteNamespace: false });
   const errors = await removeEntries(client, entries.filter((e) => e.namespace === null && !isContext(e)), plan.steps);
   if (errors.length > 0) return fail(ctx, 1, `uninstall failed: ${errors[0].message}`, { errors });
-  if (entries.some(isContext)) await emptyNamespace(client, 'context', isInstalledManifest);
+  if (hasContext) await emptyNamespace(client, 'context', isInstalledManifest);
   else await deleteInstalled(client);
   log(`uninstalled ${state.installed.version}`);
   return done({ removed: entries.length });

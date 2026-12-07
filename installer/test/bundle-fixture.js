@@ -41,7 +41,8 @@ export function makeBundle(version, { statements = ['s1', 's2', 's3'], xsd = 0 }
   write('default/Namespace.yaml', ['context', 'rdfs', 'eval', ...(xsd ? ['xsd'] : [])].map(ns));
   write('rdfs/CustomResourceDefinitions.yaml', [crd(RDFS, 'Class')]);
   if (xsd) write('xsd/CustomResourceDefinitions.yaml', [crd(XSD, 'Datatype')]);
-  write('rdfs/classes.yaml', [res(RDFS, 'Class', 'rdfs', 'Resource'), res(RDFS, 'Class', 'rdfs', 'Class')]);
+  // A pack kind's instance in context too (as status.yaml puts there): uninstall must empty context before CRDs go.
+  write('rdfs/classes.yaml', [res(RDFS, 'Class', 'rdfs', 'Resource'), res(RDFS, 'Class', 'rdfs', 'Class'), res(RDFS, 'Class', 'context', 'Status')]);
   if (xsd) write('xsd/instances.yaml', Array.from({ length: xsd }, (_, i) => res(XSD, 'Datatype', 'xsd', `d${i}`)));
   write('rdfs/statements.yaml', statements.map((s) => statement('rdfs', s)));
   write('eval/policy.yaml', [{ apiVersion: IAC, kind: 'ResourceIndexPolicy', metadata: { name: 'eval-chthonios-org-v1-Assessment' }, spec: {} }]);

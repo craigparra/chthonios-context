@@ -1,7 +1,8 @@
 // An in-memory chthonios for unit tests. It implements the calls src/client.js makes, with the real
 // server's behaviours: a kind's CRD must exist before an instance is applied (400 for the whole request),
 // deleting a CRD keeps its instances, a namespace's contents list at /namespaces/<ns>/-/resources (GET
-// /namespaces/<ns> is 405), and deleting a namespace removes at most one page of contents.
+// /namespaces/<ns> is 405), deleting a namespace removes at most one page of contents, and a namespace holding
+// an instance of a kind whose CRD is gone can no longer be listed or deleted (400).
 import http from 'node:http';
 import { parseAllDocuments } from 'yaml';
 import { listPath } from '../src/kinds.js';
@@ -117,6 +118,12 @@ export async function startFakeServer({ maxDocumentSize = Infinity } = {}) {
     }
     if (parts[0] === 'namespaces') {
       const [, ns, seg, name] = parts;
+      // A namespace holding an instance of a kind whose CRD is gone can't be listed or deleted (400).
+      const orphan = () => inNamespace(ns).find((r) => !knownKind(r.apiVersion, r.kind));
+      if ((parts.length === 2 && method === 'DELETE') || (parts.length === 4 && seg === '-' && name === 'resources')) {
+        const o = orphan();
+        if (o) return sendJson(res, 400, `Could not find Resource subclass or CRD for '${o.apiVersion}/${o.kind}'`);
+      }
       if (parts.length === 4 && seg === '-' && name === 'resources' && method === 'GET') return list(res, inNamespace(ns), q);
       if (parts.length === 2 && method === 'GET') return sendJson(res, 405, { error: 'Method Not Allowed' });
       // Like the real server: one page of contents goes even when the Namespace is already gone (then 404).
