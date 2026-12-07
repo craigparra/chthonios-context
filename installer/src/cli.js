@@ -32,7 +32,7 @@ Commands:
 
 Flags:
   --server <url>         the chthonios service (default ${DEFAULT_SERVER})
-  --eval <profile>       none, standalone or full (install and upgrade); bare --eval with compose adds the eval service
+  --eval <profile>       none, standalone or full (install and upgrade); compose takes --eval alone to add the eval service
   --force                allow uninstall
   --yes                  non-interactive: needs a command
   --header 'Name: value' send a header with every request (repeatable)
@@ -45,8 +45,9 @@ Exit codes: 0 ok; 1 failed; 2 refused without --force, or usage; 3 already insta
 4 server loaded another way; 5 broken or interrupted; 6 downgrade; 7 nothing installed; 130 cancelled.
 `;
 
-// `compose --eval` is a bare flag; elsewhere --eval takes a profile. A bare one reads as standalone.
-const bareEval = (argv) => argv.map((a, i) => (a === '--eval' && (argv[i + 1] === undefined || argv[i + 1].startsWith('-')) ? '--eval=standalone' : a));
+// Only `compose` takes a bare --eval (include the eval service); elsewhere --eval needs a profile, and a bare one
+// is a usage error. For compose, a profile value works too: any but none includes eval.
+const bareEval = (argv) => !argv.includes('compose') ? argv : argv.map((a, i) => (a === '--eval' && (argv[i + 1] === undefined || argv[i + 1].startsWith('-')) ? '--eval=standalone' : a));
 
 export function parseArgs(argv) {
   let parsed;

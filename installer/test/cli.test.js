@@ -126,3 +126,21 @@ test('a missing bundle exits 1 with a hint', async () => {
   assert.equal(r.code, 1);
   assert.match(r.stderr, /bundle not found: run npm run bundle/);
 });
+
+test('a bare --eval on install is a usage error', async () => {
+  const { fake, b } = await setup();
+  for (const args of [['install', '--eval', '--yes'], ['upgrade', '--eval'], ['install', '--eval']]) {
+    const r = await run([...args, '--server', fake.base], b.bundleDir);
+    assert.equal(r.code, 2, args.join(' '));
+  }
+  assert.equal(fake.state.requests.length, 0, 'the server was never contacted');
+});
+
+test('compose --eval still includes eval', async () => {
+  const { b } = await setup();
+  const eval_ = async (...a) => parse((await run(['compose', ...a], b.bundleDir)).stdout).services.eval;
+  assert.ok(await eval_('--eval'));
+  assert.ok(await eval_('--eval', 'standalone'));
+  assert.ok(await eval_('--eval', 'full'));
+  assert.equal(await eval_('--eval', 'none'), undefined);
+});
