@@ -171,8 +171,8 @@ The plan summary before confirmation lists the removals. Downgrade (a server new
 Not part of the wizard, and never offered as a default. `uninstall` without `--force` prints what it would delete (counts per phase and kind) and exits non-zero. With `--force`:
 
 1. Read the installed manifest (see the canary table for when it refuses).
-2. For each pack namespace, in reverse plan order: empty it in pages (`DELETE /namespaces/<ns>/<kind>?apiVersion=...&limit=...` per kind found there, repeated until empty, each page well inside the 60-second reply), then `DELETE /namespaces/<ns>`, which removes what's left and the `Namespace` resource (*designer's call*: the namespace delete handles one page of the database query limit, 1,000 by default, and would otherwise leave the rest orphaned).
-3. Delete the cluster-scoped entries (the CRDs, the reference value schemas) in reverse plan order. Deleting a CRD leaves instances of its kind in other namespaces; those are user data, and stay.
+2. For each pack namespace, `context` last (its installed manifest is kept until its own namespace delete), and all of them before any CRD goes: empty it in pages (`DELETE /namespaces/<ns>/<kind>?apiVersion=...&limit=...` per kind found there, repeated until empty, each page well inside the 60-second reply), then `DELETE /namespaces/<ns>`, which removes what's left and the `Namespace` resource (*designer's call*: the namespace delete handles one page of the database query limit, 1,000 by default, and would otherwise leave the rest orphaned).
+3. Delete the cluster-scoped entries (the CRDs, the reference value schemas) in reverse plan order. Deleting a CRD leaves instances of its kind in other namespaces; those are user data, and stay. The server then can't list or delete a namespace that holds such instances (it answers 400), which is why every pack namespace is emptied before the CRDs go. A user namespace holding pack-kind instances is in the same position after uninstall: the admin cleans it up in the database, or reinstalls the pack first.
 4. Delete the installed manifest last, so an interrupted uninstall can be rerun.
 
 A pack namespace is the pack's: anything in it goes with it, including what eval or users wrote there (Assessments in `eval`, sample data in `context`). Nothing in any other namespace is touched. User Statements and other records that referenced pack resources are left dangling, for the admin to clean up in the database.
@@ -221,6 +221,8 @@ Checked on 2026-12-07 against a throwaway `craigparra/chthonios:unstable` contai
 - `DELETE /namespaces/<ns>` deletes the resources and documents in the namespace, then the `Namespace` resource. Images before chthonios commit `f3c5e64` ("Fix delete namespace") answered 404 and left the `Namespace` resource; the installer requires an image with that fix, and `bundle.json` pins one. It deletes only one page of contents (the database query limit, 1,000 by default), so the installer empties namespaces in pages first (see "Uninstall").
 - A document is an `iac.chthonios.org/v1` `Document` resource: `DELETE /namespaces/<ns>/Document/<filename>?apiVersion=iac.chthonios.org/v1` removes it, and re-uploading the same filename replaces it in place. The installed manifest relies on both.
 - An apply that holds a CRD and instances of its kind fails with 400: the kind must exist before the request. The plan already applies kinds before instances.
+- A namespace's contents are listed at `GET /namespaces/<ns>/-/resources?limit=&offset=` (`GET /namespaces/<ns>` answers 405); its `metadata.count` is always 0, so only `spec.items` is used.
+- Once a CRD is deleted, listing or deleting a namespace that still holds instances of its kind answers 400.
 
 ### What changes in this repository
 
