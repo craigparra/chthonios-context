@@ -16,7 +16,8 @@
 - Eval image `chthonios/context-eval:<package version>`. Server image stays `craigparra/chthonios` (tag pinned in `bundle.json`); it must contain chthonios commit `f3c5e64` ("Fix delete namespace").
 - Default server `http://localhost:8080/iac`. Every request by kind carries `?apiVersion=`. Names compare case-insensitively.
 - Apply batches: 150 documents by default, 10 for `CustomResourceDefinitions.yaml`. After each file: list what's on the server, re-apply what's missing once, fail if anything is still missing.
-- The pack never applies or deletes the server's seeded core (API groups, iac ResourceSchemas, `iac-system`, aliases, log policies, the `Event` index policy). `default/ApiGroup`, `default/ResourceSchema`, `default/ResourceIndexPolicy/Event.yaml` and `default/ResourceLogPolicy` are not in the plan.
+- The pack never applies or deletes the server's seeded core (API groups, iac ResourceSchemas, `iac-system`, aliases, log policies, the `Event` index policy). `default/ApiGroup`, `default/ResourceSchema/index.yaml`, `default/ResourceIndexPolicy/Event.yaml` and `default/ResourceLogPolicy` are not in the plan.
+- The pack's own schemas `iac-chthonios-org-v1-dns-label-rfc-1123-context`, `iac-chthonios-org-v1-Metadata-context`, `iac-chthonios-org-v1-ResourceReference-context` (in `default/ResourceSchema/context.yaml`) are applied by the first plan step and referenced by every pack kind instead of the seeded `Metadata` and `ResourceReference`.
 - Canary: `CustomResourceDefinition` `rdfs-chthonios-org-v1-Class` (`iac.chthonios.org/v1`, cluster-scoped).
 - Installed manifest: document `installed-manifest.json` in namespace `context`.
 - Routes are deleted and created, never updated.
@@ -289,6 +290,21 @@ Wizard (spec, "The wizard"): server URL → probe → `readState` → offer only
 - [ ] **Step 3: Implement** `bin/chthonios-context.js` (`#!/usr/bin/env node`), `compose.js`, `wizard.js`; write `installer/README.md` (the npm page: what it is, `npx @chthonios/context@next`, the commands and flags, the canary/foreign rule, that uninstall leaves dangling user records for the admin).
 - [ ] **Step 4: Run** `npm test` and `node bin/chthonios-context.js --help` — Expected: PASS; help lists every command.
 - [ ] **Step 5: Commit** `feat(installer): CLI, wizard and compose`.
+
+### Task 7a: The pack's own schemas
+
+Added after Task 8's first run found that the pack's names and references need looser rules than the server's seeded schemas (spec, "The pack's own schemas, beside the server's").
+
+**Files:**
+- Create: `default/ResourceSchema/context.yaml` (hand-written)
+- Modify: `tools/generate-crds.groovy:263,332,366`, `rdfs/schemas.yaml:19`, `default/CustomResourceDefinitions/Statement.yaml:56,63,69,91,106`, `default/ResourceSchema/index.yaml` (becomes an exact copy of the server's seed, from `chthonios/api-iac/src/main/resources/org/chthonios/iac/resource-schema/`), `tools/validate.py` (also loads `context.yaml`), `installer/src/build/plan.js` (first step `pack-schemas` applies `default/ResourceSchema/context.yaml`), `installer/test/plan.test.js`, `AGENTS.md`/`README.md` (hand-written exceptions list)
+- Regenerate: every `<vocab>/CustomResourceDefinitions.yaml` and `ref-schemas.yaml` (README "Pipeline" steps 2–3), then `tools/validate.py .`
+
+- [ ] **Step 1:** write `context.yaml`: the three schemas in the spec's table, each a full ResourceSchema with `title` `iac.chthonios.org/v1/ResourceSchema/<name>` and `$id` matching the seed's convention; nullables as `{type: "null"}`, never the bare string `"null"`.
+- [ ] **Step 2:** switch the references (generator, `rdfs/schemas.yaml`, Statement CRD) to `iac-chthonios-org-v1-Metadata-context` and `iac-chthonios-org-v1-ResourceReference-context`; regenerate; `grep -rn 'iac-chthonios-org-v1-\(Metadata\|ResourceReference\)"' --include='*.yaml' .` prints only `default/ResourceSchema/`.
+- [ ] **Step 3:** plan test `the plan starts with the pack's own schemas` — `steps[0].id === 'pack-schemas'`, files `['default/ResourceSchema/context.yaml']`, `steps[1].id === 'statement-kind'`; and the manifest contains the three schemas (cluster-scoped, `step: 'pack-schemas'`).
+- [ ] **Step 4:** `.venv/bin/python -I tools/validate.py .` passes (including `bcp14` `MUST_NOT` and `rdf` `version-1_2`); `cd installer && npm test` passes.
+- [ ] **Step 5: Commit** `feat(context): the pack's own -context schemas beside the server's; kinds reference them`.
 
 ### Task 8: Against a real server
 

@@ -100,7 +100,19 @@ Every resource the plan creates, as `(apiVersion, kind, namespace or null for cl
 
 ### Not in the pack: the server's own core resources
 
-A fresh chthonios server seeds its own core resources (`ResourceInitialiser` in chthonios's `api-iac`): on an empty database it creates the `chthonios` Cryptograph, then loads, in order, the API groups, the iac value schemas, the `iac-system` namespace, the aliases, the log policies (`seven-days`, `one-month`, `six-months`, `one-year`, `seven-years`) and the `Event` index policy. The pack neither applies nor deletes any of these. `AGENTS.md` step 1 (`default/ApiGroup`, `default/ResourceSchema`, `default/ResourceIndexPolicy/Event.yaml`, `default/ResourceLogPolicy`) is dropped from the plan. The pack's log policy file also defines `ten`, `one-hundred`, `one-thousand` and `ten-thousand`, which the server doesn't seed and nothing in the pack uses; they go too. The pack's plan starts with the `Statement` kind.
+A fresh chthonios server seeds its own core resources (`ResourceInitialiser` in chthonios's `api-iac`): on an empty database it creates the `chthonios` Cryptograph, then loads, in order, the API groups, the iac value schemas, the `iac-system` namespace, the aliases, the log policies (`seven-days`, `one-month`, `six-months`, `one-year`, `seven-years`) and the `Event` index policy. The pack neither applies nor deletes any of these. `AGENTS.md` step 1 (`default/ApiGroup`, `default/ResourceSchema`, `default/ResourceIndexPolicy/Event.yaml`, `default/ResourceLogPolicy`) is dropped from the plan. The pack's log policy file also defines `ten`, `one-hundred`, `one-thousand` and `ten-thousand`, which the server doesn't seed and nothing in the pack uses; they go too. The pack's plan starts with its own schemas, then the `Statement` kind.
+
+### The pack's own schemas, beside the server's
+
+The server's seeded rules stay tight. The pack's terms need looser ones: names with `_` and up to 128 characters (`MUST_NOT`, `version-1_2`), and references whose `apiVersion` and `namespace` may be null. Rather than change the seeds, the pack ships three schemas of its own, side by side with them, and its kinds reference those:
+
+| Schema | Differs from the seed |
+|---|---|
+| `iac-chthonios-org-v1-dns-label-rfc-1123-context` | `_` allowed; `maxLength` 128 |
+| `iac-chthonios-org-v1-Metadata-context` | `name` uses the `-context` label |
+| `iac-chthonios-org-v1-ResourceReference-context` | `name` uses the `-context` label; `apiVersion` and `namespace` nullable (`{type: "null"}`) |
+
+They're hand-written in `default/ResourceSchema/context.yaml`, applied by the plan's first step, and deleted on uninstall like the rest of the pack. The generator, `rdfs/schemas.yaml` and the `Statement` kind reference `Metadata-context` and `ResourceReference-context`. `default/ResourceSchema/index.yaml` is an exact copy of the server's seed, kept only for offline validation and never applied.
 
 ### The canary
 
