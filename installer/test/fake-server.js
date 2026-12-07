@@ -16,13 +16,17 @@ export async function startFakeServer({ maxDocumentSize = Infinity } = {}) {
   const documents = new Map(); // "ns/filename" -> { contentType, body: Buffer }
   const requests = [];
   const failures = [];
-  const state = { resources, documents, requests };
+  const events = []; // { op: 'create' | 'update' | 'delete', apiVersion, kind, namespace, name }
+  const state = { resources, documents, requests, events };
 
   const put = (r) => {
     const ns = r.metadata.namespace ?? 'default';
+    const had = resources.has(keyOf(r.apiVersion, r.kind, ns, r.metadata.name));
+    events.push({ op: had ? 'update' : 'create', apiVersion: r.apiVersion, kind: r.kind, namespace: ns, name: r.metadata.name });
     resources.set(keyOf(r.apiVersion, r.kind, ns, r.metadata.name), { ...r, metadata: { ...r.metadata, namespace: ns } });
   };
   const remove = (r) => {
+    events.push({ op: 'delete', apiVersion: r.apiVersion, kind: r.kind, namespace: r.metadata.namespace, name: r.metadata.name });
     resources.delete(keyOf(r.apiVersion, r.kind, r.metadata.namespace, r.metadata.name));
     if (r.kind === 'Document') documents.delete(`${r.metadata.namespace}/${r.metadata.name}`);
   };
