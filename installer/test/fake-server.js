@@ -118,8 +118,10 @@ export async function startFakeServer({ maxDocumentSize = Infinity } = {}) {
       const [, ns, seg, name] = parts;
       if (parts.length === 2 && method === 'GET') return list(res, inNamespace(ns), q);
       if (parts.length === 2 && method === 'DELETE') {
-        inNamespace(ns).slice(0, PAGE).forEach(remove);
         const own = resources.get(keyOf(IAC, 'Namespace', 'default', ns));
+        const contents = inNamespace(ns).slice(0, PAGE);
+        if (!own && contents.length === 0) return sendJson(res, 404, {});
+        contents.forEach(remove);
         if (own) remove(own);
         return sendJson(res, 200, {});
       }

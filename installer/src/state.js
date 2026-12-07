@@ -1,6 +1,6 @@
 // Server state: the canary CRD and the installed-manifest document are the only record of an install.
 const NAMESPACE = 'context';
-const FILENAME = 'installed-manifest.json';
+export const FILENAME = 'installed-manifest.json';
 const STATES = new Set(['installing', 'installed']);
 
 async function readInstalled(client) {

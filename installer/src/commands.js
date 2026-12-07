@@ -3,12 +3,13 @@
 // --force; 3 already installed or at this version; 4 a server loaded another way; 5 broken (or interrupted, for
 // eval); 6 downgrade; 7 nothing installed.
 import { runStep } from './engine.js';
-import { readState, writeInstalled, deleteInstalled, compareVersions } from './state.js';
+import { readState, writeInstalled, deleteInstalled, compareVersions, FILENAME } from './state.js';
 import { counted, countBy, emptyNamespace, isNamespace, minus, removeEntries, union } from './removal.js';
 
 export { emptyNamespace };
 
 const IAC = 'iac.chthonios.org/v1';
+const isInstalledManifest = (i) => i.apiVersion === IAC && i.kind === 'Document' && i.name.toLowerCase() === FILENAME;
 
 const REFUSALS = {
   empty: [7, 'nothing is installed on this server'],
@@ -39,8 +40,12 @@ const record = (ctx, state, evalProfile, entries) => ({
   installedAt: new Date().toISOString(), entries,
 });
 
+// What a manifest says may be on the server. An installing marker carries the new run's eval, not the one before
+// it, so its eval-step entries may be there either way: all of them count (deleting one that isn't is a 404).
+const owned = (m) => (m.state === 'installing' ? m.entries : counted(m.entries, m.eval));
+
 const removalsFrom = (previous, ctx, evalProfile) =>
-  minus(counted(previous.entries, previous.eval), counted(ctx.manifest.entries, evalProfile));
+  minus(owned(previous), counted(ctx.manifest.entries, evalProfile));
 
 // Runs the plan a step at a time, then deletes what `previous` (an installed manifest or an interrupted run's
 // marker) had and the bundle doesn't. The installing marker lists both, so an interrupted run still knows what
@@ -88,12 +93,13 @@ export const upgrade = guarded(async (ctx, opts) => {
 });
 
 // Every pack namespace is emptied and deleted, then the cluster-scoped entries (CRDs after their instances are
-// gone), then `context` last: it holds the installed manifest, so an interrupted uninstall can be rerun.
+// gone), then `context` last: it holds the installed manifest, which goes only with the `context` Namespace
+// itself, so an interrupted uninstall can be rerun.
 export const uninstall = guarded(async (ctx, opts) => {
   const { client, plan, log } = ctx;
   const state = await readState(client, ctx.bundle.canary);
   if (!['installed', 'resumable', 'broken'].includes(state.kind)) return refuse(ctx, state);
-  const entries = counted(state.installed.entries, state.installed.eval);
+  const entries = owned(state.installed);
   if (!opts.force) {
     const counts = countBy(entries);
     for (const [step, kinds] of Object.entries(counts)) {
@@ -104,7 +110,7 @@ export const uninstall = guarded(async (ctx, opts) => {
   const isContext = (e) => isNamespace(e) && e.name.toLowerCase() === 'context';
   const errors = await removeEntries(client, entries.filter((e) => e.namespace === null && !isContext(e)), plan.steps);
   if (errors.length > 0) return fail(ctx, 1, `uninstall failed: ${errors[0].message}`, { errors });
-  if (entries.some(isContext)) await emptyNamespace(client, 'context');
+  if (entries.some(isContext)) await emptyNamespace(client, 'context', isInstalledManifest);
   else await deleteInstalled(client);
   log(`uninstalled ${state.installed.version}`);
   return done({ removed: entries.length });

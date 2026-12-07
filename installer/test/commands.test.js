@@ -253,3 +253,83 @@ test('emptyNamespace stops when a pass deletes nothing', async () => {
   const stuck = { ...client, deleteCollection: async () => 200 };
   await assert.rejects(emptyNamespace(stuck, 'xsd'), /xsd/);
 });
+
+// Arms `failNext(99, 500, {land: false})` at the first apply of a Statement.
+function failAtStatements(fake, client) {
+  let armed = false;
+  return { ...client, apply(docs) {
+    if (!armed && docs.some((d) => d.kind === 'Statement')) {
+      armed = true;
+      fake.failNext(99, 500, { land: false });
+    }
+    return client.apply(docs);
+  } };
+}
+const keys = (fake) => resources(fake)
+  .map((r) => [r.apiVersion, r.kind, r.metadata.namespace, r.metadata.name.toLowerCase()].join('|')).sort();
+
+test('an interrupted upgrade from standalone to none removes the eval wiring on resume', async () => {
+  const { fake, client } = await server();
+  await install(ctxOf(client, bundle('0.1.0')), { eval: 'standalone' });
+  const b = bundle('0.2.0', { statements: ['s1', 's2', 's4'] }); // s4 is new, so its failed apply stops the run
+  const first = await upgrade(ctxOf(failAtStatements(fake, client), b), { eval: 'none' });
+  assert.equal(first.code, 1);
+  assert.equal(first.summary.failedStep, 'statements');
+  assert.equal(await stateOf(client), 'resumable');
+  fake.clearFailures();
+  const second = await upgrade(ctxOf(client, b), {});
+  assert.equal(second.code, 0, JSON.stringify(second.summary));
+  assert.ok(!has(fake, 'Route', 'eval', 'evidence-topic'));
+  assert.ok(!has(fake, 'Route', 'eval', 'statement-verbs'));
+  assert.ok(!has(fake, 'ResourceIndexPolicy', 'default', 'eval-chthonios-org-v1-Assessment'));
+  assert.equal(JSON.parse(await client.getDocument('context', 'installed-manifest.json')).eval, 'none');
+});
+
+test('an interrupted upgrade resumes and completes', async () => {
+  const reference = await server();
+  await install(ctxOf(reference.client, bundle('0.1.0')), { eval: 'standalone' });
+  assert.equal((await upgrade(ctxOf(reference.client, bundle('0.2.0', { statements: ['s1', 's2'] })), {})).code, 0);
+
+  const { fake, client } = await server();
+  await install(ctxOf(client, bundle('0.1.0')), { eval: 'standalone' });
+  const b = bundle('0.2.0', { statements: ['s1', 's2'] });
+  fake.failDeleteNext(1, 500); // the removal of s3
+  const first = await upgrade(ctxOf(client, b), {});
+  assert.equal(first.code, 1);
+  assert.equal(await stateOf(client), 'resumable');
+  const second = await upgrade(ctxOf(client, b), {});
+  assert.equal(second.code, 0, JSON.stringify(second.summary));
+  assert.equal(await stateOf(client), 'installed');
+  assert.ok(!has(fake, 'Statement', 'rdfs', 's3'));
+  assert.deepEqual(keys(fake), keys(reference.fake));
+});
+
+test('an interrupted uninstall can be rerun', async () => {
+  const { fake, client } = await server();
+  const ctx = ctxOf(client, bundle('0.1.0'));
+  await install(ctx, { eval: 'standalone' });
+  let failed = false;
+  const failing = { ...client, async deleteNamespace(ns) {
+    if (ns === 'context' && !failed) {
+      failed = true;
+      return 500;
+    }
+    return client.deleteNamespace(ns);
+  } };
+  const first = await uninstall({ ...ctx, client: failing }, { force: true });
+  assert.equal(first.code, 1);
+  assert.deepEqual(resources(fake).filter((r) => r.kind === 'CustomResourceDefinition'), [], 'the CRDs were deleted');
+  const second = await uninstall(ctx, { force: true });
+  assert.equal(second.code, 0, JSON.stringify(second.summary));
+  assert.equal(await stateOf(client), 'empty');
+  assert.deepEqual(inNs(fake, 'context'), []);
+});
+
+test('emptyNamespace on a namespace that is already gone', async () => {
+  const { fake, client } = await server();
+  await install(ctxOf(client, bundle('0.1.0')), { eval: 'none' });
+  await emptyNamespace(client, 'rdfs');
+  assert.equal(await client.deleteNamespace('rdfs'), 404, 'the fake answers 404 for a namespace that is gone');
+  await emptyNamespace(client, 'rdfs');
+  assert.ok(!has(fake, 'Namespace', 'default', 'rdfs'));
+});

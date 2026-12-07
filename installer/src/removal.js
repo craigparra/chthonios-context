@@ -35,10 +35,15 @@ export function countBy(entries) {
 }
 
 // Deletes a namespace's contents a page per kind at a time (DELETE /namespaces/<ns> removes one page only),
-// then the namespace. A namespace that no longer lists is already gone. A pass that changes nothing is an error.
-export async function emptyNamespace(client, ns) {
+// then the namespace. A namespace that no longer lists, or whose delete answers 404, is already gone. A pass that
+// changes nothing is an error. Items `keep` accepts are left for the namespace delete to remove with the
+// Namespace (their kind is deleted one item at a time instead of by collection).
+export async function emptyNamespace(client, ns, keep = () => false) {
   let previous = null;
   let lastFailure = '';
+  const note = (code, what) => {
+    if (!ok2xx(code) && code !== 404) lastFailure = `; deleting ${what} answered ${code}`;
+  };
   for (;;) {
     let items;
     try {
@@ -47,20 +52,27 @@ export async function emptyNamespace(client, ns) {
       if (e.status === 404) return;
       throw e;
     }
-    if (items.length === 0) break;
-    const page = JSON.stringify(items.map((i) => [i.apiVersion, i.kind, i.name]));
+    const kept = items.filter(keep);
+    const rest = items.filter((i) => !keep(i));
+    if (rest.length === 0) break;
+    const page = JSON.stringify(rest.map((i) => [i.apiVersion, i.kind, i.name]));
     if (page === previous) {
-      throw new Error(`emptying namespace ${ns}: a pass deleted nothing (${items[0].kind} ${items[0].name} remains)${lastFailure}`);
+      throw new Error(`emptying namespace ${ns}: a pass deleted nothing (${rest[0].kind} ${rest[0].name} remains)${lastFailure}`);
     }
     previous = page;
-    const kinds = new Map(items.map((i) => [`${i.apiVersion}|${i.kind}`, i]));
+    const kinds = new Map(rest.map((i) => [`${i.apiVersion}|${i.kind}`, i]));
     for (const { apiVersion, kind } of kinds.values()) {
-      const code = await client.deleteCollection(ns, apiVersion, kind, PAGE);
-      if (!ok2xx(code)) lastFailure = `; deleting ${kind} (${apiVersion}) answered ${code}`;
+      if (kept.some((k) => k.apiVersion === apiVersion && k.kind === kind)) {
+        for (const i of rest.filter((r) => r.apiVersion === apiVersion && r.kind === kind)) {
+          note(await client.deleteResource(apiVersion, kind, ns, i.name), `${kind} ${i.name}`);
+        }
+      } else {
+        note(await client.deleteCollection(ns, apiVersion, kind, PAGE), `${kind} (${apiVersion})`);
+      }
     }
   }
   const code = await client.deleteNamespace(ns);
-  if (!ok2xx(code)) throw new Error(`deleting namespace ${ns} answered ${code}`);
+  if (!ok2xx(code) && code !== 404) throw new Error(`deleting namespace ${ns} answered ${code}`);
 }
 
 const describe = (e) => (e.document !== undefined ? `document ${e.namespace}/${e.document}` : `${e.kind} ${e.namespace ?? ''}/${e.name}`);
