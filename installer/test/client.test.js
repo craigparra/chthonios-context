@@ -74,6 +74,8 @@ test('documents, namespaces and collections round-trip', async () => {
     assert.equal(await client.deleteCollection('ns1', 'iac.chthonios.org/v1', 'Document', 10), 200);
     assert.equal(await client.deleteNamespace('ns1'), 200);
     assert.equal(await client.exists('iac.chthonios.org/v1', 'Namespace', null, 'ns1'), false);
+    assert.deepEqual(await client.listNamespace('ns1', 10), []);
+    assert.equal(await client.deleteNamespace('ns1'), 404);
     assert.equal(await client.deleteResource('iac.chthonios.org/v1', 'Namespace', null, 'ns1'), 404);
   } finally {
     await fake.close();

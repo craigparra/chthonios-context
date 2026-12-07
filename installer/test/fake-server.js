@@ -1,6 +1,7 @@
 // An in-memory chthonios for unit tests. It implements the calls src/client.js makes, with the real
 // server's behaviours: a kind's CRD must exist before an instance is applied (400 for the whole request),
-// deleting a CRD keeps its instances, and deleting a namespace removes at most one page of contents.
+// deleting a CRD keeps its instances, a namespace's contents list at /namespaces/<ns>/-/resources (GET
+// /namespaces/<ns> is 405), and deleting a namespace removes at most one page of contents.
 import http from 'node:http';
 import { parseAllDocuments } from 'yaml';
 import { listPath } from '../src/kinds.js';
@@ -116,13 +117,14 @@ export async function startFakeServer({ maxDocumentSize = Infinity } = {}) {
     }
     if (parts[0] === 'namespaces') {
       const [, ns, seg, name] = parts;
-      if (parts.length === 2 && method === 'GET') return list(res, inNamespace(ns), q);
+      if (parts.length === 4 && seg === '-' && name === 'resources' && method === 'GET') return list(res, inNamespace(ns), q);
+      if (parts.length === 2 && method === 'GET') return sendJson(res, 405, { error: 'Method Not Allowed' });
+      // Like the real server: one page of contents goes even when the Namespace is already gone (then 404).
       if (parts.length === 2 && method === 'DELETE') {
         const own = resources.get(keyOf(IAC, 'Namespace', 'default', ns));
-        const contents = inNamespace(ns).slice(0, PAGE);
-        if (!own && contents.length === 0) return sendJson(res, 404, {});
-        contents.forEach(remove);
-        if (own) remove(own);
+        inNamespace(ns).slice(0, Number(q.get('limit') ?? PAGE)).forEach(remove);
+        if (!own) return sendJson(res, 404, {});
+        remove(own);
         return sendJson(res, 200, {});
       }
       if (parts.length >= 3 && !apiVersion) return sendJson(res, 400, { error: 'apiVersion is required' });

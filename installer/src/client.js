@@ -54,8 +54,10 @@ export function createClient({ base, headers = {}, timeoutMs = 180000 }) {
     deleteResource: (apiVersion, kind, namespace, name) =>
       status(resourcePath(apiVersion, kind, namespace, name), { method: 'DELETE' }),
 
+    // Everything in a namespace, of any kind (GET /namespaces/<ns> itself is 405). A namespace that doesn't
+    // exist lists empty.
     async listNamespace(namespace, limit) {
-      const items = await listJson(`/namespaces/${nsOf(namespace)}?limit=${limit}`);
+      const items = await listJson(`/namespaces/${nsOf(namespace)}/-/resources?limit=${limit}`);
       return items.map((i) => ({ apiVersion: i.apiVersion, kind: i.kind, name: i.metadata.name }));
     },
 
