@@ -1,7 +1,7 @@
 # chthonios and the eval service in one namespace (minikube). Both Services are ClusterIP: reach chthonios with
 # `kubectl -n chthonios-context port-forward svc/chthonios 8080:8080`; eval is reached only by chthonios, as
 # http://eval:8000, so the standalone rendering of the Route (deploy/eval/standalone.env) applies unchanged.
-#   minikube image build -t chthonios/eval:dev services/eval
+#   minikube image build -t chthonios/context-eval:dev services/eval
 #   kubectl apply -k deploy/k8s
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization

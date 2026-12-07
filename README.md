@@ -20,19 +20,21 @@ This README is for maintainers. It isn't uploaded. The reader-facing overview is
 | `rdfs/schemas.yaml` | Shared value schemas (`Curie`, `Iri`, `Literal`, `Node`, `List`, ...). Hand-written. |
 | `default/ResourceSchema/context.yaml` | The pack's own value schemas, side by side with the server's: `dns-label-rfc-1123-context` (`_` allowed, up to 128 characters, for `MUST_NOT` and `version-1_2`), and `Metadata-context` and `ResourceReference-context` (names with that label; a reference's `apiVersion` and `namespace` may be null). Every pack kind, the `Statement` kind and `rdfs/schemas.yaml` reference these instead of the seeded `Metadata` and `ResourceReference`. Hand-written; applied first. |
 | `default/ResourceSchema/index.yaml` | A verbatim copy of the server's seeded value schemas (chthonios `api-iac`, `org/chthonios/iac/resource-schema/`), so `tools/validate.py` can resolve them offline. Never applied: the server creates them itself. Recopy it when the server's seeds change. |
-| `default/` | Service-level resources: the `Statement` CRD, namespaces, index policies, roles. |
+| `default/` | Service-level resources: the `Statement` CRD, namespaces, the `Statement` index policies, and the pack's own schemas. The server seeds API groups, log policies and the `Event` index policy itself, so the pack has none. |
 | `context/` | The `context` namespace's documents and sample resources. `context/status.yaml` is hand-written: the `context:status` property and the `StatementStatus` scheme (candidate, draft, accepted, published) used to mark a Statement's curation status. |
+| `vocabularies.yaml` | The single list of vocabularies, in load order. The pipeline and the installer read it. |
+| `installer/` | The npm package `@chthonios/context`: the installer (`src/`, `bin/`), its tests, and `scripts/release.sh`, which builds the bundle with the graph views, runs the tests and builds the eval image. `installer/bundle/` is generated and gitignored. See `installer/README.md`. |
 | `tools/` | The pipeline. |
 | `services/eval/` | The eval service (Python): scores evidence for Statements. Its own image. |
-| `deploy/` | The eval deployment: chthonios and eval in compose (`compose.yml`, `compose.dev.yml`) and minikube (`k8s/`), the Route template and its renderings (`eval/`), and `apply-eval.sh`. See `deploy/README.md`. |
+| `deploy/` | The eval deployment (`chthonios/context-eval` image): chthonios and eval in compose (`compose.yml`, `compose.dev.yml`) and minikube (`k8s/`), the Route template and its renderings (`eval/`), and `apply-eval.sh`. See `deploy/README.md`. |
 | `.http/` | The apply sequence (`http-client.http`, JetBrains HTTP client) and its environments. Include paths are relative to `.http/`. `.bruno/` is generated from it. |
 
 ## Pipeline
 
 ```sh
-# Every loaded vocabulary, in load order. Add a new one to both lists, and its prefix to tools/prefixes.yaml.
-ALL=(rdfs/resources.yaml rdf/resources.yaml dcam/resources.yaml dc/resources.yaml dcterms/resources.yaml dcmitype/resources.yaml xsd/resources.yaml owl/resources.yaml skos/resources.yaml skosxl/resources.yaml foaf/resources.yaml vann/resources.yaml prov/resources.yaml time/resources.yaml vcard/resources.yaml org/resources.yaml dcat/resources.yaml rfc/resources.yaml bcp14/resources.yaml bibo/resources.yaml eval/resources.yaml oslc/resources.yaml oslc-rm/resources.yaml oslc-qm/resources.yaml oslc-cm/resources.yaml oslc-config/resources.yaml sdlc/resources.yaml)
-VOCABS=(rdfs rdf dcam dc dcterms dcmitype xsd owl skos skosxl foaf vann prov time vcard org dcat rfc bcp14 bibo eval oslc oslc-rm oslc-qm oslc-cm oslc-config sdlc)
+# Every loaded vocabulary, in load order, comes from vocabularies.yaml. Add a new one there, and its prefix to tools/prefixes.yaml.
+VOCABS=($(.venv/bin/python -I -c "import yaml;print(*yaml.safe_load(open('vocabularies.yaml'))['vocabularies'])"))
+ALL=(); for ns in $VOCABS; do ALL+=($ns/resources.yaml); done
 
 # 0. Curated subsets (bibo, and OSLC with domains from its shapes): regenerate index.ttl from source/ and subset.yaml
 for ns in bibo oslc oslc-rm oslc-qm oslc-cm oslc-config; do .venv/bin/python -I tools/subset.py $ns; done
@@ -75,6 +77,44 @@ for ns in context rdfs rdf dcam dc dcterms dcmitype xsd owl skos skosxl foaf van
   [ -f $ns/index.ttl ] && curl -s -F "document=@$ns/index.ttl;type=text/turtle" http://localhost:8080/iac/documents/$ns > /dev/null
 done
 ```
+
+## Maintainer load
+
+The installer (`installer/`, `npx @chthonios/context@next install`) is how a server gets the pack. This is the same sequence by hand, for maintainers: it works on a server the installer refuses, and shows what the installer's plan does. It isn't run end to end against an empty server; it's the order `.http/http-client.http` arrived at incrementally, without its repair steps. Run from the repository root, against a server that has seeded its own core (a fresh chthonios does) and allows documents of a few MB.
+
+```zsh
+BASE=http://localhost:8080/iac
+apply() { .venv/bin/python -I tools/apply.py --base $BASE "$@"; }
+VOCABS=($(.venv/bin/python -I -c "import yaml;print(*yaml.safe_load(open('vocabularies.yaml'))['vocabularies'])"))
+
+# 1. The pack's own -context value schemas (the server seeds the API groups, the iac schemas, log policies and the Event index policy itself)
+apply default/ResourceSchema/context.yaml
+# 2. The Statement kind (eval's link check, and its similar and rescore verbs, as advice) and its index policies (subject, predicate, object, context)
+apply default/CustomResourceDefinitions/Statement.yaml default/ResourceIndexPolicy/context-chthonios-org-v1-Statement.yaml default/ResourceIndexPolicy/rdf-chthonios-org-v1-Statement.yaml
+# 3. Namespaces: context, and one per vocabulary (plus schema, for schema: CURIEs)
+apply default/Namespace/context.yaml default/Namespace/index.yaml
+# 4. Value schemas: the shared ones first, then each vocabulary's reference schemas (some files are empty)
+apply rdfs/schemas.yaml $^VOCABS/ref-schemas.yaml
+# 5. Kinds, 10 per request (each kind is large: 150 at a time can exceed a server's request size and break the connection)
+apply --batch 10 $^VOCABS/CustomResourceDefinitions.yaml
+# 6. Typed term resources
+T=(); for ns in $VOCABS; do T+=($ns/instances.yaml $ns/classes.yaml $ns/properties.yaml); done; apply $T
+# 7. The context status vocabulary (needs owl and skos), then Statements (PROV's statements about statements follow its triples)
+apply context/status.yaml eval/gates.yaml
+apply $^VOCABS/statements.yaml
+# 8. Documents: index.md and index.ttl per namespace (rfc also has rfc-bcp14-example.ttl)
+for ns in context $VOCABS schema; do
+  curl -s -o /dev/null -w "$ns index.md %{http_code}\n" -F "document=@$ns/index.md;type=text/markdown" $BASE/documents/$ns
+  [ -f $ns/index.ttl ] && curl -s -o /dev/null -w "$ns index.ttl %{http_code}\n" -F "document=@$ns/index.ttl;type=text/turtle" $BASE/documents/$ns
+done
+curl -s -o /dev/null -w "rfc example %{http_code}\n" -F "document=@rfc/rfc-bcp14-example.ttl;type=text/turtle" $BASE/documents/rfc
+# 9. Graph views: renders <ns>/index.html from what's now on the server, uploads it and applies its Statements
+.venv/bin/python -I tools/views.py --publish
+# 10. Check: each namespace's Statement count matches its statements.yaml (plus 8 to 15 for its graph view)
+for ns in $VOCABS; do echo "$ns $(grep -c '^kind: Statement' $ns/statements.yaml) $(curl -s "$BASE/namespaces/$ns/Statement?apiVersion=context.chthonios.org/v1&limit=1" | python3 -c 'import json,sys;print(json.load(sys.stdin)["metadata"]["count"])')"; done
+```
+
+`deploy/apply-eval.sh <base> <env-file>` then wires eval on that server (`deploy/README.md`).
 
 ## Generator rules
 

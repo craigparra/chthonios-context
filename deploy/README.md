@@ -4,7 +4,7 @@ chthonios and the eval service run together on a private network. chthonios is p
 
 | | |
 |---|---|
-| `compose.yml` | chthonios (`craigparra/chthonios:${CHTHONIOS_TAG:-unstable}`, profile `standalone`, port `${CHTHONIOS_PORT:-8080}`) and eval (built from `services/eval`, `chthonios/eval:${EVAL_TAG:-dev}`), with no eval port |
+| `compose.yml` | chthonios (`craigparra/chthonios:${CHTHONIOS_TAG:-unstable}`, profile `standalone`, port `${CHTHONIOS_PORT:-8080}`) and eval (built from `services/eval`, `chthonios/context-eval:${EVAL_TAG:-dev}`), with no eval port |
 | `compose.dev.yml` | Development only: adds `127.0.0.1:8000` for eval, for debugging |
 | `k8s/` | The same for minikube, as a kustomization. Both Services are ClusterIP |
 | `eval/routes.yaml.tmpl` | The Routes `eval/evidence-topic`, `evidence-forward` and `statement-verbs`, a template. A deployed Route is fixed and can't know the architecture it runs in, so it's rendered for each deployment. One Camel route per Route resource, with `spec.id` its route's id: chthonios finds, replaces and removes a Route's Camel route by `spec.id` |
@@ -25,7 +25,7 @@ deploy/apply-eval.sh http://localhost:8080/iac deploy/eval/standalone.env
 ## Minikube
 
 ```zsh
-minikube image build -t chthonios/eval:dev services/eval
+minikube image build -t chthonios/context-eval:dev services/eval
 kubectl apply -k deploy/k8s
 kubectl -n chthonios-context port-forward svc/chthonios 8080:8080
 # load the context pack, then the same apply-eval.sh with standalone.env

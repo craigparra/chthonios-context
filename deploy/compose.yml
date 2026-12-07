@@ -1,7 +1,7 @@
 # chthonios and the eval service, together on one private network. Only chthonios is published; eval is reached by
 # chthonios as http://eval:8000 and is never exposed outside the deployment (deploy/README.md).
 #   docker compose -f deploy/compose.yml up -d --build
-#   deploy/apply-eval.sh http://localhost:${CHTHONIOS_PORT:-8080}/iac deploy/eval/standalone.env
+#   npx @chthonios/context@next eval standalone --server http://localhost:${CHTHONIOS_PORT:-8080}/iac
 # For local debugging of eval only, add -f deploy/compose.dev.yml (publishes 127.0.0.1:8000).
 services:
   chthonios:
@@ -14,7 +14,7 @@ services:
     networks: [context]
   eval:
     build: ../services/eval
-    image: chthonios/eval:${EVAL_TAG:-dev}
+    image: chthonios/context-eval:${EVAL_TAG:-dev}
     environment:
       CHTHONIOS_BASE: http://chthonios:8080/iac
       EVAL_DEBOUNCE_SECONDS: ${EVAL_DEBOUNCE_SECONDS:-2}
