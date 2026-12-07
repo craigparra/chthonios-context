@@ -63,8 +63,14 @@ test('every file the plan names exists', () => {
 });
 
 test('views are planned only for namespaces with a view.yaml', () => {
-  const files = step('views').files;
-  assert.equal(files.length, 21);
-  assert.ok(!files.some((f) => f.startsWith('oslc') || f.startsWith('sdlc')));
-  assert.equal(step('views-html').documents.length, 21);
+  const tmp = mkdtempSync(join(tmpdir(), 'views-'));
+  for (const ns of ['alpha', 'beta', 'gamma']) mkdirSync(join(tmp, ns));
+  writeFileSync(join(tmp, 'alpha/view.yaml'), 'kind: Statement\n');
+  writeFileSync(join(tmp, 'alpha/index.html'), '<html/>');
+  writeFileSync(join(tmp, 'gamma/view.yaml'), 'kind: Statement\n');
+  writeFileSync(join(tmp, 'gamma/index.html'), '<html/>');
+  const p = buildPlan(tmp, ['alpha', 'beta', 'gamma']);
+  const get = (id) => p.steps.find((s) => s.id === id);
+  assert.deepEqual(get('views').files, ['alpha/view.yaml', 'gamma/view.yaml']);
+  assert.deepEqual(get('views-html').documents.map((d) => d.file), ['alpha/index.html', 'gamma/index.html']);
 });
