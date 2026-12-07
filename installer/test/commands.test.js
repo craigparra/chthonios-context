@@ -1,0 +1,255 @@
+import { test, afterEach } from 'node:test';
+import assert from 'node:assert/strict';
+import { rmSync } from 'node:fs';
+import { createClient } from '../src/client.js';
+import { readState } from '../src/state.js';
+import { install, upgrade, uninstall, verify, status, plan, setEval, emptyNamespace } from '../src/commands.js';
+import { startFakeServer } from './fake-server.js';
+import { makeBundle, statement, CANARY } from './bundle-fixture.js';
+
+const IAC = 'iac.chthonios.org/v1';
+const cleanups = [];
+afterEach(async () => {
+  while (cleanups.length) await cleanups.pop()();
+});
+
+async function server() {
+  const fake = await startFakeServer();
+  cleanups.push(() => fake.close());
+  return { fake, client: createClient({ base: fake.base }) };
+}
+function bundle(version, opts) {
+  const b = makeBundle(version, opts);
+  cleanups.push(() => rmSync(b.bundleDir, { recursive: true, force: true }));
+  return b;
+}
+const ctxOf = (client, b, lines = []) => ({ client, ...b, log: (l) => lines.push(l) });
+
+const resources = (fake) => [...fake.state.resources.values()];
+const has = (fake, kind, namespace, name) => resources(fake).some((r) =>
+  r.kind === kind && r.metadata.namespace === namespace && r.metadata.name.toLowerCase() === name.toLowerCase());
+const inNs = (fake, ns) => resources(fake).filter((r) => r.metadata.namespace === ns);
+const stateOf = async (client) => (await readState(client, CANARY)).kind;
+
+test('install on an empty server installs and verifies', async () => {
+  const { fake, client } = await server();
+  const ctx = ctxOf(client, bundle('0.1.0'));
+  const result = await install(ctx, { eval: 'none' });
+  assert.equal(result.code, 0, JSON.stringify(result.summary));
+  assert.equal(result.ok, true);
+  assert.equal(await stateOf(client), 'installed');
+  assert.ok(has(fake, 'CustomResourceDefinition', 'default', CANARY.name));
+  assert.ok(!has(fake, 'Route', 'eval', 'evidence-topic'), 'eval none applies no Routes');
+  const installed = JSON.parse(await client.getDocument('context', 'installed-manifest.json'));
+  assert.equal(installed.version, '0.1.0');
+  assert.equal(installed.eval, 'none');
+  assert.equal((await verify(ctx)).code, 0);
+});
+
+test('install refuses an installed server', async () => {
+  const { client } = await server();
+  const ctx = ctxOf(client, bundle('0.1.0'));
+  await install(ctx, { eval: 'none' });
+  const result = await install(ctx, { eval: 'none' });
+  assert.equal(result.code, 3);
+  assert.match(result.summary.message, /already installed: use upgrade/);
+});
+
+test('install refuses a foreign server', async () => {
+  const { fake, client } = await server();
+  await client.apply([{ apiVersion: IAC, kind: 'CustomResourceDefinition', metadata: { name: CANARY.name }, spec: { apiVersion: 'rdfs.chthonios.org/v1', kind: 'Class' } }]);
+  const before = resources(fake).length;
+  const result = await install(ctxOf(client, bundle('0.1.0')), { eval: 'none' });
+  assert.equal(result.code, 4);
+  assert.match(result.summary.message, /loaded another way/);
+  assert.equal(resources(fake).length, before, 'nothing applied');
+});
+
+test('install resumes after a failure', async () => {
+  const { fake, client } = await server();
+  const b = bundle('0.1.0');
+  let armed = false;
+  const failing = { ...client, apply(docs) {
+    if (!armed && docs.some((d) => d.kind === 'Statement')) {
+      armed = true;
+      fake.failNext(99, 500, { land: false });
+    }
+    return client.apply(docs);
+  } };
+  const first = await install(ctxOf(failing, b), { eval: 'standalone' });
+  assert.equal(first.code, 1);
+  assert.equal(first.summary.failedStep, 'statements');
+  assert.ok(first.summary.missing.length > 0);
+  assert.ok(first.summary.errors.length > 0);
+  assert.equal(await stateOf(client), 'resumable');
+  fake.clearFailures();
+
+  const second = await install(ctxOf(client, b), {});
+  assert.equal(second.code, 0, JSON.stringify(second.summary));
+  assert.equal(await stateOf(client), 'installed');
+  assert.equal(JSON.parse(await client.getDocument('context', 'installed-manifest.json')).eval, 'standalone', 'resume keeps the stored eval');
+  assert.ok(has(fake, 'Route', 'eval', 'evidence-topic'));
+});
+
+test('upgrade applies the new plan and removes dropped resources', async () => {
+  const { fake, client } = await server();
+  await install(ctxOf(client, bundle('0.1.0')), { eval: 'none' });
+  const ctx = ctxOf(client, bundle('0.2.0', { statements: ['s1', 's2'] }));
+  const result = await upgrade(ctx, {});
+  assert.equal(result.code, 0, JSON.stringify(result.summary));
+  assert.ok(!has(fake, 'Statement', 'rdfs', 's3'));
+  assert.ok(has(fake, 'Statement', 'rdfs', 's1') && has(fake, 'Statement', 'rdfs', 's2'));
+  const installed = JSON.parse(await client.getDocument('context', 'installed-manifest.json'));
+  assert.equal(installed.state, 'installed');
+  assert.equal(installed.version, '0.2.0');
+  assert.equal((await verify(ctx)).code, 0);
+});
+
+test('upgrade removes a dropped namespace', async () => {
+  const { fake, client } = await server();
+  const first = await install(ctxOf(client, bundle('0.1.0', { xsd: 1200 })), { eval: 'none' });
+  assert.equal(first.code, 0, JSON.stringify(first.summary));
+  assert.equal(inNs(fake, 'xsd').length, 1200);
+  const result = await upgrade(ctxOf(client, bundle('0.2.0')), {});
+  assert.equal(result.code, 0, JSON.stringify(result.summary));
+  assert.equal(inNs(fake, 'xsd').length, 0);
+  assert.ok(!has(fake, 'Namespace', 'default', 'xsd'));
+  assert.ok(!has(fake, 'CustomResourceDefinition', 'default', 'xsd-chthonios-org-v1-Datatype'));
+  assert.ok(has(fake, 'Namespace', 'default', 'rdfs'));
+});
+
+test('upgrade refuses a downgrade and a same version', async () => {
+  const { client } = await server();
+  await install(ctxOf(client, bundle('0.2.0')), { eval: 'none' });
+  const down = await upgrade(ctxOf(client, bundle('0.1.0')), {});
+  assert.equal(down.code, 6);
+  assert.match(down.summary.message, /newer pack 0\.2\.0/);
+  const same = await upgrade(ctxOf(client, bundle('0.2.0')), {});
+  assert.equal(same.code, 3);
+  assert.match(same.summary.message, /already at 0\.2\.0/);
+});
+
+test('upgrade and uninstall on an empty server: nothing installed', async () => {
+  const { client } = await server();
+  const ctx = ctxOf(client, bundle('0.1.0'));
+  assert.equal((await upgrade(ctx, {})).code, 7);
+  assert.equal((await uninstall(ctx, { force: true })).code, 7);
+  assert.equal((await setEval(ctx, { eval: 'standalone' })).code, 7);
+});
+
+test('uninstall without force deletes nothing', async () => {
+  const { fake, client } = await server();
+  const ctx = ctxOf(client, bundle('0.1.0'));
+  await install(ctx, { eval: 'none' });
+  const before = resources(fake).length;
+  const result = await uninstall(ctx, {});
+  assert.equal(result.code, 2);
+  assert.equal(result.summary.counts.statements.Statement, 3);
+  assert.equal(resources(fake).length, before);
+  assert.equal(await stateOf(client), 'installed');
+});
+
+test('uninstall --force deletes only the pack', async () => {
+  const { fake, client } = await server();
+  const b = bundle('0.1.0', { xsd: 1200 });
+  const ctx = ctxOf(client, b);
+  await install(ctx, { eval: 'standalone' });
+  await client.apply([{ apiVersion: IAC, kind: 'Namespace', metadata: { name: 'corpus' } }]);
+  await client.apply([statement('corpus', 'mine')]);
+
+  const result = await uninstall(ctx, { force: true });
+  assert.equal(result.code, 0, JSON.stringify(result.summary));
+  for (const ns of ['context', 'rdfs', 'eval', 'xsd']) {
+    assert.deepEqual(inNs(fake, ns), [], `${ns} is empty`);
+    assert.ok(!has(fake, 'Namespace', 'default', ns), `${ns} is gone`);
+  }
+  assert.deepEqual(resources(fake).filter((r) => r.kind === 'CustomResourceDefinition'), []);
+  assert.ok(!has(fake, 'ResourceIndexPolicy', 'default', 'eval-chthonios-org-v1-Assessment'));
+  assert.ok(has(fake, 'Statement', 'corpus', 'mine'), 'user data survives');
+  assert.ok(has(fake, 'ApiGroup', 'default', 'iac.chthonios.org'), 'the core seed survives');
+  assert.equal(await stateOf(client), 'empty');
+});
+
+test('uninstall refuses a foreign server', async () => {
+  const { client } = await server();
+  await client.apply([{ apiVersion: IAC, kind: 'CustomResourceDefinition', metadata: { name: CANARY.name }, spec: { apiVersion: 'rdfs.chthonios.org/v1', kind: 'Class' } }]);
+  const result = await uninstall(ctxOf(client, bundle('0.1.0')), { force: true });
+  assert.equal(result.code, 4);
+  assert.equal(await stateOf(client), 'foreign');
+});
+
+test('setEval none removes the Routes', async () => {
+  const { fake, client } = await server();
+  const ctx = ctxOf(client, bundle('0.1.0'));
+  await install(ctx, { eval: 'standalone' });
+  assert.ok(has(fake, 'Route', 'eval', 'evidence-topic'));
+  const result = await setEval(ctx, { eval: 'none' });
+  assert.equal(result.code, 0, JSON.stringify(result.summary));
+  assert.ok(!has(fake, 'Route', 'eval', 'evidence-topic'));
+  assert.ok(!has(fake, 'Route', 'eval', 'statement-verbs'));
+  assert.ok(!has(fake, 'ResourceIndexPolicy', 'default', 'eval-chthonios-org-v1-Assessment'));
+  assert.equal(JSON.parse(await client.getDocument('context', 'installed-manifest.json')).eval, 'none');
+  assert.equal((await verify(ctx)).code, 0);
+});
+
+test('setEval standalone adds them', async () => {
+  const { fake, client } = await server();
+  const ctx = ctxOf(client, bundle('0.1.0'));
+  await install(ctx, { eval: 'none' });
+  const result = await setEval(ctx, { eval: 'standalone' });
+  assert.equal(result.code, 0, JSON.stringify(result.summary));
+  const route = resources(fake).find((r) => r.kind === 'Route' && r.metadata.name === 'evidence-topic');
+  assert.equal(route.spec.uri, 'standalone:topic');
+  assert.ok(has(fake, 'ResourceIndexPolicy', 'default', 'eval-chthonios-org-v1-Assessment'));
+  assert.equal(JSON.parse(await client.getDocument('context', 'installed-manifest.json')).eval, 'standalone');
+  assert.equal((await verify(ctx)).code, 0);
+});
+
+test('verify lists what is missing', async () => {
+  const { client } = await server();
+  const ctx = ctxOf(client, bundle('0.1.0'));
+  await install(ctx, { eval: 'none' });
+  await client.deleteResource('context.chthonios.org/v1', 'Statement', 'rdfs', 's2');
+  await client.deleteDocument('rdfs', 'index.md');
+  const result = await verify(ctx);
+  assert.equal(result.code, 1);
+  assert.deepEqual(result.summary.missing.map((e) => e.name ?? e.document).sort(), ['index.md', 's2']);
+});
+
+test('status and plan summarize without changing anything', async () => {
+  const { fake, client } = await server();
+  await install(ctxOf(client, bundle('0.1.0')), { eval: 'standalone' });
+  const ctx = ctxOf(client, bundle('0.2.0', { statements: ['s1', 's2', 's4'] }));
+  const before = resources(fake).length;
+  const s = await status(ctx);
+  assert.equal(s.code, 0);
+  assert.equal(s.summary.cli, '0.2.0');
+  assert.equal(s.summary.serverImage, 'craigparra/chthonios:test');
+  assert.equal(s.summary.state, 'installed');
+  assert.deepEqual(s.summary.installed, { version: '0.1.0', eval: 'standalone' });
+  assert.deepEqual(s.summary.upgrade, { add: 1, remove: 1 });
+  const p = await plan(ctx, { command: 'upgrade' });
+  assert.equal(p.code, 0);
+  assert.equal(p.summary.removals.statements.Statement, 1);
+  assert.equal(p.summary.steps.statements, 3);
+  assert.equal(resources(fake).length, before);
+});
+
+test('emptyNamespace pages through a namespace and treats a missing one as gone', async () => {
+  const { fake, client } = await server();
+  const ctx = ctxOf(client, bundle('0.1.0', { xsd: 1200 }));
+  await install(ctx, { eval: 'none' });
+  await emptyNamespace(client, 'xsd');
+  assert.deepEqual(inNs(fake, 'xsd'), []);
+  assert.ok(!has(fake, 'Namespace', 'default', 'xsd'));
+  const failing = { ...client, listNamespace: async () => { throw Object.assign(new Error('gone'), { status: 404 }); } };
+  await emptyNamespace(failing, 'xsd');
+});
+
+test('emptyNamespace stops when a pass deletes nothing', async () => {
+  const { client } = await server();
+  const ctx = ctxOf(client, bundle('0.1.0', { xsd: 10 }));
+  await install(ctx, { eval: 'none' });
+  const stuck = { ...client, deleteCollection: async () => 200 };
+  await assert.rejects(emptyNamespace(stuck, 'xsd'), /xsd/);
+});

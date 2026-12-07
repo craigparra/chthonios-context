@@ -163,6 +163,8 @@ export async function startFakeServer({ maxDocumentSize = Infinity } = {}) {
     failNext(n, status, { land = true } = {}) { failures.push({ n, status, land }); },
     // The next n deletes of an existing resource answer `status` and delete nothing.
     failDeleteNext(n, status) { deleteFailures.push({ n, status }); },
+    // Drops the failures failNext and failDeleteNext queued and have not used.
+    clearFailures() { failures.length = 0; deleteFailures.length = 0; },
     close: () => new Promise((resolve) => { server.close(resolve); server.closeAllConnections(); }),
   };
 }
