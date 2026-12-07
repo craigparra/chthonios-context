@@ -19,7 +19,7 @@ Corpus work doesn't happen here: an agent turning a corpus into Statements works
 
 - **Run everything from the repository root.** Python is `.venv/bin/python -I` (`python3 -m venv .venv && .venv/bin/pip install jsonschema referencing pyyaml 'neo4j>=5,<6'`).
 - **The service** is `http://localhost:8080/iac` by default (`.http/http-client.env.json`). Below, `BASE` is that URL. `.http/http-client.private.env.json` holds secrets: never print or commit it.
-- **Generated files aren't edited by hand.** These are `CustomResourceDefinitions.yaml`, `ref-schemas.yaml`, `classes.yaml`, `properties.yaml`, `instances.yaml`, `statements.yaml`, `resources.yaml` and `.bruno/`. Change `index.ttl`, `iris.yaml`, `tools/prefixes.yaml`, `bibo/subset.yaml` or the tools, then regenerate (README, "Pipeline"). Hand-written exceptions: `rdfs/schemas.yaml`, `context/status.yaml`, `eval/gates.yaml`, `deploy/eval/`, `default/`.
+- **Generated files aren't edited by hand.** These are `CustomResourceDefinitions.yaml`, `ref-schemas.yaml`, `classes.yaml`, `properties.yaml`, `instances.yaml`, `statements.yaml`, `resources.yaml` and `.bruno/`. Change `index.ttl`, `iris.yaml`, `tools/prefixes.yaml`, `bibo/subset.yaml` or the tools, then regenerate (README, "Pipeline"). Hand-written exceptions: `rdfs/schemas.yaml`, `context/status.yaml`, `eval/gates.yaml`, `deploy/eval/`, `default/` (including `default/ResourceSchema/context.yaml`, the pack's own `-context` value schemas that its kinds reference). `default/ResourceSchema/index.yaml` is a verbatim copy of the server's seeded value schemas, for offline validation only; it's never applied and never edited except to recopy the seeds.
 - **Always give `apiVersion`**, in references and on every list, get or delete by kind (`?apiVersion=`). Kind names collide across groups (`Statement`, `Resource`, `Class`). Names are matched case-insensitively.
 - **Large applies time out.** About 1,000 documents or more outlast the service's 60-second reply and return 504, possibly partway. Use `tools/apply.py`: it batches, compares with the server and re-applies what's missing.
 - **Served documents.** Each `<ns>/index.md` (with `index.ttl` and `index.html`) is read from the service at `/iac/documents/<ns>/<file>`, not from the file system:
@@ -39,8 +39,8 @@ BASE=http://localhost:8080/iac
 apply() { .venv/bin/python -I tools/apply.py --base $BASE "$@"; }
 VOCABS=(rdfs rdf dcam dc dcterms dcmitype xsd owl skos skosxl foaf vann prov time vcard org dcat rfc bcp14 bibo eval oslc oslc-rm oslc-qm oslc-cm oslc-config sdlc)
 
-# 1. Core: API groups, the iac value schemas, event index and log policies
-apply default/ApiGroup/index.yaml default/ResourceSchema/index.yaml default/ResourceIndexPolicy/Event.yaml default/ResourceLogPolicy/index.yaml
+# 1. Core: API groups, event index and log policies, and the pack's own -context value schemas (the server seeds the iac ones)
+apply default/ApiGroup/index.yaml default/ResourceSchema/context.yaml default/ResourceIndexPolicy/Event.yaml default/ResourceLogPolicy/index.yaml
 # 2. The Statement kind (eval's link check, and its similar and rescore verbs, as advice) and its index policies (subject, predicate, object, context)
 apply default/CustomResourceDefinitions/Statement.yaml default/ResourceIndexPolicy/context-chthonios-org-v1-Statement.yaml default/ResourceIndexPolicy/rdf-chthonios-org-v1-Statement.yaml
 # 3. Namespaces: context, and one per vocabulary (plus schema, for schema: CURIEs)

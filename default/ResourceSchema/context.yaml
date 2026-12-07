@@ -1,0 +1,79 @@
+# The context pack's own value schemas, side by side with the server's seeded ones
+# (default/ResourceSchema/index.yaml is a copy of those, never applied). The pack's
+# names need underscores and up to 128 characters (bcp14 MUST_NOT, rdf version-1_2),
+# and its references may leave apiVersion and namespace null. Every pack kind, the
+# Statement kind and rdfs/schemas.yaml reference Metadata-context and
+# ResourceReference-context instead of the seeded Metadata and ResourceReference.
+# Hand-written; applied first by the installer and the AGENTS.md sequence.
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: iac-chthonios-org-v1-dns-label-rfc-1123-context
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-dns-label-rfc-1123-context'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'iac.chthonios.org/v1/ResourceSchema/dns-label-rfc-1123-context'
+    description: An RFC 1123 label that also allows underscores, up to 128 characters
+    type: string
+    maxLength: 128
+    pattern: "^[a-zA-Z0-9]([-_a-zA-Z0-9]*[a-zA-Z0-9])?$"
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: iac-chthonios-org-v1-Metadata-context
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-Metadata-context'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'iac.chthonios.org/v1/ResourceSchema/Metadata-context'
+    type: object
+    additionalProperties: false
+    required: ["name"]
+    properties:
+      name:
+        $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-dns-label-rfc-1123-context"
+      namespace:
+        anyOf:
+          - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-dns-label-rfc-1123"
+          - type: "null"
+      labels:
+        $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-Metadata-labels"
+      annotations:
+        $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-Metadata-annotations"
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: iac-chthonios-org-v1-ResourceReference-context
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'iac.chthonios.org/v1/ResourceSchema/ResourceReference-context'
+    type: object
+    description: A reference to the resource
+    additionalProperties: false
+    required: [kind, name]
+    properties:
+      apiVersion:
+        anyOf:
+          - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ApiVersion-label"
+          - type: "null"
+        description: The API version of the resource
+      kind:
+        $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-Kind"
+        description: The kind of the resource
+      name:
+        $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-dns-label-rfc-1123-context"
+        description: The name of the resource
+      namespace:
+        anyOf:
+          - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-dns-label-rfc-1123"
+          - type: "null"
+        description: The namespace of the resource

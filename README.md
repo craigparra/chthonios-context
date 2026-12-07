@@ -18,6 +18,8 @@ This README is for maintainers. It isn't uploaded. The reader-facing overview is
 | `<ns>/iris.yaml` | CURIE names for IRIs outside the namespace (PROV ontology headers, RFC IRIs, BIBO status values). |
 | `bibo/source/`, `bibo/subset.yaml` | The full BIBO source and the curated subset list (`tools/subset.py`). |
 | `rdfs/schemas.yaml` | Shared value schemas (`Curie`, `Iri`, `Literal`, `Node`, `List`, ...). Hand-written. |
+| `default/ResourceSchema/context.yaml` | The pack's own value schemas, side by side with the server's: `dns-label-rfc-1123-context` (`_` allowed, up to 128 characters, for `MUST_NOT` and `version-1_2`), and `Metadata-context` and `ResourceReference-context` (names with that label; a reference's `apiVersion` and `namespace` may be null). Every pack kind, the `Statement` kind and `rdfs/schemas.yaml` reference these instead of the seeded `Metadata` and `ResourceReference`. Hand-written; applied first. |
+| `default/ResourceSchema/index.yaml` | A verbatim copy of the server's seeded value schemas (chthonios `api-iac`, `org/chthonios/iac/resource-schema/`), so `tools/validate.py` can resolve them offline. Never applied: the server creates them itself. Recopy it when the server's seeds change. |
 | `default/` | Service-level resources: the `Statement` CRD, namespaces, index policies, roles. |
 | `context/` | The `context` namespace's documents and sample resources. `context/status.yaml` is hand-written: the `context:status` property and the `StatementStatus` scheme (candidate, draft, accepted, published) used to mark a Statement's curation status. |
 | `tools/` | The pipeline. |

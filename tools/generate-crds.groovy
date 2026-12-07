@@ -260,7 +260,7 @@ spec:
         kind:
           const: '${kind}'
         metadata:
-          \$ref: "${SCHEMAS}iac-chthonios-org-v1-Metadata"
+          \$ref: "${SCHEMAS}iac-chthonios-org-v1-Metadata-context"
         spec:
           type: ["object", "null"]
           description: Properties grouped by vocabulary prefix. Groups for other vocabularies are allowed.
@@ -329,7 +329,7 @@ spec:
       - \$ref: "${SCHEMAS}rdfs-chthonios-org-v1-Iri"
       - \$ref: "${SCHEMAS}rdfs-chthonios-org-v1-Node"
       - \$ref: "${SCHEMAS}rdfs-chthonios-org-v1-List"
-      - \$ref: "${SCHEMAS}iac-chthonios-org-v1-ResourceReference"
+      - \$ref: "${SCHEMAS}iac-chthonios-org-v1-ResourceReference-context"
         anyOf:
 ${kindsByGroup.collect { g, ks -> """          - properties:
               apiVersion:
@@ -363,7 +363,7 @@ properties.findAll { prefixOf(it) == target && needsUnion(it) }.each { p ->
     Map<String, List<String>> kindsByGroup = cls.collectMany { r -> [r] + classes.findAll { it != r && isSubClassOf(it, r, superOf, RESOURCE) } }
             .unique().findAll { hasKind(it) }.groupBy { groupOf(it) }.collectEntries { g, cs -> [g, cs.collect { kindOf(it) }.sort()] }
     String base = unionBase(p)
-    String ref = """      - \$ref: "${SCHEMAS}iac-chthonios-org-v1-ResourceReference"
+    String ref = """      - \$ref: "${SCHEMAS}iac-chthonios-org-v1-ResourceReference-context"
         anyOf:
 ${kindsByGroup.collect { g, ks -> """          - properties:
               apiVersion:

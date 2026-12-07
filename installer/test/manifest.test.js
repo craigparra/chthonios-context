@@ -20,6 +20,20 @@ test('the manifest lists the canary', () => {
     && e.name === 'rdfs-chthonios-org-v1-Class' && e.step === 'kinds'));
 });
 
+test('the manifest lists the pack\'s own schemas, cluster-scoped', () => {
+  const got = manifest.entries.filter((e) => e.step === 'pack-schemas');
+  assert.deepEqual(got.map((e) => e.name), [
+    'iac-chthonios-org-v1-dns-label-rfc-1123-context',
+    'iac-chthonios-org-v1-Metadata-context',
+    'iac-chthonios-org-v1-ResourceReference-context',
+  ]);
+  for (const e of got) {
+    assert.equal(e.apiVersion, 'iac.chthonios.org/v1');
+    assert.equal(e.kind, 'ResourceSchema');
+    assert.equal(e.namespace, null);
+  }
+});
+
 test('the manifest counts every Statement', () => {
   let expected = 0;
   for (const v of vocabs) {

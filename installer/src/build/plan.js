@@ -10,7 +10,8 @@ function hasDocument(path) {
 }
 
 // The ordered load plan. The server's own core (API groups, iac schemas, log
-// policies, the Event index policy) is not in it.
+// policies, the Event index policy) is not in it. The pack's own -context value
+// schemas, which its kinds reference, come first.
 export function buildPlan(repoRoot, vocabs) {
   const root = String(repoRoot);
   const exists = (f) => existsSync(join(root, f));
@@ -28,6 +29,7 @@ export function buildPlan(repoRoot, vocabs) {
   const viewNamespaces = ['context', ...vocabs].filter((ns) => exists(`${ns}/view.yaml`));
 
   const steps = [
+    apply('pack-schemas', ['default/ResourceSchema/context.yaml']),
     apply('statement-kind', [
       'default/CustomResourceDefinitions/Statement.yaml',
       'default/ResourceIndexPolicy/context-chthonios-org-v1-Statement.yaml',

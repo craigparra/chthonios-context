@@ -33,11 +33,19 @@ test('readVocabularies rejects an unlisted vocabulary', () => {
 const plan = buildPlan(root, readVocabularies(root));
 const step = (id) => plan.steps.find((s) => s.id === id);
 
-test('the plan starts with the Statement kind and never applies the server core', () => {
-  assert.equal(plan.steps[0].id, 'statement-kind');
+test('the plan starts with the pack\'s own schemas', () => {
+  assert.equal(plan.steps[0].id, 'pack-schemas');
+  assert.equal(plan.steps[0].type, 'apply');
+  assert.deepEqual(plan.steps[0].files, ['default/ResourceSchema/context.yaml']);
+  assert.equal(plan.steps[1].id, 'statement-kind');
+});
+
+test('the plan never applies the server core', () => {
   const files = plan.steps.flatMap((s) => s.files ?? []);
+  assert.ok(files.includes('default/ResourceSchema/context.yaml'));
   for (const f of files) {
-    assert.doesNotMatch(f, /default\/(ApiGroup|ResourceSchema|ResourceLogPolicy)\//);
+    assert.doesNotMatch(f, /default\/(ApiGroup|ResourceLogPolicy)\//);
+    assert.doesNotMatch(f, /default\/ResourceSchema\/(?!context\.yaml$)/);
     assert.doesNotMatch(f, /ResourceIndexPolicy\/Event\.yaml/);
   }
 });

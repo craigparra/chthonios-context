@@ -12,9 +12,15 @@ os.chdir(root)
 def docs(p): return [d for d in yaml.safe_load_all(open(p)) if d]
 
 schemas = []
+# The server's seeds (index.yaml, a verbatim copy) write a nullable as the bare string "null" in anyOf,
+# which isn't a JSON Schema; read it here as {"type": "null"}.
+def null_types(s):
+    if isinstance(s, dict): return {k: ([{"type": "null"} if x == "null" else null_types(x) for x in v] if k in ("anyOf", "oneOf", "allOf") else null_types(v)) for k, v in s.items()}
+    if isinstance(s, list): return [null_types(x) for x in s]
+    return s
 VOCABS = ["rdfs", "rdf", "dcam", "dc", "dcterms", "dcmitype", "xsd", "owl", "skos", "skosxl", "foaf", "vann", "prov", "time", "vcard", "org", "dcat", "rfc", "bcp14", "bibo", "eval", "oslc", "oslc-rm", "oslc-qm", "oslc-cm", "oslc-config", "sdlc"]
-for p in ["default/ResourceSchema/index.yaml", "rdfs/schemas.yaml"] + [f"{v}/ref-schemas.yaml" for v in VOCABS]:
-    schemas += [d["spec"]["schema"] for d in docs(p) if d.get("kind") == "ResourceSchema" and "schema" in d["spec"]]
+for p in ["default/ResourceSchema/index.yaml", "default/ResourceSchema/context.yaml", "rdfs/schemas.yaml"] + [f"{v}/ref-schemas.yaml" for v in VOCABS]:
+    schemas += [null_types(d["spec"]["schema"]) for d in docs(p) if d.get("kind") == "ResourceSchema" and "schema" in d["spec"]]
 crds = {}
 CRD_FILES = [f"{v}/CustomResourceDefinitions.yaml" for v in VOCABS] + ["default/CustomResourceDefinitions/Statement.yaml"]
 for p in CRD_FILES:

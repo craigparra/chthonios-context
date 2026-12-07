@@ -1,45 +1,40 @@
+# A copy of the chthonios server's seeded value schemas (api-iac, org/chthonios/iac/resource-schema/*.yaml,
+# concatenated in the server's load order: alphabetical file names). The server creates these itself on an
+# empty database. Kept here only so tools/validate.py can resolve them offline; never applied. Copied
+# verbatim, including the bare "null" in Metadata and ResourceReference, which validate.py normalises.
+# The pack's own, looser schemas are in context.yaml.
 ---
 apiVersion: iac.chthonios.org/v1
 kind: ResourceSchema
 metadata:
-  name: iac-chthonios-org-v1-dns-domain-rfc-1123
+  name: iac-chthonios-org-v1-Aliases
 spec:
   type: 'https://json-schema.org/draft/2020-12/schema'
   schema:
-    $id: 'https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-dns-domain-rfc-1123'
+    $id: 'https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-Aliases'
     $schema: 'https://json-schema.org/draft/2020-12/schema'
-    title: 'iac.chthonios.org/v1/ResourceSchema/dns-domain-rfc-1123'
-    type: string
-    maxLength: 253
-    pattern: "^[a-zA-Z0-9]([a-zA-Z0-9\\-]{0,61}[a-zA-Z0-9])?(\\.[a-zA-Z0-9]([a-zA-Z0-9\\-]{0,61}[a-zA-Z0-9])?)*$"
----
-apiVersion: iac.chthonios.org/v1
-kind: ResourceSchema
-metadata:
-  name: iac-chthonios-org-v1-dns-label-rfc-1123
-spec:
-  type: 'https://json-schema.org/draft/2020-12/schema'
-  schema:
-    $id: 'https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-dns-label-rfc-1123'
-    $schema: 'https://json-schema.org/draft/2020-12/schema'
-    title: 'iac.chthonios.org/v1/ResourceSchema/dns-label-rfc-1123'
-    type: string
-    maxLength: 128
-    pattern: "^[a-zA-Z0-9]([-_a-zA-Z0-9]*[a-zA-Z0-9])?$"
----
-apiVersion: iac.chthonios.org/v1
-kind: ResourceSchema
-metadata:
-  name: iac-chthonios-org-v1-dns-label-rfc-1035
-spec:
-  type: 'https://json-schema.org/draft/2020-12/schema'
-  schema:
-    $id: 'https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-dns-label-rfc-1035'
-    $schema: 'https://json-schema.org/draft/2020-12/schema'
-    title: 'iac.chthonios.org/v1/ResourceSchema/dns-label-rfc-1035'
-    type: string
-    maxLength: 128
-    pattern: "^[a-zA-Z]([-_a-zA-Z0-9]*[a-zA-Z0-9])?$"
+    title: 'iac.chthonios.org/v1/ResourceSchema/Aliases'
+    type: object
+    additionalProperties: false
+    properties:
+      apiVersion:
+        const: 'iac.chthonios.org/v1'
+      kind:
+        const: 'Aliases'
+      metadata:
+        $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-Metadata"
+      spec:
+        type: object
+        properties:
+          apiVersion:
+            type: string
+          kind:
+            type: string
+          names:
+            type: array
+            minItems: 1
+            items:
+              type: string
 ---
 apiVersion: iac.chthonios.org/v1
 kind: ResourceSchema
@@ -66,222 +61,6 @@ spec:
     type: "string"
     maxLength: 512
     pattern: "^[a-z0-9.-]{1,253}/(v\\d+([a-z]\\d*)?){1,63}$"
----
-apiVersion: iac.chthonios.org/v1
-kind: ResourceSchema
-metadata:
-  name: iac-chthonios-org-v1-Kind
-spec:
-  type: 'https://json-schema.org/draft/2020-12/schema'
-  schema:
-    $id: 'https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-Kind'
-    $schema: 'https://json-schema.org/draft/2020-12/schema'
-    title: 'iac.chthonios.org/v1/ResourceSchema/Kind'
-    type: string
-    maxLength: 63
-    pattern: "^[A-Z][a-zA-Z0-9]*$"
----
-apiVersion: iac.chthonios.org/v1
-kind: ResourceSchema
-metadata:
-  name: iac-chthonios-org-v1-Verb
-spec:
-  type: 'https://json-schema.org/draft/2020-12/schema'
-  schema:
-    $id: 'https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-Verb'
-    $schema: 'https://json-schema.org/draft/2020-12/schema'
-    title: 'iac.chthonios.org/v1/ResourceSchema/Verb'
-    type: string
-    maxLength: 63
-    pattern: "^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
----
-apiVersion: iac.chthonios.org/v1
-kind: ResourceSchema
-metadata:
-  name: iac-chthonios-org-v1-Metadata-labels
-spec:
-  type: 'https://json-schema.org/draft/2020-12/schema'
-  schema:
-    $id: 'https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-Metadata-labels'
-    $schema: 'https://json-schema.org/draft/2020-12/schema'
-    title: 'iac.chthonios.org/v1/ResourceSchema/Metadata-labels'
-    type: ["object", "null"]
-    patternProperties:
-      "^(([a-zA-Z0-9]([a-zA-Z0-9\\-]{0,61}[a-zA-Z0-9])?\\.)*[a-zA-Z0-9]([a-zA-Z0-9\\-]{0,61}[a-zA-Z0-9])?\\/)?[a-zA-Z0-9]([a-zA-Z0-9\\-_.]{0,61}[a-zA-Z0-9])?$":
-        type: string
-        maxLength: 63
-        pattern: "^(([a-zA-Z0-9]([a-zA-Z0-9\\-_.]{0,61}[a-zA-Z0-9])?)|)$"
-    additionalProperties: true
----
-apiVersion: iac.chthonios.org/v1
-kind: ResourceSchema
-metadata:
-  name: iac-chthonios-org-v1-Metadata-annotations
-spec:
-  type: 'https://json-schema.org/draft/2020-12/schema'
-  schema:
-    $id: 'https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-Metadata-annotations'
-    $schema: 'https://json-schema.org/draft/2020-12/schema'
-    title: 'iac.chthonios.org/v1/ResourceSchema/Metadata-annotations'
-    type: ["object", "null"]
-    patternProperties:
-      ^(([a-zA-Z0-9]([a-zA-Z0-9\\-]{0,61}[a-zA-Z0-9])?\\.)*[a-zA-Z0-9]([a-zA-Z0-9\\-]{0,61}[a-zA-Z0-9])?\\/)?[a-zA-Z0-9]([a-zA-Z0-9\\-_.]{0,61}[a-zA-Z0-9])?$:
-        type: string
-    additionalProperties: true
----
-apiVersion: iac.chthonios.org/v1
-kind: ResourceSchema
-metadata:
-  name: iac-chthonios-org-v1-Metadata
-spec:
-  type: 'https://json-schema.org/draft/2020-12/schema'
-  schema:
-    $id: 'https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-Metadata'
-    $schema: 'https://json-schema.org/draft/2020-12/schema'
-    title: 'iac.chthonios.org/v1/ResourceSchema/Metadata'
-    type: object
-    additionalProperties: false
-    required: ["name"]
-    properties:
-      name:
-        $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-dns-label-rfc-1123"
-      namespace:
-        anyOf:
-          - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-dns-label-rfc-1123"
-          - type: "null"
-      labels:
-        $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-Metadata-labels"
-      annotations:
-        $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-Metadata-annotations"
----
-apiVersion: iac.chthonios.org/v1
-kind: ResourceSchema
-metadata:
-  name: iac-chthonios-org-v1-GlobalMetadata
-spec:
-  type: 'https://json-schema.org/draft/2020-12/schema'
-  schema:
-    $id: 'https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-GlobalMetadata'
-    $schema: 'https://json-schema.org/draft/2020-12/schema'
-    title: 'iac.chthonios.org/v1/ResourceSchema/GlobalMetadata'
-    type: object
-    additionalProperties: false
-    properties:
-      name:
-        $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-dns-label-rfc-1123"
-      labels:
-        $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-Metadata-labels"
-      annotations:
-        $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-Metadata-annotations"
----
-apiVersion: iac.chthonios.org/v1
-kind: ResourceSchema
-metadata:
-  name: iac-chthonios-org-v1-Namespace
-spec:
-  type: 'https://json-schema.org/draft/2020-12/schema'
-  schema:
-    $id: 'https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-Namespace'
-    $schema: 'https://json-schema.org/draft/2020-12/schema'
-    title: 'iac.chthonios.org/v1/ResourceSchema/Namespace'
-    type: object
-    additionalProperties: false
-    properties:
-      apiVersion:
-        const: 'iac.chthonios.org/v1'
-      kind:
-        const: 'Namespace'
-      metadata:
-        $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-GlobalMetadata"
----
-apiVersion: iac.chthonios.org/v1
-kind: ResourceSchema
-metadata:
-  name: iac-chthonios-org-v1-Resource
-spec:
-  type: 'https://json-schema.org/draft/2020-12/schema'
-  schema:
-    $id: 'https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-Resource'
-    $schema: 'https://json-schema.org/draft/2020-12/schema'
-    title: 'iac.chthonios.org/v1/ResourceSchema/Resource'
-    type: object
-    additionalProperties: false
-    properties:
-      apiVersion:
-        const: 'iac.chthonios.org/v1'
-      kind:
-        const: 'Resource'
-      metadata:
-        $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-Metadata"
-      spec:
-        type: ["object","null"]
----
-apiVersion: iac.chthonios.org/v1
-kind: ResourceSchema
-metadata:
-  name: iac-chthonios-org-v1-ResourceReference
-spec:
-  type: 'https://json-schema.org/draft/2020-12/schema'
-  schema:
-    $id: 'https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference'
-    $schema: 'https://json-schema.org/draft/2020-12/schema'
-    title: 'iac.chthonios.org/v1/ResourceSchema/ResourceReference'
-    type: object
-    description: A reference to the resource
-    additionalProperties: false
-    required: [kind, name]
-    properties:
-      apiVersion:
-        anyOf:
-          - $ref: 'https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ApiVersion-label'
-          - type: "null"
-        description: The API version of the resource
-      namespace:
-        anyOf:
-          - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-dns-label-rfc-1123"
-          - type: "null"
-        description: The namespace of the resource
-      kind:
-        $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-Kind"
-        description: The kind of the resource
-      name:
-        $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-dns-label-rfc-1123"
-        description: The name of the resource
----
-apiVersion: iac.chthonios.org/v1
-kind: ResourceSchema
-metadata:
-  name: iac-chthonios-org-v1-Event
-spec:
-  type: 'https://json-schema.org/draft/2020-12/schema'
-  schema:
-    $id: 'https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-Event'
-    $schema: 'https://json-schema.org/draft/2020-12/schema'
-    title: 'iac.chthonios.org/v1/ResourceSchema/Event'
-    type: object
-    additionalProperties: false
-    properties:
-      apiVersion:
-        const: 'iac.chthonios.org/v1'
-      kind:
-        const: 'Event'
-      metadata:
-        $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-Metadata"
-      spec:
-        type: object
-        required: [ 'type', 'reason', 'note', 'time' ]
-        properties:
-          type:
-            enum: [ "Normal", "Warning", "Error"]
-          reason:
-            type: string
-          note:
-            type: [string,"null"]
-          time:
-            type: integer
-          context:
-            type: [object,"null"]
-
 ---
 apiVersion: iac.chthonios.org/v1
 kind: ResourceSchema
@@ -319,6 +98,324 @@ spec:
           iterations:
             type: ["integer", "null"]
             minimum: 0
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: iac-chthonios-org-v1-dns-domain-rfc-1123
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-dns-domain-rfc-1123'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'iac.chthonios.org/v1/ResourceSchema/dns-domain-rfc-1123'
+    type: string
+    maxLength: 253
+    pattern: "^[a-zA-Z0-9]([a-zA-Z0-9\\-]{0,61}[a-zA-Z0-9])?(\\.[a-zA-Z0-9]([a-zA-Z0-9\\-]{0,61}[a-zA-Z0-9])?)*$"
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: iac-chthonios-org-v1-dns-label-rfc-1035
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-dns-label-rfc-1035'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'iac.chthonios.org/v1/ResourceSchema/dns-label-rfc-1035'
+    type: string
+    maxLength: 63
+    pattern: "^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: iac-chthonios-org-v1-dns-label-rfc-1123
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-dns-label-rfc-1123'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'iac.chthonios.org/v1/ResourceSchema/dns-label-rfc-1123'
+    type: string
+    maxLength: 63
+    pattern: "^[a-zA-Z0-9]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: iac-chthonios-org-v1-Event
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-Event'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'iac.chthonios.org/v1/ResourceSchema/Event'
+    type: object
+    additionalProperties: false
+    properties:
+      apiVersion:
+        const: 'iac.chthonios.org/v1'
+      kind:
+        const: 'Event'
+      metadata:
+        $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-Metadata"
+      spec:
+        type: object
+        required: [ 'type', 'reason', 'note', 'time' ]
+        properties:
+          type:
+            enum: [ "Normal", "Warning", "Error"]
+          reason:
+            type: string
+          note:
+            type: [string,"null"]
+          time:
+            type: integer
+          context:
+            type: [object,"null"]
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: iac-chthonios-org-v1-GlobalMetadata
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-GlobalMetadata'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'iac.chthonios.org/v1/ResourceSchema/GlobalMetadata'
+    type: object
+    additionalProperties: false
+    properties:
+      name:
+        $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-dns-label-rfc-1123"
+      labels:
+        $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-Metadata-labels"
+      annotations:
+        $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-Metadata-annotations"
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: iac-chthonios-org-v1-Kind
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-Kind'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'iac.chthonios.org/v1/ResourceSchema/Kind'
+    type: string
+    maxLength: 63
+    pattern: "^[A-Z][a-zA-Z0-9]*$"
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: iac-chthonios-org-v1-Metadata-annotations
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-Metadata-annotations'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'iac.chthonios.org/v1/ResourceSchema/Metadata-annotations'
+    type: ["object", "null"]
+    patternProperties:
+      ^(([a-zA-Z0-9]([a-zA-Z0-9\\-]{0,61}[a-zA-Z0-9])?\\.)*[a-zA-Z0-9]([a-zA-Z0-9\\-]{0,61}[a-zA-Z0-9])?\\/)?[a-zA-Z0-9]([a-zA-Z0-9\\-_.]{0,61}[a-zA-Z0-9])?$:
+        type: string
+    additionalProperties: true
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: iac-chthonios-org-v1-Metadata-labels
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-Metadata-labels'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'iac.chthonios.org/v1/ResourceSchema/Metadata-labels'
+    type: ["object", "null"]
+    patternProperties:
+      "^(([a-zA-Z0-9]([a-zA-Z0-9\\-]{0,61}[a-zA-Z0-9])?\\.)*[a-zA-Z0-9]([a-zA-Z0-9\\-]{0,61}[a-zA-Z0-9])?\\/)?[a-zA-Z0-9]([a-zA-Z0-9\\-_.]{0,61}[a-zA-Z0-9])?$":
+        type: string
+        maxLength: 63
+        pattern: "^(([a-zA-Z0-9]([a-zA-Z0-9\\-_.]{0,61}[a-zA-Z0-9])?)|)$"
+    additionalProperties: true
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: iac-chthonios-org-v1-Metadata
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-Metadata'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'iac.chthonios.org/v1/ResourceSchema/Metadata'
+    type: object
+    additionalProperties: false
+    required: ["name"]
+    properties:
+      name:
+        $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-dns-label-rfc-1123"
+      namespace:
+        anyOf:
+          - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-dns-label-rfc-1123"
+          - "null"
+      labels:
+        $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-Metadata-labels"
+      annotations:
+        $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-Metadata-annotations"
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: iac-chthonios-org-v1-Namespace
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-Namespace'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'iac.chthonios.org/v1/ResourceSchema/Namespace'
+    type: object
+    additionalProperties: false
+    properties:
+      apiVersion:
+        const: 'iac.chthonios.org/v1'
+      kind:
+        const: 'Namespace'
+      metadata:
+        $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-GlobalMetadata"
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: iac-chthonios-org-v1-Notification-send
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-Notification-send'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'iac.chthonios.org/v1/ResourceSchema/Notification'
+    type: object
+    additionalProperties: true
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: iac-chthonios-org-v1-Notification
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-Notification'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'iac.chthonios.org/v1/ResourceSchema/Notification'
+    type: object
+    additionalProperties: false
+    properties:
+      apiVersion:
+        const: 'iac.chthonios.org/v1'
+      kind:
+        const: 'Notification'
+      metadata:
+        $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-Metadata"
+      spec:
+        type: object
+        properties:
+          contextSchema:
+            ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference"
+          service:
+            type: string
+          event:
+            type: string
+          severity:
+            type: string
+          users:
+            type: array
+            items:
+              type: string
+          groups:
+            type: array
+            items:
+              type: string
+          content:
+            type: string
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: iac-chthonios-org-v1-ResourceLogPolicy
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceLogPolicy'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'iac.chthonios.org/v1/ResourceSchema/ResourceLogPolicy'
+    type: object
+    additionalProperties: false
+    properties:
+      apiVersion:
+        const: 'iac.chthonios.org/v1'
+      kind:
+        const: 'ResourceLogPolicy'
+      metadata:
+        $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-Metadata"
+      spec:
+        type: object
+        additionalProperties: false
+        properties:
+          duration:
+            type: ["string", "null"]
+          count:
+            type: ["integer", "null"]
+            minimum: 0
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: iac-chthonios-org-v1-ResourceReference
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'iac.chthonios.org/v1/ResourceSchema/ResourceReference'
+    type: object
+    additionalProperties: false
+    properties:
+      apiVersion:
+        $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ApiVersion-label"
+      kind:
+        $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-Kind"
+      name:
+        $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-dns-label-rfc-1123"
+      namespace:
+        anyOf:
+          - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-dns-label-rfc-1123"
+          - "null"
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: iac-chthonios-org-v1-Resource
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-Resource'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'iac.chthonios.org/v1/ResourceSchema/Resource'
+    type: object
+    additionalProperties: false
+    properties:
+      apiVersion:
+        const: 'iac.chthonios.org/v1'
+      kind:
+        const: 'Resource'
+      metadata:
+        $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-Metadata"
+      spec:
+        type: ["object","null"]
 ---
 apiVersion: iac.chthonios.org/v1
 kind: ResourceSchema
@@ -462,6 +559,9 @@ spec:
             - $ref: 'https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-Verb'
             - enum: ["create","update","delete","delete-collection","get","list"]
             - const: "*"
+      scope:
+        type: [string, "null"]
+        enum: ["Kind","Resource",null]
 ---
 apiVersion: iac.chthonios.org/v1
 kind: ResourceSchema
@@ -495,60 +595,57 @@ spec:
 apiVersion: iac.chthonios.org/v1
 kind: ResourceSchema
 metadata:
-  name: iac-chthonios-org-v1-Aliases
+  name: iac-chthonios-org-v1-Template-process
 spec:
   type: 'https://json-schema.org/draft/2020-12/schema'
   schema:
-    $id: 'https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-Aliases'
+    $id: 'https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-Template-process'
     $schema: 'https://json-schema.org/draft/2020-12/schema'
-    title: 'iac.chthonios.org/v1/ResourceSchema/Aliases'
+    title: 'iac.chthonios.org/v1/ResourceSchema/Template'
     type: object
-    additionalProperties: false
-    properties:
-      apiVersion:
-        const: 'iac.chthonios.org/v1'
-      kind:
-        const: 'Aliases'
-      metadata:
-        $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-Metadata"
-      spec:
-        type: object
-        properties:
-          apiVersion:
-            type: string
-          kind:
-            type: string
-          names:
-            type: array
-            minItems: 1
-            items:
-              type: string
+    additionalProperties: true
 ---
 apiVersion: iac.chthonios.org/v1
 kind: ResourceSchema
 metadata:
-  name: iac-chthonios-org-v1-ResourceLogPolicy
+  name: iac-chthonios-org-v1-Template
 spec:
   type: 'https://json-schema.org/draft/2020-12/schema'
   schema:
-    $id: 'https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceLogPolicy'
+    $id: 'https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-Template'
     $schema: 'https://json-schema.org/draft/2020-12/schema'
-    title: 'iac.chthonios.org/v1/ResourceSchema/ResourceLogPolicy'
+    title: 'iac.chthonios.org/v1/ResourceSchema/Template'
     type: object
     additionalProperties: false
     properties:
       apiVersion:
         const: 'iac.chthonios.org/v1'
       kind:
-        const: 'ResourceLogPolicy'
+        const: 'Template'
       metadata:
         $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-Metadata"
       spec:
         type: object
-        additionalProperties: false
         properties:
-          duration:
-            type: ["string", "null"]
-          count:
-            type: ["integer", "null"]
-            minimum: 0
+          type:
+            type: string
+          mode:
+            type: string
+          contentType:
+            type: string
+          definition:
+            type: string
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: iac-chthonios-org-v1-Verb
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-Verb'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'iac.chthonios.org/v1/ResourceSchema/Verb'
+    type: string
+    maxLength: 63
+    pattern: "^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"

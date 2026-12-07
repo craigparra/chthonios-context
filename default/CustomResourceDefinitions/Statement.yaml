@@ -53,20 +53,20 @@ spec:
         kind:
           const: 'Statement'
         metadata:
-          $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-Metadata"
+          $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-Metadata-context"
         spec:
           type: object
           required: [subject, predicate, object]
           properties:
             subject:
               description: The subject of this statement (triple | quad)
-              $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference"
+              $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context"
             predicate:
               description: The predicate of this statement (triple | quad), either free text or a reference to a resource
               oneOf:
                 - type: string
                   description: A human-readable description of the relationship (unbounded)
-                - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference"
+                - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context"
                   description: A reference to the resource that defines the predicate
             object:
               description: The object of this statement (triple | quad), either a literal value or a reference to a resource
@@ -88,7 +88,7 @@ spec:
                       pattern: "^[a-zA-Z]{1,8}(-[a-zA-Z0-9]{1,8})*$"
                   not:
                     required: [datatype, language]
-                - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference"
+                - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context"
                   description: A reference to the object resource (statement target)
                 - type: object
                   description: "An embedded blank node (prefix groups, as in a spec) or an RDF list ({'@list': [...]})"
@@ -103,5 +103,5 @@ spec:
                 - type: "null"
                 - type: string
                   description: A human-readable description of the context (unbounded)
-                - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference"
+                - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context"
                   description: A reference to the resource that bounds the statement
