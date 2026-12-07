@@ -1,0 +1,29 @@
+{
+  "name": "@chthonios/context",
+  "version": "0.1.0",
+  "description": "Installs the chthonios context pack (reference vocabularies) on a chthonios server",
+  "type": "module",
+  "bin": {
+    "chthonios-context": "bin/chthonios-context.js"
+  },
+  "files": ["bin", "src", "bundle", "README.md"],
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public",
+    "tag": "next"
+  },
+  "chthonios": {
+    "serverImage": "craigparra/chthonios:unstable"
+  },
+  "scripts": {
+    "test": "node --test \"test/*.test.js\"",
+    "test:integration": "CHTHONIOS_IT=1 node --test test/integration.test.js",
+    "bundle": "node src/build/bundle.js"
+  },
+  "dependencies": {
+    "@clack/prompts": "^0.11.0",
+    "yaml": "^2.8.0"
+  }
+}
