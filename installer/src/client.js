@@ -31,7 +31,7 @@ export function createClient({ base, headers = {}, timeoutMs = 180000 }) {
   };
 
   const client = {
-    apply: (docs) => status('/apply', {
+    apply: (docs) => status('/resources', {
       method: 'POST',
       headers: { 'Content-Type': 'application/yaml' },
       body: docs.map((d) => stringify(d)).join('---\n'),

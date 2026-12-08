@@ -48,7 +48,7 @@ class Chthonios:
         if not docs:
             return
         body = yaml.safe_dump_all(docs, sort_keys=False, allow_unicode=True)
-        r = self.http.post(f"{self.base}/apply", content=body.encode(), headers={"Content-Type": "application/yaml"})
+        r = self.http.post(f"{self.base}/resources", content=body.encode(), headers={"Content-Type": "application/yaml"})
         r.raise_for_status()
 
     def delete(self, api: str, ns: str, kind: str, name: str) -> None:

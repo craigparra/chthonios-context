@@ -1,6 +1,6 @@
 ###
 # @name core setup (yaml)
-POST {{iac-base-url}}/apply
+POST {{iac-base-url}}/resources
 Content-Type: application/yaml
 #x-chth-iam-passphrase: {{iac-passphrase}}
 
@@ -24,7 +24,7 @@ Content-Type: application/yaml
 
 ###
 # @name CRD for Statement
-POST {{iac-base-url}}/apply
+POST {{iac-base-url}}/resources
 Content-Type: application/yaml
 
 < ../default/CustomResourceDefinitions/Statement.yaml
@@ -34,7 +34,7 @@ Content-Type: application/yaml
 # One policy per Statement kind, each with spec.apiVersion and a long-form name (needs the chthonios build with
 # ResourceIndexPolicySpec.apiVersion). Delete an older bare 'Statement' policy if one was applied: with no spec.apiVersion
 # it still applies to any Statement kind that lacks a policy of its own.
-POST {{iac-base-url}}/apply
+POST {{iac-base-url}}/resources
 Content-Type: application/yaml
 
 < ../default/ResourceIndexPolicy/context-chthonios-org-v1-Statement.yaml
@@ -42,7 +42,7 @@ Content-Type: application/yaml
 
 ###
 # @name NS for context
-POST {{iac-base-url}}/apply
+POST {{iac-base-url}}/resources
 Content-Type: application/yaml
 
 #< ../default/Namespace/context.yaml
@@ -50,7 +50,7 @@ Content-Type: application/yaml
 
 ###
 # @name context status vocabulary (context:status and the StatementStatus scheme; needs owl and skos loaded)
-POST {{iac-base-url}}/apply
+POST {{iac-base-url}}/resources
 Content-Type: application/yaml
 
 < ../context/status.yaml
@@ -78,21 +78,21 @@ GET {{iac-base-url}}/namespaces/context/-/resources
 
 ###
 # @name NS for rdf, rdfs, owl and dcterms
-POST {{iac-base-url}}/apply
+POST {{iac-base-url}}/resources
 Content-Type: application/yaml
 
 < ../default/Namespace/index.yaml
 
 ###
 # @name rdfs resources (redundant: the typed kinds replace these; kept for reference)
-POST {{iac-base-url}}/apply
+POST {{iac-base-url}}/resources
 Content-Type: application/yaml
 
 #< ../rdfs/resources.yaml
 
 ###
 # @name rdfs statements
-POST {{iac-base-url}}/apply
+POST {{iac-base-url}}/resources
 Content-Type: application/yaml
 
 < ../rdfs/statements.yaml
@@ -163,14 +163,14 @@ GET {{iac-base-url}}/kinds/Statement?apiVersion=context.chthonios.org/v1&w=predi
 
 ###
 # @name rdf resources (redundant: the typed kinds replace these; kept for reference)
-POST {{iac-base-url}}/apply
+POST {{iac-base-url}}/resources
 Content-Type: application/yaml
 
 #< ../rdf/resources.yaml
 
 ###
 # @name rdf statements
-POST {{iac-base-url}}/apply
+POST {{iac-base-url}}/resources
 Content-Type: application/yaml
 
 < ../rdf/statements.yaml
@@ -178,7 +178,7 @@ Content-Type: application/yaml
 ###
 # @name rdf and rdfs value schemas
 # Shared value schemas first (Curie, Iri, Literal, ...), then the generated reference schemas that use them.
-POST {{iac-base-url}}/apply
+POST {{iac-base-url}}/resources
 Content-Type: application/yaml
 
 < ../rdfs/schemas.yaml
@@ -189,7 +189,7 @@ Content-Type: application/yaml
 # @name rdf and rdfs kinds (CRDs)
 # Needs the value schemas above. Note: once applied, a bare kind 'Statement' is ambiguous (context and rdf);
 # pass ?apiVersion= on URL calls for Statement, Resource and Class.
-POST {{iac-base-url}}/apply
+POST {{iac-base-url}}/resources
 Content-Type: application/yaml
 
 < ../rdfs/CustomResourceDefinitions.yaml
@@ -198,7 +198,7 @@ Content-Type: application/yaml
 ###
 # @name rdfs instances
 # Needs the kinds above. Not rdfs/examples.yaml: its Class, Datatype and rdf-schema duplicate these.
-POST {{iac-base-url}}/apply
+POST {{iac-base-url}}/resources
 Content-Type: application/yaml
 
 < ../rdfs/instances.yaml
@@ -207,7 +207,7 @@ Content-Type: application/yaml
 
 ###
 # @name rdf instances
-POST {{iac-base-url}}/apply
+POST {{iac-base-url}}/resources
 Content-Type: application/yaml
 
 < ../rdf/instances.yaml
@@ -224,14 +224,14 @@ GET {{iac-base-url}}/namespaces/rdf/rdf-properties?apiVersion=rdf.chthonios.org/
 
 ###
 # @name Dublin Core: Statement CRD (re-apply: object now takes {value, language|datatype})
-POST {{iac-base-url}}/apply
+POST {{iac-base-url}}/resources
 Content-Type: application/yaml
 
 < ../default/CustomResourceDefinitions/Statement.yaml
 
 ###
 # @name Dublin Core: namespaces (dc, dcam, dcmitype; dcterms already declared)
-POST {{iac-base-url}}/apply
+POST {{iac-base-url}}/resources
 Content-Type: application/yaml
 
 < ../default/Namespace/index.yaml
@@ -240,7 +240,7 @@ Content-Type: application/yaml
 # @name Dublin Core: value schemas and kinds
 # rdf and rdfs CRDs are re-applied: every kind gained closed dc, dcam and dcterms groups.
 # dc, dcterms and dcmitype have no reference schemas (their ref-schemas.yaml files are empty).
-POST {{iac-base-url}}/apply
+POST {{iac-base-url}}/resources
 Content-Type: application/yaml
 
 < ../dcam/ref-schemas.yaml
@@ -252,7 +252,7 @@ Content-Type: application/yaml
 
 ###
 # @name Dublin Core: typed resources (and rdfs instances, which lost dcterms.name)
-POST {{iac-base-url}}/apply
+POST {{iac-base-url}}/resources
 Content-Type: application/yaml
 
 < ../rdfs/instances.yaml
@@ -269,7 +269,7 @@ Content-Type: application/yaml
 
 ###
 # @name Dublin Core: statements (and rdf/rdfs statements, whose dcterms predicates are now typed)
-POST {{iac-base-url}}/apply
+POST {{iac-base-url}}/resources
 Content-Type: application/yaml
 
 < ../rdfs/statements.yaml
@@ -389,7 +389,7 @@ GET {{iac-base-url}}/namespaces/dcterms/statements?apiVersion=context.chthonios.
 
 ###
 # @name XSD: namespace
-POST {{iac-base-url}}/apply
+POST {{iac-base-url}}/resources
 Content-Type: application/yaml
 
 < ../default/Namespace/index.yaml
@@ -397,7 +397,7 @@ Content-Type: application/yaml
 ###
 # @name XSD: datatypes and ontology
 # No kinds: each datatype is an rdfs.chthonios.org/v1 Datatype in namespace xsd.
-POST {{iac-base-url}}/apply
+POST {{iac-base-url}}/resources
 Content-Type: application/yaml
 
 < ../xsd/instances.yaml
@@ -405,7 +405,7 @@ Content-Type: application/yaml
 
 ###
 # @name XSD: statements
-POST {{iac-base-url}}/apply
+POST {{iac-base-url}}/resources
 Content-Type: application/yaml
 
 < ../xsd/statements.yaml
@@ -440,7 +440,7 @@ GET {{iac-base-url}}/namespaces/xsd/rdfs-datatypes?apiVersion=rdfs.chthonios.org
 
 ###
 # @name OWL: value schemas (every reference schema now also accepts an absolute IRI)
-POST {{iac-base-url}}/apply
+POST {{iac-base-url}}/resources
 Content-Type: application/yaml
 
 < ../rdfs/ref-schemas.yaml
@@ -450,7 +450,7 @@ Content-Type: application/yaml
 
 ###
 # @name OWL: kinds (every kind gained a closed owl group; owl adds 26 kinds)
-POST {{iac-base-url}}/apply
+POST {{iac-base-url}}/resources
 Content-Type: application/yaml
 
 < ../rdfs/CustomResourceDefinitions.yaml
@@ -462,7 +462,7 @@ Content-Type: application/yaml
 
 ###
 # @name OWL: typed resources (ontology headers typed owl:Ontology are now kind Ontology in owl.chthonios.org/v1)
-POST {{iac-base-url}}/apply
+POST {{iac-base-url}}/resources
 Content-Type: application/yaml
 
 < ../rdfs/instances.yaml
@@ -501,7 +501,7 @@ DELETE {{iac-base-url}}/namespaces/xsd/rdfs-resources/XMLSchema?apiVersion=rdfs.
 
 ###
 # @name OWL: statements (references to the ontology headers changed kind)
-POST {{iac-base-url}}/apply
+POST {{iac-base-url}}/resources
 Content-Type: application/yaml
 
 < ../rdfs/statements.yaml
@@ -547,7 +547,7 @@ GET {{iac-base-url}}/kinds/Ontology?apiVersion=owl.chthonios.org/v1
 
 ###
 # @name SKOS: Statement CRD and index policies (embedded blank-node and list objects)
-POST {{iac-base-url}}/apply
+POST {{iac-base-url}}/resources
 Content-Type: application/yaml
 
 < ../default/CustomResourceDefinitions/Statement.yaml
@@ -556,14 +556,14 @@ Content-Type: application/yaml
 
 ###
 # @name SKOS: namespaces (skos, skosxl)
-POST {{iac-base-url}}/apply
+POST {{iac-base-url}}/resources
 Content-Type: application/yaml
 
 < ../default/Namespace/index.yaml
 
 ###
 # @name SKOS: value schemas (Node and List for embedded blank nodes; every reference schema accepts them)
-POST {{iac-base-url}}/apply
+POST {{iac-base-url}}/resources
 Content-Type: application/yaml
 
 < ../rdfs/schemas.yaml
@@ -576,7 +576,7 @@ Content-Type: application/yaml
 
 ###
 # @name SKOS: kinds (every kind gained closed skos and skosxl groups)
-POST {{iac-base-url}}/apply
+POST {{iac-base-url}}/resources
 Content-Type: application/yaml
 
 < ../rdfs/CustomResourceDefinitions.yaml
@@ -590,7 +590,7 @@ Content-Type: application/yaml
 
 ###
 # @name SKOS: typed resources
-POST {{iac-base-url}}/apply
+POST {{iac-base-url}}/resources
 Content-Type: application/yaml
 
 < ../skos/instances.yaml
@@ -602,7 +602,7 @@ Content-Type: application/yaml
 
 ###
 # @name SKOS: statements (and dc, whose skos:note predicates are now typed)
-POST {{iac-base-url}}/apply
+POST {{iac-base-url}}/resources
 Content-Type: application/yaml
 
 < ../dc/statements.yaml
@@ -667,21 +667,21 @@ GET {{iac-base-url}}/namespaces/skos/owl-object-properties?apiVersion=owl.chthon
 
 ###
 # @name FOAF: namespace
-POST {{iac-base-url}}/apply
+POST {{iac-base-url}}/resources
 Content-Type: application/yaml
 
 < ../default/Namespace/index.yaml
 
 ###
 # @name FOAF: value schemas
-POST {{iac-base-url}}/apply
+POST {{iac-base-url}}/resources
 Content-Type: application/yaml
 
 < ../foaf/ref-schemas.yaml
 
 ###
 # @name FOAF: kinds (every kind gained a closed foaf group; foaf adds 13 kinds)
-POST {{iac-base-url}}/apply
+POST {{iac-base-url}}/resources
 Content-Type: application/yaml
 
 < ../rdfs/CustomResourceDefinitions.yaml
@@ -724,7 +724,7 @@ DELETE {{iac-base-url}}/namespaces/foaf/statements/givenname-rdfs-isDefinedBy-fo
 
 ###
 # @name FOAF: typed resources (and dcterms properties: creator owl:equivalentProperty is now a typed foaf:maker; skos and skosxl properties now take their most specific OWL kind)
-POST {{iac-base-url}}/apply
+POST {{iac-base-url}}/resources
 Content-Type: application/yaml
 
 < ../foaf/instances.yaml
@@ -768,7 +768,7 @@ DELETE {{iac-base-url}}/namespaces/dcterms/statements/creator-owl-equivalentProp
 
 ###
 # @name FOAF: statements (and dcterms, skos and skosxl, whose references changed)
-POST {{iac-base-url}}/apply
+POST {{iac-base-url}}/resources
 Content-Type: application/yaml
 
 < ../dcterms/statements.yaml
@@ -810,21 +810,21 @@ GET {{iac-base-url}}/kinds/Statement?apiVersion=context.chthonios.org/v1&w=subje
 
 ###
 # @name VANN and PROV: namespaces
-POST {{iac-base-url}}/apply
+POST {{iac-base-url}}/resources
 Content-Type: application/yaml
 
 < ../default/Namespace/index.yaml
 
 ###
 # @name VANN and PROV: value schemas
-POST {{iac-base-url}}/apply
+POST {{iac-base-url}}/resources
 Content-Type: application/yaml
 
 < ../prov/ref-schemas.yaml
 
 ###
 # @name VANN and PROV: kinds (every kind gained closed vann and prov groups; prov adds 50 kinds)
-POST {{iac-base-url}}/apply
+POST {{iac-base-url}}/resources
 Content-Type: application/yaml
 
 < ../rdfs/CustomResourceDefinitions.yaml
@@ -840,7 +840,7 @@ Content-Type: application/yaml
 
 ###
 # @name VANN and PROV: typed resources (and foaf properties, whose repeated domains were removed)
-POST {{iac-base-url}}/apply
+POST {{iac-base-url}}/resources
 Content-Type: application/yaml
 
 < ../vann/instances.yaml
@@ -876,7 +876,7 @@ DELETE {{iac-base-url}}/namespaces/foaf/statements/family_name-rdfs-domain-foaf-
 
 ###
 # @name VANN and PROV: statements (PROV axiom annotations are statements about statements, so they follow)
-POST {{iac-base-url}}/apply
+POST {{iac-base-url}}/resources
 Content-Type: application/yaml
 
 < ../vann/statements.yaml
@@ -941,14 +941,14 @@ GET {{iac-base-url}}/kinds/Statement?apiVersion=context.chthonios.org/v1&w=subje
 
 ###
 # @name DCAT, ORG, Time and vCard: namespaces
-POST {{iac-base-url}}/apply
+POST {{iac-base-url}}/resources
 Content-Type: application/yaml
 
 < ../default/Namespace/index.yaml
 
 ###
 # @name DCAT, ORG, Time and vCard: value schemas (Iri accepts mailto:, tel:, sms: and did:; new reference schemas in dcterms, foaf, prov and skos)
-POST {{iac-base-url}}/apply
+POST {{iac-base-url}}/resources
 Content-Type: application/yaml
 
 < ../rdfs/schemas.yaml
@@ -963,7 +963,7 @@ Content-Type: application/yaml
 
 ###
 # @name DCAT, ORG, Time and vCard: kinds (every kind gained closed time, vcard, org and dcat groups)
-POST {{iac-base-url}}/apply
+POST {{iac-base-url}}/resources
 Content-Type: application/yaml
 
 < ../rdfs/CustomResourceDefinitions.yaml
@@ -987,7 +987,7 @@ DELETE {{iac-base-url}}/namespaces/dcterms/rdfs-resources/terms?apiVersion=rdfs.
 
 ###
 # @name DCAT, ORG, Time and vCard: typed resources (and dcterms, whose header is now an Ontology)
-POST {{iac-base-url}}/apply
+POST {{iac-base-url}}/resources
 Content-Type: application/yaml
 
 < ../dcterms/instances.yaml
@@ -1008,7 +1008,7 @@ Content-Type: application/yaml
 
 ###
 # @name DCAT, ORG, Time and vCard: statements (and dcterms; dcat takes longer than the 60-second reply timeout, so check the count afterwards)
-POST {{iac-base-url}}/apply
+POST {{iac-base-url}}/resources
 Content-Type: application/yaml
 
 < ../dcterms/statements.yaml
@@ -1119,14 +1119,14 @@ GET {{iac-base-url}}/namespaces/dcat/owl-classes?apiVersion=owl.chthonios.org/v1
 
 ###
 # @name RFC and BCP 14: namespaces
-POST {{iac-base-url}}/apply
+POST {{iac-base-url}}/resources
 Content-Type: application/yaml
 
 < ../default/Namespace/index.yaml
 
 ###
 # @name RFC and BCP 14: value schemas
-POST {{iac-base-url}}/apply
+POST {{iac-base-url}}/resources
 Content-Type: application/yaml
 
 < ../skos/ref-schemas.yaml
@@ -1134,7 +1134,7 @@ Content-Type: application/yaml
 
 ###
 # @name RFC and BCP 14: kinds (every kind now has a closed group for every loaded vocabulary, even an empty one)
-POST {{iac-base-url}}/apply
+POST {{iac-base-url}}/resources
 Content-Type: application/yaml
 
 < ../rdfs/CustomResourceDefinitions.yaml
@@ -1156,7 +1156,7 @@ Content-Type: application/yaml
 
 ###
 # @name RFC and BCP 14: typed resources (and dcat, whose owl:imports of prov-o is now a typed reference)
-POST {{iac-base-url}}/apply
+POST {{iac-base-url}}/resources
 Content-Type: application/yaml
 
 < ../rfc/instances.yaml
@@ -1172,7 +1172,7 @@ DELETE {{iac-base-url}}/namespaces/dcat/statements/dcat-owl-imports?apiVersion=c
 
 ###
 # @name RFC and BCP 14: statements (and dcat; a 504 can leave a large file partly applied, so compare the counts afterwards)
-POST {{iac-base-url}}/apply
+POST {{iac-base-url}}/resources
 Content-Type: application/yaml
 
 < ../rfc/statements.yaml
@@ -1245,21 +1245,21 @@ GET {{iac-base-url}}/namespaces/bcp14/bcp14-keywords?apiVersion=bcp14.chthonios.
 
 ###
 # @name BIBO: namespaces
-POST {{iac-base-url}}/apply
+POST {{iac-base-url}}/resources
 Content-Type: application/yaml
 
 < ../default/Namespace/index.yaml
 
 ###
 # @name BIBO: value schemas
-POST {{iac-base-url}}/apply
+POST {{iac-base-url}}/resources
 Content-Type: application/yaml
 
 < ../bibo/ref-schemas.yaml
 
 ###
 # @name BIBO: kinds (every kind gained a closed bibo group)
-POST {{iac-base-url}}/apply
+POST {{iac-base-url}}/resources
 Content-Type: application/yaml
 
 < ../rdfs/CustomResourceDefinitions.yaml
@@ -1282,7 +1282,7 @@ Content-Type: application/yaml
 
 ###
 # @name BIBO: typed resources (and dcat, whose bibo references are now typed)
-POST {{iac-base-url}}/apply
+POST {{iac-base-url}}/resources
 Content-Type: application/yaml
 
 < ../bibo/instances.yaml
@@ -1292,7 +1292,7 @@ Content-Type: application/yaml
 
 ###
 # @name BIBO: statements (and dcat; compare the counts afterwards)
-POST {{iac-base-url}}/apply
+POST {{iac-base-url}}/resources
 Content-Type: application/yaml
 
 < ../bibo/statements.yaml
@@ -1340,14 +1340,14 @@ GET {{iac-base-url}}/kinds/CustomResourceDefinition?apiVersion=iac.chthonios.org
 
 ###
 # @name schema prefix: namespaces (schema.org isn't ingested; the schema namespace is kept for schema: CURIEs)
-POST {{iac-base-url}}/apply
+POST {{iac-base-url}}/resources
 Content-Type: application/yaml
 
 < ../default/Namespace/index.yaml
 
 ###
 # @name schema prefix: typed resources (foaf and dcat now name schema.org terms as schema: CURIEs)
-POST {{iac-base-url}}/apply
+POST {{iac-base-url}}/resources
 Content-Type: application/yaml
 
 < ../foaf/classes.yaml
@@ -1379,7 +1379,7 @@ DELETE {{iac-base-url}}/namespaces/dcat/statements/themeTaxonomy-sdo-rangeInclud
 
 ###
 # @name schema prefix: statements
-POST {{iac-base-url}}/apply
+POST {{iac-base-url}}/resources
 Content-Type: application/yaml
 
 < ../foaf/statements.yaml

@@ -209,7 +209,7 @@ Namespaces are the unit of distribution and control. A team can own a namespace 
 
 # How to: model your own knowledge
 
-This example creates a namespace `acme` with an organisation, its head, a fact linking them, a source for that fact, and a role that can read the namespace's statements. It uses FOAF, ORG, DCMI Terms and the context `Statement`. Apply it with `POST /iac/apply` (`Content-Type: application/yaml`).
+This example creates a namespace `acme` with an organisation, its head, a fact linking them, a source for that fact, and a role that can read the namespace's statements. It uses FOAF, ORG, DCMI Terms and the context `Statement`. Apply it with `POST /iac/resources` (`Content-Type: application/yaml`).
 
 ```yaml
 ---

@@ -36,7 +36,7 @@ def plural(kind: str) -> str:
 
 def post(base: str, docs: list) -> int:
     body = yaml.safe_dump_all(docs, sort_keys=False, allow_unicode=True).encode()
-    req = urllib.request.Request(f"{base}/apply", data=body, headers={"Content-Type": "application/yaml"}, method="POST")
+    req = urllib.request.Request(f"{base}/resources", data=body, headers={"Content-Type": "application/yaml"}, method="POST")
     try:
         return urllib.request.urlopen(req, timeout=180).status
     except urllib.error.HTTPError as e:

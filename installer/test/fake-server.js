@@ -100,7 +100,7 @@ export async function startFakeServer({ maxDocumentSize = Infinity } = {}) {
     const apiVersion = q.get('apiVersion');
     const method = req.method;
 
-    if (method === 'POST' && parts[0] === 'apply') {
+    if (method === 'POST' && url.pathname === '/iac/resources') {
       const f = failures[0];
       const status = apply((await readBody(req)).toString('utf8'), !f || f.land);
       if (!f) return sendJson(res, status, {});

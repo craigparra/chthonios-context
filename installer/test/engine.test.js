@@ -20,7 +20,7 @@ const write = (file, ...docs) => {
   mkdirSync(dirname(join(dir, file)), { recursive: true });
   writeFileSync(join(dir, file), docs.map((d) => stringify(d)).join('---\n'));
 };
-const applies = () => fake.state.requests.filter((r) => r.method === 'POST' && r.url.endsWith('/apply')).length;
+const applies = () => fake.state.requests.filter((r) => r.method === 'POST' && r.url.endsWith('/resources')).length;
 const things = () => [...fake.state.resources.values()].filter((r) => r.kind === 'Thing').map((r) => r.metadata.name).sort();
 
 beforeEach(async () => {

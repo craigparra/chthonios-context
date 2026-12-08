@@ -58,7 +58,7 @@ def test_apply_posts_yaml():
     c.apply([])
     assert len(bodies) == 1
     path, ctype, content = bodies[0]
-    assert path == "/iac/apply" and ctype == "application/yaml"
+    assert path == "/iac/resources" and ctype == "application/yaml"
     assert [d["kind"] for d in yaml.safe_load_all(content)] == ["A", "B"]
 
 
