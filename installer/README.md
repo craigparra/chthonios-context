@@ -11,6 +11,14 @@ npx @chthonios/context@next install --server http://localhost:8080/iac
 
 Nothing runs during `npm install`, and the CLI keeps no local state: the server records what was installed.
 
+## Publishing patches from main
+
+In the npm package settings for `@chthonios/context`, add a GitHub Actions trusted publisher. Enter `craigparra` as the owner, `chthonios-context` as the repository and `npm-patch.yml` as the workflow filename. Leave the environment blank and enable direct `npm publish`. GitHub supplies a short-lived credential for the publish job. [npm trusted publishing](https://docs.npmjs.com/trusted-publishers/)
+
+Each push to `main` queues a release. The workflow adds its run number to the patch number in `installer/package.json`. With the current base of `0.1.0`, run 1 builds `0.1.1` and run 2 builds `0.1.2`. A failed build can leave a gap. A rerun uses the same version. The bump happens in the runner's checkout.
+
+The build uses `installer/scripts/release.sh` to render the graph views and run the unit and real-server integration tests. The publish job sends the tested tarball to npm under `next`. Use `npm view @chthonios/context dist-tags` to check registry visibility after processing. Eval users also need the Docker image `chthonios/context-eval:<version>` published separately.
+
 ## Requirements
 
 - Node 20 or later.
