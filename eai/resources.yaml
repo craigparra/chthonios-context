@@ -1,0 +1,957 @@
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: eai
+  namespace: eai
+spec:
+  rdf:
+    type: owl:Ontology
+  dcterms:
+    title: "Enterprise application integration"
+  vann:
+    preferredNamespacePrefix: "eai"
+    preferredNamespaceUri: "https://chthonios.org/ns/eai#"
+  owl:
+    versionInfo: "1.0.0"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Service
+  namespace: eai
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: prov:Entity
+    label: "service"
+    comment: "Software that offers a capability through a published contract."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Capability
+  namespace: eai
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: prov:Entity
+    label: "capability"
+    comment: "An outcome a service enables for a consumer."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Contract
+  namespace: eai
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: bibo:Document
+    label: "contract"
+    comment: "A particular version of an interface description."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Operation
+  namespace: eai
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: prov:Entity
+    label: "operation"
+    comment: "A contract-scoped interaction with a service."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Binding
+  namespace: eai
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: prov:Entity
+    label: "binding"
+    comment: "A concrete protocol and message format for an interface."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Endpoint
+  namespace: eai
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: prov:Entity
+    label: "endpoint"
+    comment: "A location exposing a binding."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: MessageUse
+  namespace: eai
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: prov:Entity
+    label: "message use"
+    comment: "A parameter, request, response, header or fault in a particular operation."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: SchemaComponent
+  namespace: eai
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: prov:Entity
+    label: "schema component"
+    comment: "An addressable schema, element, attribute, type or field in a source artifact."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Channel
+  namespace: eai
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: prov:Entity
+    label: "channel"
+    comment: "A named destination through which messages are exchanged."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: IntegrationFlow
+  namespace: eai
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: prov:Entity
+    label: "integration flow"
+    comment: "A sequence of interactions connecting applications."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Mapping
+  namespace: eai
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: prov:Entity
+    label: "mapping"
+    comment: "A documented transformation between two schema components."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: IntegrationPattern
+  namespace: eai
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: skos:Concept
+    label: "integration pattern"
+    comment: "A recurring integration problem and solution."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: DesignPrinciple
+  namespace: eai
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: skos:Concept
+    label: "design principle"
+    comment: "A service design principle cited by an architectural decision."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: providesCapability
+  namespace: eai
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "provides capability"
+    domain: eai:Service
+    range: eai:Capability
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: hasContract
+  namespace: eai
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "has contract"
+    domain: eai:Service
+    range: eai:Contract
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: declaresOperation
+  namespace: eai
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "declares operation"
+    domain: eai:Contract
+    range: eai:Operation
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: exposesBinding
+  namespace: eai
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "exposes binding"
+    domain: eai:Endpoint
+    range: eai:Binding
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: bindsOperation
+  namespace: eai
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "binds operation"
+    domain: eai:Binding
+    range: eai:Operation
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: hasMessageUse
+  namespace: eai
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "has message use"
+    domain: eai:Operation
+    range: eai:MessageUse
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: usesSchema
+  namespace: eai
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "uses schema"
+    domain: eai:MessageUse
+    range: eai:SchemaComponent
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: hasField
+  namespace: eai
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "has field"
+    domain: eai:SchemaComponent
+    range: eai:SchemaComponent
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: referencesComponent
+  namespace: eai
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "references component"
+    domain: eai:SchemaComponent
+    range: eai:SchemaComponent
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: invokes
+  namespace: eai
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "invokes"
+    domain: eai:IntegrationFlow
+    range: eai:Operation
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: publishesTo
+  namespace: eai
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "publishes to"
+    domain: eai:IntegrationFlow
+    range: eai:Channel
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: consumesFrom
+  namespace: eai
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "consumes from"
+    domain: eai:IntegrationFlow
+    range: eai:Channel
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: carries
+  namespace: eai
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "carries"
+    domain: eai:Channel
+    range: eai:SchemaComponent
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: readsField
+  namespace: eai
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "reads field"
+    domain: eai:IntegrationFlow
+    range: eai:SchemaComponent
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: implementsPattern
+  namespace: eai
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "implements pattern"
+    domain: eai:IntegrationFlow
+    range: eai:IntegrationPattern
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: usesMapping
+  namespace: eai
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "uses mapping"
+    domain: eai:IntegrationFlow
+    range: eai:Mapping
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: sourceField
+  namespace: eai
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "source field"
+    domain: eai:Mapping
+    range: eai:SchemaComponent
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: targetField
+  namespace: eai
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "target field"
+    domain: eai:Mapping
+    range: eai:SchemaComponent
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: mapsFaultTo
+  namespace: eai
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "maps fault to"
+    domain: eai:MessageUse
+    range: eai:MessageUse
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: citesPrinciple
+  namespace: eai
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "cites principle"
+    domain: sdlc:Decision
+    range: eai:DesignPrinciple
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: sourceLocation
+  namespace: eai
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "source location"
+    domain: prov:Entity
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: formatVersion
+  namespace: eai
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "format version"
+    domain: eai:Contract
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: schemaDialect
+  namespace: eai
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "schema dialect"
+    domain: eai:SchemaComponent
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: referenceText
+  namespace: eai
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "reference text"
+    domain: eai:SchemaComponent
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: componentKind
+  namespace: eai
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "component kind"
+    domain: eai:SchemaComponent
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: messageRole
+  namespace: eai
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "message role"
+    domain: eai:MessageUse
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: mediaType
+  namespace: eai
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "media type"
+    domain: eai:MessageUse
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: statusCode
+  namespace: eai
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "status code"
+    domain: eai:MessageUse
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: httpMethod
+  namespace: eai
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "http method"
+    domain: eai:Operation
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: pathTemplate
+  namespace: eai
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "path template"
+    domain: eai:Operation
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: operationId
+  namespace: eai
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "operation id"
+    domain: eai:Operation
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: bindingStyle
+  namespace: eai
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "binding style"
+    domain: eai:Binding
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: bindingUse
+  namespace: eai
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "binding use"
+    domain: eai:MessageUse
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: transformationRule
+  namespace: eai
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "transformation rule"
+    domain: eai:Mapping
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: messagingPatterns
+  namespace: eai
+spec:
+  rdf:
+    type: skos:ConceptScheme
+  skos:
+    prefLabel: "messaging patterns"
+  dcterms:
+    bibliographicCitation: "https://www.enterpriseintegrationpatterns.com/patterns/messaging/"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: messageTranslator
+  namespace: eai
+spec:
+  rdf:
+    type: eai:IntegrationPattern
+  skos:
+    prefLabel: "Message Translator"
+    inScheme: eai:messagingPatterns
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: contentBasedRouter
+  namespace: eai
+spec:
+  rdf:
+    type: eai:IntegrationPattern
+  skos:
+    prefLabel: "Content-Based Router"
+    inScheme: eai:messagingPatterns
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: requestReply
+  namespace: eai
+spec:
+  rdf:
+    type: eai:IntegrationPattern
+  skos:
+    prefLabel: "Request-Reply"
+    inScheme: eai:messagingPatterns
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: correlationIdentifier
+  namespace: eai
+spec:
+  rdf:
+    type: eai:IntegrationPattern
+  skos:
+    prefLabel: "Correlation Identifier"
+    inScheme: eai:messagingPatterns
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: publishSubscribeChannel
+  namespace: eai
+spec:
+  rdf:
+    type: eai:IntegrationPattern
+  skos:
+    prefLabel: "Publish-Subscribe Channel"
+    inScheme: eai:messagingPatterns
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: servicePrinciples
+  namespace: eai
+spec:
+  rdf:
+    type: skos:ConceptScheme
+  skos:
+    prefLabel: "service principles"
+  dcterms:
+    bibliographicCitation: "https://www.thomaserl.com/book/service-oriented-architecture-concepts-technology-and-design/table-of-contents/index.html"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: serviceLooseCoupling
+  namespace: eai
+spec:
+  rdf:
+    type: eai:DesignPrinciple
+  skos:
+    prefLabel: "Service Loose Coupling"
+    inScheme: eai:servicePrinciples
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: serviceAbstraction
+  namespace: eai
+spec:
+  rdf:
+    type: eai:DesignPrinciple
+  skos:
+    prefLabel: "Service Abstraction"
+    inScheme: eai:servicePrinciples
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: serviceAutonomy
+  namespace: eai
+spec:
+  rdf:
+    type: eai:DesignPrinciple
+  skos:
+    prefLabel: "Service Autonomy"
+    inScheme: eai:servicePrinciples
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: ServiceInterface
+  namespace: eai
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: prov:Entity
+    label: "service interface"
+    comment: "An abstract set of operations, such as a WSDL port type."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: MessageDefinition
+  namespace: eai
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: prov:Entity
+    label: "message definition"
+    comment: "A reusable abstract message identified within a contract."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: MessagePart
+  namespace: eai
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: prov:Entity
+    label: "message part"
+    comment: "A named part of a message, declared with an element or type."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: hasEndpoint
+  namespace: eai
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "has endpoint"
+    domain: eai:Service
+    range: eai:Endpoint
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: bindsInterface
+  namespace: eai
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "binds interface"
+    domain: eai:Binding
+    range: eai:ServiceInterface
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: hasOperation
+  namespace: eai
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "has operation"
+    domain: eai:ServiceInterface
+    range: eai:Operation
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: abstractMessage
+  namespace: eai
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "abstract message"
+    domain: eai:MessageUse
+    range: eai:MessageDefinition
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: hasPart
+  namespace: eai
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "has part"
+    domain: eai:MessageDefinition
+    range: eai:MessagePart
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: selectsPart
+  namespace: eai
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "selects part"
+    domain: eai:MessageUse
+    range: eai:MessagePart
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: partElement
+  namespace: eai
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "part element"
+    domain: eai:MessagePart
+    range: eai:SchemaComponent
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: partType
+  namespace: eai
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "part type"
+    domain: eai:MessagePart
+    range: rdfs:Resource
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: declaredType
+  namespace: eai
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "declared type"
+    domain: eai:SchemaComponent
+    range: rdfs:Resource
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: targetNamespace
+  namespace: eai
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "target namespace"
+    domain: eai:SchemaComponent
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: soapVersion
+  namespace: eai
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "SOAP version"
+    domain: eai:Binding
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: usesBinding
+  namespace: eai
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "uses binding"
+    domain: eai:MessageUse
+    range: eai:Binding
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: soapPlacement
+  namespace: eai
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "SOAP placement"
+    domain: eai:MessageUse
+    range: xsd:string

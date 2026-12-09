@@ -11,13 +11,22 @@ npx @chthonios/context@next install --server http://localhost:8080/iac
 
 Nothing runs during `npm install`, and the CLI keeps no local state: the server records what was installed.
 
-## Publishing patches from main
+## Local releases
 
-In the npm package settings for `@chthonios/context`, add a GitHub Actions trusted publisher. Enter `craigparra` as the owner, `chthonios-context` as the repository and `npm-patch.yml` as the workflow filename. Leave the environment blank and enable direct `npm publish`. GitHub supplies a short-lived credential for the publish job. [npm trusted publishing](https://docs.npmjs.com/trusted-publishers/)
+The npm package and the eval Docker image share a release version. From the repository root, build both locally. The release script renders the graph views, runs the installer tests against a disposable server and builds the matching eval image.
 
-Each push to `main` queues a release. The workflow adds its run number to the patch number in `installer/package.json`. With the current base of `0.1.0`, run 1 builds `0.1.1` and run 2 builds `0.1.2`. A failed build can leave a gap. A rerun uses the same version. The bump happens in the runner's checkout.
+```sh
+version=0.1.2
+installer/scripts/release.sh "$version"
+(cd installer && npm pack)
+```
 
-The build uses `installer/scripts/release.sh` to render the graph views and run the unit and real-server integration tests. The publish job sends the tested tarball to npm under `next`. Use `npm view @chthonios/context dist-tags` to check registry visibility after processing. Eval users also need the Docker image `chthonios/context-eval:<version>` published separately.
+Publish the eval image first so an installer fetched from npm can pull its matching image immediately. Publish the tested tarball under the prerelease tag.
+
+```sh
+docker push "chthonios/context-eval:$version"
+npm publish "installer/chthonios-context-$version.tgz" --access public --tag next
+```
 
 ## Requirements
 

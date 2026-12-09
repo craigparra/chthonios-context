@@ -7,7 +7,7 @@ metadata:
     iac.chthonios.org/version: '1.0.0'
     eval.chthonios.org/class: 'eval:Evidence'
     eval.chthonios.org/super-classes: 'prov:Entity, rdfs:Resource'
-    eval.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml'
+    eval.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml'
 spec:
   apiVersion: 'eval.chthonios.org/v1'
   kind: Evidence
@@ -390,6 +390,14 @@ spec:
                 valid:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
                   description: 'valid (dcterms:valid, domain rdfs:Resource, range rdfs:Literal, no declared domain)'
+            eai:
+              type: object
+              description: 'eai properties whose domain is eval:Evidence or one of its super-classes'
+              additionalProperties: false
+              properties:
+                sourceLocation:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
+                  description: 'sourceLocation (eai:sourceLocation, domain prov:Entity, range xsd:string)'
             eval:
               type: object
               description: 'eval properties whose domain is eval:Evidence or one of its super-classes'
@@ -1193,7 +1201,7 @@ metadata:
     iac.chthonios.org/version: '1.0.0'
     eval.chthonios.org/class: 'eval:Basis'
     eval.chthonios.org/super-classes: 'skos:Concept, rdfs:Resource'
-    eval.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml'
+    eval.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml'
 spec:
   apiVersion: 'eval.chthonios.org/v1'
   kind: Basis
@@ -1573,6 +1581,11 @@ spec:
                 valid:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
                   description: 'valid (dcterms:valid, domain rdfs:Resource, range rdfs:Literal, no declared domain)'
+            eai:
+              type: object
+              description: 'eai properties whose domain is eval:Basis or one of its super-classes'
+              additionalProperties: false
+              properties: {}
             eval:
               type: object
               description: 'eval properties whose domain is eval:Basis or one of its super-classes'
@@ -2331,7 +2344,7 @@ metadata:
     iac.chthonios.org/version: '1.0.0'
     eval.chthonios.org/class: 'eval:Assessment'
     eval.chthonios.org/super-classes: 'prov:Entity, rdfs:Resource'
-    eval.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml'
+    eval.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml'
 spec:
   apiVersion: 'eval.chthonios.org/v1'
   kind: Assessment
@@ -2714,6 +2727,14 @@ spec:
                 valid:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
                   description: 'valid (dcterms:valid, domain rdfs:Resource, range rdfs:Literal, no declared domain)'
+            eai:
+              type: object
+              description: 'eai properties whose domain is eval:Assessment or one of its super-classes'
+              additionalProperties: false
+              properties:
+                sourceLocation:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
+                  description: 'sourceLocation (eai:sourceLocation, domain prov:Entity, range xsd:string)'
             eval:
               type: object
               description: 'eval properties whose domain is eval:Assessment or one of its super-classes'
@@ -3532,7 +3553,7 @@ metadata:
     iac.chthonios.org/version: '1.0.0'
     eval.chthonios.org/class: 'eval:Method'
     eval.chthonios.org/super-classes: 'prov:Plan, prov:Entity, rdfs:Resource'
-    eval.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml'
+    eval.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml'
 spec:
   apiVersion: 'eval.chthonios.org/v1'
   kind: Method
@@ -3915,6 +3936,14 @@ spec:
                 valid:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
                   description: 'valid (dcterms:valid, domain rdfs:Resource, range rdfs:Literal, no declared domain)'
+            eai:
+              type: object
+              description: 'eai properties whose domain is eval:Method or one of its super-classes'
+              additionalProperties: false
+              properties:
+                sourceLocation:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
+                  description: 'sourceLocation (eai:sourceLocation, domain prov:Entity, range xsd:string)'
             eval:
               type: object
               description: 'eval properties whose domain is eval:Method or one of its super-classes'
@@ -4703,7 +4732,7 @@ metadata:
     iac.chthonios.org/version: '1.0.0'
     eval.chthonios.org/class: 'eval:Heuristic'
     eval.chthonios.org/super-classes: 'prov:Plan, prov:Entity, rdfs:Resource'
-    eval.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml'
+    eval.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml'
 spec:
   apiVersion: 'eval.chthonios.org/v1'
   kind: Heuristic
@@ -5086,6 +5115,14 @@ spec:
                 valid:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
                   description: 'valid (dcterms:valid, domain rdfs:Resource, range rdfs:Literal, no declared domain)'
+            eai:
+              type: object
+              description: 'eai properties whose domain is eval:Heuristic or one of its super-classes'
+              additionalProperties: false
+              properties:
+                sourceLocation:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
+                  description: 'sourceLocation (eai:sourceLocation, domain prov:Entity, range xsd:string)'
             eval:
               type: object
               description: 'eval properties whose domain is eval:Heuristic or one of its super-classes'
@@ -5889,7 +5926,7 @@ metadata:
     iac.chthonios.org/version: '1.0.0'
     eval.chthonios.org/class: 'eval:Mode'
     eval.chthonios.org/super-classes: 'skos:Concept, rdfs:Resource'
-    eval.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml'
+    eval.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml'
 spec:
   apiVersion: 'eval.chthonios.org/v1'
   kind: Mode
@@ -6269,6 +6306,11 @@ spec:
                 valid:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
                   description: 'valid (dcterms:valid, domain rdfs:Resource, range rdfs:Literal, no declared domain)'
+            eai:
+              type: object
+              description: 'eai properties whose domain is eval:Mode or one of its super-classes'
+              additionalProperties: false
+              properties: {}
             eval:
               type: object
               description: 'eval properties whose domain is eval:Mode or one of its super-classes'
@@ -7027,7 +7069,7 @@ metadata:
     iac.chthonios.org/version: '1.0.0'
     eval.chthonios.org/class: 'eval:Corpus'
     eval.chthonios.org/super-classes: 'dcmitype:Collection, prov:Entity, rdfs:Resource'
-    eval.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml'
+    eval.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml'
 spec:
   apiVersion: 'eval.chthonios.org/v1'
   kind: Corpus
@@ -7419,6 +7461,14 @@ spec:
                 accrualPolicy:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Values"
                   description: 'accrualPolicy (dcterms:accrualPolicy, domain dcmitype:Collection, range none)'
+            eai:
+              type: object
+              description: 'eai properties whose domain is eval:Corpus or one of its super-classes'
+              additionalProperties: false
+              properties:
+                sourceLocation:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
+                  description: 'sourceLocation (eai:sourceLocation, domain prov:Entity, range xsd:string)'
             eval:
               type: object
               description: 'eval properties whose domain is eval:Corpus or one of its super-classes'
@@ -8201,7 +8251,7 @@ metadata:
     iac.chthonios.org/version: '1.0.0'
     eval.chthonios.org/class: 'eval:CorpusGenre'
     eval.chthonios.org/super-classes: 'skos:Concept, rdfs:Resource'
-    eval.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml'
+    eval.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml'
 spec:
   apiVersion: 'eval.chthonios.org/v1'
   kind: CorpusGenre
@@ -8581,6 +8631,11 @@ spec:
                 valid:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
                   description: 'valid (dcterms:valid, domain rdfs:Resource, range rdfs:Literal, no declared domain)'
+            eai:
+              type: object
+              description: 'eai properties whose domain is eval:CorpusGenre or one of its super-classes'
+              additionalProperties: false
+              properties: {}
             eval:
               type: object
               description: 'eval properties whose domain is eval:CorpusGenre or one of its super-classes'
@@ -9339,7 +9394,7 @@ metadata:
     iac.chthonios.org/version: '1.0.0'
     eval.chthonios.org/class: 'eval:Access'
     eval.chthonios.org/super-classes: 'skos:Concept, dcterms:RightsStatement, rdfs:Resource'
-    eval.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml'
+    eval.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml'
 spec:
   apiVersion: 'eval.chthonios.org/v1'
   kind: Access
@@ -9719,6 +9774,11 @@ spec:
                 valid:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
                   description: 'valid (dcterms:valid, domain rdfs:Resource, range rdfs:Literal, no declared domain)'
+            eai:
+              type: object
+              description: 'eai properties whose domain is eval:Access or one of its super-classes'
+              additionalProperties: false
+              properties: {}
             eval:
               type: object
               description: 'eval properties whose domain is eval:Access or one of its super-classes'
@@ -10477,7 +10537,7 @@ metadata:
     iac.chthonios.org/version: '1.0.0'
     eval.chthonios.org/class: 'eval:Session'
     eval.chthonios.org/super-classes: 'prov:Activity, rdfs:Resource'
-    eval.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml'
+    eval.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml'
 spec:
   apiVersion: 'eval.chthonios.org/v1'
   kind: Session
@@ -10857,6 +10917,11 @@ spec:
                 valid:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
                   description: 'valid (dcterms:valid, domain rdfs:Resource, range rdfs:Literal, no declared domain)'
+            eai:
+              type: object
+              description: 'eai properties whose domain is eval:Session or one of its super-classes'
+              additionalProperties: false
+              properties: {}
             eval:
               type: object
               description: 'eval properties whose domain is eval:Session or one of its super-classes'

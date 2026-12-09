@@ -1,0 +1,204 @@
+PREFIX eai: <https://chthonios.org/ns/eai#>
+PREFIX sdlc: <https://chthonios.org/ns/sdlc#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX vann: <http://purl.org/vocab/vann/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX bibo: <http://purl.org/ontology/bibo/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+<https://chthonios.org/ns/eai> a owl:Ontology ;
+    dcterms:title "Enterprise application integration" ;
+    vann:preferredNamespacePrefix "eai" ;
+    vann:preferredNamespaceUri "https://chthonios.org/ns/eai#" ;
+    owl:versionInfo "1.0.0" .
+
+eai:Service a owl:Class ; rdfs:subClassOf prov:Entity ;
+    rdfs:label "service" ; rdfs:comment "Software that offers a capability through a published contract." .
+
+eai:Capability a owl:Class ; rdfs:subClassOf prov:Entity ;
+    rdfs:label "capability" ; rdfs:comment "An outcome a service enables for a consumer." .
+
+eai:Contract a owl:Class ; rdfs:subClassOf bibo:Document ;
+    rdfs:label "contract" ; rdfs:comment "A particular version of an interface description." .
+
+eai:Operation a owl:Class ; rdfs:subClassOf prov:Entity ;
+    rdfs:label "operation" ; rdfs:comment "A contract-scoped interaction with a service." .
+
+eai:Binding a owl:Class ; rdfs:subClassOf prov:Entity ;
+    rdfs:label "binding" ; rdfs:comment "A concrete protocol and message format for an interface." .
+
+eai:Endpoint a owl:Class ; rdfs:subClassOf prov:Entity ;
+    rdfs:label "endpoint" ; rdfs:comment "A location exposing a binding." .
+
+eai:MessageUse a owl:Class ; rdfs:subClassOf prov:Entity ;
+    rdfs:label "message use" ; rdfs:comment "A parameter, request, response, header or fault in a particular operation." .
+
+eai:SchemaComponent a owl:Class ; rdfs:subClassOf prov:Entity ;
+    rdfs:label "schema component" ; rdfs:comment "An addressable schema, element, attribute, type or field in a source artifact." .
+
+eai:Channel a owl:Class ; rdfs:subClassOf prov:Entity ;
+    rdfs:label "channel" ; rdfs:comment "A named destination through which messages are exchanged." .
+
+eai:IntegrationFlow a owl:Class ; rdfs:subClassOf prov:Entity ;
+    rdfs:label "integration flow" ; rdfs:comment "A sequence of interactions connecting applications." .
+
+eai:Mapping a owl:Class ; rdfs:subClassOf prov:Entity ;
+    rdfs:label "mapping" ; rdfs:comment "A documented transformation between two schema components." .
+
+eai:IntegrationPattern a owl:Class ; rdfs:subClassOf skos:Concept ;
+    rdfs:label "integration pattern" ; rdfs:comment "A recurring integration problem and solution." .
+
+eai:DesignPrinciple a owl:Class ; rdfs:subClassOf skos:Concept ;
+    rdfs:label "design principle" ; rdfs:comment "A service design principle cited by an architectural decision." .
+
+eai:providesCapability a owl:ObjectProperty ; rdfs:label "provides capability" ;
+    rdfs:domain eai:Service ; rdfs:range eai:Capability .
+
+eai:hasContract a owl:ObjectProperty ; rdfs:label "has contract" ;
+    rdfs:domain eai:Service ; rdfs:range eai:Contract .
+
+eai:declaresOperation a owl:ObjectProperty ; rdfs:label "declares operation" ;
+    rdfs:domain eai:Contract ; rdfs:range eai:Operation .
+
+eai:exposesBinding a owl:ObjectProperty ; rdfs:label "exposes binding" ;
+    rdfs:domain eai:Endpoint ; rdfs:range eai:Binding .
+
+eai:bindsOperation a owl:ObjectProperty ; rdfs:label "binds operation" ;
+    rdfs:domain eai:Binding ; rdfs:range eai:Operation .
+
+eai:hasMessageUse a owl:ObjectProperty ; rdfs:label "has message use" ;
+    rdfs:domain eai:Operation ; rdfs:range eai:MessageUse .
+
+eai:usesSchema a owl:ObjectProperty ; rdfs:label "uses schema" ;
+    rdfs:domain eai:MessageUse ; rdfs:range eai:SchemaComponent .
+
+eai:hasField a owl:ObjectProperty ; rdfs:label "has field" ;
+    rdfs:domain eai:SchemaComponent ; rdfs:range eai:SchemaComponent .
+
+eai:referencesComponent a owl:ObjectProperty ; rdfs:label "references component" ;
+    rdfs:domain eai:SchemaComponent ; rdfs:range eai:SchemaComponent .
+
+eai:invokes a owl:ObjectProperty ; rdfs:label "invokes" ;
+    rdfs:domain eai:IntegrationFlow ; rdfs:range eai:Operation .
+
+eai:publishesTo a owl:ObjectProperty ; rdfs:label "publishes to" ;
+    rdfs:domain eai:IntegrationFlow ; rdfs:range eai:Channel .
+
+eai:consumesFrom a owl:ObjectProperty ; rdfs:label "consumes from" ;
+    rdfs:domain eai:IntegrationFlow ; rdfs:range eai:Channel .
+
+eai:carries a owl:ObjectProperty ; rdfs:label "carries" ;
+    rdfs:domain eai:Channel ; rdfs:range eai:SchemaComponent .
+
+eai:readsField a owl:ObjectProperty ; rdfs:label "reads field" ;
+    rdfs:domain eai:IntegrationFlow ; rdfs:range eai:SchemaComponent .
+
+eai:implementsPattern a owl:ObjectProperty ; rdfs:label "implements pattern" ;
+    rdfs:domain eai:IntegrationFlow ; rdfs:range eai:IntegrationPattern .
+
+eai:usesMapping a owl:ObjectProperty ; rdfs:label "uses mapping" ;
+    rdfs:domain eai:IntegrationFlow ; rdfs:range eai:Mapping .
+
+eai:sourceField a owl:ObjectProperty ; rdfs:label "source field" ;
+    rdfs:domain eai:Mapping ; rdfs:range eai:SchemaComponent .
+
+eai:targetField a owl:ObjectProperty ; rdfs:label "target field" ;
+    rdfs:domain eai:Mapping ; rdfs:range eai:SchemaComponent .
+
+eai:mapsFaultTo a owl:ObjectProperty ; rdfs:label "maps fault to" ;
+    rdfs:domain eai:MessageUse ; rdfs:range eai:MessageUse .
+
+eai:citesPrinciple a owl:ObjectProperty ; rdfs:label "cites principle" ;
+    rdfs:domain sdlc:Decision ; rdfs:range eai:DesignPrinciple .
+
+eai:sourceLocation a owl:DatatypeProperty ; rdfs:label "source location" ;
+    rdfs:domain prov:Entity ; rdfs:range xsd:string .
+
+eai:formatVersion a owl:DatatypeProperty ; rdfs:label "format version" ;
+    rdfs:domain eai:Contract ; rdfs:range xsd:string .
+
+eai:schemaDialect a owl:DatatypeProperty ; rdfs:label "schema dialect" ;
+    rdfs:domain eai:SchemaComponent ; rdfs:range xsd:string .
+
+eai:referenceText a owl:DatatypeProperty ; rdfs:label "reference text" ;
+    rdfs:domain eai:SchemaComponent ; rdfs:range xsd:string .
+
+eai:componentKind a owl:DatatypeProperty ; rdfs:label "component kind" ;
+    rdfs:domain eai:SchemaComponent ; rdfs:range xsd:string .
+
+eai:messageRole a owl:DatatypeProperty ; rdfs:label "message role" ;
+    rdfs:domain eai:MessageUse ; rdfs:range xsd:string .
+
+eai:mediaType a owl:DatatypeProperty ; rdfs:label "media type" ;
+    rdfs:domain eai:MessageUse ; rdfs:range xsd:string .
+
+eai:statusCode a owl:DatatypeProperty ; rdfs:label "status code" ;
+    rdfs:domain eai:MessageUse ; rdfs:range xsd:string .
+
+eai:httpMethod a owl:DatatypeProperty ; rdfs:label "http method" ;
+    rdfs:domain eai:Operation ; rdfs:range xsd:string .
+
+eai:pathTemplate a owl:DatatypeProperty ; rdfs:label "path template" ;
+    rdfs:domain eai:Operation ; rdfs:range xsd:string .
+
+eai:operationId a owl:DatatypeProperty ; rdfs:label "operation id" ;
+    rdfs:domain eai:Operation ; rdfs:range xsd:string .
+
+eai:bindingStyle a owl:DatatypeProperty ; rdfs:label "binding style" ;
+    rdfs:domain eai:Binding ; rdfs:range xsd:string .
+
+eai:bindingUse a owl:DatatypeProperty ; rdfs:label "binding use" ;
+    rdfs:domain eai:MessageUse ; rdfs:range xsd:string .
+
+eai:transformationRule a owl:DatatypeProperty ; rdfs:label "transformation rule" ;
+    rdfs:domain eai:Mapping ; rdfs:range xsd:string .
+
+eai:messagingPatterns a skos:ConceptScheme ; skos:prefLabel "messaging patterns" ;
+    dcterms:bibliographicCitation "https://www.enterpriseintegrationpatterns.com/patterns/messaging/" .
+eai:messageTranslator a eai:IntegrationPattern ; skos:prefLabel "Message Translator" ; skos:inScheme eai:messagingPatterns .
+eai:contentBasedRouter a eai:IntegrationPattern ; skos:prefLabel "Content-Based Router" ; skos:inScheme eai:messagingPatterns .
+eai:requestReply a eai:IntegrationPattern ; skos:prefLabel "Request-Reply" ; skos:inScheme eai:messagingPatterns .
+eai:correlationIdentifier a eai:IntegrationPattern ; skos:prefLabel "Correlation Identifier" ; skos:inScheme eai:messagingPatterns .
+eai:publishSubscribeChannel a eai:IntegrationPattern ; skos:prefLabel "Publish-Subscribe Channel" ; skos:inScheme eai:messagingPatterns .
+
+eai:servicePrinciples a skos:ConceptScheme ; skos:prefLabel "service principles" ;
+    dcterms:bibliographicCitation "https://www.thomaserl.com/book/service-oriented-architecture-concepts-technology-and-design/table-of-contents/index.html" .
+eai:serviceLooseCoupling a eai:DesignPrinciple ; skos:prefLabel "Service Loose Coupling" ; skos:inScheme eai:servicePrinciples .
+eai:serviceAbstraction a eai:DesignPrinciple ; skos:prefLabel "Service Abstraction" ; skos:inScheme eai:servicePrinciples .
+eai:serviceAutonomy a eai:DesignPrinciple ; skos:prefLabel "Service Autonomy" ; skos:inScheme eai:servicePrinciples .
+
+eai:ServiceInterface a owl:Class ; rdfs:subClassOf prov:Entity ;
+    rdfs:label "service interface" ; rdfs:comment "An abstract set of operations, such as a WSDL port type." .
+eai:MessageDefinition a owl:Class ; rdfs:subClassOf prov:Entity ;
+    rdfs:label "message definition" ; rdfs:comment "A reusable abstract message identified within a contract." .
+eai:MessagePart a owl:Class ; rdfs:subClassOf prov:Entity ;
+    rdfs:label "message part" ; rdfs:comment "A named part of a message, declared with an element or type." .
+eai:hasEndpoint a owl:ObjectProperty ; rdfs:label "has endpoint" ;
+    rdfs:domain eai:Service ; rdfs:range eai:Endpoint .
+eai:bindsInterface a owl:ObjectProperty ; rdfs:label "binds interface" ;
+    rdfs:domain eai:Binding ; rdfs:range eai:ServiceInterface .
+eai:hasOperation a owl:ObjectProperty ; rdfs:label "has operation" ;
+    rdfs:domain eai:ServiceInterface ; rdfs:range eai:Operation .
+eai:abstractMessage a owl:ObjectProperty ; rdfs:label "abstract message" ;
+    rdfs:domain eai:MessageUse ; rdfs:range eai:MessageDefinition .
+eai:hasPart a owl:ObjectProperty ; rdfs:label "has part" ;
+    rdfs:domain eai:MessageDefinition ; rdfs:range eai:MessagePart .
+eai:selectsPart a owl:ObjectProperty ; rdfs:label "selects part" ;
+    rdfs:domain eai:MessageUse ; rdfs:range eai:MessagePart .
+eai:partElement a owl:ObjectProperty ; rdfs:label "part element" ;
+    rdfs:domain eai:MessagePart ; rdfs:range eai:SchemaComponent .
+eai:partType a owl:ObjectProperty ; rdfs:label "part type" ;
+    rdfs:domain eai:MessagePart ; rdfs:range rdfs:Resource .
+eai:declaredType a owl:ObjectProperty ; rdfs:label "declared type" ;
+    rdfs:domain eai:SchemaComponent ; rdfs:range rdfs:Resource .
+eai:targetNamespace a owl:DatatypeProperty ; rdfs:label "target namespace" ;
+    rdfs:domain eai:SchemaComponent ; rdfs:range xsd:string .
+eai:soapVersion a owl:DatatypeProperty ; rdfs:label "SOAP version" ;
+    rdfs:domain eai:Binding ; rdfs:range xsd:string .
+eai:usesBinding a owl:ObjectProperty ; rdfs:label "uses binding" ;
+    rdfs:domain eai:MessageUse ; rdfs:range eai:Binding .
+eai:soapPlacement a owl:DatatypeProperty ; rdfs:label "SOAP placement" ;
+    rdfs:domain eai:MessageUse ; rdfs:range xsd:string .
