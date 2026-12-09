@@ -1,6 +1,6 @@
 import { test, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
-import { rmSync } from 'node:fs';
+import { readFileSync, rmSync } from 'node:fs';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { parse } from 'yaml';
@@ -69,7 +69,8 @@ test('--json prints only JSON on stdout', async () => {
   assert.equal(r.code, 0, r.stderr);
   const summary = JSON.parse(r.stdout);
   assert.equal(summary.state, 'empty');
-  assert.match(r.stderr, /@chthonios\/context 0\.1\.0 \(bundle hash-0\.1\.0\)/);
+  const { version } = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
+  assert.ok(r.stderr.includes(`@chthonios/context ${version} (bundle hash-0.1.0)`), r.stderr);
 });
 
 test('install, verify and uninstall run through the CLI with the command code as exit code', async () => {
