@@ -1,0 +1,242 @@
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: babok
+  namespace: babok
+spec:
+  rdf:
+    type: owl:Ontology
+  dcterms:
+    title: "BABOK business analysis terminology"
+  vann:
+    preferredNamespacePrefix: "babok"
+    preferredNamespaceUri: "https://chthonios.org/ns/babok#"
+  owl:
+    versionInfo: "1.0.0"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: BusinessAnalysisTerm
+  namespace: babok
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: skos:Concept
+    label: { value: "business analysis term", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: scheme
+  namespace: babok
+spec:
+  rdf:
+    type: skos:ConceptScheme
+  dcterms:
+    title: "BABOK business analysis terminology"
+    bibliographicCitation: "IIBA, BABOK Guide v3, Appendix A. https://www.iiba.org/career-resources/a-business-analysis-professionals-foundation-for-success/babok/glossary/"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: change
+  namespace: babok
+spec:
+  rdf:
+    type: babok:BusinessAnalysisTerm
+  skos:
+    inScheme: babok:scheme
+    prefLabel: { value: "Change", language: en }
+    definition: { value: "A transformation undertaken in response to a need.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: need
+  namespace: babok
+spec:
+  rdf:
+    type: babok:BusinessAnalysisTerm
+  skos:
+    inScheme: babok:scheme
+    prefLabel: { value: "Need", language: en }
+    definition: { value: "A problem or opportunity that motivates action.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: solution
+  namespace: babok
+spec:
+  rdf:
+    type: babok:BusinessAnalysisTerm
+  skos:
+    inScheme: babok:scheme
+    prefLabel: { value: "Solution", language: en }
+    definition: { value: "A way to address a need in a particular setting.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: stakeholder
+  namespace: babok
+spec:
+  rdf:
+    type: babok:BusinessAnalysisTerm
+  skos:
+    inScheme: babok:scheme
+    prefLabel: { value: "Stakeholder", language: en }
+    definition: { value: "A person or group with an interest in a change, need or solution.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: value
+  namespace: babok
+spec:
+  rdf:
+    type: babok:BusinessAnalysisTerm
+  skos:
+    inScheme: babok:scheme
+    prefLabel: { value: "Value", language: en }
+    definition: { value: "The benefit or worth a stakeholder associates with an outcome.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: context
+  namespace: babok
+spec:
+  rdf:
+    type: babok:BusinessAnalysisTerm
+  skos:
+    inScheme: babok:scheme
+    prefLabel: { value: "Context", language: en }
+    definition: { value: "The circumstances that shape a change and its interpretation.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: requirement
+  namespace: babok
+spec:
+  rdf:
+    type: babok:BusinessAnalysisTerm
+  skos:
+    inScheme: babok:scheme
+    prefLabel: { value: "Requirement", language: en }
+    definition: { value: "An expression of a need that can guide analysis and design.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: business-requirement
+  namespace: babok
+spec:
+  rdf:
+    type: babok:BusinessAnalysisTerm
+  skos:
+    inScheme: babok:scheme
+    prefLabel: { value: "Business requirement", language: en }
+    broader: babok:requirement
+    definition: { value: "An enterprise goal or outcome that explains why a change is being undertaken.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: stakeholder-requirement
+  namespace: babok
+spec:
+  rdf:
+    type: babok:BusinessAnalysisTerm
+  skos:
+    inScheme: babok:scheme
+    prefLabel: { value: "Stakeholder requirement", language: en }
+    broader: babok:requirement
+    definition: { value: "What a particular stakeholder needs from a change.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: solution-requirement
+  namespace: babok
+spec:
+  rdf:
+    type: babok:BusinessAnalysisTerm
+  skos:
+    inScheme: babok:scheme
+    prefLabel: { value: "Solution requirement", language: en }
+    broader: babok:requirement
+    definition: { value: "A capability or quality the solution must provide.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: functional-requirement
+  namespace: babok
+spec:
+  rdf:
+    type: babok:BusinessAnalysisTerm
+  skos:
+    inScheme: babok:scheme
+    prefLabel: { value: "Functional requirement", language: en }
+    broader: babok:solution-requirement
+    definition: { value: "Behavior the solution must support.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: non-functional-requirement
+  namespace: babok
+spec:
+  rdf:
+    type: babok:BusinessAnalysisTerm
+  skos:
+    inScheme: babok:scheme
+    prefLabel: { value: "Non-functional requirement", language: en }
+    altLabel: { value: "Quality of service requirement", language: en }
+    broader: babok:solution-requirement
+    definition: { value: "A quality or operating condition the solution must meet.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: transition-requirement
+  namespace: babok
+spec:
+  rdf:
+    type: babok:BusinessAnalysisTerm
+  skos:
+    inScheme: babok:scheme
+    prefLabel: { value: "Transition requirement", language: en }
+    broader: babok:requirement
+    definition: { value: "A temporary capability needed to move from the current state to the future state.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: acceptance-criteria
+  namespace: babok
+spec:
+  rdf:
+    type: babok:BusinessAnalysisTerm
+  skos:
+    inScheme: babok:scheme
+    prefLabel: { value: "Acceptance criteria", language: en }
+    definition: { value: "Conditions used to decide whether an outcome is acceptable.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: requirements-traceability
+  namespace: babok
+spec:
+  rdf:
+    type: babok:BusinessAnalysisTerm
+  skos:
+    inScheme: babok:scheme
+    prefLabel: { value: "Requirements traceability", language: en }
+    definition: { value: "The ability to follow a requirement from its origins through related designs and implementation.", language: en }

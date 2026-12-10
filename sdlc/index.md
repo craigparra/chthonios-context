@@ -17,7 +17,7 @@ sources:
     title: ISO/IEC 25010 Product quality model
 ---
 
-Part of the [chthonios context reference](../context/index.md). The vocabulary is [`index.ttl`](index.ttl), with the namespace `https://chthonios.org/ns/sdlc#` (version `1.0.0`). Its current statements can be browsed as a graph in [`index.html`](index.html).
+Part of the [chthonios context reference](../context/index.md). The vocabulary is [`index.ttl`](index.ttl), with the namespace `https://chthonios.org/ns/sdlc#` (version `1.1.0`). Its current statements can be browsed as a graph in [`index.html`](index.html).
 
 `sdlc` traces software delivery from requirements to test results, over time. It defines only what the standards don't: the structure of a user story and an acceptance criterion, reusable clauses, step patterns, decisions, targets, findings and coverage. Requirements, tests, tickets and versions are [OSLC](../oslc/index.md) terms, provenance is [PROV](../prov/index.md), and requirement strength is [BCP 14](../bcp14/index.md). It covers delivery only, not project governance or finance.
 
@@ -54,7 +54,9 @@ A criterion's `given`, `when` and `then`, and a story's `iWant`, each point to a
 | `QualityScheme` | The eight ISO/IEC 25010 characteristics |
 | `ConstraintScheme` | `language`, `runtime`, `platform`, `hosting`, `data-store`, `interface`, `regulatory` |
 | `LanguageScheme`, `ResultScheme`, `DecisionStatusScheme` | Programming languages; test results; `proposed`, `accepted`, `superseded`, `deprecated`, `rejected` |
-| `MethodologyScheme` | Scrum, Kanban, XP, BDD and TDD, and the artefacts they name, each `rdfs:seeAlso` the class that models it |
+| `MethodologyScheme` | Scrum, Kanban, XP, BDD, TDD, associated artefacts, and continuous integration, delivery and deployment |
+
+Use `continuous-integration` when a team regularly integrates changes into a shared mainline and automatically verifies them. Use `continuous-delivery` when the evidence establishes readiness to release on demand. Use `continuous-deployment` when every passing change goes to production automatically. “CD” alone leaves delivery versus deployment unresolved. Record an individual build or deployment as a [PROV activity](../prov/index.md). [Continuous Integration](https://martinfowler.com/articles/continuousIntegration.html) · [Continuous Delivery](https://martinfowler.com/bliki/ContinuousDelivery.html)
 
 Extend a scheme in your own namespace with a concept whose `skos:broader` is one of these.
 

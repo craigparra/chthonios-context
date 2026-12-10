@@ -109,7 +109,7 @@ spec:
     apiVersion: owl.chthonios.org/v1
     kind: AnnotationProperty
     name: versionInfo
-  object: "1.0.0"
+  object: "1.1.0"
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
@@ -4535,7 +4535,7 @@ spec:
     apiVersion: rdf.chthonios.org/v1
     kind: Property
     name: comment
-  object: "An agile flavour, or an artefact one names, in sdlc:MethodologyScheme."
+  object: "A delivery practice, methodology or associated artefact, in sdlc:MethodologyScheme."
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
@@ -11695,7 +11695,7 @@ spec:
     apiVersion: rdf.chthonios.org/v1
     kind: Property
     name: title
-  object: "Agile methodologies and the artefacts they name"
+  object: "Software delivery methodologies, practices and associated artefacts"
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
@@ -13060,3 +13060,427 @@ spec:
     apiVersion: rdfs.chthonios.org/v1
     kind: Class
     name: ChangeRequest
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: continuous-integration-a-sdlc-Methodology
+  namespace: sdlc
+spec:
+  subject:
+    namespace: sdlc
+    apiVersion: sdlc.chthonios.org/v1
+    kind: Methodology
+    name: continuous-integration
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: sdlc
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Methodology
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: continuous-integration-skos-inScheme-sdlc-MethodologyScheme
+  namespace: sdlc
+spec:
+  subject:
+    namespace: sdlc
+    apiVersion: sdlc.chthonios.org/v1
+    kind: Methodology
+    name: continuous-integration
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: inScheme
+  object:
+    namespace: sdlc
+    apiVersion: skos.chthonios.org/v1
+    kind: ConceptScheme
+    name: MethodologyScheme
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: continuous-integration-skos-prefLabel
+  namespace: sdlc
+spec:
+  subject:
+    namespace: sdlc
+    apiVersion: sdlc.chthonios.org/v1
+    kind: Methodology
+    name: continuous-integration
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: prefLabel
+  object: { value: "Continuous integration", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: continuous-integration-skos-altLabel
+  namespace: sdlc
+spec:
+  subject:
+    namespace: sdlc
+    apiVersion: sdlc.chthonios.org/v1
+    kind: Methodology
+    name: continuous-integration
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: altLabel
+  object: { value: "CI", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: continuous-integration-skos-notation
+  namespace: sdlc
+spec:
+  subject:
+    namespace: sdlc
+    apiVersion: sdlc.chthonios.org/v1
+    kind: Methodology
+    name: continuous-integration
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: notation
+  object: "continuous-integration"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: continuous-integration-skos-definition
+  namespace: sdlc
+spec:
+  subject:
+    namespace: sdlc
+    apiVersion: sdlc.chthonios.org/v1
+    kind: Methodology
+    name: continuous-integration
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: definition
+  object: { value: "Developers frequently merge into a shared mainline. Automated builds and tests check each integration.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: continuous-integration-dcterms-bibliographicCitation
+  namespace: sdlc
+spec:
+  subject:
+    namespace: sdlc
+    apiVersion: sdlc.chthonios.org/v1
+    kind: Methodology
+    name: continuous-integration
+  predicate:
+    namespace: dcterms
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: bibliographicCitation
+  object: "Martin Fowler, Continuous Integration. https://martinfowler.com/articles/continuousIntegration.html"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: continuous-delivery-a-sdlc-Methodology
+  namespace: sdlc
+spec:
+  subject:
+    namespace: sdlc
+    apiVersion: sdlc.chthonios.org/v1
+    kind: Methodology
+    name: continuous-delivery
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: sdlc
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Methodology
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: continuous-delivery-skos-inScheme-sdlc-MethodologyScheme
+  namespace: sdlc
+spec:
+  subject:
+    namespace: sdlc
+    apiVersion: sdlc.chthonios.org/v1
+    kind: Methodology
+    name: continuous-delivery
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: inScheme
+  object:
+    namespace: sdlc
+    apiVersion: skos.chthonios.org/v1
+    kind: ConceptScheme
+    name: MethodologyScheme
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: continuous-delivery-skos-prefLabel
+  namespace: sdlc
+spec:
+  subject:
+    namespace: sdlc
+    apiVersion: sdlc.chthonios.org/v1
+    kind: Methodology
+    name: continuous-delivery
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: prefLabel
+  object: { value: "Continuous delivery", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: continuous-delivery-skos-altLabel
+  namespace: sdlc
+spec:
+  subject:
+    namespace: sdlc
+    apiVersion: sdlc.chthonios.org/v1
+    kind: Methodology
+    name: continuous-delivery
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: altLabel
+  object: { value: "CD", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: continuous-delivery-skos-notation
+  namespace: sdlc
+spec:
+  subject:
+    namespace: sdlc
+    apiVersion: sdlc.chthonios.org/v1
+    kind: Methodology
+    name: continuous-delivery
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: notation
+  object: "continuous-delivery"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: continuous-delivery-skos-definition
+  namespace: sdlc
+spec:
+  subject:
+    namespace: sdlc
+    apiVersion: sdlc.chthonios.org/v1
+    kind: Methodology
+    name: continuous-delivery
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: definition
+  object: { value: "The team keeps verified software ready for production release on demand. The decision to release can be manual.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: continuous-delivery-dcterms-bibliographicCitation
+  namespace: sdlc
+spec:
+  subject:
+    namespace: sdlc
+    apiVersion: sdlc.chthonios.org/v1
+    kind: Methodology
+    name: continuous-delivery
+  predicate:
+    namespace: dcterms
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: bibliographicCitation
+  object: "Martin Fowler, Continuous Delivery. https://martinfowler.com/bliki/ContinuousDelivery.html"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: continuous-deployment-a-sdlc-Methodology
+  namespace: sdlc
+spec:
+  subject:
+    namespace: sdlc
+    apiVersion: sdlc.chthonios.org/v1
+    kind: Methodology
+    name: continuous-deployment
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: sdlc
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Methodology
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: continuous-deployment-skos-inScheme-sdlc-MethodologyScheme
+  namespace: sdlc
+spec:
+  subject:
+    namespace: sdlc
+    apiVersion: sdlc.chthonios.org/v1
+    kind: Methodology
+    name: continuous-deployment
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: inScheme
+  object:
+    namespace: sdlc
+    apiVersion: skos.chthonios.org/v1
+    kind: ConceptScheme
+    name: MethodologyScheme
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: continuous-deployment-skos-prefLabel
+  namespace: sdlc
+spec:
+  subject:
+    namespace: sdlc
+    apiVersion: sdlc.chthonios.org/v1
+    kind: Methodology
+    name: continuous-deployment
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: prefLabel
+  object: { value: "Continuous deployment", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: continuous-deployment-skos-altLabel
+  namespace: sdlc
+spec:
+  subject:
+    namespace: sdlc
+    apiVersion: sdlc.chthonios.org/v1
+    kind: Methodology
+    name: continuous-deployment
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: altLabel
+  object: { value: "CD", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: continuous-deployment-skos-notation
+  namespace: sdlc
+spec:
+  subject:
+    namespace: sdlc
+    apiVersion: sdlc.chthonios.org/v1
+    kind: Methodology
+    name: continuous-deployment
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: notation
+  object: "continuous-deployment"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: continuous-deployment-skos-broader-sdlc-continuous-delivery
+  namespace: sdlc
+spec:
+  subject:
+    namespace: sdlc
+    apiVersion: sdlc.chthonios.org/v1
+    kind: Methodology
+    name: continuous-deployment
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: broader
+  object:
+    namespace: sdlc
+    apiVersion: sdlc.chthonios.org/v1
+    kind: Methodology
+    name: continuous-delivery
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: continuous-deployment-skos-definition
+  namespace: sdlc
+spec:
+  subject:
+    namespace: sdlc
+    apiVersion: sdlc.chthonios.org/v1
+    kind: Methodology
+    name: continuous-deployment
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: definition
+  object: { value: "Every change that passes the delivery checks is deployed automatically to production.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: continuous-deployment-dcterms-bibliographicCitation
+  namespace: sdlc
+spec:
+  subject:
+    namespace: sdlc
+    apiVersion: sdlc.chthonios.org/v1
+    kind: Methodology
+    name: continuous-deployment
+  predicate:
+    namespace: dcterms
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: bibliographicCitation
+  object: "Martin Fowler, Continuous Delivery. https://martinfowler.com/bliki/ContinuousDelivery.html"

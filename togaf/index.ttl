@@ -1,0 +1,99 @@
+PREFIX togaf: <https://chthonios.org/ns/togaf#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX vann: <http://purl.org/vocab/vann/>
+
+<https://chthonios.org/ns/togaf> a owl:Ontology ;
+    dcterms:title "TOGAF architecture terminology" ;
+    vann:preferredNamespacePrefix "togaf" ;
+    vann:preferredNamespaceUri "https://chthonios.org/ns/togaf#" ;
+    owl:versionInfo "1.0.0" .
+
+togaf:ArchitectureTerm a owl:Class ; rdfs:subClassOf skos:Concept ;
+    rdfs:label "architecture term"@en .
+
+togaf:scheme a skos:ConceptScheme ;
+    dcterms:title "TOGAF architecture terminology" ;
+    dcterms:bibliographicCitation "The Open Group, TOGAF Standard, 10th Edition. https://help.opengroup.org/hc/en-us/articles/32726995273362-Understanding-the-TOGAF-Standard" .
+
+togaf:architecture-development-method a togaf:ArchitectureTerm ;
+    skos:inScheme togaf:scheme ;
+    skos:prefLabel "Architecture Development Method"@en ;
+    skos:altLabel "ADM"@en ;
+    skos:definition "The iterative method used to develop and govern an enterprise architecture."@en .
+
+togaf:architecture-principle a togaf:ArchitectureTerm ;
+    skos:inScheme togaf:scheme ;
+    skos:prefLabel "Architecture principle"@en ;
+    skos:definition "A rule that guides architecture choices across decisions."@en .
+
+togaf:stakeholder a togaf:ArchitectureTerm ;
+    skos:inScheme togaf:scheme ;
+    skos:prefLabel "Stakeholder"@en ;
+    skos:definition "A party whose interests shape the architecture."@en .
+
+togaf:concern a togaf:ArchitectureTerm ;
+    skos:inScheme togaf:scheme ;
+    skos:prefLabel "Concern"@en ;
+    skos:definition "A question or interest that the architecture must address for a stakeholder."@en .
+
+togaf:architecture-viewpoint a togaf:ArchitectureTerm ;
+    skos:inScheme togaf:scheme ;
+    skos:prefLabel "Architecture viewpoint"@en ;
+    skos:definition "Conventions for constructing views that address a particular set of concerns."@en .
+
+togaf:architecture-view a togaf:ArchitectureTerm ;
+    skos:inScheme togaf:scheme ;
+    skos:prefLabel "Architecture view"@en ;
+    skos:definition "A representation of an architecture prepared to address stakeholder concerns."@en .
+
+togaf:baseline-architecture a togaf:ArchitectureTerm ;
+    skos:inScheme togaf:scheme ;
+    skos:prefLabel "Baseline architecture"@en ;
+    skos:definition "The starting architecture against which a proposed change is assessed."@en .
+
+togaf:target-architecture a togaf:ArchitectureTerm ;
+    skos:inScheme togaf:scheme ;
+    skos:prefLabel "Target architecture"@en ;
+    skos:definition "The intended architecture at a specified future state."@en .
+
+togaf:transition-architecture a togaf:ArchitectureTerm ;
+    skos:inScheme togaf:scheme ;
+    skos:prefLabel "Transition architecture"@en ;
+    skos:definition "An intermediate architecture used on the way to the target."@en .
+
+togaf:gap-analysis a togaf:ArchitectureTerm ;
+    skos:inScheme togaf:scheme ;
+    skos:prefLabel "Gap analysis"@en ;
+    skos:definition "Comparison of architecture states to identify changes needed."@en .
+
+togaf:building-block a togaf:ArchitectureTerm ;
+    skos:inScheme togaf:scheme ;
+    skos:prefLabel "Building block"@en ;
+    skos:definition "A component that can be combined with others to deliver a capability."@en .
+
+togaf:architecture-building-block a togaf:ArchitectureTerm ;
+    skos:inScheme togaf:scheme ;
+    skos:prefLabel "Architecture building block"@en ;
+    skos:altLabel "ABB"@en ;
+    skos:broader togaf:building-block ;
+    skos:definition "A specification of required architectural capabilities that guides solution choices."@en .
+
+togaf:solution-building-block a togaf:ArchitectureTerm ;
+    skos:inScheme togaf:scheme ;
+    skos:prefLabel "Solution building block"@en ;
+    skos:altLabel "SBB"@en ;
+    skos:broader togaf:building-block ;
+    skos:definition "An implementation component chosen to realize architectural capabilities."@en .
+
+togaf:architecture-roadmap a togaf:ArchitectureTerm ;
+    skos:inScheme togaf:scheme ;
+    skos:prefLabel "Architecture roadmap"@en ;
+    skos:definition "A sequence of changes that moves the enterprise toward its target architecture."@en .
+
+togaf:deliverable a togaf:ArchitectureTerm ;
+    skos:inScheme togaf:scheme ;
+    skos:prefLabel "Deliverable"@en ;
+    skos:definition "An architecture work product submitted for agreed review or acceptance."@en .

@@ -16,7 +16,7 @@ Nothing runs during `npm install`, and the CLI keeps no local state: the server 
 The npm package and the eval Docker image share a release version. From the repository root, build both locally. The release script renders the graph views, runs the installer tests against a disposable server and builds the matching eval image.
 
 ```sh
-version=0.1.2
+version=0.1.4
 installer/scripts/release.sh "$version"
 (cd installer && npm pack)
 ```
@@ -25,12 +25,13 @@ Publish the eval image first so an installer fetched from npm can pull its match
 
 ```sh
 docker push "chthonios/context-eval:$version"
-npm publish "installer/chthonios-context-$version.tgz" --access public --tag next
+npm publish "./installer/chthonios-context-$version.tgz" --access public --tag next
 ```
 
 ## Requirements
 
 - Node 20 or later.
+- Statement traversal with `expand=outgoing` or `expand=incoming` requires a server with list expansion support. Both install and upgrade apply the Statement index policy in every eval profile.
 - A chthonios server whose document size limit allows documents of a few MB: `chthonios.service.iac.document.stores.default.max.size` (about 20,000,000). The CLI checks this and says so if it's too low. `compose` below prints a server with it set.
 
 ## Commands

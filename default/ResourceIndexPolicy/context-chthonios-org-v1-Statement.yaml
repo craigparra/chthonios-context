@@ -13,6 +13,14 @@ metadata:
   name: context-chthonios-org-v1-Statement
 spec:
   apiVersion: context.chthonios.org/v1
+  expansions:
+    - name: outgoing
+      from: object
+      to: subject
+      when: boundedObject
+    - name: incoming
+      from: subject
+      to: objectRef
   items:
     - name: subject
       column: s0
@@ -34,6 +42,16 @@ spec:
       expression:
         lang: groovy
         expression: "({ x -> x instanceof Map ? (x.kind ? (x.apiVersion ? x.apiVersion + '/' : '') + (x.namespace ?: '') + '/' + x.kind + '/' + x.name : (x.containsKey('value') ? x.value?.toString() : x.toString())) : x?.toString() }).call(body?.spec?.context)?.take(512)"
+    # Incoming hops test the destination's object. Keep literals out of this join,
+    # including strings whose text happens to equal a reference key.
+    - name: objectRef
+      column: s4
+      expression:
+        lang: groovy
+        expression: |-
+          def x = body?.spec?.object
+          if (!(x instanceof Map) || !x.kind) return null
+          return ((x.apiVersion ? x.apiVersion + '/' : '') + (x.namespace ?: '') + '/' + x.kind + '/' + x.name).take(512)
     - name: bounded
       column: b0
       expression:

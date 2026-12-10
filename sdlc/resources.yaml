@@ -14,7 +14,7 @@ spec:
     preferredNamespacePrefix: "sdlc"
     preferredNamespaceUri: "https://chthonios.org/ns/sdlc#"
   owl:
-    versionInfo: "1.0.0"
+    versionInfo: "1.1.0"
 ---
 apiVersion: iac.chthonios.org/v1
 kind: Resource
@@ -662,7 +662,7 @@ spec:
   rdfs:
     subClassOf: skos:Concept
     label: "methodology"
-    comment: "An agile flavour, or an artefact one names, in sdlc:MethodologyScheme."
+    comment: "A delivery practice, methodology or associated artefact, in sdlc:MethodologyScheme."
 ---
 apiVersion: iac.chthonios.org/v1
 kind: Resource
@@ -1708,7 +1708,7 @@ spec:
   rdf:
     type: skos:ConceptScheme
   dcterms:
-    title: "Agile methodologies and the artefacts they name"
+    title: "Software delivery methodologies, practices and associated artefacts"
 ---
 apiVersion: iac.chthonios.org/v1
 kind: Resource
@@ -1883,3 +1883,55 @@ spec:
     definition: { value: "A card on the board.", language: en }
   rdfs:
     seeAlso: oslc-cm:ChangeRequest
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: continuous-integration
+  namespace: sdlc
+spec:
+  rdf:
+    type: sdlc:Methodology
+  skos:
+    inScheme: sdlc:MethodologyScheme
+    prefLabel: { value: "Continuous integration", language: en }
+    altLabel: { value: "CI", language: en }
+    notation: "continuous-integration"
+    definition: { value: "Developers frequently merge into a shared mainline. Automated builds and tests check each integration.", language: en }
+  dcterms:
+    bibliographicCitation: "Martin Fowler, Continuous Integration. https://martinfowler.com/articles/continuousIntegration.html"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: continuous-delivery
+  namespace: sdlc
+spec:
+  rdf:
+    type: sdlc:Methodology
+  skos:
+    inScheme: sdlc:MethodologyScheme
+    prefLabel: { value: "Continuous delivery", language: en }
+    altLabel: { value: "CD", language: en }
+    notation: "continuous-delivery"
+    definition: { value: "The team keeps verified software ready for production release on demand. The decision to release can be manual.", language: en }
+  dcterms:
+    bibliographicCitation: "Martin Fowler, Continuous Delivery. https://martinfowler.com/bliki/ContinuousDelivery.html"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: continuous-deployment
+  namespace: sdlc
+spec:
+  rdf:
+    type: sdlc:Methodology
+  skos:
+    inScheme: sdlc:MethodologyScheme
+    prefLabel: { value: "Continuous deployment", language: en }
+    altLabel: { value: "CD", language: en }
+    notation: "continuous-deployment"
+    broader: sdlc:continuous-delivery
+    definition: { value: "Every change that passes the delivery checks is deployed automatically to production.", language: en }
+  dcterms:
+    bibliographicCitation: "Martin Fowler, Continuous Delivery. https://martinfowler.com/bliki/ContinuousDelivery.html"

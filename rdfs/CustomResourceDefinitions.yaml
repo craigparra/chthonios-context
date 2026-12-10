@@ -6,7 +6,7 @@ metadata:
   annotations:
     iac.chthonios.org/version: '1.0.0'
     rdfs.chthonios.org/class: 'rdfs:Resource'
-    rdfs.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml'
+    rdfs.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml'
 spec:
   apiVersion: 'rdfs.chthonios.org/v1'
   kind: Resource
@@ -48,6 +48,11 @@ spec:
                 value:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Values"
                   description: 'Idiomatic property used for structured values. (rdf:value, domain rdfs:Resource, range rdfs:Resource)'
+            babok:
+              type: object
+              description: 'babok properties whose domain is rdfs:Resource or one of its super-classes'
+              additionalProperties: false
+              properties: {}
             bcp14:
               type: object
               description: 'bcp14 properties whose domain is rdfs:Resource or one of its super-classes'
@@ -526,6 +531,11 @@ spec:
                 versionInfo:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Values"
                   description: 'The annotation property that provides version information for an ontology or another OWL construct. (owl:versionInfo, domain rdfs:Resource, range rdfs:Resource)'
+            pmbok:
+              type: object
+              description: 'pmbok properties whose domain is rdfs:Resource or one of its super-classes'
+              additionalProperties: false
+              properties: {}
             prov:
               type: object
               description: 'prov properties whose domain is rdfs:Resource or one of its super-classes'
@@ -816,6 +826,11 @@ spec:
                 unitType:
                   $ref: "https://iac.chthonios.org/json-schemas/time-chthonios-org-v1-TemporalUnitRefs"
                   description: 'unitType (time:unitType, domain rdfs:Resource, range time:TemporalUnit, no declared domain)'
+            togaf:
+              type: object
+              description: 'togaf properties whose domain is rdfs:Resource or one of its super-classes'
+              additionalProperties: false
+              properties: {}
             vann:
               type: object
               description: 'vann properties whose domain is rdfs:Resource or one of its super-classes'
@@ -1107,7 +1122,7 @@ metadata:
     iac.chthonios.org/version: '1.0.0'
     rdfs.chthonios.org/class: 'rdfs:Proposition'
     rdfs.chthonios.org/super-classes: 'rdfs:Resource'
-    rdfs.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml'
+    rdfs.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml'
 spec:
   apiVersion: 'rdfs.chthonios.org/v1'
   kind: Proposition
@@ -1149,6 +1164,11 @@ spec:
                 value:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Values"
                   description: 'Idiomatic property used for structured values. (rdf:value, domain rdfs:Resource, range rdfs:Resource)'
+            babok:
+              type: object
+              description: 'babok properties whose domain is rdfs:Proposition or one of its super-classes'
+              additionalProperties: false
+              properties: {}
             bcp14:
               type: object
               description: 'bcp14 properties whose domain is rdfs:Proposition or one of its super-classes'
@@ -1627,6 +1647,11 @@ spec:
                 versionInfo:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Values"
                   description: 'The annotation property that provides version information for an ontology or another OWL construct. (owl:versionInfo, domain rdfs:Resource, range rdfs:Resource)'
+            pmbok:
+              type: object
+              description: 'pmbok properties whose domain is rdfs:Proposition or one of its super-classes'
+              additionalProperties: false
+              properties: {}
             prov:
               type: object
               description: 'prov properties whose domain is rdfs:Proposition or one of its super-classes'
@@ -1917,6 +1942,11 @@ spec:
                 unitType:
                   $ref: "https://iac.chthonios.org/json-schemas/time-chthonios-org-v1-TemporalUnitRefs"
                   description: 'unitType (time:unitType, domain rdfs:Resource, range time:TemporalUnit, no declared domain)'
+            togaf:
+              type: object
+              description: 'togaf properties whose domain is rdfs:Proposition or one of its super-classes'
+              additionalProperties: false
+              properties: {}
             vann:
               type: object
               description: 'vann properties whose domain is rdfs:Proposition or one of its super-classes'
@@ -2208,7 +2238,7 @@ metadata:
     iac.chthonios.org/version: '1.0.0'
     rdfs.chthonios.org/class: 'rdfs:Class'
     rdfs.chthonios.org/super-classes: 'rdfs:Resource'
-    rdfs.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml'
+    rdfs.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml'
 spec:
   apiVersion: 'rdfs.chthonios.org/v1'
   kind: Class
@@ -2250,6 +2280,11 @@ spec:
                 value:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Values"
                   description: 'Idiomatic property used for structured values. (rdf:value, domain rdfs:Resource, range rdfs:Resource)'
+            babok:
+              type: object
+              description: 'babok properties whose domain is rdfs:Class or one of its super-classes'
+              additionalProperties: false
+              properties: {}
             bcp14:
               type: object
               description: 'bcp14 properties whose domain is rdfs:Class or one of its super-classes'
@@ -2755,6 +2790,11 @@ spec:
                 unionOf:
                   $ref: "https://iac.chthonios.org/json-schemas/rdf-chthonios-org-v1-ListRefs"
                   description: 'The property that determines the collection of classes or data ranges that build a union. (owl:unionOf, domain rdfs:Class, range rdf:List)'
+            pmbok:
+              type: object
+              description: 'pmbok properties whose domain is rdfs:Class or one of its super-classes'
+              additionalProperties: false
+              properties: {}
             prov:
               type: object
               description: 'prov properties whose domain is rdfs:Class or one of its super-classes'
@@ -3048,6 +3088,11 @@ spec:
                 unitType:
                   $ref: "https://iac.chthonios.org/json-schemas/time-chthonios-org-v1-TemporalUnitRefs"
                   description: 'unitType (time:unitType, domain rdfs:Resource, range time:TemporalUnit, no declared domain)'
+            togaf:
+              type: object
+              description: 'togaf properties whose domain is rdfs:Class or one of its super-classes'
+              additionalProperties: false
+              properties: {}
             vann:
               type: object
               description: 'vann properties whose domain is rdfs:Class or one of its super-classes'
@@ -3339,7 +3384,7 @@ metadata:
     iac.chthonios.org/version: '1.0.0'
     rdfs.chthonios.org/class: 'rdfs:Container'
     rdfs.chthonios.org/super-classes: 'rdfs:Resource'
-    rdfs.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml'
+    rdfs.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml'
 spec:
   apiVersion: 'rdfs.chthonios.org/v1'
   kind: Container
@@ -3381,6 +3426,11 @@ spec:
                 value:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Values"
                   description: 'Idiomatic property used for structured values. (rdf:value, domain rdfs:Resource, range rdfs:Resource)'
+            babok:
+              type: object
+              description: 'babok properties whose domain is rdfs:Container or one of its super-classes'
+              additionalProperties: false
+              properties: {}
             bcp14:
               type: object
               description: 'bcp14 properties whose domain is rdfs:Container or one of its super-classes'
@@ -3859,6 +3909,11 @@ spec:
                 versionInfo:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Values"
                   description: 'The annotation property that provides version information for an ontology or another OWL construct. (owl:versionInfo, domain rdfs:Resource, range rdfs:Resource)'
+            pmbok:
+              type: object
+              description: 'pmbok properties whose domain is rdfs:Container or one of its super-classes'
+              additionalProperties: false
+              properties: {}
             prov:
               type: object
               description: 'prov properties whose domain is rdfs:Container or one of its super-classes'
@@ -4149,6 +4204,11 @@ spec:
                 unitType:
                   $ref: "https://iac.chthonios.org/json-schemas/time-chthonios-org-v1-TemporalUnitRefs"
                   description: 'unitType (time:unitType, domain rdfs:Resource, range time:TemporalUnit, no declared domain)'
+            togaf:
+              type: object
+              description: 'togaf properties whose domain is rdfs:Container or one of its super-classes'
+              additionalProperties: false
+              properties: {}
             vann:
               type: object
               description: 'vann properties whose domain is rdfs:Container or one of its super-classes'
@@ -4440,7 +4500,7 @@ metadata:
     iac.chthonios.org/version: '1.0.0'
     rdfs.chthonios.org/class: 'rdfs:ContainerMembershipProperty'
     rdfs.chthonios.org/super-classes: 'rdf:Property, rdfs:Resource'
-    rdfs.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml'
+    rdfs.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml'
 spec:
   apiVersion: 'rdfs.chthonios.org/v1'
   kind: ContainerMembershipProperty
@@ -4482,6 +4542,11 @@ spec:
                 value:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Values"
                   description: 'Idiomatic property used for structured values. (rdf:value, domain rdfs:Resource, range rdfs:Resource)'
+            babok:
+              type: object
+              description: 'babok properties whose domain is rdfs:ContainerMembershipProperty or one of its super-classes'
+              additionalProperties: false
+              properties: {}
             bcp14:
               type: object
               description: 'bcp14 properties whose domain is rdfs:ContainerMembershipProperty or one of its super-classes'
@@ -4978,6 +5043,11 @@ spec:
                 propertyDisjointWith:
                   $ref: "https://iac.chthonios.org/json-schemas/rdf-chthonios-org-v1-PropertyRefs"
                   description: 'The property that determines that two given properties are disjoint. (owl:propertyDisjointWith, domain rdf:Property, range rdf:Property)'
+            pmbok:
+              type: object
+              description: 'pmbok properties whose domain is rdfs:ContainerMembershipProperty or one of its super-classes'
+              additionalProperties: false
+              properties: {}
             prov:
               type: object
               description: 'prov properties whose domain is rdfs:ContainerMembershipProperty or one of its super-classes'
@@ -5277,6 +5347,11 @@ spec:
                 unitType:
                   $ref: "https://iac.chthonios.org/json-schemas/time-chthonios-org-v1-TemporalUnitRefs"
                   description: 'unitType (time:unitType, domain rdfs:Resource, range time:TemporalUnit, no declared domain)'
+            togaf:
+              type: object
+              description: 'togaf properties whose domain is rdfs:ContainerMembershipProperty or one of its super-classes'
+              additionalProperties: false
+              properties: {}
             vann:
               type: object
               description: 'vann properties whose domain is rdfs:ContainerMembershipProperty or one of its super-classes'
@@ -5568,7 +5643,7 @@ metadata:
     iac.chthonios.org/version: '1.0.0'
     rdfs.chthonios.org/class: 'rdfs:Datatype'
     rdfs.chthonios.org/super-classes: 'rdfs:Class, rdfs:Resource'
-    rdfs.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml'
+    rdfs.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml'
 spec:
   apiVersion: 'rdfs.chthonios.org/v1'
   kind: Datatype
@@ -5610,6 +5685,11 @@ spec:
                 value:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Values"
                   description: 'Idiomatic property used for structured values. (rdf:value, domain rdfs:Resource, range rdfs:Resource)'
+            babok:
+              type: object
+              description: 'babok properties whose domain is rdfs:Datatype or one of its super-classes'
+              additionalProperties: false
+              properties: {}
             bcp14:
               type: object
               description: 'bcp14 properties whose domain is rdfs:Datatype or one of its super-classes'
@@ -6124,6 +6204,11 @@ spec:
                 withRestrictions:
                   $ref: "https://iac.chthonios.org/json-schemas/rdf-chthonios-org-v1-ListRefs"
                   description: 'The property that determines the collection of facet-value pairs that define a datatype restriction. (owl:withRestrictions, domain rdfs:Datatype, range rdf:List)'
+            pmbok:
+              type: object
+              description: 'pmbok properties whose domain is rdfs:Datatype or one of its super-classes'
+              additionalProperties: false
+              properties: {}
             prov:
               type: object
               description: 'prov properties whose domain is rdfs:Datatype or one of its super-classes'
@@ -6417,6 +6502,11 @@ spec:
                 unitType:
                   $ref: "https://iac.chthonios.org/json-schemas/time-chthonios-org-v1-TemporalUnitRefs"
                   description: 'unitType (time:unitType, domain rdfs:Resource, range time:TemporalUnit, no declared domain)'
+            togaf:
+              type: object
+              description: 'togaf properties whose domain is rdfs:Datatype or one of its super-classes'
+              additionalProperties: false
+              properties: {}
             vann:
               type: object
               description: 'vann properties whose domain is rdfs:Datatype or one of its super-classes'

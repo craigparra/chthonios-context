@@ -1,0 +1,101 @@
+PREFIX babok: <https://chthonios.org/ns/babok#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX vann: <http://purl.org/vocab/vann/>
+
+<https://chthonios.org/ns/babok> a owl:Ontology ;
+    dcterms:title "BABOK business analysis terminology" ;
+    vann:preferredNamespacePrefix "babok" ;
+    vann:preferredNamespaceUri "https://chthonios.org/ns/babok#" ;
+    owl:versionInfo "1.0.0" .
+
+babok:BusinessAnalysisTerm a owl:Class ; rdfs:subClassOf skos:Concept ;
+    rdfs:label "business analysis term"@en .
+
+babok:scheme a skos:ConceptScheme ;
+    dcterms:title "BABOK business analysis terminology" ;
+    dcterms:bibliographicCitation "IIBA, BABOK Guide v3, Appendix A. https://www.iiba.org/career-resources/a-business-analysis-professionals-foundation-for-success/babok/glossary/" .
+
+babok:change a babok:BusinessAnalysisTerm ;
+    skos:inScheme babok:scheme ;
+    skos:prefLabel "Change"@en ;
+    skos:definition "A transformation undertaken in response to a need."@en .
+
+babok:need a babok:BusinessAnalysisTerm ;
+    skos:inScheme babok:scheme ;
+    skos:prefLabel "Need"@en ;
+    skos:definition "A problem or opportunity that motivates action."@en .
+
+babok:solution a babok:BusinessAnalysisTerm ;
+    skos:inScheme babok:scheme ;
+    skos:prefLabel "Solution"@en ;
+    skos:definition "A way to address a need in a particular setting."@en .
+
+babok:stakeholder a babok:BusinessAnalysisTerm ;
+    skos:inScheme babok:scheme ;
+    skos:prefLabel "Stakeholder"@en ;
+    skos:definition "A person or group with an interest in a change, need or solution."@en .
+
+babok:value a babok:BusinessAnalysisTerm ;
+    skos:inScheme babok:scheme ;
+    skos:prefLabel "Value"@en ;
+    skos:definition "The benefit or worth a stakeholder associates with an outcome."@en .
+
+babok:context a babok:BusinessAnalysisTerm ;
+    skos:inScheme babok:scheme ;
+    skos:prefLabel "Context"@en ;
+    skos:definition "The circumstances that shape a change and its interpretation."@en .
+
+babok:requirement a babok:BusinessAnalysisTerm ;
+    skos:inScheme babok:scheme ;
+    skos:prefLabel "Requirement"@en ;
+    skos:definition "An expression of a need that can guide analysis and design."@en .
+
+babok:business-requirement a babok:BusinessAnalysisTerm ;
+    skos:inScheme babok:scheme ;
+    skos:prefLabel "Business requirement"@en ;
+    skos:broader babok:requirement ;
+    skos:definition "An enterprise goal or outcome that explains why a change is being undertaken."@en .
+
+babok:stakeholder-requirement a babok:BusinessAnalysisTerm ;
+    skos:inScheme babok:scheme ;
+    skos:prefLabel "Stakeholder requirement"@en ;
+    skos:broader babok:requirement ;
+    skos:definition "What a particular stakeholder needs from a change."@en .
+
+babok:solution-requirement a babok:BusinessAnalysisTerm ;
+    skos:inScheme babok:scheme ;
+    skos:prefLabel "Solution requirement"@en ;
+    skos:broader babok:requirement ;
+    skos:definition "A capability or quality the solution must provide."@en .
+
+babok:functional-requirement a babok:BusinessAnalysisTerm ;
+    skos:inScheme babok:scheme ;
+    skos:prefLabel "Functional requirement"@en ;
+    skos:broader babok:solution-requirement ;
+    skos:definition "Behavior the solution must support."@en .
+
+babok:non-functional-requirement a babok:BusinessAnalysisTerm ;
+    skos:inScheme babok:scheme ;
+    skos:prefLabel "Non-functional requirement"@en ;
+    skos:altLabel "Quality of service requirement"@en ;
+    skos:broader babok:solution-requirement ;
+    skos:definition "A quality or operating condition the solution must meet."@en .
+
+babok:transition-requirement a babok:BusinessAnalysisTerm ;
+    skos:inScheme babok:scheme ;
+    skos:prefLabel "Transition requirement"@en ;
+    skos:broader babok:requirement ;
+    skos:definition "A temporary capability needed to move from the current state to the future state."@en .
+
+babok:acceptance-criteria a babok:BusinessAnalysisTerm ;
+    skos:inScheme babok:scheme ;
+    skos:prefLabel "Acceptance criteria"@en ;
+    skos:definition "Conditions used to decide whether an outcome is acceptable."@en .
+
+babok:requirements-traceability a babok:BusinessAnalysisTerm ;
+    skos:inScheme babok:scheme ;
+    skos:prefLabel "Requirements traceability"@en ;
+    skos:definition "The ability to follow a requirement from its origins through related designs and implementation."@en .

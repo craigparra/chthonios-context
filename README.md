@@ -71,8 +71,9 @@ An apply of about 1,000 statements or more outlasts the service's 60-second repl
 
 To republish only the documents:
 
-```sh
-for ns in context rdfs rdf dcam dc dcterms dcmitype xsd owl skos skosxl foaf vann prov time vcard org dcat rfc bcp14 bibo eval schema; do
+```zsh
+VOCABS=($(.venv/bin/python -I -c "import yaml;print(*yaml.safe_load(open('vocabularies.yaml'))['vocabularies'])"))
+for ns in context ${VOCABS[@]} schema; do
   curl -s -F "document=@$ns/index.md;type=text/markdown" http://localhost:8080/iac/documents/$ns > /dev/null
   [ -f $ns/index.ttl ] && curl -s -F "document=@$ns/index.ttl;type=text/turtle" http://localhost:8080/iac/documents/$ns > /dev/null
 done
@@ -130,6 +131,18 @@ The rules the tools apply, which the reader-facing documents describe only by th
 - **Statements.** Duplicate triples are dropped. Statements about another vocabulary's terms stay in the loading vocabulary, named with the subject's prefix, and are skipped when that vocabulary isn't loaded. OWL axiom annotations become statements whose subject is the annotated Statement.
 - **Blank nodes** are embedded: a node as a map of prefix groups, an RDF list as `{'@list': [...]}`. A blank node used more than once stops the conversion.
 - **Index policies** cut each indexed string to 512 characters (`varchar(512)` columns).
+
+## Query a Statement chain
+
+On a server with list expansion support, this request starts at the Statements about the SKOS ontology. It follows each reference object to Statements with that subject, up to two steps across namespaces.
+
+```http
+GET /iac/kinds/Statement?apiVersion=context.chthonios.org/v1&where=subject%3Dowl.chthonios.org/v1/skos/Ontology/core&expand=outgoing&depth=2
+```
+
+For example, the ontology's type Statement reaches Statements about `owl:Ontology`. Its title Statement is also returned, and its literal object ends that branch. Use `expand=incoming` to go the other way, from a Statement's subject to Statements that reference it as their object. Both directions compare stored index keys, so use consistently qualified references and keep keys within 512 characters for unambiguous joins.
+
+`where` selects the seeds. The response includes those seeds and every reached Statement once, with paging applied to the combined result. Depth defaults to 1 and accepts 0 through 3. Use `/iac/namespaces/<namespace>/Statement` with the same query parameters to keep every hop in one namespace.
 
 ## Exclusions
 

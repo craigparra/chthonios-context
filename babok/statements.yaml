@@ -1,0 +1,1564 @@
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: babok-a-owl-Ontology
+  namespace: babok
+spec:
+  subject:
+    namespace: babok
+    apiVersion: owl.chthonios.org/v1
+    kind: Ontology
+    name: babok
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Ontology
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: babok-dcterms-title
+  namespace: babok
+spec:
+  subject:
+    namespace: babok
+    apiVersion: owl.chthonios.org/v1
+    kind: Ontology
+    name: babok
+  predicate:
+    namespace: dcterms
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: title
+  object: "BABOK business analysis terminology"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: babok-vann-preferredNamespacePrefix
+  namespace: babok
+spec:
+  subject:
+    namespace: babok
+    apiVersion: owl.chthonios.org/v1
+    kind: Ontology
+    name: babok
+  predicate:
+    namespace: vann
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: preferredNamespacePrefix
+  object: "babok"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: babok-vann-preferredNamespaceUri
+  namespace: babok
+spec:
+  subject:
+    namespace: babok
+    apiVersion: owl.chthonios.org/v1
+    kind: Ontology
+    name: babok
+  predicate:
+    namespace: vann
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: preferredNamespaceUri
+  object: "https://chthonios.org/ns/babok#"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: babok-owl-versionInfo
+  namespace: babok
+spec:
+  subject:
+    namespace: babok
+    apiVersion: owl.chthonios.org/v1
+    kind: Ontology
+    name: babok
+  predicate:
+    namespace: owl
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: versionInfo
+  object: "1.0.0"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: BusinessAnalysisTerm-a-owl-Class
+  namespace: babok
+spec:
+  subject:
+    namespace: babok
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: BusinessAnalysisTerm
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Class
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: BusinessAnalysisTerm-rdfs-subClassOf-skos-Concept
+  namespace: babok
+spec:
+  subject:
+    namespace: babok
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: BusinessAnalysisTerm
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subClassOf
+  object:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Concept
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: BusinessAnalysisTerm-rdfs-label
+  namespace: babok
+spec:
+  subject:
+    namespace: babok
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: BusinessAnalysisTerm
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: { value: "business analysis term", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: scheme-a-skos-ConceptScheme
+  namespace: babok
+spec:
+  subject:
+    namespace: babok
+    apiVersion: skos.chthonios.org/v1
+    kind: ConceptScheme
+    name: scheme
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: ConceptScheme
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: scheme-dcterms-title
+  namespace: babok
+spec:
+  subject:
+    namespace: babok
+    apiVersion: skos.chthonios.org/v1
+    kind: ConceptScheme
+    name: scheme
+  predicate:
+    namespace: dcterms
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: title
+  object: "BABOK business analysis terminology"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: scheme-dcterms-bibliographicCitation
+  namespace: babok
+spec:
+  subject:
+    namespace: babok
+    apiVersion: skos.chthonios.org/v1
+    kind: ConceptScheme
+    name: scheme
+  predicate:
+    namespace: dcterms
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: bibliographicCitation
+  object: "IIBA, BABOK Guide v3, Appendix A. https://www.iiba.org/career-resources/a-business-analysis-professionals-foundation-for-success/babok/glossary/"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: change-a-babok-BusinessAnalysisTerm
+  namespace: babok
+spec:
+  subject:
+    namespace: babok
+    apiVersion: babok.chthonios.org/v1
+    kind: BusinessAnalysisTerm
+    name: change
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: babok
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: BusinessAnalysisTerm
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: change-skos-inScheme-babok-scheme
+  namespace: babok
+spec:
+  subject:
+    namespace: babok
+    apiVersion: babok.chthonios.org/v1
+    kind: BusinessAnalysisTerm
+    name: change
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: inScheme
+  object:
+    namespace: babok
+    apiVersion: skos.chthonios.org/v1
+    kind: ConceptScheme
+    name: scheme
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: change-skos-prefLabel
+  namespace: babok
+spec:
+  subject:
+    namespace: babok
+    apiVersion: babok.chthonios.org/v1
+    kind: BusinessAnalysisTerm
+    name: change
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: prefLabel
+  object: { value: "Change", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: change-skos-definition
+  namespace: babok
+spec:
+  subject:
+    namespace: babok
+    apiVersion: babok.chthonios.org/v1
+    kind: BusinessAnalysisTerm
+    name: change
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: definition
+  object: { value: "A transformation undertaken in response to a need.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: need-a-babok-BusinessAnalysisTerm
+  namespace: babok
+spec:
+  subject:
+    namespace: babok
+    apiVersion: babok.chthonios.org/v1
+    kind: BusinessAnalysisTerm
+    name: need
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: babok
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: BusinessAnalysisTerm
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: need-skos-inScheme-babok-scheme
+  namespace: babok
+spec:
+  subject:
+    namespace: babok
+    apiVersion: babok.chthonios.org/v1
+    kind: BusinessAnalysisTerm
+    name: need
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: inScheme
+  object:
+    namespace: babok
+    apiVersion: skos.chthonios.org/v1
+    kind: ConceptScheme
+    name: scheme
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: need-skos-prefLabel
+  namespace: babok
+spec:
+  subject:
+    namespace: babok
+    apiVersion: babok.chthonios.org/v1
+    kind: BusinessAnalysisTerm
+    name: need
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: prefLabel
+  object: { value: "Need", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: need-skos-definition
+  namespace: babok
+spec:
+  subject:
+    namespace: babok
+    apiVersion: babok.chthonios.org/v1
+    kind: BusinessAnalysisTerm
+    name: need
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: definition
+  object: { value: "A problem or opportunity that motivates action.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: solution-a-babok-BusinessAnalysisTerm
+  namespace: babok
+spec:
+  subject:
+    namespace: babok
+    apiVersion: babok.chthonios.org/v1
+    kind: BusinessAnalysisTerm
+    name: solution
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: babok
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: BusinessAnalysisTerm
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: solution-skos-inScheme-babok-scheme
+  namespace: babok
+spec:
+  subject:
+    namespace: babok
+    apiVersion: babok.chthonios.org/v1
+    kind: BusinessAnalysisTerm
+    name: solution
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: inScheme
+  object:
+    namespace: babok
+    apiVersion: skos.chthonios.org/v1
+    kind: ConceptScheme
+    name: scheme
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: solution-skos-prefLabel
+  namespace: babok
+spec:
+  subject:
+    namespace: babok
+    apiVersion: babok.chthonios.org/v1
+    kind: BusinessAnalysisTerm
+    name: solution
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: prefLabel
+  object: { value: "Solution", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: solution-skos-definition
+  namespace: babok
+spec:
+  subject:
+    namespace: babok
+    apiVersion: babok.chthonios.org/v1
+    kind: BusinessAnalysisTerm
+    name: solution
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: definition
+  object: { value: "A way to address a need in a particular setting.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: stakeholder-a-babok-BusinessAnalysisTerm
+  namespace: babok
+spec:
+  subject:
+    namespace: babok
+    apiVersion: babok.chthonios.org/v1
+    kind: BusinessAnalysisTerm
+    name: stakeholder
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: babok
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: BusinessAnalysisTerm
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: stakeholder-skos-inScheme-babok-scheme
+  namespace: babok
+spec:
+  subject:
+    namespace: babok
+    apiVersion: babok.chthonios.org/v1
+    kind: BusinessAnalysisTerm
+    name: stakeholder
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: inScheme
+  object:
+    namespace: babok
+    apiVersion: skos.chthonios.org/v1
+    kind: ConceptScheme
+    name: scheme
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: stakeholder-skos-prefLabel
+  namespace: babok
+spec:
+  subject:
+    namespace: babok
+    apiVersion: babok.chthonios.org/v1
+    kind: BusinessAnalysisTerm
+    name: stakeholder
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: prefLabel
+  object: { value: "Stakeholder", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: stakeholder-skos-definition
+  namespace: babok
+spec:
+  subject:
+    namespace: babok
+    apiVersion: babok.chthonios.org/v1
+    kind: BusinessAnalysisTerm
+    name: stakeholder
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: definition
+  object: { value: "A person or group with an interest in a change, need or solution.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: value-a-babok-BusinessAnalysisTerm
+  namespace: babok
+spec:
+  subject:
+    namespace: babok
+    apiVersion: babok.chthonios.org/v1
+    kind: BusinessAnalysisTerm
+    name: value
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: babok
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: BusinessAnalysisTerm
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: value-skos-inScheme-babok-scheme
+  namespace: babok
+spec:
+  subject:
+    namespace: babok
+    apiVersion: babok.chthonios.org/v1
+    kind: BusinessAnalysisTerm
+    name: value
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: inScheme
+  object:
+    namespace: babok
+    apiVersion: skos.chthonios.org/v1
+    kind: ConceptScheme
+    name: scheme
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: value-skos-prefLabel
+  namespace: babok
+spec:
+  subject:
+    namespace: babok
+    apiVersion: babok.chthonios.org/v1
+    kind: BusinessAnalysisTerm
+    name: value
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: prefLabel
+  object: { value: "Value", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: value-skos-definition
+  namespace: babok
+spec:
+  subject:
+    namespace: babok
+    apiVersion: babok.chthonios.org/v1
+    kind: BusinessAnalysisTerm
+    name: value
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: definition
+  object: { value: "The benefit or worth a stakeholder associates with an outcome.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: context-a-babok-BusinessAnalysisTerm
+  namespace: babok
+spec:
+  subject:
+    namespace: babok
+    apiVersion: babok.chthonios.org/v1
+    kind: BusinessAnalysisTerm
+    name: context
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: babok
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: BusinessAnalysisTerm
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: context-skos-inScheme-babok-scheme
+  namespace: babok
+spec:
+  subject:
+    namespace: babok
+    apiVersion: babok.chthonios.org/v1
+    kind: BusinessAnalysisTerm
+    name: context
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: inScheme
+  object:
+    namespace: babok
+    apiVersion: skos.chthonios.org/v1
+    kind: ConceptScheme
+    name: scheme
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: context-skos-prefLabel
+  namespace: babok
+spec:
+  subject:
+    namespace: babok
+    apiVersion: babok.chthonios.org/v1
+    kind: BusinessAnalysisTerm
+    name: context
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: prefLabel
+  object: { value: "Context", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: context-skos-definition
+  namespace: babok
+spec:
+  subject:
+    namespace: babok
+    apiVersion: babok.chthonios.org/v1
+    kind: BusinessAnalysisTerm
+    name: context
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: definition
+  object: { value: "The circumstances that shape a change and its interpretation.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: requirement-a-babok-BusinessAnalysisTerm
+  namespace: babok
+spec:
+  subject:
+    namespace: babok
+    apiVersion: babok.chthonios.org/v1
+    kind: BusinessAnalysisTerm
+    name: requirement
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: babok
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: BusinessAnalysisTerm
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: requirement-skos-inScheme-babok-scheme
+  namespace: babok
+spec:
+  subject:
+    namespace: babok
+    apiVersion: babok.chthonios.org/v1
+    kind: BusinessAnalysisTerm
+    name: requirement
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: inScheme
+  object:
+    namespace: babok
+    apiVersion: skos.chthonios.org/v1
+    kind: ConceptScheme
+    name: scheme
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: requirement-skos-prefLabel
+  namespace: babok
+spec:
+  subject:
+    namespace: babok
+    apiVersion: babok.chthonios.org/v1
+    kind: BusinessAnalysisTerm
+    name: requirement
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: prefLabel
+  object: { value: "Requirement", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: requirement-skos-definition
+  namespace: babok
+spec:
+  subject:
+    namespace: babok
+    apiVersion: babok.chthonios.org/v1
+    kind: BusinessAnalysisTerm
+    name: requirement
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: definition
+  object: { value: "An expression of a need that can guide analysis and design.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: business-requirement-a-babok-BusinessAnalysisTerm
+  namespace: babok
+spec:
+  subject:
+    namespace: babok
+    apiVersion: babok.chthonios.org/v1
+    kind: BusinessAnalysisTerm
+    name: business-requirement
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: babok
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: BusinessAnalysisTerm
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: business-requirement-skos-inScheme-babok-scheme
+  namespace: babok
+spec:
+  subject:
+    namespace: babok
+    apiVersion: babok.chthonios.org/v1
+    kind: BusinessAnalysisTerm
+    name: business-requirement
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: inScheme
+  object:
+    namespace: babok
+    apiVersion: skos.chthonios.org/v1
+    kind: ConceptScheme
+    name: scheme
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: business-requirement-skos-prefLabel
+  namespace: babok
+spec:
+  subject:
+    namespace: babok
+    apiVersion: babok.chthonios.org/v1
+    kind: BusinessAnalysisTerm
+    name: business-requirement
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: prefLabel
+  object: { value: "Business requirement", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: business-requirement-skos-broader-babok-requirement
+  namespace: babok
+spec:
+  subject:
+    namespace: babok
+    apiVersion: babok.chthonios.org/v1
+    kind: BusinessAnalysisTerm
+    name: business-requirement
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: broader
+  object:
+    namespace: babok
+    apiVersion: babok.chthonios.org/v1
+    kind: BusinessAnalysisTerm
+    name: requirement
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: business-requirement-skos-definition
+  namespace: babok
+spec:
+  subject:
+    namespace: babok
+    apiVersion: babok.chthonios.org/v1
+    kind: BusinessAnalysisTerm
+    name: business-requirement
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: definition
+  object: { value: "An enterprise goal or outcome that explains why a change is being undertaken.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: stakeholder-requirement-a-babok-BusinessAnalysisTerm
+  namespace: babok
+spec:
+  subject:
+    namespace: babok
+    apiVersion: babok.chthonios.org/v1
+    kind: BusinessAnalysisTerm
+    name: stakeholder-requirement
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: babok
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: BusinessAnalysisTerm
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: stakeholder-requirement-skos-inScheme-babok-scheme
+  namespace: babok
+spec:
+  subject:
+    namespace: babok
+    apiVersion: babok.chthonios.org/v1
+    kind: BusinessAnalysisTerm
+    name: stakeholder-requirement
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: inScheme
+  object:
+    namespace: babok
+    apiVersion: skos.chthonios.org/v1
+    kind: ConceptScheme
+    name: scheme
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: stakeholder-requirement-skos-prefLabel
+  namespace: babok
+spec:
+  subject:
+    namespace: babok
+    apiVersion: babok.chthonios.org/v1
+    kind: BusinessAnalysisTerm
+    name: stakeholder-requirement
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: prefLabel
+  object: { value: "Stakeholder requirement", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: stakeholder-requirement-skos-broader-babok-requirement
+  namespace: babok
+spec:
+  subject:
+    namespace: babok
+    apiVersion: babok.chthonios.org/v1
+    kind: BusinessAnalysisTerm
+    name: stakeholder-requirement
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: broader
+  object:
+    namespace: babok
+    apiVersion: babok.chthonios.org/v1
+    kind: BusinessAnalysisTerm
+    name: requirement
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: stakeholder-requirement-skos-definition
+  namespace: babok
+spec:
+  subject:
+    namespace: babok
+    apiVersion: babok.chthonios.org/v1
+    kind: BusinessAnalysisTerm
+    name: stakeholder-requirement
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: definition
+  object: { value: "What a particular stakeholder needs from a change.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: solution-requirement-a-babok-BusinessAnalysisTerm
+  namespace: babok
+spec:
+  subject:
+    namespace: babok
+    apiVersion: babok.chthonios.org/v1
+    kind: BusinessAnalysisTerm
+    name: solution-requirement
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: babok
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: BusinessAnalysisTerm
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: solution-requirement-skos-inScheme-babok-scheme
+  namespace: babok
+spec:
+  subject:
+    namespace: babok
+    apiVersion: babok.chthonios.org/v1
+    kind: BusinessAnalysisTerm
+    name: solution-requirement
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: inScheme
+  object:
+    namespace: babok
+    apiVersion: skos.chthonios.org/v1
+    kind: ConceptScheme
+    name: scheme
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: solution-requirement-skos-prefLabel
+  namespace: babok
+spec:
+  subject:
+    namespace: babok
+    apiVersion: babok.chthonios.org/v1
+    kind: BusinessAnalysisTerm
+    name: solution-requirement
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: prefLabel
+  object: { value: "Solution requirement", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: solution-requirement-skos-broader-babok-requirement
+  namespace: babok
+spec:
+  subject:
+    namespace: babok
+    apiVersion: babok.chthonios.org/v1
+    kind: BusinessAnalysisTerm
+    name: solution-requirement
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: broader
+  object:
+    namespace: babok
+    apiVersion: babok.chthonios.org/v1
+    kind: BusinessAnalysisTerm
+    name: requirement
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: solution-requirement-skos-definition
+  namespace: babok
+spec:
+  subject:
+    namespace: babok
+    apiVersion: babok.chthonios.org/v1
+    kind: BusinessAnalysisTerm
+    name: solution-requirement
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: definition
+  object: { value: "A capability or quality the solution must provide.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: functional-requirement-a-babok-BusinessAnalysisTerm
+  namespace: babok
+spec:
+  subject:
+    namespace: babok
+    apiVersion: babok.chthonios.org/v1
+    kind: BusinessAnalysisTerm
+    name: functional-requirement
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: babok
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: BusinessAnalysisTerm
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: functional-requirement-skos-inScheme-babok-scheme
+  namespace: babok
+spec:
+  subject:
+    namespace: babok
+    apiVersion: babok.chthonios.org/v1
+    kind: BusinessAnalysisTerm
+    name: functional-requirement
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: inScheme
+  object:
+    namespace: babok
+    apiVersion: skos.chthonios.org/v1
+    kind: ConceptScheme
+    name: scheme
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: functional-requirement-skos-prefLabel
+  namespace: babok
+spec:
+  subject:
+    namespace: babok
+    apiVersion: babok.chthonios.org/v1
+    kind: BusinessAnalysisTerm
+    name: functional-requirement
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: prefLabel
+  object: { value: "Functional requirement", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: functional-requirement-skos-broader-babok-solution-requirement
+  namespace: babok
+spec:
+  subject:
+    namespace: babok
+    apiVersion: babok.chthonios.org/v1
+    kind: BusinessAnalysisTerm
+    name: functional-requirement
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: broader
+  object:
+    namespace: babok
+    apiVersion: babok.chthonios.org/v1
+    kind: BusinessAnalysisTerm
+    name: solution-requirement
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: functional-requirement-skos-definition
+  namespace: babok
+spec:
+  subject:
+    namespace: babok
+    apiVersion: babok.chthonios.org/v1
+    kind: BusinessAnalysisTerm
+    name: functional-requirement
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: definition
+  object: { value: "Behavior the solution must support.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: non-functional-requirement-a-babok-BusinessAnalysisTerm
+  namespace: babok
+spec:
+  subject:
+    namespace: babok
+    apiVersion: babok.chthonios.org/v1
+    kind: BusinessAnalysisTerm
+    name: non-functional-requirement
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: babok
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: BusinessAnalysisTerm
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: non-functional-requirement-skos-inScheme-babok-scheme
+  namespace: babok
+spec:
+  subject:
+    namespace: babok
+    apiVersion: babok.chthonios.org/v1
+    kind: BusinessAnalysisTerm
+    name: non-functional-requirement
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: inScheme
+  object:
+    namespace: babok
+    apiVersion: skos.chthonios.org/v1
+    kind: ConceptScheme
+    name: scheme
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: non-functional-requirement-skos-prefLabel
+  namespace: babok
+spec:
+  subject:
+    namespace: babok
+    apiVersion: babok.chthonios.org/v1
+    kind: BusinessAnalysisTerm
+    name: non-functional-requirement
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: prefLabel
+  object: { value: "Non-functional requirement", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: non-functional-requirement-skos-altLabel
+  namespace: babok
+spec:
+  subject:
+    namespace: babok
+    apiVersion: babok.chthonios.org/v1
+    kind: BusinessAnalysisTerm
+    name: non-functional-requirement
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: altLabel
+  object: { value: "Quality of service requirement", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: non-functional-requirement-skos-broader-babok-solution-requirement
+  namespace: babok
+spec:
+  subject:
+    namespace: babok
+    apiVersion: babok.chthonios.org/v1
+    kind: BusinessAnalysisTerm
+    name: non-functional-requirement
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: broader
+  object:
+    namespace: babok
+    apiVersion: babok.chthonios.org/v1
+    kind: BusinessAnalysisTerm
+    name: solution-requirement
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: non-functional-requirement-skos-definition
+  namespace: babok
+spec:
+  subject:
+    namespace: babok
+    apiVersion: babok.chthonios.org/v1
+    kind: BusinessAnalysisTerm
+    name: non-functional-requirement
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: definition
+  object: { value: "A quality or operating condition the solution must meet.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: transition-requirement-a-babok-BusinessAnalysisTerm
+  namespace: babok
+spec:
+  subject:
+    namespace: babok
+    apiVersion: babok.chthonios.org/v1
+    kind: BusinessAnalysisTerm
+    name: transition-requirement
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: babok
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: BusinessAnalysisTerm
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: transition-requirement-skos-inScheme-babok-scheme
+  namespace: babok
+spec:
+  subject:
+    namespace: babok
+    apiVersion: babok.chthonios.org/v1
+    kind: BusinessAnalysisTerm
+    name: transition-requirement
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: inScheme
+  object:
+    namespace: babok
+    apiVersion: skos.chthonios.org/v1
+    kind: ConceptScheme
+    name: scheme
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: transition-requirement-skos-prefLabel
+  namespace: babok
+spec:
+  subject:
+    namespace: babok
+    apiVersion: babok.chthonios.org/v1
+    kind: BusinessAnalysisTerm
+    name: transition-requirement
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: prefLabel
+  object: { value: "Transition requirement", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: transition-requirement-skos-broader-babok-requirement
+  namespace: babok
+spec:
+  subject:
+    namespace: babok
+    apiVersion: babok.chthonios.org/v1
+    kind: BusinessAnalysisTerm
+    name: transition-requirement
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: broader
+  object:
+    namespace: babok
+    apiVersion: babok.chthonios.org/v1
+    kind: BusinessAnalysisTerm
+    name: requirement
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: transition-requirement-skos-definition
+  namespace: babok
+spec:
+  subject:
+    namespace: babok
+    apiVersion: babok.chthonios.org/v1
+    kind: BusinessAnalysisTerm
+    name: transition-requirement
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: definition
+  object: { value: "A temporary capability needed to move from the current state to the future state.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: acceptance-criteria-a-babok-BusinessAnalysisTerm
+  namespace: babok
+spec:
+  subject:
+    namespace: babok
+    apiVersion: babok.chthonios.org/v1
+    kind: BusinessAnalysisTerm
+    name: acceptance-criteria
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: babok
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: BusinessAnalysisTerm
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: acceptance-criteria-skos-inScheme-babok-scheme
+  namespace: babok
+spec:
+  subject:
+    namespace: babok
+    apiVersion: babok.chthonios.org/v1
+    kind: BusinessAnalysisTerm
+    name: acceptance-criteria
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: inScheme
+  object:
+    namespace: babok
+    apiVersion: skos.chthonios.org/v1
+    kind: ConceptScheme
+    name: scheme
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: acceptance-criteria-skos-prefLabel
+  namespace: babok
+spec:
+  subject:
+    namespace: babok
+    apiVersion: babok.chthonios.org/v1
+    kind: BusinessAnalysisTerm
+    name: acceptance-criteria
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: prefLabel
+  object: { value: "Acceptance criteria", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: acceptance-criteria-skos-definition
+  namespace: babok
+spec:
+  subject:
+    namespace: babok
+    apiVersion: babok.chthonios.org/v1
+    kind: BusinessAnalysisTerm
+    name: acceptance-criteria
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: definition
+  object: { value: "Conditions used to decide whether an outcome is acceptable.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: requirements-traceability-a-babok-BusinessAnalysisTerm
+  namespace: babok
+spec:
+  subject:
+    namespace: babok
+    apiVersion: babok.chthonios.org/v1
+    kind: BusinessAnalysisTerm
+    name: requirements-traceability
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: babok
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: BusinessAnalysisTerm
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: requirements-traceability-skos-inScheme-babok-scheme
+  namespace: babok
+spec:
+  subject:
+    namespace: babok
+    apiVersion: babok.chthonios.org/v1
+    kind: BusinessAnalysisTerm
+    name: requirements-traceability
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: inScheme
+  object:
+    namespace: babok
+    apiVersion: skos.chthonios.org/v1
+    kind: ConceptScheme
+    name: scheme
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: requirements-traceability-skos-prefLabel
+  namespace: babok
+spec:
+  subject:
+    namespace: babok
+    apiVersion: babok.chthonios.org/v1
+    kind: BusinessAnalysisTerm
+    name: requirements-traceability
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: prefLabel
+  object: { value: "Requirements traceability", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: requirements-traceability-skos-definition
+  namespace: babok
+spec:
+  subject:
+    namespace: babok
+    apiVersion: babok.chthonios.org/v1
+    kind: BusinessAnalysisTerm
+    name: requirements-traceability
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: definition
+  object: { value: "The ability to follow a requirement from its origins through related designs and implementation.", language: en }

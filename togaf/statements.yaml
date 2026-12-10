@@ -1,0 +1,1512 @@
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: togaf-a-owl-Ontology
+  namespace: togaf
+spec:
+  subject:
+    namespace: togaf
+    apiVersion: owl.chthonios.org/v1
+    kind: Ontology
+    name: togaf
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Ontology
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: togaf-dcterms-title
+  namespace: togaf
+spec:
+  subject:
+    namespace: togaf
+    apiVersion: owl.chthonios.org/v1
+    kind: Ontology
+    name: togaf
+  predicate:
+    namespace: dcterms
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: title
+  object: "TOGAF architecture terminology"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: togaf-vann-preferredNamespacePrefix
+  namespace: togaf
+spec:
+  subject:
+    namespace: togaf
+    apiVersion: owl.chthonios.org/v1
+    kind: Ontology
+    name: togaf
+  predicate:
+    namespace: vann
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: preferredNamespacePrefix
+  object: "togaf"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: togaf-vann-preferredNamespaceUri
+  namespace: togaf
+spec:
+  subject:
+    namespace: togaf
+    apiVersion: owl.chthonios.org/v1
+    kind: Ontology
+    name: togaf
+  predicate:
+    namespace: vann
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: preferredNamespaceUri
+  object: "https://chthonios.org/ns/togaf#"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: togaf-owl-versionInfo
+  namespace: togaf
+spec:
+  subject:
+    namespace: togaf
+    apiVersion: owl.chthonios.org/v1
+    kind: Ontology
+    name: togaf
+  predicate:
+    namespace: owl
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: versionInfo
+  object: "1.0.0"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: ArchitectureTerm-a-owl-Class
+  namespace: togaf
+spec:
+  subject:
+    namespace: togaf
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: ArchitectureTerm
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Class
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: ArchitectureTerm-rdfs-subClassOf-skos-Concept
+  namespace: togaf
+spec:
+  subject:
+    namespace: togaf
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: ArchitectureTerm
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subClassOf
+  object:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Concept
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: ArchitectureTerm-rdfs-label
+  namespace: togaf
+spec:
+  subject:
+    namespace: togaf
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: ArchitectureTerm
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: { value: "architecture term", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: scheme-a-skos-ConceptScheme
+  namespace: togaf
+spec:
+  subject:
+    namespace: togaf
+    apiVersion: skos.chthonios.org/v1
+    kind: ConceptScheme
+    name: scheme
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: ConceptScheme
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: scheme-dcterms-title
+  namespace: togaf
+spec:
+  subject:
+    namespace: togaf
+    apiVersion: skos.chthonios.org/v1
+    kind: ConceptScheme
+    name: scheme
+  predicate:
+    namespace: dcterms
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: title
+  object: "TOGAF architecture terminology"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: scheme-dcterms-bibliographicCitation
+  namespace: togaf
+spec:
+  subject:
+    namespace: togaf
+    apiVersion: skos.chthonios.org/v1
+    kind: ConceptScheme
+    name: scheme
+  predicate:
+    namespace: dcterms
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: bibliographicCitation
+  object: "The Open Group, TOGAF Standard, 10th Edition. https://help.opengroup.org/hc/en-us/articles/32726995273362-Understanding-the-TOGAF-Standard"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: architecture-development-method-a-togaf-ArchitectureTerm
+  namespace: togaf
+spec:
+  subject:
+    namespace: togaf
+    apiVersion: togaf.chthonios.org/v1
+    kind: ArchitectureTerm
+    name: architecture-development-method
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: togaf
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: ArchitectureTerm
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: architecture-development-method-skos-inScheme-togaf-scheme
+  namespace: togaf
+spec:
+  subject:
+    namespace: togaf
+    apiVersion: togaf.chthonios.org/v1
+    kind: ArchitectureTerm
+    name: architecture-development-method
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: inScheme
+  object:
+    namespace: togaf
+    apiVersion: skos.chthonios.org/v1
+    kind: ConceptScheme
+    name: scheme
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: architecture-development-method-skos-prefLabel
+  namespace: togaf
+spec:
+  subject:
+    namespace: togaf
+    apiVersion: togaf.chthonios.org/v1
+    kind: ArchitectureTerm
+    name: architecture-development-method
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: prefLabel
+  object: { value: "Architecture Development Method", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: architecture-development-method-skos-altLabel
+  namespace: togaf
+spec:
+  subject:
+    namespace: togaf
+    apiVersion: togaf.chthonios.org/v1
+    kind: ArchitectureTerm
+    name: architecture-development-method
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: altLabel
+  object: { value: "ADM", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: architecture-development-method-skos-definition
+  namespace: togaf
+spec:
+  subject:
+    namespace: togaf
+    apiVersion: togaf.chthonios.org/v1
+    kind: ArchitectureTerm
+    name: architecture-development-method
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: definition
+  object: { value: "The iterative method used to develop and govern an enterprise architecture.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: architecture-principle-a-togaf-ArchitectureTerm
+  namespace: togaf
+spec:
+  subject:
+    namespace: togaf
+    apiVersion: togaf.chthonios.org/v1
+    kind: ArchitectureTerm
+    name: architecture-principle
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: togaf
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: ArchitectureTerm
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: architecture-principle-skos-inScheme-togaf-scheme
+  namespace: togaf
+spec:
+  subject:
+    namespace: togaf
+    apiVersion: togaf.chthonios.org/v1
+    kind: ArchitectureTerm
+    name: architecture-principle
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: inScheme
+  object:
+    namespace: togaf
+    apiVersion: skos.chthonios.org/v1
+    kind: ConceptScheme
+    name: scheme
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: architecture-principle-skos-prefLabel
+  namespace: togaf
+spec:
+  subject:
+    namespace: togaf
+    apiVersion: togaf.chthonios.org/v1
+    kind: ArchitectureTerm
+    name: architecture-principle
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: prefLabel
+  object: { value: "Architecture principle", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: architecture-principle-skos-definition
+  namespace: togaf
+spec:
+  subject:
+    namespace: togaf
+    apiVersion: togaf.chthonios.org/v1
+    kind: ArchitectureTerm
+    name: architecture-principle
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: definition
+  object: { value: "A rule that guides architecture choices across decisions.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: stakeholder-a-togaf-ArchitectureTerm
+  namespace: togaf
+spec:
+  subject:
+    namespace: togaf
+    apiVersion: togaf.chthonios.org/v1
+    kind: ArchitectureTerm
+    name: stakeholder
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: togaf
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: ArchitectureTerm
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: stakeholder-skos-inScheme-togaf-scheme
+  namespace: togaf
+spec:
+  subject:
+    namespace: togaf
+    apiVersion: togaf.chthonios.org/v1
+    kind: ArchitectureTerm
+    name: stakeholder
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: inScheme
+  object:
+    namespace: togaf
+    apiVersion: skos.chthonios.org/v1
+    kind: ConceptScheme
+    name: scheme
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: stakeholder-skos-prefLabel
+  namespace: togaf
+spec:
+  subject:
+    namespace: togaf
+    apiVersion: togaf.chthonios.org/v1
+    kind: ArchitectureTerm
+    name: stakeholder
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: prefLabel
+  object: { value: "Stakeholder", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: stakeholder-skos-definition
+  namespace: togaf
+spec:
+  subject:
+    namespace: togaf
+    apiVersion: togaf.chthonios.org/v1
+    kind: ArchitectureTerm
+    name: stakeholder
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: definition
+  object: { value: "A party whose interests shape the architecture.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: concern-a-togaf-ArchitectureTerm
+  namespace: togaf
+spec:
+  subject:
+    namespace: togaf
+    apiVersion: togaf.chthonios.org/v1
+    kind: ArchitectureTerm
+    name: concern
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: togaf
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: ArchitectureTerm
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: concern-skos-inScheme-togaf-scheme
+  namespace: togaf
+spec:
+  subject:
+    namespace: togaf
+    apiVersion: togaf.chthonios.org/v1
+    kind: ArchitectureTerm
+    name: concern
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: inScheme
+  object:
+    namespace: togaf
+    apiVersion: skos.chthonios.org/v1
+    kind: ConceptScheme
+    name: scheme
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: concern-skos-prefLabel
+  namespace: togaf
+spec:
+  subject:
+    namespace: togaf
+    apiVersion: togaf.chthonios.org/v1
+    kind: ArchitectureTerm
+    name: concern
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: prefLabel
+  object: { value: "Concern", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: concern-skos-definition
+  namespace: togaf
+spec:
+  subject:
+    namespace: togaf
+    apiVersion: togaf.chthonios.org/v1
+    kind: ArchitectureTerm
+    name: concern
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: definition
+  object: { value: "A question or interest that the architecture must address for a stakeholder.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: architecture-viewpoint-a-togaf-ArchitectureTerm
+  namespace: togaf
+spec:
+  subject:
+    namespace: togaf
+    apiVersion: togaf.chthonios.org/v1
+    kind: ArchitectureTerm
+    name: architecture-viewpoint
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: togaf
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: ArchitectureTerm
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: architecture-viewpoint-skos-inScheme-togaf-scheme
+  namespace: togaf
+spec:
+  subject:
+    namespace: togaf
+    apiVersion: togaf.chthonios.org/v1
+    kind: ArchitectureTerm
+    name: architecture-viewpoint
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: inScheme
+  object:
+    namespace: togaf
+    apiVersion: skos.chthonios.org/v1
+    kind: ConceptScheme
+    name: scheme
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: architecture-viewpoint-skos-prefLabel
+  namespace: togaf
+spec:
+  subject:
+    namespace: togaf
+    apiVersion: togaf.chthonios.org/v1
+    kind: ArchitectureTerm
+    name: architecture-viewpoint
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: prefLabel
+  object: { value: "Architecture viewpoint", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: architecture-viewpoint-skos-definition
+  namespace: togaf
+spec:
+  subject:
+    namespace: togaf
+    apiVersion: togaf.chthonios.org/v1
+    kind: ArchitectureTerm
+    name: architecture-viewpoint
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: definition
+  object: { value: "Conventions for constructing views that address a particular set of concerns.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: architecture-view-a-togaf-ArchitectureTerm
+  namespace: togaf
+spec:
+  subject:
+    namespace: togaf
+    apiVersion: togaf.chthonios.org/v1
+    kind: ArchitectureTerm
+    name: architecture-view
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: togaf
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: ArchitectureTerm
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: architecture-view-skos-inScheme-togaf-scheme
+  namespace: togaf
+spec:
+  subject:
+    namespace: togaf
+    apiVersion: togaf.chthonios.org/v1
+    kind: ArchitectureTerm
+    name: architecture-view
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: inScheme
+  object:
+    namespace: togaf
+    apiVersion: skos.chthonios.org/v1
+    kind: ConceptScheme
+    name: scheme
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: architecture-view-skos-prefLabel
+  namespace: togaf
+spec:
+  subject:
+    namespace: togaf
+    apiVersion: togaf.chthonios.org/v1
+    kind: ArchitectureTerm
+    name: architecture-view
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: prefLabel
+  object: { value: "Architecture view", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: architecture-view-skos-definition
+  namespace: togaf
+spec:
+  subject:
+    namespace: togaf
+    apiVersion: togaf.chthonios.org/v1
+    kind: ArchitectureTerm
+    name: architecture-view
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: definition
+  object: { value: "A representation of an architecture prepared to address stakeholder concerns.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: baseline-architecture-a-togaf-ArchitectureTerm
+  namespace: togaf
+spec:
+  subject:
+    namespace: togaf
+    apiVersion: togaf.chthonios.org/v1
+    kind: ArchitectureTerm
+    name: baseline-architecture
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: togaf
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: ArchitectureTerm
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: baseline-architecture-skos-inScheme-togaf-scheme
+  namespace: togaf
+spec:
+  subject:
+    namespace: togaf
+    apiVersion: togaf.chthonios.org/v1
+    kind: ArchitectureTerm
+    name: baseline-architecture
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: inScheme
+  object:
+    namespace: togaf
+    apiVersion: skos.chthonios.org/v1
+    kind: ConceptScheme
+    name: scheme
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: baseline-architecture-skos-prefLabel
+  namespace: togaf
+spec:
+  subject:
+    namespace: togaf
+    apiVersion: togaf.chthonios.org/v1
+    kind: ArchitectureTerm
+    name: baseline-architecture
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: prefLabel
+  object: { value: "Baseline architecture", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: baseline-architecture-skos-definition
+  namespace: togaf
+spec:
+  subject:
+    namespace: togaf
+    apiVersion: togaf.chthonios.org/v1
+    kind: ArchitectureTerm
+    name: baseline-architecture
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: definition
+  object: { value: "The starting architecture against which a proposed change is assessed.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: target-architecture-a-togaf-ArchitectureTerm
+  namespace: togaf
+spec:
+  subject:
+    namespace: togaf
+    apiVersion: togaf.chthonios.org/v1
+    kind: ArchitectureTerm
+    name: target-architecture
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: togaf
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: ArchitectureTerm
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: target-architecture-skos-inScheme-togaf-scheme
+  namespace: togaf
+spec:
+  subject:
+    namespace: togaf
+    apiVersion: togaf.chthonios.org/v1
+    kind: ArchitectureTerm
+    name: target-architecture
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: inScheme
+  object:
+    namespace: togaf
+    apiVersion: skos.chthonios.org/v1
+    kind: ConceptScheme
+    name: scheme
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: target-architecture-skos-prefLabel
+  namespace: togaf
+spec:
+  subject:
+    namespace: togaf
+    apiVersion: togaf.chthonios.org/v1
+    kind: ArchitectureTerm
+    name: target-architecture
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: prefLabel
+  object: { value: "Target architecture", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: target-architecture-skos-definition
+  namespace: togaf
+spec:
+  subject:
+    namespace: togaf
+    apiVersion: togaf.chthonios.org/v1
+    kind: ArchitectureTerm
+    name: target-architecture
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: definition
+  object: { value: "The intended architecture at a specified future state.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: transition-architecture-a-togaf-ArchitectureTerm
+  namespace: togaf
+spec:
+  subject:
+    namespace: togaf
+    apiVersion: togaf.chthonios.org/v1
+    kind: ArchitectureTerm
+    name: transition-architecture
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: togaf
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: ArchitectureTerm
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: transition-architecture-skos-inScheme-togaf-scheme
+  namespace: togaf
+spec:
+  subject:
+    namespace: togaf
+    apiVersion: togaf.chthonios.org/v1
+    kind: ArchitectureTerm
+    name: transition-architecture
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: inScheme
+  object:
+    namespace: togaf
+    apiVersion: skos.chthonios.org/v1
+    kind: ConceptScheme
+    name: scheme
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: transition-architecture-skos-prefLabel
+  namespace: togaf
+spec:
+  subject:
+    namespace: togaf
+    apiVersion: togaf.chthonios.org/v1
+    kind: ArchitectureTerm
+    name: transition-architecture
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: prefLabel
+  object: { value: "Transition architecture", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: transition-architecture-skos-definition
+  namespace: togaf
+spec:
+  subject:
+    namespace: togaf
+    apiVersion: togaf.chthonios.org/v1
+    kind: ArchitectureTerm
+    name: transition-architecture
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: definition
+  object: { value: "An intermediate architecture used on the way to the target.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: gap-analysis-a-togaf-ArchitectureTerm
+  namespace: togaf
+spec:
+  subject:
+    namespace: togaf
+    apiVersion: togaf.chthonios.org/v1
+    kind: ArchitectureTerm
+    name: gap-analysis
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: togaf
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: ArchitectureTerm
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: gap-analysis-skos-inScheme-togaf-scheme
+  namespace: togaf
+spec:
+  subject:
+    namespace: togaf
+    apiVersion: togaf.chthonios.org/v1
+    kind: ArchitectureTerm
+    name: gap-analysis
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: inScheme
+  object:
+    namespace: togaf
+    apiVersion: skos.chthonios.org/v1
+    kind: ConceptScheme
+    name: scheme
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: gap-analysis-skos-prefLabel
+  namespace: togaf
+spec:
+  subject:
+    namespace: togaf
+    apiVersion: togaf.chthonios.org/v1
+    kind: ArchitectureTerm
+    name: gap-analysis
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: prefLabel
+  object: { value: "Gap analysis", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: gap-analysis-skos-definition
+  namespace: togaf
+spec:
+  subject:
+    namespace: togaf
+    apiVersion: togaf.chthonios.org/v1
+    kind: ArchitectureTerm
+    name: gap-analysis
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: definition
+  object: { value: "Comparison of architecture states to identify changes needed.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: building-block-a-togaf-ArchitectureTerm
+  namespace: togaf
+spec:
+  subject:
+    namespace: togaf
+    apiVersion: togaf.chthonios.org/v1
+    kind: ArchitectureTerm
+    name: building-block
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: togaf
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: ArchitectureTerm
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: building-block-skos-inScheme-togaf-scheme
+  namespace: togaf
+spec:
+  subject:
+    namespace: togaf
+    apiVersion: togaf.chthonios.org/v1
+    kind: ArchitectureTerm
+    name: building-block
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: inScheme
+  object:
+    namespace: togaf
+    apiVersion: skos.chthonios.org/v1
+    kind: ConceptScheme
+    name: scheme
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: building-block-skos-prefLabel
+  namespace: togaf
+spec:
+  subject:
+    namespace: togaf
+    apiVersion: togaf.chthonios.org/v1
+    kind: ArchitectureTerm
+    name: building-block
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: prefLabel
+  object: { value: "Building block", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: building-block-skos-definition
+  namespace: togaf
+spec:
+  subject:
+    namespace: togaf
+    apiVersion: togaf.chthonios.org/v1
+    kind: ArchitectureTerm
+    name: building-block
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: definition
+  object: { value: "A component that can be combined with others to deliver a capability.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: architecture-building-block-a-togaf-ArchitectureTerm
+  namespace: togaf
+spec:
+  subject:
+    namespace: togaf
+    apiVersion: togaf.chthonios.org/v1
+    kind: ArchitectureTerm
+    name: architecture-building-block
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: togaf
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: ArchitectureTerm
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: architecture-building-block-skos-inScheme-togaf-scheme
+  namespace: togaf
+spec:
+  subject:
+    namespace: togaf
+    apiVersion: togaf.chthonios.org/v1
+    kind: ArchitectureTerm
+    name: architecture-building-block
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: inScheme
+  object:
+    namespace: togaf
+    apiVersion: skos.chthonios.org/v1
+    kind: ConceptScheme
+    name: scheme
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: architecture-building-block-skos-prefLabel
+  namespace: togaf
+spec:
+  subject:
+    namespace: togaf
+    apiVersion: togaf.chthonios.org/v1
+    kind: ArchitectureTerm
+    name: architecture-building-block
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: prefLabel
+  object: { value: "Architecture building block", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: architecture-building-block-skos-altLabel
+  namespace: togaf
+spec:
+  subject:
+    namespace: togaf
+    apiVersion: togaf.chthonios.org/v1
+    kind: ArchitectureTerm
+    name: architecture-building-block
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: altLabel
+  object: { value: "ABB", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: architecture-building-block-skos-broader-togaf-building-block
+  namespace: togaf
+spec:
+  subject:
+    namespace: togaf
+    apiVersion: togaf.chthonios.org/v1
+    kind: ArchitectureTerm
+    name: architecture-building-block
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: broader
+  object:
+    namespace: togaf
+    apiVersion: togaf.chthonios.org/v1
+    kind: ArchitectureTerm
+    name: building-block
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: architecture-building-block-skos-definition
+  namespace: togaf
+spec:
+  subject:
+    namespace: togaf
+    apiVersion: togaf.chthonios.org/v1
+    kind: ArchitectureTerm
+    name: architecture-building-block
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: definition
+  object: { value: "A specification of required architectural capabilities that guides solution choices.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: solution-building-block-a-togaf-ArchitectureTerm
+  namespace: togaf
+spec:
+  subject:
+    namespace: togaf
+    apiVersion: togaf.chthonios.org/v1
+    kind: ArchitectureTerm
+    name: solution-building-block
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: togaf
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: ArchitectureTerm
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: solution-building-block-skos-inScheme-togaf-scheme
+  namespace: togaf
+spec:
+  subject:
+    namespace: togaf
+    apiVersion: togaf.chthonios.org/v1
+    kind: ArchitectureTerm
+    name: solution-building-block
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: inScheme
+  object:
+    namespace: togaf
+    apiVersion: skos.chthonios.org/v1
+    kind: ConceptScheme
+    name: scheme
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: solution-building-block-skos-prefLabel
+  namespace: togaf
+spec:
+  subject:
+    namespace: togaf
+    apiVersion: togaf.chthonios.org/v1
+    kind: ArchitectureTerm
+    name: solution-building-block
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: prefLabel
+  object: { value: "Solution building block", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: solution-building-block-skos-altLabel
+  namespace: togaf
+spec:
+  subject:
+    namespace: togaf
+    apiVersion: togaf.chthonios.org/v1
+    kind: ArchitectureTerm
+    name: solution-building-block
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: altLabel
+  object: { value: "SBB", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: solution-building-block-skos-broader-togaf-building-block
+  namespace: togaf
+spec:
+  subject:
+    namespace: togaf
+    apiVersion: togaf.chthonios.org/v1
+    kind: ArchitectureTerm
+    name: solution-building-block
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: broader
+  object:
+    namespace: togaf
+    apiVersion: togaf.chthonios.org/v1
+    kind: ArchitectureTerm
+    name: building-block
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: solution-building-block-skos-definition
+  namespace: togaf
+spec:
+  subject:
+    namespace: togaf
+    apiVersion: togaf.chthonios.org/v1
+    kind: ArchitectureTerm
+    name: solution-building-block
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: definition
+  object: { value: "An implementation component chosen to realize architectural capabilities.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: architecture-roadmap-a-togaf-ArchitectureTerm
+  namespace: togaf
+spec:
+  subject:
+    namespace: togaf
+    apiVersion: togaf.chthonios.org/v1
+    kind: ArchitectureTerm
+    name: architecture-roadmap
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: togaf
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: ArchitectureTerm
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: architecture-roadmap-skos-inScheme-togaf-scheme
+  namespace: togaf
+spec:
+  subject:
+    namespace: togaf
+    apiVersion: togaf.chthonios.org/v1
+    kind: ArchitectureTerm
+    name: architecture-roadmap
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: inScheme
+  object:
+    namespace: togaf
+    apiVersion: skos.chthonios.org/v1
+    kind: ConceptScheme
+    name: scheme
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: architecture-roadmap-skos-prefLabel
+  namespace: togaf
+spec:
+  subject:
+    namespace: togaf
+    apiVersion: togaf.chthonios.org/v1
+    kind: ArchitectureTerm
+    name: architecture-roadmap
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: prefLabel
+  object: { value: "Architecture roadmap", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: architecture-roadmap-skos-definition
+  namespace: togaf
+spec:
+  subject:
+    namespace: togaf
+    apiVersion: togaf.chthonios.org/v1
+    kind: ArchitectureTerm
+    name: architecture-roadmap
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: definition
+  object: { value: "A sequence of changes that moves the enterprise toward its target architecture.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: deliverable-a-togaf-ArchitectureTerm
+  namespace: togaf
+spec:
+  subject:
+    namespace: togaf
+    apiVersion: togaf.chthonios.org/v1
+    kind: ArchitectureTerm
+    name: deliverable
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: togaf
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: ArchitectureTerm
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: deliverable-skos-inScheme-togaf-scheme
+  namespace: togaf
+spec:
+  subject:
+    namespace: togaf
+    apiVersion: togaf.chthonios.org/v1
+    kind: ArchitectureTerm
+    name: deliverable
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: inScheme
+  object:
+    namespace: togaf
+    apiVersion: skos.chthonios.org/v1
+    kind: ConceptScheme
+    name: scheme
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: deliverable-skos-prefLabel
+  namespace: togaf
+spec:
+  subject:
+    namespace: togaf
+    apiVersion: togaf.chthonios.org/v1
+    kind: ArchitectureTerm
+    name: deliverable
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: prefLabel
+  object: { value: "Deliverable", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: deliverable-skos-definition
+  namespace: togaf
+spec:
+  subject:
+    namespace: togaf
+    apiVersion: togaf.chthonios.org/v1
+    kind: ArchitectureTerm
+    name: deliverable
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: definition
+  object: { value: "An architecture work product submitted for agreed review or acceptance.", language: en }

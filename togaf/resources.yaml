@@ -1,0 +1,240 @@
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: togaf
+  namespace: togaf
+spec:
+  rdf:
+    type: owl:Ontology
+  dcterms:
+    title: "TOGAF architecture terminology"
+  vann:
+    preferredNamespacePrefix: "togaf"
+    preferredNamespaceUri: "https://chthonios.org/ns/togaf#"
+  owl:
+    versionInfo: "1.0.0"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: ArchitectureTerm
+  namespace: togaf
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: skos:Concept
+    label: { value: "architecture term", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: scheme
+  namespace: togaf
+spec:
+  rdf:
+    type: skos:ConceptScheme
+  dcterms:
+    title: "TOGAF architecture terminology"
+    bibliographicCitation: "The Open Group, TOGAF Standard, 10th Edition. https://help.opengroup.org/hc/en-us/articles/32726995273362-Understanding-the-TOGAF-Standard"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: architecture-development-method
+  namespace: togaf
+spec:
+  rdf:
+    type: togaf:ArchitectureTerm
+  skos:
+    inScheme: togaf:scheme
+    prefLabel: { value: "Architecture Development Method", language: en }
+    altLabel: { value: "ADM", language: en }
+    definition: { value: "The iterative method used to develop and govern an enterprise architecture.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: architecture-principle
+  namespace: togaf
+spec:
+  rdf:
+    type: togaf:ArchitectureTerm
+  skos:
+    inScheme: togaf:scheme
+    prefLabel: { value: "Architecture principle", language: en }
+    definition: { value: "A rule that guides architecture choices across decisions.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: stakeholder
+  namespace: togaf
+spec:
+  rdf:
+    type: togaf:ArchitectureTerm
+  skos:
+    inScheme: togaf:scheme
+    prefLabel: { value: "Stakeholder", language: en }
+    definition: { value: "A party whose interests shape the architecture.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: concern
+  namespace: togaf
+spec:
+  rdf:
+    type: togaf:ArchitectureTerm
+  skos:
+    inScheme: togaf:scheme
+    prefLabel: { value: "Concern", language: en }
+    definition: { value: "A question or interest that the architecture must address for a stakeholder.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: architecture-viewpoint
+  namespace: togaf
+spec:
+  rdf:
+    type: togaf:ArchitectureTerm
+  skos:
+    inScheme: togaf:scheme
+    prefLabel: { value: "Architecture viewpoint", language: en }
+    definition: { value: "Conventions for constructing views that address a particular set of concerns.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: architecture-view
+  namespace: togaf
+spec:
+  rdf:
+    type: togaf:ArchitectureTerm
+  skos:
+    inScheme: togaf:scheme
+    prefLabel: { value: "Architecture view", language: en }
+    definition: { value: "A representation of an architecture prepared to address stakeholder concerns.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: baseline-architecture
+  namespace: togaf
+spec:
+  rdf:
+    type: togaf:ArchitectureTerm
+  skos:
+    inScheme: togaf:scheme
+    prefLabel: { value: "Baseline architecture", language: en }
+    definition: { value: "The starting architecture against which a proposed change is assessed.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: target-architecture
+  namespace: togaf
+spec:
+  rdf:
+    type: togaf:ArchitectureTerm
+  skos:
+    inScheme: togaf:scheme
+    prefLabel: { value: "Target architecture", language: en }
+    definition: { value: "The intended architecture at a specified future state.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: transition-architecture
+  namespace: togaf
+spec:
+  rdf:
+    type: togaf:ArchitectureTerm
+  skos:
+    inScheme: togaf:scheme
+    prefLabel: { value: "Transition architecture", language: en }
+    definition: { value: "An intermediate architecture used on the way to the target.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: gap-analysis
+  namespace: togaf
+spec:
+  rdf:
+    type: togaf:ArchitectureTerm
+  skos:
+    inScheme: togaf:scheme
+    prefLabel: { value: "Gap analysis", language: en }
+    definition: { value: "Comparison of architecture states to identify changes needed.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: building-block
+  namespace: togaf
+spec:
+  rdf:
+    type: togaf:ArchitectureTerm
+  skos:
+    inScheme: togaf:scheme
+    prefLabel: { value: "Building block", language: en }
+    definition: { value: "A component that can be combined with others to deliver a capability.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: architecture-building-block
+  namespace: togaf
+spec:
+  rdf:
+    type: togaf:ArchitectureTerm
+  skos:
+    inScheme: togaf:scheme
+    prefLabel: { value: "Architecture building block", language: en }
+    altLabel: { value: "ABB", language: en }
+    broader: togaf:building-block
+    definition: { value: "A specification of required architectural capabilities that guides solution choices.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: solution-building-block
+  namespace: togaf
+spec:
+  rdf:
+    type: togaf:ArchitectureTerm
+  skos:
+    inScheme: togaf:scheme
+    prefLabel: { value: "Solution building block", language: en }
+    altLabel: { value: "SBB", language: en }
+    broader: togaf:building-block
+    definition: { value: "An implementation component chosen to realize architectural capabilities.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: architecture-roadmap
+  namespace: togaf
+spec:
+  rdf:
+    type: togaf:ArchitectureTerm
+  skos:
+    inScheme: togaf:scheme
+    prefLabel: { value: "Architecture roadmap", language: en }
+    definition: { value: "A sequence of changes that moves the enterprise toward its target architecture.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: deliverable
+  namespace: togaf
+spec:
+  rdf:
+    type: togaf:ArchitectureTerm
+  skos:
+    inScheme: togaf:scheme
+    prefLabel: { value: "Deliverable", language: en }
+    definition: { value: "An architecture work product submitted for agreed review or acceptance.", language: en }

@@ -1,0 +1,1272 @@
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: pmbok-a-owl-Ontology
+  namespace: pmbok
+spec:
+  subject:
+    namespace: pmbok
+    apiVersion: owl.chthonios.org/v1
+    kind: Ontology
+    name: pmbok
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Ontology
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: pmbok-dcterms-title
+  namespace: pmbok
+spec:
+  subject:
+    namespace: pmbok
+    apiVersion: owl.chthonios.org/v1
+    kind: Ontology
+    name: pmbok
+  predicate:
+    namespace: dcterms
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: title
+  object: "PMBOK project management terminology"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: pmbok-vann-preferredNamespacePrefix
+  namespace: pmbok
+spec:
+  subject:
+    namespace: pmbok
+    apiVersion: owl.chthonios.org/v1
+    kind: Ontology
+    name: pmbok
+  predicate:
+    namespace: vann
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: preferredNamespacePrefix
+  object: "pmbok"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: pmbok-vann-preferredNamespaceUri
+  namespace: pmbok
+spec:
+  subject:
+    namespace: pmbok
+    apiVersion: owl.chthonios.org/v1
+    kind: Ontology
+    name: pmbok
+  predicate:
+    namespace: vann
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: preferredNamespaceUri
+  object: "https://chthonios.org/ns/pmbok#"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: pmbok-owl-versionInfo
+  namespace: pmbok
+spec:
+  subject:
+    namespace: pmbok
+    apiVersion: owl.chthonios.org/v1
+    kind: Ontology
+    name: pmbok
+  predicate:
+    namespace: owl
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: versionInfo
+  object: "1.0.0"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: ProjectManagementTerm-a-owl-Class
+  namespace: pmbok
+spec:
+  subject:
+    namespace: pmbok
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: ProjectManagementTerm
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Class
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: ProjectManagementTerm-rdfs-subClassOf-skos-Concept
+  namespace: pmbok
+spec:
+  subject:
+    namespace: pmbok
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: ProjectManagementTerm
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subClassOf
+  object:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Concept
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: ProjectManagementTerm-rdfs-label
+  namespace: pmbok
+spec:
+  subject:
+    namespace: pmbok
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: ProjectManagementTerm
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: { value: "project management term", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: scheme-a-skos-ConceptScheme
+  namespace: pmbok
+spec:
+  subject:
+    namespace: pmbok
+    apiVersion: skos.chthonios.org/v1
+    kind: ConceptScheme
+    name: scheme
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: ConceptScheme
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: scheme-dcterms-title
+  namespace: pmbok
+spec:
+  subject:
+    namespace: pmbok
+    apiVersion: skos.chthonios.org/v1
+    kind: ConceptScheme
+    name: scheme
+  predicate:
+    namespace: dcterms
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: title
+  object: "PMBOK project management terminology"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: scheme-dcterms-bibliographicCitation
+  namespace: pmbok
+spec:
+  subject:
+    namespace: pmbok
+    apiVersion: skos.chthonios.org/v1
+    kind: ConceptScheme
+    name: scheme
+  predicate:
+    namespace: dcterms
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: bibliographicCitation
+  object: "Project Management Institute, PMBOK Guide and PMI Lexicon of Project Management Terms. https://www.pmi.org/standards/lexicon"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: project-charter-a-pmbok-ProjectManagementTerm
+  namespace: pmbok
+spec:
+  subject:
+    namespace: pmbok
+    apiVersion: pmbok.chthonios.org/v1
+    kind: ProjectManagementTerm
+    name: project-charter
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: pmbok
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: ProjectManagementTerm
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: project-charter-skos-inScheme-pmbok-scheme
+  namespace: pmbok
+spec:
+  subject:
+    namespace: pmbok
+    apiVersion: pmbok.chthonios.org/v1
+    kind: ProjectManagementTerm
+    name: project-charter
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: inScheme
+  object:
+    namespace: pmbok
+    apiVersion: skos.chthonios.org/v1
+    kind: ConceptScheme
+    name: scheme
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: project-charter-skos-prefLabel
+  namespace: pmbok
+spec:
+  subject:
+    namespace: pmbok
+    apiVersion: pmbok.chthonios.org/v1
+    kind: ProjectManagementTerm
+    name: project-charter
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: prefLabel
+  object: { value: "Project charter", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: project-charter-skos-definition
+  namespace: pmbok
+spec:
+  subject:
+    namespace: pmbok
+    apiVersion: pmbok.chthonios.org/v1
+    kind: ProjectManagementTerm
+    name: project-charter
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: definition
+  object: { value: "The authorization that establishes the project and gives its manager authority to use resources.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: stakeholder-a-pmbok-ProjectManagementTerm
+  namespace: pmbok
+spec:
+  subject:
+    namespace: pmbok
+    apiVersion: pmbok.chthonios.org/v1
+    kind: ProjectManagementTerm
+    name: stakeholder
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: pmbok
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: ProjectManagementTerm
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: stakeholder-skos-inScheme-pmbok-scheme
+  namespace: pmbok
+spec:
+  subject:
+    namespace: pmbok
+    apiVersion: pmbok.chthonios.org/v1
+    kind: ProjectManagementTerm
+    name: stakeholder
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: inScheme
+  object:
+    namespace: pmbok
+    apiVersion: skos.chthonios.org/v1
+    kind: ConceptScheme
+    name: scheme
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: stakeholder-skos-prefLabel
+  namespace: pmbok
+spec:
+  subject:
+    namespace: pmbok
+    apiVersion: pmbok.chthonios.org/v1
+    kind: ProjectManagementTerm
+    name: stakeholder
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: prefLabel
+  object: { value: "Stakeholder", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: stakeholder-skos-definition
+  namespace: pmbok
+spec:
+  subject:
+    namespace: pmbok
+    apiVersion: pmbok.chthonios.org/v1
+    kind: ProjectManagementTerm
+    name: stakeholder
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: definition
+  object: { value: "A party that can influence a project or be affected by its decisions or outcomes.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: scope-baseline-a-pmbok-ProjectManagementTerm
+  namespace: pmbok
+spec:
+  subject:
+    namespace: pmbok
+    apiVersion: pmbok.chthonios.org/v1
+    kind: ProjectManagementTerm
+    name: scope-baseline
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: pmbok
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: ProjectManagementTerm
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: scope-baseline-skos-inScheme-pmbok-scheme
+  namespace: pmbok
+spec:
+  subject:
+    namespace: pmbok
+    apiVersion: pmbok.chthonios.org/v1
+    kind: ProjectManagementTerm
+    name: scope-baseline
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: inScheme
+  object:
+    namespace: pmbok
+    apiVersion: skos.chthonios.org/v1
+    kind: ConceptScheme
+    name: scheme
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: scope-baseline-skos-prefLabel
+  namespace: pmbok
+spec:
+  subject:
+    namespace: pmbok
+    apiVersion: pmbok.chthonios.org/v1
+    kind: ProjectManagementTerm
+    name: scope-baseline
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: prefLabel
+  object: { value: "Scope baseline", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: scope-baseline-skos-definition
+  namespace: pmbok
+spec:
+  subject:
+    namespace: pmbok
+    apiVersion: pmbok.chthonios.org/v1
+    kind: ProjectManagementTerm
+    name: scope-baseline
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: definition
+  object: { value: "The approved scope statement, work breakdown structure and accompanying dictionary used for comparison.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: work-breakdown-structure-a-pmbok-ProjectManagementTerm
+  namespace: pmbok
+spec:
+  subject:
+    namespace: pmbok
+    apiVersion: pmbok.chthonios.org/v1
+    kind: ProjectManagementTerm
+    name: work-breakdown-structure
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: pmbok
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: ProjectManagementTerm
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: work-breakdown-structure-skos-inScheme-pmbok-scheme
+  namespace: pmbok
+spec:
+  subject:
+    namespace: pmbok
+    apiVersion: pmbok.chthonios.org/v1
+    kind: ProjectManagementTerm
+    name: work-breakdown-structure
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: inScheme
+  object:
+    namespace: pmbok
+    apiVersion: skos.chthonios.org/v1
+    kind: ConceptScheme
+    name: scheme
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: work-breakdown-structure-skos-prefLabel
+  namespace: pmbok
+spec:
+  subject:
+    namespace: pmbok
+    apiVersion: pmbok.chthonios.org/v1
+    kind: ProjectManagementTerm
+    name: work-breakdown-structure
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: prefLabel
+  object: { value: "Work breakdown structure", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: work-breakdown-structure-skos-altLabel
+  namespace: pmbok
+spec:
+  subject:
+    namespace: pmbok
+    apiVersion: pmbok.chthonios.org/v1
+    kind: ProjectManagementTerm
+    name: work-breakdown-structure
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: altLabel
+  object: { value: "WBS", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: work-breakdown-structure-skos-definition
+  namespace: pmbok
+spec:
+  subject:
+    namespace: pmbok
+    apiVersion: pmbok.chthonios.org/v1
+    kind: ProjectManagementTerm
+    name: work-breakdown-structure
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: definition
+  object: { value: "A hierarchy dividing the full project scope into manageable work.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: work-package-a-pmbok-ProjectManagementTerm
+  namespace: pmbok
+spec:
+  subject:
+    namespace: pmbok
+    apiVersion: pmbok.chthonios.org/v1
+    kind: ProjectManagementTerm
+    name: work-package
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: pmbok
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: ProjectManagementTerm
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: work-package-skos-inScheme-pmbok-scheme
+  namespace: pmbok
+spec:
+  subject:
+    namespace: pmbok
+    apiVersion: pmbok.chthonios.org/v1
+    kind: ProjectManagementTerm
+    name: work-package
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: inScheme
+  object:
+    namespace: pmbok
+    apiVersion: skos.chthonios.org/v1
+    kind: ConceptScheme
+    name: scheme
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: work-package-skos-prefLabel
+  namespace: pmbok
+spec:
+  subject:
+    namespace: pmbok
+    apiVersion: pmbok.chthonios.org/v1
+    kind: ProjectManagementTerm
+    name: work-package
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: prefLabel
+  object: { value: "Work package", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: work-package-skos-definition
+  namespace: pmbok
+spec:
+  subject:
+    namespace: pmbok
+    apiVersion: pmbok.chthonios.org/v1
+    kind: ProjectManagementTerm
+    name: work-package
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: definition
+  object: { value: "A unit at the lowest level of the work breakdown structure.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: deliverable-a-pmbok-ProjectManagementTerm
+  namespace: pmbok
+spec:
+  subject:
+    namespace: pmbok
+    apiVersion: pmbok.chthonios.org/v1
+    kind: ProjectManagementTerm
+    name: deliverable
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: pmbok
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: ProjectManagementTerm
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: deliverable-skos-inScheme-pmbok-scheme
+  namespace: pmbok
+spec:
+  subject:
+    namespace: pmbok
+    apiVersion: pmbok.chthonios.org/v1
+    kind: ProjectManagementTerm
+    name: deliverable
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: inScheme
+  object:
+    namespace: pmbok
+    apiVersion: skos.chthonios.org/v1
+    kind: ConceptScheme
+    name: scheme
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: deliverable-skos-prefLabel
+  namespace: pmbok
+spec:
+  subject:
+    namespace: pmbok
+    apiVersion: pmbok.chthonios.org/v1
+    kind: ProjectManagementTerm
+    name: deliverable
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: prefLabel
+  object: { value: "Deliverable", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: deliverable-skos-definition
+  namespace: pmbok
+spec:
+  subject:
+    namespace: pmbok
+    apiVersion: pmbok.chthonios.org/v1
+    kind: ProjectManagementTerm
+    name: deliverable
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: definition
+  object: { value: "A verifiable product, result or capability produced by project work.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: milestone-a-pmbok-ProjectManagementTerm
+  namespace: pmbok
+spec:
+  subject:
+    namespace: pmbok
+    apiVersion: pmbok.chthonios.org/v1
+    kind: ProjectManagementTerm
+    name: milestone
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: pmbok
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: ProjectManagementTerm
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: milestone-skos-inScheme-pmbok-scheme
+  namespace: pmbok
+spec:
+  subject:
+    namespace: pmbok
+    apiVersion: pmbok.chthonios.org/v1
+    kind: ProjectManagementTerm
+    name: milestone
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: inScheme
+  object:
+    namespace: pmbok
+    apiVersion: skos.chthonios.org/v1
+    kind: ConceptScheme
+    name: scheme
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: milestone-skos-prefLabel
+  namespace: pmbok
+spec:
+  subject:
+    namespace: pmbok
+    apiVersion: pmbok.chthonios.org/v1
+    kind: ProjectManagementTerm
+    name: milestone
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: prefLabel
+  object: { value: "Milestone", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: milestone-skos-definition
+  namespace: pmbok
+spec:
+  subject:
+    namespace: pmbok
+    apiVersion: pmbok.chthonios.org/v1
+    kind: ProjectManagementTerm
+    name: milestone
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: definition
+  object: { value: "A significant point or event used to track project progress.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: risk-a-pmbok-ProjectManagementTerm
+  namespace: pmbok
+spec:
+  subject:
+    namespace: pmbok
+    apiVersion: pmbok.chthonios.org/v1
+    kind: ProjectManagementTerm
+    name: risk
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: pmbok
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: ProjectManagementTerm
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: risk-skos-inScheme-pmbok-scheme
+  namespace: pmbok
+spec:
+  subject:
+    namespace: pmbok
+    apiVersion: pmbok.chthonios.org/v1
+    kind: ProjectManagementTerm
+    name: risk
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: inScheme
+  object:
+    namespace: pmbok
+    apiVersion: skos.chthonios.org/v1
+    kind: ConceptScheme
+    name: scheme
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: risk-skos-prefLabel
+  namespace: pmbok
+spec:
+  subject:
+    namespace: pmbok
+    apiVersion: pmbok.chthonios.org/v1
+    kind: ProjectManagementTerm
+    name: risk
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: prefLabel
+  object: { value: "Risk", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: risk-skos-definition
+  namespace: pmbok
+spec:
+  subject:
+    namespace: pmbok
+    apiVersion: pmbok.chthonios.org/v1
+    kind: ProjectManagementTerm
+    name: risk
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: definition
+  object: { value: "An uncertain event or condition that could affect a project objective.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: issue-a-pmbok-ProjectManagementTerm
+  namespace: pmbok
+spec:
+  subject:
+    namespace: pmbok
+    apiVersion: pmbok.chthonios.org/v1
+    kind: ProjectManagementTerm
+    name: issue
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: pmbok
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: ProjectManagementTerm
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: issue-skos-inScheme-pmbok-scheme
+  namespace: pmbok
+spec:
+  subject:
+    namespace: pmbok
+    apiVersion: pmbok.chthonios.org/v1
+    kind: ProjectManagementTerm
+    name: issue
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: inScheme
+  object:
+    namespace: pmbok
+    apiVersion: skos.chthonios.org/v1
+    kind: ConceptScheme
+    name: scheme
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: issue-skos-prefLabel
+  namespace: pmbok
+spec:
+  subject:
+    namespace: pmbok
+    apiVersion: pmbok.chthonios.org/v1
+    kind: ProjectManagementTerm
+    name: issue
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: prefLabel
+  object: { value: "Issue", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: issue-skos-definition
+  namespace: pmbok
+spec:
+  subject:
+    namespace: pmbok
+    apiVersion: pmbok.chthonios.org/v1
+    kind: ProjectManagementTerm
+    name: issue
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: definition
+  object: { value: "A current situation requiring attention or resolution.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: risk-register-a-pmbok-ProjectManagementTerm
+  namespace: pmbok
+spec:
+  subject:
+    namespace: pmbok
+    apiVersion: pmbok.chthonios.org/v1
+    kind: ProjectManagementTerm
+    name: risk-register
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: pmbok
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: ProjectManagementTerm
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: risk-register-skos-inScheme-pmbok-scheme
+  namespace: pmbok
+spec:
+  subject:
+    namespace: pmbok
+    apiVersion: pmbok.chthonios.org/v1
+    kind: ProjectManagementTerm
+    name: risk-register
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: inScheme
+  object:
+    namespace: pmbok
+    apiVersion: skos.chthonios.org/v1
+    kind: ConceptScheme
+    name: scheme
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: risk-register-skos-prefLabel
+  namespace: pmbok
+spec:
+  subject:
+    namespace: pmbok
+    apiVersion: pmbok.chthonios.org/v1
+    kind: ProjectManagementTerm
+    name: risk-register
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: prefLabel
+  object: { value: "Risk register", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: risk-register-skos-definition
+  namespace: pmbok
+spec:
+  subject:
+    namespace: pmbok
+    apiVersion: pmbok.chthonios.org/v1
+    kind: ProjectManagementTerm
+    name: risk-register
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: definition
+  object: { value: "The record of identified risks and information used to manage them.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: assumption-log-a-pmbok-ProjectManagementTerm
+  namespace: pmbok
+spec:
+  subject:
+    namespace: pmbok
+    apiVersion: pmbok.chthonios.org/v1
+    kind: ProjectManagementTerm
+    name: assumption-log
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: pmbok
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: ProjectManagementTerm
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: assumption-log-skos-inScheme-pmbok-scheme
+  namespace: pmbok
+spec:
+  subject:
+    namespace: pmbok
+    apiVersion: pmbok.chthonios.org/v1
+    kind: ProjectManagementTerm
+    name: assumption-log
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: inScheme
+  object:
+    namespace: pmbok
+    apiVersion: skos.chthonios.org/v1
+    kind: ConceptScheme
+    name: scheme
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: assumption-log-skos-prefLabel
+  namespace: pmbok
+spec:
+  subject:
+    namespace: pmbok
+    apiVersion: pmbok.chthonios.org/v1
+    kind: ProjectManagementTerm
+    name: assumption-log
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: prefLabel
+  object: { value: "Assumption log", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: assumption-log-skos-definition
+  namespace: pmbok
+spec:
+  subject:
+    namespace: pmbok
+    apiVersion: pmbok.chthonios.org/v1
+    kind: ProjectManagementTerm
+    name: assumption-log
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: definition
+  object: { value: "The record used to track assumptions and constraints during the project.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: change-request-a-pmbok-ProjectManagementTerm
+  namespace: pmbok
+spec:
+  subject:
+    namespace: pmbok
+    apiVersion: pmbok.chthonios.org/v1
+    kind: ProjectManagementTerm
+    name: change-request
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: pmbok
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: ProjectManagementTerm
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: change-request-skos-inScheme-pmbok-scheme
+  namespace: pmbok
+spec:
+  subject:
+    namespace: pmbok
+    apiVersion: pmbok.chthonios.org/v1
+    kind: ProjectManagementTerm
+    name: change-request
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: inScheme
+  object:
+    namespace: pmbok
+    apiVersion: skos.chthonios.org/v1
+    kind: ConceptScheme
+    name: scheme
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: change-request-skos-prefLabel
+  namespace: pmbok
+spec:
+  subject:
+    namespace: pmbok
+    apiVersion: pmbok.chthonios.org/v1
+    kind: ProjectManagementTerm
+    name: change-request
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: prefLabel
+  object: { value: "Change request", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: change-request-skos-definition
+  namespace: pmbok
+spec:
+  subject:
+    namespace: pmbok
+    apiVersion: pmbok.chthonios.org/v1
+    kind: ProjectManagementTerm
+    name: change-request
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: definition
+  object: { value: "A formal proposal to modify an approved project item.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: schedule-baseline-a-pmbok-ProjectManagementTerm
+  namespace: pmbok
+spec:
+  subject:
+    namespace: pmbok
+    apiVersion: pmbok.chthonios.org/v1
+    kind: ProjectManagementTerm
+    name: schedule-baseline
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: pmbok
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: ProjectManagementTerm
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: schedule-baseline-skos-inScheme-pmbok-scheme
+  namespace: pmbok
+spec:
+  subject:
+    namespace: pmbok
+    apiVersion: pmbok.chthonios.org/v1
+    kind: ProjectManagementTerm
+    name: schedule-baseline
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: inScheme
+  object:
+    namespace: pmbok
+    apiVersion: skos.chthonios.org/v1
+    kind: ConceptScheme
+    name: scheme
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: schedule-baseline-skos-prefLabel
+  namespace: pmbok
+spec:
+  subject:
+    namespace: pmbok
+    apiVersion: pmbok.chthonios.org/v1
+    kind: ProjectManagementTerm
+    name: schedule-baseline
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: prefLabel
+  object: { value: "Schedule baseline", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: schedule-baseline-skos-definition
+  namespace: pmbok
+spec:
+  subject:
+    namespace: pmbok
+    apiVersion: pmbok.chthonios.org/v1
+    kind: ProjectManagementTerm
+    name: schedule-baseline
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: definition
+  object: { value: "The approved schedule used to assess progress and control changes.", language: en }

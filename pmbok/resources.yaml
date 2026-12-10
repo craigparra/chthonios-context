@@ -1,0 +1,210 @@
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: pmbok
+  namespace: pmbok
+spec:
+  rdf:
+    type: owl:Ontology
+  dcterms:
+    title: "PMBOK project management terminology"
+  vann:
+    preferredNamespacePrefix: "pmbok"
+    preferredNamespaceUri: "https://chthonios.org/ns/pmbok#"
+  owl:
+    versionInfo: "1.0.0"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: ProjectManagementTerm
+  namespace: pmbok
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: skos:Concept
+    label: { value: "project management term", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: scheme
+  namespace: pmbok
+spec:
+  rdf:
+    type: skos:ConceptScheme
+  dcterms:
+    title: "PMBOK project management terminology"
+    bibliographicCitation: "Project Management Institute, PMBOK Guide and PMI Lexicon of Project Management Terms. https://www.pmi.org/standards/lexicon"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: project-charter
+  namespace: pmbok
+spec:
+  rdf:
+    type: pmbok:ProjectManagementTerm
+  skos:
+    inScheme: pmbok:scheme
+    prefLabel: { value: "Project charter", language: en }
+    definition: { value: "The authorization that establishes the project and gives its manager authority to use resources.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: stakeholder
+  namespace: pmbok
+spec:
+  rdf:
+    type: pmbok:ProjectManagementTerm
+  skos:
+    inScheme: pmbok:scheme
+    prefLabel: { value: "Stakeholder", language: en }
+    definition: { value: "A party that can influence a project or be affected by its decisions or outcomes.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: scope-baseline
+  namespace: pmbok
+spec:
+  rdf:
+    type: pmbok:ProjectManagementTerm
+  skos:
+    inScheme: pmbok:scheme
+    prefLabel: { value: "Scope baseline", language: en }
+    definition: { value: "The approved scope statement, work breakdown structure and accompanying dictionary used for comparison.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: work-breakdown-structure
+  namespace: pmbok
+spec:
+  rdf:
+    type: pmbok:ProjectManagementTerm
+  skos:
+    inScheme: pmbok:scheme
+    prefLabel: { value: "Work breakdown structure", language: en }
+    altLabel: { value: "WBS", language: en }
+    definition: { value: "A hierarchy dividing the full project scope into manageable work.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: work-package
+  namespace: pmbok
+spec:
+  rdf:
+    type: pmbok:ProjectManagementTerm
+  skos:
+    inScheme: pmbok:scheme
+    prefLabel: { value: "Work package", language: en }
+    definition: { value: "A unit at the lowest level of the work breakdown structure.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: deliverable
+  namespace: pmbok
+spec:
+  rdf:
+    type: pmbok:ProjectManagementTerm
+  skos:
+    inScheme: pmbok:scheme
+    prefLabel: { value: "Deliverable", language: en }
+    definition: { value: "A verifiable product, result or capability produced by project work.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: milestone
+  namespace: pmbok
+spec:
+  rdf:
+    type: pmbok:ProjectManagementTerm
+  skos:
+    inScheme: pmbok:scheme
+    prefLabel: { value: "Milestone", language: en }
+    definition: { value: "A significant point or event used to track project progress.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: risk
+  namespace: pmbok
+spec:
+  rdf:
+    type: pmbok:ProjectManagementTerm
+  skos:
+    inScheme: pmbok:scheme
+    prefLabel: { value: "Risk", language: en }
+    definition: { value: "An uncertain event or condition that could affect a project objective.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: issue
+  namespace: pmbok
+spec:
+  rdf:
+    type: pmbok:ProjectManagementTerm
+  skos:
+    inScheme: pmbok:scheme
+    prefLabel: { value: "Issue", language: en }
+    definition: { value: "A current situation requiring attention or resolution.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: risk-register
+  namespace: pmbok
+spec:
+  rdf:
+    type: pmbok:ProjectManagementTerm
+  skos:
+    inScheme: pmbok:scheme
+    prefLabel: { value: "Risk register", language: en }
+    definition: { value: "The record of identified risks and information used to manage them.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: assumption-log
+  namespace: pmbok
+spec:
+  rdf:
+    type: pmbok:ProjectManagementTerm
+  skos:
+    inScheme: pmbok:scheme
+    prefLabel: { value: "Assumption log", language: en }
+    definition: { value: "The record used to track assumptions and constraints during the project.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: change-request
+  namespace: pmbok
+spec:
+  rdf:
+    type: pmbok:ProjectManagementTerm
+  skos:
+    inScheme: pmbok:scheme
+    prefLabel: { value: "Change request", language: en }
+    definition: { value: "A formal proposal to modify an approved project item.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: schedule-baseline
+  namespace: pmbok
+spec:
+  rdf:
+    type: pmbok:ProjectManagementTerm
+  skos:
+    inScheme: pmbok:scheme
+    prefLabel: { value: "Schedule baseline", language: en }
+    definition: { value: "The approved schedule used to assess progress and control changes.", language: en }

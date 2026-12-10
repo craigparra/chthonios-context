@@ -1,0 +1,85 @@
+PREFIX pmbok: <https://chthonios.org/ns/pmbok#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX vann: <http://purl.org/vocab/vann/>
+
+<https://chthonios.org/ns/pmbok> a owl:Ontology ;
+    dcterms:title "PMBOK project management terminology" ;
+    vann:preferredNamespacePrefix "pmbok" ;
+    vann:preferredNamespaceUri "https://chthonios.org/ns/pmbok#" ;
+    owl:versionInfo "1.0.0" .
+
+pmbok:ProjectManagementTerm a owl:Class ; rdfs:subClassOf skos:Concept ;
+    rdfs:label "project management term"@en .
+
+pmbok:scheme a skos:ConceptScheme ;
+    dcterms:title "PMBOK project management terminology" ;
+    dcterms:bibliographicCitation "Project Management Institute, PMBOK Guide and PMI Lexicon of Project Management Terms. https://www.pmi.org/standards/lexicon" .
+
+pmbok:project-charter a pmbok:ProjectManagementTerm ;
+    skos:inScheme pmbok:scheme ;
+    skos:prefLabel "Project charter"@en ;
+    skos:definition "The authorization that establishes the project and gives its manager authority to use resources."@en .
+
+pmbok:stakeholder a pmbok:ProjectManagementTerm ;
+    skos:inScheme pmbok:scheme ;
+    skos:prefLabel "Stakeholder"@en ;
+    skos:definition "A party that can influence a project or be affected by its decisions or outcomes."@en .
+
+pmbok:scope-baseline a pmbok:ProjectManagementTerm ;
+    skos:inScheme pmbok:scheme ;
+    skos:prefLabel "Scope baseline"@en ;
+    skos:definition "The approved scope statement, work breakdown structure and accompanying dictionary used for comparison."@en .
+
+pmbok:work-breakdown-structure a pmbok:ProjectManagementTerm ;
+    skos:inScheme pmbok:scheme ;
+    skos:prefLabel "Work breakdown structure"@en ;
+    skos:altLabel "WBS"@en ;
+    skos:definition "A hierarchy dividing the full project scope into manageable work."@en .
+
+pmbok:work-package a pmbok:ProjectManagementTerm ;
+    skos:inScheme pmbok:scheme ;
+    skos:prefLabel "Work package"@en ;
+    skos:definition "A unit at the lowest level of the work breakdown structure."@en .
+
+pmbok:deliverable a pmbok:ProjectManagementTerm ;
+    skos:inScheme pmbok:scheme ;
+    skos:prefLabel "Deliverable"@en ;
+    skos:definition "A verifiable product, result or capability produced by project work."@en .
+
+pmbok:milestone a pmbok:ProjectManagementTerm ;
+    skos:inScheme pmbok:scheme ;
+    skos:prefLabel "Milestone"@en ;
+    skos:definition "A significant point or event used to track project progress."@en .
+
+pmbok:risk a pmbok:ProjectManagementTerm ;
+    skos:inScheme pmbok:scheme ;
+    skos:prefLabel "Risk"@en ;
+    skos:definition "An uncertain event or condition that could affect a project objective."@en .
+
+pmbok:issue a pmbok:ProjectManagementTerm ;
+    skos:inScheme pmbok:scheme ;
+    skos:prefLabel "Issue"@en ;
+    skos:definition "A current situation requiring attention or resolution."@en .
+
+pmbok:risk-register a pmbok:ProjectManagementTerm ;
+    skos:inScheme pmbok:scheme ;
+    skos:prefLabel "Risk register"@en ;
+    skos:definition "The record of identified risks and information used to manage them."@en .
+
+pmbok:assumption-log a pmbok:ProjectManagementTerm ;
+    skos:inScheme pmbok:scheme ;
+    skos:prefLabel "Assumption log"@en ;
+    skos:definition "The record used to track assumptions and constraints during the project."@en .
+
+pmbok:change-request a pmbok:ProjectManagementTerm ;
+    skos:inScheme pmbok:scheme ;
+    skos:prefLabel "Change request"@en ;
+    skos:definition "A formal proposal to modify an approved project item."@en .
+
+pmbok:schedule-baseline a pmbok:ProjectManagementTerm ;
+    skos:inScheme pmbok:scheme ;
+    skos:prefLabel "Schedule baseline"@en ;
+    skos:definition "The approved schedule used to assess progress and control changes."@en .

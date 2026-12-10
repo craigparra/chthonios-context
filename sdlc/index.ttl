@@ -22,7 +22,7 @@ PREFIX xsd:         <http://www.w3.org/2001/XMLSchema#>
     dcterms:description "The formal structure of agile delivery artefacts (user stories, acceptance criteria, reusable clauses and their boolean combinations, step patterns and step definitions), the decisions, constraints and qualities around them, the targets and increments that realise them, and the findings (drift, ambiguity, conflict, gaps) and coverage of a trace from requirements to test results. Builds on OSLC Requirements, Quality, Change and Configuration Management, PROV and SKOS." ;
     vann:preferredNamespacePrefix "sdlc" ;
     vann:preferredNamespaceUri "https://chthonios.org/ns/sdlc#" ;
-    owl:versionInfo "1.0.0" .
+    owl:versionInfo "1.1.0" .
 
 # Requirements
 
@@ -261,7 +261,7 @@ sdlc:baseline a owl:ObjectProperty ;
 sdlc:Methodology a owl:Class ;
     rdfs:subClassOf skos:Concept ;
     rdfs:label "methodology" ;
-    rdfs:comment "An agile flavour, or an artefact one names, in sdlc:MethodologyScheme." .
+    rdfs:comment "A delivery practice, methodology or associated artefact, in sdlc:MethodologyScheme." .
 
 # Findings and coverage
 
@@ -414,7 +414,7 @@ sdlc:implemented a sdlc:CoverageLevel ; skos:inScheme sdlc:CoverageScheme ; skos
 sdlc:verified a sdlc:CoverageLevel ; skos:inScheme sdlc:CoverageScheme ; skos:prefLabel "verified"@en ; skos:notation "verified" ;
     skos:definition "Every test case passes at the latest revision."@en .
 
-sdlc:MethodologyScheme a skos:ConceptScheme ; dcterms:title "Agile methodologies and the artefacts they name" .
+sdlc:MethodologyScheme a skos:ConceptScheme ; dcterms:title "Software delivery methodologies, practices and associated artefacts" .
 sdlc:scrum a sdlc:Methodology ; skos:inScheme sdlc:MethodologyScheme ; skos:prefLabel "Scrum"@en ; skos:notation "scrum" ;
     skos:definition "Iterative delivery in fixed-length sprints, from a product backlog, producing an increment each sprint."@en .
 sdlc:kanban a sdlc:Methodology ; skos:inScheme sdlc:MethodologyScheme ; skos:prefLabel "Kanban"@en ; skos:notation "kanban" ;
@@ -437,3 +437,19 @@ sdlc:step-definition-bdd a sdlc:Methodology ; skos:inScheme sdlc:MethodologySche
     skos:definition "Glue code that binds a step's text to code."@en ; rdfs:seeAlso sdlc:StepDefinition .
 sdlc:work-item a sdlc:Methodology ; skos:inScheme sdlc:MethodologyScheme ; skos:broader sdlc:kanban ; skos:prefLabel "work item (Kanban)"@en ; skos:notation "work-item" ;
     skos:definition "A card on the board."@en ; rdfs:seeAlso oslc-cm:ChangeRequest .
+
+sdlc:continuous-integration a sdlc:Methodology ; skos:inScheme sdlc:MethodologyScheme ;
+    skos:prefLabel "Continuous integration"@en ; skos:altLabel "CI"@en ; skos:notation "continuous-integration" ;
+    skos:definition "Developers frequently merge into a shared mainline. Automated builds and tests check each integration."@en ;
+    dcterms:bibliographicCitation "Martin Fowler, Continuous Integration. https://martinfowler.com/articles/continuousIntegration.html" .
+
+sdlc:continuous-delivery a sdlc:Methodology ; skos:inScheme sdlc:MethodologyScheme ;
+    skos:prefLabel "Continuous delivery"@en ; skos:altLabel "CD"@en ; skos:notation "continuous-delivery" ;
+    skos:definition "The team keeps verified software ready for production release on demand. The decision to release can be manual."@en ;
+    dcterms:bibliographicCitation "Martin Fowler, Continuous Delivery. https://martinfowler.com/bliki/ContinuousDelivery.html" .
+
+sdlc:continuous-deployment a sdlc:Methodology ; skos:inScheme sdlc:MethodologyScheme ;
+    skos:prefLabel "Continuous deployment"@en ; skos:altLabel "CD"@en ; skos:notation "continuous-deployment" ;
+    skos:broader sdlc:continuous-delivery ;
+    skos:definition "Every change that passes the delivery checks is deployed automatically to production."@en ;
+    dcterms:bibliographicCitation "Martin Fowler, Continuous Delivery. https://martinfowler.com/bliki/ContinuousDelivery.html" .
