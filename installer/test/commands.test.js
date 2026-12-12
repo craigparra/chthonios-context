@@ -216,6 +216,84 @@ test('verify lists what is missing', async () => {
   assert.deepEqual(result.summary.missing.map((e) => e.name ?? e.document).sort(), ['index.md', 's2']);
 });
 
+// Packs up to 0.1.4 put a generated graph view in each namespace: index.html, its bibo Document and Statements.
+const BIBO = 'bibo.chthonios.org/v1';
+async function addGraphView(client, ns) {
+  await client.apply([{ apiVersion: IAC, kind: 'CustomResourceDefinition', metadata: { name: 'bibo-chthonios-org-v1-Document' }, spec: { apiVersion: BIBO, kind: 'Document' } }]);
+  assert.equal(await client.apply([
+    { apiVersion: BIBO, kind: 'Document', metadata: { name: 'index-html', namespace: ns }, spec: {} },
+    statement(ns, 'index-html-dcterms-title'), statement(ns, 'index-html-a-dcmitype-InteractiveResource'),
+  ]), 200);
+  assert.equal(await client.upload(ns, 'index.html', 'text/html', '<html/>'), 200);
+}
+const viewsIn = (fake, ns) => inNs(fake, ns).filter((r) => /^index[.-]html/.test(r.metadata.name)).map((r) => r.metadata.name).sort();
+const VIEW = ['index-html', 'index-html-a-dcmitype-InteractiveResource', 'index-html-dcterms-title', 'index.html'];
+
+test('upgrade deletes graph views the manifest does not list, in the pack namespaces only', async () => {
+  const { fake, client } = await server();
+  await install(ctxOf(client, bundle('0.1.0')), { eval: 'none' });
+  await client.apply([{ apiVersion: IAC, kind: 'Namespace', metadata: { name: 'corpus' } }]);
+  for (const ns of ['context', 'rdfs', 'corpus']) await addGraphView(client, ns);
+  assert.deepEqual(viewsIn(fake, 'rdfs'), VIEW);
+
+  const ctx = ctxOf(client, bundle('0.2.0'));
+  const planned = await plan(ctx, { command: 'upgrade' });
+  assert.deepEqual(planned.summary.removals, { views: { Statement: 4, Document: 2 }, 'views-html': { Document: 2 } });
+  assert.deepEqual(viewsIn(fake, 'rdfs'), VIEW, 'plan deletes nothing');
+
+  const result = await upgrade(ctx, {});
+  assert.equal(result.code, 0, JSON.stringify(result.summary));
+  assert.deepEqual(viewsIn(fake, 'context'), []);
+  assert.deepEqual(viewsIn(fake, 'rdfs'), []);
+  assert.deepEqual(viewsIn(fake, 'corpus'), VIEW, "a corpus's own files are not the pack's");
+  for (const s of ['s1', 's2', 's3']) assert.ok(has(fake, 'Statement', 'rdfs', s));
+  assert.notEqual(await client.getDocument('rdfs', 'index.md'), null);
+});
+
+test('an upgrade that fails to delete a graph view can be resumed', async () => {
+  const { fake, client } = await server();
+  await install(ctxOf(client, bundle('0.1.0')), { eval: 'none' });
+  await addGraphView(client, 'rdfs');
+  const b = bundle('0.2.0');
+  fake.failDeleteNext(1, 500);
+  assert.equal((await upgrade(ctxOf(client, b), {})).code, 1);
+  assert.equal(await stateOf(client), 'resumable');
+  assert.equal((await upgrade(ctxOf(client, b), {})).code, 0);
+  assert.deepEqual(viewsIn(fake, 'rdfs'), []);
+});
+
+// context/DISCOVER.md is the server's own data, written by the client toolkit: it's in no bundle or manifest.
+const DISCOVER = '# Corpora\n\n| Namespace | Title | Covers | Parent |\n|---|---|---|---|\n| `context-payments` | Payments | Card rules | |\n';
+const addDiscover = async (client) => assert.equal(await client.upload('context', 'DISCOVER.md', 'text/markdown', DISCOVER), 200);
+
+test('upgrade leaves a DISCOVER.md it did not install alone', async () => {
+  const { fake, client } = await server();
+  await install(ctxOf(client, bundle('0.1.0')), { eval: 'none' });
+  await addDiscover(client);
+  const before = fake.state.events.length;
+  // s3 is dropped, so the upgrade has something to remove
+  const result = await upgrade(ctxOf(client, bundle('0.2.0', { statements: ['s1', 's2'] })), {});
+  assert.equal(result.code, 0, JSON.stringify(result.summary));
+  assert.ok(!has(fake, 'Statement', 'rdfs', 's3'));
+  assert.equal(await client.getDocument('context', 'index.md'), '# context 0.2.0\n', "the pack's own document is replaced");
+  assert.equal(await client.getDocument('context', 'DISCOVER.md'), DISCOVER);
+  assert.deepEqual(fake.state.events.slice(before).filter((e) => e.name === 'DISCOVER.md'), [], 'never written or deleted');
+  const { entries } = JSON.parse(await client.getDocument('context', 'installed-manifest.json'));
+  assert.ok(!entries.some((e) => e.document === 'DISCOVER.md'), 'not adopted into the installed manifest');
+});
+
+test('verify does not report a DISCOVER.md it did not install', async () => {
+  const { client } = await server();
+  const ctx = ctxOf(client, bundle('0.1.0'));
+  await install(ctx, { eval: 'none' });
+  const without = await verify(ctx);
+  await addDiscover(client);
+  const result = await verify(ctx);
+  assert.equal(result.code, 0, JSON.stringify(result.summary));
+  assert.deepEqual(result.summary, without.summary);
+  assert.equal(await client.getDocument('context', 'DISCOVER.md'), DISCOVER);
+});
+
 test('status and plan summarize without changing anything', async () => {
   const { fake, client } = await server();
   await install(ctxOf(client, bundle('0.1.0')), { eval: 'standalone' });

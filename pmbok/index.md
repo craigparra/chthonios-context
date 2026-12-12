@@ -20,7 +20,7 @@ sources:
 
 This namespace is a chthonios selection of terms for extracting knowledge from project records. The identifiers and English definitions belong to the context pack. [Publisher reference](https://www.pmi.org/standards/lexicon)
 
-The scheme covers charters, deliverables, work packages, milestones, baselines, risks, issues and change requests. Each term has kind `ProjectManagementTerm` in `pmbok.chthonios.org/v1`, a subclass of [SKOS Concept](../skos/index.md). Its `skos:inScheme` points to `pmbok:scheme`. Browse the [terms](../../namespaces/pmbok/ProjectManagementTerm?apiVersion=pmbok.chthonios.org/v1&offset=0&limit=25), the [Turtle vocabulary](index.ttl) or the [graph](index.html).
+The scheme covers charters, deliverables, work packages, milestones, baselines, risks, issues and change requests. Each term has kind `ProjectManagementTerm` in `pmbok.chthonios.org/v1`, a subclass of [SKOS Concept](../skos/index.md). Its `skos:inScheme` points to `pmbok:scheme`. Browse the [terms](../../namespaces/pmbok/ProjectManagementTerm?apiVersion=pmbok.chthonios.org/v1&offset=0&limit=25) or the [Turtle vocabulary](index.ttl).
 
 The term selection uses the PMI Lexicon as a companion to the PMBOK® Guide, Eighth Edition. [PMBOK Guide](https://www.pmi.org/standards/pmbok)
 

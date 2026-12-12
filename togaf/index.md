@@ -20,7 +20,7 @@ sources:
 
 This namespace is a chthonios selection of terms for extracting knowledge from architecture descriptions. The identifiers and English definitions belong to the context pack. [Publisher reference](https://help.opengroup.org/hc/en-us/articles/32726995273362-Understanding-the-TOGAF-Standard)
 
-The scheme covers architecture building blocks, views, stakeholder concerns and the roadmap from baseline to target. Each term has kind `ArchitectureTerm` in `togaf.chthonios.org/v1`, a subclass of [SKOS Concept](../skos/index.md). Its `skos:inScheme` points to `togaf:scheme`. Browse the [terms](../../namespaces/togaf/ArchitectureTerm?apiVersion=togaf.chthonios.org/v1&offset=0&limit=25), the [Turtle vocabulary](index.ttl) or the [graph](index.html).
+The scheme covers architecture building blocks, views, stakeholder concerns and the roadmap from baseline to target. Each term has kind `ArchitectureTerm` in `togaf.chthonios.org/v1`, a subclass of [SKOS Concept](../skos/index.md). Its `skos:inScheme` points to `togaf:scheme`. Browse the [terms](../../namespaces/togaf/ArchitectureTerm?apiVersion=togaf.chthonios.org/v1&offset=0&limit=25) or the [Turtle vocabulary](index.ttl).
 
 ## Extracting knowledge
 

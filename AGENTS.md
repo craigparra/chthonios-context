@@ -22,10 +22,11 @@ Corpus work doesn't happen here: an agent turning a corpus into Statements works
 - **Generated files aren't edited by hand.** These are `CustomResourceDefinitions.yaml`, `ref-schemas.yaml`, `classes.yaml`, `properties.yaml`, `instances.yaml`, `statements.yaml`, `resources.yaml` and `.bruno/`. Change `index.ttl`, `iris.yaml`, `tools/prefixes.yaml`, `bibo/subset.yaml` or the tools, then regenerate (README, "Pipeline"). Hand-written exceptions: `rdfs/schemas.yaml`, `context/status.yaml`, `eval/gates.yaml`, `deploy/eval/`, `default/` (including `default/ResourceSchema/context.yaml`, the pack's own `-context` value schemas that its kinds reference). `default/ResourceSchema/index.yaml` is a verbatim copy of the server's seeded value schemas, for offline validation only; it's never applied and never edited except to recopy the seeds.
 - **Always give `apiVersion`**, in references and on every list, get or delete by kind (`?apiVersion=`). Kind names collide across groups (`Statement`, `Resource`, `Class`). Names are matched case-insensitively.
 - **Large applies time out.** About 1,000 documents or more outlast the service's 60-second reply and return 504, possibly partway. Use `tools/apply.py`: it batches, compares with the server and re-applies what's missing.
-- **Served documents.** Each `<ns>/index.md` (with `index.ttl` and `index.html`) is read from the service at `/iac/documents/<ns>/<file>`, not from the file system:
+- **Served documents.** Each `<ns>/index.md` (with `index.ttl`) is read from the service at `/iac/documents/<ns>/<file>`, not from the file system:
   - It's OKF, and must not contain planning or build information (load dates, "applied/validated", tool changes, commands to regenerate, open questions, next steps). Those go in `README.md`.
   - Relative links match server paths (`../foaf/index.md`, `index.ttl`, `../../namespaces/...`), and every vocabulary page links back to `../context/index.md`.
   - After editing one, re-upload it (README "Maintainer load", step 8) and check its links resolve on the server.
+  - `context/DISCOVER.md`, the server's list of corpora, is written by the client toolkit (`index_corpus`). Never add it to the pack: an upgrade would overwrite every corpus entry. It's the one link in `context/index.md` that may not resolve on a fresh server.
 - **Ask before changing the service** beyond what the task asked for. Uploads and applies are visible to everyone who uses it.
 
 ## Loading into a fresh, empty service
@@ -38,7 +39,7 @@ npx @chthonios/context@next install --server $BASE --eval none      # or --eval 
 npx @chthonios/context@next                                         # the wizard: asks the server, then the eval question
 ```
 
-The server must be empty (the installer says so and exits 4 if it was loaded another way) and must allow documents of a few MB: `chthonios.service.iac.document.stores.default.max.size` (about 20,000,000; the code default, 50,000, refuses `prov/index.ttl` and every graph view). The installer checks this. The server seeds its own core (API groups, the iac value schemas, log policies, the `Event` index policy); the pack adds its own `-context` schemas (`default/ResourceSchema/context.yaml`), the `Statement` kind, namespaces, kinds, typed resources, Statements, documents and graph views, in that order. It records what it installed in `installed-manifest.json` in the `context` namespace, so `status`, `verify`, `upgrade` and `uninstall --force` work from the server alone. See [`installer/README.md`](installer/README.md) for commands, flags and exit codes.
+The server must be empty (the installer says so and exits 4 if it was loaded another way) and must allow documents of a few MB: `chthonios.service.iac.document.stores.default.max.size` (about 20,000,000; the code default, 50,000, refuses `prov/index.ttl`). The installer checks this. The server seeds its own core (API groups, the iac value schemas, log policies, the `Event` index policy); the pack adds its own `-context` schemas (`default/ResourceSchema/context.yaml`), the `Statement` kind, namespaces, kinds, typed resources, Statements and documents, in that order. It records what it installed in `installed-manifest.json` in the `context` namespace, so `status`, `verify`, `upgrade` and `uninstall --force` work from the server alone. See [`installer/README.md`](installer/README.md) for commands, flags and exit codes.
 
 For a new local deployment, print a compose file and start it, then install:
 
@@ -48,7 +49,7 @@ docker compose up -d
 npx @chthonios/context@next install --server $BASE --eval standalone
 ```
 
-Maintainers loading by hand (and servers loaded that way, which the installer refuses) use README "Maintainer load". A hand-loaded server's check: each namespace's Statement count on the server matches its `statements.yaml`, plus 8 to 15 for its graph view.
+Maintainers loading by hand (and servers loaded that way, which the installer refuses) use README "Maintainer load". A hand-loaded server's check: each namespace's Statement count on the server matches its `statements.yaml`.
 
 ### The eval deployment
 
@@ -77,7 +78,6 @@ The installer resumes an interrupted install; every maintainer-load step is idem
 | `vocabularies.yaml` | The single list of vocabularies, in load order. The installer and the pipeline read it |
 | `tools/validate.py` | Validates every generated file against the CRD schemas, offline |
 | `tools/apply.py` | Applies YAML in batches and re-applies what's missing; exits 1 if anything is still missing |
-| `tools/views.py` | Renders, and with `--publish` uploads and applies, each namespace's graph view (`<ns>/index.html`, `<ns>/view.yaml`, gitignored), with the pack's copy of the graph-view renderer (`tools/graph_view/`) |
 | `deploy/` | The eval deployment: compose, minikube, the Route template, `apply-eval.sh` and `e2e.sh`. See `deploy/README.md` |
 | `services/eval/` | The eval service: scores evidence for Statements and writes Assessments and gates (`eval` namespace). See `services/eval/README.md` |
 | `tools/test-eval-expressions.groovy` | Tests the Groovy that eval puts on the server (Statement advice, Assessment index policy, the rendered Routes) offline |

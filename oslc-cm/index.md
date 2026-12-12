@@ -17,7 +17,7 @@ sources:
     title: OSLC Change Management Version 3.0
 ---
 
-Part of the [chthonios context reference](../context/index.md). The ingested Turtle is [`index.ttl`](index.ttl). Its current statements can be browsed as a graph in [`index.html`](index.html).
+Part of the [chthonios context reference](../context/index.md). The ingested Turtle is [`index.ttl`](index.ttl).
 
 Change requests (tickets, issues, cards): defects, enhancements, tasks, review tasks and change notices, with their state, priority and severity, and their links to requirements, test cases, plan items and change sets.
 

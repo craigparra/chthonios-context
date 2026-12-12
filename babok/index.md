@@ -20,7 +20,7 @@ sources:
 
 This namespace is a chthonios selection of terms for extracting knowledge from business analysis documents. The identifiers and English definitions belong to the context pack. [Publisher reference](https://www.iiba.org/career-resources/a-business-analysis-professionals-foundation-for-success/babok/glossary/)
 
-The scheme covers the six business analysis core concepts, requirement categories, acceptance criteria and traceability. Each term has kind `BusinessAnalysisTerm` in `babok.chthonios.org/v1`, a subclass of [SKOS Concept](../skos/index.md). Its `skos:inScheme` points to `babok:scheme`. Browse the [terms](../../namespaces/babok/BusinessAnalysisTerm?apiVersion=babok.chthonios.org/v1&offset=0&limit=25), the [Turtle vocabulary](index.ttl) or the [graph](index.html).
+The scheme covers the six business analysis core concepts, requirement categories, acceptance criteria and traceability. Each term has kind `BusinessAnalysisTerm` in `babok.chthonios.org/v1`, a subclass of [SKOS Concept](../skos/index.md). Its `skos:inScheme` points to `babok:scheme`. Browse the [terms](../../namespaces/babok/BusinessAnalysisTerm?apiVersion=babok.chthonios.org/v1&offset=0&limit=25) or the [Turtle vocabulary](index.ttl).
 
 ## Extracting knowledge
 

@@ -17,7 +17,7 @@ sources:
     title: ISO/IEC 25010 Product quality model
 ---
 
-Part of the [chthonios context reference](../context/index.md). The vocabulary is [`index.ttl`](index.ttl), with the namespace `https://chthonios.org/ns/sdlc#` (version `1.1.0`). Its current statements can be browsed as a graph in [`index.html`](index.html).
+Part of the [chthonios context reference](../context/index.md). The vocabulary is [`index.ttl`](index.ttl), with the namespace `https://chthonios.org/ns/sdlc#` (version `1.1.0`).
 
 `sdlc` traces software delivery from requirements to test results, over time. It defines only what the standards don't: the structure of a user story and an acceptance criterion, reusable clauses, step patterns, decisions, targets, findings and coverage. Requirements, tests, tickets and versions are [OSLC](../oslc/index.md) terms, provenance is [PROV](../prov/index.md), and requirement strength is [BCP 14](../bcp14/index.md). It covers delivery only, not project governance or finance.
 

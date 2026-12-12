@@ -77,6 +77,29 @@ export async function emptyNamespace(client, ns, keep = () => false, { deleteNam
   if (!ok2xx(code) && code !== 404) throw new Error(`deleting namespace ${ns} answered ${code}`);
 }
 
+// Packs up to 0.1.4 shipped a generated graph view in each namespace: the document index.html, its bibo Document
+// `index-html` and the Statements about that. This finds the ones still in `namespaces`, whether or not a manifest
+// lists them (tools/views.py could publish them outside the installer), as entries removeEntries takes.
+const VIEW_FILE = 'index.html';
+const VIEW_NAME = 'index-html';
+export async function findGraphViews(client, namespaces) {
+  const BIBO = 'bibo.chthonios.org/v1';
+  const CTX = 'context.chthonios.org/v1';
+  const found = [];
+  for (const namespace of namespaces) {
+    for (const name of await client.listNames(namespace, CTX, 'Statement')) {
+      if (name.startsWith(`${VIEW_NAME}-`)) found.push({ step: 'views', apiVersion: CTX, kind: 'Statement', namespace, name });
+    }
+    if (await client.exists(BIBO, 'Document', namespace, VIEW_NAME)) {
+      found.push({ step: 'views', apiVersion: BIBO, kind: 'Document', namespace, name: VIEW_NAME });
+    }
+    if (await client.exists(IAC, 'Document', namespace, VIEW_FILE)) {
+      found.push({ step: 'views-html', document: VIEW_FILE, namespace });
+    }
+  }
+  return found;
+}
+
 const describe = (e) => (e.document !== undefined ? `document ${e.namespace}/${e.document}` : `${e.kind} ${e.namespace ?? ''}/${e.name}`);
 
 // Deletes entries: whole namespaces first (emptied while their kinds still exist, since a CRD's instances are

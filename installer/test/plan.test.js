@@ -61,7 +61,7 @@ test('the eval step is conditional and carries both profiles', () => {
 });
 
 test('every file the plan names exists', () => {
-  const built = /^eval\/routes-.*\.yaml$|\/view\.yaml$|\/index\.html$/;
+  const built = /^eval\/routes-.*\.yaml$/;
   const names = plan.steps.flatMap((s) => [
     ...(s.files ?? []),
     ...(s.documents ?? []).map((d) => d.file),
@@ -70,15 +70,13 @@ test('every file the plan names exists', () => {
   for (const f of names) assert.ok(existsSync(join(root, f)), f);
 });
 
-test('views are planned only for namespaces with a view.yaml', () => {
+test('a graph view left in the working tree is not planned', () => {
   const tmp = mkdtempSync(join(tmpdir(), 'views-'));
-  for (const ns of ['alpha', 'beta', 'gamma']) mkdirSync(join(tmp, ns));
+  mkdirSync(join(tmp, 'alpha'));
+  writeFileSync(join(tmp, 'alpha/index.md'), '# alpha\n');
   writeFileSync(join(tmp, 'alpha/view.yaml'), 'kind: Statement\n');
   writeFileSync(join(tmp, 'alpha/index.html'), '<html/>');
-  writeFileSync(join(tmp, 'gamma/view.yaml'), 'kind: Statement\n');
-  writeFileSync(join(tmp, 'gamma/index.html'), '<html/>');
-  const p = buildPlan(tmp, ['alpha', 'beta', 'gamma']);
-  const get = (id) => p.steps.find((s) => s.id === id);
-  assert.deepEqual(get('views').files, ['alpha/view.yaml', 'gamma/view.yaml']);
-  assert.deepEqual(get('views-html').documents.map((d) => d.file), ['alpha/index.html', 'gamma/index.html']);
+  const text = JSON.stringify(buildPlan(tmp, ['alpha']));
+  assert.match(text, /alpha\/index\.md/);
+  assert.doesNotMatch(text, /view\.yaml|index\.html/);
 });

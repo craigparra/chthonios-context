@@ -26,8 +26,6 @@ export function buildPlan(repoRoot, vocabs) {
     documents.push({ file: 'rfc/rfc-bcp14-example.ttl', namespace: 'rfc', contentType: 'text/turtle' });
   }
 
-  const viewNamespaces = ['context', ...vocabs].filter((ns) => exists(`${ns}/view.yaml`));
-
   const steps = [
     apply('pack-schemas', ['default/ResourceSchema/context.yaml']),
     apply('statement-kind', [
@@ -46,11 +44,6 @@ export function buildPlan(repoRoot, vocabs) {
     apply('status', ['context/status.yaml', 'eval/gates.yaml']),
     apply('statements', per('statements.yaml').filter(exists)),
     { id: 'documents', phase: 'documents', type: 'upload', documents },
-    {
-      id: 'views-html', phase: 'views', type: 'upload',
-      documents: viewNamespaces.map((ns) => ({ file: `${ns}/index.html`, namespace: ns, contentType: 'text/html' })),
-    },
-    apply('views', viewNamespaces.map((ns) => `${ns}/view.yaml`)),
     {
       id: 'eval', phase: 'eval', type: 'routes', when: 'eval',
       files: ['deploy/eval/assessment-index-policy.yaml'],

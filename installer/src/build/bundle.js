@@ -34,16 +34,9 @@ function write(outDir, rel, text) {
   writeFileSync(join(outDir, rel), text);
 }
 
-export async function buildBundle({ repoRoot, outDir, version, commit, serverImage, release = false }) {
+export async function buildBundle({ repoRoot, outDir, version, commit, serverImage }) {
   const root = String(repoRoot);
   const vocabs = readVocabularies(root);
-
-  if (release) {
-    const lacking = vocabs.filter((v) => existsSync(join(root, v, 'statements.yaml'))
-      && /^kind: Statement/m.test(readFileSync(join(root, v, 'statements.yaml'), 'utf8'))
-      && !existsSync(join(root, v, 'view.yaml')));
-    if (lacking.length) throw new Error(`release build needs view.yaml for: ${lacking.join(', ')}`);
-  }
 
   const plan = buildPlan(root, vocabs);
   const manifest = buildManifest(root, plan);
@@ -80,7 +73,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const commit = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: repoRoot, encoding: 'utf8' }).trim();
   const { hash } = await buildBundle({
     repoRoot, outDir: join(pkgDir, 'bundle'), version: pkg.version, commit,
-    serverImage: pkg.chthonios.serverImage, release: process.argv.includes('--release'),
+    serverImage: pkg.chthonios.serverImage,
   });
   console.log(`bundle ${pkg.version} ${hash}`);
 }

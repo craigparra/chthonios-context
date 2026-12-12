@@ -2,7 +2,7 @@
 okf_version: "0.3"
 type: Index
 title: The chthonios context reference
-description: Overview of the reference vocabularies loaded into chthonios, how RDF terms and triples become chthonios kinds, typed resources and Statements, how the context Statement differs from rdf:Statement, and how to build new knowledge in your own namespace on top of them.
+description: Overview of the reference vocabularies loaded into chthonios, how RDF terms and triples become chthonios kinds, typed resources and Statements, how the context Statement differs from rdf:Statement, how corpus namespaces are organised, and how to build new knowledge in your own namespace on top of them.
 tags: [chthonios, context, knowledge-graph, rdf, statement, vocabulary, namespace, rbac, index]
 status: draft
 generated:
@@ -19,57 +19,58 @@ sources:
 
 The `context` namespace is the entry point to the chthonios context base: a distributed knowledge base in which every fact is a resource. You can read it, permission it and extend it with the same API and role-based access control as everything else in chthonios.
 
+Two documents in this namespace tell you what the server holds:
+- **[`DISCOVER.md`](DISCOVER.md)** is the entry point to the server as a whole. It lists every indexed corpus: its namespace, its title, what it covers and its parent. Start there to find which namespace could answer a question. It appears once the first corpus is indexed, so if the file is missing, no corpus has been indexed yet.
+- **`index.md`**, this page, is the reference for the loaded vocabularies and the data model.
+
 The base has two layers:
 - **Reference data.** A curated set of W3C, DCMI and related vocabularies. Each one is loaded into a namespace of its own as kinds, typed term resources and `Statement`s.
 - **Your knowledge.** New namespaces whose resources are instances of those kinds, linked by `Statement`s that use the reference terms as predicates.
 
-Every reference namespace publishes three documents next to its resources:
+Every reference namespace publishes two documents next to its resources:
 - **`index.md`**: what the vocabulary is, what's deployed and where it fits.
 - **`index.ttl`**: the Turtle that was ingested, the formal shape of the namespace.
-- **`index.html`**: a navigable graph of the namespace's current statements, dated when it was made. Follow any term to its statements, search, filter by namespace or predicate, and focus on a term's neighbours.
 
-All three are served at `/iac/documents/<namespace>/<file>`, so the links on this page are relative to that path. This namespace's own graph is [`index.html`](index.html).
-
-A graph view is itself in the graph. Each one is a `Document` (`bibo.chthonios.org/v1`) named `index-html` in its namespace, typed `dcmitype:InteractiveResource`, with Statements giving its title, creation time, extent, location (`bibo:uri`), the query it shows (`dcterms:source`) and what it's about (`dcterms:subject`, the vocabulary's ontology header). The Statements counts below are the vocabulary's own and leave those few out.
+Both are served at `/iac/documents/<namespace>/<file>`, so the links on this page are relative to that path.
 
 # Reference namespaces
 
 The vocabularies are listed in dependency order: each one builds on those above it. The Kinds and Statements counts link to the API queries that list them. Each list query takes `apiVersion` (required, because kind names collide), and `offset` and `limit` to page through the results: the links start at `offset=0&limit=25`.
 
-| Namespace | Vocabulary | Role in the context base | API group | Kinds | Statements | Shape | Graph |
-|---|---|---|---|---|---|---|---|
-| [`rdf`](../rdf/index.md) | RDF 1.2 concepts | The data model: `type`, `Property`, lists, containers, `rdf:Statement` | `rdf.chthonios.org/v1` | [8](../../kinds/CustomResourceDefinition?w=name%20like%20rdf-chthonios-org-v1%25&offset=0&limit=25) | [182](../../namespaces/rdf/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) | [ttl](../rdf/index.ttl) | [html](../rdf/index.html) |
-| [`rdfs`](../rdfs/index.md) | RDF Schema | Classes, hierarchies, domains and ranges, `label` and `comment`. Every other vocabulary describes itself with it | `rdfs.chthonios.org/v1` | [6](../../kinds/CustomResourceDefinition?w=name%20like%20rdfs-chthonios-org-v1%25&offset=0&limit=25) | [91](../../namespaces/rdfs/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) | [ttl](../rdfs/index.ttl) | [html](../rdfs/index.html) |
-| [`dcam`](../dcam/index.md) | DCMI Abstract Model | Vocabulary encoding schemes | `dcam.chthonios.org/v1` | [1](../../kinds/CustomResourceDefinition?w=name%20like%20dcam-chthonios-org-v1%25&offset=0&limit=25) | [26](../../namespaces/dcam/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) | [ttl](../dcam/index.ttl) | [html](../dcam/index.html) |
-| [`dc`](../dc/index.md) | Dublin Core elements 1.1 | The 15 legacy metadata elements; prefer `dcterms` | `dc.chthonios.org/v1` | 0 | [107](../../namespaces/dc/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) | [ttl](../dc/index.ttl) | [html](../dc/index.html) |
-| [`dcterms`](../dcterms/index.md) | DCMI Metadata Terms | Descriptive metadata for anything: title, creator, date, licence, source | `dcterms.chthonios.org/v1` | [22](../../kinds/CustomResourceDefinition?w=name%20like%20dcterms-chthonios-org-v1%25&offset=0&limit=25) | [700](../../namespaces/dcterms/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) | [ttl](../dcterms/index.ttl) | [html](../dcterms/index.html) |
-| [`dcmitype`](../dcmitype/index.md) | DCMI Type Vocabulary | Coarse resource types: `Text`, `Dataset`, `Image`, `Event`, ... | `dcmitype.chthonios.org/v1` | [12](../../kinds/CustomResourceDefinition?w=name%20like%20dcmitype-chthonios-org-v1%25&offset=0&limit=25) | [89](../../namespaces/dcmitype/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) | [ttl](../dcmitype/index.ttl) | [html](../dcmitype/index.html) |
-| [`xsd`](../xsd/index.md) | XML Schema datatypes | The datatypes of typed literals (`xsd:date`, `xsd:integer`) | none | 0 | [182](../../namespaces/xsd/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) | [ttl](../xsd/index.ttl) | [html](../xsd/index.html) |
-| [`owl`](../owl/index.md) | OWL 2 | Ontology headers, class and property characteristics, equivalence | `owl.chthonios.org/v1` | [26](../../kinds/CustomResourceDefinition?w=name%20like%20owl-chthonios-org-v1%25&offset=0&limit=25) | [450](../../namespaces/owl/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) | [ttl](../owl/index.ttl) | [html](../owl/index.html) |
-| [`skos`](../skos/index.md) | SKOS | Taxonomies, thesauri and controlled vocabularies | `skos.chthonios.org/v1` | [4](../../kinds/CustomResourceDefinition?w=name%20like%20skos-chthonios-org-v1%25&offset=0&limit=25) | [246](../../namespaces/skos/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) | [ttl](../skos/index.ttl) | [html](../skos/index.html) |
-| [`skosxl`](../skosxl/index.md) | SKOS-XL | Labels as resources | `skosxl.chthonios.org/v1` | [1](../../kinds/CustomResourceDefinition?w=name%20like%20skosxl-chthonios-org-v1%25&offset=0&limit=25) | [57](../../namespaces/skosxl/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) | [ttl](../skosxl/index.ttl) | [html](../skosxl/index.html) |
-| [`foaf`](../foaf/index.md) | FOAF | People, agents, documents and online accounts | `foaf.chthonios.org/v1` | [13](../../kinds/CustomResourceDefinition?w=name%20like%20foaf-chthonios-org-v1%25&offset=0&limit=25) | [626](../../namespaces/foaf/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) | [ttl](../foaf/index.ttl) | [html](../foaf/index.html) |
-| [`vann`](../vann/index.md) | VANN | Annotations for vocabulary descriptions (preferred prefix, usage notes) | none | 0 | [38](../../namespaces/vann/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) | [ttl](../vann/index.ttl) | [html](../vann/index.html) |
-| [`prov`](../prov/index.md) | PROV-O | Provenance: entities, activities, agents and how they're related | `prov.chthonios.org/v1` | [50](../../kinds/CustomResourceDefinition?w=name%20like%20prov-chthonios-org-v1%25&offset=0&limit=25) | [1,493](../../namespaces/prov/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) | [ttl](../prov/index.ttl) | [html](../prov/index.html) |
-| [`time`](../time/index.md) | OWL-Time | Instants, intervals, durations and calendar descriptions | `time.chthonios.org/v1` | [20](../../kinds/CustomResourceDefinition?w=name%20like%20time-chthonios-org-v1%25&offset=0&limit=25) | [1,103](../../namespaces/time/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) | [ttl](../time/index.ttl) | [html](../time/index.html) |
-| [`vcard`](../vcard/index.md) | vCard ontology | Contact details: addresses, telephones, email | `vcard.chthonios.org/v1` | [62](../../kinds/CustomResourceDefinition?w=name%20like%20vcard-chthonios-org-v1%25&offset=0&limit=25) | [707](../../namespaces/vcard/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) | [ttl](../vcard/index.ttl) | [html](../vcard/index.html) |
-| [`org`](../org/index.md) | Organization Ontology | Organisations, units, posts, roles and memberships | `org.chthonios.org/v1` | [9](../../kinds/CustomResourceDefinition?w=name%20like%20org-chthonios-org-v1%25&offset=0&limit=25) | [696](../../namespaces/org/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) | [ttl](../org/index.ttl) | [html](../org/index.html) |
-| [`dcat`](../dcat/index.md) | DCAT 3 | Catalogues, datasets, distributions and data services | `dcat.chthonios.org/v1` | [9](../../kinds/CustomResourceDefinition?w=name%20like%20dcat-chthonios-org-v1%25&offset=0&limit=25) | [1,627](../../namespaces/dcat/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) | [ttl](../dcat/index.ttl) | [html](../dcat/index.html) |
-| [`rfc`](../rfc/index.md) | RFC vocabulary | IETF documents and their streams, categories and maturity | `rfc.chthonios.org/v1` | [7](../../kinds/CustomResourceDefinition?w=name%20like%20rfc-chthonios-org-v1%25&offset=0&limit=25) | [137](../../namespaces/rfc/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) | [ttl](../rfc/index.ttl) | [html](../rfc/index.html) |
-| [`bcp14`](../bcp14/index.md) | BCP 14 keywords | `MUST`, `SHOULD`, `MAY` and their negations, as SKOS concepts | `bcp14.chthonios.org/v1` | [1](../../kinds/CustomResourceDefinition?w=name%20like%20bcp14-chthonios-org-v1%25&offset=0&limit=25) | [94](../../namespaces/bcp14/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) | [ttl](../bcp14/index.ttl) | [html](../bcp14/index.html) |
-| [`bibo`](../bibo/index.md) | BIBO (subset) | Corporate documents and citations: reports, specifications, standards, authorship | `bibo.chthonios.org/v1` | [25](../../kinds/CustomResourceDefinition?w=name%20like%20bibo-chthonios-org-v1%25&offset=0&limit=25) | [432](../../namespaces/bibo/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) | [ttl](../bibo/index.ttl) | [html](../bibo/index.html) |
-| [`eval`](../eval/index.md) | Evidence and cogency | Evidence for and against Statements, their assessments (cogency scores and gates), scoring methods, modelling heuristics, and typed corpora and sessions | `eval.chthonios.org/v1` | [10](../../kinds/CustomResourceDefinition?w=name%20like%20eval-chthonios-org-v1%25&offset=0&limit=25) | [387](../../namespaces/eval/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) | [ttl](../eval/index.ttl) | [html](../eval/index.html) |
-| [`oslc`](../oslc/index.md) | OSLC Core (subset) | Discussions, comments, short identifiers and titles, link impact: the base of the OSLC lifecycle vocabularies | `oslc.chthonios.org/v1` | [3](../../kinds/CustomResourceDefinition?w=name%20like%20oslc-chthonios-org-v1%25&offset=0&limit=25) | [127](../../namespaces/oslc/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) | [ttl](../oslc/index.ttl) | [html](../oslc/index.html) |
-| [`oslc-rm`](../oslc-rm/index.md) | OSLC Requirements Management | Requirements and their trace links: elaborates, satisfies, constrains, validatedBy, implementedBy | `oslc-rm.chthonios.org/v1` | [2](../../kinds/CustomResourceDefinition?w=name%20like%20oslc-rm-chthonios-org-v1%25&offset=0&limit=25) | [109](../../namespaces/oslc-rm/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) | [ttl](../oslc-rm/index.ttl) | [html](../oslc-rm/index.html) |
-| [`oslc-qm`](../oslc-qm/index.md) | OSLC Quality Management | Test plans, cases, scripts, runs and results, and the requirements they validate | `oslc-qm.chthonios.org/v1` | [5](../../kinds/CustomResourceDefinition?w=name%20like%20oslc-qm-chthonios-org-v1%25&offset=0&limit=25) | [147](../../namespaces/oslc-qm/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) | [ttl](../oslc-qm/index.ttl) | [html](../oslc-qm/index.html) |
-| [`oslc-cm`](../oslc-cm/index.md) | OSLC Change Management | Change requests (tickets, issues, cards): defects, enhancements, tasks, their state and links | `oslc-cm.chthonios.org/v1` | [9](../../kinds/CustomResourceDefinition?w=name%20like%20oslc-cm-chthonios-org-v1%25&offset=0&limit=25) | [326](../../namespaces/oslc-cm/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) | [ttl](../oslc-cm/index.ttl) | [html](../oslc-cm/index.html) |
-| [`oslc-config`](../oslc-config/index.md) | OSLC Configuration Management | Versions, change sets, streams and baselines | `oslc-config.chthonios.org/v1` | [15](../../kinds/CustomResourceDefinition?w=name%20like%20oslc-config-chthonios-org-v1%25&offset=0&limit=25) | [222](../../namespaces/oslc-config/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) | [ttl](../oslc-config/index.ttl) | [html](../oslc-config/index.html) |
-| [`sdlc`](../sdlc/index.md) | Software delivery traceability | User stories, acceptance criteria, reusable clauses, step patterns, decisions, targets, findings and coverage of a version-pinned trace | `sdlc.chthonios.org/v1` | [27](../../kinds/CustomResourceDefinition?w=name%20like%20sdlc-chthonios-org-v1%25&offset=0&limit=25) | [679](../../namespaces/sdlc/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) | [ttl](../sdlc/index.ttl) | [html](../sdlc/index.html) |
-| [`eai`](../eai/index.md) | Enterprise application integration | Services, operations, OpenAPI and SOAP message schemas, field mappings, channels and design patterns | `eai.chthonios.org/v1` | [16](../../kinds/CustomResourceDefinition?w=name%20like%20eai-chthonios-org-v1%25&offset=0&limit=25) | [287](../../namespaces/eai/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) | [ttl](../eai/index.ttl) | [html](../eai/index.html) |
-| [`togaf`](../togaf/index.md) | TOGAF architecture terminology | Architecture building blocks, views, stakeholder concerns and the roadmap from baseline to target. | `togaf.chthonios.org/v1` | [1](../../kinds/CustomResourceDefinition?w=name%20like%20togaf-chthonios-org-v1%25&offset=0&limit=25) | [76](../../namespaces/togaf/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) | [ttl](../togaf/index.ttl) | [html](../togaf/index.html) |
-| [`babok`](../babok/index.md) | BABOK business analysis terminology | The six business analysis core concepts, requirement categories, acceptance criteria and traceability. | `babok.chthonios.org/v1` | [1](../../kinds/CustomResourceDefinition?w=name%20like%20babok-chthonios-org-v1%25&offset=0&limit=25) | [78](../../namespaces/babok/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) | [ttl](../babok/index.ttl) | [html](../babok/index.html) |
-| [`pmbok`](../pmbok/index.md) | PMBOK project management terminology | Charters, deliverables, work packages, milestones, baselines, risks, issues and change requests. | `pmbok.chthonios.org/v1` | [1](../../kinds/CustomResourceDefinition?w=name%20like%20pmbok-chthonios-org-v1%25&offset=0&limit=25) | [64](../../namespaces/pmbok/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) | [ttl](../pmbok/index.ttl) | [html](../pmbok/index.html) |
-| [`schema`](../schema/index.md) | schema.org | Not ingested. The namespace exists so `schema:` CURIEs resolve to a prefix | none | 0 | 0 | none | none |
+| Namespace | Vocabulary | Role in the context base | API group | Kinds | Statements | Shape |
+|---|---|---|---|---|---|---|
+| [`rdf`](../rdf/index.md) | RDF 1.2 concepts | The data model: `type`, `Property`, lists, containers, `rdf:Statement` | `rdf.chthonios.org/v1` | [8](../../kinds/CustomResourceDefinition?w=name%20like%20rdf-chthonios-org-v1%25&offset=0&limit=25) | [182](../../namespaces/rdf/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) | [ttl](../rdf/index.ttl) |
+| [`rdfs`](../rdfs/index.md) | RDF Schema | Classes, hierarchies, domains and ranges, `label` and `comment`. Every other vocabulary describes itself with it | `rdfs.chthonios.org/v1` | [6](../../kinds/CustomResourceDefinition?w=name%20like%20rdfs-chthonios-org-v1%25&offset=0&limit=25) | [91](../../namespaces/rdfs/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) | [ttl](../rdfs/index.ttl) |
+| [`dcam`](../dcam/index.md) | DCMI Abstract Model | Vocabulary encoding schemes | `dcam.chthonios.org/v1` | [1](../../kinds/CustomResourceDefinition?w=name%20like%20dcam-chthonios-org-v1%25&offset=0&limit=25) | [26](../../namespaces/dcam/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) | [ttl](../dcam/index.ttl) |
+| [`dc`](../dc/index.md) | Dublin Core elements 1.1 | The 15 legacy metadata elements; prefer `dcterms` | `dc.chthonios.org/v1` | 0 | [107](../../namespaces/dc/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) | [ttl](../dc/index.ttl) |
+| [`dcterms`](../dcterms/index.md) | DCMI Metadata Terms | Descriptive metadata for anything: title, creator, date, licence, source | `dcterms.chthonios.org/v1` | [22](../../kinds/CustomResourceDefinition?w=name%20like%20dcterms-chthonios-org-v1%25&offset=0&limit=25) | [700](../../namespaces/dcterms/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) | [ttl](../dcterms/index.ttl) |
+| [`dcmitype`](../dcmitype/index.md) | DCMI Type Vocabulary | Coarse resource types: `Text`, `Dataset`, `Image`, `Event`, ... | `dcmitype.chthonios.org/v1` | [12](../../kinds/CustomResourceDefinition?w=name%20like%20dcmitype-chthonios-org-v1%25&offset=0&limit=25) | [89](../../namespaces/dcmitype/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) | [ttl](../dcmitype/index.ttl) |
+| [`xsd`](../xsd/index.md) | XML Schema datatypes | The datatypes of typed literals (`xsd:date`, `xsd:integer`) | none | 0 | [182](../../namespaces/xsd/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) | [ttl](../xsd/index.ttl) |
+| [`owl`](../owl/index.md) | OWL 2 | Ontology headers, class and property characteristics, equivalence | `owl.chthonios.org/v1` | [26](../../kinds/CustomResourceDefinition?w=name%20like%20owl-chthonios-org-v1%25&offset=0&limit=25) | [450](../../namespaces/owl/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) | [ttl](../owl/index.ttl) |
+| [`skos`](../skos/index.md) | SKOS | Taxonomies, thesauri and controlled vocabularies | `skos.chthonios.org/v1` | [4](../../kinds/CustomResourceDefinition?w=name%20like%20skos-chthonios-org-v1%25&offset=0&limit=25) | [246](../../namespaces/skos/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) | [ttl](../skos/index.ttl) |
+| [`skosxl`](../skosxl/index.md) | SKOS-XL | Labels as resources | `skosxl.chthonios.org/v1` | [1](../../kinds/CustomResourceDefinition?w=name%20like%20skosxl-chthonios-org-v1%25&offset=0&limit=25) | [57](../../namespaces/skosxl/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) | [ttl](../skosxl/index.ttl) |
+| [`foaf`](../foaf/index.md) | FOAF | People, agents, documents and online accounts | `foaf.chthonios.org/v1` | [13](../../kinds/CustomResourceDefinition?w=name%20like%20foaf-chthonios-org-v1%25&offset=0&limit=25) | [626](../../namespaces/foaf/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) | [ttl](../foaf/index.ttl) |
+| [`vann`](../vann/index.md) | VANN | Annotations for vocabulary descriptions (preferred prefix, usage notes) | none | 0 | [38](../../namespaces/vann/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) | [ttl](../vann/index.ttl) |
+| [`prov`](../prov/index.md) | PROV-O | Provenance: entities, activities, agents and how they're related | `prov.chthonios.org/v1` | [50](../../kinds/CustomResourceDefinition?w=name%20like%20prov-chthonios-org-v1%25&offset=0&limit=25) | [1,493](../../namespaces/prov/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) | [ttl](../prov/index.ttl) |
+| [`time`](../time/index.md) | OWL-Time | Instants, intervals, durations and calendar descriptions | `time.chthonios.org/v1` | [20](../../kinds/CustomResourceDefinition?w=name%20like%20time-chthonios-org-v1%25&offset=0&limit=25) | [1,103](../../namespaces/time/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) | [ttl](../time/index.ttl) |
+| [`vcard`](../vcard/index.md) | vCard ontology | Contact details: addresses, telephones, email | `vcard.chthonios.org/v1` | [62](../../kinds/CustomResourceDefinition?w=name%20like%20vcard-chthonios-org-v1%25&offset=0&limit=25) | [707](../../namespaces/vcard/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) | [ttl](../vcard/index.ttl) |
+| [`org`](../org/index.md) | Organization Ontology | Organisations, units, posts, roles and memberships | `org.chthonios.org/v1` | [9](../../kinds/CustomResourceDefinition?w=name%20like%20org-chthonios-org-v1%25&offset=0&limit=25) | [696](../../namespaces/org/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) | [ttl](../org/index.ttl) |
+| [`dcat`](../dcat/index.md) | DCAT 3 | Catalogues, datasets, distributions and data services | `dcat.chthonios.org/v1` | [9](../../kinds/CustomResourceDefinition?w=name%20like%20dcat-chthonios-org-v1%25&offset=0&limit=25) | [1,627](../../namespaces/dcat/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) | [ttl](../dcat/index.ttl) |
+| [`rfc`](../rfc/index.md) | RFC vocabulary | IETF documents and their streams, categories and maturity | `rfc.chthonios.org/v1` | [7](../../kinds/CustomResourceDefinition?w=name%20like%20rfc-chthonios-org-v1%25&offset=0&limit=25) | [137](../../namespaces/rfc/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) | [ttl](../rfc/index.ttl) |
+| [`bcp14`](../bcp14/index.md) | BCP 14 keywords | `MUST`, `SHOULD`, `MAY` and their negations, as SKOS concepts | `bcp14.chthonios.org/v1` | [1](../../kinds/CustomResourceDefinition?w=name%20like%20bcp14-chthonios-org-v1%25&offset=0&limit=25) | [94](../../namespaces/bcp14/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) | [ttl](../bcp14/index.ttl) |
+| [`bibo`](../bibo/index.md) | BIBO (subset) | Corporate documents and citations: reports, specifications, standards, authorship | `bibo.chthonios.org/v1` | [25](../../kinds/CustomResourceDefinition?w=name%20like%20bibo-chthonios-org-v1%25&offset=0&limit=25) | [432](../../namespaces/bibo/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) | [ttl](../bibo/index.ttl) |
+| [`eval`](../eval/index.md) | Evidence and cogency | Evidence for and against Statements, their assessments (cogency scores and gates), scoring methods, modelling heuristics, and typed corpora and sessions | `eval.chthonios.org/v1` | [10](../../kinds/CustomResourceDefinition?w=name%20like%20eval-chthonios-org-v1%25&offset=0&limit=25) | [387](../../namespaces/eval/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) | [ttl](../eval/index.ttl) |
+| [`oslc`](../oslc/index.md) | OSLC Core (subset) | Discussions, comments, short identifiers and titles, link impact: the base of the OSLC lifecycle vocabularies | `oslc.chthonios.org/v1` | [3](../../kinds/CustomResourceDefinition?w=name%20like%20oslc-chthonios-org-v1%25&offset=0&limit=25) | [127](../../namespaces/oslc/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) | [ttl](../oslc/index.ttl) |
+| [`oslc-rm`](../oslc-rm/index.md) | OSLC Requirements Management | Requirements and their trace links: elaborates, satisfies, constrains, validatedBy, implementedBy | `oslc-rm.chthonios.org/v1` | [2](../../kinds/CustomResourceDefinition?w=name%20like%20oslc-rm-chthonios-org-v1%25&offset=0&limit=25) | [109](../../namespaces/oslc-rm/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) | [ttl](../oslc-rm/index.ttl) |
+| [`oslc-qm`](../oslc-qm/index.md) | OSLC Quality Management | Test plans, cases, scripts, runs and results, and the requirements they validate | `oslc-qm.chthonios.org/v1` | [5](../../kinds/CustomResourceDefinition?w=name%20like%20oslc-qm-chthonios-org-v1%25&offset=0&limit=25) | [147](../../namespaces/oslc-qm/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) | [ttl](../oslc-qm/index.ttl) |
+| [`oslc-cm`](../oslc-cm/index.md) | OSLC Change Management | Change requests (tickets, issues, cards): defects, enhancements, tasks, their state and links | `oslc-cm.chthonios.org/v1` | [9](../../kinds/CustomResourceDefinition?w=name%20like%20oslc-cm-chthonios-org-v1%25&offset=0&limit=25) | [326](../../namespaces/oslc-cm/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) | [ttl](../oslc-cm/index.ttl) |
+| [`oslc-config`](../oslc-config/index.md) | OSLC Configuration Management | Versions, change sets, streams and baselines | `oslc-config.chthonios.org/v1` | [15](../../kinds/CustomResourceDefinition?w=name%20like%20oslc-config-chthonios-org-v1%25&offset=0&limit=25) | [222](../../namespaces/oslc-config/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) | [ttl](../oslc-config/index.ttl) |
+| [`sdlc`](../sdlc/index.md) | Software delivery traceability | User stories, acceptance criteria, reusable clauses, step patterns, decisions, targets, findings and coverage of a version-pinned trace | `sdlc.chthonios.org/v1` | [27](../../kinds/CustomResourceDefinition?w=name%20like%20sdlc-chthonios-org-v1%25&offset=0&limit=25) | [679](../../namespaces/sdlc/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) | [ttl](../sdlc/index.ttl) |
+| [`eai`](../eai/index.md) | Enterprise application integration | Services, operations, OpenAPI and SOAP message schemas, field mappings, channels and design patterns | `eai.chthonios.org/v1` | [16](../../kinds/CustomResourceDefinition?w=name%20like%20eai-chthonios-org-v1%25&offset=0&limit=25) | [287](../../namespaces/eai/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) | [ttl](../eai/index.ttl) |
+| [`togaf`](../togaf/index.md) | TOGAF architecture terminology | Architecture building blocks, views, stakeholder concerns and the roadmap from baseline to target. | `togaf.chthonios.org/v1` | [1](../../kinds/CustomResourceDefinition?w=name%20like%20togaf-chthonios-org-v1%25&offset=0&limit=25) | [76](../../namespaces/togaf/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) | [ttl](../togaf/index.ttl) |
+| [`babok`](../babok/index.md) | BABOK business analysis terminology | The six business analysis core concepts, requirement categories, acceptance criteria and traceability. | `babok.chthonios.org/v1` | [1](../../kinds/CustomResourceDefinition?w=name%20like%20babok-chthonios-org-v1%25&offset=0&limit=25) | [78](../../namespaces/babok/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) | [ttl](../babok/index.ttl) |
+| [`pmbok`](../pmbok/index.md) | PMBOK project management terminology | Charters, deliverables, work packages, milestones, baselines, risks, issues and change requests. | `pmbok.chthonios.org/v1` | [1](../../kinds/CustomResourceDefinition?w=name%20like%20pmbok-chthonios-org-v1%25&offset=0&limit=25) | [64](../../namespaces/pmbok/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) | [ttl](../pmbok/index.ttl) |
+| [`schema`](../schema/index.md) | schema.org | Not ingested. The namespace exists so `schema:` CURIEs resolve to a prefix | none | 0 | 0 | none |
 
 ## What's left out, and why
 
@@ -79,6 +80,33 @@ The set is opinionated. A vocabulary is included when it's an established standa
 - **SHACL.** The kind schemas already behave like closed shapes, and further constraints belong in chthonios statement advice.
 - **VoID, UDC and IATA ONE Record.** They're out of scope. UDC is classification data rather than a schema, and IATA is a large domain model.
 - **SPARQL Service Description** isn't loaded.
+
+# Corpus namespaces
+
+A corpus is a body of source material held as Statements in a namespace of its own. [`DISCOVER.md`](DISCOVER.md) has one row for each indexed corpus, and the corpus's own `index.md` describes it: what it can answer, its graphs, the documents it holds and its sub-namespaces.
+
+Corpus namespaces form a tree, from a topic down to narrower subtopics:
+
+| Namespace | Holds | Parent |
+|---|---|---|
+| `context-<topic>` | A topic, such as `context-payments` | None |
+| `context-<topic>-<subtopic>` | A narrower subject, or one with different maintainers, such as `context-payments-cards`. Deeper levels add a further `-<subtopic>` | The namespace one level up |
+| `context-bench-<corpus>-<run id>` | A benchmark run. These names are reserved. Benchmark runs aren't indexed, so `DISCOVER.md` doesn't list them | `context-bench` |
+
+Names are lower case and at most 63 characters in all. A corpus can also be in a namespace that doesn't follow this pattern, so rely on `DISCOVER.md` rather than on the name.
+
+The name alone doesn't make the tree. The service takes the hierarchy from an annotation on the child's `Namespace`:
+
+```yaml
+apiVersion: iac.chthonios.org/v1
+kind: Namespace
+metadata:
+  name: context-payments-cards
+  annotations:
+    iac.chthonios.org/parent-resource: iac.chthonios.org/v1/default/Namespace/context-payments
+```
+
+Role bindings on a namespace apply to everything linked below it, so a grant on `context-payments` also covers `context-payments-cards`. A top-level topic has no parent annotation. It isn't linked to `context`, so write access to `context` doesn't reach every corpus.
 
 # How RDF becomes chthonios resources
 
@@ -199,7 +227,7 @@ The `.chthonios.org/v1` suffix is left out of the API groups above. So:
 
 | What | How |
 |---|---|
-| A namespace's documents | `GET /iac/documents/<ns>/index.md`, `GET /iac/documents/<ns>/index.ttl`, `GET /iac/documents/<ns>/index.html` |
+| A namespace's documents | `GET /iac/documents/<ns>/index.md`, `GET /iac/documents/<ns>/index.ttl` |
 | A term | `GET /iac/namespaces/foaf/Class/Person?apiVersion=owl.chthonios.org/v1` |
 | A namespace's terms of one kind | `GET /iac/namespaces/foaf/ObjectProperty?apiVersion=owl.chthonios.org/v1` |
 | A vocabulary's kinds | `GET /iac/kinds/CustomResourceDefinition?w=name like foaf-chthonios-org-v1%` |
@@ -214,6 +242,8 @@ Namespaces are the unit of distribution and control. A team can own a namespace 
 # How to: model your own knowledge
 
 This example creates a namespace `acme` with an organisation, its head, a fact linking them, a source for that fact, and a role that can read the namespace's statements. It uses FOAF, ORG, DCMI Terms and the context `Statement`. Apply it with `POST /iac/resources` (`Content-Type: application/yaml`).
+
+The name `acme` keeps the example short. A corpus that's meant to be found should follow the naming in [Corpus namespaces](#corpus-namespaces), for example `context-acme`.
 
 ```yaml
 ---

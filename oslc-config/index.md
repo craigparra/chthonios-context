@@ -17,7 +17,7 @@ sources:
     title: OSLC Configuration Management Version 1.0
 ---
 
-Part of the [chthonios context reference](../context/index.md). The ingested Turtle is [`index.ttl`](index.ttl). Its current statements can be browsed as a graph in [`index.html`](index.html).
+Part of the [chthonios context reference](../context/index.md). The ingested Turtle is [`index.ttl`](index.ttl).
 
 Versions of resources, and the sets of versions that make up a configuration: streams (changing), baselines (frozen), change sets, components and contributions.
 

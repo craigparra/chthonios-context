@@ -17,7 +17,7 @@ sources:
     title: OSLC Requirements Management Version 2.1
 ---
 
-Part of the [chthonios context reference](../context/index.md). The ingested Turtle is [`index.ttl`](index.ttl). Its current statements can be browsed as a graph in [`index.html`](index.html).
+Part of the [chthonios context reference](../context/index.md). The ingested Turtle is [`index.ttl`](index.ttl).
 
 Requirements, collections of requirements, and the trace links between them and the rest of the lifecycle: what a requirement elaborates, decomposes, specifies, satisfies or constrains, and what validates, implements, tracks or affects it.
 

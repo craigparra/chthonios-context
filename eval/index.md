@@ -10,7 +10,7 @@ generated:
   at: 2026-12-04T00:00:00Z
 ---
 
-Part of the [chthonios context reference](../context/index.md). The vocabulary is [`index.ttl`](index.ttl), with the namespace `https://chthonios.org/ns/eval#` (version `1.0.0`). Its current statements can be browsed as a graph in [`index.html`](index.html).
+Part of the [chthonios context reference](../context/index.md). The vocabulary is [`index.ttl`](index.ttl), with the namespace `https://chthonios.org/ns/eval#` (version `1.0.0`).
 
 A Statement in a context namespace asserts its triple. `eval` records **why** it is believed: small pieces of evidence for and against it, and an assessment computed from that evidence. The assessment measures **cogency**, how well the evidence justifies the Statement (rational, justified belief). It isn't a claim that the Statement is true.
 

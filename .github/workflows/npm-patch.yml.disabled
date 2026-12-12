@@ -31,10 +31,7 @@ jobs:
       - name: Build and test the release bundle
         env:
           VERSION: ${{ steps.version.outputs.version }}
-        run: |
-          python3 -m venv .venv
-          .venv/bin/pip install pyyaml
-          installer/scripts/release.sh "$VERSION"
+        run: installer/scripts/release.sh "$VERSION"
       - name: Pack the tested installer
         working-directory: installer
         run: |

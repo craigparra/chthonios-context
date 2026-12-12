@@ -17,7 +17,7 @@ sources:
     title: OSLC Core Version 3.0
 ---
 
-Part of the [chthonios context reference](../context/index.md). The ingested Turtle is [`index.ttl`](index.ttl). Its current statements can be browsed as a graph in [`index.html`](index.html).
+Part of the [chthonios context reference](../context/index.md). The ingested Turtle is [`index.ttl`](index.ttl).
 
 OSLC Core is the base of the OSLC (Open Services for Lifecycle Collaboration) specifications. chthonios holds the part of it that describes artefacts rather than services: discussions and comments, short identifiers and titles, who last modified something, and the impact direction of link properties. Service discovery, dialogs, OAuth, previews and resource shapes aren't loaded.
 

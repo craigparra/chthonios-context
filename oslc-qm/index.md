@@ -17,7 +17,7 @@ sources:
     title: OSLC Quality Management Version 2.1
 ---
 
-Part of the [chthonios context reference](../context/index.md). The ingested Turtle is [`index.ttl`](index.ttl). Its current statements can be browsed as a graph in [`index.html`](index.html).
+Part of the [chthonios context reference](../context/index.md). The ingested Turtle is [`index.ttl`](index.ttl).
 
 Test plans, test cases, test scripts, test runs (execution records) and their results, and their links to requirements and change requests.
 

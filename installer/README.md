@@ -13,7 +13,7 @@ Nothing runs during `npm install`, and the CLI keeps no local state: the server 
 
 ## Local releases
 
-The npm package and the eval Docker image share a release version. From the repository root, build both locally. The release script renders the graph views, runs the installer tests against a disposable server and builds the matching eval image.
+The npm package and the eval Docker image share a release version. From the repository root, build both locally. The release script builds the bundle, runs the installer tests (the integration tests against a disposable server) and builds the matching eval image.
 
 ```sh
 version=0.1.4
@@ -40,7 +40,7 @@ npm publish "./installer/chthonios-context-$version.tgz" --access public --tag n
 |---|---|
 | (none) | The wizard: server URL, what it found, what it can offer, the eval question, the plan, confirmation, progress, then `verify`. Uninstall is never offered |
 | `install` | Installs on an empty server; resumes an interrupted install |
-| `upgrade` | Applies this version over an older one and deletes what the new version dropped |
+| `upgrade` | Applies this version over an older one and deletes what the new version dropped, and any generated graph view (`index.html` and the resources describing it) found in the pack's namespaces |
 | `uninstall [--force]` | Without `--force`, lists what it would delete and exits 2. With it, empties the pack's namespaces and deletes its cluster-scoped entries |
 | `verify` | Checks the server has every entry the installed manifest lists |
 | `status` | CLI and server versions, and what an upgrade would add and remove |

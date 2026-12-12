@@ -4,7 +4,7 @@
 // eval); 6 downgrade; 7 nothing installed.
 import { runStep } from './engine.js';
 import { readState, writeInstalled, deleteInstalled, compareVersions, FILENAME } from './state.js';
-import { counted, countBy, emptyNamespace, isNamespace, minus, removeEntries, union } from './removal.js';
+import { counted, countBy, emptyNamespace, findGraphViews, isNamespace, minus, removeEntries, union } from './removal.js';
 
 export { emptyNamespace };
 
@@ -47,9 +47,13 @@ const owned = (m) => (m.state === 'installing' ? m.entries : counted(m.entries, 
 const removalsFrom = (previous, ctx, evalProfile) =>
   minus(owned(previous), counted(ctx.manifest.entries, evalProfile));
 
+// The graph views earlier packs left in this pack's namespaces, listed in a manifest or not.
+const graphViews = (ctx) => findGraphViews(ctx.client, ctx.manifest.entries.filter(isNamespace).map((e) => e.name));
+
 // Runs the plan a step at a time, then deletes what `previous` (an installed manifest or an interrupted run's
-// marker) had and the bundle doesn't. The installing marker lists both, so an interrupted run still knows what
-// to remove; on a fresh install it's written as soon as the namespaces (and so `context`) exist.
+// marker) had and the bundle doesn't, and any graph view an earlier pack left. The installing marker lists both
+// packs' entries, so an interrupted run still knows what to remove; on a fresh install it's written as soon as the
+// namespaces (and so `context`) exist.
 async function run(ctx, evalProfile, previous) {
   const { client, bundleDir, plan, manifest, log } = ctx;
   const mark = () => writeInstalled(client, record(ctx, 'installing', evalProfile, union(previous?.entries ?? [], manifest.entries)));
@@ -63,12 +67,12 @@ async function run(ctx, evalProfile, previous) {
     log(`${step.id}: ok`);
     if (step.id === 'namespaces' && !previous) await mark();
   }
-  if (previous) {
-    const removals = removalsFrom(previous, ctx, evalProfile);
+  const removals = union(previous ? removalsFrom(previous, ctx, evalProfile) : [], await graphViews(ctx));
+  if (removals.length > 0) {
     const errors = await removeEntries(client, removals, plan.steps);
     if (errors.length > 0) return fail(ctx, 1, `removing ${removals.length} dropped entries failed: ${errors[0].message}`, { errors });
-    log(`removed: ${removals.length}`);
   }
+  if (previous || removals.length > 0) log(`removed: ${removals.length}`);
   await writeInstalled(client, record(ctx, 'installed', evalProfile, manifest.entries));
   log(`installed ${ctx.bundle.version} (eval ${evalProfile})`);
   return verify(ctx);
@@ -187,7 +191,9 @@ export const plan = guarded(async (ctx, opts) => {
     summary.eval = evalProfile;
     summary.steps = {};
     for (const e of counted(ctx.manifest.entries, evalProfile)) summary.steps[e.step] = (summary.steps[e.step] ?? 0) + 1;
-    summary.removals = previous && state.kind !== 'broken' ? countBy(removalsFrom(previous, ctx, evalProfile)) : {};
+    const removals = previous && state.kind !== 'broken' ? removalsFrom(previous, ctx, evalProfile) : [];
+    // Only an installed server is sure to have the kinds the check for graph views lists.
+    summary.removals = countBy(state.kind === 'installed' ? union(removals, await graphViews(ctx)) : removals);
   } else {
     throw new Error(`plan: unknown command "${opts.command}" (install, upgrade or uninstall)`);
   }

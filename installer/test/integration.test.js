@@ -105,7 +105,7 @@ it('install --eval none --yes', async () => {
 
   const expected = {};
   for (const e of readJson('manifest.json').entries) {
-    if (e.kind === 'Statement' && e.apiVersion === CTX && (e.step === 'statements' || e.step === 'views')) {
+    if (e.kind === 'Statement' && e.apiVersion === CTX && e.step === 'statements') {
       expected[e.namespace] = (expected[e.namespace] ?? 0) + 1;
     }
   }
