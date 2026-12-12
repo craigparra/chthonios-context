@@ -119,7 +119,7 @@ spec:
     type: owl:DatatypeProperty
   rdfs:
     label: "content hash"
-    comment: "SHA-256, in lower-case hex, of the version's manifest."
+    comment: "SHA-256, in lower-case hex, of what defines the version: compact JSON, with sorted keys, of its description, event, files (path and SHA-256), main file, matcher, required items and runtime. Document names are left out, because they contain the version's name, which ends in the first 12 characters of this hash."
     domain: kit:Version
     range: xsd:string
 ---

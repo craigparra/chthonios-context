@@ -1,5 +1,7 @@
 # kit worked example: a skill with two versions and a release, a hook handler version with its event, and a persona profile.
 # Everything is in the reserved namespace context-kit. Apply after the vocabularies.
+# A version is named <item>-<first 12 characters of its contentHash>. The contentHash is the SHA-256 of compact JSON (sorted keys, no spaces, absent keys left out) of its description, event, files (path and sha256), main, matcher, requires (Kind/name) and runtime.
+# Document names are the version name, then the path with / written as --. The file hashes here are invented.
 ---
 apiVersion: iac.chthonios.org/v1
 kind: Namespace
@@ -37,7 +39,7 @@ spec:
 apiVersion: kit.chthonios.org/v1
 kind: Version
 metadata:
-  name: reconcile-4f1c09ab77de
+  name: reconcile-978edf714c24
   namespace: context-kit
 spec:
   dcterms:
@@ -49,19 +51,19 @@ spec:
   kit:
     sequence: 1
     main: SKILL.md
-    contentHash: ce84ca368751806029a6bf5429ba06c9cee9505c823d35a0888dc4ea664a9216
+    contentHash: 978edf714c240ec9db876fcb6090227a40cf7f179f8ef31f960b1070c43ab2c0
     change: First version.
     requires:
       namespace: context-kit
       apiVersion: kit.chthonios.org/v1
       kind: Skill
       name: ingest
-    manifest: '{"files": [{"path": "SKILL.md", "document": "reconcile-4f1c09ab77de--SKILL.md", "sha256": "6d687f80abc65d79ab4fa53b6de87cf4bc2ec8fc1eed840815a4fe3edd7a3a5b"}, {"path": "scripts/diff.js", "document": "reconcile-4f1c09ab77de--scripts--diff.js", "sha256": "61ce2b9fc14abc7bf4fb0cb9742c3193b46744372d927ffa4ae9f52c2b291ac2"}]}'
+    manifest: '{"files": [{"path": "SKILL.md", "document": "reconcile-978edf714c24--SKILL.md", "sha256": "54e2c1173da9bb3baffd49f567d30d24d17b9873be6f7f0befea6afb1bab46ec"}, {"path": "scripts/diff.js", "document": "reconcile-978edf714c24--scripts--diff.js", "sha256": "64b8bd9fdcb146c7f128baff119a78958edac5e44f11607958a0a1abab764a76"}]}'
 ---
 apiVersion: kit.chthonios.org/v1
 kind: Version
 metadata:
-  name: reconcile-9d20e5c4b1aa
+  name: reconcile-e4c7682418ba
   namespace: context-kit
 spec:
   dcterms:
@@ -75,18 +77,18 @@ spec:
       namespace: context-kit
       apiVersion: kit.chthonios.org/v1
       kind: Version
-      name: reconcile-4f1c09ab77de
+      name: reconcile-978edf714c24
   kit:
     sequence: 2
     main: SKILL.md
-    contentHash: d990c273d5cb7337321e64b281eecb98da7373c62768505dc9e0f326f4aee488
+    contentHash: e4c7682418ba9e891c15be7a950a0d22c597f828a387372699193458299662e1
     change: Report drift per requirement.
     requires:
       namespace: context-kit
       apiVersion: kit.chthonios.org/v1
       kind: Skill
       name: ingest
-    manifest: '{"files": [{"path": "SKILL.md", "document": "reconcile-9d20e5c4b1aa--SKILL.md", "sha256": "e5ffd6cdae3fccb12eba3f10aabe192403c39ae5c37995c3c33f71125e084fd7"}, {"path": "scripts/diff.js", "document": "reconcile-9d20e5c4b1aa--scripts--diff.js", "sha256": "20472ec836225490c6e9cd74e25180a4725f2c3d9c1f860f3114281f2b876100"}]}'
+    manifest: '{"files": [{"path": "SKILL.md", "document": "reconcile-e4c7682418ba--SKILL.md", "sha256": "ab4ccdd925977f10e9e436d308c500bbbb3207b6abd7d927263359693d0e82e2"}, {"path": "scripts/diff.js", "document": "reconcile-e4c7682418ba--scripts--diff.js", "sha256": "25957b1cb9a887e45b9fe48882570aa67ecd875d6a3f5f7cc26bafa45a1579eb"}]}'
 ---
 apiVersion: kit.chthonios.org/v1
 kind: Release
@@ -99,12 +101,12 @@ spec:
       namespace: context-kit
       apiVersion: kit.chthonios.org/v1
       kind: Version
-      name: reconcile-9d20e5c4b1aa
+      name: reconcile-e4c7682418ba
     previous:
       namespace: context-kit
       apiVersion: kit.chthonios.org/v1
       kind: Version
-      name: reconcile-4f1c09ab77de
+      name: reconcile-978edf714c24
     reason: Drift is now reported per requirement.
 ---
 apiVersion: kit.chthonios.org/v1
@@ -124,7 +126,7 @@ spec:
 apiVersion: kit.chthonios.org/v1
 kind: Version
 metadata:
-  name: note-tool-failures-7a1e33c0d9f2
+  name: note-tool-failures-dbe82e5eca25
   namespace: context-kit
 spec:
   dcterms:
@@ -136,9 +138,9 @@ spec:
   kit:
     sequence: 1
     main: note.js
-    contentHash: c8de14f7c2b203f5e43571c52bd67b816d79f39d1d236304acb357696219b5b2
+    contentHash: dbe82e5eca25ce08e251e6f89a2b59d4c10af5c6d551f1c660d44f587a394843
     change: First version.
-    manifest: '{"files": [{"path": "note.js", "document": "note-tool-failures-7a1e33c0d9f2--note.js", "sha256": "44e88b42db6f096d154e264dff6d94f78d7070fd7b7569318ab9dae44e9110fd"}]}'
+    manifest: '{"files": [{"path": "note.js", "document": "note-tool-failures-dbe82e5eca25--note.js", "sha256": "4bf98a6a6cd82bb9ac8218201772d724be0304e0d3f6935c828a1893e3c049c2"}]}'
     event: PostToolUse
     matcher: Bash
 ---
@@ -156,6 +158,7 @@ spec:
       value: Instructions for acting as the reviewer persona.
       language: en
   kit:
+    # The sdlc Persona reviewer has to exist; it is not part of this example.
     persona:
       namespace: context-kit
       apiVersion: sdlc.chthonios.org/v1
