@@ -82,6 +82,7 @@ export async function emptyNamespace(client, ns, keep = () => false, { deleteNam
 // lists them (tools/views.py could publish them outside the installer), as entries removeEntries takes.
 const VIEW_FILE = 'index.html';
 const VIEW_NAME = 'index-html';
+export const isGraphView = ({ name }) => [VIEW_FILE, VIEW_NAME].includes(name.toLowerCase()) || name.toLowerCase().startsWith(`${VIEW_NAME}-`);
 export async function findGraphViews(client, namespaces) {
   const BIBO = 'bibo.chthonios.org/v1';
   const CTX = 'context.chthonios.org/v1';

@@ -4,7 +4,7 @@
 // eval); 6 downgrade; 7 nothing installed.
 import { runStep } from './engine.js';
 import { readState, writeInstalled, deleteInstalled, compareVersions, FILENAME } from './state.js';
-import { counted, countBy, emptyNamespace, findGraphViews, isNamespace, minus, removeEntries, union } from './removal.js';
+import { counted, countBy, emptyNamespace, findGraphViews, isGraphView, isNamespace, minus, removeEntries, union } from './removal.js';
 
 export { emptyNamespace };
 
@@ -192,14 +192,15 @@ async function surveyForAdopt(ctx, opts) {
   const here = new Set(present);
   const entries = all.filter((e) => e.step === 'eval' || here.has(e));
   const othersCount = {};
-  for (const { namespace, kind } of others) {
+  for (const { namespace, kind } of others.filter((i) => !isGraphView(i))) {
     othersCount[namespace] ??= {};
     othersCount[namespace][kind] = (othersCount[namespace][kind] ?? 0) + 1;
   }
+  const views = others.filter(isGraphView).length;
   const lacking = minus(counted(manifest.entries, evalProfile), present);
   return {
     entries, evalProfile,
-    summary: { state: state.kind, eval: evalProfile, found: countBy(counted(present, evalProfile)), missing: countBy(lacking), others: othersCount },
+    summary: { state: state.kind, eval: evalProfile, found: countBy(counted(present, evalProfile)), missing: countBy(lacking), others: othersCount, graphViews: views },
   };
 }
 
@@ -214,6 +215,7 @@ export const adopt = guarded(async (ctx, opts) => {
   if (n(summary.others) > 0) {
     ctx.log(`not recorded, and left alone by upgrade: ${Object.entries(summary.others).map(([ns, kinds]) => `${ns} (${Object.entries(kinds).map(([k, c]) => `${c} ${k}`).join(', ')})`).join('; ')}`);
   }
+  if (summary.graphViews > 0) ctx.log(`old graph views, which upgrade deletes: ${summary.graphViews} resources`);
   ctx.log(`run upgrade to apply ${ctx.bundle.version}`);
   return done(summary);
 });

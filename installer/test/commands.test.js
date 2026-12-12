@@ -240,7 +240,7 @@ test('adopt records a hand-loaded server, and upgrade then manages it', async ()
   const before = fake.state.events.length;
   const result = await adopt(ctx, {});
   assert.equal(result.code, 0, JSON.stringify(result.summary));
-  assert.deepEqual(result.summary, { state: 'foreign', eval: 'none', found: planned.summary.found, missing: { statements: { Statement: 1 } }, others: { rdfs: { Statement: 1 }, context: { Document: 1 } } });
+  assert.deepEqual(result.summary, { state: 'foreign', eval: 'none', found: planned.summary.found, missing: { statements: { Statement: 1 } }, others: { rdfs: { Statement: 1 }, context: { Document: 1 } }, graphViews: 0 });
   assert.deepEqual(fake.state.events.slice(before).map((e) => e.name), ['installed-manifest.json'], 'only the manifest is written');
   const { entries } = await manifestOf(client);
   for (const name of ['s2', 'mine', 'DISCOVER.md']) assert.ok(!entries.some((e) => (e.name ?? e.document) === name), name);
@@ -254,6 +254,19 @@ test('adopt records a hand-loaded server, and upgrade then manages it', async ()
   assert.equal(await client.getDocument('context', 'DISCOVER.md'), 'corpora');
   assert.equal((await uninstall(ctx, { force: true })).code, 0);
   assert.equal(await stateOf(client), 'empty');
+});
+
+test('adopt reports old graph views as what upgrade deletes, not as left alone', async () => {
+  const { fake, client } = await handLoaded('0.1.0');
+  await addGraphView(client, 'rdfs');
+  const lines = [];
+  const ctx = ctxOf(client, bundle('0.1.0'), lines);
+  const result = await adopt(ctx, {});
+  assert.deepEqual(result.summary.others, {});
+  assert.equal(result.summary.graphViews, 3, 'two Statements and index.html');
+  assert.ok(lines.some((l) => /which upgrade deletes: 3/.test(l)) && !lines.some((l) => /left alone/.test(l)));
+  assert.equal((await upgrade(ctx, {})).code, 0);
+  assert.deepEqual(viewsIn(fake, 'rdfs'), []);
 });
 
 test('adopt on an installed server lets the same version be applied again, and keeps what upgrade must remove', async () => {
