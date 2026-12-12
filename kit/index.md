@@ -11,16 +11,19 @@ Part of the [chthonios context reference](../context/index.md). The vocabulary i
 
 The kit is what agents load from the server to do their work: skills with their scripts, hook handlers and persona profiles. `kit` defines how they are described, versioned and released. The pack defines the kit and ships none of its content. The content is published to the server, into the reserved namespace `context-kit`.
 
+The tools that publish, release and load the kit don't exist yet. This page describes the model and the rules they will follow.
+
 A loaded skill is instructions that agents follow, and its scripts run with the user's access. [Permissions](#permissions) says who can write it.
 
 # The model
 
 | Kind | What it is | Its `spec` |
 |---|---|---|
-| `Skill` (⊑ `kit:Item` ⊑ `prov:Plan`) | Instructions for one kind of task, with any scripts and reference files they use | `dcterms.title`, `dcterms.description` (used to decide when it applies) |
+| `Item` (⊑ `prov:Plan`) | The parent of `Skill`, `HookHandler` and `PersonaProfile`. Something an agent can load from the server | The same as its subclasses, below |
+| `Skill` (⊑ `kit:Item`) | Instructions for one kind of task, with any scripts and reference files they use | `dcterms.title`, `dcterms.description` (used to decide when it applies) |
 | `HookHandler` (⊑ `kit:Item`) | A script that runs when an event happens in an agent's session | `dcterms.title`, `dcterms.description` |
 | `PersonaProfile` (⊑ `kit:Item`) | Instructions for an agent acting as a persona | `dcterms.title`, `dcterms.description`, `kit.persona` (an `sdlc:Persona`) |
-| `Version` (⊑ `prov:Plan`) | One immutable version of an item | `dcterms.isVersionOf` (its item), `prov.wasRevisionOf` (the version it changed), `kit.sequence`, `kit.contentHash`, `kit.manifest`, `kit.main`, `kit.change`, `kit.requires` (an item), `kit.runtime`, `kit.event`, `kit.matcher` |
+| `Version` (⊑ `prov:Plan`) | One immutable version of an item | `dcterms.description` (the description at that version), `dcterms.isVersionOf` (its item), `prov.wasRevisionOf` (the version it changed), `kit.sequence`, `kit.contentHash`, `kit.manifest`, `kit.main`, `kit.change`, `kit.requires` (an item), `kit.runtime`, `kit.event`, `kit.matcher` |
 | `Release` (⊑ `prov:Entity`) | Which version of an item agents load by default, named after the item | `kit.releases` (a `Version`), `kit.previous` (a `Version`), `kit.reason` |
 
 An item is only an identity. Its content is in its versions. `kit.event` and `kit.matcher` are for the versions of a hook handler: the event it handles (`SessionStart`, `UserPromptSubmit`, `PreToolUse`, `PostToolUse` or `Stop`) and, on a tool event, a regular expression for the names of the tools it applies to. Without a matcher, it applies to every tool. They are on the version, so changing them takes a release. `kit.runtime` names a command the version's scripts need on the user's path, other than `node`, such as `python3`.
@@ -37,7 +40,7 @@ Agents load the version that the item's `Release` points to. `Release` is a kind
 
 | Key | Value |
 |---|---|
-| `description` | The version's description |
+| `description` | The text of the version's own `dcterms.description`, without its language. This is not the item's description |
 | `event` | The event, for a hook handler |
 | `files` | A list with one object for each file, with the keys `path` and `sha256` (the SHA-256 of the file's bytes), sorted by path |
 | `main` | The path of the main file |
@@ -45,7 +48,7 @@ Agents load the version that the item's `Release` points to. `Release` is a kind
 | `requires` | A list of `<Kind>/<name>` for each required item, sorted. It is always a list, even for one item |
 | `runtime` | The runtime command |
 
-Write the object as compact JSON: UTF-8, no spaces, and keys sorted at every level. Hash those bytes.
+Write the object as compact JSON: UTF-8, with non-ASCII text written as it is (no `\u` escapes), no spaces, and keys sorted by code point at every level. Hash those bytes.
 
 Some things are left out on purpose:
 
@@ -58,22 +61,22 @@ A version is named `<item>-<first 12 characters of its content hash>`. Publishin
 
 Everything is in one reserved namespace, `context-kit`. It has no parent link, so a write grant on `context` doesn't reach it. It isn't a corpus: `DISCOVER.md` doesn't list it, and `index_corpus` refuses it.
 
-A version's files are documents in that namespace. A document's name is the version's name, then the file's path with `/` written as `--`. The version's `kit.manifest` is JSON that lists each file: its path, the document that holds it and its SHA-256. The manifest is the authority on paths, so a reader doesn't have to turn a document name back into a path. For the version `reconcile-978edf714c24` of the skill `reconcile`:
+A version's files are documents in that namespace. A document's name is the version's name, then the file's path with `/` written as `--`. The version's `kit.manifest` is JSON that lists each file: its path, the document that holds it and its SHA-256. The manifest is the authority on paths, so a reader doesn't have to turn a document name back into a path. For the version `reconcile-acb7b910852d` of the skill `reconcile`:
 
 ```json
 {"files": [
-  {"path": "SKILL.md", "document": "reconcile-978edf714c24--SKILL.md", "sha256": "54e2c1173da9bb3baffd49f567d30d24d17b9873be6f7f0befea6afb1bab46ec"},
-  {"path": "scripts/diff.js", "document": "reconcile-978edf714c24--scripts--diff.js", "sha256": "64b8bd9fdcb146c7f128baff119a78958edac5e44f11607958a0a1abab764a76"}
+  {"path": "SKILL.md", "document": "reconcile-acb7b910852d--SKILL.md", "sha256": "54e2c1173da9bb3baffd49f567d30d24d17b9873be6f7f0befea6afb1bab46ec"},
+  {"path": "scripts/diff.js", "document": "reconcile-acb7b910852d--scripts--diff.js", "sha256": "64b8bd9fdcb146c7f128baff119a78958edac5e44f11607958a0a1abab764a76"}
 ]}
 ```
 
-Publishing is meant to go in this order: upload the documents, read them back, then write the `Version`. A failed publish can leave stray documents, but never a version that points at missing files.
+Publishing is to go in this order: upload the documents, read them back, then write the `Version`. A failed publish can leave stray documents, but never a version that points at missing files.
 
-[`examples/example.yaml`](examples/example.yaml) is a worked example of a skill with two versions and a release, a hook handler version and a persona profile. It isn't loaded with the pack. The tools that publish, release and load the kit don't exist yet. This page describes the model and the rules they follow.
+[`examples/example.yaml`](examples/example.yaml) is a worked example of a skill with two versions and a release, a hook handler version and a persona profile. It isn't loaded with the pack.
 
 # Permissions
 
-chthonios leaves a kind open until a role binding covers it. The local server has no bindings today, so anyone who can reach it can write to it. Two grants matter. The tools don't create them, as they don't for corpora:
+chthonios leaves a kind open until a role binding covers it. The local server has no bindings today, so anyone who can reach it can write to it. Two grants matter. As with corpora, nothing creates them for you:
 
 | Who | In `context-kit` |
 |---|---|
