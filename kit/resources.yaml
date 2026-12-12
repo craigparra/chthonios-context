@@ -1,0 +1,277 @@
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: kit
+  namespace: kit
+spec:
+  rdf:
+    type: owl:Ontology
+  dcterms:
+    title: "Agent kit vocabulary"
+    description: "What agents load from the server to work: skills with their scripts, hook handlers and persona profiles, their immutable versions, and which version of each is released."
+  vann:
+    preferredNamespacePrefix: "kit"
+    preferredNamespaceUri: "https://chthonios.org/ns/kit#"
+  owl:
+    versionInfo: "1.0.0"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Item
+  namespace: kit
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: prov:Plan
+    label: "kit item"
+    comment: "Something an agent can load from the server. It is only the identity: its content is in its versions."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Skill
+  namespace: kit
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: kit:Item
+    label: "skill"
+    comment: "Instructions for one kind of task, with any scripts and reference files they use."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: HookHandler
+  namespace: kit
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: kit:Item
+    label: "hook handler"
+    comment: "A script that runs when an event happens in an agent's session."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: PersonaProfile
+  namespace: kit
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: kit:Item
+    label: "persona profile"
+    comment: "Instructions for an agent acting as a persona."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: persona
+  namespace: kit
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "persona"
+    comment: "The persona the profile tells an agent how to act as."
+    domain: kit:PersonaProfile
+    range: sdlc:Persona
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Version
+  namespace: kit
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: prov:Plan
+    label: "kit version"
+    comment: "One version of an item (dcterms:isVersionOf), with the version it changed (prov:wasRevisionOf). Immutable: a change is a new version."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: sequence
+  namespace: kit
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "sequence"
+    comment: "One more than the sequence of the version it revises, starting at 1. Two revisions of the same version share a number, so the name identifies a version, not this."
+    domain: kit:Version
+    range: xsd:integer
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: contentHash
+  namespace: kit
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "content hash"
+    comment: "SHA-256, in lower-case hex, of the version's manifest."
+    domain: kit:Version
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: manifest
+  namespace: kit
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "manifest"
+    comment: "The version's files as JSON: each one's path, the document that holds it and its SHA-256."
+    domain: kit:Version
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: main
+  namespace: kit
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "main file"
+    comment: "The path of the file to start from: the instructions of a skill or persona profile, or the script of a hook handler."
+    domain: kit:Version
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: change
+  namespace: kit
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "change"
+    comment: "What this version changed, and why."
+    domain: kit:Version
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: requires
+  namespace: kit
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "requires"
+    comment: "Another item this version needs to do its work."
+    domain: kit:Version
+    range: kit:Item
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: runtime
+  namespace: kit
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "runtime"
+    comment: "A command the version's scripts need on the user's path, other than node, such as python3."
+    domain: kit:Version
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: event
+  namespace: kit
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "event"
+    comment: "For a hook handler, the event it handles: SessionStart, UserPromptSubmit, PreToolUse, PostToolUse or Stop."
+    domain: kit:Version
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: matcher
+  namespace: kit
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "matcher"
+    comment: "For a hook handler on a tool event, a regular expression for the names of the tools it applies to. Without one, it applies to every tool."
+    domain: kit:Version
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Release
+  namespace: kit
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: prov:Entity
+    label: "kit release"
+    comment: "Which version of an item agents load by default. It has the item's name, and is a kind of its own so that releasing can be permitted separately from publishing."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: releases
+  namespace: kit
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "releases"
+    comment: "The released version."
+    domain: kit:Release
+    range: kit:Version
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: previous
+  namespace: kit
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "previous"
+    comment: "The version that was released before this one."
+    domain: kit:Release
+    range: kit:Version
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: reason
+  namespace: kit
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "reason"
+    comment: "Why this version was released."
+    domain: kit:Release
+    range: xsd:string

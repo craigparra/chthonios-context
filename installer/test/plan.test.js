@@ -9,11 +9,11 @@ import { buildPlan } from '../src/build/plan.js';
 
 const root = fileURLToPath(new URL('../..', import.meta.url));
 
-test('readVocabularies returns the 31 vocabularies in order', () => {
+test('readVocabularies returns the 32 vocabularies in order', () => {
   const v = readVocabularies(root);
-  assert.equal(v.length, 31);
+  assert.equal(v.length, 32);
   assert.equal(v[0], 'rdfs');
-  assert.deepEqual(v.slice(-4), ['eai', 'togaf', 'babok', 'pmbok']);
+  assert.deepEqual(v.slice(-4), ['togaf', 'babok', 'pmbok', 'kit']);
 });
 
 test('readVocabularies rejects an unlisted vocabulary', () => {

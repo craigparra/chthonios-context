@@ -1,0 +1,163 @@
+# kit worked example: a skill with two versions and a release, a hook handler version with its event, and a persona profile.
+# Everything is in the reserved namespace context-kit. Apply after the vocabularies.
+---
+apiVersion: iac.chthonios.org/v1
+kind: Namespace
+metadata:
+  name: context-kit
+---
+apiVersion: kit.chthonios.org/v1
+kind: Skill
+metadata:
+  name: ingest
+  namespace: context-kit
+spec:
+  dcterms:
+    title:
+      value: ingest
+      language: en
+    description:
+      value: Turn a document into curated Statements.
+      language: en
+---
+apiVersion: kit.chthonios.org/v1
+kind: Skill
+metadata:
+  name: reconcile
+  namespace: context-kit
+spec:
+  dcterms:
+    title:
+      value: reconcile
+      language: en
+    description:
+      value: Compare a new snapshot with a graph's accepted baseline and propose revisions.
+      language: en
+---
+apiVersion: kit.chthonios.org/v1
+kind: Version
+metadata:
+  name: reconcile-4f1c09ab77de
+  namespace: context-kit
+spec:
+  dcterms:
+    isVersionOf:
+      namespace: context-kit
+      apiVersion: kit.chthonios.org/v1
+      kind: Skill
+      name: reconcile
+  kit:
+    sequence: 1
+    main: SKILL.md
+    contentHash: ce84ca368751806029a6bf5429ba06c9cee9505c823d35a0888dc4ea664a9216
+    change: First version.
+    requires:
+      namespace: context-kit
+      apiVersion: kit.chthonios.org/v1
+      kind: Skill
+      name: ingest
+    manifest: '{"files": [{"path": "SKILL.md", "document": "reconcile-4f1c09ab77de--SKILL.md", "sha256": "6d687f80abc65d79ab4fa53b6de87cf4bc2ec8fc1eed840815a4fe3edd7a3a5b"}, {"path": "scripts/diff.js", "document": "reconcile-4f1c09ab77de--scripts--diff.js", "sha256": "61ce2b9fc14abc7bf4fb0cb9742c3193b46744372d927ffa4ae9f52c2b291ac2"}]}'
+---
+apiVersion: kit.chthonios.org/v1
+kind: Version
+metadata:
+  name: reconcile-9d20e5c4b1aa
+  namespace: context-kit
+spec:
+  dcterms:
+    isVersionOf:
+      namespace: context-kit
+      apiVersion: kit.chthonios.org/v1
+      kind: Skill
+      name: reconcile
+  prov:
+    wasRevisionOf:
+      namespace: context-kit
+      apiVersion: kit.chthonios.org/v1
+      kind: Version
+      name: reconcile-4f1c09ab77de
+  kit:
+    sequence: 2
+    main: SKILL.md
+    contentHash: d990c273d5cb7337321e64b281eecb98da7373c62768505dc9e0f326f4aee488
+    change: Report drift per requirement.
+    requires:
+      namespace: context-kit
+      apiVersion: kit.chthonios.org/v1
+      kind: Skill
+      name: ingest
+    manifest: '{"files": [{"path": "SKILL.md", "document": "reconcile-9d20e5c4b1aa--SKILL.md", "sha256": "e5ffd6cdae3fccb12eba3f10aabe192403c39ae5c37995c3c33f71125e084fd7"}, {"path": "scripts/diff.js", "document": "reconcile-9d20e5c4b1aa--scripts--diff.js", "sha256": "20472ec836225490c6e9cd74e25180a4725f2c3d9c1f860f3114281f2b876100"}]}'
+---
+apiVersion: kit.chthonios.org/v1
+kind: Release
+metadata:
+  name: reconcile
+  namespace: context-kit
+spec:
+  kit:
+    releases:
+      namespace: context-kit
+      apiVersion: kit.chthonios.org/v1
+      kind: Version
+      name: reconcile-9d20e5c4b1aa
+    previous:
+      namespace: context-kit
+      apiVersion: kit.chthonios.org/v1
+      kind: Version
+      name: reconcile-4f1c09ab77de
+    reason: Drift is now reported per requirement.
+---
+apiVersion: kit.chthonios.org/v1
+kind: HookHandler
+metadata:
+  name: note-tool-failures
+  namespace: context-kit
+spec:
+  dcterms:
+    title:
+      value: note-tool-failures
+      language: en
+    description:
+      value: Notes failed tool calls in the session.
+      language: en
+---
+apiVersion: kit.chthonios.org/v1
+kind: Version
+metadata:
+  name: note-tool-failures-7a1e33c0d9f2
+  namespace: context-kit
+spec:
+  dcterms:
+    isVersionOf:
+      namespace: context-kit
+      apiVersion: kit.chthonios.org/v1
+      kind: HookHandler
+      name: note-tool-failures
+  kit:
+    sequence: 1
+    main: note.js
+    contentHash: c8de14f7c2b203f5e43571c52bd67b816d79f39d1d236304acb357696219b5b2
+    change: First version.
+    manifest: '{"files": [{"path": "note.js", "document": "note-tool-failures-7a1e33c0d9f2--note.js", "sha256": "44e88b42db6f096d154e264dff6d94f78d7070fd7b7569318ab9dae44e9110fd"}]}'
+    event: PostToolUse
+    matcher: Bash
+---
+apiVersion: kit.chthonios.org/v1
+kind: PersonaProfile
+metadata:
+  name: reviewer
+  namespace: context-kit
+spec:
+  dcterms:
+    title:
+      value: reviewer
+      language: en
+    description:
+      value: Instructions for acting as the reviewer persona.
+      language: en
+  kit:
+    persona:
+      namespace: context-kit
+      apiVersion: sdlc.chthonios.org/v1
+      kind: Persona
+      name: reviewer

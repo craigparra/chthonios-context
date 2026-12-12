@@ -1,0 +1,1918 @@
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: kit-a-owl-Ontology
+  namespace: kit
+spec:
+  subject:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: Ontology
+    name: kit
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Ontology
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: kit-dcterms-title
+  namespace: kit
+spec:
+  subject:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: Ontology
+    name: kit
+  predicate:
+    namespace: dcterms
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: title
+  object: "Agent kit vocabulary"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: kit-dcterms-description
+  namespace: kit
+spec:
+  subject:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: Ontology
+    name: kit
+  predicate:
+    namespace: dcterms
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: description
+  object: "What agents load from the server to work: skills with their scripts, hook handlers and persona profiles, their immutable versions, and which version of each is released."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: kit-vann-preferredNamespacePrefix
+  namespace: kit
+spec:
+  subject:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: Ontology
+    name: kit
+  predicate:
+    namespace: vann
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: preferredNamespacePrefix
+  object: "kit"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: kit-vann-preferredNamespaceUri
+  namespace: kit
+spec:
+  subject:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: Ontology
+    name: kit
+  predicate:
+    namespace: vann
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: preferredNamespaceUri
+  object: "https://chthonios.org/ns/kit#"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: kit-owl-versionInfo
+  namespace: kit
+spec:
+  subject:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: Ontology
+    name: kit
+  predicate:
+    namespace: owl
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: versionInfo
+  object: "1.0.0"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Item-a-owl-Class
+  namespace: kit
+spec:
+  subject:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Item
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Class
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Item-rdfs-subClassOf-prov-Plan
+  namespace: kit
+spec:
+  subject:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Item
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subClassOf
+  object:
+    namespace: prov
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Plan
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Item-rdfs-label
+  namespace: kit
+spec:
+  subject:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Item
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "kit item"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Item-rdfs-comment
+  namespace: kit
+spec:
+  subject:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Item
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: "Something an agent can load from the server. It is only the identity: its content is in its versions."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Skill-a-owl-Class
+  namespace: kit
+spec:
+  subject:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Skill
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Class
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Skill-rdfs-subClassOf-kit-Item
+  namespace: kit
+spec:
+  subject:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Skill
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subClassOf
+  object:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Item
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Skill-rdfs-label
+  namespace: kit
+spec:
+  subject:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Skill
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "skill"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Skill-rdfs-comment
+  namespace: kit
+spec:
+  subject:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Skill
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: "Instructions for one kind of task, with any scripts and reference files they use."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: HookHandler-a-owl-Class
+  namespace: kit
+spec:
+  subject:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: HookHandler
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Class
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: HookHandler-rdfs-subClassOf-kit-Item
+  namespace: kit
+spec:
+  subject:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: HookHandler
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subClassOf
+  object:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Item
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: HookHandler-rdfs-label
+  namespace: kit
+spec:
+  subject:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: HookHandler
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "hook handler"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: HookHandler-rdfs-comment
+  namespace: kit
+spec:
+  subject:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: HookHandler
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: "A script that runs when an event happens in an agent's session."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: PersonaProfile-a-owl-Class
+  namespace: kit
+spec:
+  subject:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: PersonaProfile
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Class
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: PersonaProfile-rdfs-subClassOf-kit-Item
+  namespace: kit
+spec:
+  subject:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: PersonaProfile
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subClassOf
+  object:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Item
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: PersonaProfile-rdfs-label
+  namespace: kit
+spec:
+  subject:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: PersonaProfile
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "persona profile"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: PersonaProfile-rdfs-comment
+  namespace: kit
+spec:
+  subject:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: PersonaProfile
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: "Instructions for an agent acting as a persona."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: persona-a-owl-ObjectProperty
+  namespace: kit
+spec:
+  subject:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: persona
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: ObjectProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: persona-rdfs-label
+  namespace: kit
+spec:
+  subject:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: persona
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "persona"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: persona-rdfs-comment
+  namespace: kit
+spec:
+  subject:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: persona
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: "The persona the profile tells an agent how to act as."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: persona-rdfs-domain-kit-PersonaProfile
+  namespace: kit
+spec:
+  subject:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: persona
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: PersonaProfile
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: persona-rdfs-range-sdlc-Persona
+  namespace: kit
+spec:
+  subject:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: persona
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: sdlc
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Persona
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Version-a-owl-Class
+  namespace: kit
+spec:
+  subject:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Version
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Class
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Version-rdfs-subClassOf-prov-Plan
+  namespace: kit
+spec:
+  subject:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Version
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subClassOf
+  object:
+    namespace: prov
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Plan
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Version-rdfs-label
+  namespace: kit
+spec:
+  subject:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Version
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "kit version"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Version-rdfs-comment
+  namespace: kit
+spec:
+  subject:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Version
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: "One version of an item (dcterms:isVersionOf), with the version it changed (prov:wasRevisionOf). Immutable: a change is a new version."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: sequence-a-owl-DatatypeProperty
+  namespace: kit
+spec:
+  subject:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: sequence
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: DatatypeProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: sequence-rdfs-label
+  namespace: kit
+spec:
+  subject:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: sequence
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "sequence"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: sequence-rdfs-comment
+  namespace: kit
+spec:
+  subject:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: sequence
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: "One more than the sequence of the version it revises, starting at 1. Two revisions of the same version share a number, so the name identifies a version, not this."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: sequence-rdfs-domain-kit-Version
+  namespace: kit
+spec:
+  subject:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: sequence
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Version
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: sequence-rdfs-range-xsd-integer
+  namespace: kit
+spec:
+  subject:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: sequence
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: xsd
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Datatype
+    name: integer
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: contentHash-a-owl-DatatypeProperty
+  namespace: kit
+spec:
+  subject:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: contentHash
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: DatatypeProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: contentHash-rdfs-label
+  namespace: kit
+spec:
+  subject:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: contentHash
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "content hash"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: contentHash-rdfs-comment
+  namespace: kit
+spec:
+  subject:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: contentHash
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: "SHA-256, in lower-case hex, of the version's manifest."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: contentHash-rdfs-domain-kit-Version
+  namespace: kit
+spec:
+  subject:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: contentHash
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Version
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: contentHash-rdfs-range-xsd-string
+  namespace: kit
+spec:
+  subject:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: contentHash
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: xsd
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Datatype
+    name: string
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: manifest-a-owl-DatatypeProperty
+  namespace: kit
+spec:
+  subject:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: manifest
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: DatatypeProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: manifest-rdfs-label
+  namespace: kit
+spec:
+  subject:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: manifest
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "manifest"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: manifest-rdfs-comment
+  namespace: kit
+spec:
+  subject:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: manifest
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: "The version's files as JSON: each one's path, the document that holds it and its SHA-256."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: manifest-rdfs-domain-kit-Version
+  namespace: kit
+spec:
+  subject:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: manifest
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Version
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: manifest-rdfs-range-xsd-string
+  namespace: kit
+spec:
+  subject:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: manifest
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: xsd
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Datatype
+    name: string
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: main-a-owl-DatatypeProperty
+  namespace: kit
+spec:
+  subject:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: main
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: DatatypeProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: main-rdfs-label
+  namespace: kit
+spec:
+  subject:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: main
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "main file"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: main-rdfs-comment
+  namespace: kit
+spec:
+  subject:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: main
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: "The path of the file to start from: the instructions of a skill or persona profile, or the script of a hook handler."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: main-rdfs-domain-kit-Version
+  namespace: kit
+spec:
+  subject:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: main
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Version
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: main-rdfs-range-xsd-string
+  namespace: kit
+spec:
+  subject:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: main
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: xsd
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Datatype
+    name: string
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: change-a-owl-DatatypeProperty
+  namespace: kit
+spec:
+  subject:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: change
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: DatatypeProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: change-rdfs-label
+  namespace: kit
+spec:
+  subject:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: change
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "change"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: change-rdfs-comment
+  namespace: kit
+spec:
+  subject:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: change
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: "What this version changed, and why."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: change-rdfs-domain-kit-Version
+  namespace: kit
+spec:
+  subject:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: change
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Version
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: change-rdfs-range-xsd-string
+  namespace: kit
+spec:
+  subject:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: change
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: xsd
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Datatype
+    name: string
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: requires-a-owl-ObjectProperty
+  namespace: kit
+spec:
+  subject:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: requires
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: ObjectProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: requires-rdfs-label
+  namespace: kit
+spec:
+  subject:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: requires
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "requires"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: requires-rdfs-comment
+  namespace: kit
+spec:
+  subject:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: requires
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: "Another item this version needs to do its work."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: requires-rdfs-domain-kit-Version
+  namespace: kit
+spec:
+  subject:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: requires
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Version
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: requires-rdfs-range-kit-Item
+  namespace: kit
+spec:
+  subject:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: requires
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Item
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: runtime-a-owl-DatatypeProperty
+  namespace: kit
+spec:
+  subject:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: runtime
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: DatatypeProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: runtime-rdfs-label
+  namespace: kit
+spec:
+  subject:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: runtime
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "runtime"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: runtime-rdfs-comment
+  namespace: kit
+spec:
+  subject:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: runtime
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: "A command the version's scripts need on the user's path, other than node, such as python3."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: runtime-rdfs-domain-kit-Version
+  namespace: kit
+spec:
+  subject:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: runtime
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Version
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: runtime-rdfs-range-xsd-string
+  namespace: kit
+spec:
+  subject:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: runtime
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: xsd
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Datatype
+    name: string
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: event-a-owl-DatatypeProperty
+  namespace: kit
+spec:
+  subject:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: event
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: DatatypeProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: event-rdfs-label
+  namespace: kit
+spec:
+  subject:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: event
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "event"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: event-rdfs-comment
+  namespace: kit
+spec:
+  subject:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: event
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: "For a hook handler, the event it handles: SessionStart, UserPromptSubmit, PreToolUse, PostToolUse or Stop."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: event-rdfs-domain-kit-Version
+  namespace: kit
+spec:
+  subject:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: event
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Version
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: event-rdfs-range-xsd-string
+  namespace: kit
+spec:
+  subject:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: event
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: xsd
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Datatype
+    name: string
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: matcher-a-owl-DatatypeProperty
+  namespace: kit
+spec:
+  subject:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: matcher
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: DatatypeProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: matcher-rdfs-label
+  namespace: kit
+spec:
+  subject:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: matcher
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "matcher"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: matcher-rdfs-comment
+  namespace: kit
+spec:
+  subject:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: matcher
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: "For a hook handler on a tool event, a regular expression for the names of the tools it applies to. Without one, it applies to every tool."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: matcher-rdfs-domain-kit-Version
+  namespace: kit
+spec:
+  subject:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: matcher
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Version
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: matcher-rdfs-range-xsd-string
+  namespace: kit
+spec:
+  subject:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: matcher
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: xsd
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Datatype
+    name: string
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Release-a-owl-Class
+  namespace: kit
+spec:
+  subject:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Release
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Class
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Release-rdfs-subClassOf-prov-Entity
+  namespace: kit
+spec:
+  subject:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Release
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subClassOf
+  object:
+    namespace: prov
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Entity
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Release-rdfs-label
+  namespace: kit
+spec:
+  subject:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Release
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "kit release"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Release-rdfs-comment
+  namespace: kit
+spec:
+  subject:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Release
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: "Which version of an item agents load by default. It has the item's name, and is a kind of its own so that releasing can be permitted separately from publishing."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: releases-a-owl-ObjectProperty
+  namespace: kit
+spec:
+  subject:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: releases
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: ObjectProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: releases-rdfs-label
+  namespace: kit
+spec:
+  subject:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: releases
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "releases"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: releases-rdfs-comment
+  namespace: kit
+spec:
+  subject:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: releases
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: "The released version."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: releases-rdfs-domain-kit-Release
+  namespace: kit
+spec:
+  subject:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: releases
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Release
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: releases-rdfs-range-kit-Version
+  namespace: kit
+spec:
+  subject:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: releases
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Version
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: previous-a-owl-ObjectProperty
+  namespace: kit
+spec:
+  subject:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: previous
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: ObjectProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: previous-rdfs-label
+  namespace: kit
+spec:
+  subject:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: previous
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "previous"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: previous-rdfs-comment
+  namespace: kit
+spec:
+  subject:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: previous
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: "The version that was released before this one."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: previous-rdfs-domain-kit-Release
+  namespace: kit
+spec:
+  subject:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: previous
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Release
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: previous-rdfs-range-kit-Version
+  namespace: kit
+spec:
+  subject:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: previous
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Version
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: reason-a-owl-DatatypeProperty
+  namespace: kit
+spec:
+  subject:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: reason
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: DatatypeProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: reason-rdfs-label
+  namespace: kit
+spec:
+  subject:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: reason
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "reason"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: reason-rdfs-comment
+  namespace: kit
+spec:
+  subject:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: reason
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: "Why this version was released."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: reason-rdfs-domain-kit-Release
+  namespace: kit
+spec:
+  subject:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: reason
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Release
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: reason-rdfs-range-xsd-string
+  namespace: kit
+spec:
+  subject:
+    namespace: kit
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: reason
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: xsd
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Datatype
+    name: string

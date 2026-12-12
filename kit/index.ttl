@@ -1,0 +1,117 @@
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX kit:     <https://chthonios.org/ns/kit#>
+PREFIX owl:     <http://www.w3.org/2002/07/owl#>
+PREFIX prov:    <http://www.w3.org/ns/prov#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sdlc:    <https://chthonios.org/ns/sdlc#>
+PREFIX vann:    <http://purl.org/vocab/vann/>
+PREFIX xsd:     <http://www.w3.org/2001/XMLSchema#>
+
+<https://chthonios.org/ns/kit>
+    a owl:Ontology ;
+    dcterms:title "Agent kit vocabulary" ;
+    dcterms:description "What agents load from the server to work: skills with their scripts, hook handlers and persona profiles, their immutable versions, and which version of each is released." ;
+    vann:preferredNamespacePrefix "kit" ;
+    vann:preferredNamespaceUri "https://chthonios.org/ns/kit#" ;
+    owl:versionInfo "1.0.0" .
+
+# Items
+
+kit:Item a owl:Class ;
+    rdfs:subClassOf prov:Plan ;
+    rdfs:label "kit item" ;
+    rdfs:comment "Something an agent can load from the server. It is only the identity: its content is in its versions." .
+
+kit:Skill a owl:Class ;
+    rdfs:subClassOf kit:Item ;
+    rdfs:label "skill" ;
+    rdfs:comment "Instructions for one kind of task, with any scripts and reference files they use." .
+
+kit:HookHandler a owl:Class ;
+    rdfs:subClassOf kit:Item ;
+    rdfs:label "hook handler" ;
+    rdfs:comment "A script that runs when an event happens in an agent's session." .
+
+kit:PersonaProfile a owl:Class ;
+    rdfs:subClassOf kit:Item ;
+    rdfs:label "persona profile" ;
+    rdfs:comment "Instructions for an agent acting as a persona." .
+
+kit:persona a owl:ObjectProperty ;
+    rdfs:label "persona" ;
+    rdfs:comment "The persona the profile tells an agent how to act as." ;
+    rdfs:domain kit:PersonaProfile ; rdfs:range sdlc:Persona .
+
+# Versions
+
+kit:Version a owl:Class ;
+    rdfs:subClassOf prov:Plan ;
+    rdfs:label "kit version" ;
+    rdfs:comment "One version of an item (dcterms:isVersionOf), with the version it changed (prov:wasRevisionOf). Immutable: a change is a new version." .
+
+kit:sequence a owl:DatatypeProperty ;
+    rdfs:label "sequence" ;
+    rdfs:comment "One more than the sequence of the version it revises, starting at 1. Two revisions of the same version share a number, so the name identifies a version, not this." ;
+    rdfs:domain kit:Version ; rdfs:range xsd:integer .
+
+kit:contentHash a owl:DatatypeProperty ;
+    rdfs:label "content hash" ;
+    rdfs:comment "SHA-256, in lower-case hex, of the version's manifest." ;
+    rdfs:domain kit:Version ; rdfs:range xsd:string .
+
+kit:manifest a owl:DatatypeProperty ;
+    rdfs:label "manifest" ;
+    rdfs:comment "The version's files as JSON: each one's path, the document that holds it and its SHA-256." ;
+    rdfs:domain kit:Version ; rdfs:range xsd:string .
+
+kit:main a owl:DatatypeProperty ;
+    rdfs:label "main file" ;
+    rdfs:comment "The path of the file to start from: the instructions of a skill or persona profile, or the script of a hook handler." ;
+    rdfs:domain kit:Version ; rdfs:range xsd:string .
+
+kit:change a owl:DatatypeProperty ;
+    rdfs:label "change" ;
+    rdfs:comment "What this version changed, and why." ;
+    rdfs:domain kit:Version ; rdfs:range xsd:string .
+
+kit:requires a owl:ObjectProperty ;
+    rdfs:label "requires" ;
+    rdfs:comment "Another item this version needs to do its work." ;
+    rdfs:domain kit:Version ; rdfs:range kit:Item .
+
+kit:runtime a owl:DatatypeProperty ;
+    rdfs:label "runtime" ;
+    rdfs:comment "A command the version's scripts need on the user's path, other than node, such as python3." ;
+    rdfs:domain kit:Version ; rdfs:range xsd:string .
+
+kit:event a owl:DatatypeProperty ;
+    rdfs:label "event" ;
+    rdfs:comment "For a hook handler, the event it handles: SessionStart, UserPromptSubmit, PreToolUse, PostToolUse or Stop." ;
+    rdfs:domain kit:Version ; rdfs:range xsd:string .
+
+kit:matcher a owl:DatatypeProperty ;
+    rdfs:label "matcher" ;
+    rdfs:comment "For a hook handler on a tool event, a regular expression for the names of the tools it applies to. Without one, it applies to every tool." ;
+    rdfs:domain kit:Version ; rdfs:range xsd:string .
+
+# Releases
+
+kit:Release a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:label "kit release" ;
+    rdfs:comment "Which version of an item agents load by default. It has the item's name, and is a kind of its own so that releasing can be permitted separately from publishing." .
+
+kit:releases a owl:ObjectProperty ;
+    rdfs:label "releases" ;
+    rdfs:comment "The released version." ;
+    rdfs:domain kit:Release ; rdfs:range kit:Version .
+
+kit:previous a owl:ObjectProperty ;
+    rdfs:label "previous" ;
+    rdfs:comment "The version that was released before this one." ;
+    rdfs:domain kit:Release ; rdfs:range kit:Version .
+
+kit:reason a owl:DatatypeProperty ;
+    rdfs:label "reason" ;
+    rdfs:comment "Why this version was released." ;
+    rdfs:domain kit:Release ; rdfs:range xsd:string .

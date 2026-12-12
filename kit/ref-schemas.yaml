@@ -1,0 +1,92 @@
+---
+# A reference whose target must be an instance of kit:Item: a CURIE or an absolute IRI (not type-checked), an embedded
+# blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
+# ResourceReference whose apiVersion (if given) and kind are kit:Item or one of its subclasses.
+# Generated; re-run when vocabularies are added.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: kit-chthonios-org-v1-ItemRef
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/kit-chthonios-org-v1-ItemRef'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'kit.chthonios.org/v1/ResourceSchema/ItemRef'
+    description: A reference to an instance of kit:Item
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
+      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context"
+        anyOf:
+          - properties:
+              apiVersion:
+                const: 'kit.chthonios.org/v1'
+              kind:
+                enum: [Item, Skill, HookHandler, PersonaProfile]
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: kit-chthonios-org-v1-ItemRefs
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/kit-chthonios-org-v1-ItemRefs'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'kit.chthonios.org/v1/ResourceSchema/ItemRefs'
+    description: One or more references to instances of kit:Item
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/kit-chthonios-org-v1-ItemRef"
+      - type: array
+        minItems: 1
+        items:
+          $ref: "https://iac.chthonios.org/json-schemas/kit-chthonios-org-v1-ItemRef"
+---
+# A reference whose target must be an instance of kit:Version: a CURIE or an absolute IRI (not type-checked), an embedded
+# blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
+# ResourceReference whose apiVersion (if given) and kind are kit:Version or one of its subclasses.
+# Generated; re-run when vocabularies are added.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: kit-chthonios-org-v1-VersionRef
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/kit-chthonios-org-v1-VersionRef'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'kit.chthonios.org/v1/ResourceSchema/VersionRef'
+    description: A reference to an instance of kit:Version
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
+      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context"
+        anyOf:
+          - properties:
+              apiVersion:
+                const: 'kit.chthonios.org/v1'
+              kind:
+                enum: [Version]
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: kit-chthonios-org-v1-VersionRefs
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/kit-chthonios-org-v1-VersionRefs'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'kit.chthonios.org/v1/ResourceSchema/VersionRefs'
+    description: One or more references to instances of kit:Version
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/kit-chthonios-org-v1-VersionRef"
+      - type: array
+        minItems: 1
+        items:
+          $ref: "https://iac.chthonios.org/json-schemas/kit-chthonios-org-v1-VersionRef"

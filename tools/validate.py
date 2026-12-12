@@ -44,7 +44,7 @@ def check_file(p):
     print(("PASS" if not bad else "UNEXPECTED") + f": {p}: {len(ds)-len(bad)}/{len(ds)} valid", bad[:3])
 
 for p in [f"{v}/{f}.yaml" for v in VOCABS for f in ["classes", "properties", "instances", "statements"]] + \
-         ["rdfs/examples.yaml", "context/resources/index.yaml", "eval/gates.yaml", "eval/examples/alice.yaml", "eval/examples/alice-human.yaml", "sdlc/examples/example.yaml"]:
+         ["rdfs/examples.yaml", "context/resources/index.yaml", "eval/gates.yaml", "eval/examples/alice.yaml", "eval/examples/alice-human.yaml", "sdlc/examples/example.yaml", "kit/examples/example.yaml"]:
     check_file(p)
 
 ex = docs("rdfs/examples.yaml")
@@ -207,6 +207,13 @@ BIBO, EVAL = "bibo.chthonios.org/v1", "eval.chthonios.org/v1"
 genre = {"namespace": "eval", "apiVersion": EVAL, "kind": "CorpusGenre", "name": "email-thread"}
 check("an eval genre on a bibo Email (bibo:Document is a corpus member)", mk(BIBO, "Email", "e1", "context", {"eval": {"genre": genre}}))
 check("sdlc states on a bibo Webpage", mk(BIBO, "Webpage", "w1", "context", {"sdlc": {"states": {"namespace": "context", "apiVersion": "sdlc.chthonios.org/v1", "kind": "UserStory", "name": "us-1"}}}))
+KIT = "kit.chthonios.org/v1"
+def kref(kind, name): return {"namespace": "context-kit", "apiVersion": KIT, "kind": kind, "name": name}
+check("a kit Release of a Version", mk(KIT, "Release", "r", "context-kit", {"kit": {"releases": kref("Version", "v")}}))
+check("negative: a kit Release of a Skill", mk(KIT, "Release", "r", "context-kit", {"kit": {"releases": kref("Skill", "s")}}), False)
+check("a kit Version that requires a Skill (a subclass of Item)", mk(KIT, "Version", "v", "context-kit", {"kit": {"requires": kref("Skill", "s")}}))
+check("negative: a misspelt kit property", mk(KIT, "Version", "v", "context-kit", {"kit": {"manifst": "{}"}}), False)
+check("negative: an event on a HookHandler", mk(KIT, "HookHandler", "h", "context-kit", {"kit": {"event": "Stop"}}), False)
 
 # The sdlc example pins every trace to versions, and its result has a status.
 exs = docs("sdlc/examples/example.yaml")
