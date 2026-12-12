@@ -77,7 +77,7 @@ done
 
 ## Maintainer load
 
-The installer (`installer/`, `npx @chthonios/context@next install`) is how a server gets the pack. This is the same sequence by hand, for maintainers: it works on a server the installer refuses, and shows what the installer's plan does. It isn't run end to end against an empty server; it's the order `.http/http-client.http` arrived at incrementally, without its repair steps. Run from the repository root, against a server that has seeded its own core (a fresh chthonios does) and allows documents of a few MB.
+The installer (`installer/`, `npx @chthonios/context@next install`) is how a server gets the pack. This is the same sequence by hand, for maintainers: it shows what the installer's plan does. To have the installer manage a server loaded this way, run its `adopt` command (`installer/README.md`, "Adopting a server"). It isn't run end to end against an empty server; it's the order `.http/http-client.http` arrived at incrementally, without its repair steps. Run from the repository root, against a server that has seeded its own core (a fresh chthonios does) and allows documents of a few MB.
 
 ```zsh
 BASE=http://localhost:8080/iac

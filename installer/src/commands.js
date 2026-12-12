@@ -1,6 +1,6 @@
 // The commands. Each takes ctx = { client, bundleDir, bundle, plan, manifest, log, onProgress? } and returns
 // { ok, code, summary }; none of them exits. Codes: 0 ok; 1 a step, removal or check failed; 2 uninstall without
-// --force; 3 already installed or at this version; 4 a server loaded another way; 5 broken (or interrupted, for
+// --force, or adopt needs --eval; 3 already installed or at this version; 4 a server loaded another way; 5 broken (or interrupted, for
 // eval); 6 downgrade; 7 nothing installed.
 import { runStep } from './engine.js';
 import { readState, writeInstalled, deleteInstalled, compareVersions, FILENAME } from './state.js';
@@ -14,7 +14,7 @@ const isInstalledManifest = (i) => i.apiVersion === IAC && i.kind === 'Document'
 const REFUSALS = {
   empty: [7, 'nothing is installed on this server'],
   installed: [3, 'already installed: use upgrade'],
-  foreign: [4, "the context pack was loaded another way on this server (its canary is there, the installed manifest isn't); the installer won't manage this server"],
+  foreign: [4, "the context pack was loaded another way on this server (its canary is there, the installed manifest isn't); run adopt to record what's there, then upgrade"],
   broken: [5, 'the pack is partly removed from this server (the installed manifest is there, the canary is not): run uninstall --force'],
   resumable: [5, 'an install or upgrade was interrupted: run install to resume it'],
 };
@@ -94,7 +94,10 @@ export const upgrade = guarded(async (ctx, opts) => {
   if (state.kind !== 'installed') return refuse(ctx, state);
   const { installed } = state;
   const cmp = compareVersions(installed.version, ctx.bundle.version);
-  if (cmp === 0) return fail(ctx, 3, `already at ${installed.version}`);
+  if (cmp === 0) {
+    const rebuilt = installed.hash !== ctx.bundle.hash ? ', from a different build of it: to apply this one, run adopt, then upgrade' : '';
+    return fail(ctx, 3, `already at ${installed.version}${rebuilt}`);
+  }
   if (cmp > 0) return fail(ctx, 6, `server has a newer pack ${installed.version}; downgrade isn't supported`);
   return run(ctx, opts.eval ?? installed.eval, installed);
 });
@@ -127,11 +130,14 @@ export const uninstall = guarded(async (ctx, opts) => {
   return done({ removed: entries.length });
 });
 
-// What the server lacks: namespaced resources and documents by listing each (namespace, apiVersion, kind),
-// cluster-scoped resources one by one. A listing that fails counts its whole group as missing.
-async function findMissing(client, entries) {
+// Entries against the server: `missing` is what it lacks, `others` what it holds that isn't an entry, among the
+// (namespace, kind)s the entries use. Namespaced resources and documents are found by listing each (namespace,
+// apiVersion, kind), cluster-scoped resources one by one. A listing that fails counts its whole group as missing,
+// unless onListError throws.
+async function compareWithServer(client, entries, onListError = () => {}) {
   const groups = new Map();
   const missing = [];
+  const others = [];
   for (const e of entries) {
     const [apiVersion, kind, name] = e.document !== undefined ? [IAC, 'Document', e.document] : [e.apiVersion, e.kind, e.name];
     if (e.namespace === null) {
@@ -147,17 +153,76 @@ async function findMissing(client, entries) {
     let have = new Set();
     try {
       have = await client.listNames(ns, apiVersion, kind);
-    } catch { /* missing, all of them */ }
+    } catch (e) {
+      onListError(e);
+    }
     missing.push(...group.filter(([, name]) => !have.has(name.toLowerCase())).map(([e]) => e));
+    const known = new Set(group.map(([, name]) => name.toLowerCase()));
+    others.push(...[...have].filter((name) => !known.has(name)).map((name) => ({ apiVersion, kind, namespace: ns, name })));
   }
-  return missing;
+  return { missing, others: others.filter((i) => !isInstalledManifest(i)) };
 }
+
+// An adopted server's version: older than any release, because what's there was matched by name only and may be
+// out of date. `upgrade` to any version then applies the whole pack.
+export const ADOPTED_VERSION = '0.0.0';
+
+// What adopt would record. Entries are this bundle's that the server has, plus those an earlier manifest listed and
+// the server still has, so an upgrade can still remove what the pack dropped. The eval step's entries are always
+// listed, as in a bundle's manifest: they only count when eval is wired. Anything else in the pack's namespaces is
+// not recorded, only counted in `others`: it may be users' (DISCOVER.md, evidence) and an upgrade must not touch it.
+async function surveyForAdopt(ctx, opts) {
+  const { client, bundle, manifest } = ctx;
+  const state = await readState(client, bundle.canary);
+  if (state.kind !== 'foreign' && state.kind !== 'installed') return { refusal: refuse(ctx, state) };
+  const previous = state.installed ?? null;
+  if (previous && compareVersions(previous.version, bundle.version) > 0) {
+    return { refusal: fail(ctx, 6, `server has a newer pack ${previous.version}; adopt it with ${previous.version} or newer`) };
+  }
+  const all = union(previous?.entries ?? [], manifest.entries);
+  const { missing, others } = await compareWithServer(client, all, (e) => {
+    if (e.status !== 400 && e.status !== 404) throw e; // 400 is a kind the server doesn't have; anything else is no answer
+  });
+  const present = minus(all, missing);
+  const routes = present.filter((e) => e.step === 'eval' && e.kind === 'Route');
+  const evalProfile = opts.eval ?? previous?.eval ?? 'none';
+  if (evalProfile === 'none' && routes.length > 0) {
+    return { refusal: fail(ctx, 2, `this server has eval Routes (${routes.map((e) => e.name).join(', ')}): say which wiring they are with --eval standalone or --eval full`) };
+  }
+  const here = new Set(present);
+  const entries = all.filter((e) => e.step === 'eval' || here.has(e));
+  const othersCount = {};
+  for (const { namespace, kind } of others) {
+    othersCount[namespace] ??= {};
+    othersCount[namespace][kind] = (othersCount[namespace][kind] ?? 0) + 1;
+  }
+  const lacking = minus(counted(manifest.entries, evalProfile), present);
+  return {
+    entries, evalProfile,
+    summary: { state: state.kind, eval: evalProfile, found: countBy(counted(present, evalProfile)), missing: countBy(lacking), others: othersCount },
+  };
+}
+
+// Records what is on a server the installer has no (or an out-of-date) record of, so that upgrade, verify and
+// uninstall manage it. Writes the installed manifest and nothing else.
+export const adopt = guarded(async (ctx, opts) => {
+  const { refusal, entries, evalProfile, summary } = await surveyForAdopt(ctx, opts);
+  if (refusal) return refusal;
+  const n = (counts) => Object.values(counts).flatMap((kinds) => Object.values(kinds)).reduce((a, b) => a + b, 0);
+  await writeInstalled(ctx.client, { ...record(ctx, 'installed', evalProfile, entries), version: ADOPTED_VERSION, hash: null });
+  ctx.log(`adopted: ${n(summary.found)} entries recorded (eval ${evalProfile}), ${n(summary.missing)} of this pack's missing`);
+  if (n(summary.others) > 0) {
+    ctx.log(`not recorded, and left alone by upgrade: ${Object.entries(summary.others).map(([ns, kinds]) => `${ns} (${Object.entries(kinds).map(([k, c]) => `${c} ${k}`).join(', ')})`).join('; ')}`);
+  }
+  ctx.log(`run upgrade to apply ${ctx.bundle.version}`);
+  return done(summary);
+});
 
 export const verify = guarded(async (ctx) => {
   const state = await readState(ctx.client, ctx.bundle.canary);
   if (!state.installed) return refuse(ctx, state);
   const entries = counted(state.installed.entries, state.installed.eval);
-  const missing = await findMissing(ctx.client, entries);
+  const { missing } = await compareWithServer(ctx.client, entries);
   if (missing.length > 0) return fail(ctx, 1, `${missing.length} of ${entries.length} entries missing`, { missing });
   ctx.log(`verified: ${entries.length} entries`);
   return done({ version: state.installed.version, eval: state.installed.eval, checked: entries.length });
@@ -178,9 +243,16 @@ export const status = guarded(async (ctx) => {
   return done(summary);
 });
 
-// What install, upgrade or uninstall would do: entries per step to apply and removals per step and kind, or what
-// uninstall deletes. Nothing is changed, and nothing is refused: the caller decides from `state`.
+// What install, upgrade, uninstall or adopt would do: entries per step to apply and removals per step and kind, or what
+// uninstall deletes, or adopt records. Nothing is changed, and only adopt is refused: for the others the caller
+// decides from `state`.
 export const plan = guarded(async (ctx, opts) => {
+  if (opts.command === 'adopt') {
+    const { refusal, summary: survey } = await surveyForAdopt(ctx, opts);
+    if (refusal) return refusal;
+    ctx.log(JSON.stringify({ command: 'adopt', ...survey }));
+    return done({ command: 'adopt', ...survey });
+  }
   const state = await readState(ctx.client, ctx.bundle.canary);
   const previous = state.installed ?? null;
   const summary = { command: opts.command, state: state.kind };
@@ -195,7 +267,7 @@ export const plan = guarded(async (ctx, opts) => {
     // Only an installed server is sure to have the kinds the check for graph views lists.
     summary.removals = countBy(state.kind === 'installed' ? union(removals, await graphViews(ctx)) : removals);
   } else {
-    throw new Error(`plan: unknown command "${opts.command}" (install, upgrade or uninstall)`);
+    throw new Error(`plan: unknown command "${opts.command}" (install, upgrade, uninstall or adopt)`);
   }
   ctx.log(JSON.stringify(summary));
   return done(summary);

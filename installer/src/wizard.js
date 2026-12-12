@@ -37,7 +37,7 @@ export function offerFor(state, cliVersion) {
     case 'foreign':
       return {
         action: 'none', code: 4,
-        message: "The context pack was loaded another way on this server (its canary is there, the installed manifest isn't). The installer won't manage it.",
+        message: "The context pack was loaded another way on this server (its canary is there, the installed manifest isn't). Run `chthonios-context adopt` to record what's there, then upgrade.",
       };
     default:
       return {

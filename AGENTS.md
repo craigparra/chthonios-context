@@ -49,7 +49,7 @@ docker compose up -d
 npx @chthonios/context@next install --server $BASE --eval standalone
 ```
 
-Maintainers loading by hand (and servers loaded that way, which the installer refuses) use README "Maintainer load". A hand-loaded server's check: each namespace's Statement count on the server matches its `statements.yaml`.
+Maintainers loading by hand use README "Maintainer load". The installer refuses a server loaded that way until `adopt` has recorded what's on it; then `upgrade` manages it. `adopt` then `upgrade` also applies the working tree to a development server that already has this version ([`installer/README.md`](installer/README.md), "Adopting a server"). A hand-loaded server's check: each namespace's Statement count on the server matches its `statements.yaml`.
 
 ### The eval deployment
 

@@ -9,9 +9,9 @@ import * as commands from './commands.js';
 import { composeFile } from './compose.js';
 import { runWizard, DEFAULT_SERVER } from './wizard.js';
 
-const COMMANDS = ['install', 'upgrade', 'uninstall', 'verify', 'status', 'plan', 'eval', 'compose'];
+const COMMANDS = ['install', 'upgrade', 'uninstall', 'adopt', 'verify', 'status', 'plan', 'eval', 'compose'];
 const EVAL_PROFILES = ['none', 'standalone', 'full'];
-const PLAN_COMMANDS = ['install', 'upgrade', 'uninstall'];
+const PLAN_COMMANDS = ['install', 'upgrade', 'uninstall', 'adopt'];
 
 export class UsageError extends Error {}
 
@@ -24,16 +24,17 @@ Commands:
   install                install the pack on an empty server (resumes an interrupted install)
   upgrade                upgrade an installed server to this version
   uninstall              show what would be deleted; with --force, delete it
+  adopt                  record a server loaded another way, so upgrade, verify and uninstall can manage it
   verify                 check the server has every installed entry
   status                 show the CLI and server versions and what an upgrade would change
-  plan <command>         show what install, upgrade or uninstall would do
+  plan <command>         show what install, upgrade, uninstall or adopt would do
   eval <none|standalone|full>
                          change the eval wiring of an installed server
   compose                print a docker compose file (chthonios, and with --eval the eval service)
 
 Flags:
   --server <url>         the chthonios service (default ${DEFAULT_SERVER})
-  --eval <profile>       none, standalone or full (install and upgrade); compose takes --eval alone to add the eval service
+  --eval <profile>       none, standalone or full (install, upgrade and adopt); compose takes --eval alone to add the eval service
   --force                allow uninstall
   --yes                  non-interactive: needs a command
   --header 'Name: value' send a header with every request (repeatable)
@@ -158,7 +159,7 @@ export async function main(argv, { env = process.env, out = process.stdout, err 
   human(banner);
   const ctx = makeCtx(o.server);
   // Only commands that write run the upload probe; the others just check it's chthonios.
-  const writes = ['install', 'upgrade', 'uninstall', 'eval'].includes(o.command);
+  const writes = ['install', 'upgrade', 'uninstall', 'adopt', 'eval'].includes(o.command);
   const probe = await ctx.client.probe(writes ? { write: true, size: requiredDocumentSize(ctx) } : {});
   if (!probe.ok) {
     human(probe.reason);

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { rmSync } from 'node:fs';
 import { createClient } from '../src/client.js';
 import { readState } from '../src/state.js';
-import { install, upgrade, uninstall, verify, status, plan, setEval, emptyNamespace } from '../src/commands.js';
+import { install, upgrade, uninstall, adopt, verify, status, plan, setEval, emptyNamespace } from '../src/commands.js';
 import { startFakeServer } from './fake-server.js';
 import { makeBundle, statement, CANARY } from './bundle-fixture.js';
 
@@ -214,6 +214,99 @@ test('verify lists what is missing', async () => {
   const result = await verify(ctx);
   assert.equal(result.code, 1);
   assert.deepEqual(result.summary.missing.map((e) => e.name ?? e.document).sort(), ['index.md', 's2']);
+});
+
+// A hand-loaded server: the pack is there, the installed manifest isn't.
+async function handLoaded(version, evalProfile = 'none', opts) {
+  const s = await server();
+  await install(ctxOf(s.client, bundle(version, opts)), { eval: evalProfile });
+  await s.client.deleteDocument('context', 'installed-manifest.json');
+  assert.equal(await stateOf(s.client), 'foreign');
+  return s;
+}
+const manifestOf = async (client) => JSON.parse(await client.getDocument('context', 'installed-manifest.json'));
+
+test('adopt records a hand-loaded server, and upgrade then manages it', async () => {
+  const { fake, client } = await handLoaded('0.1.0');
+  await client.deleteResource('context.chthonios.org/v1', 'Statement', 'rdfs', 's2');
+  await client.apply([statement('rdfs', 'mine')]);
+  await client.upload('context', 'DISCOVER.md', 'text/markdown', 'corpora');
+  const ctx = ctxOf(client, bundle('0.1.0'));
+
+  const planned = await plan(ctx, { command: 'adopt' });
+  assert.equal(planned.code, 0);
+  assert.equal(await stateOf(client), 'foreign', 'plan writes nothing');
+
+  const before = fake.state.events.length;
+  const result = await adopt(ctx, {});
+  assert.equal(result.code, 0, JSON.stringify(result.summary));
+  assert.deepEqual(result.summary, { state: 'foreign', eval: 'none', found: planned.summary.found, missing: { statements: { Statement: 1 } }, others: { rdfs: { Statement: 1 }, context: { Document: 1 } } });
+  assert.deepEqual(fake.state.events.slice(before).map((e) => e.name), ['installed-manifest.json'], 'only the manifest is written');
+  const { entries } = await manifestOf(client);
+  for (const name of ['s2', 'mine', 'DISCOVER.md']) assert.ok(!entries.some((e) => (e.name ?? e.document) === name), name);
+  assert.equal((await verify(ctx)).code, 0);
+
+  const up = await upgrade(ctx, {}); // the same version: an adopted server takes any
+  assert.equal(up.code, 0, JSON.stringify(up.summary));
+  assert.equal((await manifestOf(client)).version, '0.1.0');
+  assert.ok(has(fake, 'Statement', 'rdfs', 's2'), 'the missing one is applied');
+  assert.ok(has(fake, 'Statement', 'rdfs', 'mine'), "users' resources stay");
+  assert.equal(await client.getDocument('context', 'DISCOVER.md'), 'corpora');
+  assert.equal((await uninstall(ctx, { force: true })).code, 0);
+  assert.equal(await stateOf(client), 'empty');
+});
+
+test('adopt on an installed server lets the same version be applied again, and keeps what upgrade must remove', async () => {
+  const { fake, client } = await server();
+  await install(ctxOf(client, bundle('0.1.0')), { eval: 'none' });
+  const rebuilt = bundle('0.1.0', { statements: ['s1', 's2', 's4'] });
+  rebuilt.bundle.hash = 'rebuilt';
+  const ctx = ctxOf(client, rebuilt);
+  const refused = await upgrade(ctx, {});
+  assert.equal(refused.code, 3);
+  assert.match(refused.summary.message, /different build.*adopt/);
+  assert.equal((await adopt(ctx, {})).code, 0);
+  assert.equal((await upgrade(ctx, {})).code, 0);
+  assert.ok(has(fake, 'Statement', 'rdfs', 's4'));
+  assert.ok(!has(fake, 'Statement', 'rdfs', 's3'), 'dropped since the recorded install');
+});
+
+test('adopt asks which wiring existing eval Routes are', async () => {
+  const { fake, client } = await handLoaded('0.1.0', 'standalone');
+  const ctx = ctxOf(client, bundle('0.1.0'));
+  const refused = await adopt(ctx, {});
+  assert.equal(refused.code, 2);
+  assert.match(refused.summary.message, /--eval standalone or --eval full/);
+  assert.equal(await stateOf(client), 'foreign');
+  assert.equal((await adopt(ctx, { eval: 'standalone' })).code, 0);
+  assert.equal((await manifestOf(client)).eval, 'standalone');
+  assert.equal((await verify(ctx)).code, 0);
+  assert.equal((await setEval(ctx, { eval: 'none' })).code, 0);
+  assert.ok(!has(fake, 'Route', 'eval', 'evidence-topic'));
+});
+
+test('eval can be wired, then unwired, on a server adopted without it', async () => {
+  const { fake, client } = await handLoaded('0.1.0');
+  const ctx = ctxOf(client, bundle('0.1.0'));
+  await adopt(ctx, {});
+  assert.equal((await setEval(ctx, { eval: 'standalone' })).code, 0);
+  assert.equal((await setEval(ctx, { eval: 'none' })).code, 0);
+  assert.ok(!has(fake, 'Route', 'eval', 'evidence-topic'));
+});
+
+test('adopt refuses an empty, a newer and an interrupted server, and a listing that fails', async () => {
+  const empty = await server();
+  assert.equal((await adopt(ctxOf(empty.client, bundle('0.1.0')), {})).code, 7);
+
+  const { client } = await server();
+  await install(ctxOf(client, bundle('0.2.0')), { eval: 'none' });
+  assert.equal((await adopt(ctxOf(client, bundle('0.1.0')), {})).code, 6);
+  const before = await client.getDocument('context', 'installed-manifest.json');
+  const failing = { ...client, listNames: async () => { throw Object.assign(new Error('GET answered 503'), { status: 503 }); } };
+  assert.equal((await adopt(ctxOf(failing, bundle('0.2.0')), {})).code, 1);
+  assert.equal(await client.getDocument('context', 'installed-manifest.json'), before, 'nothing recorded');
+  await client.upload('context', 'installed-manifest.json', 'application/json', JSON.stringify({ ...JSON.parse(before), state: 'installing' }));
+  assert.equal((await adopt(ctxOf(client, bundle('0.2.0')), {})).code, 5);
 });
 
 // Packs up to 0.1.4 put a generated graph view in each namespace: index.html, its bibo Document and Statements.
