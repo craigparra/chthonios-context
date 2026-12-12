@@ -80,3 +80,11 @@ test('a graph view left in the working tree is not planned', () => {
   assert.match(text, /alpha\/index\.md/);
   assert.doesNotMatch(text, /view\.yaml|index\.html/);
 });
+
+test('the pack defines the kit but ships none of its content', () => {
+  const documents = step('documents').documents.map((d) => d.file);
+  assert.ok(documents.includes('kit/index.md'));
+  assert.ok(documents.includes('kit/index.ttl'));
+  const files = plan.steps.flatMap((s) => [...(s.files ?? []), ...(s.documents ?? []).map((d) => d.file)]);
+  assert.ok(!files.some((f) => f.includes('context-kit') || f.startsWith('kit/examples/')));
+});

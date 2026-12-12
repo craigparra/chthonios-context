@@ -70,6 +70,7 @@ The vocabularies are listed in dependency order: each one builds on those above 
 | [`togaf`](../togaf/index.md) | TOGAF architecture terminology | Architecture building blocks, views, stakeholder concerns and the roadmap from baseline to target. | `togaf.chthonios.org/v1` | [1](../../kinds/CustomResourceDefinition?w=name%20like%20togaf-chthonios-org-v1%25&offset=0&limit=25) | [76](../../namespaces/togaf/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) | [ttl](../togaf/index.ttl) |
 | [`babok`](../babok/index.md) | BABOK business analysis terminology | The six business analysis core concepts, requirement categories, acceptance criteria and traceability. | `babok.chthonios.org/v1` | [1](../../kinds/CustomResourceDefinition?w=name%20like%20babok-chthonios-org-v1%25&offset=0&limit=25) | [78](../../namespaces/babok/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) | [ttl](../babok/index.ttl) |
 | [`pmbok`](../pmbok/index.md) | PMBOK project management terminology | Charters, deliverables, work packages, milestones, baselines, risks, issues and change requests. | `pmbok.chthonios.org/v1` | [1](../../kinds/CustomResourceDefinition?w=name%20like%20pmbok-chthonios-org-v1%25&offset=0&limit=25) | [64](../../namespaces/pmbok/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) | [ttl](../pmbok/index.ttl) |
+| [`kit`](../kit/index.md) | Agent kit | Skills, hook handlers and persona profiles that agents load from the server, with their versions and releases | `kit.chthonios.org/v1` | [6](../../kinds/CustomResourceDefinition?w=name%20like%20kit-chthonios-org-v1%25&offset=0&limit=25) | [95](../../namespaces/kit/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) | [ttl](../kit/index.ttl) |
 | [`schema`](../schema/index.md) | schema.org | Not ingested. The namespace exists so `schema:` CURIEs resolve to a prefix | none | 0 | 0 | none |
 
 ## What's left out, and why
@@ -92,6 +93,7 @@ Corpus namespaces form a tree, from a topic down to narrower subtopics:
 | `context-<topic>` | A topic, such as `context-payments` | None |
 | `context-<topic>-<subtopic>` | A narrower subject, or one with different maintainers, such as `context-payments-cards`. Deeper levels add a further `-<subtopic>` | The namespace one level up |
 | `context-bench-<corpus>-<run id>` | A benchmark run. These names are reserved. Benchmark runs aren't indexed, so `DISCOVER.md` doesn't list them | `context-bench` |
+| `context-kit` | The kit agents load: skills, hook handlers and persona profiles. This name is reserved. It isn't a corpus, so `DISCOVER.md` doesn't list it | None |
 
 Names are lower case and at most 63 characters in all. A corpus can also be in a namespace that doesn't follow this pattern, so rely on `DISCOVER.md` rather than on the name.
 
