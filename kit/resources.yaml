@@ -105,7 +105,7 @@ spec:
     type: owl:DatatypeProperty
   rdfs:
     label: "sequence"
-    comment: "One more than the sequence of the version it revises, starting at 1. Two revisions of the same version share a number, so the name identifies a version, not this."
+    comment: "One more than the highest sequence among the versions it revises, starting at 1. Two revisions of the same version share a number, so the name identifies a version, not this."
     domain: kit:Version
     range: xsd:integer
 ---
@@ -119,7 +119,7 @@ spec:
     type: owl:DatatypeProperty
   rdfs:
     label: "content hash"
-    comment: "SHA-256, in lower-case hex, of what defines the version: compact JSON, with sorted keys, of its description, event, files (path and SHA-256), main file, matcher, required items and runtime. Document names are left out, because they contain the version's name, which ends in the first 12 characters of this hash."
+    comment: "SHA-256, in lower-case hex, of what defines the version: compact JSON, with sorted keys, of its description, event, files (path and SHA-256), main file, matcher, required items and runtime. The page index.md gives the exact form. Document names are left out, because they contain the version's name, which ends in the first 12 characters of this hash."
     domain: kit:Version
     range: xsd:string
 ---

@@ -11,7 +11,7 @@ Part of the [chthonios context reference](../context/index.md). The vocabulary i
 
 The kit is what agents load from the server to do their work: skills with their scripts, hook handlers and persona profiles. `kit` defines how they are described, versioned and released. The pack defines the kit and ships none of its content. The content is published to the server, into the reserved namespace `context-kit`.
 
-The tools that publish, release and load the kit don't exist yet. This page describes the model and the rules they will follow.
+The tools `publish_skill`, `release_skill`, `find_skills` and `load_skill`, in the `chthonios-context` MCP server of the package `@chthonios/context-agents`, publish, release, find and load the kit. This page describes the model and the rules they follow.
 
 A loaded skill is instructions that agents follow, and its scripts run with the user's access. [Permissions](#permissions) says who can write it.
 
@@ -28,15 +28,17 @@ A loaded skill is instructions that agents follow, and its scripts run with the 
 
 An item is only an identity. Its content is in its versions, and agents find an item by the description of its released version. The item's own description is only a first summary.
 
-An item's name is unique in `context-kit` across skills, hook handlers and persona profiles, ignoring case, because versions and releases are named after the item alone. Publishing will refuse a name that an item of another kind has.
+An item's name is unique in `context-kit` across skills, hook handlers and persona profiles, ignoring case, because versions and releases are named after the item alone. Publishing refuses a name that an item of another kind has.
+
+An item's name is lower-case letters and digits in words joined by single hyphens (`^[a-z0-9]+(-[a-z0-9]+)*$`), at most 60 characters. Document names are compared ignoring case too, so two paths that differ only in case give the same document name and publishing refuses them.
 
 `kit.event` and `kit.matcher` are for the versions of a hook handler: the event it handles (`SessionStart`, `UserPromptSubmit`, `PreToolUse`, `PostToolUse` or `Stop`) and, on a tool event, a regular expression for the names of the tools it applies to. Without a matcher, it applies to every tool. They are on the version, so changing them takes a release. `kit.runtime` names the commands the version's scripts need on the user's path, other than `node`, such as `python3`.
 
 # Versions and releases
 
-A version never changes. A change is a new version. `dcterms.isVersionOf` links a version to its item, and `prov.wasRevisionOf` to the version it changed. `kit.sequence` is one more than the sequence of the version it revises, and starts at 1. A version that merges others is one more than the highest of them. Branches are allowed: two revisions of the same version get the same number, so the name identifies a version, not the sequence.
+A version never changes. A change is a new version. `dcterms.isVersionOf` links a version to its item, and `prov.wasRevisionOf` to the version it changed. `kit.sequence` is one more than the sequence of the version it revises, and starts at 1. A version that merges others is one more than the highest sequence among the versions it revises. Branches are allowed: two revisions of the same version get the same number, so the name identifies a version, not the sequence.
 
-Agents load the version that the item's `Release` points to. `Release` is a kind of its own, with the item's name, so that releasing can be permitted separately from publishing. It records the version released (`kit.releases`), the one released before it (`kit.previous`) and why (`kit.reason`). An item is retired by setting `owl.deprecated` to true on its `Release`. Finding and loading will skip it.
+Agents load the version that the item's `Release` points to. `Release` is a kind of its own, with the item's name, so that releasing can be permitted separately from publishing. It records the version released (`kit.releases`), the one released before it (`kit.previous`) and why (`kit.reason`). An item is retired by setting `owl.deprecated` to true on its `Release`. Finding and loading skip it.
 
 ## The content hash
 
@@ -52,7 +54,7 @@ Agents load the version that the item's `Release` points to. `Release` is a kind
 | `requires` | A list of `<Kind>/<name>` for each required item, sorted by code point. It is always a list, even for one item |
 | `runtime` | A list of the runtime commands, sorted by code point. It is always a list, even for one command |
 
-`description`, `event`, `main` and `matcher` each hold exactly one value, and publishing will refuse more. Write the object as compact JSON: UTF-8, with non-ASCII text written as it is (no `\u` escapes), no spaces, and keys sorted by code point at every level. Hash those bytes.
+`description`, `event`, `main` and `matcher` each hold exactly one value, and publishing refuses more. `requires` and `runtime` have no duplicates, and an empty list is left out like an absent key. Text is hashed as it is, without trimming. A file's `path` is relative, uses `/`, and has no `.` or `..` segment. Write the object as compact JSON: UTF-8, with non-ASCII text written as it is (no `\u` escapes), no spaces, and keys sorted by code point at every level. Hash those bytes.
 
 Some things are left out on purpose:
 
@@ -63,9 +65,9 @@ A version is named `<item>-<first 12 characters of its content hash>`. Publishin
 
 # Where the kit lives
 
-Everything is in one reserved namespace, `context-kit`. It has no parent link, so a write grant on `context` doesn't reach it. It isn't a corpus: `DISCOVER.md` doesn't list it, and `index_corpus` will refuse it.
+Everything is in one reserved namespace, `context-kit`. It has no parent link, so a write grant on `context` doesn't reach it. It isn't a corpus: `DISCOVER.md` doesn't list it, and `index_corpus` refuses it.
 
-A version's files are documents in that namespace. A document's name is the version's name, then the file's path with `/` written as `--`. The version's `kit.manifest` is JSON that lists each file: its path, the document that holds it and its SHA-256. The manifest is the authority on paths, so a reader doesn't have to turn a document name back into a path. Publishing will refuse two paths that give the same document name, such as `a/b.md` and `a--b.md`. For the version `reconcile-acb7b910852d` of the skill `reconcile`:
+A version's files are documents in that namespace. A document's name is the version's name, then the file's path with `/` written as `--`. The version's `kit.manifest` is JSON that lists each file: its path, the document that holds it and its SHA-256. The manifest is the authority on paths, so a reader doesn't have to turn a document name back into a path. Publishing refuses two paths that give the same document name, such as `a/b.md` and `a--b.md`. For the version `reconcile-acb7b910852d` of the skill `reconcile`:
 
 ```json
 {"files": [
@@ -74,7 +76,7 @@ A version's files are documents in that namespace. A document's name is the vers
 ]}
 ```
 
-Publishing will go in this order: upload the documents, read them back, then write the `Version`. A failed publish can leave stray documents, but never a version that points at missing files. A retry will reuse a stray document whose SHA-256 matches.
+Publishing goes in this order: upload the documents, read them back, then write the `Version`. A failed publish can leave stray documents, but never a version that points at missing files. A retry reuses a stray document whose SHA-256 matches.
 
 The manifest holds no file mode, so a loaded script is run through its interpreter, not as an executable.
 
@@ -89,7 +91,7 @@ chthonios leaves a kind open until a role binding covers it. Without a binding, 
 | Anyone who improves the kit | `create` on `Document`, `Version` and the item kinds. No `update` or `delete` |
 | Whoever releases | Also `create` and `update` on `Release` |
 
-Because a version never changes, publishing needs no `update` or `delete`. Only a release is updated, and that is the second grant.
+Because a version never changes, publishing needs no `update` or `delete`. Only a release is updated, and that is the second grant. The server matches kind names exactly, so a role must name `Release`, not `releases`, with its verbs in lower case: a mistake leaves the kind open without a warning.
 
 # Where it fits
 
