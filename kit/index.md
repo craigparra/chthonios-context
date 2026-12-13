@@ -30,7 +30,7 @@ An item is only an identity. Its content is in its versions, and agents find an 
 
 An item's name is unique in `context-kit` across skills, hook handlers and persona profiles, ignoring case, because versions and releases are named after the item alone. Publishing refuses a name that an item of another kind has.
 
-An item's name is lower-case letters and digits in words joined by single hyphens (`^[a-z0-9]+(-[a-z0-9]+)*$`), at most 60 characters. Document names are compared ignoring case too, so two paths that differ only in case give the same document name and publishing refuses them.
+An item's name is lower-case letters and digits in words joined by single hyphens (`^[a-z0-9]+(-[a-z0-9]+)*$`), at most 60 characters. The tools drop a leading `chth-ctx-` from a name, so `chth-ctx-ingest` is the item `ingest`, and a stored item never has that prefix: readers refuse it. Document names are compared ignoring case too, so two paths that differ only in case give the same document name and publishing refuses them.
 
 `kit.event` and `kit.matcher` are for the versions of a hook handler: the event it handles (`SessionStart`, `UserPromptSubmit`, `PreToolUse`, `PostToolUse` or `Stop`) and, on a tool event, a regular expression for the names of the tools it applies to. Without a matcher, it applies to every tool. They are on the version, so changing them takes a release. `kit.runtime` names the commands the version's scripts need on the user's path, other than `node`, such as `python3`.
 
@@ -38,7 +38,7 @@ An item's name is lower-case letters and digits in words joined by single hyphen
 
 A version never changes. A change is a new version. `dcterms.isVersionOf` links a version to its item, and `prov.wasRevisionOf` to the version it changed. `kit.sequence` is one more than the sequence of the version it revises, and starts at 1. A version that merges others is one more than the highest sequence among the versions it revises. Branches are allowed: two revisions of the same version get the same number, so the name identifies a version, not the sequence.
 
-Agents load the version that the item's `Release` points to. `Release` is a kind of its own, with the item's name, so that releasing can be permitted separately from publishing. It records the version released (`kit.releases`), the one released before it (`kit.previous`) and why (`kit.reason`). An item is retired by setting `owl.deprecated` to true on its `Release`. Finding and loading skip it.
+Agents load the version that the item's `Release` points to. `Release` is a kind of its own, with the item's name, so that releasing can be permitted separately from publishing. It records the version released (`kit.releases`), the one released before it (`kit.previous`) and why (`kit.reason`). An item is retired by setting `owl.deprecated` to true on its `Release`. Finding and loading by the item's name skip it. A retired version still loads when its own name is given.
 
 ## The content hash
 
@@ -51,10 +51,21 @@ Agents load the version that the item's `Release` points to. `Release` is a kind
 | `files` | A list with one object for each file, with the keys `path` and `sha256` (the SHA-256 of the file's bytes), sorted by path, by code point (so `SKILL.md` comes before `scripts/diff.js`) |
 | `main` | The path of the main file |
 | `matcher` | The matcher, for a hook handler |
-| `requires` | A list of `<Kind>/<name>` for each required item, sorted by code point. It is always a list, even for one item |
+| `requires` | A list of `<Kind>/<name>` for each required item, where the kind is `Skill`, `HookHandler` or `PersonaProfile` and the name is an item name, sorted by code point. It is always a list, even for one item |
 | `runtime` | A list of the runtime commands, sorted by code point. It is always a list, even for one command |
 
-`description`, `event`, `main` and `matcher` each hold exactly one value, and publishing refuses more. `requires` and `runtime` have no duplicates, and an empty list is left out like an absent key. Text is hashed as it is, without trimming. A file's `path` is relative, uses `/`, and has no `.` or `..` segment. Write the object as compact JSON: UTF-8, with non-ASCII text written as it is (no `\u` escapes), no spaces, and keys sorted by code point at every level. Hash those bytes.
+`description`, `event`, `main` and `matcher` each hold exactly one value, and publishing refuses more. `requires` and `runtime` have no duplicates, and an empty list is left out like an absent key. Text is hashed as it is, without trimming. A file's `path` is relative, uses `/`, and has no `.` or `..` segment. Write the object as compact JSON: UTF-8, with no spaces, and keys sorted by code point at every level. Hash those bytes.
+
+Strings use the standard short JSON escapes (`\"`, `\\`, `\n`, `\r`, `\t`, `\b`, `\f`). Other control characters below U+0020 are written as `\u00xx` in lower-case hex. `/` isn't escaped, and everything else, U+007F and above included, is written as it is. `JSON.stringify` in Node gives this form, and so does Python's `json.dumps(..., ensure_ascii=False, separators=(',', ':'), sort_keys=True)`.
+
+Readers also check the following, and refuse a version that breaks one:
+
+- A path has no empty segment, no backslash and no NUL, and no file lies inside another file's path (compared ignoring case).
+- Text is well-formed Unicode.
+- The description and the change note aren't empty.
+- `main` is one of the files.
+- A hook handler has one of the five events. Only `PreToolUse` and `PostToolUse` take a `matcher`, which must be a valid regular expression. Other kinds have neither.
+- `runtime` entries use only `A-Z a-z 0-9 . _ + -`.
 
 Some things are left out on purpose:
 
