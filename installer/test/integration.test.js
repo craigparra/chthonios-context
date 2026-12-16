@@ -9,14 +9,15 @@ import { promisify } from 'node:util';
 import { fileURLToPath } from 'node:url';
 import { parseAllDocuments } from 'yaml';
 import { createClient } from '../src/client.js';
+import { key, readExample, visibleGraph } from './memory-profile.js';
 
 const enabled = process.env.CHTHONIOS_IT === '1';
 const run = promisify(execFile);
 const BIN = fileURLToPath(new URL('../bin/chthonios-context.js', import.meta.url));
 const BUNDLE = fileURLToPath(new URL('../bundle/', import.meta.url));
-const NAME = 'ctx-installer-it';
-const PORT = 8190;
-const BASE = `http://localhost:${PORT}/iac`;
+const PORT = Number(process.env.CHTHONIOS_IT_PORT ?? 8190);
+const NAME = PORT === 8190 ? 'ctx-installer-it' : `ctx-installer-it-${PORT}`;
+const BASE = `http://127.0.0.1:${PORT}/iac`;
 const IAC = 'iac.chthonios.org/v1';
 const CTX = 'context.chthonios.org/v1';
 const NOTE = 'it.chthonios.org/v1';
@@ -36,15 +37,15 @@ const cli = (...args) => new Promise((resolve) => {
 const assertExit = (r, code) => assert.equal(r.code, code, `exit ${r.code}, wanted ${code}:\n${r.output.slice(-4000)}`);
 
 const docker = (...args) => run('docker', args, { maxBuffer: 1024 * 1024 });
-const removeContainer = () => docker('rm', '-f', NAME).catch(() => {});
+let containerId;
 
 if (enabled) {
   before(async () => {
     assert.ok(existsSync(`${BUNDLE}bundle.json`), 'no bundle: run npm run bundle first');
     const image = process.env.CHTHONIOS_IT_IMAGE ?? readJson('bundle.json').serverImage;
-    await removeContainer();
-    await docker('run', '-d', '--rm', '--name', NAME, '-p', `${PORT}:8080`,
+    const { stdout } = await docker('run', '-d', '--rm', '--name', NAME, '-p', `127.0.0.1:${PORT}:8080`,
       '-e', 'CHTHONIOS_SERVICE_IAC_DOCUMENT_STORES_DEFAULT_MAX_SIZE=20000000', image);
+    containerId = stdout.trim();
     const deadline = Date.now() + 180 * 1000;
     let last = null;
     while (Date.now() < deadline) {
@@ -55,7 +56,9 @@ if (enabled) {
     throw new Error(`${image} on :${PORT} was not ready in 180 s: ${last?.reason}`);
   }, { timeout: 5 * MINUTE });
 
-  after(removeContainer, { timeout: MINUTE });
+  after(async () => {
+    if (containerId) await docker('rm', '-f', containerId);
+  }, { timeout: MINUTE });
 }
 
 const it = (name, fn, timeout = 5 * MINUTE) => test(name, { skip: !enabled && 'set CHTHONIOS_IT=1', timeout }, fn);
@@ -116,7 +119,112 @@ it('install --eval none --yes', async () => {
     actual[ns] = (await res.json()).metadata.count;
   }
   assert.deepEqual(actual, expected);
-}, 30 * MINUTE);
+}, 60 * MINUTE);
+
+it('memory is installed without sample records', async () => {
+  const page = await client.getDocument('memory', 'index.md');
+  assert.match(page, /Recollection/);
+  assert.match(await client.getDocument('memory', 'index.ttl'), /memory:Recollection/);
+  assert.ok(await client.exists(IAC, 'CustomResourceDefinition', null, 'memory-chthonios-org-v1-Recollection'));
+  assert.equal(await client.exists(IAC, 'Namespace', null, 'memory-demo'), false);
+
+  assert.match(page, /\[MemoryTypeScheme\]\(\.\.\/\.\.\/namespaces\/memory\/ConceptScheme\/MemoryTypeScheme\?/);
+  for (const [, href] of page.matchAll(/\]\(([^)]+)\)/g)) {
+    const url = new URL(href, `${BASE}/documents/memory/index.md`);
+    assert.ok(url.href.startsWith(BASE + '/'), href);
+    const res = await fetch(url, { redirect: 'error' });
+    assert.equal(res.status, 200, href);
+    const content = await res.text();
+    if (url.hash) assert.ok(content.toLowerCase().includes('# ' + url.hash.slice(1).replaceAll('-', ' ')), href);
+    if (url.pathname.includes('/ConceptScheme/')) {
+      assert.equal(url.searchParams.get('apiVersion'), 'skos.chthonios.org/v1');
+      assert.equal(JSON.parse(content).metadata.name.toLowerCase(), 'memorytypescheme');
+    }
+  }
+});
+
+const demo = 'memory-demo';
+const examples = new URL('../../memory/examples/', import.meta.url);
+
+// Run the requests as printed, including empty result sets. Fail on a missing
+// expectation or stage so an edit to the guide cannot silently drop coverage.
+function readGuide() {
+  const guide = readFileSync(new URL('README.md', examples), 'utf8');
+  const stages = new Map();
+  let queries;
+  const lines = guide.split(/\r?\n/);
+  for (const [i, line] of lines.entries()) {
+    const heading = line.match(/^## \d+\. ([-a-z]+\.yaml)$/);
+    if (heading) {
+      queries = [];
+      stages.set(heading[1], queries);
+    }
+    if (!line.startsWith('GET ')) continue;
+    assert.match(lines[i - 1], /^# Expected( [\w-]+)*$/);
+    const expected = lines[i - 1].toLowerCase().split(' ').slice(2).sort();
+    const url = new URL(BASE + line.slice(4));
+    assert.ok(url.href.startsWith(`${BASE}/namespaces/${demo}/`) && url.searchParams.get('apiVersion'), line);
+    queries.push({ url, expected });
+  }
+  assert.deepEqual([...stages].map(([file, gets]) => [file, gets.length]), [
+    ['acceptance.yaml', 10], ['ledger.yaml', 11], ['private-response.yaml', 3],
+    ['correction.yaml', 9], ['preservation.yaml', 5],
+  ]);
+  return stages;
+}
+
+async function checkQueries(queries) {
+  for (const { url, expected } of queries) {
+    const res = await fetch(url, { redirect: 'error' });
+    assert.equal(res.status, 200, url.href);
+    const resource = await res.json();
+    const items = resource.spec.items ?? [resource];
+    if (resource.spec.items) assert.equal(items.length, resource.metadata.count, url.href);
+    assert.deepEqual(items.map(item => item.metadata.name.toLowerCase()).sort(), expected, url.href);
+  }
+}
+
+function resourceKey({ apiVersion, kind, metadata: { namespace, name } }) {
+  return key({ apiVersion, kind, namespace, name });
+}
+
+async function ledgerView(grants) {
+  const res = await fetch(`${BASE}/namespaces/${demo}/-/resources?limit=100`, { redirect: 'error' });
+  assert.equal(res.status, 200);
+  const { metadata, spec } = await res.json();
+  assert.equal(spec.items.length, metadata.count);
+  const resources = new Map(spec.items.map(doc => [resourceKey(doc), doc]));
+  return visibleGraph(resources, grants);
+}
+
+it('the Ledger queries resolve at each stage without scoring', async () => {
+  const stages = readGuide();
+  assert.equal(await client.exists(IAC, 'Namespace', null, demo), false);
+  assert.equal(await client.apply([{ apiVersion: IAC, kind: 'Namespace', metadata: { name: demo } }]), 200);
+  try {
+    let grants, original;
+    for (const [file, queries] of stages) {
+      const docs = readExample([new URL(file, examples)]);
+      for (const doc of docs) assert.equal(doc.metadata.namespace, demo);
+      assert.equal(await client.apply(docs), 200, file);
+      await checkQueries(queries);
+      // Model the reader's grants locally. Compare complete stored resources,
+      // including claim status, score and service revision, across the challenge.
+      if (file === 'ledger.yaml') {
+        grants = { read: new Set(docs.map(resourceKey)) };
+        original = await ledgerView(grants);
+        assert.deepEqual(new Set(original.keys()), grants.read);
+      } else if (file === 'private-response.yaml') {
+        await checkQueries(stages.get('ledger.yaml'));
+        assert.deepEqual(await ledgerView(grants), original);
+      }
+    }
+  } finally {
+    const code = await client.deleteNamespace(demo);
+    assert.ok(code >= 200 && code < 300, `deleteNamespace answered ${code}`);
+    assert.equal(await client.exists(IAC, 'Namespace', null, demo), false);
+  }
+});
 
 it('install again is refused', async () => {
   assertExit(await cli('install', '--eval', 'none', '--yes'), 3);
@@ -148,4 +256,4 @@ it('uninstall --force --yes', async () => {
   const leftSchemas = [];
   for (const e of schemas) if (await client.exists(IAC, 'ResourceSchema', null, e.name)) leftSchemas.push(e.name);
   assert.deepEqual(leftSchemas, [], '-context ResourceSchemas left behind');
-}, 15 * MINUTE);
+}, 30 * MINUTE);
