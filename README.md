@@ -55,6 +55,10 @@ In zsh, keep file lists in arrays. A string variable isn't split into separate a
 
 ## Applying
 
+**Before upgrading to the memory vocabulary**, inspect the newly reserved `memory` namespace. Move local resources and documents to a namespace you control and update references. The installer can overwrite matching resources and documents. It also removes legacy graph views by name (`index.html`, the BIBO Document `index-html` and context Statements named `index-html-*`), even if they were never in the manifest. Once the pack owns `memory`, `uninstall --force` empties and deletes the entire namespace.
+
+Check existing instances of generated kinds across all namespaces for custom `spec.memory` fields. The formerly open group now accepts only properties declared for the kind. Move conflicting fields to a different prefix before upgrading so later writes still validate.
+
 For each vocabulary, `.http/http-client.http` applies, in order:
 
 1. The namespace (`default/Namespace/index.yaml`).

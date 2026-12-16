@@ -162,20 +162,28 @@ export function interpretations(graph, recollectionRef) {
 // require individual grants. Pack terms are public in this fixture.
 export function visibleGraph(resources, grants) {
   const view = new Map();
+  const recalls = new Map();
   for (const [id, doc] of resources) {
     const graph = doc.spec.context ?? doc.spec.memory?.inGraph;
-    if (grants.read.has(graph ? key(graph) : id)) view.set(id, doc);
+    if (!grants.read.has(graph ? key(graph) : id)) continue;
+    view.set(id, doc);
+    if (doc.kind === 'Statement' && key(doc.spec.predicate) === memory + 'recalls') {
+      recalls.set(key(doc.spec.subject), id);
+    }
   }
   function readable(value) {
     if (!value || typeof value !== 'object') return true;
     if (value.namespace === 'memory-demo') return view.has(key(value));
     return Object.values(value).every(readable);
   }
-  // Removing a link can itself hide another link, e.g. its status.
+  // A Recollection discloses its source pin even without the recalls link.
+  // Removing either can hide other links and their statuses in turn.
   let size;
   do {
     size = view.size;
-    for (const [id, doc] of view) if (!readable(doc.spec)) view.delete(id);
+    for (const [id, doc] of view) {
+      if ((doc.kind === 'Recollection' && !view.has(recalls.get(id))) || !readable(doc.spec)) view.delete(id);
+    }
   } while (size !== view.size);
   return view;
 }
@@ -274,6 +282,10 @@ export function validateMemory(docs, facts) {
     } else if (doc.kind === 'Statement') {
       assert.equal(doc.apiVersion, 'context.chthonios.org/v1');
       statements.set(id, doc);
+    } else if (doc.kind === 'Evidence') {
+      const basis = resolve(terms, doc.spec.eval?.basedOn, 'Basis');
+      assert(basis.apiVersion === 'eval.chthonios.org/v1' && basis.kind === 'Basis' &&
+        basis.metadata.namespace === 'eval', 'expected eval Basis');
     }
   }
 
@@ -326,6 +338,7 @@ export function verifyPreservation(pin, retainedRef, bytes, proof) {
   assert([proof.sourceContext, proof.sourceIdentity, proof.sourceRevision].every(text) &&
     sameSource(pin, proof), 'wrong preserved source');
   assert.equal(key(retainedRef), key(proof.retained), 'wrong retained reference');
+  assert.notEqual(key(retainedRef), key(pin.original), 'retained copy must have a distinct reference');
   key(proof.capturedBy);
   assert.equal(proof.mode, pin.mode ?? 'full', 'wrong capture mode');
   if (proof.mode === 'extract') {

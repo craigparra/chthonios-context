@@ -77,8 +77,9 @@ const facts = {
     [key(entry('secretariat-entry')), { owner: secretariat, author: secretariat, pin: acceptance }],
     [key(entry('supervisor-entry')), { owner: supervisor, author: supervisor, pin: acceptance }],
   ]),
-  terms: readExample(['memory/instances', 'memory/properties', 'context/status', 'eval/properties', 'dcterms/properties']
-    .map(file => new URL(`../../${file}.yaml`, import.meta.url))),
+  terms: readExample([
+    'memory/instances', 'memory/properties', 'context/status', 'eval/properties', 'eval/instances', 'dcterms/properties',
+  ].map(file => new URL(`../../${file}.yaml`, import.meta.url))),
 };
 
 test('one acceptance has three perspectives', () => {
@@ -193,6 +194,12 @@ const reviewer = {
   write: new Set([key(supervisorGraph)]),
 };
 
+function assertResponseVisibility(view, visible) {
+  for (const { apiVersion, kind, metadata: { namespace, name } } of response()) {
+    assert.equal(view.has(key({ apiVersion, kind, namespace, name })), visible, name);
+  }
+}
+
 test('a private challenge leaves the complete Ledger graph unchanged', () => {
   const before = validateMemory([...base, ...ledger()], facts);
   const additions = response();
@@ -204,18 +211,31 @@ test('a private challenge leaves the complete Ledger graph unchanged', () => {
   assert.deepEqual(ledgerOnly, validateMemory(ledger(), facts).resources);
   const review = visibleGraph(after.resources, reviewer);
   assert(review.has(key(prediction)));
+  assertResponseVisibility(review, true);
   assert.match(review.get(key(reviewerEntry)).spec.dcterms.description, /alias/);
   assert.deepEqual(review.get(key(statement('reviewer-challenges-prediction'))).spec.object, prediction);
   assert.deepEqual(after.entries.get(key(reviewerEntry)).responses, [analystEntry]);
   assert.deepEqual(after.entries.get(key(reviewerEntry)).challenges, [prediction]);
 });
 
-test('a reader missing the target graph sees neither the cross-graph link nor its status', () => {
+test('a reader missing the target graph sees neither the recalled identity nor the private reason', () => {
   const graph = validateMemory([...base, ...ledger(), ...response()], facts);
   const view = visibleGraph(graph.resources, { read: new Set([supervisor, supervisorGraph].map(key)) });
-  assert(view.has(key(reviewerEntry)));
-  assert(!view.has(key(prediction)));
-  for (const doc of response().filter(d => d.kind === 'Statement')) assert(!view.has(key(statement(doc.metadata.name))));
+  const serialized = JSON.stringify([...view]);
+  const { memory, dcterms } = graph.resources.get(key(reviewerEntry)).spec;
+  assert(!serialized.includes(prediction.name));
+  assert(!serialized.includes(memory.sourceIdentity));
+  assert(!serialized.includes(dcterms.description));
+  assertResponseVisibility(view, false);
+});
+
+test('a missing recalls link hides its entry, dependent links and statuses even with a readable target', () => {
+  const graph = validateMemory([...base, ...ledger(), ...response()], facts);
+  graph.resources.delete(key(statement('reviewer-recalls-prediction')));
+  const view = visibleGraph(graph.resources, reviewer);
+  assert(view.has(key(prediction)));
+  assert(view.has(key(analystEntry)));
+  assertResponseVisibility(view, false);
 });
 
 test('only the versioned formation record identifies what reached the analyst', () => {
@@ -250,6 +270,11 @@ for (const [problem, mutate, reason] of [
   ['eval targeting a link', r => { r['mapping-supports-finding'].spec.object = statement('analyst-finding'); }, /claim/],
   ['unresolved evidence source', r => { r['mapping-evidence'].spec.dcterms.source.namespace = 'other'; }, /source/],
   ['wrong evidence source', r => { r['compatibility-evidence'].spec.dcterms.source = mapping.original; }, /quote/],
+  ['unknown evidence basis', r => { r['mapping-evidence'].spec.eval.basedOn.name = 'unknown'; }, /Basis/],
+  ['unqualified evidence basis', r => { delete r['compatibility-evidence'].spec.eval.basedOn.apiVersion; }, /reference/],
+  ['non-Basis term as evidence basis', r => {
+    r['mapping-evidence'].spec.eval.basedOn = r['mapping-supports-finding'].spec.predicate;
+  }, /Basis/],
   ['missing input', r => { delete r['mapping-review'].spec.prov.used; }, /input/],
   ['changed mapping revision', r => { r['ledger-mapping'].spec.owl.versionInfo = '8'; }, /revision/],
   ['unversioned record', r => { delete r['formation-v1'].spec.owl; }, /version/],
@@ -343,6 +368,15 @@ test('a matching digest cannot establish source or retained identity', () => {
   assert.throws(() => verifyPreservation(mapping, retained, bytes, { ...full, start: 0 }), /boundaries/);
   bytes[0] ^= 1;
   assert.throws(() => verifyPreservation(mapping, retained, bytes, full), /digest/);
+});
+
+test('the original cannot serve as its own retained copy even with matching proof and bytes', () => {
+  const { full } = captures();
+  const bytes = readMapping(retained);
+  for (const name of ['ledger-mapping', 'Ledger-Mapping']) {
+    const copy = { ...mapping.original, name };
+    assert.throws(() => verifyPreservation(mapping, copy, bytes, { ...full, retained: copy }), /distinct/);
+  }
 });
 
 test('an extract verifies only at the attested byte boundaries', () => {

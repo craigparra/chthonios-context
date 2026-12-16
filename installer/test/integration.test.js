@@ -126,7 +126,7 @@ it('memory is installed without sample records', async () => {
   assert.match(page, /Recollection/);
   assert.match(await client.getDocument('memory', 'index.ttl'), /memory:Recollection/);
   assert.ok(await client.exists(IAC, 'CustomResourceDefinition', null, 'memory-chthonios-org-v1-Recollection'));
-  assert.equal(await client.exists(IAC, 'Namespace', null, 'memory-demo'), false);
+  await assertDemoAbsent();
 
   assert.match(page, /\[MemoryTypeScheme\]\(\.\.\/\.\.\/namespaces\/memory\/ConceptScheme\/MemoryTypeScheme\?/);
   for (const [, href] of page.matchAll(/\]\(([^)]+)\)/g)) {
@@ -145,6 +145,13 @@ it('memory is installed without sample records', async () => {
 
 const demo = 'memory-demo';
 const examples = new URL('../../memory/examples/', import.meta.url);
+
+async function assertDemoAbsent() {
+  const url = `${BASE}/namespaces/default/Namespace/${demo}?apiVersion=${encodeURIComponent(IAC)}`;
+  const res = await fetch(url, { redirect: 'error' });
+  await res.arrayBuffer();
+  assert.equal(res.status, 404, `GET ${url} answered ${res.status}`);
+}
 
 // Run the requests as printed, including empty result sets. Fail on a missing
 // expectation or stage so an edit to the guide cannot silently drop coverage.
@@ -199,7 +206,7 @@ async function ledgerView(grants) {
 
 it('the Ledger queries resolve at each stage without scoring', async () => {
   const stages = readGuide();
-  assert.equal(await client.exists(IAC, 'Namespace', null, demo), false);
+  await assertDemoAbsent();
   assert.equal(await client.apply([{ apiVersion: IAC, kind: 'Namespace', metadata: { name: demo } }]), 200);
   try {
     let grants, original;
@@ -222,7 +229,7 @@ it('the Ledger queries resolve at each stage without scoring', async () => {
   } finally {
     const code = await client.deleteNamespace(demo);
     assert.ok(code >= 200 && code < 300, `deleteNamespace answered ${code}`);
-    assert.equal(await client.exists(IAC, 'Namespace', null, demo), false);
+    await assertDemoAbsent();
   }
 });
 
