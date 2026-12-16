@@ -1,6 +1,7 @@
 // Offline contract for the synthetic examples. Service records and pack terms
 // are supplied separately from the graph whose assertions we are checking.
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { parseAllDocuments } from 'yaml';
 
@@ -201,6 +202,16 @@ function checkMemoryLink(graph, { subject, predicate, object, context }) {
       assert(!entry.pin.original, 'expected one recalls link');
       entry.pin.original = object;
       break;
+    case memory + 'preservedas': {
+      const copy = resolve(graph.resources, object, 'retained entity');
+      assert(!entry.retained && copy.apiVersion === 'prov.chthonios.org/v1' && copy.kind === 'Entity',
+        'expected one retained PROV Entity');
+      assert.equal(copy.spec.owl?.versionInfo, entry.pin.sourceRevision, 'wrong retained revision');
+      const agent = resolve(graph.resources, copy.spec.prov?.wasAttributedTo, 'capture agent');
+      assert(agent.apiVersion === 'prov.chthonios.org/v1' && agent.kind === 'SoftwareAgent', 'wrong capture agent');
+      entry.retained = object;
+      break;
+    }
     case memory + 'respondsto':
       resolve(graph.entries, object, 'Recollection');
       assert(key(subject) !== key(object), 'expected a distinct Recollection');
@@ -292,6 +303,10 @@ export function validateMemory(docs, facts) {
   for (const [id, entry] of entries) {
     assert(entry.pin.original, 'expected one recalls link');
     assert(sameSource(entry.pin, facts.entries.get(id).pin), `wrong source pin for ${entry.name}`);
+    if (entry.retained) {
+      const copy = resolve(resources, entry.retained);
+      assert.equal(key(copy.spec.prov.wasDerivedFrom), key(entry.pin.original), 'wrong retained source');
+    }
     for (const ref of entry.interpretations) interpreted.add(key(ref));
     for (const target of entry.challenges) {
       assert(key(target) === key(entry.pin.original) &&
@@ -302,4 +317,47 @@ export function validateMemory(docs, facts) {
   assert.deepEqual(interpreted, claims, 'expected attribution for every claim');
   assert.deepEqual(statuses, links, 'expected exactly one candidate status per relationship or claim');
   return graph;
+}
+
+// The request defaults to a full copy. Extract offsets are a separate expectation
+// from the trusted capture and never form part of either resource reference.
+export function verifyPreservation(pin, retainedRef, bytes, proof) {
+  if (!proof || bytes == null) return 'gap';
+  assert([proof.sourceContext, proof.sourceIdentity, proof.sourceRevision].every(text) &&
+    sameSource(pin, proof), 'wrong preserved source');
+  assert.equal(key(retainedRef), key(proof.retained), 'wrong retained reference');
+  key(proof.capturedBy);
+  assert.equal(proof.mode, pin.mode ?? 'full', 'wrong capture mode');
+  if (proof.mode === 'extract') {
+    const { start, end } = proof;
+    assert(Number.isSafeInteger(start) && Number.isSafeInteger(end) && start >= 0 && end > start &&
+      start === pin.start && end === pin.end && bytes.length === end - start, 'wrong extract boundaries');
+  } else {
+    assert.equal(proof.mode, 'full', 'unknown capture mode');
+    assert([proof, pin].every(p => !('start' in p || 'end' in p)), 'unexpected full copy boundaries');
+  }
+  assert.equal(createHash('sha256').update(bytes).digest('hex'), proof.sha256, 'wrong retained digest');
+  return 'verified';
+}
+
+// Start with validated formation-time links. The current source may have
+// disappeared, so check grants on its original address without resolving it.
+export function readPreservation(graph, grants, proof, readBytes) {
+  const recollections = [];
+  const sources = new Set();
+  const allowed = ref => grants.read.has(key(ref));
+  for (const { name, graph: ownerGraph, pin, retained } of graph.entries.values()) {
+    if (!allowed(ownerGraph) || !allowed(pin.original)) continue;
+    let verified = 'gap';
+    const copy = retained && allowed(retained) && graph.resources.get(key(retained));
+    if (copy && proof && allowed(copy.spec.prov.wasAttributedTo)) {
+      assert.equal(key(proof.capturedBy), key(copy.spec.prov.wasAttributedTo), 'wrong capture attribution');
+      verified = verifyPreservation(pin, retained, readBytes(retained), proof);
+    }
+    if (verified === 'verified') {
+      sources.add(JSON.stringify([pin.sourceContext, key(pin.original), pin.sourceIdentity, pin.sourceRevision]));
+    }
+    recollections.push({ name, verified });
+  }
+  return { recollections, distinctSourceCount: sources.size };
 }

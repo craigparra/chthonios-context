@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
   readExample, validateMemory, perspectives, key, interpretations, visibleGraph, formationInputs,
+  readPreservation, verifyPreservation,
 } from './memory-profile.js';
 
 const fixture = name => new URL(`../../memory/examples/${name}.yaml`, import.meta.url);
@@ -54,6 +55,7 @@ const facts = {
     [key(analystEntry), {
       owner: analyst, author: analyst, pin: mapping, activity: reviewActivity, record: formation,
     }],
+    [key(entry('follow-up-entry')), { owner: analyst, author: analyst, pin: mapping }],
     [key(reviewerEntry), {
       owner: supervisor, author: supervisor,
       pin: {
@@ -266,4 +268,98 @@ test('the same predicate name in another vocabulary is not a memory link', () =>
   const alias = structuredClone(facts.terms.find(t => t.metadata.name === 'recalls'));
   alias.metadata.namespace = link.spec.predicate.namespace = 'other';
   assert.throws(() => validateMemory(docs, { ...facts, terms: [...facts.terms, alias] }), /predicate/);
+});
+
+const retained = local('Entity', 'mapping-v7');
+const archiveService = local('SoftwareAgent', 'archive-service');
+const archiveReader = { read: new Set([...ledgerReader.read, key(retained), key(archiveService)]) };
+const preservation = () => readExample([fixture('preservation')]);
+const captures = () => JSON.parse(readFileSync(new URL('../../memory/examples/preservation.json', import.meta.url)));
+function readMapping(ref) {
+  assert.equal(key(ref), key(retained));
+  return readFileSync(new URL('../../memory/examples/mapping-v7.txt', import.meta.url));
+}
+
+test('revision seven survives pruning', () => {
+  const original = validateMemory([...ledger(), ...preservation()], facts);
+  const graph = structuredClone(original);
+  const address = key(mapping.original);
+  assert.deepEqual(readMapping(retained), Buffer.from(original.resources.get(address).spec.dcterms.description));
+  graph.resources.get(address).spec.owl.versionInfo = '8';
+  assert.deepEqual(perspectives(graph, mapping), ['analyst-entry', 'follow-up-entry']);
+  assert.deepEqual(perspectives(graph, { ...mapping, sourceRevision: '8' }), []);
+  assert.equal(readPreservation(graph, archiveReader, captures().full, readMapping).distinctSourceCount, 1);
+  assert(graph.resources.delete(address));
+
+  const { recollections, distinctSourceCount } = readPreservation(graph, archiveReader, captures().full, readMapping);
+  assert.equal(recollections.length, 2);
+  assert.equal(distinctSourceCount, 1);
+  for (const { verified } of recollections) assert.equal(verified, 'verified');
+});
+
+test('missing history or proof cannot verify even with a current mapping', () => {
+  const graph = structuredClone(validateMemory([...ledger(), ...preservation()], facts));
+  graph.resources.get(key(mapping.original)).spec.owl.versionInfo = '8';
+  assert.equal(verifyPreservation(mapping, retained, readMapping(retained), undefined), 'gap');
+  for (const [proof, read] of [[undefined, readMapping], [captures().full, () => undefined]]) {
+    const result = readPreservation(graph, archiveReader, proof, read);
+    assert.equal(result.distinctSourceCount, 0);
+    assert.deepEqual(result.recollections.map(r => r.verified), ['gap', 'gap']);
+  }
+});
+
+test('access to the graph, original and archive is checked before reading bytes', () => {
+  const graph = validateMemory([...ledger(), ...preservation()], facts);
+  for (const denied of [ledgerGraph, mapping.original, retained, archiveService]) {
+    const grants = structuredClone(archiveReader);
+    grants.read.delete(key(denied));
+    const result = readPreservation(graph, grants, captures().full, () => assert.fail('unauthorised read'));
+    assert.equal(result.distinctSourceCount, 0);
+    if (denied === retained) assert.deepEqual(result.recollections.map(r => r.verified), ['gap', 'gap']);
+  }
+});
+
+test('the retained entity must match the pinned source and the independent capture attribution', () => {
+  const docs = [...ledger(), ...preservation()];
+  const copy = docs.find(r => r.metadata.name === retained.name);
+  const graph = validateMemory(docs, facts);
+  const wrongAgent = { ...captures().full, capturedBy: policyService };
+  assert.throws(() => readPreservation(graph, archiveReader, wrongAgent, readMapping), /attribution/);
+  copy.spec.prov.wasDerivedFrom = formation;
+  assert.throws(() => validateMemory(docs, facts), /retained source/);
+  copy.spec.owl.versionInfo = '8';
+  assert.throws(() => validateMemory(docs, facts), /retained revision/);
+});
+
+test('a matching digest cannot establish source or retained identity', () => {
+  const { full } = captures();
+  const bytes = readMapping(retained);
+  for (const change of [
+    { sourceContext: 'urn:example:other' }, { original: { ...mapping.original, namespace: 'other' } },
+    { sourceIdentity: 'urn:example:mapping:99' }, { sourceRevision: '8' },
+  ]) assert.throws(() => verifyPreservation({ ...mapping, ...change }, retained, bytes, full), /source/);
+  assert.throws(() => verifyPreservation(mapping, mapping.original, bytes, full), /retained/);
+  assert.equal(verifyPreservation(mapping, { ...retained, name: 'Mapping-V7' }, bytes, full), 'verified');
+  assert.throws(() => verifyPreservation(mapping, retained, bytes, { ...full, start: 0 }), /boundaries/);
+  bytes[0] ^= 1;
+  assert.throws(() => verifyPreservation(mapping, retained, bytes, full), /digest/);
+});
+
+test('an extract verifies only at the attested byte boundaries', () => {
+  const { extract } = captures();
+  const pin = { ...mapping, mode: 'extract', start: 27, end: 45 };
+  const ref = local('Entity', 'mapping-field-v7');
+  const bytes = readMapping(retained).subarray(pin.start, pin.end);
+  assert.deepEqual(bytes, Buffer.from('Ledger.externalRef'));
+  assert.equal(verifyPreservation(pin, ref, bytes, extract), 'verified');
+  assert.throws(() => verifyPreservation(mapping, ref, bytes, extract), /mode/);
+  for (const change of [{ start: 28, end: 46 }, { end: 44 }, { end: undefined }]) {
+    assert.throws(() => verifyPreservation({ ...pin, ...change }, ref, bytes, extract), /boundaries/);
+  }
+  for (const change of [{ start: -1, end: 17 }, { start: 27.5, end: 45.5 }]) {
+    assert.throws(() => verifyPreservation({ ...pin, ...change }, ref, bytes, { ...extract, ...change }), /boundaries/);
+  }
+  assert.throws(() => verifyPreservation(pin, ref, bytes.subarray(1), extract), /boundaries/);
+  bytes[0] ^= 1;
+  assert.throws(() => verifyPreservation(pin, ref, bytes, extract), /digest/);
 });

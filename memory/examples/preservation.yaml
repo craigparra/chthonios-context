@@ -1,0 +1,111 @@
+# Load after ledger.yaml. Both entries cite the original and share one full capture.
+---
+apiVersion: prov.chthonios.org/v1
+kind: SoftwareAgent
+metadata: { namespace: memory-demo, name: archive-service }
+spec:
+  dcterms: { title: Ledger archive service }
+---
+apiVersion: prov.chthonios.org/v1
+kind: Entity
+metadata: { namespace: memory-demo, name: mapping-v7 }
+spec:
+  dcterms: { title: Full Ledger mapping at revision 7 }
+  owl: { versionInfo: "7" }
+  prov:
+    wasAttributedTo: { namespace: memory-demo, apiVersion: prov.chthonios.org/v1, kind: SoftwareAgent, name: archive-service }
+    wasDerivedFrom: { namespace: memory-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: ledger-mapping }
+---
+apiVersion: memory.chthonios.org/v1
+kind: Recollection
+metadata: { namespace: memory-demo, name: follow-up-entry }
+spec:
+  memory:
+    inGraph: { namespace: memory-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: g-ledger }
+    memoryType: { namespace: memory, apiVersion: skos.chthonios.org/v1, kind: Concept, name: working }
+    sourceContext: urn:example:orders
+    sourceIdentity: urn:example:mapping:42
+    sourceRevision: "7"
+  prov:
+    wasAttributedTo: { namespace: memory-demo, apiVersion: prov.chthonios.org/v1, kind: Person, name: analyst }
+    generatedAtTime: "2026-12-14T10:00:00Z"
+  dcterms:
+    description: Mapping retained for the analyst’s follow-up review.
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: memory-demo
+  name: follow-up-recalls-mapping
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/memory-demo/Entity/g-ledger
+spec:
+  context: { namespace: memory-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: g-ledger }
+  subject: { namespace: memory-demo, apiVersion: memory.chthonios.org/v1, kind: Recollection, name: follow-up-entry }
+  predicate: { namespace: memory, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: recalls }
+  object: { namespace: memory-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: ledger-mapping }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: memory-demo
+  name: follow-up-recalls-mapping-status
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/memory-demo/Entity/g-ledger
+spec:
+  context: { namespace: memory-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: g-ledger }
+  subject: { namespace: memory-demo, apiVersion: context.chthonios.org/v1, kind: Statement, name: follow-up-recalls-mapping }
+  predicate: { namespace: context, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: status }
+  object: { namespace: context, apiVersion: skos.chthonios.org/v1, kind: Concept, name: candidate }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: memory-demo
+  name: analyst-preserved-as
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/memory-demo/Entity/g-ledger
+spec:
+  context: { namespace: memory-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: g-ledger }
+  subject: { namespace: memory-demo, apiVersion: memory.chthonios.org/v1, kind: Recollection, name: analyst-entry }
+  predicate: { namespace: memory, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: preservedAs }
+  object: { namespace: memory-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: mapping-v7 }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: memory-demo
+  name: analyst-preserved-as-status
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/memory-demo/Entity/g-ledger
+spec:
+  context: { namespace: memory-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: g-ledger }
+  subject: { namespace: memory-demo, apiVersion: context.chthonios.org/v1, kind: Statement, name: analyst-preserved-as }
+  predicate: { namespace: context, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: status }
+  object: { namespace: context, apiVersion: skos.chthonios.org/v1, kind: Concept, name: candidate }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: memory-demo
+  name: follow-up-preserved-as
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/memory-demo/Entity/g-ledger
+spec:
+  context: { namespace: memory-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: g-ledger }
+  subject: { namespace: memory-demo, apiVersion: memory.chthonios.org/v1, kind: Recollection, name: follow-up-entry }
+  predicate: { namespace: memory, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: preservedAs }
+  object: { namespace: memory-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: mapping-v7 }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: memory-demo
+  name: follow-up-preserved-as-status
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/memory-demo/Entity/g-ledger
+spec:
+  context: { namespace: memory-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: g-ledger }
+  subject: { namespace: memory-demo, apiVersion: context.chthonios.org/v1, kind: Statement, name: follow-up-preserved-as }
+  predicate: { namespace: context, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: status }
+  object: { namespace: context, apiVersion: skos.chthonios.org/v1, kind: Concept, name: candidate }
