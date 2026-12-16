@@ -140,6 +140,19 @@ export function instant(value, label) {
   return time;
 }
 
+// Orders supplies some background records without an entry time. A dated
+// entry always takes precedence. Ordinary links and statuses accompany their
+// parent records, while an inclusion Statement is a separate publication.
+export function available(profile, id, cutoff) {
+  const doc = profile.records.get(id);
+  if (!doc) return false;
+  const fact = profile.facts.records[id];
+  if (fact) return instant(fact.recordedAt, 'record time') <= cutoff;
+  return profile.facts.staticInputs?.[id] === true ||
+    (doc.apiVersion === context && doc.kind === 'Statement' &&
+      doc.spec.predicate.name.toLowerCase() !== 'includesitem');
+}
+
 function comparePin(profile, ref, expected, label) {
   const address = key(ref);
   assert(expected, `missing pin for ${label}`);

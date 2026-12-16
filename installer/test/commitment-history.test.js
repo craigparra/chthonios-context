@@ -335,3 +335,20 @@ test('effect revisions can themselves be revised and a visible cycle fails', () 
   assert.equal(readHistory(input, noon, correctedAt, 'placement').state, 'open');
   assert.throws(() => readHistory(input, noon, restoredAt, 'placement'), /cyclic effect revision/);
 });
+
+test('transfer requires recorded actors and subjects before both coverage changes and discharge', () => {
+  const march = '2027-03-31T00:00:00Z';
+  const june = '2027-06-30T00:00:00Z';
+  for (const name of ['programme-office', 'overseer', 'placement-source', 'orders-source']) {
+    const input = fixture();
+    input.facts.records[byId(input, name)] = { graph: recorded(input, 'orders-transfer').graph, recordedAt: june };
+    const p = validateCommitments(input.docs, input.facts);
+    const read = (name, cutoff) => historyAt(p, logicalKey(input.docs, name), march, cutoff);
+    const prior = read('plan', march);
+    assert(!prior.holders.performance.includes('programme-office'), name);
+    if (name !== 'orders-source') assert.deepEqual(prior.holders.performance, ['secretariat'], name);
+    assert.notEqual(read('placement', march).state, 'discharged', name);
+    assert.deepEqual(read('plan', june).holders.performance, ['programme-office'], name);
+    assert.equal(read('placement', june).state, 'discharged', name);
+  }
+});

@@ -112,7 +112,7 @@ export function inclusionAt(profile, duty, undertaking, recordedBy, source) {
       at(shortage.recordedAt) <= cutoff;
   }
   verified.set(result, { records, facts, snapshot: structuredClone(result), evidence, provenance,
-    available: Math.max(at(provenance.recordedAt), time, at(matches[0].recordedAt),
+    available: Math.max(at(provenance.recordedAt), time, Math.min(...matches.map(entry => at(entry.recordedAt))),
       ...evidence.map(id => at(facts.records[id].recordedAt))) });
   return result;
 }
@@ -123,11 +123,9 @@ export function withInclusion(profile, inclusion) {
   assert.deepEqual(proof.snapshot, inclusion, 'altered inclusion');
   const inclusions = new Map(profile.inclusions);
   const pair = byPair(inclusion.duty, inclusion.undertaking);
-  const prior = inclusions.get(pair);
-  const earliest = !prior || proof.available < prior.available ? proof : prior;
-  const sources = new Map(prior?.sources);
-  sources.set(proof.provenance.source, proof.provenance);
-  inclusions.set(pair, { ...earliest, sources });
+  const sources = new Map(inclusions.get(pair));
+  sources.set(proof.provenance.source, proof);
+  inclusions.set(pair, sources);
   return { ...profile, inclusions };
 }
 
@@ -202,8 +200,12 @@ export function custodyHistory(profile, duty, valid, cutoff, empty) {
   let rejectedAt = Infinity;
   let placedAt = Infinity;
   for (const row of candidates) {
-    const proof = profile.inclusions?.get(byPair(original, row.undertaking));
-    if (!proof || proof.available > cutoff) {
+    const sources = profile.inclusions?.get(byPair(original, row.undertaking));
+    const proof = [...(sources?.values() ?? [])]
+      .filter(p => p.available <= cutoff &&
+        (!profile.permittedEvidence || profile.permittedEvidence(p.provenance.source)))
+      .sort((a, b) => a.available - b.available || a.provenance.source.localeCompare(b.provenance.source))[0];
+    if (!proof) {
       uncertain = true;
       continue;
     }

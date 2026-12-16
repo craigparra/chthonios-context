@@ -246,3 +246,18 @@ test('qualification on a Statement uses case-insensitive reference addresses', (
   assert.equal(result.pins.item.ref.name, 'Folio-A');
   assert.equal(result.coverageKey, check(load()).coverageKey);
 });
+
+test('a later reservation publication cannot move the first available proof', () => {
+  const june = '2027-06-30T00:00:00Z';
+  const read = prepend => {
+    const profile = load([], data => {
+      const duplicate = { ...data.reservations[0], recordedAt: friday };
+      if (prepend) data.reservations.unshift(duplicate);
+      else data.reservations.push(duplicate);
+    });
+    return historyAt(withInclusion(profile, check(profile, a, june)), duty, monday, monday);
+  };
+  const originalFirst = read(false);
+  assert.deepEqual(originalFirst.holders.performance, ['archive']);
+  assert.deepEqual(read(true), originalFirst);
+});

@@ -306,3 +306,69 @@ test('historical access cannot bypass an expired current read grant', () => {
   assert.deepEqual(placement(input, march, march, access),
     { history: { state: 'unestablished' }, findings: [], conflict: false, handler: null });
 });
+
+test('integrity review uses either accessible inclusion and never discloses the hidden source', () => {
+  const { docs, facts } = fixture();
+  const p = validateCommitments(docs, facts);
+  const { duty: retained, undertaking } = facts.memberships[0];
+  const proof = source => inclusionAt(p, retained, undertaking, june, source);
+  const batch = proof({ kind: 'manifest', manifest: readFileSync(file('manifest.json')) });
+  const direct = proof({ kind: 'statements' });
+  const permissions = grants(docs, 'retained-a');
+  const review = profile => reviewAt(profile, retained, june, june, permissions);
+  const directView = review(withInclusion(p, direct));
+  const combined = withInclusion(withInclusion(p, direct), batch);
+  assert.deepEqual(review(combined), directView);
+  assert.deepEqual(review(withInclusion(p, batch)), review(p));
+  permissions.read.keys.add(facts.manifest.sha256);
+  permissions.read.keys.delete(id(docs, 'first-inclusion'));
+  const view = review(withInclusion(p, batch));
+  assert.equal(view.history.state, 'open');
+  assert.deepEqual(view.findings, directView.findings);
+  assert.equal(view.handler, id(docs, 'archive'));
+  assert(view.history.evidence.includes(facts.manifest.sha256));
+  assert(!view.history.evidence.includes(id(docs, 'first-inclusion')));
+  assert.deepEqual(review(combined), view);
+  permissions.read.keys.delete(facts.manifest.sha256);
+  assert.deepEqual(review(combined), review(p));
+});
+
+for (const missing of ['audit-mandate', 'performed', 'notice']) {
+  test('missing ' + missing + ' cannot establish annual discharge', () => {
+    const { docs, facts } = fixture();
+    facts.annual.condition = 'decision';
+    facts.annual.graceDays = 7;
+    delete facts.records[id(docs, missing)];
+    const result = annualAt(validateCommitments(docs, facts), march, march);
+    assert.equal(result.state, 'open');
+    if (missing !== 'audit-mandate') assert.equal(result.status, 'insufficient');
+  });
+}
+
+test('annual disposition requires a visible decision actor', () => {
+  const { docs, facts } = fixture();
+  facts.annual.condition = 'decision';
+  facts.records[id(docs, 'overseer')] = { graph: facts.records[id(docs, 'annual')].graph, recordedAt: june };
+  const p = validateCommitments(docs, facts);
+  assert.equal(annualAt(p, march, march).state, 'open');
+  assert.equal(annualAt(p, march, june).state, 'discharged');
+});
+
+test('the January omission cannot prove nonperformance through the March grace period', () => {
+  const { docs, facts } = fixture();
+  facts.annual.graceDays = 7;
+  const expiry = '2027-03-08T00:00:00Z';
+  const proof = facts.records[id(docs, 'performed')];
+  const read = cutoff => annualAt(validateCommitments(docs, facts), expiry, cutoff);
+  for (const when of ['2027-03-05T00:00:00Z', expiry]) {
+    proof.occurredAt = named(docs, 'performed').spec.prov.endedAtTime = when;
+    assert.deepEqual(read(expiry), { state: 'open', status: 'insufficient', effects: [] });
+    assert.deepEqual(read(march), { state: 'discharged', status: 'timely', effects: ['discharge'] });
+  }
+  proof.occurredAt = named(docs, 'performed').spec.prov.endedAtTime = proof.recordedAt;
+  assert.equal(read(march).status, 'breach');
+  proof.firstPerformanceOf = duty(docs, 'placement');
+  assert.equal(read(march).status, 'insufficient');
+  delete proof.firstPerformanceOf;
+  assert.equal(read(march).status, 'insufficient');
+});

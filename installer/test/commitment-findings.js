@@ -2,7 +2,7 @@
 // inputs. No policy execution, authorisation service or formation worker here.
 import assert from 'node:assert/strict';
 import { key } from './memory-profile.js';
-import { checkedAddress, instant, outgoing } from './commitment-profile.js';
+import { available, checkedAddress, instant, outgoing } from './commitment-profile.js';
 import { historyAt, placementRuling } from './commitment-history.js';
 
 const address = ({ apiVersion, kind, metadata: { namespace, name } }) =>
@@ -11,8 +11,6 @@ const time = value => instant(value, 'review time');
 const one = (p, id, role) => outgoing(p, id, role)[0];
 const type = (p, id, field) => p.records.get(id).spec.commitment[field].name.toLowerCase();
 const inScope = (grant, duty) => Array.isArray(grant?.scopes) && grant.scopes.includes(duty);
-const available = (p, id, cutoff) => p.records.has(id) &&
-  (!p.facts.records[id] || time(p.facts.records[id].recordedAt) <= cutoff);
 
 // Check graph, record, relationship and dependency visibility before replay.
 // Hidden decisions and dependent effects must not contribute even exceptions.
@@ -44,7 +42,9 @@ function access(p, duty, cutoff, grants) {
       if (!direct(statuses.get(id))) return false;
       refs.push(spec.subject, spec.object);
     }
-    for (const links of p.links.get(id)?.values() ?? []) {
+    for (const [role, links] of p.links.get(id) ?? []) {
+      // A publication is an optional source of membership, not a prerequisite of the undertaking.
+      if (role === 'includesItem') continue;
       for (const link of links) {
         const statement = address(link);
         if (!direct(statement) || !direct(statuses.get(statement))) return false;
@@ -55,7 +55,12 @@ function access(p, duty, cutoff, grants) {
     memo.set(id, result);
     return result;
   }
-  return { direct, permitted };
+  // Only a verified inclusion can supply a digest. Its access grant is independent
+  // of the resources that the manifest cites.
+  const permittedEvidence = id => id === p.facts.manifest?.sha256
+    ? allowed && read.keys.has(id) && time(p.facts.manifest.recordedAt) <= cutoff
+    : permitted(id);
+  return { direct, permitted, permittedEvidence };
 }
 
 function handler(p, duty, history, grants, permitted) {
@@ -79,14 +84,13 @@ function describe(p, id) {
 }
 
 export function reviewAt(profile, duty, validAt, recordedBy, grants) {
-  const { permitted, direct } = access(profile, duty, time(recordedBy), grants);
+  const { permitted, direct, permittedEvidence } = access(profile, duty, time(recordedBy), grants);
   const record = profile.duties.get(duty);
   const target = record && address(record);
   const hidden = { history: { state: 'unestablished' }, findings: [], conflict: false, handler: null };
   if (!target || !permitted(target)) return hidden;
-  const history = historyAt({ ...profile, permitted }, duty, validAt, recordedBy);
-  // The independent custody reader expects an authorised inclusion profile.
-  if (![...history.evidence, ...history.effects].every(permitted)) return hidden;
+  const history = historyAt({ ...profile, permitted, permittedEvidence }, duty, validAt, recordedBy);
+  if (!history.evidence.every(permittedEvidence) || !history.effects.every(permitted)) return hidden;
   const findings = [];
   let gap = false;
   for (const [id, doc] of profile.records) {
@@ -112,7 +116,12 @@ export function annualAt(p, validAt, recordedBy) {
   const at = time(validAt);
   const cutoff = time(recordedBy);
   const terms = p.facts.annual;
-  const known = pin => pin && available(p, checkedAddress(p, pin), cutoff);
+  const visible = id => available(p, id, cutoff);
+  const known = pin => {
+    if (!pin) return false;
+    const id = checkedAddress(p, pin);
+    return visible(id) && (p.records.get(id).kind !== 'Activity' || visible(key(p.facts.records[id].actor)));
+  };
   const event = pin => time(p.facts.records[key(pin.ref)].occurredAt);
   const duty = checkedAddress(p, terms.duty);
   const rule = checkedAddress(p, terms.rule);
@@ -121,11 +130,12 @@ export function annualAt(p, validAt, recordedBy) {
   const assessment = (pin, evidence, outcome) => {
     if (!known(pin) || !known(evidence)) return false;
     const finding = describe(p, key(pin.ref));
-    return available(p, finding.activity, cutoff) && finding.outcome === outcome &&
+    return visible(finding.activity) && visible(finding.assessor) && finding.outcome === outcome &&
       finding.criterion === rule && one(p, finding.id, 'assesses') === duty &&
       finding.evidence.includes(key(evidence.ref));
   };
   if (![terms.duty, terms.rule, terms.policy].every(known) ||
+    !visible(one(p, duty, 'triggeredBy')) || !outgoing(p, duty, 'concerns').every(visible) ||
     one(p, rule, 'governedBy') !== key(terms.policy.ref) ||
     !assessment(terms.finding, terms.omission, 'unsatisfied') ||
     time(p.facts.records[key(terms.finding.ref)].evaluatedAt) !== due) return result;
@@ -136,9 +146,15 @@ export function annualAt(p, validAt, recordedBy) {
       !p.facts.records[key(terms.notice.ref)].inputs.some(pin => key(pin.ref) === key(terms.omission.ref))) return result;
     deadline = event(terms.notice) + terms.graceDays * 86400000;
   }
-  const performed = known(terms.performance) && event(terms.performance) <= at;
-  if (at < deadline) result.status = 'pending';
-  else if (!performed || event(terms.performance) > deadline) {
+  // The January register proves only the original omission. The trusted
+  // first-performance record can establish a longer interval retrospectively.
+  const completion = known(terms.performance) ? p.facts.records[key(terms.performance.ref)] : undefined;
+  const completedAt = completion ? time(completion.occurredAt) : Infinity;
+  const performed = completedAt <= at;
+  const first = completion?.firstPerformanceOf === p.records.get(duty).spec.dcterms.identifier;
+  if (performed && completedAt <= deadline) result.status = 'timely';
+  else if (at < deadline) result.status = 'pending';
+  else if (deadline === due || (first && completedAt > deadline)) {
     result.status = 'breach';
     result.effects.push('breach');
   }
@@ -150,8 +166,8 @@ export function annualAt(p, validAt, recordedBy) {
   const decision = terms.decision && key(terms.decision.ref);
   const disposition = p.records.get(decision);
   const decided = verified && known(terms.decision) &&
-    available(p, key(disposition.spec.prov.wasGeneratedBy), cutoff) &&
-    available(p, one(p, decision, 'authorityBasis'), cutoff) &&
+    visible(key(disposition.spec.prov.wasGeneratedBy)) && visible(one(p, decision, 'actor')) &&
+    visible(one(p, decision, 'authorityBasis')) && outgoing(p, decision, 'addresses').every(visible) &&
     type(p, decision, 'decisionType') === 'disposition' &&
     one(p, decision, 'addresses') === duty && one(p, decision, 'reliesOn') === key(terms.verification.ref) &&
     disposition.spec.commitment.authorisedScope === p.records.get(rule).spec.commitment.applicability &&

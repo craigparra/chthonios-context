@@ -2,7 +2,7 @@
 // revisions, provenance, graphs and mandate grants against the supplied facts.
 import assert from 'node:assert/strict';
 import { key } from './memory-profile.js';
-import { instant, outgoing } from './commitment-profile.js';
+import { available, instant, outgoing } from './commitment-profile.js';
 import { custodyHistory } from './commitment-inclusion.js';
 
 const addressOf = ({ apiVersion, kind, metadata: { namespace, name } }) =>
@@ -31,11 +31,7 @@ export function historyAt(profile, duty, validAt, recordedBy) {
   const { records, pins, facts } = profile;
   const related = (id, role) => outgoing(profile, id, role);
   const one = (id, role) => related(id, role)[0];
-  const visible = id => {
-    if (!id || (profile.permitted && !profile.permitted(id))) return false;
-    const fact = facts.records?.[id];
-    return fact ? instant(fact.recordedAt, 'record time') <= cutoff : records.has(id);
-  };
+  const visible = id => available(profile, id, cutoff) && (!profile.permitted || profile.permitted(id));
   const occurred = id => instant(facts.records[id].occurredAt, 'occurrence time');
   const decided = id => instant(records.get(id).spec.commitment.decidedAt, 'decision time');
   const kindIs = (id, kind) => records.get(id)?.kind === kind;
@@ -43,7 +39,7 @@ export function historyAt(profile, duty, validAt, recordedBy) {
     related(targetDuty, 'concerns').every(id => related(decision, 'addresses').includes(id));
   const actOf = id => key(records.get(id).spec.prov.wasGeneratedBy);
   const visibleDecision = id => kindIs(id, 'Decision') && visible(id) && visible(actOf(id)) &&
-    visible(one(id, 'authorityBasis'));
+    visible(one(id, 'authorityBasis')) && visible(one(id, 'actor')) && related(id, 'addresses').every(visible);
   const authority = (decision, targetDuty) => visibleDecision(decision) &&
     one(decision, 'actor') === one(targetDuty, 'governingAuthority') && hasSubjects(decision, targetDuty);
 
@@ -52,7 +48,8 @@ export function historyAt(profile, duty, validAt, recordedBy) {
   const ruleId = one(dutyId, 'arisesUnder');
   const policy = one(ruleId, 'governedBy');
   const triggerIsDecision = kindIs(trigger, 'Decision');
-  if (![dutyId, trigger, ruleId, policy].every(visible) || (triggerIsDecision && !visibleDecision(trigger))) {
+  if (![dutyId, trigger, ruleId, policy, ...related(dutyId, 'concerns')].every(visible) ||
+    (triggerIsDecision && !visibleDecision(trigger))) {
     return empty('unestablished');
   }
   const triggered = triggerIsDecision ? decided(trigger) : occurred(trigger);
@@ -269,13 +266,14 @@ export function placementRuling(profile, visible) {
     one(prior, 'appliesRule') !== rule || typeOf(records.get(prior), 'effectType') !== 'discharge' ||
     typeOf(records.get(decision), 'decisionType') !== 'adjudication' ||
     !visible(one(decision, 'authorityBasis')) || !visible(key(records.get(decision).spec.prov.wasGeneratedBy)) ||
+    !visible(one(decision, 'actor')) || !outgoing(profile, decision, 'addresses').every(visible) ||
     one(decision, 'actor') !== one(subject, 'governingAuthority') ||
     one(decision, 'addresses') !== one(subject, 'concerns') ||
     scopeOf(records.get(decision)) !== records.get(rule).spec.commitment.applicability) return;
   const relied = outgoing(profile, decision, 'reliesOn');
   if (relied.length !== 2 || findings.length !== 2 ||
     !findings.every(id => relied.includes(id) && one(id, 'assesses') === subject &&
-      one(id, 'assessor') !== one(decision, 'actor') &&
+      visible(one(id, 'assessor')) && one(id, 'assessor') !== one(decision, 'actor') &&
       visible(key(records.get(id).spec.prov.wasGeneratedBy)) && outgoing(profile, id, 'examined').every(visible)) ||
     !findings.some(id => outgoing(profile, id, 'challenges').some(other =>
       other !== id && findings.includes(other)))) return;
