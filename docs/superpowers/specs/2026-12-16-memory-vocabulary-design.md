@@ -1,6 +1,6 @@
 # Phase 3.3a — A vocabulary for memory
 
-16 December 2026 · Chthonios Context · Design for review
+16 December 2026 · Chthonios Context · Approved · [Implementation plan](../plans/2026-12-16-memory-vocabulary.md)
 
 ## What a recollection preserves
 
@@ -97,7 +97,7 @@ The proposed `context-archive-*` convention separates archival storage from rout
 
 ## Deliverables and checks
 
-1. Add the vocabulary source, prefix, namespace, generator registration, service-facing reference page and catalogue entry. Follow the [pack pipeline](../../../README.md#pipeline). Regenerate all affected kinds because every kind declares a closed property group per loaded vocabulary. Include the generated references, typed terms and Statements, installer and manual load coverage, and the normal graph view. Avoid hand edits to generated output.
+1. Add the vocabulary source, prefix, namespace, generator registration, service-facing reference page and catalogue entry. Follow the [pack pipeline](../../../README.md#pipeline). Regenerate all affected kinds because every kind declares a closed property group per loaded vocabulary. Include the generated references, typed terms and Statements, installer and manual load coverage, and a graph illustration in the Markdown reference. The current installer excludes the legacy HTML graph view. Avoid hand edits to generated output.
 2. Add a small synthetic Ledger example and executable contract checks outside the default load. Use existing kinds for the acceptance activity, policy plan, participant identities, graph and versioned mapping. The example must work without any agent or commitment extension and with scoring disabled.
 3. Verify a machine-recorded acceptance with zero interpretations, a Secretariat entry and a human overseer’s response concerning the same acceptance. Query by `memory:recalls` and source, then compare the pins. Expect three independently attributed perspectives and one occurrence. Demonstrate the two classifications on the policy entry.
 4. Query the analyst’s two interpretations by subject, predicate and graph. Follow incoming evidence links. Only A has the mapping support and only B has the test refutation. Preserve both when adding a correction. Verify a private challenge singles out B without changing the analyst’s graph. Compare the recorded formation inputs with the later evidence. Include exact service requests and expected identities in the example guide.
