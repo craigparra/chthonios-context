@@ -1,0 +1,19 @@
+meta {
+  name: commitment namespace
+  type: http
+  seq: 169
+}
+
+post {
+  url: {{iac-base-url}}/resources
+  body: file
+  auth: none
+}
+
+headers {
+  Content-Type: application/yaml
+}
+
+body:file {
+  file: @file(../default/Namespace/index.yaml) @contentType(application/yaml)
+}

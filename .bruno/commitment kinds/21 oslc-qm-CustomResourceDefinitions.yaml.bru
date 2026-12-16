@@ -1,0 +1,23 @@
+meta {
+  name: 21 oslc-qm/CustomResourceDefinitions.yaml
+  type: http
+  seq: 21
+}
+
+post {
+  url: {{iac-base-url}}/resources
+  body: file
+  auth: none
+}
+
+headers {
+  Content-Type: application/yaml
+}
+
+body:file {
+  file: @file(../oslc-qm/CustomResourceDefinitions.yaml) @contentType(application/yaml)
+}
+
+docs {
+  Part 21 of 31 of "commitment kinds".
+}

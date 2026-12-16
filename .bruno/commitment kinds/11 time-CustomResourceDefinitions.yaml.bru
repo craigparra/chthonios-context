@@ -1,0 +1,23 @@
+meta {
+  name: 11 time/CustomResourceDefinitions.yaml
+  type: http
+  seq: 11
+}
+
+post {
+  url: {{iac-base-url}}/resources
+  body: file
+  auth: none
+}
+
+headers {
+  Content-Type: application/yaml
+}
+
+body:file {
+  file: @file(../time/CustomResourceDefinitions.yaml) @contentType(application/yaml)
+}
+
+docs {
+  Part 11 of 31 of "commitment kinds".
+}

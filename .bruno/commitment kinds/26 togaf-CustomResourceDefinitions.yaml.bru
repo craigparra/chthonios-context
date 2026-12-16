@@ -1,0 +1,23 @@
+meta {
+  name: 26 togaf/CustomResourceDefinitions.yaml
+  type: http
+  seq: 26
+}
+
+post {
+  url: {{iac-base-url}}/resources
+  body: file
+  auth: none
+}
+
+headers {
+  Content-Type: application/yaml
+}
+
+body:file {
+  file: @file(../togaf/CustomResourceDefinitions.yaml) @contentType(application/yaml)
+}
+
+docs {
+  Part 26 of 31 of "commitment kinds".
+}

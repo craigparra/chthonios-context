@@ -1,0 +1,15 @@
+meta {
+  name: commitment index.ttl upload
+  type: http
+  seq: 175
+}
+
+post {
+  url: {{iac-base-url}}/documents/commitment
+  body: multipartForm
+  auth: none
+}
+
+body:multipart-form {
+  document: @file(../commitment/index.ttl) @contentType(text/turtle)
+}

@@ -1,0 +1,15 @@
+meta {
+  name: commitment index.md upload
+  type: http
+  seq: 174
+}
+
+post {
+  url: {{iac-base-url}}/documents/commitment
+  body: multipartForm
+  auth: none
+}
+
+body:multipart-form {
+  document: @file(../commitment/index.md) @contentType(text/markdown)
+}

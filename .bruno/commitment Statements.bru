@@ -1,0 +1,19 @@
+meta {
+  name: commitment Statements
+  type: http
+  seq: 173
+}
+
+post {
+  url: {{iac-base-url}}/resources
+  body: file
+  auth: none
+}
+
+headers {
+  Content-Type: application/yaml
+}
+
+body:file {
+  file: @file(../commitment/statements.yaml) @contentType(application/yaml)
+}

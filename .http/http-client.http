@@ -1512,3 +1512,108 @@ Content-Type: text/markdown
 
 < ../context/index.md
 --WebAppBoundary--
+
+###
+# @name commitment namespace
+POST {{iac-base-url}}/resources
+Content-Type: application/yaml
+
+< ../default/Namespace/index.yaml
+
+###
+# @name commitment reference schemas
+POST {{iac-base-url}}/resources
+Content-Type: application/yaml
+
+< ../prov/ref-schemas.yaml
+< ../commitment/ref-schemas.yaml
+
+###
+# @name commitment kinds
+# Every generated kind declares the commitment group. For large applies use tools/apply.py --batch 10.
+POST {{iac-base-url}}/resources
+Content-Type: application/yaml
+
+< ../rdfs/CustomResourceDefinitions.yaml
+< ../rdf/CustomResourceDefinitions.yaml
+< ../dcam/CustomResourceDefinitions.yaml
+< ../dcterms/CustomResourceDefinitions.yaml
+< ../dcmitype/CustomResourceDefinitions.yaml
+< ../owl/CustomResourceDefinitions.yaml
+< ../skos/CustomResourceDefinitions.yaml
+< ../skosxl/CustomResourceDefinitions.yaml
+< ../foaf/CustomResourceDefinitions.yaml
+< ../prov/CustomResourceDefinitions.yaml
+< ../time/CustomResourceDefinitions.yaml
+< ../vcard/CustomResourceDefinitions.yaml
+< ../org/CustomResourceDefinitions.yaml
+< ../dcat/CustomResourceDefinitions.yaml
+< ../rfc/CustomResourceDefinitions.yaml
+< ../bcp14/CustomResourceDefinitions.yaml
+< ../bibo/CustomResourceDefinitions.yaml
+< ../eval/CustomResourceDefinitions.yaml
+< ../oslc/CustomResourceDefinitions.yaml
+< ../oslc-rm/CustomResourceDefinitions.yaml
+< ../oslc-qm/CustomResourceDefinitions.yaml
+< ../oslc-cm/CustomResourceDefinitions.yaml
+< ../oslc-config/CustomResourceDefinitions.yaml
+< ../sdlc/CustomResourceDefinitions.yaml
+< ../eai/CustomResourceDefinitions.yaml
+< ../togaf/CustomResourceDefinitions.yaml
+< ../babok/CustomResourceDefinitions.yaml
+< ../pmbok/CustomResourceDefinitions.yaml
+< ../kit/CustomResourceDefinitions.yaml
+< ../memory/CustomResourceDefinitions.yaml
+< ../commitment/CustomResourceDefinitions.yaml
+
+###
+# @name commitment typed terms
+POST {{iac-base-url}}/resources
+Content-Type: application/yaml
+
+< ../commitment/instances.yaml
+< ../commitment/classes.yaml
+< ../commitment/properties.yaml
+
+###
+# @name commitment Statements
+POST {{iac-base-url}}/resources
+Content-Type: application/yaml
+
+< ../commitment/statements.yaml
+
+###
+# @name commitment index.md upload
+POST {{iac-base-url}}/documents/commitment
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="document"; filename="index.md"
+Content-Type: text/markdown
+
+< ../commitment/index.md
+--WebAppBoundary--
+
+###
+# @name commitment index.ttl upload
+POST {{iac-base-url}}/documents/commitment
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="document"; filename="index.ttl"
+Content-Type: text/turtle
+
+< ../commitment/index.ttl
+--WebAppBoundary--
+
+###
+# @name commitment catalogue index.md upload
+POST {{iac-base-url}}/documents/context
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="document"; filename="index.md"
+Content-Type: text/markdown
+
+< ../context/index.md
+--WebAppBoundary--

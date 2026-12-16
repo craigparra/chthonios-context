@@ -1,0 +1,23 @@
+meta {
+  name: 01 commitment/instances.yaml
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{iac-base-url}}/resources
+  body: file
+  auth: none
+}
+
+headers {
+  Content-Type: application/yaml
+}
+
+body:file {
+  file: @file(../commitment/instances.yaml) @contentType(application/yaml)
+}
+
+docs {
+  Part 1 of 3 of "commitment typed terms".
+}

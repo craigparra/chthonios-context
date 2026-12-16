@@ -118,3 +118,10 @@ test('commitment ships all seven kinds and their reference schemas', () => {
   assert.deepEqual(readDocuments(references).map((ref) => ref.metadata.name).sort(),
     kinds.flatMap((kind) => [`${prefix}${kind}Ref`, `${prefix}${kind}Refs`]));
 });
+
+test('commitment ships definitions only', () => {
+  const documents = step('documents').documents.filter((d) => d.namespace === 'commitment');
+  assert.deepEqual(documents.map((d) => d.file), ['commitment/index.md', 'commitment/index.ttl']);
+  assert.ok(plan.steps.indexOf(step('value-schemas')) < plan.steps.indexOf(step('kinds')));
+  assert.doesNotMatch(JSON.stringify(plan), /commitment\/examples|commitment-demo/);
+});

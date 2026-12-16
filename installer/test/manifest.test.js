@@ -97,3 +97,33 @@ test('memory installs one kind, its reference schemas, terms and documents witho
     .map((e) => e.document), ['index.md', 'index.ttl']);
   assert.doesNotMatch(JSON.stringify(manifest), /memory-demo/);
 });
+
+test('commitment installs seven kinds, their references, schemes, terms and documents only', () => {
+  const iac = 'iac.chthonios.org/v1';
+  const skos = 'skos.chthonios.org/v1';
+  const names = (step, kind, apiVersion = iac, namespace = null) => manifest.entries
+    .filter((e) => e.step === step && e.apiVersion === apiVersion && e.kind === kind && e.namespace === namespace)
+    .map((e) => e.name).sort();
+  const prefix = 'commitment-chthonios-org-v1-';
+  const kinds = ['Commitment', 'Coverage', 'Decision', 'Determination', 'Effect', 'Obligation', 'Requirement'];
+  assert.ok(names('namespaces', 'Namespace').includes('commitment'));
+  assert.deepEqual(names('kinds', 'CustomResourceDefinition').filter((n) => n.startsWith(prefix)),
+    kinds.map((k) => prefix + k));
+  assert.deepEqual(names('value-schemas', 'ResourceSchema').filter((n) => n.startsWith(prefix)),
+    kinds.flatMap((k) => [prefix + k + 'Ref', prefix + k + 'Refs']));
+  const schemes = {
+    ResponsibilityScheme: ['accountability', 'performance'],
+    PerformanceModeScheme: ['joint', 'independent', 'alternative'],
+    OutcomeScheme: ['satisfied', 'unsatisfied', 'included', 'excluded', 'insufficient', 'disputed'],
+    DecisionTypeScheme: ['assignment', 'acceptance', 'transfer', 'amendment', 'escalation',
+      'disposition', 'adjudication', 'commissioning'],
+    EffectTypeScheme: ['arise', 'attach', 'detach', 'amend', 'replace', 'supplement', 'breach',
+      'cure', 'discharge', 'reopen', 'invalidate'],
+  };
+  assert.deepEqual(names('typed-resources', 'ConceptScheme', skos, 'commitment'), Object.keys(schemes).sort());
+  assert.deepEqual(names('typed-resources', 'Concept', skos, 'commitment'), Object.values(schemes).flat().sort());
+  assert.deepEqual(manifest.entries.filter((e) => e.step === 'documents' && e.namespace === 'commitment')
+    .map((e) => e.document), ['index.md', 'index.ttl']);
+  assert.ok(!manifest.entries.some((e) => e.apiVersion === 'commitment.chthonios.org/v1'));
+  assert.doesNotMatch(JSON.stringify(manifest), /commitment-demo/);
+});
