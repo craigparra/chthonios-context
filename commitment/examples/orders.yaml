@@ -1,0 +1,839 @@
+# Orders plan check and a separate placement duty. Create commitment-demo before applying.
+---
+apiVersion: prov.chthonios.org/v1
+kind: Organization
+metadata: { namespace: commitment-demo, name: programme }
+spec:
+  dcterms:
+    title: "Orders Programme"
+    identifier: "programme"
+  owl:
+    versionInfo: "1"
+---
+apiVersion: prov.chthonios.org/v1
+kind: SoftwareAgent
+metadata: { namespace: commitment-demo, name: secretariat }
+spec:
+  dcterms:
+    title: "Orders Secretariat"
+    identifier: "secretariat"
+  owl:
+    versionInfo: "1"
+---
+apiVersion: prov.chthonios.org/v1
+kind: Organization
+metadata: { namespace: commitment-demo, name: programme-office }
+spec:
+  dcterms:
+    title: "Programme Office"
+    identifier: "programme-office"
+  owl:
+    versionInfo: "1"
+---
+apiVersion: prov.chthonios.org/v1
+kind: Person
+metadata: { namespace: commitment-demo, name: overseer }
+spec:
+  dcterms:
+    title: "Orders Overseer"
+    identifier: "overseer"
+  owl:
+    versionInfo: "1"
+---
+apiVersion: prov.chthonios.org/v1
+kind: SoftwareAgent
+metadata: { namespace: commitment-demo, name: policy-recorder }
+spec:
+  dcterms:
+    title: "Orders policy recorder"
+    identifier: "policy-recorder"
+  owl:
+    versionInfo: "1"
+---
+apiVersion: prov.chthonios.org/v1
+kind: Entity
+metadata: { namespace: commitment-demo, name: orders-history }
+spec:
+  dcterms:
+    title: "Orders commitment history"
+    identifier: "orders-history"
+  owl:
+    versionInfo: "1"
+  prov:
+    wasAttributedTo: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Organization, name: programme }
+---
+apiVersion: prov.chthonios.org/v1
+kind: Plan
+metadata: { namespace: commitment-demo, name: orders-mandate }
+spec:
+  dcterms:
+    title: "Orders participation mandate revision 1"
+    identifier: "orders-mandate"
+    description: "Authorises the Secretariat to accept the Orders plan check and provides for an authorised transfer."
+  owl:
+    versionInfo: "1"
+  prov:
+    wasAttributedTo: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Person, name: overseer }
+---
+apiVersion: prov.chthonios.org/v1
+kind: Plan
+metadata: { namespace: commitment-demo, name: orders-policy-v1 }
+spec:
+  dcterms:
+    title: "Orders policy revision 1"
+    identifier: "orders-policy-v1"
+    description: "Requires a plan check for each Orders submission and a placement response for each accepted request."
+  owl:
+    versionInfo: "1"
+  prov:
+    wasAttributedTo: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Person, name: overseer }
+---
+apiVersion: prov.chthonios.org/v1
+kind: Entity
+metadata: { namespace: commitment-demo, name: orders-source }
+spec:
+  dcterms:
+    title: "Orders submission"
+    identifier: "orders-source"
+  owl:
+    versionInfo: "1"
+---
+apiVersion: prov.chthonios.org/v1
+kind: Entity
+metadata: { namespace: commitment-demo, name: placement-source }
+spec:
+  dcterms:
+    title: "Orders record awaiting placement"
+    identifier: "placement-source"
+  owl:
+    versionInfo: "1"
+---
+apiVersion: prov.chthonios.org/v1
+kind: Activity
+metadata: { namespace: commitment-demo, name: orders-submitted }
+spec:
+  dcterms:
+    title: "Orders submission received"
+    identifier: "orders-submitted"
+  owl:
+    versionInfo: "1"
+  prov:
+    used: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: orders-source }
+    wasAssociatedWith: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Organization, name: programme }
+    endedAtTime: "2027-01-04T08:30:00Z"
+---
+apiVersion: prov.chthonios.org/v1
+kind: Activity
+metadata: { namespace: commitment-demo, name: placement-request }
+spec:
+  dcterms:
+    title: "Placement request accepted"
+    identifier: "placement-request"
+  owl:
+    versionInfo: "1"
+  prov:
+    used: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: placement-source }
+    wasAssociatedWith: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Person, name: overseer }
+    endedAtTime: "2027-01-04T08:45:00Z"
+---
+apiVersion: prov.chthonios.org/v1
+kind: Activity
+metadata: { namespace: commitment-demo, name: secretariat-acceptance-act }
+spec:
+  dcterms:
+    title: "Secretariat accepts the Orders plan check"
+    identifier: "secretariat-acceptance-act"
+  owl:
+    versionInfo: "1"
+  prov:
+    used: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Plan, name: orders-mandate }
+    wasAssociatedWith: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: SoftwareAgent, name: secretariat }
+    endedAtTime: "2027-01-04T09:00:00Z"
+---
+apiVersion: commitment.chthonios.org/v1
+kind: Decision
+metadata: { namespace: commitment-demo, name: secretariat-acceptance }
+spec:
+  dcterms:
+    title: "Secretariat acceptance decision"
+    identifier: "secretariat-acceptance"
+  owl:
+    versionInfo: "1"
+  commitment:
+    decisionType: { namespace: commitment, apiVersion: skos.chthonios.org/v1, kind: Concept, name: acceptance }
+    decidedAt: "2027-01-04T09:00:00Z"
+    authorisedScope: "Orders plan check"
+  prov:
+    wasAttributedTo: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: SoftwareAgent, name: policy-recorder }
+    wasGeneratedBy: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Activity, name: secretariat-acceptance-act }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: secretariat-acceptance-actor
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/orders-history
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: orders-history }
+  subject: { namespace: commitment-demo, apiVersion: commitment.chthonios.org/v1, kind: Decision, name: secretariat-acceptance }
+  predicate: { namespace: commitment, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: actor }
+  object: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: SoftwareAgent, name: secretariat }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: secretariat-acceptance-actor-status
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/orders-history
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: orders-history }
+  subject: { namespace: commitment-demo, apiVersion: context.chthonios.org/v1, kind: Statement, name: secretariat-acceptance-actor }
+  predicate: { namespace: context, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: status }
+  object: { namespace: context, apiVersion: skos.chthonios.org/v1, kind: Concept, name: candidate }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: secretariat-acceptance-authority
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/orders-history
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: orders-history }
+  subject: { namespace: commitment-demo, apiVersion: commitment.chthonios.org/v1, kind: Decision, name: secretariat-acceptance }
+  predicate: { namespace: commitment, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: authorityBasis }
+  object: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Plan, name: orders-mandate }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: secretariat-acceptance-authority-status
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/orders-history
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: orders-history }
+  subject: { namespace: commitment-demo, apiVersion: context.chthonios.org/v1, kind: Statement, name: secretariat-acceptance-authority }
+  predicate: { namespace: context, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: status }
+  object: { namespace: context, apiVersion: skos.chthonios.org/v1, kind: Concept, name: candidate }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: secretariat-acceptance-subject
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/orders-history
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: orders-history }
+  subject: { namespace: commitment-demo, apiVersion: commitment.chthonios.org/v1, kind: Decision, name: secretariat-acceptance }
+  predicate: { namespace: commitment, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: addresses }
+  object: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: orders-source }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: secretariat-acceptance-subject-status
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/orders-history
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: orders-history }
+  subject: { namespace: commitment-demo, apiVersion: context.chthonios.org/v1, kind: Statement, name: secretariat-acceptance-subject }
+  predicate: { namespace: context, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: status }
+  object: { namespace: context, apiVersion: skos.chthonios.org/v1, kind: Concept, name: candidate }
+---
+apiVersion: commitment.chthonios.org/v1
+kind: Requirement
+metadata: { namespace: commitment-demo, name: check-plan }
+spec:
+  dcterms:
+    title: "Orders plan check requirement"
+    identifier: "check-plan"
+  owl:
+    versionInfo: "1"
+  commitment:
+    performanceMode: { namespace: commitment, apiVersion: skos.chthonios.org/v1, kind: Concept, name: independent }
+    triggerRule: "The programme receives an Orders submission."
+    unitRule: "One check per submission."
+    applicability: "Orders plan check"
+    satisfactionRule: "Check the eventual plan against the Ledger finding."
+    consequenceRule: "The check remains open until satisfied or validly disposed of."
+  prov:
+    wasAttributedTo: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: SoftwareAgent, name: policy-recorder }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: plan-rule-policy
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/orders-history
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: orders-history }
+  subject: { namespace: commitment-demo, apiVersion: commitment.chthonios.org/v1, kind: Requirement, name: check-plan }
+  predicate: { namespace: commitment, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: governedBy }
+  object: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Plan, name: orders-policy-v1 }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: plan-rule-policy-status
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/orders-history
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: orders-history }
+  subject: { namespace: commitment-demo, apiVersion: context.chthonios.org/v1, kind: Statement, name: plan-rule-policy }
+  predicate: { namespace: context, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: status }
+  object: { namespace: context, apiVersion: skos.chthonios.org/v1, kind: Concept, name: candidate }
+---
+apiVersion: commitment.chthonios.org/v1
+kind: Requirement
+metadata: { namespace: commitment-demo, name: place-record }
+spec:
+  dcterms:
+    title: "Placement requirement"
+    identifier: "place-record"
+  owl:
+    versionInfo: "1"
+  commitment:
+    performanceMode: { namespace: commitment, apiVersion: skos.chthonios.org/v1, kind: Concept, name: independent }
+    triggerRule: "The overseer accepts a request for placement."
+    unitRule: "One placement per requested item."
+    applicability: "Orders records awaiting placement"
+    satisfactionRule: "Establish that an authorised custodian accepted the record."
+    consequenceRule: "Refer unresolved placement to the overseer."
+  prov:
+    wasAttributedTo: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: SoftwareAgent, name: policy-recorder }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: placement-rule-policy
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/orders-history
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: orders-history }
+  subject: { namespace: commitment-demo, apiVersion: commitment.chthonios.org/v1, kind: Requirement, name: place-record }
+  predicate: { namespace: commitment, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: governedBy }
+  object: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Plan, name: orders-policy-v1 }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: placement-rule-policy-status
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/orders-history
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: orders-history }
+  subject: { namespace: commitment-demo, apiVersion: context.chthonios.org/v1, kind: Statement, name: placement-rule-policy }
+  predicate: { namespace: context, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: status }
+  object: { namespace: context, apiVersion: skos.chthonios.org/v1, kind: Concept, name: candidate }
+---
+apiVersion: commitment.chthonios.org/v1
+kind: Obligation
+metadata: { namespace: commitment-demo, name: plan }
+spec:
+  dcterms:
+    title: "Check the Orders plan"
+    identifier: "[\"obligation\",[\"urn:example:orders\",\"orders-submitted\"],[\"urn:example:orders\",\"check-plan\"],[[\"submission\",[\"urn:example:orders\",\"orders-source\"]]]]"
+  owl:
+    versionInfo: "1"
+  commitment:
+    dueAt: "2027-01-15T17:00:00Z"
+  prov:
+    wasAttributedTo: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: SoftwareAgent, name: policy-recorder }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: plan-requirement
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/orders-history
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: orders-history }
+  subject: { namespace: commitment-demo, apiVersion: commitment.chthonios.org/v1, kind: Obligation, name: plan }
+  predicate: { namespace: commitment, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: arisesUnder }
+  object: { namespace: commitment-demo, apiVersion: commitment.chthonios.org/v1, kind: Requirement, name: check-plan }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: plan-requirement-status
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/orders-history
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: orders-history }
+  subject: { namespace: commitment-demo, apiVersion: context.chthonios.org/v1, kind: Statement, name: plan-requirement }
+  predicate: { namespace: context, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: status }
+  object: { namespace: context, apiVersion: skos.chthonios.org/v1, kind: Concept, name: candidate }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: plan-trigger
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/orders-history
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: orders-history }
+  subject: { namespace: commitment-demo, apiVersion: commitment.chthonios.org/v1, kind: Obligation, name: plan }
+  predicate: { namespace: commitment, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: triggeredBy }
+  object: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Activity, name: orders-submitted }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: plan-trigger-status
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/orders-history
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: orders-history }
+  subject: { namespace: commitment-demo, apiVersion: context.chthonios.org/v1, kind: Statement, name: plan-trigger }
+  predicate: { namespace: context, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: status }
+  object: { namespace: context, apiVersion: skos.chthonios.org/v1, kind: Concept, name: candidate }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: plan-subject
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/orders-history
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: orders-history }
+  subject: { namespace: commitment-demo, apiVersion: commitment.chthonios.org/v1, kind: Obligation, name: plan }
+  predicate: { namespace: commitment, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: concerns }
+  object: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: orders-source }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: plan-subject-status
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/orders-history
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: orders-history }
+  subject: { namespace: commitment-demo, apiVersion: context.chthonios.org/v1, kind: Statement, name: plan-subject }
+  predicate: { namespace: context, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: status }
+  object: { namespace: context, apiVersion: skos.chthonios.org/v1, kind: Concept, name: candidate }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: plan-beneficiary
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/orders-history
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: orders-history }
+  subject: { namespace: commitment-demo, apiVersion: commitment.chthonios.org/v1, kind: Obligation, name: plan }
+  predicate: { namespace: commitment, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: beneficiary }
+  object: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Organization, name: programme }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: plan-beneficiary-status
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/orders-history
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: orders-history }
+  subject: { namespace: commitment-demo, apiVersion: context.chthonios.org/v1, kind: Statement, name: plan-beneficiary }
+  predicate: { namespace: context, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: status }
+  object: { namespace: context, apiVersion: skos.chthonios.org/v1, kind: Concept, name: candidate }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: plan-authority
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/orders-history
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: orders-history }
+  subject: { namespace: commitment-demo, apiVersion: commitment.chthonios.org/v1, kind: Obligation, name: plan }
+  predicate: { namespace: commitment, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: governingAuthority }
+  object: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Person, name: overseer }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: plan-authority-status
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/orders-history
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: orders-history }
+  subject: { namespace: commitment-demo, apiVersion: context.chthonios.org/v1, kind: Statement, name: plan-authority }
+  predicate: { namespace: context, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: status }
+  object: { namespace: context, apiVersion: skos.chthonios.org/v1, kind: Concept, name: candidate }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: plan-overseer
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/orders-history
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: orders-history }
+  subject: { namespace: commitment-demo, apiVersion: commitment.chthonios.org/v1, kind: Obligation, name: plan }
+  predicate: { namespace: commitment, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: overseer }
+  object: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Person, name: overseer }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: plan-overseer-status
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/orders-history
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: orders-history }
+  subject: { namespace: commitment-demo, apiVersion: context.chthonios.org/v1, kind: Statement, name: plan-overseer }
+  predicate: { namespace: context, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: status }
+  object: { namespace: context, apiVersion: skos.chthonios.org/v1, kind: Concept, name: candidate }
+---
+apiVersion: commitment.chthonios.org/v1
+kind: Obligation
+metadata: { namespace: commitment-demo, name: placement }
+spec:
+  dcterms:
+    title: "Place the Orders record"
+    identifier: "[\"obligation\",[\"urn:example:orders\",\"placement-request\"],[\"urn:example:orders\",\"place-record\"],[[\"item\",[\"urn:example:orders\",\"placement-source\"]]]]"
+  owl:
+    versionInfo: "1"
+  commitment:
+    dueAt: "2027-01-18T17:00:00Z"
+  prov:
+    wasAttributedTo: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: SoftwareAgent, name: policy-recorder }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: placement-requirement
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/orders-history
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: orders-history }
+  subject: { namespace: commitment-demo, apiVersion: commitment.chthonios.org/v1, kind: Obligation, name: placement }
+  predicate: { namespace: commitment, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: arisesUnder }
+  object: { namespace: commitment-demo, apiVersion: commitment.chthonios.org/v1, kind: Requirement, name: place-record }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: placement-requirement-status
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/orders-history
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: orders-history }
+  subject: { namespace: commitment-demo, apiVersion: context.chthonios.org/v1, kind: Statement, name: placement-requirement }
+  predicate: { namespace: context, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: status }
+  object: { namespace: context, apiVersion: skos.chthonios.org/v1, kind: Concept, name: candidate }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: placement-trigger
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/orders-history
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: orders-history }
+  subject: { namespace: commitment-demo, apiVersion: commitment.chthonios.org/v1, kind: Obligation, name: placement }
+  predicate: { namespace: commitment, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: triggeredBy }
+  object: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Activity, name: placement-request }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: placement-trigger-status
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/orders-history
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: orders-history }
+  subject: { namespace: commitment-demo, apiVersion: context.chthonios.org/v1, kind: Statement, name: placement-trigger }
+  predicate: { namespace: context, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: status }
+  object: { namespace: context, apiVersion: skos.chthonios.org/v1, kind: Concept, name: candidate }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: placement-subject
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/orders-history
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: orders-history }
+  subject: { namespace: commitment-demo, apiVersion: commitment.chthonios.org/v1, kind: Obligation, name: placement }
+  predicate: { namespace: commitment, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: concerns }
+  object: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: placement-source }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: placement-subject-status
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/orders-history
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: orders-history }
+  subject: { namespace: commitment-demo, apiVersion: context.chthonios.org/v1, kind: Statement, name: placement-subject }
+  predicate: { namespace: context, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: status }
+  object: { namespace: context, apiVersion: skos.chthonios.org/v1, kind: Concept, name: candidate }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: placement-beneficiary
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/orders-history
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: orders-history }
+  subject: { namespace: commitment-demo, apiVersion: commitment.chthonios.org/v1, kind: Obligation, name: placement }
+  predicate: { namespace: commitment, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: beneficiary }
+  object: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Organization, name: programme }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: placement-beneficiary-status
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/orders-history
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: orders-history }
+  subject: { namespace: commitment-demo, apiVersion: context.chthonios.org/v1, kind: Statement, name: placement-beneficiary }
+  predicate: { namespace: context, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: status }
+  object: { namespace: context, apiVersion: skos.chthonios.org/v1, kind: Concept, name: candidate }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: placement-authority
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/orders-history
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: orders-history }
+  subject: { namespace: commitment-demo, apiVersion: commitment.chthonios.org/v1, kind: Obligation, name: placement }
+  predicate: { namespace: commitment, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: governingAuthority }
+  object: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Person, name: overseer }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: placement-authority-status
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/orders-history
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: orders-history }
+  subject: { namespace: commitment-demo, apiVersion: context.chthonios.org/v1, kind: Statement, name: placement-authority }
+  predicate: { namespace: context, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: status }
+  object: { namespace: context, apiVersion: skos.chthonios.org/v1, kind: Concept, name: candidate }
+---
+apiVersion: commitment.chthonios.org/v1
+kind: Commitment
+metadata: { namespace: commitment-demo, name: secretariat-undertaking }
+spec:
+  dcterms:
+    title: "Secretariat undertaking to check the Orders plan"
+    identifier: "secretariat-undertaking"
+  owl:
+    versionInfo: "1"
+  commitment:
+    intakeFrom: "2027-01-04T00:00:00Z"
+    intakeUntil: "2028-01-01T00:00:00Z"
+    scopeTerms: "Orders plan check"
+    acceptanceConditions: "Acceptance under the Orders mandate for the submitted Orders plan."
+    continuationTerms: "Keep coverage until discharge or a transfer under the Orders policy."
+  prov:
+    wasAttributedTo: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: SoftwareAgent, name: policy-recorder }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: secretariat-undertaking-participant
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/orders-history
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: orders-history }
+  subject: { namespace: commitment-demo, apiVersion: commitment.chthonios.org/v1, kind: Commitment, name: secretariat-undertaking }
+  predicate: { namespace: commitment, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: participant }
+  object: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: SoftwareAgent, name: secretariat }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: secretariat-undertaking-participant-status
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/orders-history
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: orders-history }
+  subject: { namespace: commitment-demo, apiVersion: context.chthonios.org/v1, kind: Statement, name: secretariat-undertaking-participant }
+  predicate: { namespace: context, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: status }
+  object: { namespace: context, apiVersion: skos.chthonios.org/v1, kind: Concept, name: candidate }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: secretariat-undertaking-acceptance
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/orders-history
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: orders-history }
+  subject: { namespace: commitment-demo, apiVersion: commitment.chthonios.org/v1, kind: Commitment, name: secretariat-undertaking }
+  predicate: { namespace: commitment, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: acceptedByDecision }
+  object: { namespace: commitment-demo, apiVersion: commitment.chthonios.org/v1, kind: Decision, name: secretariat-acceptance }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: secretariat-undertaking-acceptance-status
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/orders-history
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: orders-history }
+  subject: { namespace: commitment-demo, apiVersion: context.chthonios.org/v1, kind: Statement, name: secretariat-undertaking-acceptance }
+  predicate: { namespace: context, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: status }
+  object: { namespace: context, apiVersion: skos.chthonios.org/v1, kind: Concept, name: candidate }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: secretariat-undertaking-mandate
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/orders-history
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: orders-history }
+  subject: { namespace: commitment-demo, apiVersion: commitment.chthonios.org/v1, kind: Commitment, name: secretariat-undertaking }
+  predicate: { namespace: commitment, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: underMandate }
+  object: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Plan, name: orders-mandate }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: secretariat-undertaking-mandate-status
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/orders-history
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: orders-history }
+  subject: { namespace: commitment-demo, apiVersion: context.chthonios.org/v1, kind: Statement, name: secretariat-undertaking-mandate }
+  predicate: { namespace: context, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: status }
+  object: { namespace: context, apiVersion: skos.chthonios.org/v1, kind: Concept, name: candidate }
+---
+apiVersion: commitment.chthonios.org/v1
+kind: Coverage
+metadata: { namespace: commitment-demo, name: secretariat-plan }
+spec:
+  dcterms:
+    title: "Initial Secretariat performance coverage of the Orders plan check"
+    identifier: "[\"coverage\",\"[\\\"obligation\\\",[\\\"urn:example:orders\\\",\\\"orders-submitted\\\"],[\\\"urn:example:orders\\\",\\\"check-plan\\\"],[[\\\"submission\\\",[\\\"urn:example:orders\\\",\\\"orders-source\\\"]]]]\",[\"urn:example:orders\",\"secretariat-undertaking\"],\"performance\",[\"urn:example:orders\",\"secretariat-acceptance\"]]"
+  owl:
+    versionInfo: "1"
+  commitment:
+    responsibility: { namespace: commitment, apiVersion: skos.chthonios.org/v1, kind: Concept, name: performance }
+    attachmentKey: "[\"coverage\",\"[\\\"obligation\\\",[\\\"urn:example:orders\\\",\\\"orders-submitted\\\"],[\\\"urn:example:orders\\\",\\\"check-plan\\\"],[[\\\"submission\\\",[\\\"urn:example:orders\\\",\\\"orders-source\\\"]]]]\",[\"urn:example:orders\",\"secretariat-undertaking\"],\"performance\",[\"urn:example:orders\",\"secretariat-acceptance\"]]"
+  prov:
+    wasAttributedTo: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: SoftwareAgent, name: policy-recorder }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: plan-coverage-undertaking
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/orders-history
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: orders-history }
+  subject: { namespace: commitment-demo, apiVersion: commitment.chthonios.org/v1, kind: Coverage, name: secretariat-plan }
+  predicate: { namespace: commitment, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: undertaking }
+  object: { namespace: commitment-demo, apiVersion: commitment.chthonios.org/v1, kind: Commitment, name: secretariat-undertaking }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: plan-coverage-undertaking-status
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/orders-history
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: orders-history }
+  subject: { namespace: commitment-demo, apiVersion: context.chthonios.org/v1, kind: Statement, name: plan-coverage-undertaking }
+  predicate: { namespace: context, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: status }
+  object: { namespace: context, apiVersion: skos.chthonios.org/v1, kind: Concept, name: candidate }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: plan-secretariat
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/orders-history
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: orders-history }
+  subject: { namespace: commitment-demo, apiVersion: commitment.chthonios.org/v1, kind: Coverage, name: secretariat-plan }
+  predicate: { namespace: commitment, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: covers }
+  object: { namespace: commitment-demo, apiVersion: commitment.chthonios.org/v1, kind: Obligation, name: plan }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: plan-secretariat-status
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/orders-history
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: orders-history }
+  subject: { namespace: commitment-demo, apiVersion: context.chthonios.org/v1, kind: Statement, name: plan-secretariat }
+  predicate: { namespace: context, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: status }
+  object: { namespace: context, apiVersion: skos.chthonios.org/v1, kind: Concept, name: candidate }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: plan-coverage-basis
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/orders-history
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: orders-history }
+  subject: { namespace: commitment-demo, apiVersion: commitment.chthonios.org/v1, kind: Coverage, name: secretariat-plan }
+  predicate: { namespace: commitment, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: attachmentBasis }
+  object: { namespace: commitment-demo, apiVersion: commitment.chthonios.org/v1, kind: Decision, name: secretariat-acceptance }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: plan-coverage-basis-status
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/orders-history
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: orders-history }
+  subject: { namespace: commitment-demo, apiVersion: context.chthonios.org/v1, kind: Statement, name: plan-coverage-basis }
+  predicate: { namespace: context, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: status }
+  object: { namespace: context, apiVersion: skos.chthonios.org/v1, kind: Concept, name: candidate }
