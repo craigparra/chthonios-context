@@ -1,10 +1,10 @@
 # A vocabulary for commitments
 
-16 December 2026 · Chthonios Context · Draft for Craig’s approval
+16 December 2026 · Chthonios Context · Approved by Craig
 
 **Who owes what, to whom, under which authority, and from when until what disposition?** An overseer needs to answer for a past instant, both from the history recorded then and in light of later corrections. People, organisations and software agents can undertake duties. The answer must survive a participant’s departure, missed notifications and changes in authority.
 
-The [brief](../notes/2026-12-16-commitment-vocabulary.md) and [governance decisions](../../../../chthonios-agent-server/docs/commitments-and-custody.md) set the scope. The lifecycle below records the design choices agreed in discussion. The pack representation, first increment and exchange mapping are proposals for review.
+The [brief](../notes/2026-12-16-commitment-vocabulary.md) and [governance decisions](../../../../chthonios-agent-server/docs/commitments-and-custody.md) set the scope. The lifecycle below records the design choices agreed in discussion. Approval covers the context pack design and the scope of its first increment. The exchange mapping remains a proposal for comparison with the agent server.
 
 ## Start with a transfer
 
@@ -99,7 +99,7 @@ For an effective instant **T** and a record cutoff **K**, use the following prop
 
 For a January discharge questioned in June, a March cutoff can still show the discharge. A June finding alone leaves its effect to the governing rules. An authorised reopening from June leaves March unchanged. Invalidation back to January can establish that the duty remained outstanding in March. A separate remedial duty can instead leave the discharge intact. Check coverage independently before naming a responsible participant. Invalidating one effect does not automatically reverse every related effect.
 
-## Proposed pack representation
+## Pack representation
 
 Follow the [pack conventions](../../../AGENTS.md) and [memory design](2026-12-16-memory-vocabulary-design.md). Use namespace and prefix `commitment`, IRI `https://chthonios.org/ns/commitment#` and API version `commitment.chthonios.org/v1`. Keep definitions in that namespace and records in authorised data namespaces.
 
@@ -143,8 +143,8 @@ The proposed minimum can describe the Monday example. A general history query al
 
 The agent server’s existing transfer acceptance is one example of a decision. It supplies no general proof of standing acceptance. An obligation key also cannot serve as the identity of a formation act. One act may address several requirements and several acts may concern one occurrence. Phase 3.3b owns formation, reconciliation and convergence of retries. This document supplies expected outcomes only.
 
-## Proposed first boundary
+## First increment
 
-A first pack increment would cover the seven kinds, their relationship terms and classifications, a reader-facing application profile and isolated examples outside the default data load. Demonstrate both direct Statements and a small manifest with an item lookup. Compare the same ordinary duty before and after materialisation. Check a Friday transfer at both sides of noon, a return, a partial invalidation, concurrent reservation evidence, an amendment beyond accepted scope and the comparison cases above. Verify that individual and batch representations give the same answer and that an inaccessible history yields no invented exclusion.
+The first pack increment covers the seven kinds, their relationship terms and classifications, a reader-facing application profile and isolated examples outside the default data load. Demonstrate both direct Statements and a small manifest with an item lookup. Compare the same ordinary duty before and after materialisation. Check a Friday transfer at both sides of noon, a return, a partial invalidation, concurrent reservation evidence, an amendment beyond accepted scope and the comparison cases above. Verify that individual and batch representations give the same answer and that an inaccessible history yields no invented exclusion.
 
-Leave predicate spellings, key encoding, file layout, manifest indexing and example mechanics to the builder within those constraints. Keep policy execution, authority enforcement, transactional reservations, archive operations, live scale testing, agent code and deployment outside this vocabulary design. No implementation or release is authorised by this draft.
+Leave predicate spellings, key encoding, file layout, manifest indexing and example mechanics to the builder within those constraints. Keep policy execution, authority enforcement, transactional reservations, archive operations, live scale testing, agent code and deployment outside this vocabulary design. Design approval grants no authority to implement, deploy or release.
