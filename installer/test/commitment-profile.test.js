@@ -130,6 +130,23 @@ test('malformed records fail at the binding, graph, term or authority boundary',
   }
 });
 
+for (const [field, scalar] of [
+  ['types', 'non-acceptance'],
+  ['scopes', 'No Orders plan check'],
+]) {
+  test(`a scalar mandate ${field} field cannot authorise by substring`, () => {
+    const { docs, facts } = fixture();
+    facts.mandates[qualified(prov, 'Plan', 'orders-mandate')][0][field] = scalar;
+    assert.throws(() => validateCommitments(docs, facts), /mandate authority/);
+  });
+}
+
+test('an undertaking must use the scope its acceptance authorises', () => {
+  const { docs, facts } = fixture();
+  docs.find(doc => doc.kind === 'Commitment').spec.commitment.scopeTerms = 'Orders placement';
+  assert.throws(() => validateCommitments(docs, facts), /acceptance scope mismatch/);
+});
+
 test('a correction can replace a duty key while preserving its original record', () => {
   const { docs, facts } = fixture();
   const plan = docs.find(doc => doc.kind === 'Obligation' && doc.metadata.name === 'plan');

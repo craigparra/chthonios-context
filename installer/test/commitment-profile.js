@@ -276,9 +276,10 @@ function checkDecision(profile, id, fact, scope, type, activity, links, time) {
   assert(act.inputs?.some(pin => key(pin.ref) === key(authority)), `missing mandate input on ${id}`);
   const subjects = links.get('addresses').map(link => key(link.spec.object));
   const grants = profile.facts.mandates?.[key(authority)];
-  assert(Array.isArray(grants) && grants.some(grant => key(grant.actor) === key(actor) &&
-    grant.types?.includes(type) && grant.scopes?.includes(scope) &&
-    subjects.every(subject => grant.subjects?.some(ref => key(ref) === subject)) &&
+  assert(Array.isArray(grants) && grants.some(grant =>
+    Array.isArray(grant?.types) && Array.isArray(grant.scopes) && Array.isArray(grant.subjects) &&
+    key(grant.actor) === key(actor) && grant.types.includes(type) && grant.scopes.includes(scope) &&
+    subjects.every(subject => grant.subjects.some(ref => key(ref) === subject)) &&
     instant(grant.from, 'mandate start') <= time &&
     (grant.until === undefined || time < instant(grant.until, 'mandate end'))),
   `no mandate authority for ${id}`);
@@ -363,6 +364,8 @@ function checkCommitment(profile, id, doc) {
         `acceptance participant mismatch on ${id}`);
       assert.equal(key(objectOf(links, 'underMandate')), key(objectOf(acceptanceLinks, 'authorityBasis')),
         `acceptance mandate mismatch on ${id}`);
+      assert.equal(spec.scopeTerms, decision.spec.commitment.authorisedScope,
+        `acceptance scope mismatch on ${id}`);
       break;
     }
     case 'Coverage':
