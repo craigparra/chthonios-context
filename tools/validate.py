@@ -54,7 +54,7 @@ for p in [f"{v}/{f}.yaml" for v in VOCABS for f in ["classes", "properties", "in
 for p in ["memory/examples/acceptance.yaml", "memory/examples/ledger.yaml",
           "memory/examples/private-response.yaml", "memory/examples/correction.yaml",
           "memory/examples/preservation.yaml",
-          "commitment/examples/orders.yaml"]:
+          "commitment/examples/orders.yaml", "commitment/examples/handover.yaml"]:
     check_file(p, strict=True)
 
 ex = docs("rdfs/examples.yaml")
@@ -249,7 +249,7 @@ check("Coverage with a Commitment as undertaking", coverage({"undertaking": unde
 check("a prov Activity using a Decision", mk(PROVG, "Activity", "review", "context", {"prov": {"used": r9("commitment", "Decision", "transfer")}}))
 check("negative: misspelt commitment:undertaking", coverage({"undertkaing": undertaking}), False)
 check("negative: a Plan as undertaking", coverage({"undertaking": r9("prov", "Plan", "transfer")}), False)
-check("Coverage with an earlier Coverage under the same undertaking", coverage({"previousCoverage": r9("commitment", "Coverage", "first-period")}))
+check("Coverage with a Coverage reference as previous coverage", coverage({"previousCoverage": r9("commitment", "Coverage", "first-period")}))
 check("negative: an Obligation as previous coverage", coverage({"previousCoverage": r9("commitment", "Obligation", "duty")}), False)
 check("negative: commitment:effectType on a Recollection", mk(MEMORY, "Recollection", "entry", "context", {"commitment": {"effectType": r9("skos", "Concept", "attach")}}), False)
 

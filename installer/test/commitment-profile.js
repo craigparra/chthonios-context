@@ -130,7 +130,7 @@ function concept(ref, namespace, scheme, label) {
   return value.metadata.name.toLowerCase();
 }
 
-function instant(value, label) {
+export function instant(value, label) {
   const match = typeof value === 'string' && value.match(
     /^(\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d)(?:\.(\d{1,3}))?(Z|[+-]\d\d:\d\d)$/);
   const time = match ? Date.parse(value) : NaN;
@@ -292,6 +292,8 @@ function checkCoverage(profile, id, doc, links, capacity) {
   const logicalKey = coverageKey(duty.spec.dcterms?.identifier, undertaking.identity, capacity, attachment.identity);
   assert.equal(doc.spec.dcterms?.identifier, logicalKey, `wrong coverage key on ${id}`);
   assert.equal(doc.spec.commitment.attachmentKey, logicalKey, `wrong attachment key on ${id}`);
+  assert(!profile.coverage.has(logicalKey), `duplicate logical coverage on ${id}`);
+  profile.coverage.set(logicalKey, doc);
   const previous = objectOf(links, 'previousCoverage');
   if (previous) {
     const priorLinks = profile.links.get(key(previous));
@@ -303,6 +305,13 @@ function checkCoverage(profile, id, doc, links, capacity) {
     assert.notEqual(prior.spec.dcterms?.identifier, logicalKey, `return needs a distinct previous coverage on ${id}`);
     assert.equal(key(prior.spec.commitment.responsibility), key(doc.spec.commitment.responsibility),
       `previous coverage has a different responsibility on ${id}`);
+    const basisTime = basis => {
+      const record = resolve(profile.records, basis, 'occurrence');
+      const value = record.spec.commitment?.decidedAt ?? recordFacts(profile, key(basis)).occurredAt;
+      return instant(value, 'attachment basis time');
+    };
+    assert(basisTime(attachment.ref) > basisTime(objectOf(priorLinks, 'attachmentBasis')),
+      `previous coverage must have an earlier attachment basis on ${id}`);
   }
 }
 
@@ -430,7 +439,7 @@ function checkCorrections(profile) {
 }
 
 export function validateCommitments(docs, facts) {
-  const profile = { records: index(docs), links: new Map(), pins: new Map(), duties: new Map(), facts };
+  const profile = { records: index(docs), links: new Map(), pins: new Map(), duties: new Map(), coverage: new Map(), facts };
   const statements = new Map();
   for (const [id, doc] of profile.records) {
     const required = Object.hasOwn(linksByKind, doc.kind);
@@ -439,8 +448,9 @@ export function validateCommitments(docs, facts) {
     }
     if (doc.apiVersion === context && doc.kind === 'Statement') statements.set(id, doc);
     if (required || facts.pins?.[id] && !statements.has(id)) bind(profile, id, refOf(doc));
-    if (doc.apiVersion === prov && doc.kind === 'Activity' && facts.records?.[id]) {
-      checkActivity(profile, id, doc);
+    if (doc.apiVersion === prov && facts.records?.[id]) {
+      if (doc.kind === 'Activity') checkActivity(profile, id, doc);
+      else recordFacts(profile, id);
     }
   }
   checkStatements(profile, statements);
