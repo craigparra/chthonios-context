@@ -4,6 +4,7 @@ import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { parseAllDocuments } from 'yaml';
 import { readVocabularies } from '../src/build/vocabularies.js';
 import { buildPlan } from '../src/build/plan.js';
 import { buildManifest } from '../src/build/manifest.js';
@@ -11,7 +12,8 @@ import { buildBundle } from '../src/build/bundle.js';
 
 const root = fileURLToPath(new URL('../..', import.meta.url));
 const vocabs = readVocabularies(root);
-const manifest = buildManifest(root, buildPlan(root, vocabs));
+const plan = buildPlan(root, vocabs);
+const manifest = buildManifest(root, plan);
 const opts = { repoRoot: root, version: '0.1.0', commit: 'abc', serverImage: 'craigparra/chthonios:unstable' };
 
 test('the manifest lists the canary', () => {
@@ -122,6 +124,23 @@ test('commitment installs seven kinds, their references, schemes, terms and docu
   };
   assert.deepEqual(names('typed-resources', 'ConceptScheme', skos, 'commitment'), Object.keys(schemes).sort());
   assert.deepEqual(names('typed-resources', 'Concept', skos, 'commitment'), Object.values(schemes).flat().sort());
+
+  // The manifest lists identities. Check membership in the resources the plan applies.
+  const instances = plan.steps.find((step) => step.id === 'typed-resources').files
+    .find((file) => file === 'commitment/instances.yaml');
+  assert.ok(instances);
+  const concepts = parseAllDocuments(readFileSync(join(root, instances), 'utf8'))
+    .map((doc) => doc.toJS()).filter((item) => item.apiVersion === skos && item.kind === 'Concept');
+  for (const [name, members] of Object.entries(schemes)) {
+    const group = concepts.filter((item) => item.spec.skos.inScheme.name === name);
+    assert.deepEqual(group.map((item) => item.metadata.name).sort(), [...members].sort(), name);
+    for (const item of group) {
+      assert.deepEqual(item.spec.skos.inScheme, {
+        apiVersion: skos, namespace: 'commitment', kind: 'ConceptScheme', name,
+      });
+    }
+  }
+
   assert.deepEqual(manifest.entries.filter((e) => e.step === 'documents' && e.namespace === 'commitment')
     .map((e) => e.document), ['index.md', 'index.ttl']);
   assert.ok(!manifest.entries.some((e) => e.apiVersion === 'commitment.chthonios.org/v1'));
