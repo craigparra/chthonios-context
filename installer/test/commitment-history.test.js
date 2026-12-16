@@ -207,6 +207,42 @@ test('without evidence of successor acceptance the outgoing period continues', (
   assert.deepEqual(readHistory(input, noon, '2027-01-11T09:00:01Z').holders.performance, ['programme-office']);
 });
 
+test('a mandate first recorded after the cutoff cannot authorise the transfer or discharge', () => {
+  const input = fixture();
+  const mandate = byId(input, 'orders-handover-mandate');
+  const available = '2027-01-11T09:00:01Z';
+  input.facts.records[mandate] = { ...recorded(input, 'orders-transfer'), recordedAt: available };
+  const pending = readHistory(input, noon, entered);
+  const placement = readHistory(input, noon, entered, 'placement');
+  assert(!pending.evidence.includes(mandate));
+  assert(!placement.evidence.includes(mandate));
+  assert.deepEqual(pending.holders.performance, ['secretariat']);
+  assert.equal(placement.state, 'open');
+  assert.deepEqual(readHistory(input, noon, available).holders.performance, ['programme-office']);
+  assert.equal(readHistory(input, noon, available, 'placement').state, 'discharged');
+});
+
+test('missing effective time in the transfer instrument leaves the outgoing period in place', () => {
+  const input = fixture();
+  delete input.facts.transferTerms[byId(input, 'transfer-instrument')].effectiveAt;
+  assert.deepEqual(readHistory(input, noon, entered).holders.performance, ['secretariat']);
+  assert.equal(readHistory(input, noon, entered, 'placement').state, 'open');
+});
+
+test('a noon discharge cannot close a placement duty that first arose at 13:00', () => {
+  const input = fixture();
+  const triggeredAt = '2027-01-08T13:00:00Z';
+  const request = named(input.docs, 'placement-request');
+  request.spec.prov.endedAtTime = triggeredAt;
+  Object.assign(recorded(input, 'placement-request'), { occurredAt: triggeredAt, recordedAt: triggeredAt });
+
+  assert.equal(readHistory(input, noon, entered, 'placement').state, 'unestablished');
+  const placement = readHistory(input, triggeredAt, entered, 'placement');
+  assert.equal(placement.state, 'open');
+  assert(!placement.effects.includes(byId(input, 'placement-discharge')));
+  assert.deepEqual(readHistory(input, triggeredAt, entered).holders.performance, ['programme-office']);
+});
+
 test('express overlap retains both periods through the exclusive end', () => {
   const input = fixture();
   const end = '2027-01-08T13:00:00Z';

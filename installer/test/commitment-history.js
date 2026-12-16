@@ -35,7 +35,8 @@ export function historyAt(profile, duty, validAt, recordedBy) {
   const hasSubjects = (decision, targetDuty) =>
     related(targetDuty, 'concerns').every(id => related(decision, 'addresses').includes(id));
   const actOf = id => key(records.get(id).spec.prov.wasGeneratedBy);
-  const visibleDecision = id => kindIs(id, 'Decision') && visible(id) && visible(actOf(id));
+  const visibleDecision = id => kindIs(id, 'Decision') && visible(id) && visible(actOf(id)) &&
+    visible(one(id, 'authorityBasis'));
   const authority = (decision, targetDuty) => visibleDecision(decision) &&
     one(decision, 'actor') === one(targetDuty, 'governingAuthority') && hasSubjects(decision, targetDuty);
 
@@ -96,7 +97,7 @@ export function historyAt(profile, duty, validAt, recordedBy) {
     const instrument = instruments[0];
     const terms = facts.transferTerms[instrument];
     const { incoming, outgoing, placement } = terms;
-    if (!incoming?.ref || !outgoing?.ref) return;
+    if (!incoming?.ref || !outgoing?.ref || terms.effectiveAt === undefined) return;
     const successor = key(incoming.ref);
     const predecessor = key(outgoing.ref);
     const plan = one(successor, 'covers');
@@ -126,7 +127,8 @@ export function historyAt(profile, duty, validAt, recordedBy) {
 
   function justify(effect) {
     const { id, target, type, decision, support, start, revises } = effect;
-    if (!(policyKnown && visible(target) && one(id, 'appliesRule') === ruleId && support.every(visible))) return;
+    if (!(policyKnown && start >= triggered && visible(target) &&
+      one(id, 'appliesRule') === ruleId && support.every(visible))) return;
     if (revises && type !== 'invalidate') return;
     if (type === 'invalidate') {
       const earlier = effectRecords.get(revises);
@@ -136,7 +138,7 @@ export function historyAt(profile, duty, validAt, recordedBy) {
     } else if (type === 'attach' && isPlan && kindIs(target, 'Coverage') && !decision) {
       const evidence = accepted(target, start);
       if (evidence && evidence[0] === one(target, 'attachmentBasis') && support.includes(evidence[0]) &&
-        support.includes(trigger) && triggered <= start && decided(evidence[0]) === start) return { evidence };
+        support.includes(trigger) && decided(evidence[0]) === start) return { evidence };
     } else if (['attach', 'detach', 'discharge'].includes(type) && decision) {
       return transfer(effect);
     }
