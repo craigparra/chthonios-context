@@ -275,6 +275,12 @@ function checkDecision(profile, id, fact, scope, type, activity, links, time) {
   assert(instant(fact.recordedAt, 'record time') >= time, `record time precedes decision on ${id}`);
   assert(act.inputs?.some(pin => key(pin.ref) === key(authority)), `missing mandate input on ${id}`);
   const subjects = links.get('addresses').map(link => key(link.spec.object));
+  for (const finding of outgoing(profile, id, 'reliesOn')) {
+    const report = profile.records.get(finding);
+    assert(instant(report.spec.commitment.assessedAt, 'assessment time') <= time &&
+      (key(report.spec.prov.wasGeneratedBy) === key(activity) ||
+       act.inputs.some(input => key(input.ref) === finding)), 'missing or later decision input');
+  }
   const grants = profile.facts.mandates?.[key(authority)];
   assert(Array.isArray(grants) && grants.some(grant =>
     Array.isArray(grant?.types) && Array.isArray(grant.scopes) && Array.isArray(grant.subjects) &&
@@ -386,11 +392,7 @@ function checkCommitment(profile, id, doc) {
       const assessed = instant(spec.assessedAt, 'assessment time');
       assert(instant(fact.recordedAt, 'record time') >= assessed, `record time precedes assessment on ${id}`);
       assert(instant(fact.evaluatedAt, 'time assessed') <= assessed, `assessment precedes time assessed on ${id}`);
-      if (activity) {
-        const act = recordFacts(profile, key(activity));
-        assert.equal(key(act.actor), key(objectOf(links, 'assessor')), `wrong assessment actor on ${id}`);
-        assert.equal(instant(act.occurredAt, 'act time'), assessed, `wrong assessment act time on ${id}`);
-      }
+      checkAssessment(profile, id, activity, links, assessed);
       break;
     }
     case 'Decision':
@@ -494,4 +496,43 @@ function membershipIndex(profile) {
     else index.set(pair, row);
   }
   return index;
+}
+
+// The review cases cite independent expected pins, including a Statement *itself*.
+// The links index instead stores the pin of that Statement's object.
+export function checkedAddress(profile, pin) {
+  comparePin(profile, pin.ref, pin, 'review input');
+  return key(pin.ref);
+}
+
+export function outgoing(profile, id, role) {
+  return (profile.links.get(id)?.get(role) ?? []).map(link => key(link.spec.object));
+}
+
+function checkAssessment(profile, id, activity, links, assessed) {
+  assert(activity, 'missing assessment act');
+  const act = recordFacts(profile, key(activity));
+  assert.equal(key(act.actor), key(objectOf(links, 'assessor')), 'wrong assessment actor');
+  assert.equal(instant(act.occurredAt, 'act time'), assessed, 'wrong assessment act time');
+  const target = key(objectOf(links, 'assesses'));
+  if (profile.records.get(target).kind === 'Obligation') {
+    assert.equal(key(objectOf(links, 'criterion')), outgoing(profile, target, 'arisesUnder')[0],
+      'wrong assessment criterion');
+  }
+  for (const evidence of outgoing(profile, id, 'examined')) {
+    const record = profile.records.get(evidence);
+    if (record.apiVersion === context && record.kind === 'Statement') continue;
+    assert(act.inputs.some(pin => key(pin.ref) === evidence), 'missing examined input');
+    assert(instant(recordFacts(profile, evidence).recordedAt, 'evidence entry') <= assessed,
+      'assessment precedes evidence');
+  }
+  for (const other of outgoing(profile, id, 'challenges')) {
+    assert.equal(outgoing(profile, other, 'assesses')[0], target, 'wrong challenge target');
+    const claim = outgoing(profile, id, 'examined').filter(evidence => {
+      const record = profile.records.get(evidence);
+      return record.apiVersion === context && record.kind === 'Statement';
+    });
+    assert(claim.length === 1 && outgoing(profile, other, 'examined').includes(claim[0]),
+      'expected the challenged claim Statement');
+  }
 }

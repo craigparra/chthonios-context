@@ -2,7 +2,7 @@
 // revisions, provenance, graphs and mandate grants against the supplied facts.
 import assert from 'node:assert/strict';
 import { key } from './memory-profile.js';
-import { instant } from './commitment-profile.js';
+import { instant, outgoing } from './commitment-profile.js';
 import { custodyHistory } from './commitment-inclusion.js';
 
 const addressOf = ({ apiVersion, kind, metadata: { namespace, name } }) =>
@@ -28,11 +28,11 @@ export function historyAt(profile, duty, validAt, recordedBy) {
   }
   const dutyRecord = profile.duties.get(duty);
   assert(dutyRecord, 'unknown obligation key');
-  const { records, links, pins, facts } = profile;
-  const related = (id, role) => (links.get(id)?.get(role) ?? []).map(link => key(link.spec.object));
+  const { records, pins, facts } = profile;
+  const related = (id, role) => outgoing(profile, id, role);
   const one = (id, role) => related(id, role)[0];
   const visible = id => {
-    if (!id) return false;
+    if (!id || (profile.permitted && !profile.permitted(id))) return false;
     const fact = facts.records?.[id];
     return fact ? instant(fact.recordedAt, 'record time') <= cutoff : records.has(id);
   };
@@ -57,6 +57,12 @@ export function historyAt(profile, duty, validAt, recordedBy) {
   }
   const triggered = triggerIsDecision ? decided(trigger) : occurred(trigger);
   if (triggered > at) return empty('unestablished');
+
+  const ruling = placementRuling(profile, visible);
+  const remedy = facts.reconsideration?.remedy;
+  if (remedy && key(remedy.ref) === dutyId && !(ruling?.outcome === 'remedy' &&
+    ruling.decision === trigger && samePin(remedy, pins.get(dutyId)) &&
+    one(dutyId, 'relatedDuty') === ruling.subject)) return empty('unestablished');
 
   const effectRecords = new Map();
   for (const [id, doc] of records) {
@@ -134,6 +140,16 @@ export function historyAt(profile, duty, validAt, recordedBy) {
     const { id, target, type, decision, support, start, revises } = effect;
     if (!(policyKnown && start >= triggered && visible(target) &&
       one(id, 'appliesRule') === ruleId && support.every(visible))) return;
+    if (decision && (related(decision, 'reliesOn').length ||
+      (facts.reconsideration?.decision && key(facts.reconsideration.decision.ref) === decision))) {
+      const previous = effectRecords.get(revises);
+      if (ruling?.decision !== decision || ruling.outcome !== type || ruling.prior !== revises ||
+        target !== ruling.subject || !support.includes(revises) || !previous || !transfer(previous)) return;
+      const evidence = ruling.findings;
+      if (type === 'reopen' && start === decided(decision) && start > previous.start) return { evidence };
+      if (type === 'invalidate' && start === previous.start) return { evidence };
+      return;
+    }
     if (revises && type !== 'invalidate') return;
     if (type === 'invalidate') {
       const earlier = effectRecords.get(revises);
@@ -197,7 +213,8 @@ export function historyAt(profile, duty, validAt, recordedBy) {
     selected.push(effect.id);
     evidence.push(effect.target, ...effect.support, ...effect.evidence);
     if (effect.decision) evidence.push(effect.decision, actOf(effect.decision), one(effect.decision, 'authorityBasis'));
-    if (effect.type === 'discharge') result.state = 'discharged';
+    if (effect.type === 'discharge' &&
+      !effects.some(e => e.type === 'reopen' && e.revises === effect.id)) result.state = 'discharged';
     if (effect.type !== 'attach') continue;
     const endings = effects.filter(end => end.type === 'detach' && end.target === effect.target);
     if (endings.some(end => end.start <= effect.start)) result.state = 'conflict';
@@ -224,4 +241,38 @@ export function historyAt(profile, duty, validAt, recordedBy) {
   result.evidence = sorted(evidence);
   for (const role of Object.keys(result.holders)) result.holders[role] = sorted(result.holders[role]);
   return result;
+}
+
+// The placement ruling is a supplied alternative, independently of the Effect
+// claiming to implement it. No finding alone carries the adjudicator's authority.
+export function placementRuling(profile, visible) {
+  const { reconsideration: terms } = profile.facts;
+  if (!['invalidate', 'reopen', 'remedy'].includes(terms?.outcome) || !terms.decision ||
+    !terms.rule || !terms.policy || !terms.prior || !Array.isArray(terms.findings) ||
+    !visible(key(terms.decision.ref))) return;
+  const { records, pins } = profile;
+  const decision = key(terms.decision.ref);
+  const prior = key(terms.prior.ref);
+  const rule = key(terms.rule.ref);
+  const policy = key(terms.policy.ref);
+  const subject = outgoing(profile, prior, 'affects')[0];
+  const one = (id, role) => outgoing(profile, id, role)[0];
+  const findings = terms.findings.map(pin => key(pin.ref));
+  const basis = [terms.decision, terms.prior, terms.rule, terms.policy, ...terms.findings];
+  if (!basis.every(pin => visible(key(pin.ref)) && samePin(pin, pins.get(key(pin.ref)))) ||
+    !ordersRevision(pins.get(rule), 'place-record') || !ordersRevision(pins.get(policy), 'orders-policy-v1') ||
+    one(rule, 'governedBy') !== policy || one(subject, 'arisesUnder') !== rule ||
+    one(prior, 'appliesRule') !== rule || typeOf(records.get(prior), 'effectType') !== 'discharge' ||
+    typeOf(records.get(decision), 'decisionType') !== 'adjudication' ||
+    !visible(one(decision, 'authorityBasis')) || !visible(key(records.get(decision).spec.prov.wasGeneratedBy)) ||
+    one(decision, 'actor') !== one(subject, 'governingAuthority') ||
+    one(decision, 'addresses') !== one(subject, 'concerns') ||
+    scopeOf(records.get(decision)) !== records.get(rule).spec.commitment.applicability) return;
+  const relied = outgoing(profile, decision, 'reliesOn');
+  if (relied.length !== 2 || findings.length !== 2 ||
+    !findings.every(id => relied.includes(id) && one(id, 'assesses') === subject &&
+      one(id, 'assessor') !== one(decision, 'actor') &&
+      visible(key(records.get(id).spec.prov.wasGeneratedBy)) && outgoing(profile, id, 'examined').every(visible)) ||
+    !outgoing(profile, findings[1], 'challenges').includes(findings[0])) return;
+  return { decision, findings, subject, prior, outcome: terms.outcome };
 }

@@ -56,7 +56,8 @@ for p in ["memory/examples/acceptance.yaml", "memory/examples/ledger.yaml",
           "memory/examples/preservation.yaml",
           "commitment/examples/orders.yaml", "commitment/examples/handover.yaml",
           "commitment/examples/custody.yaml", "commitment/examples/inclusion.yaml",
-          "commitment/examples/exception.yaml"]:
+          "commitment/examples/exception.yaml", "commitment/examples/review.yaml",
+          "commitment/examples/challenge.yaml"]:
     check_file(p, strict=True)
 
 ex = docs("rdfs/examples.yaml")

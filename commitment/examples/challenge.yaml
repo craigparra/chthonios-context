@@ -1,0 +1,694 @@
+# Protected offline graph. Choose placement-correction OR replace-record according to the adjudication terms.
+---
+apiVersion: prov.chthonios.org/v1
+kind: Entity
+metadata: { namespace: commitment-demo, name: sealed-review }
+spec:
+  dcterms:
+    title: "Protected placement review"
+    identifier: "sealed-review"
+  owl:
+    versionInfo: "1"
+  prov:
+    wasAttributedTo: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Person, name: auditor }
+---
+apiVersion: prov.chthonios.org/v1
+kind: Entity
+metadata: { namespace: commitment-demo, name: failure-log }
+spec:
+  dcterms:
+    title: "Archive receipt rejects the item despite the transfer"
+    identifier: "failure-log"
+  owl:
+    versionInfo: "1"
+  prov:
+    wasAttributedTo: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Person, name: auditor }
+---
+apiVersion: prov.chthonios.org/v1
+kind: Activity
+metadata: { namespace: commitment-demo, name: placement-failed-act }
+spec:
+  dcterms:
+    title: "Was custody established on transfer?"
+    identifier: "placement-failed-act"
+  owl:
+    versionInfo: "1"
+  prov:
+    wasAssociatedWith: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Person, name: auditor }
+    used: [{ namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: failure-log }]
+    endedAtTime: "2027-06-02T00:00:00Z"
+---
+apiVersion: commitment.chthonios.org/v1
+kind: Determination
+metadata: { namespace: commitment-demo, name: placement-failed }
+spec:
+  dcterms:
+    title: "Was custody established on transfer?"
+    identifier: "placement-failed"
+  owl:
+    versionInfo: "1"
+  prov:
+    wasGeneratedBy: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Activity, name: placement-failed-act }
+    wasAttributedTo: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Person, name: auditor }
+  commitment:
+    question: "Was custody established on transfer?"
+    assessedAt: "2027-06-02T00:00:00Z"
+    reasoning: "The rejection contradicts the claim that the transfer discharged placement."
+    outcome: { namespace: commitment, apiVersion: skos.chthonios.org/v1, kind: Concept, name: unsatisfied }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: placement-failed-assessor
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/sealed-review
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: sealed-review }
+  subject: { namespace: commitment-demo, apiVersion: commitment.chthonios.org/v1, kind: Determination, name: placement-failed }
+  predicate: { namespace: commitment, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: assessor }
+  object: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Person, name: auditor }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: placement-failed-assessor-status
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/sealed-review
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: sealed-review }
+  subject: { namespace: commitment-demo, apiVersion: context.chthonios.org/v1, kind: Statement, name: placement-failed-assessor }
+  predicate: { namespace: context, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: status }
+  object: { namespace: context, apiVersion: skos.chthonios.org/v1, kind: Concept, name: candidate }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: placement-failed-assesses
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/sealed-review
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: sealed-review }
+  subject: { namespace: commitment-demo, apiVersion: commitment.chthonios.org/v1, kind: Determination, name: placement-failed }
+  predicate: { namespace: commitment, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: assesses }
+  object: { namespace: commitment-demo, apiVersion: commitment.chthonios.org/v1, kind: Obligation, name: placement }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: placement-failed-assesses-status
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/sealed-review
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: sealed-review }
+  subject: { namespace: commitment-demo, apiVersion: context.chthonios.org/v1, kind: Statement, name: placement-failed-assesses }
+  predicate: { namespace: context, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: status }
+  object: { namespace: context, apiVersion: skos.chthonios.org/v1, kind: Concept, name: candidate }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: placement-failed-criterion
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/sealed-review
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: sealed-review }
+  subject: { namespace: commitment-demo, apiVersion: commitment.chthonios.org/v1, kind: Determination, name: placement-failed }
+  predicate: { namespace: commitment, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: criterion }
+  object: { namespace: commitment-demo, apiVersion: commitment.chthonios.org/v1, kind: Requirement, name: place-record }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: placement-failed-criterion-status
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/sealed-review
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: sealed-review }
+  subject: { namespace: commitment-demo, apiVersion: context.chthonios.org/v1, kind: Statement, name: placement-failed-criterion }
+  predicate: { namespace: context, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: status }
+  object: { namespace: context, apiVersion: skos.chthonios.org/v1, kind: Concept, name: candidate }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: placement-failed-examined-0
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/sealed-review
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: sealed-review }
+  subject: { namespace: commitment-demo, apiVersion: commitment.chthonios.org/v1, kind: Determination, name: placement-failed }
+  predicate: { namespace: commitment, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: examined }
+  object: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: failure-log }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: placement-failed-examined-0-status
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/sealed-review
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: sealed-review }
+  subject: { namespace: commitment-demo, apiVersion: context.chthonios.org/v1, kind: Statement, name: placement-failed-examined-0 }
+  predicate: { namespace: context, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: status }
+  object: { namespace: context, apiVersion: skos.chthonios.org/v1, kind: Concept, name: candidate }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: placement-failed-examined-1
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/sealed-review
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: sealed-review }
+  subject: { namespace: commitment-demo, apiVersion: commitment.chthonios.org/v1, kind: Determination, name: placement-failed }
+  predicate: { namespace: commitment, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: examined }
+  object: { namespace: commitment-demo, apiVersion: context.chthonios.org/v1, kind: Statement, name: transfer-placement }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: placement-failed-examined-1-status
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/sealed-review
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: sealed-review }
+  subject: { namespace: commitment-demo, apiVersion: context.chthonios.org/v1, kind: Statement, name: placement-failed-examined-1 }
+  predicate: { namespace: context, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: status }
+  object: { namespace: context, apiVersion: skos.chthonios.org/v1, kind: Concept, name: candidate }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: challenge-link
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/sealed-review
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: sealed-review }
+  subject: { namespace: commitment-demo, apiVersion: commitment.chthonios.org/v1, kind: Determination, name: placement-failed }
+  predicate: { namespace: commitment, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: challenges }
+  object: { namespace: commitment-demo, apiVersion: commitment.chthonios.org/v1, kind: Determination, name: placement-met }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: challenge-link-status
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/sealed-review
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: sealed-review }
+  subject: { namespace: commitment-demo, apiVersion: context.chthonios.org/v1, kind: Statement, name: challenge-link }
+  predicate: { namespace: context, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: status }
+  object: { namespace: context, apiVersion: skos.chthonios.org/v1, kind: Concept, name: candidate }
+---
+apiVersion: prov.chthonios.org/v1
+kind: Plan
+metadata: { namespace: commitment-demo, name: review-mandate }
+spec:
+  dcterms:
+    title: "Adjudicate the specific placement dispute"
+    identifier: "review-mandate"
+  owl:
+    versionInfo: "1"
+  prov:
+    wasAttributedTo: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Person, name: overseer }
+---
+apiVersion: commitment.chthonios.org/v1
+kind: Requirement
+metadata: { namespace: commitment-demo, name: remediate }
+spec:
+  dcterms:
+    title: "Secure a new placement"
+    identifier: "remediate"
+  owl:
+    versionInfo: "1"
+  prov:
+    wasAttributedTo: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: SoftwareAgent, name: policy-recorder }
+  commitment:
+    triggerRule: "An adjudicator orders remediation."
+    unitRule: "One per subject."
+    applicability: "Orders records awaiting placement"
+    performanceMode: { namespace: commitment, apiVersion: skos.chthonios.org/v1, kind: Concept, name: independent }
+    satisfactionRule: "Obtain a replacement receipt."
+    consequenceRule: "Preserve the original discharge."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: remediate-policy
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/sealed-review
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: sealed-review }
+  subject: { namespace: commitment-demo, apiVersion: commitment.chthonios.org/v1, kind: Requirement, name: remediate }
+  predicate: { namespace: commitment, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: governedBy }
+  object: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Plan, name: orders-policy-v1 }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: remediate-policy-status
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/sealed-review
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: sealed-review }
+  subject: { namespace: commitment-demo, apiVersion: context.chthonios.org/v1, kind: Statement, name: remediate-policy }
+  predicate: { namespace: context, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: status }
+  object: { namespace: context, apiVersion: skos.chthonios.org/v1, kind: Concept, name: candidate }
+---
+apiVersion: prov.chthonios.org/v1
+kind: Activity
+metadata: { namespace: commitment-demo, name: placement-ruling-act }
+spec:
+  dcterms:
+    title: "Resolve disputed placement"
+    identifier: "placement-ruling-act"
+  owl:
+    versionInfo: "1"
+  prov:
+    wasAssociatedWith: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Person, name: overseer }
+    used: [{ namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Plan, name: review-mandate }, { namespace: commitment-demo, apiVersion: commitment.chthonios.org/v1, kind: Determination, name: placement-met }, { namespace: commitment-demo, apiVersion: commitment.chthonios.org/v1, kind: Determination, name: placement-failed }]
+    endedAtTime: "2027-06-10T00:00:00Z"
+---
+apiVersion: commitment.chthonios.org/v1
+kind: Decision
+metadata: { namespace: commitment-demo, name: placement-ruling }
+spec:
+  dcterms:
+    title: "Resolve disputed placement"
+    identifier: "placement-ruling"
+  owl:
+    versionInfo: "1"
+  commitment:
+    decisionType: { namespace: commitment, apiVersion: skos.chthonios.org/v1, kind: Concept, name: adjudication }
+    decidedAt: "2027-06-10T00:00:00Z"
+    authorisedScope: "Orders records awaiting placement"
+  prov:
+    wasAttributedTo: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Person, name: overseer }
+    wasGeneratedBy: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Activity, name: placement-ruling-act }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: placement-ruling-actor
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/sealed-review
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: sealed-review }
+  subject: { namespace: commitment-demo, apiVersion: commitment.chthonios.org/v1, kind: Decision, name: placement-ruling }
+  predicate: { namespace: commitment, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: actor }
+  object: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Person, name: overseer }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: placement-ruling-actor-status
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/sealed-review
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: sealed-review }
+  subject: { namespace: commitment-demo, apiVersion: context.chthonios.org/v1, kind: Statement, name: placement-ruling-actor }
+  predicate: { namespace: context, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: status }
+  object: { namespace: context, apiVersion: skos.chthonios.org/v1, kind: Concept, name: candidate }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: placement-ruling-basis
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/sealed-review
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: sealed-review }
+  subject: { namespace: commitment-demo, apiVersion: commitment.chthonios.org/v1, kind: Decision, name: placement-ruling }
+  predicate: { namespace: commitment, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: authorityBasis }
+  object: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Plan, name: review-mandate }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: placement-ruling-basis-status
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/sealed-review
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: sealed-review }
+  subject: { namespace: commitment-demo, apiVersion: context.chthonios.org/v1, kind: Statement, name: placement-ruling-basis }
+  predicate: { namespace: context, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: status }
+  object: { namespace: context, apiVersion: skos.chthonios.org/v1, kind: Concept, name: candidate }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: placement-ruling-subject
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/sealed-review
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: sealed-review }
+  subject: { namespace: commitment-demo, apiVersion: commitment.chthonios.org/v1, kind: Decision, name: placement-ruling }
+  predicate: { namespace: commitment, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: addresses }
+  object: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: placement-source }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: placement-ruling-subject-status
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/sealed-review
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: sealed-review }
+  subject: { namespace: commitment-demo, apiVersion: context.chthonios.org/v1, kind: Statement, name: placement-ruling-subject }
+  predicate: { namespace: context, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: status }
+  object: { namespace: context, apiVersion: skos.chthonios.org/v1, kind: Concept, name: candidate }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: placement-ruling-relies-0
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/sealed-review
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: sealed-review }
+  subject: { namespace: commitment-demo, apiVersion: commitment.chthonios.org/v1, kind: Decision, name: placement-ruling }
+  predicate: { namespace: commitment, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: reliesOn }
+  object: { namespace: commitment-demo, apiVersion: commitment.chthonios.org/v1, kind: Determination, name: placement-met }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: placement-ruling-relies-0-status
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/sealed-review
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: sealed-review }
+  subject: { namespace: commitment-demo, apiVersion: context.chthonios.org/v1, kind: Statement, name: placement-ruling-relies-0 }
+  predicate: { namespace: context, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: status }
+  object: { namespace: context, apiVersion: skos.chthonios.org/v1, kind: Concept, name: candidate }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: placement-ruling-relies-1
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/sealed-review
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: sealed-review }
+  subject: { namespace: commitment-demo, apiVersion: commitment.chthonios.org/v1, kind: Decision, name: placement-ruling }
+  predicate: { namespace: commitment, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: reliesOn }
+  object: { namespace: commitment-demo, apiVersion: commitment.chthonios.org/v1, kind: Determination, name: placement-failed }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: placement-ruling-relies-1-status
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/sealed-review
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: sealed-review }
+  subject: { namespace: commitment-demo, apiVersion: context.chthonios.org/v1, kind: Statement, name: placement-ruling-relies-1 }
+  predicate: { namespace: context, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: status }
+  object: { namespace: context, apiVersion: skos.chthonios.org/v1, kind: Concept, name: candidate }
+---
+apiVersion: commitment.chthonios.org/v1
+kind: Effect
+metadata: { namespace: commitment-demo, name: placement-correction }
+spec:
+  dcterms:
+    title: "Invalidate the placement discharge only"
+    identifier: "placement-correction"
+  owl:
+    versionInfo: "1"
+  prov:
+    wasAttributedTo: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Person, name: overseer }
+  commitment:
+    effectType: { namespace: commitment, apiVersion: skos.chthonios.org/v1, kind: Concept, name: invalidate }
+    effectiveFrom: "2027-01-08T12:00:00Z"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: placement-correction-affects
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/sealed-review
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: sealed-review }
+  subject: { namespace: commitment-demo, apiVersion: commitment.chthonios.org/v1, kind: Effect, name: placement-correction }
+  predicate: { namespace: commitment, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: affects }
+  object: { namespace: commitment-demo, apiVersion: commitment.chthonios.org/v1, kind: Obligation, name: placement }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: placement-correction-affects-status
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/sealed-review
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: sealed-review }
+  subject: { namespace: commitment-demo, apiVersion: context.chthonios.org/v1, kind: Statement, name: placement-correction-affects }
+  predicate: { namespace: context, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: status }
+  object: { namespace: context, apiVersion: skos.chthonios.org/v1, kind: Concept, name: candidate }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: placement-correction-appliesrule
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/sealed-review
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: sealed-review }
+  subject: { namespace: commitment-demo, apiVersion: commitment.chthonios.org/v1, kind: Effect, name: placement-correction }
+  predicate: { namespace: commitment, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: appliesRule }
+  object: { namespace: commitment-demo, apiVersion: commitment.chthonios.org/v1, kind: Requirement, name: place-record }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: placement-correction-appliesrule-status
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/sealed-review
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: sealed-review }
+  subject: { namespace: commitment-demo, apiVersion: context.chthonios.org/v1, kind: Statement, name: placement-correction-appliesrule }
+  predicate: { namespace: context, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: status }
+  object: { namespace: context, apiVersion: skos.chthonios.org/v1, kind: Concept, name: candidate }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: placement-correction-followsdecision
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/sealed-review
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: sealed-review }
+  subject: { namespace: commitment-demo, apiVersion: commitment.chthonios.org/v1, kind: Effect, name: placement-correction }
+  predicate: { namespace: commitment, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: followsDecision }
+  object: { namespace: commitment-demo, apiVersion: commitment.chthonios.org/v1, kind: Decision, name: placement-ruling }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: placement-correction-followsdecision-status
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/sealed-review
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: sealed-review }
+  subject: { namespace: commitment-demo, apiVersion: context.chthonios.org/v1, kind: Statement, name: placement-correction-followsdecision }
+  predicate: { namespace: context, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: status }
+  object: { namespace: context, apiVersion: skos.chthonios.org/v1, kind: Concept, name: candidate }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: placement-correction-supportedby
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/sealed-review
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: sealed-review }
+  subject: { namespace: commitment-demo, apiVersion: commitment.chthonios.org/v1, kind: Effect, name: placement-correction }
+  predicate: { namespace: commitment, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: supportedBy }
+  object: { namespace: commitment-demo, apiVersion: commitment.chthonios.org/v1, kind: Effect, name: placement-discharge }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: placement-correction-supportedby-status
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/sealed-review
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: sealed-review }
+  subject: { namespace: commitment-demo, apiVersion: context.chthonios.org/v1, kind: Statement, name: placement-correction-supportedby }
+  predicate: { namespace: context, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: status }
+  object: { namespace: context, apiVersion: skos.chthonios.org/v1, kind: Concept, name: candidate }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: placement-correction-reviseseffect
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/sealed-review
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: sealed-review }
+  subject: { namespace: commitment-demo, apiVersion: commitment.chthonios.org/v1, kind: Effect, name: placement-correction }
+  predicate: { namespace: commitment, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: revisesEffect }
+  object: { namespace: commitment-demo, apiVersion: commitment.chthonios.org/v1, kind: Effect, name: placement-discharge }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: placement-correction-reviseseffect-status
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/sealed-review
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: sealed-review }
+  subject: { namespace: commitment-demo, apiVersion: context.chthonios.org/v1, kind: Statement, name: placement-correction-reviseseffect }
+  predicate: { namespace: context, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: status }
+  object: { namespace: context, apiVersion: skos.chthonios.org/v1, kind: Concept, name: candidate }
+---
+apiVersion: commitment.chthonios.org/v1
+kind: Obligation
+metadata: { namespace: commitment-demo, name: replace-record }
+spec:
+  dcterms:
+    title: "Alternative remedy when ordered instead of invalidation"
+    identifier: "[\"obligation\",[\"urn:example:orders\",\"placement-ruling\"],[\"urn:example:orders\",\"remediate\"],[[\"subject\",[\"urn:example:orders\",\"placement-source\"]]]]"
+  owl:
+    versionInfo: "1"
+  prov:
+    wasAttributedTo: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: SoftwareAgent, name: policy-recorder }
+  commitment:
+    dueAt: "2027-06-30T00:00:00Z"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: replace-record-rule
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/sealed-review
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: sealed-review }
+  subject: { namespace: commitment-demo, apiVersion: commitment.chthonios.org/v1, kind: Obligation, name: replace-record }
+  predicate: { namespace: commitment, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: arisesUnder }
+  object: { namespace: commitment-demo, apiVersion: commitment.chthonios.org/v1, kind: Requirement, name: remediate }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: replace-record-rule-status
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/sealed-review
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: sealed-review }
+  subject: { namespace: commitment-demo, apiVersion: context.chthonios.org/v1, kind: Statement, name: replace-record-rule }
+  predicate: { namespace: context, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: status }
+  object: { namespace: context, apiVersion: skos.chthonios.org/v1, kind: Concept, name: candidate }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: replace-record-trigger
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/sealed-review
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: sealed-review }
+  subject: { namespace: commitment-demo, apiVersion: commitment.chthonios.org/v1, kind: Obligation, name: replace-record }
+  predicate: { namespace: commitment, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: triggeredBy }
+  object: { namespace: commitment-demo, apiVersion: commitment.chthonios.org/v1, kind: Decision, name: placement-ruling }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: replace-record-trigger-status
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/sealed-review
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: sealed-review }
+  subject: { namespace: commitment-demo, apiVersion: context.chthonios.org/v1, kind: Statement, name: replace-record-trigger }
+  predicate: { namespace: context, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: status }
+  object: { namespace: context, apiVersion: skos.chthonios.org/v1, kind: Concept, name: candidate }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: replace-record-subject
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/sealed-review
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: sealed-review }
+  subject: { namespace: commitment-demo, apiVersion: commitment.chthonios.org/v1, kind: Obligation, name: replace-record }
+  predicate: { namespace: commitment, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: concerns }
+  object: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: placement-source }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: replace-record-subject-status
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/sealed-review
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: sealed-review }
+  subject: { namespace: commitment-demo, apiVersion: context.chthonios.org/v1, kind: Statement, name: replace-record-subject }
+  predicate: { namespace: context, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: status }
+  object: { namespace: context, apiVersion: skos.chthonios.org/v1, kind: Concept, name: candidate }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: replace-record-related
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/sealed-review
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: sealed-review }
+  subject: { namespace: commitment-demo, apiVersion: commitment.chthonios.org/v1, kind: Obligation, name: replace-record }
+  predicate: { namespace: commitment, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: relatedDuty }
+  object: { namespace: commitment-demo, apiVersion: commitment.chthonios.org/v1, kind: Obligation, name: placement }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: replace-record-related-status
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/sealed-review
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: sealed-review }
+  subject: { namespace: commitment-demo, apiVersion: context.chthonios.org/v1, kind: Statement, name: replace-record-related }
+  predicate: { namespace: context, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: status }
+  object: { namespace: context, apiVersion: skos.chthonios.org/v1, kind: Concept, name: candidate }
