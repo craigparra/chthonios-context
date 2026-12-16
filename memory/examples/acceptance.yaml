@@ -1,0 +1,216 @@
+# One acceptance, remembered three times. Create memory-demo before applying.
+---
+apiVersion: prov.chthonios.org/v1
+kind: SoftwareAgent
+metadata: { namespace: memory-demo, name: secretariat }
+spec:
+  dcterms: { title: Orders Secretariat }
+---
+apiVersion: prov.chthonios.org/v1
+kind: SoftwareAgent
+metadata: { namespace: memory-demo, name: policy-service }
+spec:
+  dcterms: { title: Acceptance recording service }
+---
+apiVersion: prov.chthonios.org/v1
+kind: Person
+metadata: { namespace: memory-demo, name: supervisor }
+spec:
+  dcterms: { title: Orders overseer }
+---
+apiVersion: prov.chthonios.org/v1
+kind: Entity
+metadata: { namespace: memory-demo, name: g-secretariat }
+spec:
+  dcterms: { title: Secretariat history }
+---
+apiVersion: prov.chthonios.org/v1
+kind: Entity
+metadata: { namespace: memory-demo, name: g-supervisor }
+spec:
+  dcterms: { title: Supervisor history }
+---
+apiVersion: prov.chthonios.org/v1
+kind: Plan
+metadata: { namespace: memory-demo, name: mandate-v3 }
+spec:
+  dcterms: { description: Review the architect's plan against the Ledger finding for Orders alone. }
+  owl: { versionInfo: "3" }
+---
+apiVersion: prov.chthonios.org/v1
+kind: Plan
+metadata: { namespace: memory-demo, name: capture-policy-v2 }
+spec:
+  dcterms: { description: Record each acceptance in the accepting participant's history. }
+  owl: { versionInfo: "2" }
+---
+apiVersion: prov.chthonios.org/v1
+kind: Activity
+metadata: { namespace: memory-demo, name: acceptance }
+spec:
+  dcterms:
+    identifier: urn:example:acceptance:47
+    description: The Secretariat accepted the Orders review.
+  prov:
+    endedAtTime: "2026-12-15T09:00:00Z"
+    wasAssociatedWith: { namespace: memory-demo, apiVersion: prov.chthonios.org/v1, kind: SoftwareAgent, name: secretariat }
+    used: { namespace: memory-demo, apiVersion: prov.chthonios.org/v1, kind: Plan, name: mandate-v3 }
+---
+apiVersion: prov.chthonios.org/v1
+kind: Activity
+metadata: { namespace: memory-demo, name: policy-run }
+spec:
+  prov:
+    wasAssociatedWith: { namespace: memory-demo, apiVersion: prov.chthonios.org/v1, kind: SoftwareAgent, name: policy-service }
+    used: { namespace: memory-demo, apiVersion: prov.chthonios.org/v1, kind: Plan, name: capture-policy-v2 }
+---
+apiVersion: memory.chthonios.org/v1
+kind: Recollection
+metadata: { namespace: memory-demo, name: policy-entry }
+spec:
+  memory:
+    inGraph: { namespace: memory-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: g-secretariat }
+    memoryType:
+      - { namespace: memory, apiVersion: skos.chthonios.org/v1, kind: Concept, name: episodic }
+      - { namespace: memory, apiVersion: skos.chthonios.org/v1, kind: Concept, name: prospective }
+    sourceContext: urn:example:orders
+    sourceIdentity: urn:example:acceptance:47
+    sourceRevision: "1"
+  prov:
+    wasAttributedTo: { namespace: memory-demo, apiVersion: prov.chthonios.org/v1, kind: SoftwareAgent, name: policy-service }
+    wasGeneratedBy: { namespace: memory-demo, apiVersion: prov.chthonios.org/v1, kind: Activity, name: policy-run }
+    generatedAtTime: "2026-12-15T09:00:02Z"
+---
+apiVersion: memory.chthonios.org/v1
+kind: Recollection
+metadata: { namespace: memory-demo, name: secretariat-entry }
+spec:
+  memory:
+    inGraph: { namespace: memory-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: g-secretariat }
+    memoryType: { namespace: memory, apiVersion: skos.chthonios.org/v1, kind: Concept, name: prospective }
+    sourceContext: urn:example:orders
+    sourceIdentity: urn:example:acceptance:47
+    sourceRevision: "1"
+  prov:
+    wasAttributedTo: { namespace: memory-demo, apiVersion: prov.chthonios.org/v1, kind: SoftwareAgent, name: secretariat }
+    generatedAtTime: "2026-12-15T09:15:00Z"
+  dcterms: { description: Retained for the next planning session. }
+---
+apiVersion: memory.chthonios.org/v1
+kind: Recollection
+metadata: { namespace: memory-demo, name: supervisor-entry }
+spec:
+  memory:
+    inGraph: { namespace: memory-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: g-supervisor }
+    memoryType: { namespace: memory, apiVersion: skos.chthonios.org/v1, kind: Concept, name: episodic }
+    sourceContext: urn:example:orders
+    sourceIdentity: urn:example:acceptance:47
+    sourceRevision: "1"
+  prov:
+    wasAttributedTo: { namespace: memory-demo, apiVersion: prov.chthonios.org/v1, kind: Person, name: supervisor }
+    generatedAtTime: "2026-12-15T09:30:00Z"
+  dcterms: { description: Recorded after reading the Secretariat's entry. }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: memory-demo
+  name: policy-recalls-acceptance
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/memory-demo/Entity/g-secretariat
+spec:
+  context: { namespace: memory-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: g-secretariat }
+  subject: { namespace: memory-demo, apiVersion: memory.chthonios.org/v1, kind: Recollection, name: policy-entry }
+  predicate: { namespace: memory, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: recalls }
+  object: { namespace: memory-demo, apiVersion: prov.chthonios.org/v1, kind: Activity, name: acceptance }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: memory-demo
+  name: policy-recalls-acceptance-status
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/memory-demo/Entity/g-secretariat
+spec:
+  context: { namespace: memory-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: g-secretariat }
+  subject: { namespace: memory-demo, apiVersion: context.chthonios.org/v1, kind: Statement, name: policy-recalls-acceptance }
+  predicate: { namespace: context, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: status }
+  object: { namespace: context, apiVersion: skos.chthonios.org/v1, kind: Concept, name: candidate }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: memory-demo
+  name: secretariat-recalls-acceptance
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/memory-demo/Entity/g-secretariat
+spec:
+  context: { namespace: memory-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: g-secretariat }
+  subject: { namespace: memory-demo, apiVersion: memory.chthonios.org/v1, kind: Recollection, name: secretariat-entry }
+  predicate: { namespace: memory, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: recalls }
+  object: { namespace: memory-demo, apiVersion: prov.chthonios.org/v1, kind: Activity, name: acceptance }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: memory-demo
+  name: secretariat-recalls-acceptance-status
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/memory-demo/Entity/g-secretariat
+spec:
+  context: { namespace: memory-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: g-secretariat }
+  subject: { namespace: memory-demo, apiVersion: context.chthonios.org/v1, kind: Statement, name: secretariat-recalls-acceptance }
+  predicate: { namespace: context, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: status }
+  object: { namespace: context, apiVersion: skos.chthonios.org/v1, kind: Concept, name: candidate }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: memory-demo
+  name: supervisor-recalls-acceptance
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/memory-demo/Entity/g-supervisor
+spec:
+  context: { namespace: memory-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: g-supervisor }
+  subject: { namespace: memory-demo, apiVersion: memory.chthonios.org/v1, kind: Recollection, name: supervisor-entry }
+  predicate: { namespace: memory, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: recalls }
+  object: { namespace: memory-demo, apiVersion: prov.chthonios.org/v1, kind: Activity, name: acceptance }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: memory-demo
+  name: supervisor-recalls-acceptance-status
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/memory-demo/Entity/g-supervisor
+spec:
+  context: { namespace: memory-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: g-supervisor }
+  subject: { namespace: memory-demo, apiVersion: context.chthonios.org/v1, kind: Statement, name: supervisor-recalls-acceptance }
+  predicate: { namespace: context, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: status }
+  object: { namespace: context, apiVersion: skos.chthonios.org/v1, kind: Concept, name: candidate }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: memory-demo
+  name: supervisor-responds-to-secretariat
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/memory-demo/Entity/g-supervisor
+spec:
+  context: { namespace: memory-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: g-supervisor }
+  subject: { namespace: memory-demo, apiVersion: memory.chthonios.org/v1, kind: Recollection, name: supervisor-entry }
+  predicate: { namespace: memory, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: respondsTo }
+  object: { namespace: memory-demo, apiVersion: memory.chthonios.org/v1, kind: Recollection, name: secretariat-entry }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: memory-demo
+  name: supervisor-responds-to-secretariat-status
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/memory-demo/Entity/g-supervisor
+spec:
+  context: { namespace: memory-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: g-supervisor }
+  subject: { namespace: memory-demo, apiVersion: context.chthonios.org/v1, kind: Statement, name: supervisor-responds-to-secretariat }
+  predicate: { namespace: context, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: status }
+  object: { namespace: context, apiVersion: skos.chthonios.org/v1, kind: Concept, name: candidate }

@@ -38,14 +38,21 @@ def errors(d):
 def check(label, d, expect_ok=True):
     errs = errors(d); ok = not errs
     print(("PASS" if ok == expect_ok else "UNEXPECTED") + f": {label} -> " + ("valid" if ok else "invalid: " + errs[0].message[:110] + " at " + "/".join(map(str, errs[0].absolute_path))))
-def check_file(p):
-    ds = [d for d in docs(p) if (d.get("apiVersion"), d.get("kind")) in crds]
+def check_file(p, strict=False):
+    resources = docs(p)
+    ds = [d for d in resources if (d.get("apiVersion"), d.get("kind")) in crds]
+    if strict and (not ds or len(ds) != len(resources)):
+        raise ValueError(f"{p}: expected resources with known schemas, got {len(ds)}/{len(resources)}")
     bad = [(d["metadata"]["name"], errors(d)[0].message[:120] + " at " + "/".join(map(str, errors(d)[0].absolute_path))) for d in ds if errors(d)]
     print(("PASS" if not bad else "UNEXPECTED") + f": {p}: {len(ds)-len(bad)}/{len(ds)} valid", bad[:3])
 
 for p in [f"{v}/{f}.yaml" for v in VOCABS for f in ["classes", "properties", "instances", "statements"]] + \
          ["rdfs/examples.yaml", "context/resources/index.yaml", "eval/gates.yaml", "eval/examples/alice.yaml", "eval/examples/alice-human.yaml", "sdlc/examples/example.yaml", "kit/examples/example.yaml"]:
     check_file(p)
+
+# The demo namespace is created separately. Every example resource has a CRD.
+for p in ["memory/examples/acceptance.yaml"]:
+    check_file(p, strict=True)
 
 ex = docs("rdfs/examples.yaml")
 RDFS, RDF, CTX = "rdfs.chthonios.org/v1", "rdf.chthonios.org/v1", "context.chthonios.org/v1"
