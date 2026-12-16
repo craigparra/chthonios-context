@@ -1,0 +1,98 @@
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX memory:  <https://chthonios.org/ns/memory#>
+PREFIX owl:     <http://www.w3.org/2002/07/owl#>
+PREFIX prov:    <http://www.w3.org/ns/prov#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos:    <http://www.w3.org/2004/02/skos/core#>
+PREFIX vann:    <http://purl.org/vocab/vann/>
+PREFIX xsd:     <http://www.w3.org/2001/XMLSchema#>
+
+<https://chthonios.org/ns/memory>
+    a owl:Ontology ;
+    dcterms:title "Memory vocabulary" ;
+    dcterms:description "What a person, organisation or service retained, the source they recalled and how they interpreted it." ;
+    vann:preferredNamespacePrefix "memory" ;
+    vann:preferredNamespaceUri "https://chthonios.org/ns/memory#" ;
+    owl:versionInfo "1.0.0" .
+
+memory:Recollection a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:label "recollection" ;
+    rdfs:comment "A record of one act of retention by one accountable author or service for one named graph. Each interpretation, if any, is a separate Statement." .
+
+memory:inGraph a owl:ObjectProperty ;
+    rdfs:label "in graph" ;
+    rdfs:comment "The named graph to which this recollection and its links belong." ;
+    rdfs:domain memory:Recollection ; rdfs:range prov:Entity .
+
+memory:memoryType a owl:ObjectProperty ;
+    rdfs:label "memory type" ;
+    rdfs:comment "A use of this recollection from the memory type scheme. A recollection can serve several uses." ;
+    rdfs:domain memory:Recollection ; rdfs:range skos:Concept .
+
+memory:sourceContext a owl:DatatypeProperty ;
+    rdfs:label "source context" ;
+    rdfs:comment "A stable identifier for the server context that issued the source, independent of its network address." ;
+    rdfs:domain memory:Recollection ; rdfs:range xsd:string .
+
+memory:sourceRevision a owl:DatatypeProperty ;
+    rdfs:label "source revision" ;
+    rdfs:comment "The exact revision of the recalled resource or recorded occurrence at the time of retention." ;
+    rdfs:domain memory:Recollection ; rdfs:range xsd:string .
+
+memory:sourceIdentity a owl:DatatypeProperty ;
+    rdfs:label "source identity" ;
+    rdfs:comment "A stable identifier for the original resource or occurrence, distinguishing it from others that reuse the same name." ;
+    rdfs:domain memory:Recollection ; rdfs:range xsd:string .
+
+# Relationships expressed as Statements in the recollection's graph
+
+memory:recalls a owl:ObjectProperty ;
+    rdfs:label "recalls" ;
+    rdfs:comment "The original resource or recorded occurrence identified by the source details on this recollection." ;
+    rdfs:domain memory:Recollection .
+
+memory:interpretation a owl:ObjectProperty ;
+    rdfs:label "interpretation" ;
+    rdfs:comment "A context Statement expressing one claim the author drew from the recalled source." ;
+    rdfs:domain memory:Recollection .
+
+memory:preservedAs a owl:ObjectProperty ;
+    rdfs:label "preserved as" ;
+    rdfs:comment "A verified extract or snapshot of the recalled source at the recorded revision. The original source remains linked by recalls." ;
+    rdfs:domain memory:Recollection .
+
+memory:respondsTo a owl:ObjectProperty ;
+    rdfs:label "responds to" ;
+    rdfs:comment "An earlier recollection that prompted this perspective. A response can express agreement, disagreement or neither." ;
+    rdfs:domain memory:Recollection ; rdfs:range memory:Recollection .
+
+memory:challenges a owl:ObjectProperty ;
+    rdfs:label "challenges" ;
+    rdfs:comment "The particular interpretation Statement disputed by the author of this recollection. The challenge leaves the original claim and its status unchanged." ;
+    rdfs:domain memory:Recollection .
+
+# Overlapping uses of memory
+
+memory:MemoryTypeScheme a skos:ConceptScheme ;
+    dcterms:title "Uses of memory" .
+
+memory:working a skos:Concept ; skos:inScheme memory:MemoryTypeScheme ;
+    skos:prefLabel "working"@en ;
+    skos:definition "Retains what is needed to resume an unfinished step."@en .
+
+memory:episodic a skos:Concept ; skos:inScheme memory:MemoryTypeScheme ;
+    skos:prefLabel "episodic"@en ;
+    skos:definition "Records an occurrence and its circumstances."@en .
+
+memory:semantic a skos:Concept ; skos:inScheme memory:MemoryTypeScheme ;
+    skos:prefLabel "semantic"@en ;
+    skos:definition "Preserves knowledge for use beyond the occasion on which it was acquired."@en .
+
+memory:procedural a skos:Concept ; skos:inScheme memory:MemoryTypeScheme ;
+    skos:prefLabel "procedural"@en ;
+    skos:definition "Retains a method for carrying out a task."@en .
+
+memory:prospective a skos:Concept ; skos:inScheme memory:MemoryTypeScheme ;
+    skos:prefLabel "prospective"@en ;
+    skos:definition "Recalls a future responsibility without creating or discharging it."@en .

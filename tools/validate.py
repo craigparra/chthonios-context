@@ -215,6 +215,20 @@ check("a kit Version that requires a Skill (a subclass of Item)", mk(KIT, "Versi
 check("negative: a misspelt kit property", mk(KIT, "Version", "v", "context-kit", {"kit": {"manifst": "{}"}}), False)
 check("negative: an event on a HookHandler", mk(KIT, "HookHandler", "h", "context-kit", {"kit": {"event": "Stop"}}), False)
 
+# A missing group falls through to the open schema for unknown prefixes.
+MEMORY = "memory.chthonios.org/v1"
+open_groups = [key for key, schema in crds.items() if key != (CTX, "Statement")
+               and schema["properties"]["spec"]["properties"].get("memory", {}).get("additionalProperties") is not False]
+print(("UNEXPECTED" if open_groups else "PASS") + f": closed memory group on all vocabulary kinds, exceptions {open_groups[:3]}")
+def recollection(fields): return mk(MEMORY, "Recollection", "entry", "context", {"memory": fields})
+graph = pr("Entity", "history")
+check("a Recollection in a named graph", recollection({"inGraph": graph}))
+check("negative: a misspelt memory property", recollection({"inGrahp": graph}), False)
+check("negative: a Person as graph", recollection({"inGraph": pr("Person", "alice")}), False)
+check("negative: a response to a Plan", recollection({"respondsTo": pr("Plan", "review")}), False)
+check("negative: memory:inGraph on a prov Entity", mk(PROVG, "Entity", "source", "context", {"memory": {"inGraph": graph}}), False)
+check("a prov Activity using a Recollection", mk(PROVG, "Activity", "review", "context", {"prov": {"used": r9("memory", "Recollection", "entry")}}))
+
 # The sdlc example pins every trace to versions, and its result has a status.
 exs = docs("sdlc/examples/example.yaml")
 stm = [d["spec"] for d in exs if d["kind"] == "Statement"]

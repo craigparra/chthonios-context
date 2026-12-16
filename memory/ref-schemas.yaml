@@ -1,0 +1,46 @@
+---
+# A reference whose target must be an instance of memory:Recollection: a CURIE or an absolute IRI (not type-checked), an embedded
+# blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
+# ResourceReference whose apiVersion (if given) and kind are memory:Recollection or one of its subclasses.
+# Generated; re-run when vocabularies are added.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: memory-chthonios-org-v1-RecollectionRef
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/memory-chthonios-org-v1-RecollectionRef'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'memory.chthonios.org/v1/ResourceSchema/RecollectionRef'
+    description: A reference to an instance of memory:Recollection
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
+      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context"
+        anyOf:
+          - properties:
+              apiVersion:
+                const: 'memory.chthonios.org/v1'
+              kind:
+                enum: [Recollection]
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: memory-chthonios-org-v1-RecollectionRefs
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/memory-chthonios-org-v1-RecollectionRefs'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'memory.chthonios.org/v1/ResourceSchema/RecollectionRefs'
+    description: One or more references to instances of memory:Recollection
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/memory-chthonios-org-v1-RecollectionRef"
+      - type: array
+        minItems: 1
+        items:
+          $ref: "https://iac.chthonios.org/json-schemas/memory-chthonios-org-v1-RecollectionRef"

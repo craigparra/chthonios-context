@@ -1,0 +1,242 @@
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: memory
+  namespace: memory
+spec:
+  rdf:
+    type: owl:Ontology
+  dcterms:
+    title: "Memory vocabulary"
+    description: "What a person, organisation or service retained, the source they recalled and how they interpreted it."
+  vann:
+    preferredNamespacePrefix: "memory"
+    preferredNamespaceUri: "https://chthonios.org/ns/memory#"
+  owl:
+    versionInfo: "1.0.0"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Recollection
+  namespace: memory
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: prov:Entity
+    label: "recollection"
+    comment: "A record of one act of retention by one accountable author or service for one named graph. Each interpretation, if any, is a separate Statement."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: inGraph
+  namespace: memory
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "in graph"
+    comment: "The named graph to which this recollection and its links belong."
+    domain: memory:Recollection
+    range: prov:Entity
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: memoryType
+  namespace: memory
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "memory type"
+    comment: "A use of this recollection from the memory type scheme. A recollection can serve several uses."
+    domain: memory:Recollection
+    range: skos:Concept
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: sourceContext
+  namespace: memory
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "source context"
+    comment: "A stable identifier for the server context that issued the source, independent of its network address."
+    domain: memory:Recollection
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: sourceRevision
+  namespace: memory
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "source revision"
+    comment: "The exact revision of the recalled resource or recorded occurrence at the time of retention."
+    domain: memory:Recollection
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: sourceIdentity
+  namespace: memory
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "source identity"
+    comment: "A stable identifier for the original resource or occurrence, distinguishing it from others that reuse the same name."
+    domain: memory:Recollection
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: recalls
+  namespace: memory
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "recalls"
+    comment: "The original resource or recorded occurrence identified by the source details on this recollection."
+    domain: memory:Recollection
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: interpretation
+  namespace: memory
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "interpretation"
+    comment: "A context Statement expressing one claim the author drew from the recalled source."
+    domain: memory:Recollection
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: preservedAs
+  namespace: memory
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "preserved as"
+    comment: "A verified extract or snapshot of the recalled source at the recorded revision. The original source remains linked by recalls."
+    domain: memory:Recollection
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: respondsTo
+  namespace: memory
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "responds to"
+    comment: "An earlier recollection that prompted this perspective. A response can express agreement, disagreement or neither."
+    domain: memory:Recollection
+    range: memory:Recollection
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: challenges
+  namespace: memory
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "challenges"
+    comment: "The particular interpretation Statement disputed by the author of this recollection. The challenge leaves the original claim and its status unchanged."
+    domain: memory:Recollection
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: MemoryTypeScheme
+  namespace: memory
+spec:
+  rdf:
+    type: skos:ConceptScheme
+  dcterms:
+    title: "Uses of memory"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: working
+  namespace: memory
+spec:
+  rdf:
+    type: skos:Concept
+  skos:
+    inScheme: memory:MemoryTypeScheme
+    prefLabel: { value: "working", language: en }
+    definition: { value: "Retains what is needed to resume an unfinished step.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: episodic
+  namespace: memory
+spec:
+  rdf:
+    type: skos:Concept
+  skos:
+    inScheme: memory:MemoryTypeScheme
+    prefLabel: { value: "episodic", language: en }
+    definition: { value: "Records an occurrence and its circumstances.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: semantic
+  namespace: memory
+spec:
+  rdf:
+    type: skos:Concept
+  skos:
+    inScheme: memory:MemoryTypeScheme
+    prefLabel: { value: "semantic", language: en }
+    definition: { value: "Preserves knowledge for use beyond the occasion on which it was acquired.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: procedural
+  namespace: memory
+spec:
+  rdf:
+    type: skos:Concept
+  skos:
+    inScheme: memory:MemoryTypeScheme
+    prefLabel: { value: "procedural", language: en }
+    definition: { value: "Retains a method for carrying out a task.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: prospective
+  namespace: memory
+spec:
+  rdf:
+    type: skos:Concept
+  skos:
+    inScheme: memory:MemoryTypeScheme
+    prefLabel: { value: "prospective", language: en }
+    definition: { value: "Recalls a future responsibility without creating or discharging it.", language: en }
