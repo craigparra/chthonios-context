@@ -82,6 +82,26 @@ test('three outcomes of reconsideration', () => {
     grants(remedy.docs, 'replace-record')).history.state, 'open');
 });
 
+test('invalidation cannot establish an alternative duty when its pin is absent', () => {
+  const { docs, facts } = fixture();
+  delete facts.reconsideration.remedy;
+  const view = reviewAt(validateCommitments(docs, facts), duty(docs, 'replace-record'), june, june,
+    grants(docs, 'replace-record'));
+  assert.equal(view.history.state, 'unestablished');
+});
+
+test('even an affirmative remedy ruling requires the exact remedial duty pin', () => {
+  const { docs, facts } = fixture();
+  facts.reconsideration.outcome = 'remedy';
+  const exact = facts.reconsideration.remedy;
+  for (const pin of [facts.pins[id(docs, 'placement')], { ...exact, revision: '2' }, undefined]) {
+    facts.reconsideration.remedy = pin;
+    const view = reviewAt(validateCommitments(docs, facts), duty(docs, 'replace-record'), june, june,
+      grants(docs, 'replace-record'));
+    assert.equal(view.history.state, 'unestablished');
+  }
+});
+
 test('private disagreement', () => {
   const input = fixture();
   const claim = structuredClone(named(input.docs, 'transfer-placement'));
@@ -98,6 +118,8 @@ test('private disagreement', () => {
   const withoutPrivate = placement(publicOnly, march, june, restricted);
   assert.deepEqual(withPrivate, withoutPrivate);
   assert.equal(withPrivate.findings.length, 1);
+  input.facts.reconsideration.findings.reverse();
+  assert.deepEqual(placement(input), settled);
   input.docs.reverse();
   assert.deepEqual(placement(input), settled);
   assert.deepEqual(named(input.docs, 'transfer-placement'), claim);

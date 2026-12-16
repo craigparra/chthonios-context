@@ -59,10 +59,14 @@ export function historyAt(profile, duty, validAt, recordedBy) {
   if (triggered > at) return empty('unestablished');
 
   const ruling = placementRuling(profile, visible);
-  const remedy = facts.reconsideration?.remedy;
-  if (remedy && key(remedy.ref) === dutyId && !(ruling?.outcome === 'remedy' &&
-    ruling.decision === trigger && samePin(remedy, pins.get(dutyId)) &&
-    one(dutyId, 'relatedDuty') === ruling.subject)) return empty('unestablished');
+  // This fixture's only adjudication-triggered duty is the alternative remedy.
+  // Its presence in the graph cannot establish that the adjudicator ordered it.
+  if (triggerIsDecision && typeOf(records.get(trigger), 'decisionType') === 'adjudication') {
+    const prior = related(dutyId, 'relatedDuty');
+    if (ruling?.outcome !== 'remedy' || ruling.decision !== trigger ||
+      prior.length !== 1 || prior[0] !== ruling.subject || !visible(prior[0]) ||
+      !samePin(facts.reconsideration.remedy, pins.get(dutyId))) return empty('unestablished');
+  }
 
   const effectRecords = new Map();
   for (const [id, doc] of records) {
@@ -257,7 +261,7 @@ export function placementRuling(profile, visible) {
   const policy = key(terms.policy.ref);
   const subject = outgoing(profile, prior, 'affects')[0];
   const one = (id, role) => outgoing(profile, id, role)[0];
-  const findings = terms.findings.map(pin => key(pin.ref));
+  const findings = terms.findings.map(pin => key(pin.ref)).sort();
   const basis = [terms.decision, terms.prior, terms.rule, terms.policy, ...terms.findings];
   if (!basis.every(pin => visible(key(pin.ref)) && samePin(pin, pins.get(key(pin.ref)))) ||
     !ordersRevision(pins.get(rule), 'place-record') || !ordersRevision(pins.get(policy), 'orders-policy-v1') ||
@@ -273,6 +277,7 @@ export function placementRuling(profile, visible) {
     !findings.every(id => relied.includes(id) && one(id, 'assesses') === subject &&
       one(id, 'assessor') !== one(decision, 'actor') &&
       visible(key(records.get(id).spec.prov.wasGeneratedBy)) && outgoing(profile, id, 'examined').every(visible)) ||
-    !outgoing(profile, findings[1], 'challenges').includes(findings[0])) return;
+    !findings.some(id => outgoing(profile, id, 'challenges').some(other =>
+      other !== id && findings.includes(other)))) return;
   return { decision, findings, subject, prior, outcome: terms.outcome };
 }
