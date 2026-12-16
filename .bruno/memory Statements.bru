@@ -1,0 +1,19 @@
+meta {
+  name: memory Statements
+  type: http
+  seq: 165
+}
+
+post {
+  url: {{iac-base-url}}/resources
+  body: file
+  auth: none
+}
+
+headers {
+  Content-Type: application/yaml
+}
+
+body:file {
+  file: @file(../memory/statements.yaml) @contentType(application/yaml)
+}

@@ -1,0 +1,23 @@
+meta {
+  name: 28 pmbok/CustomResourceDefinitions.yaml
+  type: http
+  seq: 28
+}
+
+post {
+  url: {{iac-base-url}}/resources
+  body: file
+  auth: none
+}
+
+headers {
+  Content-Type: application/yaml
+}
+
+body:file {
+  file: @file(../pmbok/CustomResourceDefinitions.yaml) @contentType(application/yaml)
+}
+
+docs {
+  Part 28 of 30 of "memory kinds".
+}

@@ -1,0 +1,23 @@
+meta {
+  name: 18 eval/CustomResourceDefinitions.yaml
+  type: http
+  seq: 18
+}
+
+post {
+  url: {{iac-base-url}}/resources
+  body: file
+  auth: none
+}
+
+headers {
+  Content-Type: application/yaml
+}
+
+body:file {
+  file: @file(../eval/CustomResourceDefinitions.yaml) @contentType(application/yaml)
+}
+
+docs {
+  Part 18 of 30 of "memory kinds".
+}

@@ -1,0 +1,15 @@
+meta {
+  name: memory index.ttl upload
+  type: http
+  seq: 167
+}
+
+post {
+  url: {{iac-base-url}}/documents/memory
+  body: multipartForm
+  auth: none
+}
+
+body:multipart-form {
+  document: @file(../memory/index.ttl) @contentType(text/turtle)
+}

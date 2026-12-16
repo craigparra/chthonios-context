@@ -77,3 +77,23 @@ test('the bundle hash is stable', async () => {
     rmSync(b, { recursive: true, force: true });
   }
 });
+
+test('memory installs one kind, its reference schemas, terms and documents without demo data', () => {
+  const names = (step, apiVersion, kind, namespace = null) => manifest.entries
+    .filter((e) => e.step === step && e.apiVersion === apiVersion && e.kind === kind && e.namespace === namespace)
+    .map((e) => e.name).sort();
+  const iac = 'iac.chthonios.org/v1';
+  const skos = 'skos.chthonios.org/v1';
+  const prefix = 'memory-chthonios-org-v1-';
+  assert.ok(names('namespaces', iac, 'Namespace').includes('memory'));
+  assert.deepEqual(names('value-schemas', iac, 'ResourceSchema').filter((n) => n.startsWith(prefix)),
+    [prefix + 'RecollectionRef', prefix + 'RecollectionRefs']);
+  assert.deepEqual(names('kinds', iac, 'CustomResourceDefinition').filter((n) => n.startsWith(prefix)),
+    [prefix + 'Recollection']);
+  assert.deepEqual(names('typed-resources', skos, 'ConceptScheme', 'memory'), ['MemoryTypeScheme']);
+  assert.deepEqual(names('typed-resources', skos, 'Concept', 'memory'),
+    ['episodic', 'procedural', 'prospective', 'semantic', 'working']);
+  assert.deepEqual(manifest.entries.filter((e) => e.step === 'documents' && e.namespace === 'memory')
+    .map((e) => e.document), ['index.md', 'index.ttl']);
+  assert.doesNotMatch(JSON.stringify(manifest), /memory-demo/);
+});

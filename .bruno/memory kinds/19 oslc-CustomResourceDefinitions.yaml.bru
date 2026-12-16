@@ -1,0 +1,23 @@
+meta {
+  name: 19 oslc/CustomResourceDefinitions.yaml
+  type: http
+  seq: 19
+}
+
+post {
+  url: {{iac-base-url}}/resources
+  body: file
+  auth: none
+}
+
+headers {
+  Content-Type: application/yaml
+}
+
+body:file {
+  file: @file(../oslc/CustomResourceDefinitions.yaml) @contentType(application/yaml)
+}
+
+docs {
+  Part 19 of 30 of "memory kinds".
+}

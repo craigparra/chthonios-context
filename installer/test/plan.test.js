@@ -88,3 +88,13 @@ test('the pack defines the kit but ships none of its content', () => {
   const files = plan.steps.flatMap((s) => [...(s.files ?? []), ...(s.documents ?? []).map((d) => d.file)]);
   assert.ok(!files.some((f) => f.includes('context-kit') || f.startsWith('kit/examples/')));
 });
+
+test('memory ships definitions only', () => {
+  const documents = step('documents').documents.filter((d) => d.namespace === 'memory');
+  assert.deepEqual(documents.map((d) => d.file), ['memory/index.md', 'memory/index.ttl']);
+  assert.ok(step('value-schemas').files.includes('prov/ref-schemas.yaml'));
+  assert.ok(step('value-schemas').files.includes('memory/ref-schemas.yaml'));
+  assert.ok(plan.steps.indexOf(step('value-schemas')) < plan.steps.indexOf(step('kinds')));
+  assert.ok(step('kinds').files.includes('memory/CustomResourceDefinitions.yaml'));
+  assert.doesNotMatch(JSON.stringify(plan), /memory\/examples|memory-demo|memory\/index\.html/);
+});
