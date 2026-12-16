@@ -1,0 +1,164 @@
+# A separate, authorised contribution to g-ledger after the compatibility test.
+---
+apiVersion: prov.chthonios.org/v1
+kind: Entity
+metadata: { namespace: memory-demo, name: compatibility-test }
+spec:
+  dcterms:
+    identifier: urn:example:test:63
+    description: Ledger read the new field through orderRef with the installed build.
+  owl: { versionInfo: "1" }
+---
+apiVersion: eval.chthonios.org/v1
+kind: Evidence
+metadata: { namespace: memory-demo, name: compatibility-evidence }
+spec:
+  dcterms:
+    source: { namespace: memory-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: compatibility-test }
+  eval:
+    basedOn: { namespace: eval, apiVersion: eval.chthonios.org/v1, kind: Basis, name: corpus-verbatim }
+    quote: Ledger read the new field through orderRef with the installed build.
+---
+apiVersion: memory.chthonios.org/v1
+kind: Recollection
+metadata: { namespace: memory-demo, name: correction-entry }
+spec:
+  memory:
+    inGraph: { namespace: memory-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: g-ledger }
+    memoryType: { namespace: memory, apiVersion: skos.chthonios.org/v1, kind: Concept, name: semantic }
+    sourceContext: urn:example:orders
+    sourceIdentity: urn:example:test:63
+    sourceRevision: "1"
+  prov:
+    wasAttributedTo: { namespace: memory-demo, apiVersion: prov.chthonios.org/v1, kind: Person, name: analyst }
+    generatedAtTime: "2026-12-16T09:00:00Z"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: memory-demo
+  name: correction-recalls-test
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/memory-demo/Entity/g-ledger
+spec:
+  context: { namespace: memory-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: g-ledger }
+  subject: { namespace: memory-demo, apiVersion: memory.chthonios.org/v1, kind: Recollection, name: correction-entry }
+  predicate: { namespace: memory, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: recalls }
+  object: { namespace: memory-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: compatibility-test }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: memory-demo
+  name: correction-recalls-test-status
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/memory-demo/Entity/g-ledger
+spec:
+  context: { namespace: memory-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: g-ledger }
+  subject: { namespace: memory-demo, apiVersion: context.chthonios.org/v1, kind: Statement, name: correction-recalls-test }
+  predicate: { namespace: context, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: status }
+  object: { namespace: context, apiVersion: skos.chthonios.org/v1, kind: Concept, name: candidate }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: memory-demo
+  name: compatibility-refutes-prediction
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/memory-demo/Entity/g-ledger
+spec:
+  context: { namespace: memory-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: g-ledger }
+  subject: { namespace: memory-demo, apiVersion: eval.chthonios.org/v1, kind: Evidence, name: compatibility-evidence }
+  predicate: { namespace: eval, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: refutes }
+  object: { namespace: memory-demo, apiVersion: context.chthonios.org/v1, kind: Statement, name: deployment-required }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: memory-demo
+  name: compatibility-refutes-prediction-status
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/memory-demo/Entity/g-ledger
+spec:
+  context: { namespace: memory-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: g-ledger }
+  subject: { namespace: memory-demo, apiVersion: context.chthonios.org/v1, kind: Statement, name: compatibility-refutes-prediction }
+  predicate: { namespace: context, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: status }
+  object: { namespace: context, apiVersion: skos.chthonios.org/v1, kind: Concept, name: candidate }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: memory-demo
+  name: deployment-unnecessary
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/memory-demo/Entity/g-ledger
+spec:
+  context: { namespace: memory-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: g-ledger }
+  subject: { namespace: memory-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: ledger-mapping }
+  predicate: { namespace: dcterms, apiVersion: rdf.chthonios.org/v1, kind: Property, name: description }
+  object: The tested field rename needs no Ledger deployment while the alias remains in place.
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: memory-demo
+  name: deployment-unnecessary-status
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/memory-demo/Entity/g-ledger
+spec:
+  context: { namespace: memory-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: g-ledger }
+  subject: { namespace: memory-demo, apiVersion: context.chthonios.org/v1, kind: Statement, name: deployment-unnecessary }
+  predicate: { namespace: context, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: status }
+  object: { namespace: context, apiVersion: skos.chthonios.org/v1, kind: Concept, name: candidate }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: memory-demo
+  name: corrected-interpretation
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/memory-demo/Entity/g-ledger
+spec:
+  context: { namespace: memory-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: g-ledger }
+  subject: { namespace: memory-demo, apiVersion: memory.chthonios.org/v1, kind: Recollection, name: correction-entry }
+  predicate: { namespace: memory, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: interpretation }
+  object: { namespace: memory-demo, apiVersion: context.chthonios.org/v1, kind: Statement, name: deployment-unnecessary }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: memory-demo
+  name: corrected-interpretation-status
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/memory-demo/Entity/g-ledger
+spec:
+  context: { namespace: memory-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: g-ledger }
+  subject: { namespace: memory-demo, apiVersion: context.chthonios.org/v1, kind: Statement, name: corrected-interpretation }
+  predicate: { namespace: context, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: status }
+  object: { namespace: context, apiVersion: skos.chthonios.org/v1, kind: Concept, name: candidate }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: memory-demo
+  name: prediction-replaced
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/memory-demo/Entity/g-ledger
+spec:
+  context: { namespace: memory-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: g-ledger }
+  subject: { namespace: memory-demo, apiVersion: context.chthonios.org/v1, kind: Statement, name: deployment-required }
+  predicate: { namespace: dcterms, apiVersion: rdf.chthonios.org/v1, kind: Property, name: isReplacedBy }
+  object: { namespace: memory-demo, apiVersion: context.chthonios.org/v1, kind: Statement, name: deployment-unnecessary }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: memory-demo
+  name: prediction-replaced-status
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/memory-demo/Entity/g-ledger
+spec:
+  context: { namespace: memory-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: g-ledger }
+  subject: { namespace: memory-demo, apiVersion: context.chthonios.org/v1, kind: Statement, name: prediction-replaced }
+  predicate: { namespace: context, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: status }
+  object: { namespace: context, apiVersion: skos.chthonios.org/v1, kind: Concept, name: candidate }

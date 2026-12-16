@@ -1,0 +1,95 @@
+# The supervisor and g-supervisor are defined in acceptance.yaml.
+---
+apiVersion: memory.chthonios.org/v1
+kind: Recollection
+metadata: { namespace: memory-demo, name: reviewer-entry }
+spec:
+  memory:
+    inGraph: { namespace: memory-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: g-supervisor }
+    memoryType: { namespace: memory, apiVersion: skos.chthonios.org/v1, kind: Concept, name: episodic }
+    sourceContext: urn:example:orders
+    sourceIdentity: urn:example:prediction:51
+    sourceRevision: "1"
+  prov:
+    wasAttributedTo: { namespace: memory-demo, apiVersion: prov.chthonios.org/v1, kind: Person, name: supervisor }
+    generatedAtTime: "2026-12-15T10:00:00Z"
+  dcterms:
+    description: The alias may isolate Ledger from the change. Check compatibility before scheduling a deployment.
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: memory-demo
+  name: reviewer-recalls-prediction
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/memory-demo/Entity/g-supervisor
+spec:
+  context: { namespace: memory-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: g-supervisor }
+  subject: { namespace: memory-demo, apiVersion: memory.chthonios.org/v1, kind: Recollection, name: reviewer-entry }
+  predicate: { namespace: memory, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: recalls }
+  object: { namespace: memory-demo, apiVersion: context.chthonios.org/v1, kind: Statement, name: deployment-required }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: memory-demo
+  name: reviewer-recalls-prediction-status
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/memory-demo/Entity/g-supervisor
+spec:
+  context: { namespace: memory-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: g-supervisor }
+  subject: { namespace: memory-demo, apiVersion: context.chthonios.org/v1, kind: Statement, name: reviewer-recalls-prediction }
+  predicate: { namespace: context, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: status }
+  object: { namespace: context, apiVersion: skos.chthonios.org/v1, kind: Concept, name: candidate }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: memory-demo
+  name: reviewer-responds-to-analyst
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/memory-demo/Entity/g-supervisor
+spec:
+  context: { namespace: memory-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: g-supervisor }
+  subject: { namespace: memory-demo, apiVersion: memory.chthonios.org/v1, kind: Recollection, name: reviewer-entry }
+  predicate: { namespace: memory, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: respondsTo }
+  object: { namespace: memory-demo, apiVersion: memory.chthonios.org/v1, kind: Recollection, name: analyst-entry }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: memory-demo
+  name: reviewer-responds-to-analyst-status
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/memory-demo/Entity/g-supervisor
+spec:
+  context: { namespace: memory-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: g-supervisor }
+  subject: { namespace: memory-demo, apiVersion: context.chthonios.org/v1, kind: Statement, name: reviewer-responds-to-analyst }
+  predicate: { namespace: context, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: status }
+  object: { namespace: context, apiVersion: skos.chthonios.org/v1, kind: Concept, name: candidate }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: memory-demo
+  name: reviewer-challenges-prediction
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/memory-demo/Entity/g-supervisor
+spec:
+  context: { namespace: memory-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: g-supervisor }
+  subject: { namespace: memory-demo, apiVersion: memory.chthonios.org/v1, kind: Recollection, name: reviewer-entry }
+  predicate: { namespace: memory, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: challenges }
+  object: { namespace: memory-demo, apiVersion: context.chthonios.org/v1, kind: Statement, name: deployment-required }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: memory-demo
+  name: reviewer-challenges-prediction-status
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/memory-demo/Entity/g-supervisor
+spec:
+  context: { namespace: memory-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: g-supervisor }
+  subject: { namespace: memory-demo, apiVersion: context.chthonios.org/v1, kind: Statement, name: reviewer-challenges-prediction }
+  predicate: { namespace: context, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: status }
+  object: { namespace: context, apiVersion: skos.chthonios.org/v1, kind: Concept, name: candidate }

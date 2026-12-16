@@ -51,7 +51,8 @@ for p in [f"{v}/{f}.yaml" for v in VOCABS for f in ["classes", "properties", "in
     check_file(p)
 
 # The demo namespace is created separately. Every example resource has a CRD.
-for p in ["memory/examples/acceptance.yaml"]:
+for p in ["memory/examples/acceptance.yaml", "memory/examples/ledger.yaml",
+          "memory/examples/private-response.yaml", "memory/examples/correction.yaml"]:
     check_file(p, strict=True)
 
 ex = docs("rdfs/examples.yaml")

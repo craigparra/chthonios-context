@@ -1,0 +1,229 @@
+# The analyst's original view, before the supervisor's review or the compatibility test.
+---
+apiVersion: prov.chthonios.org/v1
+kind: Person
+metadata: { namespace: memory-demo, name: analyst }
+spec:
+  dcterms: { title: Ledger analyst }
+---
+apiVersion: prov.chthonios.org/v1
+kind: Entity
+metadata: { namespace: memory-demo, name: g-ledger }
+spec:
+  dcterms: { title: Ledger analysis }
+---
+apiVersion: prov.chthonios.org/v1
+kind: Entity
+metadata: { namespace: memory-demo, name: ledger-mapping }
+spec:
+  dcterms:
+    identifier: urn:example:mapping:42
+    description: Orders.orderNumber maps to Ledger.externalRef through the orderRef alias.
+  owl: { versionInfo: "7" }
+---
+apiVersion: prov.chthonios.org/v1
+kind: Entity
+metadata: { namespace: memory-demo, name: release-plan-v2 }
+spec:
+  dcterms: { title: Orders release plan }
+  owl: { versionInfo: "2" }
+---
+apiVersion: prov.chthonios.org/v1
+kind: Activity
+metadata: { namespace: memory-demo, name: mapping-review }
+spec:
+  prov:
+    wasAssociatedWith: { namespace: memory-demo, apiVersion: prov.chthonios.org/v1, kind: Person, name: analyst }
+    used: { namespace: memory-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: ledger-mapping }
+---
+apiVersion: prov.chthonios.org/v1
+kind: Entity
+metadata: { namespace: memory-demo, name: formation-v1 }
+spec:
+  dcterms: { title: Input record for the Ledger mapping review }
+  owl: { versionInfo: "1" }
+  prov:
+    wasGeneratedBy: { namespace: memory-demo, apiVersion: prov.chthonios.org/v1, kind: Activity, name: mapping-review }
+---
+apiVersion: memory.chthonios.org/v1
+kind: Recollection
+metadata: { namespace: memory-demo, name: analyst-entry }
+spec:
+  memory:
+    inGraph: { namespace: memory-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: g-ledger }
+    memoryType: { namespace: memory, apiVersion: skos.chthonios.org/v1, kind: Concept, name: semantic }
+    sourceContext: urn:example:orders
+    sourceIdentity: urn:example:mapping:42
+    sourceRevision: "7"
+  prov:
+    wasAttributedTo: { namespace: memory-demo, apiVersion: prov.chthonios.org/v1, kind: Person, name: analyst }
+    wasGeneratedBy: { namespace: memory-demo, apiVersion: prov.chthonios.org/v1, kind: Activity, name: mapping-review }
+    generatedAtTime: "2026-12-14T09:00:00Z"
+  dcterms:
+    references: { namespace: memory-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: formation-v1 }
+---
+apiVersion: eval.chthonios.org/v1
+kind: Evidence
+metadata: { namespace: memory-demo, name: mapping-evidence }
+spec:
+  dcterms:
+    source: { namespace: memory-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: ledger-mapping }
+  eval:
+    basedOn: { namespace: eval, apiVersion: eval.chthonios.org/v1, kind: Basis, name: corpus-verbatim }
+    quote: Orders.orderNumber maps to Ledger.externalRef through the orderRef alias.
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: memory-demo
+  name: analyst-recalls-mapping
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/memory-demo/Entity/g-ledger
+spec:
+  context: { namespace: memory-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: g-ledger }
+  subject: { namespace: memory-demo, apiVersion: memory.chthonios.org/v1, kind: Recollection, name: analyst-entry }
+  predicate: { namespace: memory, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: recalls }
+  object: { namespace: memory-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: ledger-mapping }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: memory-demo
+  name: analyst-recalls-mapping-status
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/memory-demo/Entity/g-ledger
+spec:
+  context: { namespace: memory-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: g-ledger }
+  subject: { namespace: memory-demo, apiVersion: context.chthonios.org/v1, kind: Statement, name: analyst-recalls-mapping }
+  predicate: { namespace: context, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: status }
+  object: { namespace: context, apiVersion: skos.chthonios.org/v1, kind: Concept, name: candidate }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: memory-demo
+  name: indirect-use
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/memory-demo/Entity/g-ledger
+spec:
+  context: { namespace: memory-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: g-ledger }
+  subject: { namespace: memory-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: ledger-mapping }
+  predicate: { namespace: dcterms, apiVersion: rdf.chthonios.org/v1, kind: Property, name: description }
+  object: Ledger consumes the Orders order number indirectly through an alias.
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: memory-demo
+  name: indirect-use-status
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/memory-demo/Entity/g-ledger
+spec:
+  context: { namespace: memory-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: g-ledger }
+  subject: { namespace: memory-demo, apiVersion: context.chthonios.org/v1, kind: Statement, name: indirect-use }
+  predicate: { namespace: context, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: status }
+  object: { namespace: context, apiVersion: skos.chthonios.org/v1, kind: Concept, name: candidate }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: memory-demo
+  name: deployment-required
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/memory-demo/Entity/g-ledger
+spec:
+  context: { namespace: memory-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: g-ledger }
+  subject: { namespace: memory-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: ledger-mapping }
+  predicate: { namespace: dcterms, apiVersion: rdf.chthonios.org/v1, kind: Property, name: description }
+  object: Renaming the Orders field will require a Ledger deployment.
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: memory-demo
+  name: deployment-required-status
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/memory-demo/Entity/g-ledger
+spec:
+  context: { namespace: memory-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: g-ledger }
+  subject: { namespace: memory-demo, apiVersion: context.chthonios.org/v1, kind: Statement, name: deployment-required }
+  predicate: { namespace: context, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: status }
+  object: { namespace: context, apiVersion: skos.chthonios.org/v1, kind: Concept, name: candidate }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: memory-demo
+  name: analyst-finding
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/memory-demo/Entity/g-ledger
+spec:
+  context: { namespace: memory-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: g-ledger }
+  subject: { namespace: memory-demo, apiVersion: memory.chthonios.org/v1, kind: Recollection, name: analyst-entry }
+  predicate: { namespace: memory, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: interpretation }
+  object: { namespace: memory-demo, apiVersion: context.chthonios.org/v1, kind: Statement, name: indirect-use }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: memory-demo
+  name: analyst-finding-status
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/memory-demo/Entity/g-ledger
+spec:
+  context: { namespace: memory-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: g-ledger }
+  subject: { namespace: memory-demo, apiVersion: context.chthonios.org/v1, kind: Statement, name: analyst-finding }
+  predicate: { namespace: context, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: status }
+  object: { namespace: context, apiVersion: skos.chthonios.org/v1, kind: Concept, name: candidate }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: memory-demo
+  name: analyst-prediction
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/memory-demo/Entity/g-ledger
+spec:
+  context: { namespace: memory-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: g-ledger }
+  subject: { namespace: memory-demo, apiVersion: memory.chthonios.org/v1, kind: Recollection, name: analyst-entry }
+  predicate: { namespace: memory, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: interpretation }
+  object: { namespace: memory-demo, apiVersion: context.chthonios.org/v1, kind: Statement, name: deployment-required }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: memory-demo
+  name: analyst-prediction-status
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/memory-demo/Entity/g-ledger
+spec:
+  context: { namespace: memory-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: g-ledger }
+  subject: { namespace: memory-demo, apiVersion: context.chthonios.org/v1, kind: Statement, name: analyst-prediction }
+  predicate: { namespace: context, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: status }
+  object: { namespace: context, apiVersion: skos.chthonios.org/v1, kind: Concept, name: candidate }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: memory-demo
+  name: mapping-supports-finding
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/memory-demo/Entity/g-ledger
+spec:
+  context: { namespace: memory-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: g-ledger }
+  subject: { namespace: memory-demo, apiVersion: eval.chthonios.org/v1, kind: Evidence, name: mapping-evidence }
+  predicate: { namespace: eval, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: supports }
+  object: { namespace: memory-demo, apiVersion: context.chthonios.org/v1, kind: Statement, name: indirect-use }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: memory-demo
+  name: mapping-supports-finding-status
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/memory-demo/Entity/g-ledger
+spec:
+  context: { namespace: memory-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: g-ledger }
+  subject: { namespace: memory-demo, apiVersion: context.chthonios.org/v1, kind: Statement, name: mapping-supports-finding }
+  predicate: { namespace: context, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: status }
+  object: { namespace: context, apiVersion: skos.chthonios.org/v1, kind: Concept, name: candidate }

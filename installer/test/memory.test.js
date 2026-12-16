@@ -1,6 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readExample, validateMemory, perspectives, key } from './memory-profile.js';
+import { readFileSync } from 'node:fs';
+import {
+  readExample, validateMemory, perspectives, key, interpretations, visibleGraph, formationInputs,
+} from './memory-profile.js';
 
 const fixture = name => new URL(`../../memory/examples/${name}.yaml`, import.meta.url);
 const local = (kind, name, group = 'prov') => ({
@@ -17,9 +20,28 @@ const policyService = local('SoftwareAgent', 'policy-service');
 const secretariatGraph = local('Entity', 'g-secretariat');
 const supervisorGraph = local('Entity', 'g-supervisor');
 
+const analystEntry = entry('analyst-entry');
+const statement = name => local('Statement', name, 'context');
+const evidence = name => local('Evidence', name, 'eval');
+const ledger = () => readExample([fixture('ledger')]);
+const response = () => readExample([fixture('private-response')]);
+const correction = () => readExample([fixture('correction')]);
+
+const analyst = local('Person', 'analyst');
+const ledgerGraph = local('Entity', 'g-ledger');
+const mapping = {
+  original: local('Entity', 'ledger-mapping'), sourceContext: 'urn:example:orders',
+  sourceIdentity: 'urn:example:mapping:42', sourceRevision: '7',
+};
+const prediction = statement('deployment-required');
+const reviewerEntry = entry('reviewer-entry');
+const correctionEntry = entry('correction-entry');
+const reviewActivity = local('Activity', 'mapping-review');
+const formation = local('Entity', 'formation-v1');
+
 // Simulated service records, kept separate from the example being checked.
 const facts = {
-  owners: new Map([[key(secretariatGraph), secretariat], [key(supervisorGraph), supervisor]]),
+  owners: new Map([[key(ledgerGraph), analyst], [key(secretariatGraph), secretariat], [key(supervisorGraph), supervisor]]),
   activities: new Map([
     [key(acceptance.original), {
       actor: secretariat, plan: local('Plan', 'mandate-v3'), version: '3', identity: acceptance.sourceIdentity,
@@ -29,6 +51,23 @@ const facts = {
     }],
   ]),
   entries: new Map([
+    [key(analystEntry), {
+      owner: analyst, author: analyst, pin: mapping, activity: reviewActivity, record: formation,
+    }],
+    [key(reviewerEntry), {
+      owner: supervisor, author: supervisor,
+      pin: {
+        sourceContext: 'urn:example:orders', original: prediction,
+        sourceIdentity: 'urn:example:prediction:51', sourceRevision: '1',
+      },
+    }],
+    [key(correctionEntry), {
+      owner: analyst, author: analyst,
+      pin: {
+        sourceContext: 'urn:example:orders', original: local('Entity', 'compatibility-test'),
+        sourceIdentity: 'urn:example:test:63', sourceRevision: '1',
+      },
+    }],
     [key(entry('policy-entry')), {
       owner: secretariat, author: policyService, pin: acceptance,
       policyRun: local('Activity', 'policy-run'),
@@ -36,7 +75,7 @@ const facts = {
     [key(entry('secretariat-entry')), { owner: secretariat, author: secretariat, pin: acceptance }],
     [key(entry('supervisor-entry')), { owner: supervisor, author: supervisor, pin: acceptance }],
   ]),
-  terms: readExample(['memory/instances', 'memory/properties', 'context/status']
+  terms: readExample(['memory/instances', 'memory/properties', 'context/status', 'eval/properties', 'dcterms/properties']
     .map(file => new URL(`../../${file}.yaml`, import.meta.url))),
 };
 
@@ -68,6 +107,9 @@ const base = readExample([fixture('acceptance')]);
 const recall = 'policy-recalls-acceptance';
 const parent = 'iac.chthonios.org/parent-resource';
 for (const [problem, mutate, reason] of [
+  ['missing activity provenance', r => { delete r['policy-run'].spec.prov; }, /missing prov/],
+  ['missing prov group', r => { delete r['policy-entry'].spec.prov; }, /missing prov/],
+  ['missing memory group', r => { delete r['policy-entry'].spec.memory; }, /missing memory/],
   ['wrong parent', r => { r[recall].metadata.annotations[parent] = key(supervisorGraph); }, /parent/],
   ['wrong graph and matching parent', r => {
     r[recall].spec.context = supervisorGraph;
@@ -113,3 +155,115 @@ for (const [problem, mutate, reason] of [
     assert.throws(() => validateMemory(Object.values(resources), facts), reason);
   });
 }
+
+test('only the prediction is disputed', () => {
+  const original = validateMemory(ledger(), facts);
+  const claims = interpretations(original, analystEntry);
+  const claimNames = claims.map(c => c.name).sort();
+  assert.deepEqual(claimNames, ['deployment-required', 'indirect-use']);
+  assert.deepEqual(claims.map(key).sort(), claimNames.map(name => key(statement(name))));
+  assert.deepEqual(original.supports, [{ subject: evidence('mapping-evidence'), object: statement('indirect-use') }]);
+  assert.deepEqual(original.refutes, []);
+
+  const later = validateMemory([...base, ...ledger(), ...response(), ...correction()], facts);
+  const supported = later.supports.map(link => link.object.name);
+  const refuted = later.refutes.map(link => link.object.name);
+  assert.deepEqual(supported, ['indirect-use']);
+  assert.deepEqual(refuted, ['deployment-required']);
+  assert.deepEqual(later.refutes[0].subject, evidence('compatibility-evidence'));
+  assert.deepEqual(interpretations(later, analystEntry), claims);
+  for (const [id, resource] of original.resources) assert.deepEqual(later.resources.get(id), resource);
+});
+
+test('the correction has its own attribution and replaces the prediction', () => {
+  const graph = validateMemory([...ledger(), ...correction()], facts);
+  assert.deepEqual(interpretations(graph, correctionEntry), [statement('deployment-unnecessary')]);
+  assert.deepEqual(graph.entries.get(key(correctionEntry)).author, analyst);
+  assert.deepEqual(graph.replacements, [{ subject: prediction, object: statement('deployment-unnecessary') }]);
+});
+
+const ledgerReader = {
+  read: new Set([ledgerGraph, analyst, mapping.original, reviewActivity, formation, local('Entity', 'release-plan-v2'),
+    evidence('mapping-evidence'), evidence('compatibility-evidence'), local('Entity', 'compatibility-test')].map(key)),
+};
+const reviewer = {
+  read: new Set([...ledgerReader.read, key(supervisorGraph), key(supervisor)]),
+  write: new Set([key(supervisorGraph)]),
+};
+
+test('a private challenge leaves the complete Ledger graph unchanged', () => {
+  const before = validateMemory([...base, ...ledger()], facts);
+  const additions = response();
+  for (const doc of additions) assert(reviewer.write.has(key(doc.spec.memory?.inGraph ?? doc.spec.context)));
+  assert(!reviewer.write.has(key(ledgerGraph)));
+  const after = validateMemory([...base, ...ledger(), ...additions], facts);
+  const ledgerOnly = visibleGraph(after.resources, ledgerReader);
+  assert.deepEqual(ledgerOnly, visibleGraph(before.resources, ledgerReader));
+  assert.deepEqual(ledgerOnly, validateMemory(ledger(), facts).resources);
+  const review = visibleGraph(after.resources, reviewer);
+  assert(review.has(key(prediction)));
+  assert.match(review.get(key(reviewerEntry)).spec.dcterms.description, /alias/);
+  assert.deepEqual(review.get(key(statement('reviewer-challenges-prediction'))).spec.object, prediction);
+  assert.deepEqual(after.entries.get(key(reviewerEntry)).responses, [analystEntry]);
+  assert.deepEqual(after.entries.get(key(reviewerEntry)).challenges, [prediction]);
+});
+
+test('a reader missing the target graph sees neither the cross-graph link nor its status', () => {
+  const graph = validateMemory([...base, ...ledger(), ...response()], facts);
+  const view = visibleGraph(graph.resources, { read: new Set([supervisor, supervisorGraph].map(key)) });
+  assert(view.has(key(reviewerEntry)));
+  assert(!view.has(key(prediction)));
+  for (const doc of response().filter(d => d.kind === 'Statement')) assert(!view.has(key(statement(doc.metadata.name))));
+});
+
+test('only the versioned formation record identifies what reached the analyst', () => {
+  const graph = validateMemory([...ledger(), ...correction()], facts);
+  const entry = graph.entries.get(key(analystEntry));
+  const records = JSON.parse(readFileSync(new URL('../../memory/examples/formation.json', import.meta.url)));
+  assert.deepEqual(formationInputs(entry, records), {
+    offered: [mapping.original, local('Entity', 'release-plan-v2')],
+    delivered: [mapping.original],
+    cited: [mapping.original],
+  });
+  assert.equal(formationInputs(entry, []), undefined);
+  assert.equal(formationInputs(entry, [{ ...records[0], version: '2' }]), undefined);
+  assert.equal(formationInputs(entry, [{ ...records[0], activity: acceptance.original }]), undefined);
+});
+
+const challenge = 'reviewer-challenges-prediction';
+for (const [problem, mutate, reason] of [
+  ['challenge to a recollection', r => { r[challenge].spec.object = analystEntry; }, /Statement/],
+  ['challenge to RDF Statement', r => { r[challenge].spec.object.apiVersion = 'rdf.chthonios.org/v1'; }, /Statement/],
+  ['challenge to the other claim', r => { r[challenge].spec.object = statement('indirect-use'); }, /challenge/],
+  ['challenge to an interpretation link', r => { r[challenge].spec.object = statement('analyst-prediction'); }, /claim/],
+  ['response to another entry', r => { r['reviewer-responds-to-analyst'].spec.object = correctionEntry; }, /challenge/],
+  ['RDF interpretation', r => { r['analyst-finding'].spec.object.apiVersion = 'rdf.chthonios.org/v1'; }, /Statement/],
+  ['claim in another graph', r => {
+    for (const name of ['indirect-use', 'indirect-use-status']) {
+      r[name].spec.context = supervisorGraph;
+      r[name].metadata.annotations[parent] = key(supervisorGraph);
+    }
+  }, /graph/],
+  ['eval on a recollection', r => { r['compatibility-refutes-prediction'].spec.subject = reviewerEntry; }, /Evidence/],
+  ['eval targeting a link', r => { r['mapping-supports-finding'].spec.object = statement('analyst-finding'); }, /claim/],
+  ['unresolved evidence source', r => { r['mapping-evidence'].spec.dcterms.source.namespace = 'other'; }, /source/],
+  ['wrong evidence source', r => { r['compatibility-evidence'].spec.dcterms.source = mapping.original; }, /quote/],
+  ['missing input', r => { delete r['mapping-review'].spec.prov.used; }, /input/],
+  ['changed mapping revision', r => { r['ledger-mapping'].spec.owl.versionInfo = '8'; }, /revision/],
+  ['unversioned record', r => { delete r['formation-v1'].spec.owl; }, /version/],
+]) {
+  test(`rejects ${problem}`, () => {
+    const docs = [...base, ...ledger(), ...response(), ...correction()];
+    const resources = Object.fromEntries(docs.map(r => [r.metadata.name, r]));
+    mutate(resources);
+    assert.throws(() => validateMemory(docs, facts), reason);
+  });
+}
+
+test('the same predicate name in another vocabulary is not a memory link', () => {
+  const docs = structuredClone(base);
+  const link = docs.find(r => r.metadata.name === recall);
+  const alias = structuredClone(facts.terms.find(t => t.metadata.name === 'recalls'));
+  alias.metadata.namespace = link.spec.predicate.namespace = 'other';
+  assert.throws(() => validateMemory(docs, { ...facts, terms: [...facts.terms, alias] }), /predicate/);
+});

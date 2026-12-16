@@ -70,6 +70,7 @@ function checkFormation(resources, prov, expected) {
 
 function checkActivity(resources, activity, expected) {
   const { prov, dcterms } = activity.spec;
+  assert(prov, `missing prov group on ${activity.metadata.name}`);
   if (expected.identity) assert.equal(dcterms?.identifier, expected.identity, 'wrong occurrence identity');
   assert.equal(key(prov.wasAssociatedWith), key(expected.actor), 'wrong activity actor');
   resolve(resources, prov.wasAssociatedWith);
@@ -81,6 +82,8 @@ function checkActivity(resources, activity, expected) {
 
 function checkEntry(doc, resources, terms, facts) {
   const { memory, prov } = doc.spec;
+  assert(memory, `missing memory group on ${doc.metadata.name}`);
+  assert(prov, `missing prov group on ${doc.metadata.name}`);
   const expected = facts.entries.get(key(reference(doc)));
   assert(expected, 'unknown entry provenance');
   const graph = resolve(resources, memory.inGraph);
@@ -106,7 +109,8 @@ function checkEntry(doc, resources, terms, facts) {
   return {
     name: doc.metadata.name, graph: memory.inGraph, owner, author: prov.wasAttributedTo,
     types: names, pin: { sourceContext, sourceIdentity, sourceRevision },
-    responses: [], interpretations: [],
+    responses: [], interpretations: [], challenges: [],
+    formation: expected.record && checkRecord(doc, resources, expected),
   };
 }
 
@@ -115,6 +119,134 @@ function checkParent({ metadata, spec: { context } }) {
   const parent = metadata.annotations?.['iac.chthonios.org/parent-resource'];
   assert(text(parent) && parent.replace(/[^/]+$/, name => name.toLowerCase()) === path,
     `wrong graph parent on ${metadata.name}`);
+}
+
+function checkRecord(doc, resources, expected) {
+  const activity = doc.spec.prov.wasGeneratedBy;
+  const record = doc.spec.dcterms?.references;
+  assert(activity && key(activity) === key(expected.activity), 'wrong formation activity');
+  assert(record && key(record) === key(expected.record), 'wrong formation record');
+  const run = resolve(resources, activity).spec.prov;
+  assert(run?.used && key(run.used) === key(expected.pin.original), 'wrong formation input');
+  assert.equal(key(run.wasAssociatedWith), key(expected.author), 'wrong activity actor');
+  const input = resolve(resources, run.used);
+  assert.equal(input.spec.owl?.versionInfo, expected.pin.sourceRevision, 'wrong input revision');
+  assert.equal(input.spec.dcterms?.identifier, expected.pin.sourceIdentity, 'wrong input identity');
+  const history = resolve(resources, record);
+  const version = history.spec.owl?.versionInfo;
+  assert(text(version), 'missing record version');
+  assert.equal(key(history.spec.prov?.wasGeneratedBy), key(activity), 'wrong recorded activity');
+  return { activity, record, version };
+}
+
+export function formationInputs(recollection, records) {
+  const binding = recollection.formation;
+  if (!binding) return undefined;
+  const match = records.find(r => key(r.record) === key(binding.record) && r.version === binding.version &&
+    key(r.activity) === key(binding.activity));
+  if (!match) return undefined;
+  const { offered, delivered, cited } = match;
+  for (const list of [offered, delivered, cited]) {
+    assert(Array.isArray(list), 'invalid input list');
+    list.forEach(key);
+  }
+  return { offered, delivered, cited };
+}
+
+export function interpretations(graph, recollectionRef) {
+  return resolve(graph.entries, recollectionRef, 'Recollection').interpretations;
+}
+
+// A graph grant covers its entries and Statements. Other local resources
+// require individual grants. Pack terms are public in this fixture.
+export function visibleGraph(resources, grants) {
+  const view = new Map();
+  for (const [id, doc] of resources) {
+    const graph = doc.spec.context ?? doc.spec.memory?.inGraph;
+    if (grants.read.has(graph ? key(graph) : id)) view.set(id, doc);
+  }
+  function readable(value) {
+    if (!value || typeof value !== 'object') return true;
+    if (value.namespace === 'memory-demo') return view.has(key(value));
+    return Object.values(value).every(readable);
+  }
+  // Removing a link can itself hide another link, e.g. its status.
+  let size;
+  do {
+    size = view.size;
+    for (const [id, doc] of view) if (!readable(doc.spec)) view.delete(id);
+  } while (size !== view.size);
+  return view;
+}
+
+const description = 'rdf.chthonios.org/v1/dcterms/Property/description';
+const isReplacedBy = 'rdf.chthonios.org/v1/dcterms/Property/isreplacedby';
+const status = 'owl.chthonios.org/v1/context/ObjectProperty/status';
+const supports = 'owl.chthonios.org/v1/eval/ObjectProperty/supports';
+const refutes = 'owl.chthonios.org/v1/eval/ObjectProperty/refutes';
+const memory = 'owl.chthonios.org/v1/memory/ObjectProperty/';
+
+function checkClaim(statements, target, graph) {
+  const claim = resolve(statements, target, 'context Statement');
+  assert.equal(key(claim.spec.predicate), description, 'expected an interpretation claim');
+  if (graph) assert.equal(key(claim.spec.context), key(graph), 'wrong claim graph');
+}
+
+function checkMemoryLink(graph, { subject, predicate, object, context }) {
+  const entry = resolve(graph.entries, subject, 'Recollection');
+  assert.equal(key(context), key(entry.graph), 'wrong link graph');
+  switch (key(predicate)) {
+    case memory + 'recalls':
+      resolve(graph.resources, object);
+      assert(!entry.pin.original, 'expected one recalls link');
+      entry.pin.original = object;
+      break;
+    case memory + 'respondsto':
+      resolve(graph.entries, object, 'Recollection');
+      assert(key(subject) !== key(object), 'expected a distinct Recollection');
+      entry.responses.push(object);
+      break;
+    case memory + 'interpretation':
+      checkClaim(graph.statements, object, context);
+      entry.interpretations.push(object);
+      break;
+    case memory + 'challenges':
+      checkClaim(graph.statements, object);
+      entry.challenges.push(object);
+      break;
+    default:
+      assert.fail(`unexpected predicate ${key(predicate)}`);
+  }
+}
+
+function checkLink(graph, spec) {
+  const { context, subject, predicate, object } = spec;
+  const id = key(predicate);
+  switch (id) {
+    case description:
+      resolve(graph.resources, subject);
+      assert(text(object), 'expected claim text');
+      break;
+    case supports:
+    case refutes: {
+      const evidence = resolve(graph.resources, subject);
+      assert(evidence.apiVersion === 'eval.chthonios.org/v1' && evidence.kind === 'Evidence', 'expected eval Evidence');
+      const source = resolve(graph.resources, evidence.spec.dcterms?.source, 'evidence source');
+      const quote = evidence.spec.eval?.quote;
+      assert(text(quote) && source.spec.dcterms?.description === quote, 'expected verbatim quote from the source');
+      checkClaim(graph.statements, object, context);
+      graph[id === supports ? 'supports' : 'refutes'].push({ subject, object });
+      break;
+    }
+    case isReplacedBy:
+      checkClaim(graph.statements, subject, context);
+      checkClaim(graph.statements, object, context);
+      assert(key(subject) !== key(object), 'a replacement needs a new name');
+      graph.replacements.push({ subject, object });
+      break;
+    default:
+      checkMemoryLink(graph, spec);
+  }
 }
 
 export function validateMemory(docs, facts) {
@@ -134,44 +266,40 @@ export function validateMemory(docs, facts) {
     }
   }
 
+  const graph = { resources, entries, statements, supports: [], refutes: [], replacements: [] };
   const statuses = new Set();
   const links = new Set();
+  const claims = new Set();
   for (const [id, statement] of statements) {
     checkParent(statement);
     const { context, subject, predicate, object } = statement.spec;
-    const term = resolve(terms, predicate, 'predicate');
-    assert(term.apiVersion === 'owl.chthonios.org/v1' && term.kind === 'ObjectProperty', 'expected OWL predicate');
-    if (key(predicate) === 'owl.chthonios.org/v1/context/ObjectProperty/status') {
+    resolve(terms, predicate, 'predicate');
+    if (key(predicate) === status) {
       const link = resolve(statements, subject);
       resolve(terms, object);
       assert.equal(key(object), 'skos.chthonios.org/v1/context/Concept/candidate', 'expected candidate status');
       assert.equal(key(context), key(link.spec.context), 'wrong status graph');
       assert(!statuses.has(key(subject)), 'duplicate status');
       statuses.add(key(subject));
-      continue;
-    }
-    links.add(id);
-    const entry = resolve(entries, subject, 'Recollection');
-    assert.equal(key(context), key(entry.graph), 'wrong link graph');
-    resolve(resources, object);
-    switch (term.metadata.name) {
-      case 'recalls':
-        assert(!entry.pin.original, 'expected one recalls link');
-        entry.pin.original = object;
-        break;
-      case 'respondsTo':
-        resolve(entries, object, 'Recollection');
-        assert(key(subject) !== key(object), 'expected a distinct Recollection');
-        entry.responses.push(object);
-        break;
-      default:
-        assert.fail(`unexpected memory predicate ${term.metadata.name}`);
+    } else {
+      links.add(id);
+      checkLink(graph, statement.spec);
+      if (key(predicate) === description) claims.add(id);
     }
   }
+  // Resolve challenges only after collecting every interpretation and response.
+  const interpreted = new Set();
   for (const [id, entry] of entries) {
     assert(entry.pin.original, 'expected one recalls link');
     assert(sameSource(entry.pin, facts.entries.get(id).pin), `wrong source pin for ${entry.name}`);
+    for (const ref of entry.interpretations) interpreted.add(key(ref));
+    for (const target of entry.challenges) {
+      assert(key(target) === key(entry.pin.original) &&
+        entry.responses.some(ref => interpretations(graph, ref).some(c => key(c) === key(target))),
+        'challenge must target the recalled claim from the entry being answered');
+    }
   }
-  assert.deepEqual(statuses, links, 'expected exactly one candidate status per relationship');
-  return { resources, entries, statements };
+  assert.deepEqual(interpreted, claims, 'expected attribution for every claim');
+  assert.deepEqual(statuses, links, 'expected exactly one candidate status per relationship or claim');
+  return graph;
 }
