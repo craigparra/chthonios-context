@@ -196,7 +196,7 @@ test('a manifest alone cannot trigger placement before the denial or its record'
   });
   const assigned = withInclusion(early, check(early, b, nextYear));
   assert.equal(historyAt(assigned, placement, friday, friday).state, 'unestablished');
-  assert.equal(historyAt(assigned, placement, friday, nextYear).state, 'open');
+  assert.equal(historyAt(assigned, placement, friday, nextYear).state, 'unestablished');
   assert.equal(historyAt(withInclusion(early, check(early)), placement, friday, nextYear).state, 'unestablished');
 });
 
@@ -212,4 +212,37 @@ test('materialisation cannot move the original attachment or reveal a later duty
   const replay = withInclusion(delayed, check(delayed));
   assert.deepEqual(historyAt(replay, duty, friday, friday).effects, []);
   assert.equal(historyAt(replay, duty, friday, nextYear).effects.length, 1);
+});
+
+test('late evidence of existing coverage establishes no placement gap at rejection', () => {
+  const profile = both((data, find) => {
+    data.memberships[2].qualifiedAt = data.reservations[2].at = monday;
+    find('overflow-inclusion').metadata.annotations['commitment.chthonios.org/membership'] =
+      JSON.stringify(data.memberships[2]);
+  });
+  const placement = logical(profile, 'place-b');
+  assert.equal(historyAt(profile, placement, friday, friday).state, 'unestablished');
+  assert.deepEqual(historyAt(profile, b.duty, friday, nextYear).holders.performance, ['archive']);
+  assert.equal(historyAt(profile, placement, friday, nextYear).state, 'unestablished');
+});
+
+test('a repinned manifest can vary name case but never stable identity', () => {
+  const result = repinned(m => { m.rows[0].item.ref.name = 'Folio-A'; });
+  assert.deepEqual(result, check(load()));
+  assert.throws(() => repinned(m => { m.rows[0].item.identity[1] = 'Folio-A'; }), /stale item/);
+});
+
+test('qualification on a Statement uses case-insensitive reference addresses', () => {
+  const profile = load(links, (data, find) => {
+    const annotation = find('first-inclusion').metadata.annotations;
+    const field = 'commitment.chthonios.org/membership';
+    const row = JSON.parse(annotation[field]);
+    row.acceptance.ref.name = 'Standing-Acceptance';
+    annotation[field] = JSON.stringify(row);
+    data.memberships[0].item.ref.name = 'Folio-A';
+  });
+  const result = check(profile, a, friday, statements);
+  assert.equal(result.outcome, 'included');
+  assert.equal(result.pins.item.ref.name, 'Folio-A');
+  assert.equal(result.coverageKey, check(load()).coverageKey);
 });

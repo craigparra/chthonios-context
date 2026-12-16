@@ -467,6 +467,17 @@ export function validateCommitments(docs, facts) {
   return profile;
 }
 
+// Compare addresses without altering display spelling or folding stable IDs.
+export const comparablePin = pin => ({ ...pin, ref: key(pin.ref) });
+
+export function comparableMembership(row) {
+  const result = { ...row };
+  for (const field of ['item', 'trigger', 'rule', 'policy', 'terms', 'acceptance']) {
+    result[field] = comparablePin(row[field]);
+  }
+  return result;
+}
+
 // Index the independently supplied custody facts once, separately from the
 // manifest's lookup. Exact duplicate publications can share an identity.
 function membershipIndex(profile) {
@@ -475,11 +486,12 @@ function membershipIndex(profile) {
   for (const row of profile.facts.memberships ?? []) {
     stableIdentity(row.identity, 'membership');
     const id = JSON.stringify(row.identity);
-    if (identities.has(id)) assert.deepEqual(row, identities.get(id), 'conflicting membership identity');
-    identities.set(id, row);
+    const comparable = comparableMembership(row);
+    if (identities.has(id)) assert.deepEqual(comparable, identities.get(id), 'conflicting membership identity');
+    identities.set(id, comparable);
     const pair = JSON.stringify([row.duty, row.undertaking]);
-    if (index.has(pair)) assert.deepEqual(row, index.get(pair), 'ambiguous membership');
-    index.set(pair, row);
+    if (index.has(pair)) assert.deepEqual(comparable, comparableMembership(index.get(pair)), 'ambiguous membership');
+    else index.set(pair, row);
   }
   return index;
 }

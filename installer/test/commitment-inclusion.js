@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { key } from './memory-profile.js';
-import { instant, obligationKey, coverageKey } from './commitment-profile.js';
+import { comparableMembership, comparablePin, instant, obligationKey, coverageKey } from './commitment-profile.js';
 
 const address = ({ apiVersion, kind, metadata: { namespace, name } }) =>
   key({ apiVersion, kind, namespace, name });
@@ -25,7 +25,7 @@ function select(profile, expected, cutoff, source) {
     assert.equal(key(fact.graph), key(statement.spec.context));
     const annotation = statement.metadata.annotations['commitment.chthonios.org/membership'];
     if (!annotation) return;
-    assert.deepEqual(JSON.parse(annotation), expected, 'misbound item Statement');
+    assert.deepEqual(comparableMembership(JSON.parse(annotation)), comparableMembership(expected), 'misbound item Statement');
     assert.equal(expected.reservation.outcome, 'won', 'inclusion requires a winning reservation');
     return { source: id, recordedAt: fact.recordedAt };
   }
@@ -42,9 +42,10 @@ function select(profile, expected, cutoff, source) {
   for (const index of indices) {
     const row = rows[index];
     assert(Number.isSafeInteger(index) && row, 'invalid row index');
-    assert.deepEqual(row.item, item, 'stale item lookup');
+    assert.deepEqual(comparablePin(row.item), comparablePin(item), 'stale item lookup');
     const trusted = profile.memberships.get(byPair(row.duty, row.undertaking));
-    assert.deepEqual(row, trusted, 'misbound membership');
+    assert(trusted, 'misbound membership');
+    assert.deepEqual(comparableMembership(row), comparableMembership(trusted), 'misbound membership');
     if (row.duty !== duty || row.undertaking !== undertaking) continue;
     selected = { source: digest, index, recordedAt: facts.manifest.recordedAt };
   }
@@ -69,7 +70,8 @@ export function inclusionAt(profile, duty, undertaking, recordedBy, source) {
   const evidence = [...Object.values(pins).map(pin => key(pin.ref)), mandate, act, actor];
   if (evidence.some(id => !facts.records[id] || at(facts.records[id].recordedAt) > cutoff)) return unknown;
   for (const pin of Object.values(pins)) {
-    assert.deepEqual(profile.pins.get(key(pin.ref)), pin, 'wrong governing or item pin');
+    assert.deepEqual(comparablePin(profile.pins.get(key(pin.ref))), comparablePin(pin),
+      'wrong governing or item pin');
   }
   assert.equal(key(terms.ref), undertaking);
   assert.equal(key(rule.ref), facts.custody.rule);
@@ -140,7 +142,7 @@ function retention(profile, duty, start, valid, cutoff) {
   const { authority, change } = profile.facts.custody;
   const original = { until: anniversary(start, 7), linked: [] };
   if (!change || at(change.recordedAt) > cutoff || at(change.effectiveFrom) > valid) return original;
-  assert.deepEqual(change.authority, profile.pins.get(authority));
+  assert.deepEqual(comparablePin(change.authority), comparablePin(profile.pins.get(authority)));
   assert.equal(change.revision, '2');
   assert.equal(change.years, 10);
   if (change.mode === 'amend') return { ...original, until: anniversary(start, change.years) };
@@ -205,9 +207,10 @@ export function custodyHistory(profile, duty, valid, cutoff, empty) {
       uncertain = true;
       continue;
     }
-    if (at(row.qualifiedAt) > valid) continue;
+    // A known later start can establish the absence of coverage at rejection.
     const { snapshot, evidence, provenance } = proof;
     result.evidence.push(...evidence, provenance.source);
+    if (at(row.qualifiedAt) > valid) continue;
     if (snapshot.outcome !== 'included') {
       if (row.reservation.outcome === 'rejected') rejectedAt = Math.min(rejectedAt, at(row.qualifiedAt));
       continue;
@@ -226,7 +229,7 @@ export function custodyHistory(profile, duty, valid, cutoff, empty) {
   if (remedial) {
     const required = records.get(rule).spec.commitment.consequenceRule ===
       'The commission must secure placement for an uncovered item.';
-    if (!required || !Number.isFinite(rejectedAt) || placedAt <= rejectedAt ||
+    if (!required || uncertain || !Number.isFinite(rejectedAt) || placedAt <= rejectedAt ||
         object(profile, placement, 'governedBy') !== policy ||
         object(profile, address(doc), 'concerns') !== key(item.ref) ||
         object(profile, address(doc), 'triggeredBy') !== key(trigger.ref)) return empty('unestablished');
