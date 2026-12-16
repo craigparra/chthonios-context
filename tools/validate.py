@@ -238,6 +238,20 @@ check("negative: a response to a Plan", recollection({"respondsTo": pr("Plan", "
 check("negative: memory:inGraph on a prov Entity", mk(PROVG, "Entity", "source", "context", {"memory": {"inGraph": graph}}), False)
 check("a prov Activity using a Recollection", mk(PROVG, "Activity", "review", "context", {"prov": {"used": r9("memory", "Recollection", "entry")}}))
 
+COMMITMENT = "commitment.chthonios.org/v1"
+open_groups = [key for key, schema in crds.items() if key != (CTX, "Statement")
+               and schema["properties"]["spec"]["properties"].get("commitment", {}).get("additionalProperties") is not False]
+print(("UNEXPECTED" if open_groups else "PASS") + f": closed commitment group on all vocabulary kinds, exceptions {open_groups[:3]}")
+def coverage(fields): return mk(COMMITMENT, "Coverage", "attachment", "context", {"commitment": fields})
+undertaking = r9("commitment", "Commitment", "custody")
+check("Coverage with a Commitment as undertaking", coverage({"undertaking": undertaking}))
+check("a prov Activity using a Decision", mk(PROVG, "Activity", "review", "context", {"prov": {"used": r9("commitment", "Decision", "transfer")}}))
+check("negative: misspelt commitment:undertaking", coverage({"undertkaing": undertaking}), False)
+check("negative: a Plan as undertaking", coverage({"undertaking": r9("prov", "Plan", "transfer")}), False)
+check("Coverage with an earlier Coverage under the same undertaking", coverage({"previousCoverage": r9("commitment", "Coverage", "first-period")}))
+check("negative: an Obligation as previous coverage", coverage({"previousCoverage": r9("commitment", "Obligation", "duty")}), False)
+check("negative: commitment:effectType on a Recollection", mk(MEMORY, "Recollection", "entry", "context", {"commitment": {"effectType": r9("skos", "Concept", "attach")}}), False)
+
 # The sdlc example pins every trace to versions, and its result has a status.
 exs = docs("sdlc/examples/example.yaml")
 stm = [d["spec"] for d in exs if d["kind"] == "Statement"]

@@ -1,0 +1,487 @@
+PREFIX commitment: <https://chthonios.org/ns/commitment#>
+PREFIX dcterms:    <http://purl.org/dc/terms/>
+PREFIX owl:        <http://www.w3.org/2002/07/owl#>
+PREFIX prov:       <http://www.w3.org/ns/prov#>
+PREFIX rdfs:       <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos:       <http://www.w3.org/2004/02/skos/core#>
+PREFIX vann:       <http://purl.org/vocab/vann/>
+PREFIX xsd:        <http://www.w3.org/2001/XMLSchema#>
+
+<https://chthonios.org/ns/commitment>
+    a owl:Ontology ;
+    dcterms:title "Commitment vocabulary" ;
+    dcterms:description "Duties, participant undertakings, and the grounds and effects that establish their history." ;
+    vann:preferredNamespacePrefix "commitment" ;
+    vann:preferredNamespaceUri "https://chthonios.org/ns/commitment#" ;
+    owl:versionInfo "1.0.0" .
+
+commitment:Requirement a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:label "requirement" ;
+    rdfs:comment "A rule under an identified governing revision that specifies when duties arise and how to meet them." .
+
+commitment:Obligation a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:label "obligation" ;
+    rdfs:comment "One duty arising under a requirement, with an identity that survives changes in who undertakes it." .
+
+commitment:Commitment a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:label "commitment" ;
+    rdfs:comment "An undertaking by one participant, within accepted scope and terms, to provide coverage for duties." .
+
+commitment:Coverage a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:label "coverage" ;
+    rdfs:comment "One distinct period during which a commitment covers an obligation in a given capacity." .
+
+commitment:Determination a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:label "determination" ;
+    rdfs:comment "An attributable conclusion by an assessor on a question against an identified criterion and evidence." .
+
+commitment:Decision a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:label "decision" ;
+    rdfs:comment "An exercise of authority by an actor within an identified scope." .
+
+commitment:Effect a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:label "effect" ;
+    rdfs:comment "An independently identifiable consequence established by a decision, qualifying facts or a temporal provision." .
+
+# Requirement
+
+commitment:governedBy a owl:ObjectProperty ;
+    rdfs:label "governed by" ;
+    rdfs:comment "The governing record whose identified revision supplies the rule." ;
+    rdfs:domain commitment:Requirement .
+
+commitment:performanceMode a owl:ObjectProperty ;
+    rdfs:label "performance mode" ;
+    rdfs:comment "How participants may satisfy the duty, classified in the performance mode scheme." ;
+    rdfs:domain commitment:Requirement ; rdfs:range skos:Concept .
+
+commitment:triggerRule a owl:DatatypeProperty ;
+    rdfs:label "trigger rule" ;
+    rdfs:comment "The occurrence or conditions that give rise to a duty under this requirement." ;
+    rdfs:domain commitment:Requirement ; rdfs:range xsd:string .
+
+commitment:unitRule a owl:DatatypeProperty ;
+    rdfs:label "unit rule" ;
+    rdfs:comment "The subjects or scope that distinguish each duty arising from one triggering occurrence." ;
+    rdfs:domain commitment:Requirement ; rdfs:range xsd:string .
+
+commitment:applicability a owl:DatatypeProperty ;
+    rdfs:label "applicability" ;
+    rdfs:comment "The scope and conditions under which the requirement applies." ;
+    rdfs:domain commitment:Requirement ; rdfs:range xsd:string .
+
+commitment:satisfactionRule a owl:DatatypeProperty ;
+    rdfs:label "satisfaction rule" ;
+    rdfs:comment "The criteria for establishing that a duty under the requirement has been met." ;
+    rdfs:domain commitment:Requirement ; rdfs:range xsd:string .
+
+commitment:consequenceRule a owl:DatatypeProperty ;
+    rdfs:label "consequence rule" ;
+    rdfs:comment "The terms that establish consequences of performance, omission or other qualifying facts." ;
+    rdfs:domain commitment:Requirement ; rdfs:range xsd:string .
+
+# Obligation
+
+commitment:arisesUnder a owl:ObjectProperty ;
+    rdfs:label "arises under" ;
+    rdfs:comment "The requirement under which this duty originated." ;
+    rdfs:domain commitment:Obligation ; rdfs:range commitment:Requirement .
+
+commitment:triggeredBy a owl:ObjectProperty ;
+    rdfs:label "triggered by" ;
+    rdfs:comment "The recorded occurrence that gave rise to this duty." ;
+    rdfs:domain commitment:Obligation .
+
+commitment:concerns a owl:ObjectProperty ;
+    rdfs:label "concerns" ;
+    rdfs:comment "A subject of the duty, as distinguished by the governing unit rule." ;
+    rdfs:domain commitment:Obligation .
+
+commitment:owedTo a owl:ObjectProperty ;
+    rdfs:label "owed to" ;
+    rdfs:comment "The party to whom performance of this duty is owed, where named." ;
+    rdfs:domain commitment:Obligation ; rdfs:range prov:Agent .
+
+commitment:beneficiary a owl:ObjectProperty ;
+    rdfs:label "beneficiary" ;
+    rdfs:comment "A party meant to benefit from performance of the duty." ;
+    rdfs:domain commitment:Obligation ; rdfs:range prov:Agent .
+
+commitment:governingAuthority a owl:ObjectProperty ;
+    rdfs:label "governing authority" ;
+    rdfs:comment "The authority responsible for governing the duty under the applicable terms." ;
+    rdfs:domain commitment:Obligation ; rdfs:range prov:Agent .
+
+commitment:overseer a owl:ObjectProperty ;
+    rdfs:label "overseer" ;
+    rdfs:comment "A party responsible for oversight of the duty." ;
+    rdfs:domain commitment:Obligation ; rdfs:range prov:Agent .
+
+commitment:relatedDuty a owl:ObjectProperty ;
+    rdfs:label "related duty" ;
+    rdfs:comment "A distinct obligation related to this duty, such as a supplement, replacement or remedial duty." ;
+    rdfs:domain commitment:Obligation ; rdfs:range commitment:Obligation .
+
+commitment:dueAt a owl:DatatypeProperty ;
+    rdfs:label "due at" ;
+    rdfs:comment "The deadline specified for performance by the applicable revision of the duty's terms." ;
+    rdfs:domain commitment:Obligation ; rdfs:range xsd:dateTime .
+
+# Commitment
+
+commitment:participant a owl:ObjectProperty ;
+    rdfs:label "participant" ;
+    rdfs:comment "The person, organisation or software agent making this undertaking." ;
+    rdfs:domain commitment:Commitment ; rdfs:range prov:Agent .
+
+commitment:acceptedByDecision a owl:ObjectProperty ;
+    rdfs:label "accepted by decision" ;
+    rdfs:comment "The decision recording the participant's acceptance of the undertaking on identified terms." ;
+    rdfs:domain commitment:Commitment ; rdfs:range commitment:Decision .
+
+commitment:underMandate a owl:ObjectProperty ;
+    rdfs:label "under mandate" ;
+    rdfs:comment "The mandate under which the participant made the undertaking." ;
+    rdfs:domain commitment:Commitment .
+
+commitment:includesItem a owl:ObjectProperty ;
+    rdfs:label "includes item" ;
+    rdfs:comment "An item whose inclusion under this undertaking is established by the applicable terms and qualifying facts." ;
+    rdfs:domain commitment:Commitment .
+
+commitment:intakeFrom a owl:DatatypeProperty ;
+    rdfs:label "intake from" ;
+    rdfs:comment "The inclusive start of the period during which new items can qualify under the undertaking." ;
+    rdfs:domain commitment:Commitment ; rdfs:range xsd:dateTime .
+
+commitment:intakeUntil a owl:DatatypeProperty ;
+    rdfs:label "intake until" ;
+    rdfs:comment "The exclusive end of intake, after which existing coverage can continue under its terms." ;
+    rdfs:domain commitment:Commitment ; rdfs:range xsd:dateTime .
+
+commitment:scopeTerms a owl:DatatypeProperty ;
+    rdfs:label "scope terms" ;
+    rdfs:comment "The work, items and limits to which the participant agreed." ;
+    rdfs:domain commitment:Commitment ; rdfs:range xsd:string .
+
+commitment:acceptanceConditions a owl:DatatypeProperty ;
+    rdfs:label "acceptance conditions" ;
+    rdfs:comment "The conditions that must hold at qualification before an item or duty comes under the undertaking." ;
+    rdfs:domain commitment:Commitment ; rdfs:range xsd:string .
+
+commitment:continuationTerms a owl:DatatypeProperty ;
+    rdfs:label "continuation terms" ;
+    rdfs:comment "The terms for continuing, changing or ending coverage already established under the undertaking." ;
+    rdfs:domain commitment:Commitment ; rdfs:range xsd:string .
+
+# Coverage
+
+commitment:undertaking a owl:ObjectProperty ;
+    rdfs:label "undertaking" ;
+    rdfs:comment "The participant's commitment that supplies coverage for this period." ;
+    rdfs:domain commitment:Coverage ; rdfs:range commitment:Commitment .
+
+commitment:covers a owl:ObjectProperty ;
+    rdfs:label "covers" ;
+    rdfs:comment "The obligation covered during this period." ;
+    rdfs:domain commitment:Coverage ; rdfs:range commitment:Obligation .
+
+commitment:responsibility a owl:ObjectProperty ;
+    rdfs:label "responsibility" ;
+    rdfs:comment "The capacity in which this commitment covers the obligation, classified in the responsibility scheme." ;
+    rdfs:domain commitment:Coverage ; rdfs:range skos:Concept .
+
+commitment:attachmentBasis a owl:ObjectProperty ;
+    rdfs:label "attachment basis" ;
+    rdfs:comment "A governing record or qualifying fact that establishes why this coverage attached." ;
+    rdfs:domain commitment:Coverage .
+
+commitment:previousCoverage a owl:ObjectProperty ;
+    rdfs:label "previous coverage" ;
+    rdfs:comment "An earlier coverage period for the same undertaking and duty when an authorised return establishes a distinct new period." ;
+    rdfs:domain commitment:Coverage ; rdfs:range commitment:Coverage .
+
+commitment:attachmentKey a owl:DatatypeProperty ;
+    rdfs:label "attachment key" ;
+    rdfs:comment "The stable key identifying this obligation, undertaking, capacity and distinct attachment occurrence or qualifying condition." ;
+    rdfs:domain commitment:Coverage ; rdfs:range xsd:string .
+
+# Determination
+
+commitment:assessor a owl:ObjectProperty ;
+    rdfs:label "assessor" ;
+    rdfs:comment "The agent responsible for the determination." ;
+    rdfs:domain commitment:Determination ; rdfs:range prov:Agent .
+
+commitment:assesses a owl:ObjectProperty ;
+    rdfs:label "assesses" ;
+    rdfs:comment "The subject of the assessment question." ;
+    rdfs:domain commitment:Determination .
+
+commitment:criterion a owl:ObjectProperty ;
+    rdfs:label "criterion" ;
+    rdfs:comment "The requirement whose identified revision supplied the criterion assessed." ;
+    rdfs:domain commitment:Determination ; rdfs:range commitment:Requirement .
+
+commitment:examined a owl:ObjectProperty ;
+    rdfs:label "examined" ;
+    rdfs:comment "Evidence actually examined in reaching the determination." ;
+    rdfs:domain commitment:Determination .
+
+commitment:outcome a owl:ObjectProperty ;
+    rdfs:label "outcome" ;
+    rdfs:comment "The assessor's conclusion, classified in the determination outcome scheme." ;
+    rdfs:domain commitment:Determination ; rdfs:range skos:Concept .
+
+commitment:challenges a owl:ObjectProperty ;
+    rdfs:label "challenges" ;
+    rdfs:comment "A determination disputed by this assessment, which preserves its own evidence and reasoning." ;
+    rdfs:domain commitment:Determination ; rdfs:range commitment:Determination .
+
+commitment:question a owl:DatatypeProperty ;
+    rdfs:label "question" ;
+    rdfs:comment "The question the determination answers." ;
+    rdfs:domain commitment:Determination ; rdfs:range xsd:string .
+
+commitment:assessedAt a owl:DatatypeProperty ;
+    rdfs:label "assessed at" ;
+    rdfs:comment "The time at which the assessor made the determination." ;
+    rdfs:domain commitment:Determination ; rdfs:range xsd:dateTime .
+
+commitment:reasoning a owl:DatatypeProperty ;
+    rdfs:label "reasoning" ;
+    rdfs:comment "The assessor's reasons for reaching the outcome on the available evidence." ;
+    rdfs:domain commitment:Determination ; rdfs:range xsd:string .
+
+# Decision
+
+commitment:decisionType a owl:ObjectProperty ;
+    rdfs:label "decision type" ;
+    rdfs:comment "The kind of act taken, classified in the decision type scheme." ;
+    rdfs:domain commitment:Decision ; rdfs:range skos:Concept .
+
+commitment:actor a owl:ObjectProperty ;
+    rdfs:label "actor" ;
+    rdfs:comment "The agent exercising authority in the decision." ;
+    rdfs:domain commitment:Decision ; rdfs:range prov:Agent .
+
+commitment:authorityBasis a owl:ObjectProperty ;
+    rdfs:label "authority basis" ;
+    rdfs:comment "An identified governing record that provides authority for the decision." ;
+    rdfs:domain commitment:Decision .
+
+commitment:reliesOn a owl:ObjectProperty ;
+    rdfs:label "relies on" ;
+    rdfs:comment "A determination relied on when making the decision." ;
+    rdfs:domain commitment:Decision ; rdfs:range commitment:Determination .
+
+commitment:addresses a owl:ObjectProperty ;
+    rdfs:label "addresses" ;
+    rdfs:comment "A subject addressed by the decision." ;
+    rdfs:domain commitment:Decision .
+
+commitment:decidedAt a owl:DatatypeProperty ;
+    rdfs:label "decided at" ;
+    rdfs:comment "The time at which the actor made the decision." ;
+    rdfs:domain commitment:Decision ; rdfs:range xsd:dateTime .
+
+commitment:authorisedScope a owl:DatatypeProperty ;
+    rdfs:label "authorised scope" ;
+    rdfs:comment "The subjects, acts and limits within which the actor exercised authority." ;
+    rdfs:domain commitment:Decision ; rdfs:range xsd:string .
+
+# Effect
+
+commitment:effectType a owl:ObjectProperty ;
+    rdfs:label "effect type" ;
+    rdfs:comment "The consequence established, classified in the effect type scheme." ;
+    rdfs:domain commitment:Effect ; rdfs:range skos:Concept .
+
+commitment:affects a owl:ObjectProperty ;
+    rdfs:label "affects" ;
+    rdfs:comment "The addressed resource to which the consequence applies." ;
+    rdfs:domain commitment:Effect .
+
+commitment:followsDecision a owl:ObjectProperty ;
+    rdfs:label "follows decision" ;
+    rdfs:comment "The decision that establishes the effect, where a decision is required." ;
+    rdfs:domain commitment:Effect ; rdfs:range commitment:Decision .
+
+commitment:appliesRule a owl:ObjectProperty ;
+    rdfs:label "applies rule" ;
+    rdfs:comment "The requirement whose identified revision governs this consequence." ;
+    rdfs:domain commitment:Effect ; rdfs:range commitment:Requirement .
+
+commitment:supportedBy a owl:ObjectProperty ;
+    rdfs:label "supported by" ;
+    rdfs:comment "A historical fact or item of evidence supporting the basis or timing of the consequence." ;
+    rdfs:domain commitment:Effect .
+
+commitment:revisesEffect a owl:ObjectProperty ;
+    rdfs:label "revises effect" ;
+    rdfs:comment "The specific earlier effect revised by this consequence within its established scope." ;
+    rdfs:domain commitment:Effect ; rdfs:range commitment:Effect .
+
+commitment:effectiveFrom a owl:DatatypeProperty ;
+    rdfs:label "effective from" ;
+    rdfs:comment "The inclusive start of the consequence in the governing history." ;
+    rdfs:domain commitment:Effect ; rdfs:range xsd:dateTime .
+
+commitment:effectiveUntil a owl:DatatypeProperty ;
+    rdfs:label "effective until" ;
+    rdfs:comment "The exclusive end of the effect where the consequence has a bounded interval." ;
+    rdfs:domain commitment:Effect ; rdfs:range xsd:dateTime .
+
+commitment:targetKey a owl:DatatypeProperty ;
+    rdfs:label "target key" ;
+    rdfs:comment "The full logical key of the target duty or attachment when the effect applies by key." ;
+    rdfs:domain commitment:Effect ; rdfs:range xsd:string .
+
+# Classifications
+
+commitment:ResponsibilityScheme a skos:ConceptScheme ;
+    dcterms:title "Capacities of responsibility" ;
+    dcterms:description "The capacities in which a participant covers a duty." .
+
+commitment:accountability a skos:Concept ; skos:inScheme commitment:ResponsibilityScheme ;
+    skos:prefLabel "accountability"@en ;
+    skos:definition "Answerability for the disposition of the duty."@en .
+
+commitment:performance a skos:Concept ; skos:inScheme commitment:ResponsibilityScheme ;
+    skos:prefLabel "performance"@en ;
+    skos:definition "Responsibility for carrying out work required by the duty."@en .
+
+commitment:PerformanceModeScheme a skos:ConceptScheme ;
+    dcterms:title "Modes of performance" ;
+    dcterms:description "How the governing rule combines or distinguishes performance by participants." .
+
+commitment:joint a skos:Concept ; skos:inScheme commitment:PerformanceModeScheme ;
+    skos:prefLabel "joint"@en ;
+    skos:definition "Participants satisfy the duty through their combined contributions under the governing terms."@en .
+
+commitment:independent a skos:Concept ; skos:inScheme commitment:PerformanceModeScheme ;
+    skos:prefLabel "independent"@en ;
+    skos:definition "Each required participant must separately meet the applicable performance criteria."@en .
+
+commitment:alternative a skos:Concept ; skos:inScheme commitment:PerformanceModeScheme ;
+    skos:prefLabel "alternative"@en ;
+    skos:definition "Any one of the alternatives permitted by the governing terms can satisfy the duty."@en .
+
+commitment:OutcomeScheme a skos:ConceptScheme ;
+    dcterms:title "Determination outcomes" ;
+    dcterms:description "Conclusions an assessment can reach about its target and criterion." .
+
+commitment:satisfied a skos:Concept ; skos:inScheme commitment:OutcomeScheme ;
+    skos:prefLabel "satisfied"@en ;
+    skos:definition "The evidence establishes that the assessed criterion was met."@en .
+
+commitment:unsatisfied a skos:Concept ; skos:inScheme commitment:OutcomeScheme ;
+    skos:prefLabel "unsatisfied"@en ;
+    skos:definition "The evidence establishes that the assessed criterion was unmet."@en .
+
+commitment:included a skos:Concept ; skos:inScheme commitment:OutcomeScheme ;
+    skos:prefLabel "included"@en ;
+    skos:definition "The evidence establishes qualification under the terms examined."@en .
+
+commitment:excluded a skos:Concept ; skos:inScheme commitment:OutcomeScheme ;
+    skos:prefLabel "excluded"@en ;
+    skos:definition "The evidence establishes failure to qualify under the particular terms examined."@en .
+
+commitment:insufficient a skos:Concept ; skos:inScheme commitment:OutcomeScheme ;
+    skos:prefLabel "insufficient"@en ;
+    skos:definition "The available evidence leaves the assessed question unestablished."@en .
+
+commitment:disputed a skos:Concept ; skos:inScheme commitment:OutcomeScheme ;
+    skos:prefLabel "disputed"@en ;
+    skos:definition "Opposing positions on the assessed question are unresolved under the available evidence and governing terms."@en .
+
+commitment:DecisionTypeScheme a skos:ConceptScheme ;
+    dcterms:title "Decision types" ;
+    dcterms:description "Kinds of acts taken in the exercise of authority." .
+
+commitment:assignment a skos:Concept ; skos:inScheme commitment:DecisionTypeScheme ;
+    skos:prefLabel "assignment"@en ;
+    skos:definition "Identifies work for a participant, subject to the applicable rules and acceptance terms."@en .
+
+commitment:acceptance a skos:Concept ; skos:inScheme commitment:DecisionTypeScheme ;
+    skos:prefLabel "acceptance"@en ;
+    skos:definition "Agrees to an undertaking on identified terms."@en .
+
+commitment:transfer a skos:Concept ; skos:inScheme commitment:DecisionTypeScheme ;
+    skos:prefLabel "transfer"@en ;
+    skos:definition "Authorises a change of participant coverage subject to the applicable conditions."@en .
+
+commitment:amendment a skos:Concept ; skos:inScheme commitment:DecisionTypeScheme ;
+    skos:prefLabel "amendment"@en ;
+    skos:definition "Authorises a change to governing or accepted terms."@en .
+
+commitment:escalation a skos:Concept ; skos:inScheme commitment:DecisionTypeScheme ;
+    skos:prefLabel "escalation"@en ;
+    skos:definition "Refers an issue for intervention by another party within its authority."@en .
+
+commitment:disposition a skos:Concept ; skos:inScheme commitment:DecisionTypeScheme ;
+    skos:prefLabel "disposition"@en ;
+    skos:definition "Resolves the treatment of a duty or item through an authorised act."@en .
+
+commitment:adjudication a skos:Concept ; skos:inScheme commitment:DecisionTypeScheme ;
+    skos:prefLabel "adjudication"@en ;
+    skos:definition "Rules on a contested question under the applicable authority."@en .
+
+commitment:commissioning a skos:Concept ; skos:inScheme commitment:DecisionTypeScheme ;
+    skos:prefLabel "commissioning"@en ;
+    skos:definition "Authorises a specified activity within a defined scope."@en .
+
+commitment:EffectTypeScheme a skos:ConceptScheme ;
+    dcterms:title "Effect types" ;
+    dcterms:description "Consequences that can be established in the history of a duty or undertaking." .
+
+commitment:arise a skos:Concept ; skos:inScheme commitment:EffectTypeScheme ;
+    skos:prefLabel "arise"@en ;
+    skos:definition "Brings a duty into existence under the applicable requirement."@en .
+
+commitment:attach a skos:Concept ; skos:inScheme commitment:EffectTypeScheme ;
+    skos:prefLabel "attach"@en ;
+    skos:definition "Starts a distinct period of coverage when the applicable conditions hold."@en .
+
+commitment:detach a skos:Concept ; skos:inScheme commitment:EffectTypeScheme ;
+    skos:prefLabel "detach"@en ;
+    skos:definition "Ends the specified period of coverage."@en .
+
+commitment:amend a skos:Concept ; skos:inScheme commitment:EffectTypeScheme ;
+    skos:prefLabel "amend"@en ;
+    skos:definition "Changes terms on the continuing identity within the established scope."@en .
+
+commitment:replace a skos:Concept ; skos:inScheme commitment:EffectTypeScheme ;
+    skos:prefLabel "replace"@en ;
+    skos:definition "Substitutes a distinct successor duty or undertaking within the established scope."@en .
+
+commitment:supplement a skos:Concept ; skos:inScheme commitment:EffectTypeScheme ;
+    skos:prefLabel "supplement"@en ;
+    skos:definition "Adds a distinct duty or undertaking alongside the existing one."@en .
+
+commitment:breach a skos:Concept ; skos:inScheme commitment:EffectTypeScheme ;
+    skos:prefLabel "breach"@en ;
+    skos:definition "Establishes a failure under the governing terms once their required conditions hold."@en .
+
+commitment:cure a skos:Concept ; skos:inScheme commitment:EffectTypeScheme ;
+    skos:prefLabel "cure"@en ;
+    skos:definition "Remedies a breach within the applicable terms and preserves the historical finding."@en .
+
+commitment:discharge a skos:Concept ; skos:inScheme commitment:EffectTypeScheme ;
+    skos:prefLabel "discharge"@en ;
+    skos:definition "Ends an outstanding duty through performance, verification or authorised disposition as the governing terms provide."@en .
+
+commitment:reopen a skos:Concept ; skos:inScheme commitment:EffectTypeScheme ;
+    skos:prefLabel "reopen"@en ;
+    skos:definition "Makes a closed duty outstanding again from an established instant."@en .
+
+commitment:invalidate a skos:Concept ; skos:inScheme commitment:EffectTypeScheme ;
+    skos:prefLabel "invalidate"@en ;
+    skos:definition "Removes the governing force of an identified earlier effect for the established period and scope."@en .

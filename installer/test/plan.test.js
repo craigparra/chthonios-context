@@ -4,16 +4,17 @@ import { existsSync, mkdtempSync, readFileSync, writeFileSync, readdirSync, mkdi
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { parseAllDocuments } from 'yaml';
 import { readVocabularies } from '../src/build/vocabularies.js';
 import { buildPlan } from '../src/build/plan.js';
 
 const root = fileURLToPath(new URL('../..', import.meta.url));
 
-test('readVocabularies returns the 33 vocabularies in order', () => {
+test('readVocabularies returns the 34 vocabularies in order', () => {
   const v = readVocabularies(root);
-  assert.equal(v.length, 33);
+  assert.equal(v.length, 34);
   assert.equal(v[0], 'rdfs');
-  assert.deepEqual(v.slice(-5), ['togaf', 'babok', 'pmbok', 'kit', 'memory']);
+  assert.deepEqual(v.slice(-3), ['kit', 'memory', 'commitment']);
 });
 
 test('readVocabularies rejects an unlisted vocabulary', () => {
@@ -97,4 +98,23 @@ test('memory ships definitions only', () => {
   assert.ok(plan.steps.indexOf(step('value-schemas')) < plan.steps.indexOf(step('kinds')));
   assert.ok(step('kinds').files.includes('memory/CustomResourceDefinitions.yaml'));
   assert.doesNotMatch(JSON.stringify(plan), /memory\/examples|memory-demo|memory\/index\.html/);
+});
+
+test('commitment ships all seven kinds and their reference schemas', () => {
+  const apiVersion = 'commitment.chthonios.org/v1';
+  const prefix = 'commitment-chthonios-org-v1-';
+  const kinds = ['Commitment', 'Coverage', 'Decision', 'Determination', 'Effect', 'Obligation', 'Requirement'];
+  const definitions = 'commitment/CustomResourceDefinitions.yaml';
+  const references = 'commitment/ref-schemas.yaml';
+  const readDocuments = (file) =>
+    parseAllDocuments(readFileSync(join(root, file), 'utf8')).map((doc) => doc.toJS());
+
+  assert.ok(step('kinds').files.includes(definitions));
+  assert.ok(step('value-schemas').files.includes(references));
+  const crds = readDocuments(definitions);
+  assert.deepEqual(crds.map((crd) => crd.spec.kind).sort(), kinds);
+  assert.deepEqual(crds.map((crd) => crd.metadata.name).sort(), kinds.map((kind) => prefix + kind));
+  for (const crd of crds) assert.equal(crd.spec.apiVersion, apiVersion);
+  assert.deepEqual(readDocuments(references).map((ref) => ref.metadata.name).sort(),
+    kinds.flatMap((kind) => [`${prefix}${kind}Ref`, `${prefix}${kind}Refs`]));
 });

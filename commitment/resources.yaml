@@ -1,0 +1,1332 @@
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: commitment-2
+  namespace: commitment
+  annotations:
+    rdf.chthonios.org/curie: commitment:commitment
+spec:
+  rdf:
+    type: owl:Ontology
+  dcterms:
+    title: "Commitment vocabulary"
+    description: "Duties, participant undertakings, and the grounds and effects that establish their history."
+  vann:
+    preferredNamespacePrefix: "commitment"
+    preferredNamespaceUri: "https://chthonios.org/ns/commitment#"
+  owl:
+    versionInfo: "1.0.0"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Requirement
+  namespace: commitment
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: prov:Entity
+    label: "requirement"
+    comment: "A rule under an identified governing revision that specifies when duties arise and how to meet them."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Obligation
+  namespace: commitment
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: prov:Entity
+    label: "obligation"
+    comment: "One duty arising under a requirement, with an identity that survives changes in who undertakes it."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Commitment
+  namespace: commitment
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: prov:Entity
+    label: "commitment"
+    comment: "An undertaking by one participant, within accepted scope and terms, to provide coverage for duties."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Coverage
+  namespace: commitment
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: prov:Entity
+    label: "coverage"
+    comment: "One distinct period during which a commitment covers an obligation in a given capacity."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Determination
+  namespace: commitment
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: prov:Entity
+    label: "determination"
+    comment: "An attributable conclusion by an assessor on a question against an identified criterion and evidence."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Decision
+  namespace: commitment
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: prov:Entity
+    label: "decision"
+    comment: "An exercise of authority by an actor within an identified scope."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Effect
+  namespace: commitment
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: prov:Entity
+    label: "effect"
+    comment: "An independently identifiable consequence established by a decision, qualifying facts or a temporal provision."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: governedBy
+  namespace: commitment
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "governed by"
+    comment: "The governing record whose identified revision supplies the rule."
+    domain: commitment:Requirement
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: performanceMode
+  namespace: commitment
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "performance mode"
+    comment: "How participants may satisfy the duty, classified in the performance mode scheme."
+    domain: commitment:Requirement
+    range: skos:Concept
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: triggerRule
+  namespace: commitment
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "trigger rule"
+    comment: "The occurrence or conditions that give rise to a duty under this requirement."
+    domain: commitment:Requirement
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: unitRule
+  namespace: commitment
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "unit rule"
+    comment: "The subjects or scope that distinguish each duty arising from one triggering occurrence."
+    domain: commitment:Requirement
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: applicability
+  namespace: commitment
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "applicability"
+    comment: "The scope and conditions under which the requirement applies."
+    domain: commitment:Requirement
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: satisfactionRule
+  namespace: commitment
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "satisfaction rule"
+    comment: "The criteria for establishing that a duty under the requirement has been met."
+    domain: commitment:Requirement
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: consequenceRule
+  namespace: commitment
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "consequence rule"
+    comment: "The terms that establish consequences of performance, omission or other qualifying facts."
+    domain: commitment:Requirement
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: arisesUnder
+  namespace: commitment
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "arises under"
+    comment: "The requirement under which this duty originated."
+    domain: commitment:Obligation
+    range: commitment:Requirement
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: triggeredBy
+  namespace: commitment
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "triggered by"
+    comment: "The recorded occurrence that gave rise to this duty."
+    domain: commitment:Obligation
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: concerns
+  namespace: commitment
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "concerns"
+    comment: "A subject of the duty, as distinguished by the governing unit rule."
+    domain: commitment:Obligation
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: owedTo
+  namespace: commitment
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "owed to"
+    comment: "The party to whom performance of this duty is owed, where named."
+    domain: commitment:Obligation
+    range: prov:Agent
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: beneficiary
+  namespace: commitment
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "beneficiary"
+    comment: "A party meant to benefit from performance of the duty."
+    domain: commitment:Obligation
+    range: prov:Agent
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: governingAuthority
+  namespace: commitment
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "governing authority"
+    comment: "The authority responsible for governing the duty under the applicable terms."
+    domain: commitment:Obligation
+    range: prov:Agent
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: overseer
+  namespace: commitment
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "overseer"
+    comment: "A party responsible for oversight of the duty."
+    domain: commitment:Obligation
+    range: prov:Agent
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: relatedDuty
+  namespace: commitment
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "related duty"
+    comment: "A distinct obligation related to this duty, such as a supplement, replacement or remedial duty."
+    domain: commitment:Obligation
+    range: commitment:Obligation
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: dueAt
+  namespace: commitment
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "due at"
+    comment: "The deadline specified for performance by the applicable revision of the duty's terms."
+    domain: commitment:Obligation
+    range: xsd:dateTime
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: participant
+  namespace: commitment
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "participant"
+    comment: "The person, organisation or software agent making this undertaking."
+    domain: commitment:Commitment
+    range: prov:Agent
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: acceptedByDecision
+  namespace: commitment
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "accepted by decision"
+    comment: "The decision recording the participant's acceptance of the undertaking on identified terms."
+    domain: commitment:Commitment
+    range: commitment:Decision
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: underMandate
+  namespace: commitment
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "under mandate"
+    comment: "The mandate under which the participant made the undertaking."
+    domain: commitment:Commitment
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: includesItem
+  namespace: commitment
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "includes item"
+    comment: "An item whose inclusion under this undertaking is established by the applicable terms and qualifying facts."
+    domain: commitment:Commitment
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: intakeFrom
+  namespace: commitment
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "intake from"
+    comment: "The inclusive start of the period during which new items can qualify under the undertaking."
+    domain: commitment:Commitment
+    range: xsd:dateTime
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: intakeUntil
+  namespace: commitment
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "intake until"
+    comment: "The exclusive end of intake, after which existing coverage can continue under its terms."
+    domain: commitment:Commitment
+    range: xsd:dateTime
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: scopeTerms
+  namespace: commitment
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "scope terms"
+    comment: "The work, items and limits to which the participant agreed."
+    domain: commitment:Commitment
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: acceptanceConditions
+  namespace: commitment
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "acceptance conditions"
+    comment: "The conditions that must hold at qualification before an item or duty comes under the undertaking."
+    domain: commitment:Commitment
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: continuationTerms
+  namespace: commitment
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "continuation terms"
+    comment: "The terms for continuing, changing or ending coverage already established under the undertaking."
+    domain: commitment:Commitment
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: undertaking
+  namespace: commitment
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "undertaking"
+    comment: "The participant's commitment that supplies coverage for this period."
+    domain: commitment:Coverage
+    range: commitment:Commitment
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: covers
+  namespace: commitment
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "covers"
+    comment: "The obligation covered during this period."
+    domain: commitment:Coverage
+    range: commitment:Obligation
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: responsibility
+  namespace: commitment
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "responsibility"
+    comment: "The capacity in which this commitment covers the obligation, classified in the responsibility scheme."
+    domain: commitment:Coverage
+    range: skos:Concept
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: attachmentBasis
+  namespace: commitment
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "attachment basis"
+    comment: "A governing record or qualifying fact that establishes why this coverage attached."
+    domain: commitment:Coverage
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: previousCoverage
+  namespace: commitment
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "previous coverage"
+    comment: "An earlier coverage period for the same undertaking and duty when an authorised return establishes a distinct new period."
+    domain: commitment:Coverage
+    range: commitment:Coverage
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: attachmentKey
+  namespace: commitment
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "attachment key"
+    comment: "The stable key identifying this obligation, undertaking, capacity and distinct attachment occurrence or qualifying condition."
+    domain: commitment:Coverage
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: assessor
+  namespace: commitment
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "assessor"
+    comment: "The agent responsible for the determination."
+    domain: commitment:Determination
+    range: prov:Agent
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: assesses
+  namespace: commitment
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "assesses"
+    comment: "The subject of the assessment question."
+    domain: commitment:Determination
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: criterion
+  namespace: commitment
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "criterion"
+    comment: "The requirement whose identified revision supplied the criterion assessed."
+    domain: commitment:Determination
+    range: commitment:Requirement
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: examined
+  namespace: commitment
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "examined"
+    comment: "Evidence actually examined in reaching the determination."
+    domain: commitment:Determination
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: outcome
+  namespace: commitment
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "outcome"
+    comment: "The assessor's conclusion, classified in the determination outcome scheme."
+    domain: commitment:Determination
+    range: skos:Concept
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: challenges
+  namespace: commitment
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "challenges"
+    comment: "A determination disputed by this assessment, which preserves its own evidence and reasoning."
+    domain: commitment:Determination
+    range: commitment:Determination
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: question
+  namespace: commitment
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "question"
+    comment: "The question the determination answers."
+    domain: commitment:Determination
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: assessedAt
+  namespace: commitment
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "assessed at"
+    comment: "The time at which the assessor made the determination."
+    domain: commitment:Determination
+    range: xsd:dateTime
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: reasoning
+  namespace: commitment
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "reasoning"
+    comment: "The assessor's reasons for reaching the outcome on the available evidence."
+    domain: commitment:Determination
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: decisionType
+  namespace: commitment
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "decision type"
+    comment: "The kind of act taken, classified in the decision type scheme."
+    domain: commitment:Decision
+    range: skos:Concept
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: actor
+  namespace: commitment
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "actor"
+    comment: "The agent exercising authority in the decision."
+    domain: commitment:Decision
+    range: prov:Agent
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: authorityBasis
+  namespace: commitment
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "authority basis"
+    comment: "An identified governing record that provides authority for the decision."
+    domain: commitment:Decision
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: reliesOn
+  namespace: commitment
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "relies on"
+    comment: "A determination relied on when making the decision."
+    domain: commitment:Decision
+    range: commitment:Determination
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: addresses
+  namespace: commitment
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "addresses"
+    comment: "A subject addressed by the decision."
+    domain: commitment:Decision
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: decidedAt
+  namespace: commitment
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "decided at"
+    comment: "The time at which the actor made the decision."
+    domain: commitment:Decision
+    range: xsd:dateTime
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: authorisedScope
+  namespace: commitment
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "authorised scope"
+    comment: "The subjects, acts and limits within which the actor exercised authority."
+    domain: commitment:Decision
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: effectType
+  namespace: commitment
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "effect type"
+    comment: "The consequence established, classified in the effect type scheme."
+    domain: commitment:Effect
+    range: skos:Concept
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: affects
+  namespace: commitment
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "affects"
+    comment: "The addressed resource to which the consequence applies."
+    domain: commitment:Effect
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: followsDecision
+  namespace: commitment
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "follows decision"
+    comment: "The decision that establishes the effect, where a decision is required."
+    domain: commitment:Effect
+    range: commitment:Decision
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: appliesRule
+  namespace: commitment
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "applies rule"
+    comment: "The requirement whose identified revision governs this consequence."
+    domain: commitment:Effect
+    range: commitment:Requirement
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: supportedBy
+  namespace: commitment
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "supported by"
+    comment: "A historical fact or item of evidence supporting the basis or timing of the consequence."
+    domain: commitment:Effect
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: revisesEffect
+  namespace: commitment
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "revises effect"
+    comment: "The specific earlier effect revised by this consequence within its established scope."
+    domain: commitment:Effect
+    range: commitment:Effect
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: effectiveFrom
+  namespace: commitment
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "effective from"
+    comment: "The inclusive start of the consequence in the governing history."
+    domain: commitment:Effect
+    range: xsd:dateTime
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: effectiveUntil
+  namespace: commitment
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "effective until"
+    comment: "The exclusive end of the effect where the consequence has a bounded interval."
+    domain: commitment:Effect
+    range: xsd:dateTime
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: targetKey
+  namespace: commitment
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "target key"
+    comment: "The full logical key of the target duty or attachment when the effect applies by key."
+    domain: commitment:Effect
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: ResponsibilityScheme
+  namespace: commitment
+spec:
+  rdf:
+    type: skos:ConceptScheme
+  dcterms:
+    title: "Capacities of responsibility"
+    description: "The capacities in which a participant covers a duty."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: accountability
+  namespace: commitment
+spec:
+  rdf:
+    type: skos:Concept
+  skos:
+    inScheme: commitment:ResponsibilityScheme
+    prefLabel: { value: "accountability", language: en }
+    definition: { value: "Answerability for the disposition of the duty.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: performance
+  namespace: commitment
+spec:
+  rdf:
+    type: skos:Concept
+  skos:
+    inScheme: commitment:ResponsibilityScheme
+    prefLabel: { value: "performance", language: en }
+    definition: { value: "Responsibility for carrying out work required by the duty.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: PerformanceModeScheme
+  namespace: commitment
+spec:
+  rdf:
+    type: skos:ConceptScheme
+  dcterms:
+    title: "Modes of performance"
+    description: "How the governing rule combines or distinguishes performance by participants."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: joint
+  namespace: commitment
+spec:
+  rdf:
+    type: skos:Concept
+  skos:
+    inScheme: commitment:PerformanceModeScheme
+    prefLabel: { value: "joint", language: en }
+    definition: { value: "Participants satisfy the duty through their combined contributions under the governing terms.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: independent
+  namespace: commitment
+spec:
+  rdf:
+    type: skos:Concept
+  skos:
+    inScheme: commitment:PerformanceModeScheme
+    prefLabel: { value: "independent", language: en }
+    definition: { value: "Each required participant must separately meet the applicable performance criteria.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: alternative
+  namespace: commitment
+spec:
+  rdf:
+    type: skos:Concept
+  skos:
+    inScheme: commitment:PerformanceModeScheme
+    prefLabel: { value: "alternative", language: en }
+    definition: { value: "Any one of the alternatives permitted by the governing terms can satisfy the duty.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: OutcomeScheme
+  namespace: commitment
+spec:
+  rdf:
+    type: skos:ConceptScheme
+  dcterms:
+    title: "Determination outcomes"
+    description: "Conclusions an assessment can reach about its target and criterion."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: satisfied
+  namespace: commitment
+spec:
+  rdf:
+    type: skos:Concept
+  skos:
+    inScheme: commitment:OutcomeScheme
+    prefLabel: { value: "satisfied", language: en }
+    definition: { value: "The evidence establishes that the assessed criterion was met.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: unsatisfied
+  namespace: commitment
+spec:
+  rdf:
+    type: skos:Concept
+  skos:
+    inScheme: commitment:OutcomeScheme
+    prefLabel: { value: "unsatisfied", language: en }
+    definition: { value: "The evidence establishes that the assessed criterion was unmet.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: included
+  namespace: commitment
+spec:
+  rdf:
+    type: skos:Concept
+  skos:
+    inScheme: commitment:OutcomeScheme
+    prefLabel: { value: "included", language: en }
+    definition: { value: "The evidence establishes qualification under the terms examined.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: excluded
+  namespace: commitment
+spec:
+  rdf:
+    type: skos:Concept
+  skos:
+    inScheme: commitment:OutcomeScheme
+    prefLabel: { value: "excluded", language: en }
+    definition: { value: "The evidence establishes failure to qualify under the particular terms examined.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: insufficient
+  namespace: commitment
+spec:
+  rdf:
+    type: skos:Concept
+  skos:
+    inScheme: commitment:OutcomeScheme
+    prefLabel: { value: "insufficient", language: en }
+    definition: { value: "The available evidence leaves the assessed question unestablished.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: disputed
+  namespace: commitment
+spec:
+  rdf:
+    type: skos:Concept
+  skos:
+    inScheme: commitment:OutcomeScheme
+    prefLabel: { value: "disputed", language: en }
+    definition: { value: "Opposing positions on the assessed question are unresolved under the available evidence and governing terms.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: DecisionTypeScheme
+  namespace: commitment
+spec:
+  rdf:
+    type: skos:ConceptScheme
+  dcterms:
+    title: "Decision types"
+    description: "Kinds of acts taken in the exercise of authority."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: assignment
+  namespace: commitment
+spec:
+  rdf:
+    type: skos:Concept
+  skos:
+    inScheme: commitment:DecisionTypeScheme
+    prefLabel: { value: "assignment", language: en }
+    definition: { value: "Identifies work for a participant, subject to the applicable rules and acceptance terms.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: acceptance
+  namespace: commitment
+spec:
+  rdf:
+    type: skos:Concept
+  skos:
+    inScheme: commitment:DecisionTypeScheme
+    prefLabel: { value: "acceptance", language: en }
+    definition: { value: "Agrees to an undertaking on identified terms.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: transfer
+  namespace: commitment
+spec:
+  rdf:
+    type: skos:Concept
+  skos:
+    inScheme: commitment:DecisionTypeScheme
+    prefLabel: { value: "transfer", language: en }
+    definition: { value: "Authorises a change of participant coverage subject to the applicable conditions.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: amendment
+  namespace: commitment
+spec:
+  rdf:
+    type: skos:Concept
+  skos:
+    inScheme: commitment:DecisionTypeScheme
+    prefLabel: { value: "amendment", language: en }
+    definition: { value: "Authorises a change to governing or accepted terms.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: escalation
+  namespace: commitment
+spec:
+  rdf:
+    type: skos:Concept
+  skos:
+    inScheme: commitment:DecisionTypeScheme
+    prefLabel: { value: "escalation", language: en }
+    definition: { value: "Refers an issue for intervention by another party within its authority.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: disposition
+  namespace: commitment
+spec:
+  rdf:
+    type: skos:Concept
+  skos:
+    inScheme: commitment:DecisionTypeScheme
+    prefLabel: { value: "disposition", language: en }
+    definition: { value: "Resolves the treatment of a duty or item through an authorised act.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: adjudication
+  namespace: commitment
+spec:
+  rdf:
+    type: skos:Concept
+  skos:
+    inScheme: commitment:DecisionTypeScheme
+    prefLabel: { value: "adjudication", language: en }
+    definition: { value: "Rules on a contested question under the applicable authority.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: commissioning
+  namespace: commitment
+spec:
+  rdf:
+    type: skos:Concept
+  skos:
+    inScheme: commitment:DecisionTypeScheme
+    prefLabel: { value: "commissioning", language: en }
+    definition: { value: "Authorises a specified activity within a defined scope.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: EffectTypeScheme
+  namespace: commitment
+spec:
+  rdf:
+    type: skos:ConceptScheme
+  dcterms:
+    title: "Effect types"
+    description: "Consequences that can be established in the history of a duty or undertaking."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: arise
+  namespace: commitment
+spec:
+  rdf:
+    type: skos:Concept
+  skos:
+    inScheme: commitment:EffectTypeScheme
+    prefLabel: { value: "arise", language: en }
+    definition: { value: "Brings a duty into existence under the applicable requirement.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: attach
+  namespace: commitment
+spec:
+  rdf:
+    type: skos:Concept
+  skos:
+    inScheme: commitment:EffectTypeScheme
+    prefLabel: { value: "attach", language: en }
+    definition: { value: "Starts a distinct period of coverage when the applicable conditions hold.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: detach
+  namespace: commitment
+spec:
+  rdf:
+    type: skos:Concept
+  skos:
+    inScheme: commitment:EffectTypeScheme
+    prefLabel: { value: "detach", language: en }
+    definition: { value: "Ends the specified period of coverage.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: amend
+  namespace: commitment
+spec:
+  rdf:
+    type: skos:Concept
+  skos:
+    inScheme: commitment:EffectTypeScheme
+    prefLabel: { value: "amend", language: en }
+    definition: { value: "Changes terms on the continuing identity within the established scope.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: replace
+  namespace: commitment
+spec:
+  rdf:
+    type: skos:Concept
+  skos:
+    inScheme: commitment:EffectTypeScheme
+    prefLabel: { value: "replace", language: en }
+    definition: { value: "Substitutes a distinct successor duty or undertaking within the established scope.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: supplement
+  namespace: commitment
+spec:
+  rdf:
+    type: skos:Concept
+  skos:
+    inScheme: commitment:EffectTypeScheme
+    prefLabel: { value: "supplement", language: en }
+    definition: { value: "Adds a distinct duty or undertaking alongside the existing one.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: breach
+  namespace: commitment
+spec:
+  rdf:
+    type: skos:Concept
+  skos:
+    inScheme: commitment:EffectTypeScheme
+    prefLabel: { value: "breach", language: en }
+    definition: { value: "Establishes a failure under the governing terms once their required conditions hold.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: cure
+  namespace: commitment
+spec:
+  rdf:
+    type: skos:Concept
+  skos:
+    inScheme: commitment:EffectTypeScheme
+    prefLabel: { value: "cure", language: en }
+    definition: { value: "Remedies a breach within the applicable terms and preserves the historical finding.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: discharge
+  namespace: commitment
+spec:
+  rdf:
+    type: skos:Concept
+  skos:
+    inScheme: commitment:EffectTypeScheme
+    prefLabel: { value: "discharge", language: en }
+    definition: { value: "Ends an outstanding duty through performance, verification or authorised disposition as the governing terms provide.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: reopen
+  namespace: commitment
+spec:
+  rdf:
+    type: skos:Concept
+  skos:
+    inScheme: commitment:EffectTypeScheme
+    prefLabel: { value: "reopen", language: en }
+    definition: { value: "Makes a closed duty outstanding again from an established instant.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: invalidate
+  namespace: commitment
+spec:
+  rdf:
+    type: skos:Concept
+  skos:
+    inScheme: commitment:EffectTypeScheme
+    prefLabel: { value: "invalidate", language: en }
+    definition: { value: "Removes the governing force of an identified earlier effect for the established period and scope.", language: en }
