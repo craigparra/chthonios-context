@@ -1,0 +1,54 @@
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: first-inclusion
+  annotations:
+    commitment.chthonios.org/membership: '{"identity":["urn:example:custody","allocation-0"],"duty":"[\"obligation\",[\"urn:example:custody\",\"submitted\"],[\"urn:example:custody\",\"retain\"],[[\"item\",[\"urn:example:custody\",\"folio-a\"]]]]","undertaking":"commitment.chthonios.org/v1/commitment-demo/Commitment/storage","item":{"identity":["urn:example:custody","folio-a"],"ref":{"apiVersion":"prov.chthonios.org/v1","kind":"Entity","namespace":"commitment-demo","name":"folio-a"},"revision":"1"},"trigger":{"identity":["urn:example:custody","submitted"],"ref":{"apiVersion":"prov.chthonios.org/v1","kind":"Activity","namespace":"commitment-demo","name":"submitted"},"revision":"1"},"rule":{"identity":["urn:example:custody","retain"],"ref":{"apiVersion":"commitment.chthonios.org/v1","kind":"Requirement","namespace":"commitment-demo","name":"retain"},"revision":"1"},"policy":{"identity":["urn:example:custody","custody-policy"],"ref":{"apiVersion":"prov.chthonios.org/v1","kind":"Plan","namespace":"commitment-demo","name":"custody-policy"},"revision":"1"},"terms":{"identity":["urn:example:custody","storage"],"ref":{"apiVersion":"commitment.chthonios.org/v1","kind":"Commitment","namespace":"commitment-demo","name":"storage"},"revision":"1"},"acceptance":{"identity":["urn:example:custody","standing-acceptance"],"ref":{"apiVersion":"commitment.chthonios.org/v1","kind":"Decision","namespace":"commitment-demo","name":"standing-acceptance"},"revision":"1"},"qualifiedAt":"2027-01-04T09:00:00Z","reservation":{"slot":"storage-last","outcome":"won"}}'
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/contributor-graph
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: contributor-graph }
+  subject: { namespace: commitment-demo, apiVersion: commitment.chthonios.org/v1, kind: Commitment, name: storage }
+  predicate: { namespace: commitment, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: includesItem }
+  object: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: folio-a }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: first-inclusion-status
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/contributor-graph
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: contributor-graph }
+  subject: { namespace: commitment-demo, apiVersion: context.chthonios.org/v1, kind: Statement, name: first-inclusion }
+  predicate: { namespace: context, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: status }
+  object: { namespace: context, apiVersion: skos.chthonios.org/v1, kind: Concept, name: candidate }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: overflow-inclusion
+  annotations:
+    commitment.chthonios.org/membership: '{"identity":["urn:example:custody","allocation-2"],"duty":"[\"obligation\",[\"urn:example:custody\",\"submitted\"],[\"urn:example:custody\",\"retain\"],[[\"item\",[\"urn:example:custody\",\"folio-b\"]]]]","undertaking":"commitment.chthonios.org/v1/commitment-demo/Commitment/overflow","item":{"identity":["urn:example:custody","folio-b"],"ref":{"apiVersion":"prov.chthonios.org/v1","kind":"Entity","namespace":"commitment-demo","name":"folio-b"},"revision":"1"},"trigger":{"identity":["urn:example:custody","submitted"],"ref":{"apiVersion":"prov.chthonios.org/v1","kind":"Activity","namespace":"commitment-demo","name":"submitted"},"revision":"1"},"rule":{"identity":["urn:example:custody","retain"],"ref":{"apiVersion":"commitment.chthonios.org/v1","kind":"Requirement","namespace":"commitment-demo","name":"retain"},"revision":"1"},"policy":{"identity":["urn:example:custody","custody-policy"],"ref":{"apiVersion":"prov.chthonios.org/v1","kind":"Plan","namespace":"commitment-demo","name":"custody-policy"},"revision":"1"},"terms":{"identity":["urn:example:custody","overflow"],"ref":{"apiVersion":"commitment.chthonios.org/v1","kind":"Commitment","namespace":"commitment-demo","name":"overflow"},"revision":"1"},"acceptance":{"identity":["urn:example:custody","standing-acceptance"],"ref":{"apiVersion":"commitment.chthonios.org/v1","kind":"Decision","namespace":"commitment-demo","name":"standing-acceptance"},"revision":"1"},"qualifiedAt":"2027-01-11T00:00:00Z","reservation":{"slot":"overflow-last","outcome":"won"}}'
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/contributor-graph
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: contributor-graph }
+  subject: { namespace: commitment-demo, apiVersion: commitment.chthonios.org/v1, kind: Commitment, name: overflow }
+  predicate: { namespace: commitment, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: includesItem }
+  object: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: folio-b }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: overflow-inclusion-status
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/contributor-graph
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: contributor-graph }
+  subject: { namespace: commitment-demo, apiVersion: context.chthonios.org/v1, kind: Statement, name: overflow-inclusion }
+  predicate: { namespace: context, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: status }
+  object: { namespace: context, apiVersion: skos.chthonios.org/v1, kind: Concept, name: candidate }

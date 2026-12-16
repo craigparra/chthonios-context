@@ -1,0 +1,565 @@
+---
+apiVersion: prov.chthonios.org/v1
+kind: Organization
+metadata: { namespace: commitment-demo, name: commission }
+spec:
+  dcterms:
+    title: "Commissioning authority"
+    identifier: "commission"
+  owl:
+    versionInfo: "1"
+---
+apiVersion: prov.chthonios.org/v1
+kind: SoftwareAgent
+metadata: { namespace: commitment-demo, name: contributor }
+spec:
+  dcterms:
+    title: "Temporary contributor"
+    identifier: "contributor"
+  owl:
+    versionInfo: "1"
+---
+apiVersion: prov.chthonios.org/v1
+kind: Organization
+metadata: { namespace: commitment-demo, name: archive }
+spec:
+  dcterms:
+    title: "Programme Archive"
+    identifier: "archive"
+  owl:
+    versionInfo: "1"
+---
+apiVersion: prov.chthonios.org/v1
+kind: Entity
+metadata: { namespace: commitment-demo, name: contributor-graph }
+spec:
+  dcterms:
+    title: "Original contribution graph"
+    identifier: "contributor-graph"
+  owl:
+    versionInfo: "1"
+  prov:
+    wasAttributedTo: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: SoftwareAgent, name: contributor }
+---
+apiVersion: prov.chthonios.org/v1
+kind: Plan
+metadata: { namespace: commitment-demo, name: appointment }
+spec:
+  dcterms:
+    title: "Two-day contribution appointment"
+    identifier: "appointment"
+    description: "The commission appoints the contributor from 4 January 2027 at 00:00 UTC until 6 January at 00:00 UTC. The commission retains accountability."
+  owl:
+    versionInfo: "1"
+  prov:
+    wasAttributedTo: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Organization, name: commission }
+---
+apiVersion: prov.chthonios.org/v1
+kind: Plan
+metadata: { namespace: commitment-demo, name: custody-policy }
+spec:
+  dcterms:
+    title: "Commission custody policy"
+    identifier: "custody-policy"
+  owl:
+    versionInfo: "1"
+  prov:
+    wasAttributedTo: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Organization, name: commission }
+---
+apiVersion: prov.chthonios.org/v1
+kind: Plan
+metadata: { namespace: commitment-demo, name: archive-contract }
+spec:
+  dcterms:
+    title: "Independent integrity reporting contract"
+    identifier: "archive-contract"
+  owl:
+    versionInfo: "1"
+  prov:
+    wasAttributedTo: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Organization, name: commission }
+---
+apiVersion: prov.chthonios.org/v1
+kind: Plan
+metadata: { namespace: commitment-demo, name: custody-mandate }
+spec:
+  dcterms:
+    title: "Authority to accept standard and overflow custody"
+    identifier: "custody-mandate"
+  owl:
+    versionInfo: "1"
+  prov:
+    wasAttributedTo: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Organization, name: commission }
+---
+apiVersion: prov.chthonios.org/v1
+kind: Activity
+metadata: { namespace: commitment-demo, name: standing-act }
+spec:
+  dcterms:
+    title: "Archive accepts standing custody"
+    identifier: "standing-act"
+  owl:
+    versionInfo: "1"
+  prov:
+    used: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Plan, name: custody-mandate }
+    wasAssociatedWith: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Organization, name: archive }
+    endedAtTime: "2027-01-01T00:00:00Z"
+---
+apiVersion: commitment.chthonios.org/v1
+kind: Decision
+metadata: { namespace: commitment-demo, name: standing-acceptance }
+spec:
+  dcterms:
+    title: "Standing acceptance for both allocations"
+    identifier: "standing-acceptance"
+  owl:
+    versionInfo: "1"
+  prov:
+    wasAttributedTo: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Organization, name: archive }
+    wasGeneratedBy: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Activity, name: standing-act }
+  commitment:
+    decisionType: { namespace: commitment, apiVersion: skos.chthonios.org/v1, kind: Concept, name: acceptance }
+    decidedAt: "2027-01-01T00:00:00Z"
+    authorisedScope: "Programme submissions"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: acceptor
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/contributor-graph
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: contributor-graph }
+  subject: { namespace: commitment-demo, apiVersion: commitment.chthonios.org/v1, kind: Decision, name: standing-acceptance }
+  predicate: { namespace: commitment, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: actor }
+  object: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Organization, name: archive }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: acceptor-status
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/contributor-graph
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: contributor-graph }
+  subject: { namespace: commitment-demo, apiVersion: context.chthonios.org/v1, kind: Statement, name: acceptor }
+  predicate: { namespace: context, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: status }
+  object: { namespace: context, apiVersion: skos.chthonios.org/v1, kind: Concept, name: candidate }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: acceptance-mandate
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/contributor-graph
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: contributor-graph }
+  subject: { namespace: commitment-demo, apiVersion: commitment.chthonios.org/v1, kind: Decision, name: standing-acceptance }
+  predicate: { namespace: commitment, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: authorityBasis }
+  object: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Plan, name: custody-mandate }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: acceptance-mandate-status
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/contributor-graph
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: contributor-graph }
+  subject: { namespace: commitment-demo, apiVersion: context.chthonios.org/v1, kind: Statement, name: acceptance-mandate }
+  predicate: { namespace: context, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: status }
+  object: { namespace: context, apiVersion: skos.chthonios.org/v1, kind: Concept, name: candidate }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: accepted-policy
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/contributor-graph
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: contributor-graph }
+  subject: { namespace: commitment-demo, apiVersion: commitment.chthonios.org/v1, kind: Decision, name: standing-acceptance }
+  predicate: { namespace: commitment, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: addresses }
+  object: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Plan, name: custody-policy }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: accepted-policy-status
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/contributor-graph
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: contributor-graph }
+  subject: { namespace: commitment-demo, apiVersion: context.chthonios.org/v1, kind: Statement, name: accepted-policy }
+  predicate: { namespace: context, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: status }
+  object: { namespace: context, apiVersion: skos.chthonios.org/v1, kind: Concept, name: candidate }
+---
+apiVersion: commitment.chthonios.org/v1
+kind: Requirement
+metadata: { namespace: commitment-demo, name: retain }
+spec:
+  dcterms:
+    title: "Preserve each submitted item"
+    identifier: "retain"
+  owl:
+    versionInfo: "1"
+  prov:
+    wasAttributedTo: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Organization, name: commission }
+  commitment:
+    triggerRule: "The contributor submits an item."
+    unitRule: "One duty per submitted item."
+    applicability: "Programme submissions"
+    performanceMode: { namespace: commitment, apiVersion: skos.chthonios.org/v1, kind: Concept, name: independent }
+    satisfactionRule: "Maintain integrity for seven years from submission."
+    consequenceRule: "The commission must secure placement for an uncovered item."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: retain-policy
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/contributor-graph
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: contributor-graph }
+  subject: { namespace: commitment-demo, apiVersion: commitment.chthonios.org/v1, kind: Requirement, name: retain }
+  predicate: { namespace: commitment, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: governedBy }
+  object: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Plan, name: custody-policy }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: retain-policy-status
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/contributor-graph
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: contributor-graph }
+  subject: { namespace: commitment-demo, apiVersion: context.chthonios.org/v1, kind: Statement, name: retain-policy }
+  predicate: { namespace: context, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: status }
+  object: { namespace: context, apiVersion: skos.chthonios.org/v1, kind: Concept, name: candidate }
+---
+apiVersion: commitment.chthonios.org/v1
+kind: Requirement
+metadata: { namespace: commitment-demo, name: contract-check }
+spec:
+  dcterms:
+    title: "Report independently under the contract"
+    identifier: "contract-check"
+  owl:
+    versionInfo: "1"
+  prov:
+    wasAttributedTo: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Organization, name: commission }
+  commitment:
+    triggerRule: "The contributor submits an item."
+    unitRule: "One duty per submitted item."
+    applicability: "Programme submissions"
+    performanceMode: { namespace: commitment, apiVersion: skos.chthonios.org/v1, kind: Concept, name: independent }
+    satisfactionRule: "Deliver an integrity report."
+    consequenceRule: "Custody does not discharge reporting."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: contract-check-policy
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/contributor-graph
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: contributor-graph }
+  subject: { namespace: commitment-demo, apiVersion: commitment.chthonios.org/v1, kind: Requirement, name: contract-check }
+  predicate: { namespace: commitment, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: governedBy }
+  object: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Plan, name: archive-contract }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: contract-check-policy-status
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/contributor-graph
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: contributor-graph }
+  subject: { namespace: commitment-demo, apiVersion: context.chthonios.org/v1, kind: Statement, name: contract-check-policy }
+  predicate: { namespace: context, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: status }
+  object: { namespace: context, apiVersion: skos.chthonios.org/v1, kind: Concept, name: candidate }
+---
+apiVersion: commitment.chthonios.org/v1
+kind: Requirement
+metadata: { namespace: commitment-demo, name: secure-custody }
+spec:
+  dcterms:
+    title: "Resolve a custody gap"
+    identifier: "secure-custody"
+  owl:
+    versionInfo: "1"
+  prov:
+    wasAttributedTo: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Organization, name: commission }
+  commitment:
+    triggerRule: "An item lacks custody after a final reservation denial."
+    unitRule: "One duty per submitted item."
+    applicability: "Programme submissions"
+    performanceMode: { namespace: commitment, apiVersion: skos.chthonios.org/v1, kind: Concept, name: independent }
+    satisfactionRule: "Obtain qualifying custody."
+    consequenceRule: "Placement discharges this duty alone."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: secure-custody-policy
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/contributor-graph
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: contributor-graph }
+  subject: { namespace: commitment-demo, apiVersion: commitment.chthonios.org/v1, kind: Requirement, name: secure-custody }
+  predicate: { namespace: commitment, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: governedBy }
+  object: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Plan, name: custody-policy }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: secure-custody-policy-status
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/contributor-graph
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: contributor-graph }
+  subject: { namespace: commitment-demo, apiVersion: context.chthonios.org/v1, kind: Statement, name: secure-custody-policy }
+  predicate: { namespace: context, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: status }
+  object: { namespace: context, apiVersion: skos.chthonios.org/v1, kind: Concept, name: candidate }
+---
+apiVersion: commitment.chthonios.org/v1
+kind: Commitment
+metadata: { namespace: commitment-demo, name: storage }
+spec:
+  dcterms:
+    title: "Standing custody under the storage allocation"
+    identifier: "storage"
+  owl:
+    versionInfo: "1"
+  prov:
+    wasAttributedTo: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Organization, name: archive }
+  commitment:
+    intakeFrom: "2027-01-04T00:00:00Z"
+    intakeUntil: "2028-01-01T00:00:00Z"
+    scopeTerms: "Programme submissions"
+    acceptanceConditions: "Final reservation under storage for a programme submission."
+    continuationTerms: "Seven years from submission."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: storage-agent
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/contributor-graph
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: contributor-graph }
+  subject: { namespace: commitment-demo, apiVersion: commitment.chthonios.org/v1, kind: Commitment, name: storage }
+  predicate: { namespace: commitment, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: participant }
+  object: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Organization, name: archive }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: storage-agent-status
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/contributor-graph
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: contributor-graph }
+  subject: { namespace: commitment-demo, apiVersion: context.chthonios.org/v1, kind: Statement, name: storage-agent }
+  predicate: { namespace: context, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: status }
+  object: { namespace: context, apiVersion: skos.chthonios.org/v1, kind: Concept, name: candidate }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: storage-decision
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/contributor-graph
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: contributor-graph }
+  subject: { namespace: commitment-demo, apiVersion: commitment.chthonios.org/v1, kind: Commitment, name: storage }
+  predicate: { namespace: commitment, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: acceptedByDecision }
+  object: { namespace: commitment-demo, apiVersion: commitment.chthonios.org/v1, kind: Decision, name: standing-acceptance }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: storage-decision-status
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/contributor-graph
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: contributor-graph }
+  subject: { namespace: commitment-demo, apiVersion: context.chthonios.org/v1, kind: Statement, name: storage-decision }
+  predicate: { namespace: context, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: status }
+  object: { namespace: context, apiVersion: skos.chthonios.org/v1, kind: Concept, name: candidate }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: storage-authority
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/contributor-graph
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: contributor-graph }
+  subject: { namespace: commitment-demo, apiVersion: commitment.chthonios.org/v1, kind: Commitment, name: storage }
+  predicate: { namespace: commitment, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: underMandate }
+  object: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Plan, name: custody-mandate }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: storage-authority-status
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/contributor-graph
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: contributor-graph }
+  subject: { namespace: commitment-demo, apiVersion: context.chthonios.org/v1, kind: Statement, name: storage-authority }
+  predicate: { namespace: context, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: status }
+  object: { namespace: context, apiVersion: skos.chthonios.org/v1, kind: Concept, name: candidate }
+---
+apiVersion: commitment.chthonios.org/v1
+kind: Commitment
+metadata: { namespace: commitment-demo, name: overflow }
+spec:
+  dcterms:
+    title: "Standing custody under the overflow allocation"
+    identifier: "overflow"
+  owl:
+    versionInfo: "1"
+  prov:
+    wasAttributedTo: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Organization, name: archive }
+  commitment:
+    intakeFrom: "2027-01-04T00:00:00Z"
+    intakeUntil: "2028-01-01T00:00:00Z"
+    scopeTerms: "Programme submissions"
+    acceptanceConditions: "Final reservation under overflow for a programme submission."
+    continuationTerms: "Follow the applicable retention period, including extensions."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: overflow-agent
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/contributor-graph
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: contributor-graph }
+  subject: { namespace: commitment-demo, apiVersion: commitment.chthonios.org/v1, kind: Commitment, name: overflow }
+  predicate: { namespace: commitment, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: participant }
+  object: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Organization, name: archive }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: overflow-agent-status
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/contributor-graph
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: contributor-graph }
+  subject: { namespace: commitment-demo, apiVersion: context.chthonios.org/v1, kind: Statement, name: overflow-agent }
+  predicate: { namespace: context, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: status }
+  object: { namespace: context, apiVersion: skos.chthonios.org/v1, kind: Concept, name: candidate }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: overflow-decision
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/contributor-graph
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: contributor-graph }
+  subject: { namespace: commitment-demo, apiVersion: commitment.chthonios.org/v1, kind: Commitment, name: overflow }
+  predicate: { namespace: commitment, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: acceptedByDecision }
+  object: { namespace: commitment-demo, apiVersion: commitment.chthonios.org/v1, kind: Decision, name: standing-acceptance }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: overflow-decision-status
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/contributor-graph
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: contributor-graph }
+  subject: { namespace: commitment-demo, apiVersion: context.chthonios.org/v1, kind: Statement, name: overflow-decision }
+  predicate: { namespace: context, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: status }
+  object: { namespace: context, apiVersion: skos.chthonios.org/v1, kind: Concept, name: candidate }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: overflow-authority
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/contributor-graph
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: contributor-graph }
+  subject: { namespace: commitment-demo, apiVersion: commitment.chthonios.org/v1, kind: Commitment, name: overflow }
+  predicate: { namespace: commitment, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: underMandate }
+  object: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Plan, name: custody-mandate }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: commitment-demo
+  name: overflow-authority-status
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/commitment-demo/Entity/contributor-graph
+spec:
+  context: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: contributor-graph }
+  subject: { namespace: commitment-demo, apiVersion: context.chthonios.org/v1, kind: Statement, name: overflow-authority }
+  predicate: { namespace: context, apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, name: status }
+  object: { namespace: context, apiVersion: skos.chthonios.org/v1, kind: Concept, name: candidate }
+---
+apiVersion: prov.chthonios.org/v1
+kind: Entity
+metadata: { namespace: commitment-demo, name: folio-a }
+spec:
+  dcterms:
+    title: "First folio"
+    identifier: "folio-a"
+  owl:
+    versionInfo: "1"
+  prov:
+    wasAttributedTo: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: SoftwareAgent, name: contributor }
+---
+apiVersion: prov.chthonios.org/v1
+kind: Entity
+metadata: { namespace: commitment-demo, name: folio-b }
+spec:
+  dcterms:
+    title: "Second folio"
+    identifier: "folio-b"
+  owl:
+    versionInfo: "1"
+  prov:
+    wasAttributedTo: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: SoftwareAgent, name: contributor }
+---
+apiVersion: prov.chthonios.org/v1
+kind: Activity
+metadata: { namespace: commitment-demo, name: submitted }
+spec:
+  dcterms:
+    title: "Programme submission"
+    identifier: "submitted"
+  owl:
+    versionInfo: "1"
+  prov:
+    used: [{ namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: folio-a }, { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: Entity, name: folio-b }]
+    wasAssociatedWith: { namespace: commitment-demo, apiVersion: prov.chthonios.org/v1, kind: SoftwareAgent, name: contributor }
+    endedAtTime: "2027-01-04T09:00:00Z"

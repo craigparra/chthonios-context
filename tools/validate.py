@@ -54,7 +54,9 @@ for p in [f"{v}/{f}.yaml" for v in VOCABS for f in ["classes", "properties", "in
 for p in ["memory/examples/acceptance.yaml", "memory/examples/ledger.yaml",
           "memory/examples/private-response.yaml", "memory/examples/correction.yaml",
           "memory/examples/preservation.yaml",
-          "commitment/examples/orders.yaml", "commitment/examples/handover.yaml"]:
+          "commitment/examples/orders.yaml", "commitment/examples/handover.yaml",
+          "commitment/examples/custody.yaml", "commitment/examples/inclusion.yaml",
+          "commitment/examples/exception.yaml"]:
     check_file(p, strict=True)
 
 ex = docs("rdfs/examples.yaml")

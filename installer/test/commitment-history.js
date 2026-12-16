@@ -3,6 +3,7 @@
 import assert from 'node:assert/strict';
 import { key } from './memory-profile.js';
 import { instant } from './commitment-profile.js';
+import { custodyHistory } from './commitment-inclusion.js';
 
 const addressOf = ({ apiVersion, kind, metadata: { namespace, name } }) =>
   key({ apiVersion, kind, namespace, name });
@@ -19,6 +20,12 @@ const ordersRevision = (pin, name) =>
 export function historyAt(profile, duty, validAt, recordedBy) {
   const at = instant(validAt, 'valid time');
   const cutoff = instant(recordedBy, 'record cutoff');
+  const empty = state => ({ state, holders: { accountability: [], performance: [] },
+    periods: [], effects: [], exceptions: [], evidence: [] });
+  if (profile.facts.custody) {
+    const result = custodyHistory(profile, duty, at, cutoff, empty);
+    if (result) return result;
+  }
   const dutyRecord = profile.duties.get(duty);
   assert(dutyRecord, 'unknown obligation key');
   const { records, links, pins, facts } = profile;
@@ -44,8 +51,6 @@ export function historyAt(profile, duty, validAt, recordedBy) {
   const trigger = one(dutyId, 'triggeredBy');
   const ruleId = one(dutyId, 'arisesUnder');
   const policy = one(ruleId, 'governedBy');
-  const empty = state => ({ state, holders: { accountability: [], performance: [] },
-    periods: [], effects: [], exceptions: [], evidence: [] });
   const triggerIsDecision = kindIs(trigger, 'Decision');
   if (![dutyId, trigger, ruleId, policy].every(visible) || (triggerIsDecision && !visibleDecision(trigger))) {
     return empty('unestablished');

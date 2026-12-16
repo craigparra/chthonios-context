@@ -463,5 +463,23 @@ export function validateCommitments(docs, facts) {
     }
   }
   checkCorrections(profile);
+  profile.memberships = membershipIndex(profile);
   return profile;
+}
+
+// Index the independently supplied custody facts once, separately from the
+// manifest's lookup. Exact duplicate publications can share an identity.
+function membershipIndex(profile) {
+  const identities = new Map();
+  const index = new Map();
+  for (const row of profile.facts.memberships ?? []) {
+    stableIdentity(row.identity, 'membership');
+    const id = JSON.stringify(row.identity);
+    if (identities.has(id)) assert.deepEqual(row, identities.get(id), 'conflicting membership identity');
+    identities.set(id, row);
+    const pair = JSON.stringify([row.duty, row.undertaking]);
+    if (index.has(pair)) assert.deepEqual(row, index.get(pair), 'ambiguous membership');
+    index.set(pair, row);
+  }
+  return index;
 }
