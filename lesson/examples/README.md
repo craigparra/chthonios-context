@@ -75,7 +75,7 @@ These readers assume an authenticated export. A service would need to verify acc
 
 `C-copy` shares `trace-orders` with C1. It adds zero, as does replaying a lost acknowledgement with `replay`. `C-unknown` remains unverified. A recreated mapping under the same name and revision fails the identity check.
 
-The primary route uses direct observation Statements. The `interpretation` variant also links L1 directly to `S-orders-reader`. The `claim` variant instead adds `alias-interpretation` with `claim-expression`. For a separate [two-source Claim](../../claim/examples/README.md), `claim.chthonios.org/v1` Claim `claim-1` in `claim-demo` links through `claim:sourceAssertion` to `S-orders` and `S-billing`. Both assert the same proposition from one mapping. They cannot stand in for the two independent observations here.
+The primary route uses direct observation Statements. The `interpretation` variant also links L1 directly to `S-orders-reader`. In the `claim` variant, the knowledge office stewards `alias-interpretation` in the `propositions` graph. The curator asserts `K-reader` there. At formation, `claim-expression` identifies that canonical Statement and `claim-source` cites `S-orders-reader` in Orders. Both links pin both endpoints. The Claim adds no independent observation. For a separate [two-source Claim](../../claim/examples/README.md), `claim.chthonios.org/v1` Claim `claim-1` in `claim-demo` links through `claim:sourceAssertion` to `S-orders` and `S-billing`. Both assert the same proposition from one mapping. They cannot stand in for the two independent observations here.
 
 ## 2. What survives retirement?
 

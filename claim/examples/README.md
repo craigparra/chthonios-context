@@ -4,7 +4,7 @@ These offline records use the data namespace `claim-demo`. Read `sources.yaml` f
 
 ## Find incoming links
 
-Run from the repository root with the installer dependencies present. The example searches a complete authorised snapshot. Each result gives the qualifying link's own name and the subject it leads back to. The graph is an explicit PROV Entity, even when several graphs share a namespace.
+Run from the repository root with Node.js 20+, the installer dependencies and the [repository Python environment](../../README.md#pipeline). The reader validates its profiles with `.venv/bin/python` using `jsonschema` and `PyYAML`. The example searches a complete authorised snapshot. Each result gives the qualifying link's own name and the subject it leads back to. The graph is an explicit PROV Entity, even when several graphs share a namespace.
 
 ```sh
 node --input-type=module <<'JS'

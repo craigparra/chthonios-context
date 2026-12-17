@@ -1,6 +1,6 @@
 #!/bin/sh
 # Builds and tests a release of @chthonios/context, and the matching eval image. Run on the maintainer's machine
-# (Docker, Node), from anywhere:
+# (Docker, Node and the repository Python environment), from anywhere:
 #   installer/scripts/release.sh 0.1.0
 # It publishes nothing: it ends by printing the two publish commands.
 #   SKIP_IT=1  skips `npm run test:integration` (about 20 minutes), for a dry run of the rest.
@@ -12,6 +12,11 @@ echo "$version" | grep -Eq '^0[.][0-9]+[.][0-9]+$' || { echo "version must be 0.
 here=$(cd "$(dirname "$0")" && pwd)
 installer=$(dirname "$here")
 repo=$(dirname "$installer")
+
+if ! "$repo/.venv/bin/python" -I "$repo/tools/validate-profiles.py"; then
+  echo "Profile validation failed. Check .venv/bin/python, jsonschema and PyYAML (installer/README.md)." >&2
+  exit 2
+fi
 
 cd "$installer"
 [ -d node_modules ] || npm ci

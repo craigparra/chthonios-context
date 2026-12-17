@@ -11,6 +11,8 @@ const terms = load('context/status.yaml', 'context/revisions.yaml', 'prov/proper
   'eai/properties.yaml', 'lesson/properties.yaml', 'lesson/instances.yaml',
   'commitment/properties.yaml', 'commitment/instances.yaml');
 const draft = readProfile('lesson-draft');
+let membership;
+const claimMembership = () => membership ??= readProfile('claim-membership');
 const contribution = readProfile('lesson-contribution');
 const groups = {
   Statement: 'context', ObjectProperty: 'owl', DatatypeProperty: 'owl', Concept: 'skos', ConceptScheme: 'skos',
@@ -78,6 +80,10 @@ export function lessonView(stage = 'formation', variant = 'ordinary') {
   const f = view.formation;
   if (f.coverage === 'complete') {
     coverProfile(view, draft, f.revision, f.knowledge.graph);
+    if (variant === 'claim') {
+      view.owners.set(key(f.claim.graph), f.claim.owner);
+      coverProfile(view, claimMembership(), f.claim.record, f.claim.graph);
+    }
     for (const { record } of f.submissions) coverProfile(view, contribution, record, f.orders.graph);
   }
   const copy = structuredClone(view);
@@ -272,6 +278,43 @@ function verifyRelations(view, a, graph, subject) {
   }
 }
 
+// The optional Claim is a formation input. Recover the unqualified
+// expression and its exact links as of synthesis, even on later reads.
+function verifyClaim(view, input) {
+  const { claim, curator, cutoff, interpretation, observations } = view.formation;
+  const { graph, owner, record, canonical, source } = claim;
+  const history = { ...view, cutoff, owning: claim };
+  const a = audit(history);
+  a.include(evaluate(claimMembership(), record, history).result);
+  a.check(Date.parse(cutoff) <= Date.parse(view.cutoff) && same(record, input.spec.object));
+  a.asserted(graph, record, term('claim', 'inGraph'), graph);
+  a.asserted(graph, record, term('claim', 'steward'), owner);
+  a.asserted(graph, record, prov('wasAttributedTo'), curator);
+  a.asserted(graph, record, term('claim', 'qualification'), []);
+  const used = a.pin(input);
+  for (const [role, member] of [['canonicalStatement', canonical], ['sourceAssertion', source]]) {
+    const found = a.asserted(graph, record, term('claim', role), member.endpoint);
+    for (const link of found) {
+      a.covered(key(reference(link)));
+      a.check(same(reference(link), member.link));
+      const object = a.pin(link);
+      if (object) a.check(sameSource(object, member));
+      const subject = a.pin(link, 'subject');
+      if (subject && used) a.check(sameSource(subject, used));
+    }
+  }
+  a.check(same(source.endpoint, interpretation) && !same(canonical.endpoint, interpretation));
+  const fact = observations.find(o => same(o.statement, interpretation));
+  if (!fact) a.include('indeterminate');
+  else {
+    const assertions = a.asserted(graph, fact.subject, fact.predicate, fact.object);
+    const expression = a.resolve(canonical.endpoint);
+    if (expression) a.check(assertions.includes(expression));
+  }
+  a.asserted(graph, canonical.endpoint, prov('wasAttributedTo'), curator);
+  return a.result();
+}
+
 export function formation(view, revision) {
   const { knowledge, lesson, curator, synthesis } = view.formation;
   const a = audit(view);
@@ -310,11 +353,9 @@ export function formation(view, revision) {
     }
   }
   const basis = inputs.map(l => l.spec.object);
-  for (const input of basis) {
-    if (input?.apiVersion !== 'claim.chthonios.org/v1' || input.kind !== 'Claim') continue;
-    const expression = term('claim', 'canonicalStatement');
-    const { interpretation } = view.formation;
-    for (const link of asserted(graph, input, expression, interpretation, true)) a.pin(link, 'subject');
+  for (const input of inputs) {
+    const target = input.spec.object;
+    if (target?.apiVersion === 'claim.chthonios.org/v1' && target.kind === 'Claim') include(verifyClaim(view, input));
   }
   verifyCustody(view, a);
   return countOrigins(view, a, basis);

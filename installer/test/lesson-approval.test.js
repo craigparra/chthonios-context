@@ -311,3 +311,22 @@ test('a recreated concept keeps its name and scheme but cannot inherit the endor
     assert.deepEqual(read(v), { result: 'violated', permitted: false, delivery: null });
   }
 });
+
+test('approved levels accept direct and extension scheme memberships in arrays', () => {
+  const v = lessonView('approval');
+  const core = v.terms.find(t => same(reference(t), level('mandatory'))).spec.skos;
+  core.inScheme = [ref('ConceptScheme', 'other'), core.inScheme];
+  assert.deepEqual(expectations(v, [level('mandatory')]), ['proof']);
+  assert.equal(read(v).permitted, true);
+  const { local, scheme } = addExtension(v);
+  v.terms.at(-1).spec.skos.inScheme = [ref('ConceptScheme', 'other'), scheme];
+  assert.deepEqual(expectations(v, [local]), ['proof']);
+  assert.equal(read(v).permitted, true);
+  v.terms.at(-1).spec.skos.broader = [level('mandatory'), level('recommended')];
+  assert.equal(expectations(v, [local]), null);
+  assert.equal(read(v).permitted, false);
+});
+
+test('an inline adoption level cannot weaken a mandatory Statement', () => {
+  blocked(v => { resource(v, A1).spec.lesson.adoptionLevel = level('recommended'); });
+});

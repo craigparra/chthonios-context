@@ -194,3 +194,69 @@ test('the note grant excludes the curator and unrelated readers', () => {
     assert.equal(read(v => { v.formation.custody.privateNote.readers = readers; }).result, 'violated');
   }
 });
+
+test('Claim membership separates the steward’s canonical assertion from the Orders source', () => {
+  const v = lessonView('formation', 'claim');
+  const canonical = link(v, 'claim-expression').spec.object;
+  assert.notDeepEqual(canonical, stmt('S-orders-reader'));
+  assert.deepEqual(link(v, 'claim-source').spec.object, stmt('S-orders-reader'));
+  assert.deepEqual(resource(v, canonical).spec.context, ref('Entity', 'propositions'));
+  assert.deepEqual(link(v, 'S-orders-reader').spec.context, orders);
+  assert.deepEqual(formation(v, L1), formation(lessonView('formation', 'interpretation'), L1));
+  for (const variant of ['ordinary', 'interpretation']) {
+    const direct = lessonView('formation', variant);
+    assert.equal(resource(direct, canonical), undefined);
+    assert.equal(resource(direct, ref('Entity', 'propositions')), undefined);
+    assert.ok(!direct.bindings.some(b => b.link.name.startsWith('claim-')));
+  }
+});
+
+test('Claim formation needs its graph, steward, attribution and exact historical membership', () => {
+  for (const name of ['claim-graph', 'claim-steward', 'claim-author', 'claim-expression-subject',
+    'claim-expression-object', 'claim-source-subject', 'claim-source-object', 'canonical-author']) {
+    const v = lessonView('formation', 'claim');
+    drop(v, stmt(name));
+    assert.equal(formation(v, L1).result, 'violated', name);
+  }
+  for (const change of [
+    v => { link(v, 'claim-graph').spec.object = orders; },
+    v => { link(v, 'claim-expression').spec.object = stmt('S-orders-reader'); },
+    v => { link(v, 'K-reader').spec.context = orders; },
+    v => { link(v, 'K-reader').spec.subject = ref('IntegrationFlow', 'Returns'); },
+    v => { v.bindings.find(b => b.link.name === 'claim-source').identity = 'recreated'; },
+    v => {
+      v.cutoff = '2026-12-02T12:00:00Z';
+      v.bindings.find(b => b.link.name === 'claim-expression').recordedAt = v.cutoff;
+    },
+    v => { v.formation.claim.canonical.link = stmt('claim-source'); },
+  ]) {
+    const v = lessonView('formation', 'claim');
+    change(v);
+    assert.equal(formation(v, L1).result, 'violated', String(change));
+  }
+  const v = lessonView('formation', 'claim');
+  v.coverage.delete(search(ref('Entity', 'propositions'), ref('Claim', 'alias-interpretation'), term('claim', 'qualification')));
+  assert.equal(formation(v, L1).result, 'indeterminate');
+});
+
+test('Lesson records use named links even when inline values agree', () => {
+  for (const [subject, group, field, value] of [
+    [L1, 'lesson', 'lessonType', [ref('Concept', 'technique', 'lesson')]],
+    [ref('Lesson', 'L'), 'lesson', 'steward', ref('Organization', 'orders-team')],
+    [ref('Contribution', 'C1'), 'prov', 'wasAttributedTo', ref('Person', 'Jo')],
+  ]) {
+    assert.equal(read(v => {
+      const spec = resource(v, subject).spec;
+      (spec[group] ??= {})[field] = value;
+    }).result, 'violated', field);
+  }
+});
+
+test('a later self-consistent pin cannot replace the historical Claim expression', () => {
+  const v = lessonView('formation', 'claim');
+  const expression = link(v, 'claim-expression');
+  link(v, 'propositions-K-reader-v1-resourceRevision').spec.object = '2';
+  v.bindings.find(b => b.link.name === 'claim-expression' && b.side === 'object').revision = '2';
+  assert.equal(checkPin(v, expression, 'object'), 'satisfied');
+  assert.equal(formation(v, L1).result, 'violated');
+});

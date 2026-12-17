@@ -153,3 +153,12 @@ test('referential use cannot also supply local membership and a grant cannot out
   }).permitted, false);
   assert.deepEqual(run('P1', (v, r) => { r.instant = '2026-12-17T03:20:00Z'; }), allowed);
 });
+
+test('inline promotion and Claim links cannot contradict the governed Statements', () => {
+  assert.deepEqual(run('P1', v => {
+    resource(v, ref('Promotion', 'P1')).spec.claim.promotionMode = ref('Concept', 'materialised', 'claim');
+  }), conflict);
+  assert.deepEqual(run('P1', v => {
+    resource(v, ref('Claim', 'claim-2')).spec.claim = { canonicalStatement: statement('K') };
+  }), conflict);
+});

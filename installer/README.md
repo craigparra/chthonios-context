@@ -13,6 +13,14 @@ Nothing runs during `npm install`, and the CLI keeps no local state: the server 
 
 ## Local releases
 
+Local releases require Docker, Node.js 20+ and the repository Python environment. The offline tests use `.venv/bin/python` with `jsonschema` and `PyYAML`. Prepare it once from the repository root. The release script validates the profiles before changing the package version.
+
+```sh
+python3 -m venv .venv
+.venv/bin/pip install jsonschema pyyaml
+.venv/bin/python -I tools/validate-profiles.py
+```
+
 The npm package and the eval Docker image share a release version. From the repository root, build both locally. The release script builds the bundle, runs the installer tests (the integration tests against a disposable server) and builds the matching eval image.
 
 ```sh

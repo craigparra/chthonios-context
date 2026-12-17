@@ -185,7 +185,10 @@ function challenge(v, a) {
     before(v.use.cutoff, when) && before(when, f.recordedAt) && same(scope.owner, f.contributor.endpoint) &&
     f.alias === v.use.field.endpoint.name && f.originalNamespace !== f.namespace && f.field !== f.alias &&
     mapping?.spec.dcterms?.title === 'In ' + f.namespace + ' the alias ' + f.alias + ' denotes ' + f.field + '.');
-  for (const [predicate, input] of [[lesson('contributor'), f.contributor], [prov('wasAttributedTo'), f.contributor],
+  if (!f.graph) return a.include('indeterminate');
+  a.check(same(f.graph.endpoint, scope.graph));
+  for (const [predicate, input] of [[lesson('inGraph'), f.graph], [lesson('contributor'), f.contributor],
+    [prov('wasAttributedTo'), f.contributor],
     [lesson('sourceOccurrence'), f.occurrence], [lesson('source'), f.source], [lesson('authorityBasis'), f.authority],
     [lesson('evidence'), f.source]]) edges(a, scope.graph, subject, predicate, input, when);
   edges(a, scope.graph, f.occurrence.endpoint, prov('used'), f.source, when);

@@ -224,3 +224,18 @@ test('a missing or delayed stand on 83 leaves the impact review unresolved', () 
   delete c.stands;
   assert.equal(at('certified', v), null);
 });
+
+test('suspension and A2 require C3’s exact Billing graph at submission', () => {
+  for (const change of [
+    v => { delete v.challenge.conflict.graph; },
+    v => { resource(v, ref('Statement', 'C3-inGraph')).spec.object = ref('Entity', 'orders'); },
+    v => { v.bindings.find(b => b.link.name === 'C3-inGraph').identity = 'replacement'; },
+    v => { v.bindings.find(b => b.link.name === 'C3-inGraph').recordedAt = v.challenge.times.submitted; },
+  ]) {
+    const v = load();
+    change(v);
+    assert.equal(at('lost-notice', v), null, String(change));
+    assert.equal(at('approved-L2', v), null, String(change));
+    assert.deepEqual(deliveryAt(v, { actor: v.use.owners[0].owner, cutoff: v.cutoff }), { status: 'pending' });
+  }
+});

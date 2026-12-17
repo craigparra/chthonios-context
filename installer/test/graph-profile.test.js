@@ -227,3 +227,10 @@ test('a second link cannot contradict its parent graph even alongside a valid li
   extra.metadata.annotations['iac.chthonios.org/parent-resource'] = key(source.object);
   check(f, 'indeterminate');
 });
+
+test('neighbouring records retain their own inline PROV relationships', () => {
+  const f = fixture();
+  const doc = f.view.docs.find(d => key(ref(d)) === key(f.subject));
+  doc.spec.prov = { ...doc.spec.prov, wasAttributedTo: owner };
+  check(f, 'satisfied', 'legacy fields');
+});

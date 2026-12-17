@@ -38,6 +38,25 @@
     }
   ],
   "interpretation": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "lesson-demo", "name": "S-orders-reader"},
+  "claim": {
+    "graph": {"apiVersion": "prov.chthonios.org/v1", "kind": "Entity", "namespace": "lesson-demo", "name": "propositions"},
+    "owner": {"apiVersion": "prov.chthonios.org/v1", "kind": "Organization", "namespace": "lesson-demo", "name": "knowledge-office"},
+    "record": {"apiVersion": "claim.chthonios.org/v1", "kind": "Claim", "namespace": "lesson-demo", "name": "alias-interpretation"},
+    "canonical": {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "lesson-demo", "name": "claim-expression"},
+      "endpoint": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "lesson-demo", "name": "K-reader"},
+      "issuer": "urn:example:ledger",
+      "identity": "Statement-K-reader",
+      "revision": "1"
+    },
+    "source": {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "lesson-demo", "name": "claim-source"},
+      "endpoint": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "lesson-demo", "name": "S-orders-reader"},
+      "issuer": "urn:example:ledger",
+      "identity": "Statement-S-orders-reader",
+      "revision": "1"
+    }
+  },
   "observations": [
     {
       "statement": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "lesson-demo", "name": "S-orders-reader"},
@@ -529,6 +548,24 @@
     },
     {
       "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "lesson-demo", "name": "claim-expression"},
+      "side": "object",
+      "endpoint": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "lesson-demo", "name": "K-reader"},
+      "issuer": "urn:example:ledger",
+      "identity": "Statement-K-reader",
+      "revision": "1",
+      "recordedAt": "2026-12-01T12:00:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "lesson-demo", "name": "claim-source"},
+      "side": "subject",
+      "endpoint": {"apiVersion": "claim.chthonios.org/v1", "kind": "Claim", "namespace": "lesson-demo", "name": "alias-interpretation"},
+      "issuer": "urn:example:ledger",
+      "identity": "Claim-alias-interpretation",
+      "revision": "1",
+      "recordedAt": "2026-12-01T12:00:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "lesson-demo", "name": "claim-source"},
       "side": "object",
       "endpoint": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "lesson-demo", "name": "S-orders-reader"},
       "issuer": "urn:example:ledger",

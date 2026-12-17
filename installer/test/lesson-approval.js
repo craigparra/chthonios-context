@@ -55,14 +55,15 @@ function levelOf(view, target) {
   };
   if (!resolveTerm(scheme.scheme)) return;
   let fields = concept(target);
-  if (scheme.allowedExtensionSchemes.some(s => same(s, fields?.inScheme))) {
-    if (!resolveTerm(fields.inScheme)) return;
+  const belongs = (fields, scheme) => [fields?.inScheme].flat().some(item => same(item, scheme));
+  if (!belongs(fields, scheme.scheme)) {
+    if (!scheme.allowedExtensionSchemes.some(s => belongs(fields, s) && resolveTerm(s))) return;
     const broader = [fields.broader].flat();
     if (broader.length !== 1) return undefined;
     target = broader[0];
     fields = concept(target);
   }
-  if (!same(fields?.inScheme, scheme.scheme)) return undefined;
+  if (!belongs(fields, scheme.scheme)) return undefined;
   return [...levels.keys()].find(name => same(target, ref('Concept', name, 'lesson')));
 }
 

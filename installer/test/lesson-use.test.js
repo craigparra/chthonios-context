@@ -201,3 +201,10 @@ test('a visible reviewer can still be traced by activity if its finding link is 
   });
   assert.deepEqual(answer.unresolved, ['finding-82']);
 });
+
+test('an inline adoption cannot change the binding of a use account', () => {
+  const answer = uses(v => {
+    resource(v, ref('AccountOfUse', 'U1')).spec.lesson.underAdoption = ref('Adoption', 'orders-training');
+  });
+  assert.equal(answer.result, 'violated');
+});

@@ -25,6 +25,13 @@ const matches = (value, type) => value?.apiVersion === type.apiVersion && value.
 const isConcept = value => matches(value, { apiVersion: skos, kind: 'Concept' });
 const isStatement = value => matches(value, { apiVersion: 'context.chthonios.org/v1', kind: 'Statement' });
 
+// These kinds keep references in named Statements. Older vocabularies
+// retain their own field placement, including inline classifications.
+const governed = new Map([
+  ['claim.chthonios.org/v1', ['Claim', 'Promotion']],
+  ['lesson.chthonios.org/v1', ['Lesson', 'LessonRevision', 'Contribution', 'Adoption', 'AccountOfUse']],
+]);
+
 function id(value) {
   try {
     return key(value);
@@ -44,6 +51,16 @@ export function evaluate(profile, subjectRef, view) {
     const lookup = id(value);
     if (!lookup) return issue(rule, 'invalid reference');
     const doc = index.get(lookup);
+    if (doc && governed.get(doc.apiVersion)?.includes(doc.kind)) {
+      for (const group of ['claim', 'lesson', 'prov']) {
+        for (const [field, values] of Object.entries(doc.spec?.[group] ?? {})) {
+          const property = { ...status, namespace: group, name: field };
+          if (terms.has(key(property)) || [values].flat().some(v => v?.kind && v.name)) {
+            issue('inline', group + '.' + field, 'violated', lookup);
+          }
+        }
+      }
+    }
     if (!complete(lookup)) issue(rule, lookup, 'indeterminate');
     else if (!doc) issue(rule, lookup);
     return doc;
