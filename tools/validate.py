@@ -232,7 +232,7 @@ check("negative: a misspelt kit property", mk(KIT, "Version", "v", "context-kit"
 check("negative: an event on a HookHandler", mk(KIT, "HookHandler", "h", "context-kit", {"kit": {"event": "Stop"}}), False)
 
 # A missing group falls through to the open schema for unknown prefixes.
-for prefix in ("memory", "commitment", "claim"):
+for prefix in ("memory", "commitment", "claim", "lesson"):
     open_groups = [key for key, schema in crds.items() if key != (CTX, "Statement")
                    and schema["properties"]["spec"]["properties"].get(prefix, {}).get("additionalProperties") is not False]
     print(("UNEXPECTED" if open_groups else "PASS") + f": closed {prefix} group on all vocabulary kinds, exceptions {open_groups[:3]}")
@@ -265,6 +265,17 @@ check("negative: misspelt claim:scope", promotion({"scoep": "billing"}), False)
 check("negative: an Activity as promotion mode", promotion({"promotionMode": pr("Activity", "review")}), False)
 for kind in ("Claim", "Promotion"):
     check(f"a prov Activity using a {kind}", mk(PROVG, "Activity", "review", "context", {"prov": {"used": r9("claim", kind, "record")}}))
+
+LESSON = "lesson.chthonios.org/v1"
+def lesson_record(kind, fields): return mk(LESSON, kind, "record", "context", {"lesson": fields})
+check("LessonRevision with guidance", lesson_record("LessonRevision", {"guidance": "Check the contract."}))
+check("negative: guidance on an Adoption", lesson_record("Adoption", {"guidance": "Check the contract."}), False)
+check("negative: misspelt lesson:guidance", lesson_record("LessonRevision", {"guidence": "Check the contract."}), False)
+check("negative: an Activity as adoption level", lesson_record("Adoption", {"adoptionLevel": pr("Activity", "review")}), False)
+check("negative: adopting a Lesson without a revision", lesson_record("Adoption", {"adoptsRevision": r9("lesson", "Lesson", "guide")}), False)
+check("a release Entity with a Decision", mk(PROVG, "Entity", "release", "context", {"lesson": {"releasedBy": r9("commitment", "Decision", "release-1")}}))
+for kind in ("AccountOfUse", "Adoption", "Contribution", "Lesson", "LessonRevision"):
+    check(f"a prov Activity using a {kind}", mk(PROVG, "Activity", "review", "context", {"prov": {"used": r9("lesson", kind, "record")}}))
 
 # The sdlc example pins every trace to versions, and its result has a status.
 exs = docs("sdlc/examples/example.yaml")

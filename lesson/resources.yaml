@@ -1,0 +1,1105 @@
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: lesson-2
+  namespace: lesson
+  annotations:
+    rdf.chthonios.org/curie: lesson:lesson
+spec:
+  rdf:
+    type: owl:Ontology
+  dcterms:
+    title: "Lesson vocabulary"
+    description: "Practical guidance, the observations behind it and the decisions and activities that put it to use."
+  vann:
+    preferredNamespacePrefix: "lesson"
+    preferredNamespaceUri: "https://chthonios.org/ns/lesson#"
+  owl:
+    versionInfo: "1.0.0"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Contribution
+  namespace: lesson
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: prov:Entity
+    label: "contribution"
+    comment: "A submission of observations or evidence for consideration in forming or reviewing guidance."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Lesson
+  namespace: lesson
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: prov:Entity
+    label: "lesson"
+    comment: "The continuing identity of practical guidance across revisions and changes of stewardship."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: LessonRevision
+  namespace: lesson
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: prov:Entity
+    label: "lesson revision"
+    comment: "A particular formulation of a Lesson with its own rationale, scope and formation basis."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Adoption
+  namespace: lesson
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: prov:Entity
+    label: "adoption"
+    comment: "An adopter’s terms for using a particular LessonRevision in its own practice."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: AccountOfUse
+  namespace: lesson
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: prov:Entity
+    label: "account of use"
+    comment: "An attributed account of how one activity involved a particular revision, from one perspective."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: inGraph
+  namespace: lesson
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    range: prov:Entity
+    label: "in graph"
+    comment: "Identifies the named graph that governs the record."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: evidence
+  namespace: lesson
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "evidence"
+    comment: "Identifies material supporting a submission or an account of conduct."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: policy
+  namespace: lesson
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "policy"
+    comment: "Identifies the policy or plan governing a submission or adoption."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: purpose
+  namespace: lesson
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    range: xsd:string
+    label: "purpose"
+    comment: "Describes the intended use of guidance or the use for which an adopter accepts it."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: circumstances
+  namespace: lesson
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    domain: lesson:Contribution
+    range: xsd:string
+    label: "circumstances"
+    comment: "Describes the situation in which the contributor or source made the observation."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: outcome
+  namespace: lesson
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    domain: lesson:Contribution
+    range: xsd:string
+    label: "outcome"
+    comment: "Describes what happened in the reported circumstances."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: submissionMode
+  namespace: lesson
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    domain: lesson:Contribution
+    range: xsd:string
+    label: "submission mode"
+    comment: "States whether the submission was deliberate or captured under a policy."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: submittedAt
+  namespace: lesson
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    domain: lesson:Contribution
+    range: xsd:dateTime
+    label: "submitted at"
+    comment: "Records when the contributor submitted the material."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: contributor
+  namespace: lesson
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    domain: lesson:Contribution
+    range: prov:Agent
+    label: "contributor"
+    comment: "Identifies the agent accountable for submitting the material, who may differ from its author."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: sourceOccurrence
+  namespace: lesson
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    domain: lesson:Contribution
+    label: "source occurrence"
+    comment: "Identifies the originating occurrence shared by reports of the same observation."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: source
+  namespace: lesson
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    domain: lesson:Contribution
+    label: "source"
+    comment: "Identifies the exact source examined for the submission."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: observation
+  namespace: lesson
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    domain: lesson:Contribution
+    label: "observation"
+    comment: "Identifies a context Statement reporting an observation or interpretation."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: authorityBasis
+  namespace: lesson
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    domain: lesson:Contribution
+    label: "authority basis"
+    comment: "Identifies the basis on which the contributor may submit the material."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: originatingClassRevision
+  namespace: lesson
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    domain: lesson:Contribution
+    range: prov:Entity
+    label: "originating class revision"
+    comment: "Identifies the revision of the contributing class in force at submission."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: personaRevision
+  namespace: lesson
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    domain: lesson:Contribution
+    range: prov:Entity
+    label: "persona revision"
+    comment: "Identifies the revision of the persona under which the contributor acted."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: steward
+  namespace: lesson
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    domain: lesson:Lesson
+    range: prov:Agent
+    label: "steward"
+    comment: "Identifies the agent responsible for maintaining the Lesson."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: revision
+  namespace: lesson
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    domain: lesson:LessonRevision
+    range: xsd:string
+    label: "revision"
+    comment: "Identifies this formulation uniquely within its Lesson."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: guidance
+  namespace: lesson
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    domain: lesson:LessonRevision
+    range: xsd:string
+    label: "guidance"
+    comment: "States the practical advice for a reader of this revision."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: rationale
+  namespace: lesson
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    domain: lesson:LessonRevision
+    range: xsd:string
+    label: "rationale"
+    comment: "Explains why the author recommends the guidance."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: applicability
+  namespace: lesson
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    domain: lesson:LessonRevision
+    range: xsd:string
+    label: "applicability"
+    comment: "Describes when and where the guidance applies."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: limitations
+  namespace: lesson
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    domain: lesson:LessonRevision
+    range: xsd:string
+    label: "limitations"
+    comment: "States the assumptions and limits on conclusions drawn from the guidance."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: revisionOf
+  namespace: lesson
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    domain: lesson:LessonRevision
+    range: lesson:Lesson
+    label: "revision of"
+    comment: "Identifies the Lesson to which this formulation belongs."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: lessonType
+  namespace: lesson
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    domain: lesson:LessonRevision
+    range: skos:Concept
+    label: "lesson type"
+    comment: "Classifies the guidance by one of its practical roles."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: synthesisedFrom
+  namespace: lesson
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    domain: lesson:LessonRevision
+    label: "synthesised from"
+    comment: "Identifies an exact input that the author used to form this revision."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: structuredGuidance
+  namespace: lesson
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    domain: lesson:LessonRevision
+    label: "structured guidance"
+    comment: "Identifies a procedure, rule or other structured expression of this revision."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: endorsedBy
+  namespace: lesson
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    domain: lesson:LessonRevision
+    range: commitment:Decision
+    label: "endorsed by"
+    comment: "Identifies the Decision endorsing this revision on its recorded formation basis."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: releasedBy
+  namespace: lesson
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    domain: prov:Entity
+    range: commitment:Decision
+    label: "released by"
+    comment: "Identifies the Decision permitting disclosure of this release to its specified audience."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: conditions
+  namespace: lesson
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    domain: lesson:Adoption
+    range: xsd:string
+    label: "conditions"
+    comment: "States the conditions governing the adopter’s use of the guidance."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: effectiveFrom
+  namespace: lesson
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    domain: lesson:Adoption
+    range: xsd:dateTime
+    label: "effective from"
+    comment: "Marks the first instant at which the adoption applies."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: effectiveUntil
+  namespace: lesson
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    domain: lesson:Adoption
+    range: xsd:dateTime
+    label: "effective until"
+    comment: "Marks the first instant at which the adoption no longer applies."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: successionTerms
+  namespace: lesson
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    domain: lesson:Adoption
+    range: xsd:string
+    label: "succession terms"
+    comment: "States how the adopter treats a successor revision or a change in responsibility."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: adopter
+  namespace: lesson
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    domain: lesson:Adoption
+    range: prov:Agent
+    label: "adopter"
+    comment: "Identifies the agent whose practice the adoption governs."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: adoptsRevision
+  namespace: lesson
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    domain: lesson:Adoption
+    range: lesson:LessonRevision
+    label: "adopts revision"
+    comment: "Identifies the exact revision accepted by the adopter."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: adoptionLevel
+  namespace: lesson
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    domain: lesson:Adoption
+    range: skos:Concept
+    label: "adoption level"
+    comment: "Identifies the expectation the adopter sets for this use."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: authorisedBy
+  namespace: lesson
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    domain: lesson:Adoption
+    range: commitment:Decision
+    label: "authorised by"
+    comment: "Identifies the Decision authorising this adoption on the recorded terms."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: observedAt
+  namespace: lesson
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    domain: lesson:AccountOfUse
+    range: xsd:dateTime
+    label: "observed at"
+    comment: "Records when the conduct described in the account was observed."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: recordedAt
+  namespace: lesson
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    domain: lesson:AccountOfUse
+    range: xsd:dateTime
+    label: "recorded at"
+    comment: "Records when the observer or reporting agent made the record."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: reasons
+  namespace: lesson
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    domain: lesson:AccountOfUse
+    range: xsd:string
+    label: "reasons"
+    comment: "Explains the reported treatment of the guidance."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: perspective
+  namespace: lesson
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    domain: lesson:AccountOfUse
+    range: xsd:string
+    label: "perspective"
+    comment: "Describes the standpoint from which the author reports the conduct."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: performer
+  namespace: lesson
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    domain: lesson:AccountOfUse
+    range: prov:Agent
+    label: "performer"
+    comment: "Identifies the agent who performed the reported activity."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: concernsActivity
+  namespace: lesson
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    domain: lesson:AccountOfUse
+    range: prov:Activity
+    label: "concerns activity"
+    comment: "Identifies the activity whose conduct the account describes."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: work
+  namespace: lesson
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    domain: lesson:AccountOfUse
+    label: "work"
+    comment: "Identifies the work to which the reported activity belongs."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: concernsRevision
+  namespace: lesson
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    domain: lesson:AccountOfUse
+    range: lesson:LessonRevision
+    label: "concerns revision"
+    comment: "Identifies the particular revision whose use the account describes."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: underAdoption
+  namespace: lesson
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    domain: lesson:AccountOfUse
+    range: lesson:Adoption
+    label: "under adoption"
+    comment: "Identifies the adoption cited for the activity, whether or not it was in force."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: accountsFor
+  namespace: lesson
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    domain: lesson:AccountOfUse
+    label: "accounts for"
+    comment: "Identifies a context Statement reporting the activity’s or finding’s relationship to the revision."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: informed
+  namespace: lesson
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    domain: lesson:AccountOfUse
+    label: "informed"
+    comment: "Identifies a consequential finding or decision that the reported use informed."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: disputesAccount
+  namespace: lesson
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    domain: lesson:AccountOfUse
+    range: lesson:AccountOfUse
+    label: "disputes account"
+    comment: "Identifies an account of the same activity whose description of conduct this account contests."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: resultedInContribution
+  namespace: lesson
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    domain: lesson:AccountOfUse
+    range: lesson:Contribution
+    label: "resulted in contribution"
+    comment: "Identifies a submission of observations arising from the reported use of guidance."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: encountered
+  namespace: lesson
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    domain: prov:Activity
+    range: lesson:LessonRevision
+    label: "encountered"
+    comment: "Records that the performer encountered the revision during the activity."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: investigated
+  namespace: lesson
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    domain: prov:Activity
+    range: lesson:LessonRevision
+    label: "investigated"
+    comment: "Records that the performer examined the revision as a possible lead."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: applied
+  namespace: lesson
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    domain: prov:Activity
+    range: lesson:LessonRevision
+    label: "applied"
+    comment: "Records that the performer put the guidance into practice."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: reliedUpon
+  namespace: lesson
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    range: lesson:LessonRevision
+    label: "relied upon"
+    comment: "Identifies the revision on which an activity or individual finding depended."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: rejected
+  namespace: lesson
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    domain: prov:Activity
+    range: lesson:LessonRevision
+    label: "rejected"
+    comment: "Records that the performer considered the revision and declined to apply it."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: challenged
+  namespace: lesson
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    domain: prov:Activity
+    range: lesson:LessonRevision
+    label: "challenged"
+    comment: "Records the act of contesting the revision during the activity."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: corroborates
+  namespace: lesson
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    domain: lesson:Contribution
+    range: lesson:LessonRevision
+    label: "corroborates"
+    comment: "Identifies a revision supported by a further observation outside its formation basis."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: identifiesLimitation
+  namespace: lesson
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    domain: lesson:Contribution
+    range: lesson:LessonRevision
+    label: "identifies limitation"
+    comment: "Identifies a revision for which the contribution reports a limit on applicability."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: challenges
+  namespace: lesson
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    domain: lesson:Contribution
+    label: "challenges"
+    comment: "Identifies the assertion, Claim, revision or reliance Statement contested by the contribution."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: refines
+  namespace: lesson
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "refines"
+    comment: "Narrows the guidance of another Lesson or of another revision at the same level."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: generalises
+  namespace: lesson
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "generalises"
+    comment: "Extends another Lesson or revision at the same level to a broader set of circumstances."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: complements
+  namespace: lesson
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "complements"
+    comment: "Adds guidance that can be used alongside another Lesson or revision at the same level."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: contradicts
+  namespace: lesson
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "contradicts"
+    comment: "Conflicts with another Lesson or revision at the same level where their scopes overlap."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: supersedes
+  namespace: lesson
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "supersedes"
+    comment: "Replaces another Lesson or revision at the same level without transferring its adoption."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: LessonTypeScheme
+  namespace: lesson
+spec:
+  rdf:
+    type: skos:ConceptScheme
+  skos:
+    prefLabel: { value: "lesson types", language: en }
+    definition: { value: "Roles that guidance may serve, alone or in combination.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: technique
+  namespace: lesson
+spec:
+  rdf:
+    type: skos:Concept
+  skos:
+    inScheme: lesson:LessonTypeScheme
+    prefLabel: { value: "technique", language: en }
+    definition: { value: "A way to carry out a task.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: precaution
+  namespace: lesson
+spec:
+  rdf:
+    type: skos:Concept
+  skos:
+    inScheme: lesson:LessonTypeScheme
+    prefLabel: { value: "precaution", language: en }
+    definition: { value: "An action to reduce a specific risk.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: failure-pattern
+  namespace: lesson
+spec:
+  rdf:
+    type: skos:Concept
+  skos:
+    inScheme: lesson:LessonTypeScheme
+    prefLabel: { value: "failure pattern", language: en }
+    definition: { value: "Recurring circumstances and actions associated with an unsuccessful outcome.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: success-pattern
+  namespace: lesson
+spec:
+  rdf:
+    type: skos:Concept
+  skos:
+    inScheme: lesson:LessonTypeScheme
+    prefLabel: { value: "success pattern", language: en }
+    definition: { value: "Recurring circumstances and actions associated with a successful outcome.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: heuristic
+  namespace: lesson
+spec:
+  rdf:
+    type: skos:Concept
+  skos:
+    inScheme: lesson:LessonTypeScheme
+    prefLabel: { value: "heuristic", language: en }
+    definition: { value: "A practical rule of thumb that guides judgement under uncertainty.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: principle
+  namespace: lesson
+spec:
+  rdf:
+    type: skos:Concept
+  skos:
+    inScheme: lesson:LessonTypeScheme
+    prefLabel: { value: "principle", language: en }
+    definition: { value: "A general standard for making choices across situations.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: exception
+  namespace: lesson
+spec:
+  rdf:
+    type: skos:Concept
+  skos:
+    inScheme: lesson:LessonTypeScheme
+    prefLabel: { value: "exception", language: en }
+    definition: { value: "A circumstance in which the usual guidance should give way to a different approach.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: AdoptionLevelScheme
+  namespace: lesson
+spec:
+  rdf:
+    type: skos:ConceptScheme
+  skos:
+    prefLabel: { value: "adoption levels", language: en }
+    definition: { value: "Expectations for the use of a revision under the adopter’s authority.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: informative
+  namespace: lesson
+spec:
+  rdf:
+    type: skos:Concept
+  skos:
+    inScheme: lesson:AdoptionLevelScheme
+    prefLabel: { value: "informative", language: en }
+    definition: { value: "Make the guidance available for permitted consultation.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: recommended
+  namespace: lesson
+spec:
+  rdf:
+    type: skos:Concept
+  skos:
+    inScheme: lesson:AdoptionLevelScheme
+    prefLabel: { value: "recommended", language: en }
+    definition: { value: "Prefer the guidance where relevant and discretion permits.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: required-consideration
+  namespace: lesson
+spec:
+  rdf:
+    type: skos:Concept
+  skos:
+    inScheme: lesson:AdoptionLevelScheme
+    prefLabel: { value: "required consideration", language: en }
+    definition: { value: "Record consideration and disposition before the governed act.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: presumptive
+  namespace: lesson
+spec:
+  rdf:
+    type: skos:Concept
+  skos:
+    inScheme: lesson:AdoptionLevelScheme
+    prefLabel: { value: "presumptive", language: en }
+    definition: { value: "Apply the guidance by default and justify departures.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: mandatory
+  namespace: lesson
+spec:
+  rdf:
+    type: skos:Concept
+  skos:
+    inScheme: lesson:AdoptionLevelScheme
+    prefLabel: { value: "mandatory", language: en }
+    definition: { value: "Require applicable proof or an authorised exception. The underlying outcome requirement remains in force.", language: en }

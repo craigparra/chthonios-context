@@ -7,7 +7,7 @@ metadata:
     iac.chthonios.org/version: '1.0.0'
     oslc-config.chthonios.org/class: 'oslc-config:Activity'
     oslc-config.chthonios.org/super-classes: 'rdfs:Resource'
-    oslc-config.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml'
+    oslc-config.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml, lesson/resources.yaml'
 spec:
   apiVersion: 'oslc-config.chthonios.org/v1'
   kind: Activity
@@ -482,6 +482,41 @@ spec:
               description: 'kit properties whose domain is oslc-config:Activity or one of its super-classes'
               additionalProperties: false
               properties: {}
+            lesson:
+              type: object
+              description: 'lesson properties whose domain is oslc-config:Activity or one of its super-classes'
+              additionalProperties: false
+              properties:
+                inGraph:
+                  $ref: "https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-EntityRefs"
+                  description: 'Identifies the named graph that governs the record. (lesson:inGraph, domain rdfs:Resource, range prov:Entity, no declared domain)'
+                evidence:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Identifies material supporting a submission or an account of conduct. (lesson:evidence, domain rdfs:Resource, range none, no declared domain)'
+                policy:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Identifies the policy or plan governing a submission or adoption. (lesson:policy, domain rdfs:Resource, range none, no declared domain)'
+                purpose:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
+                  description: 'Describes the intended use of guidance or the use for which an adopter accepts it. (lesson:purpose, domain rdfs:Resource, range xsd:string, no declared domain)'
+                reliedUpon:
+                  $ref: "https://iac.chthonios.org/json-schemas/lesson-chthonios-org-v1-LessonRevisionRefs"
+                  description: 'Identifies the revision on which an activity or individual finding depended. (lesson:reliedUpon, domain rdfs:Resource, range lesson:LessonRevision, no declared domain)'
+                refines:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Narrows the guidance of another Lesson or of another revision at the same level. (lesson:refines, domain rdfs:Resource, range none, no declared domain)'
+                generalises:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Extends another Lesson or revision at the same level to a broader set of circumstances. (lesson:generalises, domain rdfs:Resource, range none, no declared domain)'
+                complements:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Adds guidance that can be used alongside another Lesson or revision at the same level. (lesson:complements, domain rdfs:Resource, range none, no declared domain)'
+                contradicts:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Conflicts with another Lesson or revision at the same level where their scopes overlap. (lesson:contradicts, domain rdfs:Resource, range none, no declared domain)'
+                supersedes:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Replaces another Lesson or revision at the same level without transferring its adoption. (lesson:supersedes, domain rdfs:Resource, range none, no declared domain)'
             memory:
               type: object
               description: 'memory properties whose domain is oslc-config:Activity or one of its super-classes'
@@ -1158,7 +1193,7 @@ metadata:
     iac.chthonios.org/version: '1.0.0'
     oslc-config.chthonios.org/class: 'oslc-config:Baseline'
     oslc-config.chthonios.org/super-classes: 'oslc-config:Configuration, rdfs:Resource'
-    oslc-config.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml'
+    oslc-config.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml, lesson/resources.yaml'
 spec:
   apiVersion: 'oslc-config.chthonios.org/v1'
   kind: Baseline
@@ -1633,6 +1668,41 @@ spec:
               description: 'kit properties whose domain is oslc-config:Baseline or one of its super-classes'
               additionalProperties: false
               properties: {}
+            lesson:
+              type: object
+              description: 'lesson properties whose domain is oslc-config:Baseline or one of its super-classes'
+              additionalProperties: false
+              properties:
+                inGraph:
+                  $ref: "https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-EntityRefs"
+                  description: 'Identifies the named graph that governs the record. (lesson:inGraph, domain rdfs:Resource, range prov:Entity, no declared domain)'
+                evidence:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Identifies material supporting a submission or an account of conduct. (lesson:evidence, domain rdfs:Resource, range none, no declared domain)'
+                policy:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Identifies the policy or plan governing a submission or adoption. (lesson:policy, domain rdfs:Resource, range none, no declared domain)'
+                purpose:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
+                  description: 'Describes the intended use of guidance or the use for which an adopter accepts it. (lesson:purpose, domain rdfs:Resource, range xsd:string, no declared domain)'
+                reliedUpon:
+                  $ref: "https://iac.chthonios.org/json-schemas/lesson-chthonios-org-v1-LessonRevisionRefs"
+                  description: 'Identifies the revision on which an activity or individual finding depended. (lesson:reliedUpon, domain rdfs:Resource, range lesson:LessonRevision, no declared domain)'
+                refines:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Narrows the guidance of another Lesson or of another revision at the same level. (lesson:refines, domain rdfs:Resource, range none, no declared domain)'
+                generalises:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Extends another Lesson or revision at the same level to a broader set of circumstances. (lesson:generalises, domain rdfs:Resource, range none, no declared domain)'
+                complements:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Adds guidance that can be used alongside another Lesson or revision at the same level. (lesson:complements, domain rdfs:Resource, range none, no declared domain)'
+                contradicts:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Conflicts with another Lesson or revision at the same level where their scopes overlap. (lesson:contradicts, domain rdfs:Resource, range none, no declared domain)'
+                supersedes:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Replaces another Lesson or revision at the same level without transferring its adoption. (lesson:supersedes, domain rdfs:Resource, range none, no declared domain)'
             memory:
               type: object
               description: 'memory properties whose domain is oslc-config:Baseline or one of its super-classes'
@@ -2348,7 +2418,7 @@ metadata:
     iac.chthonios.org/version: '1.0.0'
     oslc-config.chthonios.org/class: 'oslc-config:ChangeSet'
     oslc-config.chthonios.org/super-classes: 'oslc-config:Configuration, rdfs:Resource'
-    oslc-config.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml'
+    oslc-config.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml, lesson/resources.yaml'
 spec:
   apiVersion: 'oslc-config.chthonios.org/v1'
   kind: ChangeSet
@@ -2823,6 +2893,41 @@ spec:
               description: 'kit properties whose domain is oslc-config:ChangeSet or one of its super-classes'
               additionalProperties: false
               properties: {}
+            lesson:
+              type: object
+              description: 'lesson properties whose domain is oslc-config:ChangeSet or one of its super-classes'
+              additionalProperties: false
+              properties:
+                inGraph:
+                  $ref: "https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-EntityRefs"
+                  description: 'Identifies the named graph that governs the record. (lesson:inGraph, domain rdfs:Resource, range prov:Entity, no declared domain)'
+                evidence:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Identifies material supporting a submission or an account of conduct. (lesson:evidence, domain rdfs:Resource, range none, no declared domain)'
+                policy:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Identifies the policy or plan governing a submission or adoption. (lesson:policy, domain rdfs:Resource, range none, no declared domain)'
+                purpose:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
+                  description: 'Describes the intended use of guidance or the use for which an adopter accepts it. (lesson:purpose, domain rdfs:Resource, range xsd:string, no declared domain)'
+                reliedUpon:
+                  $ref: "https://iac.chthonios.org/json-schemas/lesson-chthonios-org-v1-LessonRevisionRefs"
+                  description: 'Identifies the revision on which an activity or individual finding depended. (lesson:reliedUpon, domain rdfs:Resource, range lesson:LessonRevision, no declared domain)'
+                refines:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Narrows the guidance of another Lesson or of another revision at the same level. (lesson:refines, domain rdfs:Resource, range none, no declared domain)'
+                generalises:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Extends another Lesson or revision at the same level to a broader set of circumstances. (lesson:generalises, domain rdfs:Resource, range none, no declared domain)'
+                complements:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Adds guidance that can be used alongside another Lesson or revision at the same level. (lesson:complements, domain rdfs:Resource, range none, no declared domain)'
+                contradicts:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Conflicts with another Lesson or revision at the same level where their scopes overlap. (lesson:contradicts, domain rdfs:Resource, range none, no declared domain)'
+                supersedes:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Replaces another Lesson or revision at the same level without transferring its adoption. (lesson:supersedes, domain rdfs:Resource, range none, no declared domain)'
             memory:
               type: object
               description: 'memory properties whose domain is oslc-config:ChangeSet or one of its super-classes'
@@ -3529,7 +3634,7 @@ metadata:
     iac.chthonios.org/version: '1.0.0'
     oslc-config.chthonios.org/class: 'oslc-config:ChangeSetSelections'
     oslc-config.chthonios.org/super-classes: 'oslc-config:Selections, rdfs:Resource'
-    oslc-config.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml'
+    oslc-config.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml, lesson/resources.yaml'
 spec:
   apiVersion: 'oslc-config.chthonios.org/v1'
   kind: ChangeSetSelections
@@ -4004,6 +4109,41 @@ spec:
               description: 'kit properties whose domain is oslc-config:ChangeSetSelections or one of its super-classes'
               additionalProperties: false
               properties: {}
+            lesson:
+              type: object
+              description: 'lesson properties whose domain is oslc-config:ChangeSetSelections or one of its super-classes'
+              additionalProperties: false
+              properties:
+                inGraph:
+                  $ref: "https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-EntityRefs"
+                  description: 'Identifies the named graph that governs the record. (lesson:inGraph, domain rdfs:Resource, range prov:Entity, no declared domain)'
+                evidence:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Identifies material supporting a submission or an account of conduct. (lesson:evidence, domain rdfs:Resource, range none, no declared domain)'
+                policy:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Identifies the policy or plan governing a submission or adoption. (lesson:policy, domain rdfs:Resource, range none, no declared domain)'
+                purpose:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
+                  description: 'Describes the intended use of guidance or the use for which an adopter accepts it. (lesson:purpose, domain rdfs:Resource, range xsd:string, no declared domain)'
+                reliedUpon:
+                  $ref: "https://iac.chthonios.org/json-schemas/lesson-chthonios-org-v1-LessonRevisionRefs"
+                  description: 'Identifies the revision on which an activity or individual finding depended. (lesson:reliedUpon, domain rdfs:Resource, range lesson:LessonRevision, no declared domain)'
+                refines:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Narrows the guidance of another Lesson or of another revision at the same level. (lesson:refines, domain rdfs:Resource, range none, no declared domain)'
+                generalises:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Extends another Lesson or revision at the same level to a broader set of circumstances. (lesson:generalises, domain rdfs:Resource, range none, no declared domain)'
+                complements:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Adds guidance that can be used alongside another Lesson or revision at the same level. (lesson:complements, domain rdfs:Resource, range none, no declared domain)'
+                contradicts:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Conflicts with another Lesson or revision at the same level where their scopes overlap. (lesson:contradicts, domain rdfs:Resource, range none, no declared domain)'
+                supersedes:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Replaces another Lesson or revision at the same level without transferring its adoption. (lesson:supersedes, domain rdfs:Resource, range none, no declared domain)'
             memory:
               type: object
               description: 'memory properties whose domain is oslc-config:ChangeSetSelections or one of its super-classes'
@@ -4680,7 +4820,7 @@ metadata:
     iac.chthonios.org/version: '1.0.0'
     oslc-config.chthonios.org/class: 'oslc-config:Component'
     oslc-config.chthonios.org/super-classes: 'rdfs:Resource'
-    oslc-config.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml'
+    oslc-config.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml, lesson/resources.yaml'
 spec:
   apiVersion: 'oslc-config.chthonios.org/v1'
   kind: Component
@@ -5155,6 +5295,41 @@ spec:
               description: 'kit properties whose domain is oslc-config:Component or one of its super-classes'
               additionalProperties: false
               properties: {}
+            lesson:
+              type: object
+              description: 'lesson properties whose domain is oslc-config:Component or one of its super-classes'
+              additionalProperties: false
+              properties:
+                inGraph:
+                  $ref: "https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-EntityRefs"
+                  description: 'Identifies the named graph that governs the record. (lesson:inGraph, domain rdfs:Resource, range prov:Entity, no declared domain)'
+                evidence:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Identifies material supporting a submission or an account of conduct. (lesson:evidence, domain rdfs:Resource, range none, no declared domain)'
+                policy:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Identifies the policy or plan governing a submission or adoption. (lesson:policy, domain rdfs:Resource, range none, no declared domain)'
+                purpose:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
+                  description: 'Describes the intended use of guidance or the use for which an adopter accepts it. (lesson:purpose, domain rdfs:Resource, range xsd:string, no declared domain)'
+                reliedUpon:
+                  $ref: "https://iac.chthonios.org/json-schemas/lesson-chthonios-org-v1-LessonRevisionRefs"
+                  description: 'Identifies the revision on which an activity or individual finding depended. (lesson:reliedUpon, domain rdfs:Resource, range lesson:LessonRevision, no declared domain)'
+                refines:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Narrows the guidance of another Lesson or of another revision at the same level. (lesson:refines, domain rdfs:Resource, range none, no declared domain)'
+                generalises:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Extends another Lesson or revision at the same level to a broader set of circumstances. (lesson:generalises, domain rdfs:Resource, range none, no declared domain)'
+                complements:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Adds guidance that can be used alongside another Lesson or revision at the same level. (lesson:complements, domain rdfs:Resource, range none, no declared domain)'
+                contradicts:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Conflicts with another Lesson or revision at the same level where their scopes overlap. (lesson:contradicts, domain rdfs:Resource, range none, no declared domain)'
+                supersedes:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Replaces another Lesson or revision at the same level without transferring its adoption. (lesson:supersedes, domain rdfs:Resource, range none, no declared domain)'
             memory:
               type: object
               description: 'memory properties whose domain is oslc-config:Component or one of its super-classes'
@@ -5840,7 +6015,7 @@ metadata:
     iac.chthonios.org/version: '1.0.0'
     oslc-config.chthonios.org/class: 'oslc-config:Configuration'
     oslc-config.chthonios.org/super-classes: 'rdfs:Resource'
-    oslc-config.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml'
+    oslc-config.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml, lesson/resources.yaml'
 spec:
   apiVersion: 'oslc-config.chthonios.org/v1'
   kind: Configuration
@@ -6315,6 +6490,41 @@ spec:
               description: 'kit properties whose domain is oslc-config:Configuration or one of its super-classes'
               additionalProperties: false
               properties: {}
+            lesson:
+              type: object
+              description: 'lesson properties whose domain is oslc-config:Configuration or one of its super-classes'
+              additionalProperties: false
+              properties:
+                inGraph:
+                  $ref: "https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-EntityRefs"
+                  description: 'Identifies the named graph that governs the record. (lesson:inGraph, domain rdfs:Resource, range prov:Entity, no declared domain)'
+                evidence:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Identifies material supporting a submission or an account of conduct. (lesson:evidence, domain rdfs:Resource, range none, no declared domain)'
+                policy:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Identifies the policy or plan governing a submission or adoption. (lesson:policy, domain rdfs:Resource, range none, no declared domain)'
+                purpose:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
+                  description: 'Describes the intended use of guidance or the use for which an adopter accepts it. (lesson:purpose, domain rdfs:Resource, range xsd:string, no declared domain)'
+                reliedUpon:
+                  $ref: "https://iac.chthonios.org/json-schemas/lesson-chthonios-org-v1-LessonRevisionRefs"
+                  description: 'Identifies the revision on which an activity or individual finding depended. (lesson:reliedUpon, domain rdfs:Resource, range lesson:LessonRevision, no declared domain)'
+                refines:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Narrows the guidance of another Lesson or of another revision at the same level. (lesson:refines, domain rdfs:Resource, range none, no declared domain)'
+                generalises:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Extends another Lesson or revision at the same level to a broader set of circumstances. (lesson:generalises, domain rdfs:Resource, range none, no declared domain)'
+                complements:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Adds guidance that can be used alongside another Lesson or revision at the same level. (lesson:complements, domain rdfs:Resource, range none, no declared domain)'
+                contradicts:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Conflicts with another Lesson or revision at the same level where their scopes overlap. (lesson:contradicts, domain rdfs:Resource, range none, no declared domain)'
+                supersedes:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Replaces another Lesson or revision at the same level without transferring its adoption. (lesson:supersedes, domain rdfs:Resource, range none, no declared domain)'
             memory:
               type: object
               description: 'memory properties whose domain is oslc-config:Configuration or one of its super-classes'
@@ -6991,7 +7201,7 @@ metadata:
     iac.chthonios.org/version: '1.0.0'
     oslc-config.chthonios.org/class: 'oslc-config:ConfigurationSettings'
     oslc-config.chthonios.org/super-classes: 'rdfs:Resource'
-    oslc-config.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml'
+    oslc-config.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml, lesson/resources.yaml'
 spec:
   apiVersion: 'oslc-config.chthonios.org/v1'
   kind: ConfigurationSettings
@@ -7466,6 +7676,41 @@ spec:
               description: 'kit properties whose domain is oslc-config:ConfigurationSettings or one of its super-classes'
               additionalProperties: false
               properties: {}
+            lesson:
+              type: object
+              description: 'lesson properties whose domain is oslc-config:ConfigurationSettings or one of its super-classes'
+              additionalProperties: false
+              properties:
+                inGraph:
+                  $ref: "https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-EntityRefs"
+                  description: 'Identifies the named graph that governs the record. (lesson:inGraph, domain rdfs:Resource, range prov:Entity, no declared domain)'
+                evidence:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Identifies material supporting a submission or an account of conduct. (lesson:evidence, domain rdfs:Resource, range none, no declared domain)'
+                policy:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Identifies the policy or plan governing a submission or adoption. (lesson:policy, domain rdfs:Resource, range none, no declared domain)'
+                purpose:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
+                  description: 'Describes the intended use of guidance or the use for which an adopter accepts it. (lesson:purpose, domain rdfs:Resource, range xsd:string, no declared domain)'
+                reliedUpon:
+                  $ref: "https://iac.chthonios.org/json-schemas/lesson-chthonios-org-v1-LessonRevisionRefs"
+                  description: 'Identifies the revision on which an activity or individual finding depended. (lesson:reliedUpon, domain rdfs:Resource, range lesson:LessonRevision, no declared domain)'
+                refines:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Narrows the guidance of another Lesson or of another revision at the same level. (lesson:refines, domain rdfs:Resource, range none, no declared domain)'
+                generalises:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Extends another Lesson or revision at the same level to a broader set of circumstances. (lesson:generalises, domain rdfs:Resource, range none, no declared domain)'
+                complements:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Adds guidance that can be used alongside another Lesson or revision at the same level. (lesson:complements, domain rdfs:Resource, range none, no declared domain)'
+                contradicts:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Conflicts with another Lesson or revision at the same level where their scopes overlap. (lesson:contradicts, domain rdfs:Resource, range none, no declared domain)'
+                supersedes:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Replaces another Lesson or revision at the same level without transferring its adoption. (lesson:supersedes, domain rdfs:Resource, range none, no declared domain)'
             memory:
               type: object
               description: 'memory properties whose domain is oslc-config:ConfigurationSettings or one of its super-classes'
@@ -8139,7 +8384,7 @@ metadata:
     iac.chthonios.org/version: '1.0.0'
     oslc-config.chthonios.org/class: 'oslc-config:Contribution'
     oslc-config.chthonios.org/super-classes: 'rdfs:Resource'
-    oslc-config.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml'
+    oslc-config.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml, lesson/resources.yaml'
 spec:
   apiVersion: 'oslc-config.chthonios.org/v1'
   kind: Contribution
@@ -8614,6 +8859,41 @@ spec:
               description: 'kit properties whose domain is oslc-config:Contribution or one of its super-classes'
               additionalProperties: false
               properties: {}
+            lesson:
+              type: object
+              description: 'lesson properties whose domain is oslc-config:Contribution or one of its super-classes'
+              additionalProperties: false
+              properties:
+                inGraph:
+                  $ref: "https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-EntityRefs"
+                  description: 'Identifies the named graph that governs the record. (lesson:inGraph, domain rdfs:Resource, range prov:Entity, no declared domain)'
+                evidence:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Identifies material supporting a submission or an account of conduct. (lesson:evidence, domain rdfs:Resource, range none, no declared domain)'
+                policy:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Identifies the policy or plan governing a submission or adoption. (lesson:policy, domain rdfs:Resource, range none, no declared domain)'
+                purpose:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
+                  description: 'Describes the intended use of guidance or the use for which an adopter accepts it. (lesson:purpose, domain rdfs:Resource, range xsd:string, no declared domain)'
+                reliedUpon:
+                  $ref: "https://iac.chthonios.org/json-schemas/lesson-chthonios-org-v1-LessonRevisionRefs"
+                  description: 'Identifies the revision on which an activity or individual finding depended. (lesson:reliedUpon, domain rdfs:Resource, range lesson:LessonRevision, no declared domain)'
+                refines:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Narrows the guidance of another Lesson or of another revision at the same level. (lesson:refines, domain rdfs:Resource, range none, no declared domain)'
+                generalises:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Extends another Lesson or revision at the same level to a broader set of circumstances. (lesson:generalises, domain rdfs:Resource, range none, no declared domain)'
+                complements:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Adds guidance that can be used alongside another Lesson or revision at the same level. (lesson:complements, domain rdfs:Resource, range none, no declared domain)'
+                contradicts:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Conflicts with another Lesson or revision at the same level where their scopes overlap. (lesson:contradicts, domain rdfs:Resource, range none, no declared domain)'
+                supersedes:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Replaces another Lesson or revision at the same level without transferring its adoption. (lesson:supersedes, domain rdfs:Resource, range none, no declared domain)'
             memory:
               type: object
               description: 'memory properties whose domain is oslc-config:Contribution or one of its super-classes'
@@ -9296,7 +9576,7 @@ metadata:
     iac.chthonios.org/version: '1.0.0'
     oslc-config.chthonios.org/class: 'oslc-config:PersonalConfiguration'
     oslc-config.chthonios.org/super-classes: 'oslc-config:Configuration, rdfs:Resource'
-    oslc-config.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml'
+    oslc-config.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml, lesson/resources.yaml'
 spec:
   apiVersion: 'oslc-config.chthonios.org/v1'
   kind: PersonalConfiguration
@@ -9771,6 +10051,41 @@ spec:
               description: 'kit properties whose domain is oslc-config:PersonalConfiguration or one of its super-classes'
               additionalProperties: false
               properties: {}
+            lesson:
+              type: object
+              description: 'lesson properties whose domain is oslc-config:PersonalConfiguration or one of its super-classes'
+              additionalProperties: false
+              properties:
+                inGraph:
+                  $ref: "https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-EntityRefs"
+                  description: 'Identifies the named graph that governs the record. (lesson:inGraph, domain rdfs:Resource, range prov:Entity, no declared domain)'
+                evidence:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Identifies material supporting a submission or an account of conduct. (lesson:evidence, domain rdfs:Resource, range none, no declared domain)'
+                policy:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Identifies the policy or plan governing a submission or adoption. (lesson:policy, domain rdfs:Resource, range none, no declared domain)'
+                purpose:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
+                  description: 'Describes the intended use of guidance or the use for which an adopter accepts it. (lesson:purpose, domain rdfs:Resource, range xsd:string, no declared domain)'
+                reliedUpon:
+                  $ref: "https://iac.chthonios.org/json-schemas/lesson-chthonios-org-v1-LessonRevisionRefs"
+                  description: 'Identifies the revision on which an activity or individual finding depended. (lesson:reliedUpon, domain rdfs:Resource, range lesson:LessonRevision, no declared domain)'
+                refines:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Narrows the guidance of another Lesson or of another revision at the same level. (lesson:refines, domain rdfs:Resource, range none, no declared domain)'
+                generalises:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Extends another Lesson or revision at the same level to a broader set of circumstances. (lesson:generalises, domain rdfs:Resource, range none, no declared domain)'
+                complements:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Adds guidance that can be used alongside another Lesson or revision at the same level. (lesson:complements, domain rdfs:Resource, range none, no declared domain)'
+                contradicts:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Conflicts with another Lesson or revision at the same level where their scopes overlap. (lesson:contradicts, domain rdfs:Resource, range none, no declared domain)'
+                supersedes:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Replaces another Lesson or revision at the same level without transferring its adoption. (lesson:supersedes, domain rdfs:Resource, range none, no declared domain)'
             memory:
               type: object
               description: 'memory properties whose domain is oslc-config:PersonalConfiguration or one of its super-classes'
@@ -10447,7 +10762,7 @@ metadata:
     iac.chthonios.org/version: '1.0.0'
     oslc-config.chthonios.org/class: 'oslc-config:Removals'
     oslc-config.chthonios.org/super-classes: 'rdfs:Resource'
-    oslc-config.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml'
+    oslc-config.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml, lesson/resources.yaml'
 spec:
   apiVersion: 'oslc-config.chthonios.org/v1'
   kind: Removals
@@ -10922,6 +11237,41 @@ spec:
               description: 'kit properties whose domain is oslc-config:Removals or one of its super-classes'
               additionalProperties: false
               properties: {}
+            lesson:
+              type: object
+              description: 'lesson properties whose domain is oslc-config:Removals or one of its super-classes'
+              additionalProperties: false
+              properties:
+                inGraph:
+                  $ref: "https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-EntityRefs"
+                  description: 'Identifies the named graph that governs the record. (lesson:inGraph, domain rdfs:Resource, range prov:Entity, no declared domain)'
+                evidence:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Identifies material supporting a submission or an account of conduct. (lesson:evidence, domain rdfs:Resource, range none, no declared domain)'
+                policy:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Identifies the policy or plan governing a submission or adoption. (lesson:policy, domain rdfs:Resource, range none, no declared domain)'
+                purpose:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
+                  description: 'Describes the intended use of guidance or the use for which an adopter accepts it. (lesson:purpose, domain rdfs:Resource, range xsd:string, no declared domain)'
+                reliedUpon:
+                  $ref: "https://iac.chthonios.org/json-schemas/lesson-chthonios-org-v1-LessonRevisionRefs"
+                  description: 'Identifies the revision on which an activity or individual finding depended. (lesson:reliedUpon, domain rdfs:Resource, range lesson:LessonRevision, no declared domain)'
+                refines:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Narrows the guidance of another Lesson or of another revision at the same level. (lesson:refines, domain rdfs:Resource, range none, no declared domain)'
+                generalises:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Extends another Lesson or revision at the same level to a broader set of circumstances. (lesson:generalises, domain rdfs:Resource, range none, no declared domain)'
+                complements:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Adds guidance that can be used alongside another Lesson or revision at the same level. (lesson:complements, domain rdfs:Resource, range none, no declared domain)'
+                contradicts:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Conflicts with another Lesson or revision at the same level where their scopes overlap. (lesson:contradicts, domain rdfs:Resource, range none, no declared domain)'
+                supersedes:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Replaces another Lesson or revision at the same level without transferring its adoption. (lesson:supersedes, domain rdfs:Resource, range none, no declared domain)'
             memory:
               type: object
               description: 'memory properties whose domain is oslc-config:Removals or one of its super-classes'
@@ -11595,7 +11945,7 @@ metadata:
     iac.chthonios.org/version: '1.0.0'
     oslc-config.chthonios.org/class: 'oslc-config:RemoveAll'
     oslc-config.chthonios.org/super-classes: 'rdfs:Resource'
-    oslc-config.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml'
+    oslc-config.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml, lesson/resources.yaml'
 spec:
   apiVersion: 'oslc-config.chthonios.org/v1'
   kind: RemoveAll
@@ -12070,6 +12420,41 @@ spec:
               description: 'kit properties whose domain is oslc-config:RemoveAll or one of its super-classes'
               additionalProperties: false
               properties: {}
+            lesson:
+              type: object
+              description: 'lesson properties whose domain is oslc-config:RemoveAll or one of its super-classes'
+              additionalProperties: false
+              properties:
+                inGraph:
+                  $ref: "https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-EntityRefs"
+                  description: 'Identifies the named graph that governs the record. (lesson:inGraph, domain rdfs:Resource, range prov:Entity, no declared domain)'
+                evidence:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Identifies material supporting a submission or an account of conduct. (lesson:evidence, domain rdfs:Resource, range none, no declared domain)'
+                policy:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Identifies the policy or plan governing a submission or adoption. (lesson:policy, domain rdfs:Resource, range none, no declared domain)'
+                purpose:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
+                  description: 'Describes the intended use of guidance or the use for which an adopter accepts it. (lesson:purpose, domain rdfs:Resource, range xsd:string, no declared domain)'
+                reliedUpon:
+                  $ref: "https://iac.chthonios.org/json-schemas/lesson-chthonios-org-v1-LessonRevisionRefs"
+                  description: 'Identifies the revision on which an activity or individual finding depended. (lesson:reliedUpon, domain rdfs:Resource, range lesson:LessonRevision, no declared domain)'
+                refines:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Narrows the guidance of another Lesson or of another revision at the same level. (lesson:refines, domain rdfs:Resource, range none, no declared domain)'
+                generalises:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Extends another Lesson or revision at the same level to a broader set of circumstances. (lesson:generalises, domain rdfs:Resource, range none, no declared domain)'
+                complements:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Adds guidance that can be used alongside another Lesson or revision at the same level. (lesson:complements, domain rdfs:Resource, range none, no declared domain)'
+                contradicts:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Conflicts with another Lesson or revision at the same level where their scopes overlap. (lesson:contradicts, domain rdfs:Resource, range none, no declared domain)'
+                supersedes:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Replaces another Lesson or revision at the same level without transferring its adoption. (lesson:supersedes, domain rdfs:Resource, range none, no declared domain)'
             memory:
               type: object
               description: 'memory properties whose domain is oslc-config:RemoveAll or one of its super-classes'
@@ -12743,7 +13128,7 @@ metadata:
     iac.chthonios.org/version: '1.0.0'
     oslc-config.chthonios.org/class: 'oslc-config:Selections'
     oslc-config.chthonios.org/super-classes: 'rdfs:Resource'
-    oslc-config.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml'
+    oslc-config.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml, lesson/resources.yaml'
 spec:
   apiVersion: 'oslc-config.chthonios.org/v1'
   kind: Selections
@@ -13218,6 +13603,41 @@ spec:
               description: 'kit properties whose domain is oslc-config:Selections or one of its super-classes'
               additionalProperties: false
               properties: {}
+            lesson:
+              type: object
+              description: 'lesson properties whose domain is oslc-config:Selections or one of its super-classes'
+              additionalProperties: false
+              properties:
+                inGraph:
+                  $ref: "https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-EntityRefs"
+                  description: 'Identifies the named graph that governs the record. (lesson:inGraph, domain rdfs:Resource, range prov:Entity, no declared domain)'
+                evidence:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Identifies material supporting a submission or an account of conduct. (lesson:evidence, domain rdfs:Resource, range none, no declared domain)'
+                policy:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Identifies the policy or plan governing a submission or adoption. (lesson:policy, domain rdfs:Resource, range none, no declared domain)'
+                purpose:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
+                  description: 'Describes the intended use of guidance or the use for which an adopter accepts it. (lesson:purpose, domain rdfs:Resource, range xsd:string, no declared domain)'
+                reliedUpon:
+                  $ref: "https://iac.chthonios.org/json-schemas/lesson-chthonios-org-v1-LessonRevisionRefs"
+                  description: 'Identifies the revision on which an activity or individual finding depended. (lesson:reliedUpon, domain rdfs:Resource, range lesson:LessonRevision, no declared domain)'
+                refines:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Narrows the guidance of another Lesson or of another revision at the same level. (lesson:refines, domain rdfs:Resource, range none, no declared domain)'
+                generalises:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Extends another Lesson or revision at the same level to a broader set of circumstances. (lesson:generalises, domain rdfs:Resource, range none, no declared domain)'
+                complements:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Adds guidance that can be used alongside another Lesson or revision at the same level. (lesson:complements, domain rdfs:Resource, range none, no declared domain)'
+                contradicts:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Conflicts with another Lesson or revision at the same level where their scopes overlap. (lesson:contradicts, domain rdfs:Resource, range none, no declared domain)'
+                supersedes:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Replaces another Lesson or revision at the same level without transferring its adoption. (lesson:supersedes, domain rdfs:Resource, range none, no declared domain)'
             memory:
               type: object
               description: 'memory properties whose domain is oslc-config:Selections or one of its super-classes'
@@ -13894,7 +14314,7 @@ metadata:
     iac.chthonios.org/version: '1.0.0'
     oslc-config.chthonios.org/class: 'oslc-config:Stream'
     oslc-config.chthonios.org/super-classes: 'oslc-config:Configuration, rdfs:Resource'
-    oslc-config.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml'
+    oslc-config.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml, lesson/resources.yaml'
 spec:
   apiVersion: 'oslc-config.chthonios.org/v1'
   kind: Stream
@@ -14369,6 +14789,41 @@ spec:
               description: 'kit properties whose domain is oslc-config:Stream or one of its super-classes'
               additionalProperties: false
               properties: {}
+            lesson:
+              type: object
+              description: 'lesson properties whose domain is oslc-config:Stream or one of its super-classes'
+              additionalProperties: false
+              properties:
+                inGraph:
+                  $ref: "https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-EntityRefs"
+                  description: 'Identifies the named graph that governs the record. (lesson:inGraph, domain rdfs:Resource, range prov:Entity, no declared domain)'
+                evidence:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Identifies material supporting a submission or an account of conduct. (lesson:evidence, domain rdfs:Resource, range none, no declared domain)'
+                policy:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Identifies the policy or plan governing a submission or adoption. (lesson:policy, domain rdfs:Resource, range none, no declared domain)'
+                purpose:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
+                  description: 'Describes the intended use of guidance or the use for which an adopter accepts it. (lesson:purpose, domain rdfs:Resource, range xsd:string, no declared domain)'
+                reliedUpon:
+                  $ref: "https://iac.chthonios.org/json-schemas/lesson-chthonios-org-v1-LessonRevisionRefs"
+                  description: 'Identifies the revision on which an activity or individual finding depended. (lesson:reliedUpon, domain rdfs:Resource, range lesson:LessonRevision, no declared domain)'
+                refines:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Narrows the guidance of another Lesson or of another revision at the same level. (lesson:refines, domain rdfs:Resource, range none, no declared domain)'
+                generalises:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Extends another Lesson or revision at the same level to a broader set of circumstances. (lesson:generalises, domain rdfs:Resource, range none, no declared domain)'
+                complements:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Adds guidance that can be used alongside another Lesson or revision at the same level. (lesson:complements, domain rdfs:Resource, range none, no declared domain)'
+                contradicts:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Conflicts with another Lesson or revision at the same level where their scopes overlap. (lesson:contradicts, domain rdfs:Resource, range none, no declared domain)'
+                supersedes:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Replaces another Lesson or revision at the same level without transferring its adoption. (lesson:supersedes, domain rdfs:Resource, range none, no declared domain)'
             memory:
               type: object
               description: 'memory properties whose domain is oslc-config:Stream or one of its super-classes'
@@ -15078,7 +15533,7 @@ metadata:
     iac.chthonios.org/version: '1.0.0'
     oslc-config.chthonios.org/class: 'oslc-config:UnboundSelections'
     oslc-config.chthonios.org/super-classes: 'rdfs:Resource'
-    oslc-config.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml'
+    oslc-config.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml, lesson/resources.yaml'
 spec:
   apiVersion: 'oslc-config.chthonios.org/v1'
   kind: UnboundSelections
@@ -15553,6 +16008,41 @@ spec:
               description: 'kit properties whose domain is oslc-config:UnboundSelections or one of its super-classes'
               additionalProperties: false
               properties: {}
+            lesson:
+              type: object
+              description: 'lesson properties whose domain is oslc-config:UnboundSelections or one of its super-classes'
+              additionalProperties: false
+              properties:
+                inGraph:
+                  $ref: "https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-EntityRefs"
+                  description: 'Identifies the named graph that governs the record. (lesson:inGraph, domain rdfs:Resource, range prov:Entity, no declared domain)'
+                evidence:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Identifies material supporting a submission or an account of conduct. (lesson:evidence, domain rdfs:Resource, range none, no declared domain)'
+                policy:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Identifies the policy or plan governing a submission or adoption. (lesson:policy, domain rdfs:Resource, range none, no declared domain)'
+                purpose:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
+                  description: 'Describes the intended use of guidance or the use for which an adopter accepts it. (lesson:purpose, domain rdfs:Resource, range xsd:string, no declared domain)'
+                reliedUpon:
+                  $ref: "https://iac.chthonios.org/json-schemas/lesson-chthonios-org-v1-LessonRevisionRefs"
+                  description: 'Identifies the revision on which an activity or individual finding depended. (lesson:reliedUpon, domain rdfs:Resource, range lesson:LessonRevision, no declared domain)'
+                refines:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Narrows the guidance of another Lesson or of another revision at the same level. (lesson:refines, domain rdfs:Resource, range none, no declared domain)'
+                generalises:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Extends another Lesson or revision at the same level to a broader set of circumstances. (lesson:generalises, domain rdfs:Resource, range none, no declared domain)'
+                complements:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Adds guidance that can be used alongside another Lesson or revision at the same level. (lesson:complements, domain rdfs:Resource, range none, no declared domain)'
+                contradicts:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Conflicts with another Lesson or revision at the same level where their scopes overlap. (lesson:contradicts, domain rdfs:Resource, range none, no declared domain)'
+                supersedes:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Replaces another Lesson or revision at the same level without transferring its adoption. (lesson:supersedes, domain rdfs:Resource, range none, no declared domain)'
             memory:
               type: object
               description: 'memory properties whose domain is oslc-config:UnboundSelections or one of its super-classes'
@@ -16226,7 +16716,7 @@ metadata:
     iac.chthonios.org/version: '1.0.0'
     oslc-config.chthonios.org/class: 'oslc-config:VersionResource'
     oslc-config.chthonios.org/super-classes: 'rdfs:Resource'
-    oslc-config.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml'
+    oslc-config.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml, lesson/resources.yaml'
 spec:
   apiVersion: 'oslc-config.chthonios.org/v1'
   kind: VersionResource
@@ -16701,6 +17191,41 @@ spec:
               description: 'kit properties whose domain is oslc-config:VersionResource or one of its super-classes'
               additionalProperties: false
               properties: {}
+            lesson:
+              type: object
+              description: 'lesson properties whose domain is oslc-config:VersionResource or one of its super-classes'
+              additionalProperties: false
+              properties:
+                inGraph:
+                  $ref: "https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-EntityRefs"
+                  description: 'Identifies the named graph that governs the record. (lesson:inGraph, domain rdfs:Resource, range prov:Entity, no declared domain)'
+                evidence:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Identifies material supporting a submission or an account of conduct. (lesson:evidence, domain rdfs:Resource, range none, no declared domain)'
+                policy:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Identifies the policy or plan governing a submission or adoption. (lesson:policy, domain rdfs:Resource, range none, no declared domain)'
+                purpose:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
+                  description: 'Describes the intended use of guidance or the use for which an adopter accepts it. (lesson:purpose, domain rdfs:Resource, range xsd:string, no declared domain)'
+                reliedUpon:
+                  $ref: "https://iac.chthonios.org/json-schemas/lesson-chthonios-org-v1-LessonRevisionRefs"
+                  description: 'Identifies the revision on which an activity or individual finding depended. (lesson:reliedUpon, domain rdfs:Resource, range lesson:LessonRevision, no declared domain)'
+                refines:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Narrows the guidance of another Lesson or of another revision at the same level. (lesson:refines, domain rdfs:Resource, range none, no declared domain)'
+                generalises:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Extends another Lesson or revision at the same level to a broader set of circumstances. (lesson:generalises, domain rdfs:Resource, range none, no declared domain)'
+                complements:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Adds guidance that can be used alongside another Lesson or revision at the same level. (lesson:complements, domain rdfs:Resource, range none, no declared domain)'
+                contradicts:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Conflicts with another Lesson or revision at the same level where their scopes overlap. (lesson:contradicts, domain rdfs:Resource, range none, no declared domain)'
+                supersedes:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Replaces another Lesson or revision at the same level without transferring its adoption. (lesson:supersedes, domain rdfs:Resource, range none, no declared domain)'
             memory:
               type: object
               description: 'memory properties whose domain is oslc-config:VersionResource or one of its super-classes'

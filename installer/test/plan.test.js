@@ -10,11 +10,11 @@ import { buildPlan } from '../src/build/plan.js';
 
 const root = fileURLToPath(new URL('../..', import.meta.url));
 
-test('readVocabularies returns the 35 vocabularies in order', () => {
+test('lesson follows claim in vocabulary load order', () => {
   const v = readVocabularies(root);
-  assert.equal(v.length, 35);
+  assert.equal(v.length, 36);
   assert.equal(v[0], 'rdfs');
-  assert.deepEqual(v.slice(-4), ['kit', 'memory', 'commitment', 'claim']);
+  assert.deepEqual(v.slice(-5), ['kit', 'memory', 'commitment', 'claim', 'lesson']);
 });
 
 test('readVocabularies rejects an unlisted vocabulary', () => {
@@ -103,6 +103,7 @@ test('memory ships definitions only', () => {
 for (const [namespace, kinds] of [
   ['commitment', ['Commitment', 'Coverage', 'Decision', 'Determination', 'Effect', 'Obligation', 'Requirement']],
   ['claim', ['Claim', 'Promotion']],
+  ['lesson', ['AccountOfUse', 'Adoption', 'Contribution', 'Lesson', 'LessonRevision']],
 ]) {
   test(`${namespace} ships its kinds and their reference schemas`, () => {
     const apiVersion = `${namespace}.chthonios.org/v1`;

@@ -1,0 +1,443 @@
+PREFIX commitment: <https://chthonios.org/ns/commitment#>
+PREFIX lesson:     <https://chthonios.org/ns/lesson#>
+PREFIX dcterms:    <http://purl.org/dc/terms/>
+PREFIX owl:        <http://www.w3.org/2002/07/owl#>
+PREFIX prov:       <http://www.w3.org/ns/prov#>
+PREFIX rdfs:       <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos:       <http://www.w3.org/2004/02/skos/core#>
+PREFIX vann:       <http://purl.org/vocab/vann/>
+PREFIX xsd:        <http://www.w3.org/2001/XMLSchema#>
+
+<https://chthonios.org/ns/lesson>
+    a owl:Ontology ;
+    dcterms:title "Lesson vocabulary" ;
+    dcterms:description "Practical guidance, the observations behind it and the decisions and activities that put it to use." ;
+    vann:preferredNamespacePrefix "lesson" ;
+    vann:preferredNamespaceUri "https://chthonios.org/ns/lesson#" ;
+    owl:versionInfo "1.0.0" .
+
+lesson:Contribution a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:label "contribution" ;
+    rdfs:comment "A submission of observations or evidence for consideration in forming or reviewing guidance." .
+
+lesson:Lesson a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:label "lesson" ;
+    rdfs:comment "The continuing identity of practical guidance across revisions and changes of stewardship." .
+
+lesson:LessonRevision a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:label "lesson revision" ;
+    rdfs:comment "A particular formulation of a Lesson with its own rationale, scope and formation basis." .
+
+lesson:Adoption a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:label "adoption" ;
+    rdfs:comment "An adopter’s terms for using a particular LessonRevision in its own practice." .
+
+lesson:AccountOfUse a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:label "account of use" ;
+    rdfs:comment "An attributed account of how one activity involved a particular revision, from one perspective." .
+
+lesson:inGraph a owl:ObjectProperty ;
+    rdfs:range prov:Entity ;
+    rdfs:label "in graph" ;
+    rdfs:comment "Identifies the named graph that governs the record." .
+
+lesson:evidence a owl:ObjectProperty ;
+    rdfs:label "evidence" ;
+    rdfs:comment "Identifies material supporting a submission or an account of conduct." .
+
+lesson:policy a owl:ObjectProperty ;
+    rdfs:label "policy" ;
+    rdfs:comment "Identifies the policy or plan governing a submission or adoption." .
+
+lesson:purpose a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "purpose" ;
+    rdfs:comment "Describes the intended use of guidance or the use for which an adopter accepts it." .
+
+lesson:circumstances a owl:DatatypeProperty ;
+    rdfs:domain lesson:Contribution ;
+    rdfs:range xsd:string ;
+    rdfs:label "circumstances" ;
+    rdfs:comment "Describes the situation in which the contributor or source made the observation." .
+
+lesson:outcome a owl:DatatypeProperty ;
+    rdfs:domain lesson:Contribution ;
+    rdfs:range xsd:string ;
+    rdfs:label "outcome" ;
+    rdfs:comment "Describes what happened in the reported circumstances." .
+
+lesson:submissionMode a owl:DatatypeProperty ;
+    rdfs:domain lesson:Contribution ;
+    rdfs:range xsd:string ;
+    rdfs:label "submission mode" ;
+    rdfs:comment "States whether the submission was deliberate or captured under a policy." .
+
+lesson:submittedAt a owl:DatatypeProperty ;
+    rdfs:domain lesson:Contribution ;
+    rdfs:range xsd:dateTime ;
+    rdfs:label "submitted at" ;
+    rdfs:comment "Records when the contributor submitted the material." .
+
+lesson:contributor a owl:ObjectProperty ;
+    rdfs:domain lesson:Contribution ;
+    rdfs:range prov:Agent ;
+    rdfs:label "contributor" ;
+    rdfs:comment "Identifies the agent accountable for submitting the material, who may differ from its author." .
+
+lesson:sourceOccurrence a owl:ObjectProperty ;
+    rdfs:domain lesson:Contribution ;
+    rdfs:label "source occurrence" ;
+    rdfs:comment "Identifies the originating occurrence shared by reports of the same observation." .
+
+lesson:source a owl:ObjectProperty ;
+    rdfs:domain lesson:Contribution ;
+    rdfs:label "source" ;
+    rdfs:comment "Identifies the exact source examined for the submission." .
+
+lesson:observation a owl:ObjectProperty ;
+    rdfs:domain lesson:Contribution ;
+    rdfs:label "observation" ;
+    rdfs:comment "Identifies a context Statement reporting an observation or interpretation." .
+
+lesson:authorityBasis a owl:ObjectProperty ;
+    rdfs:domain lesson:Contribution ;
+    rdfs:label "authority basis" ;
+    rdfs:comment "Identifies the basis on which the contributor may submit the material." .
+
+lesson:originatingClassRevision a owl:ObjectProperty ;
+    rdfs:domain lesson:Contribution ;
+    rdfs:range prov:Entity ;
+    rdfs:label "originating class revision" ;
+    rdfs:comment "Identifies the revision of the contributing class in force at submission." .
+
+lesson:personaRevision a owl:ObjectProperty ;
+    rdfs:domain lesson:Contribution ;
+    rdfs:range prov:Entity ;
+    rdfs:label "persona revision" ;
+    rdfs:comment "Identifies the revision of the persona under which the contributor acted." .
+
+lesson:steward a owl:ObjectProperty ;
+    rdfs:domain lesson:Lesson ;
+    rdfs:range prov:Agent ;
+    rdfs:label "steward" ;
+    rdfs:comment "Identifies the agent responsible for maintaining the Lesson." .
+
+lesson:revision a owl:DatatypeProperty ;
+    rdfs:domain lesson:LessonRevision ;
+    rdfs:range xsd:string ;
+    rdfs:label "revision" ;
+    rdfs:comment "Identifies this formulation uniquely within its Lesson." .
+
+lesson:guidance a owl:DatatypeProperty ;
+    rdfs:domain lesson:LessonRevision ;
+    rdfs:range xsd:string ;
+    rdfs:label "guidance" ;
+    rdfs:comment "States the practical advice for a reader of this revision." .
+
+lesson:rationale a owl:DatatypeProperty ;
+    rdfs:domain lesson:LessonRevision ;
+    rdfs:range xsd:string ;
+    rdfs:label "rationale" ;
+    rdfs:comment "Explains why the author recommends the guidance." .
+
+lesson:applicability a owl:DatatypeProperty ;
+    rdfs:domain lesson:LessonRevision ;
+    rdfs:range xsd:string ;
+    rdfs:label "applicability" ;
+    rdfs:comment "Describes when and where the guidance applies." .
+
+lesson:limitations a owl:DatatypeProperty ;
+    rdfs:domain lesson:LessonRevision ;
+    rdfs:range xsd:string ;
+    rdfs:label "limitations" ;
+    rdfs:comment "States the assumptions and limits on conclusions drawn from the guidance." .
+
+lesson:revisionOf a owl:ObjectProperty ;
+    rdfs:domain lesson:LessonRevision ;
+    rdfs:range lesson:Lesson ;
+    rdfs:label "revision of" ;
+    rdfs:comment "Identifies the Lesson to which this formulation belongs." .
+
+lesson:lessonType a owl:ObjectProperty ;
+    rdfs:domain lesson:LessonRevision ;
+    rdfs:range skos:Concept ;
+    rdfs:label "lesson type" ;
+    rdfs:comment "Classifies the guidance by one of its practical roles." .
+
+lesson:synthesisedFrom a owl:ObjectProperty ;
+    rdfs:domain lesson:LessonRevision ;
+    rdfs:label "synthesised from" ;
+    rdfs:comment "Identifies an exact input that the author used to form this revision." .
+
+lesson:structuredGuidance a owl:ObjectProperty ;
+    rdfs:domain lesson:LessonRevision ;
+    rdfs:label "structured guidance" ;
+    rdfs:comment "Identifies a procedure, rule or other structured expression of this revision." .
+
+lesson:endorsedBy a owl:ObjectProperty ;
+    rdfs:domain lesson:LessonRevision ;
+    rdfs:range commitment:Decision ;
+    rdfs:label "endorsed by" ;
+    rdfs:comment "Identifies the Decision endorsing this revision on its recorded formation basis." .
+
+lesson:releasedBy a owl:ObjectProperty ;
+    rdfs:domain prov:Entity ;
+    rdfs:range commitment:Decision ;
+    rdfs:label "released by" ;
+    rdfs:comment "Identifies the Decision permitting disclosure of this release to its specified audience." .
+
+lesson:conditions a owl:DatatypeProperty ;
+    rdfs:domain lesson:Adoption ;
+    rdfs:range xsd:string ;
+    rdfs:label "conditions" ;
+    rdfs:comment "States the conditions governing the adopter’s use of the guidance." .
+
+lesson:effectiveFrom a owl:DatatypeProperty ;
+    rdfs:domain lesson:Adoption ;
+    rdfs:range xsd:dateTime ;
+    rdfs:label "effective from" ;
+    rdfs:comment "Marks the first instant at which the adoption applies." .
+
+lesson:effectiveUntil a owl:DatatypeProperty ;
+    rdfs:domain lesson:Adoption ;
+    rdfs:range xsd:dateTime ;
+    rdfs:label "effective until" ;
+    rdfs:comment "Marks the first instant at which the adoption no longer applies." .
+
+lesson:successionTerms a owl:DatatypeProperty ;
+    rdfs:domain lesson:Adoption ;
+    rdfs:range xsd:string ;
+    rdfs:label "succession terms" ;
+    rdfs:comment "States how the adopter treats a successor revision or a change in responsibility." .
+
+lesson:adopter a owl:ObjectProperty ;
+    rdfs:domain lesson:Adoption ;
+    rdfs:range prov:Agent ;
+    rdfs:label "adopter" ;
+    rdfs:comment "Identifies the agent whose practice the adoption governs." .
+
+lesson:adoptsRevision a owl:ObjectProperty ;
+    rdfs:domain lesson:Adoption ;
+    rdfs:range lesson:LessonRevision ;
+    rdfs:label "adopts revision" ;
+    rdfs:comment "Identifies the exact revision accepted by the adopter." .
+
+lesson:adoptionLevel a owl:ObjectProperty ;
+    rdfs:domain lesson:Adoption ;
+    rdfs:range skos:Concept ;
+    rdfs:label "adoption level" ;
+    rdfs:comment "Identifies the expectation the adopter sets for this use." .
+
+lesson:authorisedBy a owl:ObjectProperty ;
+    rdfs:domain lesson:Adoption ;
+    rdfs:range commitment:Decision ;
+    rdfs:label "authorised by" ;
+    rdfs:comment "Identifies the Decision authorising this adoption on the recorded terms." .
+
+lesson:observedAt a owl:DatatypeProperty ;
+    rdfs:domain lesson:AccountOfUse ;
+    rdfs:range xsd:dateTime ;
+    rdfs:label "observed at" ;
+    rdfs:comment "Records when the conduct described in the account was observed." .
+
+lesson:recordedAt a owl:DatatypeProperty ;
+    rdfs:domain lesson:AccountOfUse ;
+    rdfs:range xsd:dateTime ;
+    rdfs:label "recorded at" ;
+    rdfs:comment "Records when the observer or reporting agent made the record." .
+
+lesson:reasons a owl:DatatypeProperty ;
+    rdfs:domain lesson:AccountOfUse ;
+    rdfs:range xsd:string ;
+    rdfs:label "reasons" ;
+    rdfs:comment "Explains the reported treatment of the guidance." .
+
+lesson:perspective a owl:DatatypeProperty ;
+    rdfs:domain lesson:AccountOfUse ;
+    rdfs:range xsd:string ;
+    rdfs:label "perspective" ;
+    rdfs:comment "Describes the standpoint from which the author reports the conduct." .
+
+lesson:performer a owl:ObjectProperty ;
+    rdfs:domain lesson:AccountOfUse ;
+    rdfs:range prov:Agent ;
+    rdfs:label "performer" ;
+    rdfs:comment "Identifies the agent who performed the reported activity." .
+
+lesson:concernsActivity a owl:ObjectProperty ;
+    rdfs:domain lesson:AccountOfUse ;
+    rdfs:range prov:Activity ;
+    rdfs:label "concerns activity" ;
+    rdfs:comment "Identifies the activity whose conduct the account describes." .
+
+lesson:work a owl:ObjectProperty ;
+    rdfs:domain lesson:AccountOfUse ;
+    rdfs:label "work" ;
+    rdfs:comment "Identifies the work to which the reported activity belongs." .
+
+lesson:concernsRevision a owl:ObjectProperty ;
+    rdfs:domain lesson:AccountOfUse ;
+    rdfs:range lesson:LessonRevision ;
+    rdfs:label "concerns revision" ;
+    rdfs:comment "Identifies the particular revision whose use the account describes." .
+
+lesson:underAdoption a owl:ObjectProperty ;
+    rdfs:domain lesson:AccountOfUse ;
+    rdfs:range lesson:Adoption ;
+    rdfs:label "under adoption" ;
+    rdfs:comment "Identifies the adoption cited for the activity, whether or not it was in force." .
+
+lesson:accountsFor a owl:ObjectProperty ;
+    rdfs:domain lesson:AccountOfUse ;
+    rdfs:label "accounts for" ;
+    rdfs:comment "Identifies a context Statement reporting the activity’s or finding’s relationship to the revision." .
+
+lesson:informed a owl:ObjectProperty ;
+    rdfs:domain lesson:AccountOfUse ;
+    rdfs:label "informed" ;
+    rdfs:comment "Identifies a consequential finding or decision that the reported use informed." .
+
+lesson:disputesAccount a owl:ObjectProperty ;
+    rdfs:domain lesson:AccountOfUse ;
+    rdfs:range lesson:AccountOfUse ;
+    rdfs:label "disputes account" ;
+    rdfs:comment "Identifies an account of the same activity whose description of conduct this account contests." .
+
+lesson:resultedInContribution a owl:ObjectProperty ;
+    rdfs:domain lesson:AccountOfUse ;
+    rdfs:range lesson:Contribution ;
+    rdfs:label "resulted in contribution" ;
+    rdfs:comment "Identifies a submission of observations arising from the reported use of guidance." .
+
+lesson:encountered a owl:ObjectProperty ;
+    rdfs:domain prov:Activity ;
+    rdfs:range lesson:LessonRevision ;
+    rdfs:label "encountered" ;
+    rdfs:comment "Records that the performer encountered the revision during the activity." .
+
+lesson:investigated a owl:ObjectProperty ;
+    rdfs:domain prov:Activity ;
+    rdfs:range lesson:LessonRevision ;
+    rdfs:label "investigated" ;
+    rdfs:comment "Records that the performer examined the revision as a possible lead." .
+
+lesson:applied a owl:ObjectProperty ;
+    rdfs:domain prov:Activity ;
+    rdfs:range lesson:LessonRevision ;
+    rdfs:label "applied" ;
+    rdfs:comment "Records that the performer put the guidance into practice." .
+
+lesson:reliedUpon a owl:ObjectProperty ;
+    rdfs:range lesson:LessonRevision ;
+    rdfs:label "relied upon" ;
+    rdfs:comment "Identifies the revision on which an activity or individual finding depended." .
+
+lesson:rejected a owl:ObjectProperty ;
+    rdfs:domain prov:Activity ;
+    rdfs:range lesson:LessonRevision ;
+    rdfs:label "rejected" ;
+    rdfs:comment "Records that the performer considered the revision and declined to apply it." .
+
+lesson:challenged a owl:ObjectProperty ;
+    rdfs:domain prov:Activity ;
+    rdfs:range lesson:LessonRevision ;
+    rdfs:label "challenged" ;
+    rdfs:comment "Records the act of contesting the revision during the activity." .
+
+lesson:corroborates a owl:ObjectProperty ;
+    rdfs:domain lesson:Contribution ;
+    rdfs:range lesson:LessonRevision ;
+    rdfs:label "corroborates" ;
+    rdfs:comment "Identifies a revision supported by a further observation outside its formation basis." .
+
+lesson:identifiesLimitation a owl:ObjectProperty ;
+    rdfs:domain lesson:Contribution ;
+    rdfs:range lesson:LessonRevision ;
+    rdfs:label "identifies limitation" ;
+    rdfs:comment "Identifies a revision for which the contribution reports a limit on applicability." .
+
+lesson:challenges a owl:ObjectProperty ;
+    rdfs:domain lesson:Contribution ;
+    rdfs:label "challenges" ;
+    rdfs:comment "Identifies the assertion, Claim, revision or reliance Statement contested by the contribution." .
+
+lesson:refines a owl:ObjectProperty ;
+    rdfs:label "refines" ;
+    rdfs:comment "Narrows the guidance of another Lesson or of another revision at the same level." .
+
+lesson:generalises a owl:ObjectProperty ;
+    rdfs:label "generalises" ;
+    rdfs:comment "Extends another Lesson or revision at the same level to a broader set of circumstances." .
+
+lesson:complements a owl:ObjectProperty ;
+    rdfs:label "complements" ;
+    rdfs:comment "Adds guidance that can be used alongside another Lesson or revision at the same level." .
+
+lesson:contradicts a owl:ObjectProperty ;
+    rdfs:label "contradicts" ;
+    rdfs:comment "Conflicts with another Lesson or revision at the same level where their scopes overlap." .
+
+lesson:supersedes a owl:ObjectProperty ;
+    rdfs:label "supersedes" ;
+    rdfs:comment "Replaces another Lesson or revision at the same level without transferring its adoption." .
+
+lesson:LessonTypeScheme a skos:ConceptScheme ;
+    skos:prefLabel "lesson types"@en ;
+    skos:definition "Roles that guidance may serve, alone or in combination."@en .
+
+lesson:technique a skos:Concept ; skos:inScheme lesson:LessonTypeScheme ;
+    skos:prefLabel "technique"@en ;
+    skos:definition "A way to carry out a task."@en .
+
+lesson:precaution a skos:Concept ; skos:inScheme lesson:LessonTypeScheme ;
+    skos:prefLabel "precaution"@en ;
+    skos:definition "An action to reduce a specific risk."@en .
+
+lesson:failure-pattern a skos:Concept ; skos:inScheme lesson:LessonTypeScheme ;
+    skos:prefLabel "failure pattern"@en ;
+    skos:definition "Recurring circumstances and actions associated with an unsuccessful outcome."@en .
+
+lesson:success-pattern a skos:Concept ; skos:inScheme lesson:LessonTypeScheme ;
+    skos:prefLabel "success pattern"@en ;
+    skos:definition "Recurring circumstances and actions associated with a successful outcome."@en .
+
+lesson:heuristic a skos:Concept ; skos:inScheme lesson:LessonTypeScheme ;
+    skos:prefLabel "heuristic"@en ;
+    skos:definition "A practical rule of thumb that guides judgement under uncertainty."@en .
+
+lesson:principle a skos:Concept ; skos:inScheme lesson:LessonTypeScheme ;
+    skos:prefLabel "principle"@en ;
+    skos:definition "A general standard for making choices across situations."@en .
+
+lesson:exception a skos:Concept ; skos:inScheme lesson:LessonTypeScheme ;
+    skos:prefLabel "exception"@en ;
+    skos:definition "A circumstance in which the usual guidance should give way to a different approach."@en .
+
+lesson:AdoptionLevelScheme a skos:ConceptScheme ;
+    skos:prefLabel "adoption levels"@en ;
+    skos:definition "Expectations for the use of a revision under the adopter’s authority."@en .
+
+lesson:informative a skos:Concept ; skos:inScheme lesson:AdoptionLevelScheme ;
+    skos:prefLabel "informative"@en ;
+    skos:definition "Make the guidance available for permitted consultation."@en .
+
+lesson:recommended a skos:Concept ; skos:inScheme lesson:AdoptionLevelScheme ;
+    skos:prefLabel "recommended"@en ;
+    skos:definition "Prefer the guidance where relevant and discretion permits."@en .
+
+lesson:required-consideration a skos:Concept ; skos:inScheme lesson:AdoptionLevelScheme ;
+    skos:prefLabel "required consideration"@en ;
+    skos:definition "Record consideration and disposition before the governed act."@en .
+
+lesson:presumptive a skos:Concept ; skos:inScheme lesson:AdoptionLevelScheme ;
+    skos:prefLabel "presumptive"@en ;
+    skos:definition "Apply the guidance by default and justify departures."@en .
+
+lesson:mandatory a skos:Concept ; skos:inScheme lesson:AdoptionLevelScheme ;
+    skos:prefLabel "mandatory"@en ;
+    skos:definition "Require applicable proof or an authorised exception. The underlying outcome requirement remains in force."@en .
