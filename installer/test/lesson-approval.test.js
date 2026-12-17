@@ -148,13 +148,8 @@ test('separate organisation has a direct read for its own use only', () => {
   assert.equal(read(v, internal, approvalRequest(v, A1)).permitted, false);
 });
 
-test('mandatory checks survive discretionary ranking and require authorised proof', () => {
-  const level = name => ref('Concept', name, 'lesson');
-  const v = lessonView('approval');
-  const names = ['informative', 'recommended', 'required-consideration', 'presumptive', 'mandatory'];
-  const levels = names.map(level);
-  assert.deepEqual(expectations(v, levels), ['proof', 'disposition', 'justify departure', 'prefer', 'consult']);
-  assert.deepEqual(expectations(v, levels.reverse()), expectations(v, names.map(level)));
+const level = name => ref('Concept', name, 'lesson');
+function addExtension(v) {
   const local = ref('Concept', 'tracing');
   const scheme = ref('ConceptScheme', 'review-levels');
   for (const target of [scheme, local]) {
@@ -165,6 +160,30 @@ test('mandatory checks survive discretionary ranking and require authorised proo
   }
   stmt(v, 'A1-level').spec.object = local;
   v.approval.applications[0].level = local;
+  return { local, scheme };
+}
+
+test('standalone expectations require verified extension and core schemes', () => {
+  const v = lessonView('approval');
+  const { local, scheme } = addExtension(v);
+  assert.deepEqual(expectations(v, [local]), ['proof']);
+  v.coverage.delete(key(scheme));
+  assert.equal(expectations(v, [local]), null);
+  assert.equal(read(v).result, 'indeterminate');
+  v.coverage.set(key(scheme), 'complete');
+  const core = ref('ConceptScheme', 'AdoptionLevelScheme', 'lesson');
+  v.coverage.delete(key(core));
+  assert.equal(expectations(v, [level('mandatory')]), null);
+  assert.equal(expectations(v, [local]), null);
+});
+
+test('mandatory checks survive discretionary ranking and require authorised proof', () => {
+  const v = lessonView('approval');
+  const names = ['informative', 'recommended', 'required-consideration', 'presumptive', 'mandatory'];
+  const levels = names.map(level);
+  assert.deepEqual(expectations(v, levels), ['proof', 'disposition', 'justify departure', 'prefer', 'consult']);
+  assert.deepEqual(expectations(v, levels.reverse()), expectations(v, names.map(level)));
+  const { local } = addExtension(v);
   assert.equal(read(v).permitted, true);
   assert.deepEqual(expectations(v, [local]), ['proof']);
   v.terms.at(-1).spec.skos.broader = [level('mandatory'), level('recommended')];
@@ -274,4 +293,21 @@ test('repeated verification of the same identity cannot make the decision depend
   assert.equal(read(v).permitted, true);
   v.bindings.reverse();
   assert.equal(read(v).permitted, true);
+});
+
+test('a recreated concept keeps its name and scheme but cannot inherit the endorsement', () => {
+  for (const [field, property, value] of [['identity', 'resourceIdentity', 'replacement'],
+    ['revision', 'resourceRevision', '2']]) {
+    const v = lessonView('approval');
+    const link = stmt(v, 'L1-technique');
+    const original = link.spec.object;
+    const concept = v.terms.find(t => same(reference(t), original));
+    assert.ok(same(concept.spec.skos.inScheme, ref('ConceptScheme', 'LessonTypeScheme', 'lesson')));
+    assert.equal(checkPin(v, link, 'object'), 'satisfied');
+    const pin = stmt(v, 'L1-technique-object').spec.object;
+    links(v, knowledge, pin, ref('DatatypeProperty', property, 'context'))[0].spec.object = value;
+    v.bindings.find(b => same(b.link, reference(link)) && b.side === 'object')[field] = value;
+    assert.equal(checkPin(v, link, 'object'), 'satisfied');
+    assert.deepEqual(read(v), { result: 'violated', permitted: false, delivery: null });
+  }
 });

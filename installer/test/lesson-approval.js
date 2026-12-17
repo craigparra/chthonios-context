@@ -45,12 +45,18 @@ const levels = new Map([
 ]);
 const scheme = adopt.links.find(l => l.scheme);
 function levelOf(view, target) {
-  const concept = value => {
+  const resolveTerm = value => {
     const found = view.terms.filter(t => same(reference(t), value));
-    if (found.length === 1 && view.coverage.get(key(value)) === 'complete') return found[0].spec.skos;
+    if (found.length === 1 && view.coverage.get(key(value)) === 'complete') return found[0];
   };
+  const concept = value => {
+    if (value?.apiVersion !== 'skos.chthonios.org/v1' || value.kind !== 'Concept') return;
+    return resolveTerm(value)?.spec.skos;
+  };
+  if (!resolveTerm(scheme.scheme)) return;
   let fields = concept(target);
   if (scheme.allowedExtensionSchemes.some(s => same(s, fields?.inScheme))) {
+    if (!resolveTerm(fields.inScheme)) return;
     const broader = [fields.broader].flat();
     if (broader.length !== 1) return undefined;
     target = broader[0];
@@ -99,12 +105,11 @@ function checkFormation(view, a, facts) {
   a.check(links.every(item => formationRules.some(l => same(l.predicate, item.predicate))));
   for (const { predicate, pin } of formationRules) {
     const expected = links.filter(l => same(predicate, l.predicate));
-    const found = a.asserted(graph, revision, predicate, expected.map(l => l.concept ?? l.input.endpoint));
+    const found = a.asserted(graph, revision, predicate, expected.map(l => l.input.endpoint));
     for (const link of found) {
       const item = expected.find(l => same(l.record.endpoint, reference(link)));
       if (!item) { a.check(false); continue; }
-      if (item.concept) a.check(same(item.concept, link.spec.object) && same(predicate, role('lessonType')));
-      else bound(a, link, item.input, completeAt);
+      bound(a, link, item.input, completeAt);
       if (pin === 'both') bound(a, link, facts.target, completeAt, 'subject');
     }
   }
@@ -202,7 +207,8 @@ function disclosure(view, a, facts, app, after) {
 function adoptionTerms(view, a, facts, app, after) {
   const { graph, owner, record, terms, policy, mode } = app;
   const id = record.endpoint;
-  a.include(evaluate(adopt, id, { ...view, owning: app }).result);
+  const profile = evaluate(adopt, id, { ...view, owning: app });
+  a.include(profile.result);
   const targets = [record, facts.target, policy, facts.endorsement];
   if (mode === 'release') targets.push(facts.release.decision);
   const mandate = decision(view, a, facts, graph, 'authorisedBy', app.decision, targets, after);
@@ -219,7 +225,7 @@ function adoptionTerms(view, a, facts, app, after) {
   if (mandate.actor) a.asserted(graph, id, prov('wasAttributedTo'), mandate.actor.endpoint);
   pinned(a, graph, id, role('adoptsRevision'), facts.target, mandate.decidedAt, record);
   pinned(a, graph, id, role('policy'), policy, mandate.decidedAt);
-  if (a.covered(key(app.level))) a.check(levelOf(view, app.level) === app.expectation);
+  if (profile.result === 'satisfied') a.check(levelOf(view, app.level) === app.expectation);
   return current(view.cutoff, terms.effectiveFrom, terms.effectiveUntil) && facts.current.skill === app.skill;
 }
 

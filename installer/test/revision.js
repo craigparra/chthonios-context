@@ -62,7 +62,9 @@ export function checkPin(view, link, side) {
   }
 
   resolve(view.docs, graph);
-  resolve(view.docs, endpoint);
+  // An endorsed classification can bind a vocabulary term. Resolve it in
+  // the same disjoint data and term sets as the graph profile reader.
+  resolve([...view.docs, ...view.terms], endpoint);
   const predicate = refKey(link.spec.predicate);
   if (predicate) resolve(view.terms, predicate);
   else results.add('violated');

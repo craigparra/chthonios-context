@@ -153,6 +153,58 @@ spec:
   predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: objectRevision}
   object: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: approval-knowledge-synthesis-v1}
 
+---
+apiVersion: prov.chthonios.org/v1
+kind: Entity
+metadata: {namespace: lesson-demo, name: approval-knowledge-technique-v1}
+spec:
+  dcterms: {title: approval-knowledge-technique-v1}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: approval-knowledge-technique-v1-of, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/knowledge}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: approval-knowledge-technique-v1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: revisionOf}
+  object: {apiVersion: skos.chthonios.org/v1, kind: Concept, namespace: lesson, name: technique}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: approval-knowledge-technique-v1-issuingContext, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/knowledge}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: approval-knowledge-technique-v1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: DatatypeProperty, namespace: context, name: issuingContext}
+  object: "urn:example:ledger"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: approval-knowledge-technique-v1-resourceIdentity, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/knowledge}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: approval-knowledge-technique-v1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: DatatypeProperty, namespace: context, name: resourceIdentity}
+  object: "Concept-technique"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: approval-knowledge-technique-v1-resourceRevision, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/knowledge}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: approval-knowledge-technique-v1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: DatatypeProperty, namespace: context, name: resourceRevision}
+  object: "1"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: L1-technique-object, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/knowledge}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: L1-technique}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: objectRevision}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: approval-knowledge-technique-v1}
+
 # Specialist assessment of the two inputs under the verification requirement.
 ---
 apiVersion: prov.chthonios.org/v1

@@ -74,7 +74,12 @@
           "revision": "1"
         },
         "predicate": {"apiVersion": "owl.chthonios.org/v1", "kind": "ObjectProperty", "namespace": "lesson", "name": "lessonType"},
-        "concept": {"apiVersion": "skos.chthonios.org/v1", "kind": "Concept", "namespace": "lesson", "name": "technique"}
+        "input": {
+          "endpoint": {"apiVersion": "skos.chthonios.org/v1", "kind": "Concept", "namespace": "lesson", "name": "technique"},
+          "issuer": "urn:example:ledger",
+          "identity": "Concept-technique",
+          "revision": "1"
+        }
       },
       {
         "record": {
@@ -528,6 +533,15 @@
     "revision": "1"
   },
   "bindings": [
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "lesson-demo", "name": "L1-technique"},
+      "side": "object",
+      "endpoint": {"apiVersion": "skos.chthonios.org/v1", "kind": "Concept", "namespace": "lesson", "name": "technique"},
+      "issuer": "urn:example:ledger",
+      "identity": "Concept-technique",
+      "revision": "1",
+      "recordedAt": "2026-12-02T08:00:00Z"
+    },
     {
       "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "lesson-demo", "name": "L1-graph"},
       "side": "object",
