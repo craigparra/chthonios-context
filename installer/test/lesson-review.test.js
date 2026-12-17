@@ -166,3 +166,61 @@ test('the approved correction replaces the recipient brief without disclosing th
   v.correction.approval.release.active = false;
   assert.deepEqual(deliveryAt(v, request), { status: 'pending' });
 });
+
+test('proof and authority must survive until discharge, independently of the certificate', () => {
+  for (const expire of [
+    v => v.challenge.proof, v => v.challenge.fresh.grant,
+    v => v.challenge.alternative, v => v.approval.applications[0].grant,
+  ]) {
+    const v = lessonView('challenge');
+    expire(v).until = v.challenge.discharge.fields.effectiveFrom;
+    const outcome = at('disposed', v);
+    assert.equal(outcome.certified, true);
+    assert.equal(outcome.dutyOpen, true, String(expire));
+  }
+});
+
+test('terminal Effects must retain their own independently bound identity and revision', () => {
+  for (const field of ['identity', 'revision']) {
+    const v = lessonView('challenge');
+    v.challenge.discharge.record[field] += '-changed';
+    v.challenge.closeReview.record[field] += '-changed';
+    assert.deepEqual(at('reaffirmed', v), {
+      review: ['finding-82'], eligibleRevision: null, certified: true, dutyOpen: true,
+    });
+  }
+});
+
+test('the contract route checks the applicable operation grant even with alias clearance suspended', () => {
+  for (const change of [
+    g => { g.adoption = g.target; },
+    g => { g.audience = 'Orders'; },
+    g => { g.use = 'Training'; },
+    g => { g.purpose = 'consult'; },
+    g => { g.criterion.identity += '-changed'; },
+    g => { g.target.revision += '-changed'; },
+    g => { g.basis[0] = g.basis[1]; },
+  ]) {
+    const v = lessonView('challenge');
+    change(v.approval.applications[0].grant);
+    assert.equal(at('certified', v).certified, false, String(change));
+  }
+});
+
+test('an otherwise timely specialist finding of insufficient proof cannot certify', () => {
+  const v = lessonView('challenge');
+  const { fresh, insufficient } = v.challenge;
+  fresh.fields.outcome = insufficient.fields.outcome;
+  resource(v, fresh.record.endpoint).spec.commitment.outcome = insufficient.fields.outcome;
+  assert.equal(at('disposed', v).certified, false);
+});
+
+test('a missing or delayed stand on 83 leaves the impact review unresolved', () => {
+  const v = lessonView('challenge');
+  const c = v.challenge;
+  c.stands.recordedAt = c.times.certified;
+  assert.equal(at('lost-notice', v), null);
+  assert.deepEqual(at('certified', v).review, ['finding-82']);
+  delete c.stands;
+  assert.equal(at('certified', v), null);
+});

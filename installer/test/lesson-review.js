@@ -51,7 +51,15 @@ function record(v, a, graph, fact, links, when = fact.recordedAt) {
   a.check(known(v, fact) && before(when, fact.recordedAt) &&
     doc?.spec.prov?.generatedAtTime === when && equal(doc?.spec.commitment, fact.fields));
   for (const [name, objects] of Object.entries(links)) {
-    edges(a, graph, target, commitment(name), objects, when);
+    const found = edges(a, graph, target, commitment(name), objects, when);
+    // Terminal Effects may never be cited by a later record. Verify the
+    // subject of every consequential link against the protected history.
+    if (target.kind === 'Effect') {
+      for (const link of found) {
+        const binding = a.pin(link, 'subject');
+        a.check(samePin(binding, fact.record) && before(binding.recordedAt, when));
+      }
+    }
   }
   return doc;
 }
@@ -77,7 +85,8 @@ function assessment(v, a, fact, assessor, assesses, examined, after, through, ou
 
 function effect(v, a, graph, fact, affects, appliesRule, supportedBy, after, disposition) {
   const { effectiveFrom, effectiveUntil, effectType } = fact.fields;
-  a.check((!disposition || current(disposition.grant, effectiveFrom)) &&
+  a.check(same(fact.record.endpoint, ref('Effect', fact.record.endpoint.name)) &&
+    (!disposition || current(disposition.grant, effectiveFrom)) &&
     before(after, effectiveFrom) && before(effectiveFrom, v.cutoff) &&
     (!effectiveUntil || Date.parse(v.cutoff) < Date.parse(effectiveUntil)) &&
     same(effectType, concept(disposition ? 'discharge' : 'amend')));
@@ -210,10 +219,23 @@ function reviewed(v, finding) {
   contract(v, a, independent, finding, reassess, closeReview.recordedAt);
   assessment(v, a, reassess, participant, finding.record, [independent.record],
     coverage.recordedAt, reaffirm.fields.decidedAt);
+  a.check(current(reassess.grant, closeReview.fields.effectiveFrom));
   decision(v, a, reaffirm, participant, [finding.review.decision, reviewDuty.record],
     reassess.record, reassess.recordedAt);
   effect(v, a, billing(v), closeReview, reviewDuty.record, rule.record, [reaffirm.record], reaffirm.recordedAt, reaffirm);
   return a.result() === 'satisfied';
+}
+
+// The mandate permits contract tracing even while alias proof is suspended.
+// Compare the operation grant with the original authorised scope, not with a
+// request assembled from the grant itself.
+function issuedForBilling(v, prior) {
+  const { grant } = prior;
+  const { basis, criterion, purpose } = v.approval;
+  return same(grant?.actor, v.use.owners[0].owner) && samePin(grant.adoption, v.use.adoption) &&
+    grant.audience === prior.audience && grant.use === prior.terms.purpose && grant.purpose === purpose &&
+    samePin(grant.target, v.use.revision) && samePin(grant.criterion, criterion) &&
+    grant.basis?.length === basis.length && basis.every(t => grant.basis.some(b => samePin(b, t)));
 }
 
 function certification(v, finding) {
@@ -227,7 +249,7 @@ function certification(v, finding) {
   a.check(samePin(alternative.policy, policy) && samePin(alternative.criterion, criterion) &&
     samePin(alternative.decision, prior.decision) && samePin(alternative.adoption, adoption) &&
     alternative.route === prior.alternative && current(alternative, prior.terms.effectiveFrom) &&
-    current(alternative, time) && current(prior.grant, time) && !samePin(assessor, actor));
+    issuedForBilling(v, prior) && current(alternative, time) && current(prior.grant, time) && !samePin(assessor, actor));
   contract(v, a, proof, finding, fresh, time);
   assessment(v, a, fresh, assessor, finding.record, [proof.record], placement.coverage.recordedAt, time);
   decision(v, a, certificate, actor, [finding.record, billingDuty.record], fresh.record, fresh.recordedAt);
@@ -235,9 +257,10 @@ function certification(v, finding) {
   if (!known(v, discharge) || !known(v, disposition)) return { certified: true, dutyOpen: true };
   // The disposition relies on the same specialist finding again. An
   // intervening lapse leaves the earlier certificate intact.
-  const close = disposition.fields.decidedAt;
-  a.check(current(fresh.grant, close) && current(alternative, close) &&
-    Date.parse(close) < Date.parse(proof.until));
+  for (const close of [disposition.fields.decidedAt, discharge.fields.effectiveFrom]) {
+    a.check(current(fresh.grant, close) && current(alternative, close) && current(prior.grant, close) &&
+      Date.parse(close) < Date.parse(proof.until));
+  }
   decision(v, a, disposition, actor, [billingDuty.record, certificate.record], fresh.record, certificate.recordedAt);
   effect(v, a, billing(v), discharge, billingDuty.record, criterion, [certificate.record],
     disposition.recordedAt, disposition);
@@ -288,10 +311,10 @@ export function ledgerAt(input, request) {
     if (answer.permitted && !pendingClearance(v)) eligibleRevision = revision.endpoint.name;
   } else {
     challenge(v, a);
-    if (known(v, stands)) {
-      assessment(v, a, stands, assessor, independent.review.decision,
-        [independent.review.determination, contract.record], suspension.recordedAt, stands.recordedAt);
-    }
+    // An independent original basis does not establish the later disposition.
+    if (!known(v, stands)) return null;
+    assessment(v, a, stands, assessor, independent.review.decision,
+      [independent.review.determination, contract.record], suspension.recordedAt, stands.recordedAt);
     if (known(v, assignment.coverage)) {
       a.check(same(assignment.participant.endpoint, v.formation.custody.successor) &&
         before(suspension.recordedAt, reviewDuty.recordedAt));

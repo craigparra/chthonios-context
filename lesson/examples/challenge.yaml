@@ -2040,6 +2040,57 @@ spec:
 ---
 apiVersion: prov.chthonios.org/v1
 kind: Entity
+metadata: {namespace: lesson-demo, name: challenge-class-suspend-A1-v1}
+spec:
+  dcterms: {title: challenge-class-suspend-A1-v1}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: challenge-class-suspend-A1-v1-of, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/class}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: class}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: challenge-class-suspend-A1-v1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: revisionOf}
+  object: {apiVersion: commitment.chthonios.org/v1, kind: Effect, namespace: lesson-demo, name: suspend-A1}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: challenge-class-suspend-A1-v1-issuingContext, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/class}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: class}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: challenge-class-suspend-A1-v1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: DatatypeProperty, namespace: context, name: issuingContext}
+  object: "urn:example:ledger"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: challenge-class-suspend-A1-v1-resourceIdentity, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/class}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: class}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: challenge-class-suspend-A1-v1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: DatatypeProperty, namespace: context, name: resourceIdentity}
+  object: "Effect-suspend-A1"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: challenge-class-suspend-A1-v1-resourceRevision, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/class}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: class}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: challenge-class-suspend-A1-v1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: DatatypeProperty, namespace: context, name: resourceRevision}
+  object: "1"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: suspend-A1-affects-subject, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/class}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: class}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: suspend-A1-affects}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: subjectRevision}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: challenge-class-suspend-A1-v1}
+---
+apiVersion: prov.chthonios.org/v1
+kind: Entity
 metadata: {namespace: lesson-demo, name: challenge-class-A1-v1}
 spec:
   dcterms: {title: challenge-class-A1-v1}
@@ -2106,6 +2157,15 @@ spec:
   subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: suspend-A1-appliesRule}
   predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: status}
   object: {apiVersion: skos.chthonios.org/v1, kind: Concept, namespace: context, name: accepted}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: suspend-A1-appliesRule-subject, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/class}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: class}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: suspend-A1-appliesRule}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: subjectRevision}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: challenge-class-suspend-A1-v1}
 ---
 apiVersion: prov.chthonios.org/v1
 kind: Entity
@@ -2176,6 +2236,15 @@ spec:
   predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: status}
   object: {apiVersion: skos.chthonios.org/v1, kind: Concept, namespace: context, name: accepted}
 ---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: suspend-A1-supportedBy-subject, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/class}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: class}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: suspend-A1-supportedBy}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: subjectRevision}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: challenge-class-suspend-A1-v1}
+---
 apiVersion: prov.chthonios.org/v1
 kind: Entity
 metadata: {namespace: lesson-demo, name: challenge-class-verify-reuse-v1}
@@ -2244,6 +2313,15 @@ spec:
   subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: suspend-A1-supportedBy-1}
   predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: status}
   object: {apiVersion: skos.chthonios.org/v1, kind: Concept, namespace: context, name: accepted}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: suspend-A1-supportedBy-1-subject, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/class}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: class}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: suspend-A1-supportedBy-1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: subjectRevision}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: challenge-class-suspend-A1-v1}
 ---
 apiVersion: prov.chthonios.org/v1
 kind: Entity
@@ -4028,6 +4106,57 @@ spec:
   predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: status}
   object: {apiVersion: skos.chthonios.org/v1, kind: Concept, namespace: context, name: accepted}
 ---
+apiVersion: prov.chthonios.org/v1
+kind: Entity
+metadata: {namespace: lesson-demo, name: challenge-billing-close-billing-v1}
+spec:
+  dcterms: {title: challenge-billing-close-billing-v1}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: challenge-billing-close-billing-v1-of, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/billing}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: billing}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: challenge-billing-close-billing-v1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: revisionOf}
+  object: {apiVersion: commitment.chthonios.org/v1, kind: Effect, namespace: lesson-demo, name: close-billing}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: challenge-billing-close-billing-v1-issuingContext, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/billing}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: billing}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: challenge-billing-close-billing-v1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: DatatypeProperty, namespace: context, name: issuingContext}
+  object: "urn:example:ledger"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: challenge-billing-close-billing-v1-resourceIdentity, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/billing}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: billing}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: challenge-billing-close-billing-v1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: DatatypeProperty, namespace: context, name: resourceIdentity}
+  object: "Effect-close-billing"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: challenge-billing-close-billing-v1-resourceRevision, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/billing}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: billing}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: challenge-billing-close-billing-v1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: DatatypeProperty, namespace: context, name: resourceRevision}
+  object: "1"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: close-billing-affects-subject, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/billing}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: billing}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: close-billing-affects}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: subjectRevision}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: challenge-billing-close-billing-v1}
+---
 apiVersion: context.chthonios.org/v1
 kind: Statement
 metadata: {namespace: lesson-demo, name: close-billing-affects-object, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/billing}}
@@ -4054,6 +4183,15 @@ spec:
   subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: close-billing-appliesRule}
   predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: status}
   object: {apiVersion: skos.chthonios.org/v1, kind: Concept, namespace: context, name: accepted}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: close-billing-appliesRule-subject, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/billing}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: billing}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: close-billing-appliesRule}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: subjectRevision}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: challenge-billing-close-billing-v1}
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
@@ -4084,6 +4222,15 @@ spec:
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
+metadata: {namespace: lesson-demo, name: close-billing-supportedBy-subject, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/billing}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: billing}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: close-billing-supportedBy}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: subjectRevision}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: challenge-billing-close-billing-v1}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
 metadata: {namespace: lesson-demo, name: close-billing-supportedBy-object, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/billing}}
 spec:
   context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: billing}
@@ -4108,6 +4255,15 @@ spec:
   subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: close-billing-followsDecision}
   predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: status}
   object: {apiVersion: skos.chthonios.org/v1, kind: Concept, namespace: context, name: accepted}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: close-billing-followsDecision-subject, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/billing}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: billing}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: close-billing-followsDecision}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: subjectRevision}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: challenge-billing-close-billing-v1}
 ---
 apiVersion: prov.chthonios.org/v1
 kind: Entity
@@ -4576,6 +4732,57 @@ spec:
   predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: status}
   object: {apiVersion: skos.chthonios.org/v1, kind: Concept, namespace: context, name: accepted}
 ---
+apiVersion: prov.chthonios.org/v1
+kind: Entity
+metadata: {namespace: lesson-demo, name: challenge-billing-close-review-v1}
+spec:
+  dcterms: {title: challenge-billing-close-review-v1}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: challenge-billing-close-review-v1-of, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/billing}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: billing}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: challenge-billing-close-review-v1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: revisionOf}
+  object: {apiVersion: commitment.chthonios.org/v1, kind: Effect, namespace: lesson-demo, name: close-review}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: challenge-billing-close-review-v1-issuingContext, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/billing}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: billing}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: challenge-billing-close-review-v1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: DatatypeProperty, namespace: context, name: issuingContext}
+  object: "urn:example:ledger"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: challenge-billing-close-review-v1-resourceIdentity, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/billing}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: billing}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: challenge-billing-close-review-v1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: DatatypeProperty, namespace: context, name: resourceIdentity}
+  object: "Effect-close-review"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: challenge-billing-close-review-v1-resourceRevision, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/billing}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: billing}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: challenge-billing-close-review-v1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: DatatypeProperty, namespace: context, name: resourceRevision}
+  object: "1"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: close-review-affects-subject, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/billing}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: billing}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: close-review-affects}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: subjectRevision}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: challenge-billing-close-review-v1}
+---
 apiVersion: context.chthonios.org/v1
 kind: Statement
 metadata: {namespace: lesson-demo, name: close-review-affects-object, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/billing}}
@@ -4605,6 +4812,15 @@ spec:
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
+metadata: {namespace: lesson-demo, name: close-review-appliesRule-subject, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/billing}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: billing}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: close-review-appliesRule}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: subjectRevision}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: challenge-billing-close-review-v1}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
 metadata: {namespace: lesson-demo, name: close-review-appliesRule-object, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/billing}}
 spec:
   context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: billing}
@@ -4629,6 +4845,15 @@ spec:
   subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: close-review-supportedBy}
   predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: status}
   object: {apiVersion: skos.chthonios.org/v1, kind: Concept, namespace: context, name: accepted}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: close-review-supportedBy-subject, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/billing}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: billing}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: close-review-supportedBy}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: subjectRevision}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: challenge-billing-close-review-v1}
 ---
 apiVersion: prov.chthonios.org/v1
 kind: Entity
@@ -4698,6 +4923,15 @@ spec:
   subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: close-review-followsDecision}
   predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: status}
   object: {apiVersion: skos.chthonios.org/v1, kind: Concept, namespace: context, name: accepted}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: close-review-followsDecision-subject, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/billing}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: billing}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: close-review-followsDecision}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: subjectRevision}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: challenge-billing-close-review-v1}
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
