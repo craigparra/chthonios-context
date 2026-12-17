@@ -72,3 +72,36 @@ only under complete coverage. Otherwise unresolved checks yield
 `indeterminate`, and fully established checks yield `satisfied`. Keep
 issues within the authorised review. The caller checks cross-record
 invariants and decides whether the operation may proceed.
+
+## Example consumer decision
+
+[assessReliance](../installer/test/assurance.js) illustrates how an authorised
+service could decide privately whether to act. Run
+`node --test installer/test/assurance.test.js` for the offline cases.
+The service must evaluate the requested target and operation itself and
+supply the matching report. It must independently verify the protected
+basis, current grants and complete set of applicable findings before any
+effect. The reader cannot authenticate inputs or detect withheld disputes.
+
+The request identifies the actor, purpose, instant, target, Commitment
+Requirement (criterion), evidence basis and delegation policy (`delegate`).
+Target, criterion and each member of the nonempty basis use
+`{endpoint, issuer, identity, revision}` with a full endpoint reference.
+Each active grant binds its actor to that purpose, target, criterion and
+exact basis from an inclusive start until an exclusive end. Even direct
+satisfaction needs the operation grant. A known violation always blocks.
+
+For an indeterminate report this example requires one distinct, current
+[Commitment Determination](../commitment/index.md) per unresolved
+`{subject, rule, evidence}` tuple. The adapter projects `assessor`,
+`assesses`, `criterion`, `examined`, `assessedAt` and `outcome` from
+verified records and links. It supplies the issue, purpose and expiry
+separately. The same reviewer grant must cover assessment and operation.
+Only `commitment:satisfied` supports reliance. A disputed or insufficient
+finding blocks it. The private result can then be
+`{direct: 'indeterminate', permitted: true}` when every check succeeds.
+
+Keep the report and the decision inside the service. In this example a
+recipient sees only `{"status":"pending"}` for both ordinary review and
+confidential suspension. Neither response includes counts, identifiers or
+reasons. The service decides runtime policy and disclosure.
