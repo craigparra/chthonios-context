@@ -1,0 +1,189 @@
+PREFIX commitment: <https://chthonios.org/ns/commitment#>
+PREFIX claim:      <https://chthonios.org/ns/claim#>
+PREFIX dcterms:    <http://purl.org/dc/terms/>
+PREFIX owl:        <http://www.w3.org/2002/07/owl#>
+PREFIX prov:       <http://www.w3.org/ns/prov#>
+PREFIX rdfs:       <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos:       <http://www.w3.org/2004/02/skos/core#>
+PREFIX vann:       <http://purl.org/vocab/vann/>
+PREFIX xsd:        <http://www.w3.org/2001/XMLSchema#>
+
+<https://chthonios.org/ns/claim>
+    a owl:Ontology ;
+    dcterms:title "Claim vocabulary" ;
+    dcterms:description "Governed propositions, their source assertions and their adoption in destination graphs." ;
+    vann:preferredNamespacePrefix "claim" ;
+    vann:preferredNamespaceUri "https://chthonios.org/ns/claim#" ;
+    owl:versionInfo "1.0.0" .
+
+claim:Claim a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:label "claim" ;
+    rdfs:comment "A governed proposition expressed by one canonical Statement together with all its qualifications." .
+
+claim:Promotion a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:label "promotion" ;
+    rdfs:comment "An authority’s adoption of an identified Claim in a destination graph for a given scope, purpose and period." .
+
+claim:inGraph a owl:ObjectProperty ;
+    rdfs:range prov:Entity ;
+    rdfs:label "in graph" ;
+    rdfs:comment "Identifies the graph that governs the record." .
+
+claim:challenges a owl:ObjectProperty ;
+    rdfs:label "challenges" ;
+    rdfs:comment "Identifies the assertion, membership or proposition that the challenger disputes." .
+
+claim:canonicalStatement a owl:ObjectProperty ;
+    rdfs:domain claim:Claim ;
+    rdfs:label "canonical statement" ;
+    rdfs:comment "Identifies the canonical context Statement in the steward’s proposition graph." .
+
+claim:qualification a owl:ObjectProperty ;
+    rdfs:domain claim:Claim ;
+    rdfs:label "qualification" ;
+    rdfs:comment "Identifies a context Statement that constrains the canonical expression and forms part of the proposition." .
+
+claim:sourceAssertion a owl:ObjectProperty ;
+    rdfs:domain claim:Claim ;
+    rdfs:label "source assertion" ;
+    rdfs:comment "Identifies a separately attributable context Statement in its original graph that expresses the proposition." .
+
+claim:steward a owl:ObjectProperty ;
+    rdfs:domain claim:Claim ;
+    rdfs:range prov:Agent ;
+    rdfs:label "steward" ;
+    rdfs:comment "Identifies the agent responsible for maintaining the proposition, regardless of endorsement." .
+
+claim:equivalentTo a owl:ObjectProperty ;
+    rdfs:domain claim:Claim ;
+    rdfs:range claim:Claim ;
+    rdfs:label "equivalent to" ;
+    rdfs:comment "Asserts the same meaning as another Claim without transferring its evidence or authority." .
+
+claim:refines a owl:ObjectProperty ;
+    rdfs:domain claim:Claim ;
+    rdfs:range claim:Claim ;
+    rdfs:label "refines" ;
+    rdfs:comment "Expresses a narrower proposition than the target Claim." .
+
+claim:qualifies a owl:ObjectProperty ;
+    rdfs:domain claim:Claim ;
+    rdfs:range claim:Claim ;
+    rdfs:label "qualifies" ;
+    rdfs:comment "States a condition that limits the applicability of another Claim." .
+
+claim:contradicts a owl:ObjectProperty ;
+    rdfs:domain claim:Claim ;
+    rdfs:range claim:Claim ;
+    rdfs:label "contradicts" ;
+    rdfs:comment "Conflicts with another Claim where their scopes overlap." .
+
+claim:corrects a owl:ObjectProperty ;
+    rdfs:domain claim:Claim ;
+    rdfs:range claim:Claim ;
+    rdfs:label "corrects" ;
+    rdfs:comment "Revises a materially mistaken proposition while retaining its distinct identity." .
+
+claim:generalises a owl:ObjectProperty ;
+    rdfs:domain claim:Claim ;
+    rdfs:range claim:Claim ;
+    rdfs:label "generalises" ;
+    rdfs:comment "Expresses a broader proposition than the target Claim." .
+
+claim:scope a owl:DatatypeProperty ;
+    rdfs:domain claim:Promotion ;
+    rdfs:range xsd:string ;
+    rdfs:label "scope" ;
+    rdfs:comment "Describes the circumstances in which the adoption applies." .
+
+claim:purpose a owl:DatatypeProperty ;
+    rdfs:domain claim:Promotion ;
+    rdfs:range xsd:string ;
+    rdfs:label "purpose" ;
+    rdfs:comment "Describes the use for which the authority adopted the Claim." .
+
+claim:effectiveFrom a owl:DatatypeProperty ;
+    rdfs:domain claim:Promotion ;
+    rdfs:range xsd:dateTime ;
+    rdfs:label "effective from" ;
+    rdfs:comment "Marks the first instant at which the adoption applies." .
+
+claim:effectiveUntil a owl:DatatypeProperty ;
+    rdfs:domain claim:Promotion ;
+    rdfs:range xsd:dateTime ;
+    rdfs:label "effective until" ;
+    rdfs:comment "Marks the first instant at which the adoption no longer applies." .
+
+claim:promotes a owl:ObjectProperty ;
+    rdfs:domain claim:Promotion ;
+    rdfs:range claim:Claim ;
+    rdfs:label "promotes" ;
+    rdfs:comment "Identifies the proposition adopted in the destination graph." .
+
+claim:destinationGraph a owl:ObjectProperty ;
+    rdfs:domain claim:Promotion ;
+    rdfs:range prov:Entity ;
+    rdfs:label "destination graph" ;
+    rdfs:comment "Identifies the graph in which the authority asserts acceptance." .
+
+claim:responsibleAuthority a owl:ObjectProperty ;
+    rdfs:domain claim:Promotion ;
+    rdfs:range prov:Agent ;
+    rdfs:label "responsible authority" ;
+    rdfs:comment "Identifies the agent accountable for adopting the proposition." .
+
+claim:promotionMode a owl:ObjectProperty ;
+    rdfs:domain claim:Promotion ;
+    rdfs:range skos:Concept ;
+    rdfs:label "promotion mode" ;
+    rdfs:comment "Identifies how the destination graph accesses the adopted expression." .
+
+claim:authorisedBy a owl:ObjectProperty ;
+    rdfs:domain claim:Promotion ;
+    rdfs:range commitment:Decision ;
+    rdfs:label "authorised by" ;
+    rdfs:comment "Identifies the Decision that authorises adoption on an exact membership basis." .
+
+claim:incorporates a owl:ObjectProperty ;
+    rdfs:domain claim:Promotion ;
+    rdfs:label "incorporates" ;
+    rdfs:comment "Identifies the destination context Statement asserting acceptance of the Claim." .
+
+claim:localCanonical a owl:ObjectProperty ;
+    rdfs:domain claim:Promotion ;
+    rdfs:label "local canonical" ;
+    rdfs:comment "Identifies the destination copy of the canonical context Statement." .
+
+claim:localQualification a owl:ObjectProperty ;
+    rdfs:domain claim:Promotion ;
+    rdfs:label "local qualification" ;
+    rdfs:comment "Identifies a destination copy of a qualifying context Statement with local references." .
+
+claim:acceptsProposition a owl:ObjectProperty ;
+    rdfs:domain prov:Agent ;
+    rdfs:range claim:Claim ;
+    rdfs:label "accepts proposition" ;
+    rdfs:comment "Asserts the authority’s acceptance of the proposition in the destination graph." .
+
+claim:materialises a owl:ObjectProperty ;
+    rdfs:label "materialises" ;
+    rdfs:comment "Links a local context Statement to the original context Statement it reproduces." .
+
+claim:reliedOnPromotion a owl:ObjectProperty ;
+    rdfs:range claim:Promotion ;
+    rdfs:label "relied on promotion" ;
+    rdfs:comment "Identifies a Promotion on which the subject relied." .
+
+claim:PromotionModeScheme a skos:ConceptScheme ;
+    skos:prefLabel "promotion modes"@en ;
+    skos:definition "Ways an authority incorporates a proposition into a destination graph."@en .
+
+claim:referential a skos:Concept ; skos:inScheme claim:PromotionModeScheme ;
+    skos:prefLabel "referential"@en ;
+    skos:definition "The destination records acceptance and resolves the complete expression by reference."@en .
+
+claim:materialised a skos:Concept ; skos:inScheme claim:PromotionModeScheme ;
+    skos:prefLabel "materialised"@en ;
+    skos:definition "The destination records acceptance and copies the complete expression locally, preserving each original binding without adding independent evidence."@en .

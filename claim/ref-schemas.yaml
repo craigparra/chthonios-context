@@ -1,0 +1,92 @@
+---
+# A reference whose target must be an instance of claim:Claim: a CURIE or an absolute IRI (not type-checked), an embedded
+# blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
+# ResourceReference whose apiVersion (if given) and kind are claim:Claim or one of its subclasses.
+# Generated; re-run when vocabularies are added.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: claim-chthonios-org-v1-ClaimRef
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/claim-chthonios-org-v1-ClaimRef'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'claim.chthonios.org/v1/ResourceSchema/ClaimRef'
+    description: A reference to an instance of claim:Claim
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
+      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context"
+        anyOf:
+          - properties:
+              apiVersion:
+                const: 'claim.chthonios.org/v1'
+              kind:
+                enum: [Claim]
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: claim-chthonios-org-v1-ClaimRefs
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/claim-chthonios-org-v1-ClaimRefs'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'claim.chthonios.org/v1/ResourceSchema/ClaimRefs'
+    description: One or more references to instances of claim:Claim
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/claim-chthonios-org-v1-ClaimRef"
+      - type: array
+        minItems: 1
+        items:
+          $ref: "https://iac.chthonios.org/json-schemas/claim-chthonios-org-v1-ClaimRef"
+---
+# A reference whose target must be an instance of claim:Promotion: a CURIE or an absolute IRI (not type-checked), an embedded
+# blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
+# ResourceReference whose apiVersion (if given) and kind are claim:Promotion or one of its subclasses.
+# Generated; re-run when vocabularies are added.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: claim-chthonios-org-v1-PromotionRef
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/claim-chthonios-org-v1-PromotionRef'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'claim.chthonios.org/v1/ResourceSchema/PromotionRef'
+    description: A reference to an instance of claim:Promotion
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
+      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context"
+        anyOf:
+          - properties:
+              apiVersion:
+                const: 'claim.chthonios.org/v1'
+              kind:
+                enum: [Promotion]
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: claim-chthonios-org-v1-PromotionRefs
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/claim-chthonios-org-v1-PromotionRefs'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'claim.chthonios.org/v1/ResourceSchema/PromotionRefs'
+    description: One or more references to instances of claim:Promotion
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/claim-chthonios-org-v1-PromotionRef"
+      - type: array
+        minItems: 1
+        items:
+          $ref: "https://iac.chthonios.org/json-schemas/claim-chthonios-org-v1-PromotionRef"

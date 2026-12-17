@@ -10,11 +10,11 @@ import { buildPlan } from '../src/build/plan.js';
 
 const root = fileURLToPath(new URL('../..', import.meta.url));
 
-test('readVocabularies returns the 34 vocabularies in order', () => {
+test('readVocabularies returns the 35 vocabularies in order', () => {
   const v = readVocabularies(root);
-  assert.equal(v.length, 34);
+  assert.equal(v.length, 35);
   assert.equal(v[0], 'rdfs');
-  assert.deepEqual(v.slice(-3), ['kit', 'memory', 'commitment']);
+  assert.deepEqual(v.slice(-4), ['kit', 'memory', 'commitment', 'claim']);
 });
 
 test('readVocabularies rejects an unlisted vocabulary', () => {
@@ -100,23 +100,38 @@ test('memory ships definitions only', () => {
   assert.doesNotMatch(JSON.stringify(plan), /memory\/examples|memory-demo|memory\/index\.html/);
 });
 
-test('commitment ships all seven kinds and their reference schemas', () => {
-  const apiVersion = 'commitment.chthonios.org/v1';
-  const prefix = 'commitment-chthonios-org-v1-';
-  const kinds = ['Commitment', 'Coverage', 'Decision', 'Determination', 'Effect', 'Obligation', 'Requirement'];
-  const definitions = 'commitment/CustomResourceDefinitions.yaml';
-  const references = 'commitment/ref-schemas.yaml';
-  const readDocuments = (file) =>
-    parseAllDocuments(readFileSync(join(root, file), 'utf8')).map((doc) => doc.toJS());
+for (const [namespace, kinds] of [
+  ['commitment', ['Commitment', 'Coverage', 'Decision', 'Determination', 'Effect', 'Obligation', 'Requirement']],
+  ['claim', ['Claim', 'Promotion']],
+]) {
+  test(`${namespace} ships its kinds and their reference schemas`, () => {
+    const apiVersion = `${namespace}.chthonios.org/v1`;
+    const prefix = `${namespace}-chthonios-org-v1-`;
+    const definitions = `${namespace}/CustomResourceDefinitions.yaml`;
+    const references = `${namespace}/ref-schemas.yaml`;
+    const readDocuments = (file) =>
+      parseAllDocuments(readFileSync(join(root, file), 'utf8')).map((doc) => doc.toJS());
 
-  assert.ok(step('kinds').files.includes(definitions));
-  assert.ok(step('value-schemas').files.includes(references));
-  const crds = readDocuments(definitions);
-  assert.deepEqual(crds.map((crd) => crd.spec.kind).sort(), kinds);
-  assert.deepEqual(crds.map((crd) => crd.metadata.name).sort(), kinds.map((kind) => prefix + kind));
-  for (const crd of crds) assert.equal(crd.spec.apiVersion, apiVersion);
-  assert.deepEqual(readDocuments(references).map((ref) => ref.metadata.name).sort(),
-    kinds.flatMap((kind) => [`${prefix}${kind}Ref`, `${prefix}${kind}Refs`]));
+    assert.ok(step('kinds').files.includes(definitions));
+    assert.ok(step('value-schemas').files.includes(references));
+    const crds = readDocuments(definitions);
+    assert.deepEqual(crds.map((crd) => crd.spec.kind).sort(), kinds);
+    assert.deepEqual(crds.map((crd) => crd.metadata.name).sort(), kinds.map((kind) => prefix + kind));
+    for (const crd of crds) assert.equal(crd.spec.apiVersion, apiVersion);
+    assert.deepEqual(readDocuments(references).map((ref) => ref.metadata.name).sort(),
+      kinds.flatMap((kind) => [`${prefix}${kind}Ref`, `${prefix}${kind}Refs`]));
+  });
+}
+
+test('both promotion modes belong to the Claim promotion mode scheme', () => {
+  const file = 'claim/instances.yaml';
+  const instances = parseAllDocuments(readFileSync(join(root, file), 'utf8')).map((doc) => doc.toJS());
+  const skos = instances.filter((d) => d.apiVersion === 'skos.chthonios.org/v1' && d.metadata.namespace === 'claim');
+  const scheme = { apiVersion: 'skos.chthonios.org/v1', kind: 'ConceptScheme', namespace: 'claim', name: 'PromotionModeScheme' };
+  assert.deepEqual(skos.filter((d) => d.kind === scheme.kind).map((d) => d.metadata.name), [scheme.name]);
+  const modes = skos.filter((d) => d.kind === 'Concept');
+  assert.deepEqual(modes.map((d) => d.metadata.name).sort(), ['materialised', 'referential']);
+  for (const mode of modes) assert.deepEqual(mode.spec.skos.inScheme, scheme);
 });
 
 test('commitment ships definitions only', () => {

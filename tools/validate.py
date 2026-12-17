@@ -230,10 +230,12 @@ check("negative: a misspelt kit property", mk(KIT, "Version", "v", "context-kit"
 check("negative: an event on a HookHandler", mk(KIT, "HookHandler", "h", "context-kit", {"kit": {"event": "Stop"}}), False)
 
 # A missing group falls through to the open schema for unknown prefixes.
+for prefix in ("memory", "commitment", "claim"):
+    open_groups = [key for key, schema in crds.items() if key != (CTX, "Statement")
+                   and schema["properties"]["spec"]["properties"].get(prefix, {}).get("additionalProperties") is not False]
+    print(("UNEXPECTED" if open_groups else "PASS") + f": closed {prefix} group on all vocabulary kinds, exceptions {open_groups[:3]}")
+
 MEMORY = "memory.chthonios.org/v1"
-open_groups = [key for key, schema in crds.items() if key != (CTX, "Statement")
-               and schema["properties"]["spec"]["properties"].get("memory", {}).get("additionalProperties") is not False]
-print(("UNEXPECTED" if open_groups else "PASS") + f": closed memory group on all vocabulary kinds, exceptions {open_groups[:3]}")
 def recollection(fields): return mk(MEMORY, "Recollection", "entry", "context", {"memory": fields})
 graph = pr("Entity", "history")
 check("a Recollection in a named graph", recollection({"inGraph": graph}))
@@ -244,9 +246,6 @@ check("negative: memory:inGraph on a prov Entity", mk(PROVG, "Entity", "source",
 check("a prov Activity using a Recollection", mk(PROVG, "Activity", "review", "context", {"prov": {"used": r9("memory", "Recollection", "entry")}}))
 
 COMMITMENT = "commitment.chthonios.org/v1"
-open_groups = [key for key, schema in crds.items() if key != (CTX, "Statement")
-               and schema["properties"]["spec"]["properties"].get("commitment", {}).get("additionalProperties") is not False]
-print(("UNEXPECTED" if open_groups else "PASS") + f": closed commitment group on all vocabulary kinds, exceptions {open_groups[:3]}")
 def coverage(fields): return mk(COMMITMENT, "Coverage", "attachment", "context", {"commitment": fields})
 undertaking = r9("commitment", "Commitment", "custody")
 check("Coverage with a Commitment as undertaking", coverage({"undertaking": undertaking}))
@@ -256,6 +255,14 @@ check("negative: a Plan as undertaking", coverage({"undertaking": r9("prov", "Pl
 check("Coverage with a Coverage reference as previous coverage", coverage({"previousCoverage": r9("commitment", "Coverage", "first-period")}))
 check("negative: an Obligation as previous coverage", coverage({"previousCoverage": r9("commitment", "Obligation", "duty")}), False)
 check("negative: commitment:effectType on a Recollection", mk(MEMORY, "Recollection", "entry", "context", {"commitment": {"effectType": r9("skos", "Concept", "attach")}}), False)
+
+CLAIM = "claim.chthonios.org/v1"
+def promotion(fields): return mk(CLAIM, "Promotion", "adoption", "context", {"claim": fields})
+check("Promotion with scope", promotion({"scope": "billing"}))
+check("negative: misspelt claim:scope", promotion({"scoep": "billing"}), False)
+check("negative: an Activity as promotion mode", promotion({"promotionMode": pr("Activity", "review")}), False)
+for kind in ("Claim", "Promotion"):
+    check(f"a prov Activity using a {kind}", mk(PROVG, "Activity", "review", "context", {"prov": {"used": r9("claim", kind, "record")}}))
 
 # The sdlc example pins every trace to versions, and its result has a status.
 exs = docs("sdlc/examples/example.yaml")

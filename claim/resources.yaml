@@ -1,0 +1,449 @@
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: claim-2
+  namespace: claim
+  annotations:
+    rdf.chthonios.org/curie: claim:claim
+spec:
+  rdf:
+    type: owl:Ontology
+  dcterms:
+    title: "Claim vocabulary"
+    description: "Governed propositions, their source assertions and their adoption in destination graphs."
+  vann:
+    preferredNamespacePrefix: "claim"
+    preferredNamespaceUri: "https://chthonios.org/ns/claim#"
+  owl:
+    versionInfo: "1.0.0"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Claim
+  namespace: claim
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: prov:Entity
+    label: "claim"
+    comment: "A governed proposition expressed by one canonical Statement together with all its qualifications."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Promotion
+  namespace: claim
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: prov:Entity
+    label: "promotion"
+    comment: "An authority’s adoption of an identified Claim in a destination graph for a given scope, purpose and period."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: inGraph
+  namespace: claim
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    range: prov:Entity
+    label: "in graph"
+    comment: "Identifies the graph that governs the record."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: challenges
+  namespace: claim
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "challenges"
+    comment: "Identifies the assertion, membership or proposition that the challenger disputes."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: canonicalStatement
+  namespace: claim
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    domain: claim:Claim
+    label: "canonical statement"
+    comment: "Identifies the canonical context Statement in the steward’s proposition graph."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: qualification
+  namespace: claim
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    domain: claim:Claim
+    label: "qualification"
+    comment: "Identifies a context Statement that constrains the canonical expression and forms part of the proposition."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: sourceAssertion
+  namespace: claim
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    domain: claim:Claim
+    label: "source assertion"
+    comment: "Identifies a separately attributable context Statement in its original graph that expresses the proposition."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: steward
+  namespace: claim
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    domain: claim:Claim
+    range: prov:Agent
+    label: "steward"
+    comment: "Identifies the agent responsible for maintaining the proposition, regardless of endorsement."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: equivalentTo
+  namespace: claim
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    domain: claim:Claim
+    range: claim:Claim
+    label: "equivalent to"
+    comment: "Asserts the same meaning as another Claim without transferring its evidence or authority."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: refines
+  namespace: claim
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    domain: claim:Claim
+    range: claim:Claim
+    label: "refines"
+    comment: "Expresses a narrower proposition than the target Claim."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: qualifies
+  namespace: claim
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    domain: claim:Claim
+    range: claim:Claim
+    label: "qualifies"
+    comment: "States a condition that limits the applicability of another Claim."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: contradicts
+  namespace: claim
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    domain: claim:Claim
+    range: claim:Claim
+    label: "contradicts"
+    comment: "Conflicts with another Claim where their scopes overlap."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: corrects
+  namespace: claim
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    domain: claim:Claim
+    range: claim:Claim
+    label: "corrects"
+    comment: "Revises a materially mistaken proposition while retaining its distinct identity."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: generalises
+  namespace: claim
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    domain: claim:Claim
+    range: claim:Claim
+    label: "generalises"
+    comment: "Expresses a broader proposition than the target Claim."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: scope
+  namespace: claim
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    domain: claim:Promotion
+    range: xsd:string
+    label: "scope"
+    comment: "Describes the circumstances in which the adoption applies."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: purpose
+  namespace: claim
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    domain: claim:Promotion
+    range: xsd:string
+    label: "purpose"
+    comment: "Describes the use for which the authority adopted the Claim."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: effectiveFrom
+  namespace: claim
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    domain: claim:Promotion
+    range: xsd:dateTime
+    label: "effective from"
+    comment: "Marks the first instant at which the adoption applies."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: effectiveUntil
+  namespace: claim
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    domain: claim:Promotion
+    range: xsd:dateTime
+    label: "effective until"
+    comment: "Marks the first instant at which the adoption no longer applies."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: promotes
+  namespace: claim
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    domain: claim:Promotion
+    range: claim:Claim
+    label: "promotes"
+    comment: "Identifies the proposition adopted in the destination graph."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: destinationGraph
+  namespace: claim
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    domain: claim:Promotion
+    range: prov:Entity
+    label: "destination graph"
+    comment: "Identifies the graph in which the authority asserts acceptance."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: responsibleAuthority
+  namespace: claim
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    domain: claim:Promotion
+    range: prov:Agent
+    label: "responsible authority"
+    comment: "Identifies the agent accountable for adopting the proposition."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: promotionMode
+  namespace: claim
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    domain: claim:Promotion
+    range: skos:Concept
+    label: "promotion mode"
+    comment: "Identifies how the destination graph accesses the adopted expression."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: authorisedBy
+  namespace: claim
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    domain: claim:Promotion
+    range: commitment:Decision
+    label: "authorised by"
+    comment: "Identifies the Decision that authorises adoption on an exact membership basis."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: incorporates
+  namespace: claim
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    domain: claim:Promotion
+    label: "incorporates"
+    comment: "Identifies the destination context Statement asserting acceptance of the Claim."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: localCanonical
+  namespace: claim
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    domain: claim:Promotion
+    label: "local canonical"
+    comment: "Identifies the destination copy of the canonical context Statement."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: localQualification
+  namespace: claim
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    domain: claim:Promotion
+    label: "local qualification"
+    comment: "Identifies a destination copy of a qualifying context Statement with local references."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: acceptsProposition
+  namespace: claim
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    domain: prov:Agent
+    range: claim:Claim
+    label: "accepts proposition"
+    comment: "Asserts the authority’s acceptance of the proposition in the destination graph."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: materialises
+  namespace: claim
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "materialises"
+    comment: "Links a local context Statement to the original context Statement it reproduces."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: reliedOnPromotion
+  namespace: claim
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    range: claim:Promotion
+    label: "relied on promotion"
+    comment: "Identifies a Promotion on which the subject relied."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: PromotionModeScheme
+  namespace: claim
+spec:
+  rdf:
+    type: skos:ConceptScheme
+  skos:
+    prefLabel: { value: "promotion modes", language: en }
+    definition: { value: "Ways an authority incorporates a proposition into a destination graph.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: referential
+  namespace: claim
+spec:
+  rdf:
+    type: skos:Concept
+  skos:
+    inScheme: claim:PromotionModeScheme
+    prefLabel: { value: "referential", language: en }
+    definition: { value: "The destination records acceptance and resolves the complete expression by reference.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: materialised
+  namespace: claim
+spec:
+  rdf:
+    type: skos:Concept
+  skos:
+    inScheme: claim:PromotionModeScheme
+    prefLabel: { value: "materialised", language: en }
+    definition: { value: "The destination records acceptance and copies the complete expression locally, preserving each original binding without adding independent evidence.", language: en }

@@ -7,7 +7,7 @@ metadata:
     iac.chthonios.org/version: '1.0.0'
     time.chthonios.org/class: 'time:DateTimeDescription'
     time.chthonios.org/super-classes: 'time:GeneralDateTimeDescription, time:TemporalPosition, rdfs:Resource'
-    time.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, memory/resources.yaml, commitment/resources.yaml'
+    time.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml'
 spec:
   apiVersion: 'time.chthonios.org/v1'
   kind: DateTimeDescription
@@ -94,6 +94,23 @@ spec:
                 uri:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
                   description: 'uri (bibo:uri, domain rdfs:Resource, range rdfs:Literal, no declared domain)'
+            claim:
+              type: object
+              description: 'claim properties whose domain is time:DateTimeDescription or one of its super-classes'
+              additionalProperties: false
+              properties:
+                inGraph:
+                  $ref: "https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-EntityRefs"
+                  description: 'Identifies the graph that governs the record. (claim:inGraph, domain rdfs:Resource, range prov:Entity, no declared domain)'
+                challenges:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Identifies the assertion, membership or proposition that the challenger disputes. (claim:challenges, domain rdfs:Resource, range none, no declared domain)'
+                materialises:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Links a local context Statement to the original context Statement it reproduces. (claim:materialises, domain rdfs:Resource, range none, no declared domain)'
+                reliedOnPromotion:
+                  $ref: "https://iac.chthonios.org/json-schemas/claim-chthonios-org-v1-PromotionRefs"
+                  description: 'Identifies a Promotion on which the subject relied. (claim:reliedOnPromotion, domain rdfs:Resource, range claim:Promotion, no declared domain)'
             commitment:
               type: object
               description: 'commitment properties whose domain is time:DateTimeDescription or one of its super-classes'
@@ -1171,7 +1188,7 @@ metadata:
     iac.chthonios.org/version: '1.0.0'
     time.chthonios.org/class: 'time:DateTimeInterval'
     time.chthonios.org/super-classes: 'time:ProperInterval, time:Interval, time:TemporalEntity, owl:Thing, rdfs:Resource'
-    time.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, memory/resources.yaml, commitment/resources.yaml'
+    time.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml'
 spec:
   apiVersion: 'time.chthonios.org/v1'
   kind: DateTimeInterval
@@ -1258,6 +1275,23 @@ spec:
                 uri:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
                   description: 'uri (bibo:uri, domain rdfs:Resource, range rdfs:Literal, no declared domain)'
+            claim:
+              type: object
+              description: 'claim properties whose domain is time:DateTimeInterval or one of its super-classes'
+              additionalProperties: false
+              properties:
+                inGraph:
+                  $ref: "https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-EntityRefs"
+                  description: 'Identifies the graph that governs the record. (claim:inGraph, domain rdfs:Resource, range prov:Entity, no declared domain)'
+                challenges:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Identifies the assertion, membership or proposition that the challenger disputes. (claim:challenges, domain rdfs:Resource, range none, no declared domain)'
+                materialises:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Links a local context Statement to the original context Statement it reproduces. (claim:materialises, domain rdfs:Resource, range none, no declared domain)'
+                reliedOnPromotion:
+                  $ref: "https://iac.chthonios.org/json-schemas/claim-chthonios-org-v1-PromotionRefs"
+                  description: 'Identifies a Promotion on which the subject relied. (claim:reliedOnPromotion, domain rdfs:Resource, range claim:Promotion, no declared domain)'
             commitment:
               type: object
               description: 'commitment properties whose domain is time:DateTimeInterval or one of its super-classes'
@@ -2380,7 +2414,7 @@ metadata:
     iac.chthonios.org/version: '1.0.0'
     time.chthonios.org/class: 'time:DayOfWeek'
     time.chthonios.org/super-classes: 'owl:Thing, rdfs:Resource'
-    time.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, memory/resources.yaml, commitment/resources.yaml'
+    time.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml'
 spec:
   apiVersion: 'time.chthonios.org/v1'
   kind: DayOfWeek
@@ -2467,6 +2501,23 @@ spec:
                 uri:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
                   description: 'uri (bibo:uri, domain rdfs:Resource, range rdfs:Literal, no declared domain)'
+            claim:
+              type: object
+              description: 'claim properties whose domain is time:DayOfWeek or one of its super-classes'
+              additionalProperties: false
+              properties:
+                inGraph:
+                  $ref: "https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-EntityRefs"
+                  description: 'Identifies the graph that governs the record. (claim:inGraph, domain rdfs:Resource, range prov:Entity, no declared domain)'
+                challenges:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Identifies the assertion, membership or proposition that the challenger disputes. (claim:challenges, domain rdfs:Resource, range none, no declared domain)'
+                materialises:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Links a local context Statement to the original context Statement it reproduces. (claim:materialises, domain rdfs:Resource, range none, no declared domain)'
+                reliedOnPromotion:
+                  $ref: "https://iac.chthonios.org/json-schemas/claim-chthonios-org-v1-PromotionRefs"
+                  description: 'Identifies a Promotion on which the subject relied. (claim:reliedOnPromotion, domain rdfs:Resource, range claim:Promotion, no declared domain)'
             commitment:
               type: object
               description: 'commitment properties whose domain is time:DayOfWeek or one of its super-classes'
@@ -3511,7 +3562,7 @@ metadata:
     iac.chthonios.org/version: '1.0.0'
     time.chthonios.org/class: 'time:Duration'
     time.chthonios.org/super-classes: 'time:TemporalDuration, rdfs:Resource'
-    time.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, memory/resources.yaml, commitment/resources.yaml'
+    time.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml'
 spec:
   apiVersion: 'time.chthonios.org/v1'
   kind: Duration
@@ -3598,6 +3649,23 @@ spec:
                 uri:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
                   description: 'uri (bibo:uri, domain rdfs:Resource, range rdfs:Literal, no declared domain)'
+            claim:
+              type: object
+              description: 'claim properties whose domain is time:Duration or one of its super-classes'
+              additionalProperties: false
+              properties:
+                inGraph:
+                  $ref: "https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-EntityRefs"
+                  description: 'Identifies the graph that governs the record. (claim:inGraph, domain rdfs:Resource, range prov:Entity, no declared domain)'
+                challenges:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Identifies the assertion, membership or proposition that the challenger disputes. (claim:challenges, domain rdfs:Resource, range none, no declared domain)'
+                materialises:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Links a local context Statement to the original context Statement it reproduces. (claim:materialises, domain rdfs:Resource, range none, no declared domain)'
+                reliedOnPromotion:
+                  $ref: "https://iac.chthonios.org/json-schemas/claim-chthonios-org-v1-PromotionRefs"
+                  description: 'Identifies a Promotion on which the subject relied. (claim:reliedOnPromotion, domain rdfs:Resource, range claim:Promotion, no declared domain)'
             commitment:
               type: object
               description: 'commitment properties whose domain is time:Duration or one of its super-classes'
@@ -4645,7 +4713,7 @@ metadata:
     iac.chthonios.org/version: '1.0.0'
     time.chthonios.org/class: 'time:DurationDescription'
     time.chthonios.org/super-classes: 'time:GeneralDurationDescription, time:TemporalDuration, rdfs:Resource'
-    time.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, memory/resources.yaml, commitment/resources.yaml'
+    time.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml'
 spec:
   apiVersion: 'time.chthonios.org/v1'
   kind: DurationDescription
@@ -4732,6 +4800,23 @@ spec:
                 uri:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
                   description: 'uri (bibo:uri, domain rdfs:Resource, range rdfs:Literal, no declared domain)'
+            claim:
+              type: object
+              description: 'claim properties whose domain is time:DurationDescription or one of its super-classes'
+              additionalProperties: false
+              properties:
+                inGraph:
+                  $ref: "https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-EntityRefs"
+                  description: 'Identifies the graph that governs the record. (claim:inGraph, domain rdfs:Resource, range prov:Entity, no declared domain)'
+                challenges:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Identifies the assertion, membership or proposition that the challenger disputes. (claim:challenges, domain rdfs:Resource, range none, no declared domain)'
+                materialises:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Links a local context Statement to the original context Statement it reproduces. (claim:materialises, domain rdfs:Resource, range none, no declared domain)'
+                reliedOnPromotion:
+                  $ref: "https://iac.chthonios.org/json-schemas/claim-chthonios-org-v1-PromotionRefs"
+                  description: 'Identifies a Promotion on which the subject relied. (claim:reliedOnPromotion, domain rdfs:Resource, range claim:Promotion, no declared domain)'
             commitment:
               type: object
               description: 'commitment properties whose domain is time:DurationDescription or one of its super-classes'
@@ -5797,7 +5882,7 @@ metadata:
     iac.chthonios.org/version: '1.0.0'
     time.chthonios.org/class: 'time:GeneralDateTimeDescription'
     time.chthonios.org/super-classes: 'time:TemporalPosition, rdfs:Resource'
-    time.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, memory/resources.yaml, commitment/resources.yaml'
+    time.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml'
 spec:
   apiVersion: 'time.chthonios.org/v1'
   kind: GeneralDateTimeDescription
@@ -5884,6 +5969,23 @@ spec:
                 uri:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
                   description: 'uri (bibo:uri, domain rdfs:Resource, range rdfs:Literal, no declared domain)'
+            claim:
+              type: object
+              description: 'claim properties whose domain is time:GeneralDateTimeDescription or one of its super-classes'
+              additionalProperties: false
+              properties:
+                inGraph:
+                  $ref: "https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-EntityRefs"
+                  description: 'Identifies the graph that governs the record. (claim:inGraph, domain rdfs:Resource, range prov:Entity, no declared domain)'
+                challenges:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Identifies the assertion, membership or proposition that the challenger disputes. (claim:challenges, domain rdfs:Resource, range none, no declared domain)'
+                materialises:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Links a local context Statement to the original context Statement it reproduces. (claim:materialises, domain rdfs:Resource, range none, no declared domain)'
+                reliedOnPromotion:
+                  $ref: "https://iac.chthonios.org/json-schemas/claim-chthonios-org-v1-PromotionRefs"
+                  description: 'Identifies a Promotion on which the subject relied. (claim:reliedOnPromotion, domain rdfs:Resource, range claim:Promotion, no declared domain)'
             commitment:
               type: object
               description: 'commitment properties whose domain is time:GeneralDateTimeDescription or one of its super-classes'
@@ -6961,7 +7063,7 @@ metadata:
     iac.chthonios.org/version: '1.0.0'
     time.chthonios.org/class: 'time:GeneralDurationDescription'
     time.chthonios.org/super-classes: 'time:TemporalDuration, rdfs:Resource'
-    time.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, memory/resources.yaml, commitment/resources.yaml'
+    time.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml'
 spec:
   apiVersion: 'time.chthonios.org/v1'
   kind: GeneralDurationDescription
@@ -7048,6 +7150,23 @@ spec:
                 uri:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
                   description: 'uri (bibo:uri, domain rdfs:Resource, range rdfs:Literal, no declared domain)'
+            claim:
+              type: object
+              description: 'claim properties whose domain is time:GeneralDurationDescription or one of its super-classes'
+              additionalProperties: false
+              properties:
+                inGraph:
+                  $ref: "https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-EntityRefs"
+                  description: 'Identifies the graph that governs the record. (claim:inGraph, domain rdfs:Resource, range prov:Entity, no declared domain)'
+                challenges:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Identifies the assertion, membership or proposition that the challenger disputes. (claim:challenges, domain rdfs:Resource, range none, no declared domain)'
+                materialises:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Links a local context Statement to the original context Statement it reproduces. (claim:materialises, domain rdfs:Resource, range none, no declared domain)'
+                reliedOnPromotion:
+                  $ref: "https://iac.chthonios.org/json-schemas/claim-chthonios-org-v1-PromotionRefs"
+                  description: 'Identifies a Promotion on which the subject relied. (claim:reliedOnPromotion, domain rdfs:Resource, range claim:Promotion, no declared domain)'
             commitment:
               type: object
               description: 'commitment properties whose domain is time:GeneralDurationDescription or one of its super-classes'
@@ -8113,7 +8232,7 @@ metadata:
     iac.chthonios.org/version: '1.0.0'
     time.chthonios.org/class: 'time:Instant'
     time.chthonios.org/super-classes: 'time:TemporalEntity, owl:Thing, rdfs:Resource'
-    time.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, memory/resources.yaml, commitment/resources.yaml'
+    time.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml'
 spec:
   apiVersion: 'time.chthonios.org/v1'
   kind: Instant
@@ -8200,6 +8319,23 @@ spec:
                 uri:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
                   description: 'uri (bibo:uri, domain rdfs:Resource, range rdfs:Literal, no declared domain)'
+            claim:
+              type: object
+              description: 'claim properties whose domain is time:Instant or one of its super-classes'
+              additionalProperties: false
+              properties:
+                inGraph:
+                  $ref: "https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-EntityRefs"
+                  description: 'Identifies the graph that governs the record. (claim:inGraph, domain rdfs:Resource, range prov:Entity, no declared domain)'
+                challenges:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Identifies the assertion, membership or proposition that the challenger disputes. (claim:challenges, domain rdfs:Resource, range none, no declared domain)'
+                materialises:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Links a local context Statement to the original context Statement it reproduces. (claim:materialises, domain rdfs:Resource, range none, no declared domain)'
+                reliedOnPromotion:
+                  $ref: "https://iac.chthonios.org/json-schemas/claim-chthonios-org-v1-PromotionRefs"
+                  description: 'Identifies a Promotion on which the subject relied. (claim:reliedOnPromotion, domain rdfs:Resource, range claim:Promotion, no declared domain)'
             commitment:
               type: object
               description: 'commitment properties whose domain is time:Instant or one of its super-classes'
@@ -9292,7 +9428,7 @@ metadata:
     iac.chthonios.org/version: '1.0.0'
     time.chthonios.org/class: 'time:Interval'
     time.chthonios.org/super-classes: 'time:TemporalEntity, owl:Thing, rdfs:Resource'
-    time.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, memory/resources.yaml, commitment/resources.yaml'
+    time.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml'
 spec:
   apiVersion: 'time.chthonios.org/v1'
   kind: Interval
@@ -9379,6 +9515,23 @@ spec:
                 uri:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
                   description: 'uri (bibo:uri, domain rdfs:Resource, range rdfs:Literal, no declared domain)'
+            claim:
+              type: object
+              description: 'claim properties whose domain is time:Interval or one of its super-classes'
+              additionalProperties: false
+              properties:
+                inGraph:
+                  $ref: "https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-EntityRefs"
+                  description: 'Identifies the graph that governs the record. (claim:inGraph, domain rdfs:Resource, range prov:Entity, no declared domain)'
+                challenges:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Identifies the assertion, membership or proposition that the challenger disputes. (claim:challenges, domain rdfs:Resource, range none, no declared domain)'
+                materialises:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Links a local context Statement to the original context Statement it reproduces. (claim:materialises, domain rdfs:Resource, range none, no declared domain)'
+                reliedOnPromotion:
+                  $ref: "https://iac.chthonios.org/json-schemas/claim-chthonios-org-v1-PromotionRefs"
+                  description: 'Identifies a Promotion on which the subject relied. (claim:reliedOnPromotion, domain rdfs:Resource, range claim:Promotion, no declared domain)'
             commitment:
               type: object
               description: 'commitment properties whose domain is time:Interval or one of its super-classes'
@@ -10450,7 +10603,7 @@ metadata:
     iac.chthonios.org/version: '1.0.0'
     time.chthonios.org/class: 'time:January'
     time.chthonios.org/super-classes: 'time:DateTimeDescription, time:GeneralDateTimeDescription, time:TemporalPosition, rdfs:Resource'
-    time.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, memory/resources.yaml, commitment/resources.yaml'
+    time.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml'
 spec:
   apiVersion: 'time.chthonios.org/v1'
   kind: January
@@ -10537,6 +10690,23 @@ spec:
                 uri:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
                   description: 'uri (bibo:uri, domain rdfs:Resource, range rdfs:Literal, no declared domain)'
+            claim:
+              type: object
+              description: 'claim properties whose domain is time:January or one of its super-classes'
+              additionalProperties: false
+              properties:
+                inGraph:
+                  $ref: "https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-EntityRefs"
+                  description: 'Identifies the graph that governs the record. (claim:inGraph, domain rdfs:Resource, range prov:Entity, no declared domain)'
+                challenges:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Identifies the assertion, membership or proposition that the challenger disputes. (claim:challenges, domain rdfs:Resource, range none, no declared domain)'
+                materialises:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Links a local context Statement to the original context Statement it reproduces. (claim:materialises, domain rdfs:Resource, range none, no declared domain)'
+                reliedOnPromotion:
+                  $ref: "https://iac.chthonios.org/json-schemas/claim-chthonios-org-v1-PromotionRefs"
+                  description: 'Identifies a Promotion on which the subject relied. (claim:reliedOnPromotion, domain rdfs:Resource, range claim:Promotion, no declared domain)'
             commitment:
               type: object
               description: 'commitment properties whose domain is time:January or one of its super-classes'
@@ -11614,7 +11784,7 @@ metadata:
     iac.chthonios.org/version: '1.0.0'
     time.chthonios.org/class: 'time:MonthOfYear'
     time.chthonios.org/super-classes: 'time:DateTimeDescription, time:GeneralDateTimeDescription, time:TemporalPosition, rdfs:Resource'
-    time.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, memory/resources.yaml, commitment/resources.yaml'
+    time.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml'
 spec:
   apiVersion: 'time.chthonios.org/v1'
   kind: MonthOfYear
@@ -11701,6 +11871,23 @@ spec:
                 uri:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
                   description: 'uri (bibo:uri, domain rdfs:Resource, range rdfs:Literal, no declared domain)'
+            claim:
+              type: object
+              description: 'claim properties whose domain is time:MonthOfYear or one of its super-classes'
+              additionalProperties: false
+              properties:
+                inGraph:
+                  $ref: "https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-EntityRefs"
+                  description: 'Identifies the graph that governs the record. (claim:inGraph, domain rdfs:Resource, range prov:Entity, no declared domain)'
+                challenges:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Identifies the assertion, membership or proposition that the challenger disputes. (claim:challenges, domain rdfs:Resource, range none, no declared domain)'
+                materialises:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Links a local context Statement to the original context Statement it reproduces. (claim:materialises, domain rdfs:Resource, range none, no declared domain)'
+                reliedOnPromotion:
+                  $ref: "https://iac.chthonios.org/json-schemas/claim-chthonios-org-v1-PromotionRefs"
+                  description: 'Identifies a Promotion on which the subject relied. (claim:reliedOnPromotion, domain rdfs:Resource, range claim:Promotion, no declared domain)'
             commitment:
               type: object
               description: 'commitment properties whose domain is time:MonthOfYear or one of its super-classes'
@@ -12778,7 +12965,7 @@ metadata:
     iac.chthonios.org/version: '1.0.0'
     time.chthonios.org/class: 'time:ProperInterval'
     time.chthonios.org/super-classes: 'time:Interval, time:TemporalEntity, owl:Thing, rdfs:Resource'
-    time.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, memory/resources.yaml, commitment/resources.yaml'
+    time.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml'
 spec:
   apiVersion: 'time.chthonios.org/v1'
   kind: ProperInterval
@@ -12865,6 +13052,23 @@ spec:
                 uri:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
                   description: 'uri (bibo:uri, domain rdfs:Resource, range rdfs:Literal, no declared domain)'
+            claim:
+              type: object
+              description: 'claim properties whose domain is time:ProperInterval or one of its super-classes'
+              additionalProperties: false
+              properties:
+                inGraph:
+                  $ref: "https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-EntityRefs"
+                  description: 'Identifies the graph that governs the record. (claim:inGraph, domain rdfs:Resource, range prov:Entity, no declared domain)'
+                challenges:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Identifies the assertion, membership or proposition that the challenger disputes. (claim:challenges, domain rdfs:Resource, range none, no declared domain)'
+                materialises:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Links a local context Statement to the original context Statement it reproduces. (claim:materialises, domain rdfs:Resource, range none, no declared domain)'
+                reliedOnPromotion:
+                  $ref: "https://iac.chthonios.org/json-schemas/claim-chthonios-org-v1-PromotionRefs"
+                  description: 'Identifies a Promotion on which the subject relied. (claim:reliedOnPromotion, domain rdfs:Resource, range claim:Promotion, no declared domain)'
             commitment:
               type: object
               description: 'commitment properties whose domain is time:ProperInterval or one of its super-classes'
@@ -13981,7 +14185,7 @@ metadata:
     iac.chthonios.org/version: '1.0.0'
     time.chthonios.org/class: 'time:TRS'
     time.chthonios.org/super-classes: 'rdfs:Resource'
-    time.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, memory/resources.yaml, commitment/resources.yaml'
+    time.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml'
 spec:
   apiVersion: 'time.chthonios.org/v1'
   kind: TRS
@@ -14068,6 +14272,23 @@ spec:
                 uri:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
                   description: 'uri (bibo:uri, domain rdfs:Resource, range rdfs:Literal, no declared domain)'
+            claim:
+              type: object
+              description: 'claim properties whose domain is time:TRS or one of its super-classes'
+              additionalProperties: false
+              properties:
+                inGraph:
+                  $ref: "https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-EntityRefs"
+                  description: 'Identifies the graph that governs the record. (claim:inGraph, domain rdfs:Resource, range prov:Entity, no declared domain)'
+                challenges:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Identifies the assertion, membership or proposition that the challenger disputes. (claim:challenges, domain rdfs:Resource, range none, no declared domain)'
+                materialises:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Links a local context Statement to the original context Statement it reproduces. (claim:materialises, domain rdfs:Resource, range none, no declared domain)'
+                reliedOnPromotion:
+                  $ref: "https://iac.chthonios.org/json-schemas/claim-chthonios-org-v1-PromotionRefs"
+                  description: 'Identifies a Promotion on which the subject relied. (claim:reliedOnPromotion, domain rdfs:Resource, range claim:Promotion, no declared domain)'
             commitment:
               type: object
               description: 'commitment properties whose domain is time:TRS or one of its super-classes'
@@ -15112,7 +15333,7 @@ metadata:
     iac.chthonios.org/version: '1.0.0'
     time.chthonios.org/class: 'time:TemporalDuration'
     time.chthonios.org/super-classes: 'rdfs:Resource'
-    time.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, memory/resources.yaml, commitment/resources.yaml'
+    time.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml'
 spec:
   apiVersion: 'time.chthonios.org/v1'
   kind: TemporalDuration
@@ -15199,6 +15420,23 @@ spec:
                 uri:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
                   description: 'uri (bibo:uri, domain rdfs:Resource, range rdfs:Literal, no declared domain)'
+            claim:
+              type: object
+              description: 'claim properties whose domain is time:TemporalDuration or one of its super-classes'
+              additionalProperties: false
+              properties:
+                inGraph:
+                  $ref: "https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-EntityRefs"
+                  description: 'Identifies the graph that governs the record. (claim:inGraph, domain rdfs:Resource, range prov:Entity, no declared domain)'
+                challenges:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Identifies the assertion, membership or proposition that the challenger disputes. (claim:challenges, domain rdfs:Resource, range none, no declared domain)'
+                materialises:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Links a local context Statement to the original context Statement it reproduces. (claim:materialises, domain rdfs:Resource, range none, no declared domain)'
+                reliedOnPromotion:
+                  $ref: "https://iac.chthonios.org/json-schemas/claim-chthonios-org-v1-PromotionRefs"
+                  description: 'Identifies a Promotion on which the subject relied. (claim:reliedOnPromotion, domain rdfs:Resource, range claim:Promotion, no declared domain)'
             commitment:
               type: object
               description: 'commitment properties whose domain is time:TemporalDuration or one of its super-classes'
@@ -16243,7 +16481,7 @@ metadata:
     iac.chthonios.org/version: '1.0.0'
     time.chthonios.org/class: 'time:TemporalEntity'
     time.chthonios.org/super-classes: 'owl:Thing, rdfs:Resource'
-    time.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, memory/resources.yaml, commitment/resources.yaml'
+    time.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml'
 spec:
   apiVersion: 'time.chthonios.org/v1'
   kind: TemporalEntity
@@ -16330,6 +16568,23 @@ spec:
                 uri:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
                   description: 'uri (bibo:uri, domain rdfs:Resource, range rdfs:Literal, no declared domain)'
+            claim:
+              type: object
+              description: 'claim properties whose domain is time:TemporalEntity or one of its super-classes'
+              additionalProperties: false
+              properties:
+                inGraph:
+                  $ref: "https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-EntityRefs"
+                  description: 'Identifies the graph that governs the record. (claim:inGraph, domain rdfs:Resource, range prov:Entity, no declared domain)'
+                challenges:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Identifies the assertion, membership or proposition that the challenger disputes. (claim:challenges, domain rdfs:Resource, range none, no declared domain)'
+                materialises:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Links a local context Statement to the original context Statement it reproduces. (claim:materialises, domain rdfs:Resource, range none, no declared domain)'
+                reliedOnPromotion:
+                  $ref: "https://iac.chthonios.org/json-schemas/claim-chthonios-org-v1-PromotionRefs"
+                  description: 'Identifies a Promotion on which the subject relied. (claim:reliedOnPromotion, domain rdfs:Resource, range claim:Promotion, no declared domain)'
             commitment:
               type: object
               description: 'commitment properties whose domain is time:TemporalEntity or one of its super-classes'
@@ -17398,7 +17653,7 @@ metadata:
     iac.chthonios.org/version: '1.0.0'
     time.chthonios.org/class: 'time:TemporalPosition'
     time.chthonios.org/super-classes: 'rdfs:Resource'
-    time.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, memory/resources.yaml, commitment/resources.yaml'
+    time.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml'
 spec:
   apiVersion: 'time.chthonios.org/v1'
   kind: TemporalPosition
@@ -17485,6 +17740,23 @@ spec:
                 uri:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
                   description: 'uri (bibo:uri, domain rdfs:Resource, range rdfs:Literal, no declared domain)'
+            claim:
+              type: object
+              description: 'claim properties whose domain is time:TemporalPosition or one of its super-classes'
+              additionalProperties: false
+              properties:
+                inGraph:
+                  $ref: "https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-EntityRefs"
+                  description: 'Identifies the graph that governs the record. (claim:inGraph, domain rdfs:Resource, range prov:Entity, no declared domain)'
+                challenges:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Identifies the assertion, membership or proposition that the challenger disputes. (claim:challenges, domain rdfs:Resource, range none, no declared domain)'
+                materialises:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Links a local context Statement to the original context Statement it reproduces. (claim:materialises, domain rdfs:Resource, range none, no declared domain)'
+                reliedOnPromotion:
+                  $ref: "https://iac.chthonios.org/json-schemas/claim-chthonios-org-v1-PromotionRefs"
+                  description: 'Identifies a Promotion on which the subject relied. (claim:reliedOnPromotion, domain rdfs:Resource, range claim:Promotion, no declared domain)'
             commitment:
               type: object
               description: 'commitment properties whose domain is time:TemporalPosition or one of its super-classes'
@@ -18529,7 +18801,7 @@ metadata:
     iac.chthonios.org/version: '1.0.0'
     time.chthonios.org/class: 'time:TemporalUnit'
     time.chthonios.org/super-classes: 'time:TemporalDuration, rdfs:Resource'
-    time.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, memory/resources.yaml, commitment/resources.yaml'
+    time.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml'
 spec:
   apiVersion: 'time.chthonios.org/v1'
   kind: TemporalUnit
@@ -18616,6 +18888,23 @@ spec:
                 uri:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
                   description: 'uri (bibo:uri, domain rdfs:Resource, range rdfs:Literal, no declared domain)'
+            claim:
+              type: object
+              description: 'claim properties whose domain is time:TemporalUnit or one of its super-classes'
+              additionalProperties: false
+              properties:
+                inGraph:
+                  $ref: "https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-EntityRefs"
+                  description: 'Identifies the graph that governs the record. (claim:inGraph, domain rdfs:Resource, range prov:Entity, no declared domain)'
+                challenges:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Identifies the assertion, membership or proposition that the challenger disputes. (claim:challenges, domain rdfs:Resource, range none, no declared domain)'
+                materialises:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Links a local context Statement to the original context Statement it reproduces. (claim:materialises, domain rdfs:Resource, range none, no declared domain)'
+                reliedOnPromotion:
+                  $ref: "https://iac.chthonios.org/json-schemas/claim-chthonios-org-v1-PromotionRefs"
+                  description: 'Identifies a Promotion on which the subject relied. (claim:reliedOnPromotion, domain rdfs:Resource, range claim:Promotion, no declared domain)'
             commitment:
               type: object
               description: 'commitment properties whose domain is time:TemporalUnit or one of its super-classes'
@@ -19660,7 +19949,7 @@ metadata:
     iac.chthonios.org/version: '1.0.0'
     time.chthonios.org/class: 'time:TimePosition'
     time.chthonios.org/super-classes: 'time:TemporalPosition, rdfs:Resource'
-    time.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, memory/resources.yaml, commitment/resources.yaml'
+    time.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml'
 spec:
   apiVersion: 'time.chthonios.org/v1'
   kind: TimePosition
@@ -19747,6 +20036,23 @@ spec:
                 uri:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
                   description: 'uri (bibo:uri, domain rdfs:Resource, range rdfs:Literal, no declared domain)'
+            claim:
+              type: object
+              description: 'claim properties whose domain is time:TimePosition or one of its super-classes'
+              additionalProperties: false
+              properties:
+                inGraph:
+                  $ref: "https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-EntityRefs"
+                  description: 'Identifies the graph that governs the record. (claim:inGraph, domain rdfs:Resource, range prov:Entity, no declared domain)'
+                challenges:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Identifies the assertion, membership or proposition that the challenger disputes. (claim:challenges, domain rdfs:Resource, range none, no declared domain)'
+                materialises:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Links a local context Statement to the original context Statement it reproduces. (claim:materialises, domain rdfs:Resource, range none, no declared domain)'
+                reliedOnPromotion:
+                  $ref: "https://iac.chthonios.org/json-schemas/claim-chthonios-org-v1-PromotionRefs"
+                  description: 'Identifies a Promotion on which the subject relied. (claim:reliedOnPromotion, domain rdfs:Resource, range claim:Promotion, no declared domain)'
             commitment:
               type: object
               description: 'commitment properties whose domain is time:TimePosition or one of its super-classes'
@@ -20797,7 +21103,7 @@ metadata:
     iac.chthonios.org/version: '1.0.0'
     time.chthonios.org/class: 'time:TimeZone'
     time.chthonios.org/super-classes: 'rdfs:Resource'
-    time.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, memory/resources.yaml, commitment/resources.yaml'
+    time.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml'
 spec:
   apiVersion: 'time.chthonios.org/v1'
   kind: TimeZone
@@ -20884,6 +21190,23 @@ spec:
                 uri:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
                   description: 'uri (bibo:uri, domain rdfs:Resource, range rdfs:Literal, no declared domain)'
+            claim:
+              type: object
+              description: 'claim properties whose domain is time:TimeZone or one of its super-classes'
+              additionalProperties: false
+              properties:
+                inGraph:
+                  $ref: "https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-EntityRefs"
+                  description: 'Identifies the graph that governs the record. (claim:inGraph, domain rdfs:Resource, range prov:Entity, no declared domain)'
+                challenges:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Identifies the assertion, membership or proposition that the challenger disputes. (claim:challenges, domain rdfs:Resource, range none, no declared domain)'
+                materialises:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Links a local context Statement to the original context Statement it reproduces. (claim:materialises, domain rdfs:Resource, range none, no declared domain)'
+                reliedOnPromotion:
+                  $ref: "https://iac.chthonios.org/json-schemas/claim-chthonios-org-v1-PromotionRefs"
+                  description: 'Identifies a Promotion on which the subject relied. (claim:reliedOnPromotion, domain rdfs:Resource, range claim:Promotion, no declared domain)'
             commitment:
               type: object
               description: 'commitment properties whose domain is time:TimeZone or one of its super-classes'
@@ -21928,7 +22251,7 @@ metadata:
     iac.chthonios.org/version: '1.0.0'
     time.chthonios.org/class: 'time:Year'
     time.chthonios.org/super-classes: 'time:DurationDescription, time:GeneralDurationDescription, time:TemporalDuration, rdfs:Resource'
-    time.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, memory/resources.yaml, commitment/resources.yaml'
+    time.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml'
 spec:
   apiVersion: 'time.chthonios.org/v1'
   kind: Year
@@ -22015,6 +22338,23 @@ spec:
                 uri:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
                   description: 'uri (bibo:uri, domain rdfs:Resource, range rdfs:Literal, no declared domain)'
+            claim:
+              type: object
+              description: 'claim properties whose domain is time:Year or one of its super-classes'
+              additionalProperties: false
+              properties:
+                inGraph:
+                  $ref: "https://iac.chthonios.org/json-schemas/prov-chthonios-org-v1-EntityRefs"
+                  description: 'Identifies the graph that governs the record. (claim:inGraph, domain rdfs:Resource, range prov:Entity, no declared domain)'
+                challenges:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Identifies the assertion, membership or proposition that the challenger disputes. (claim:challenges, domain rdfs:Resource, range none, no declared domain)'
+                materialises:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
+                  description: 'Links a local context Statement to the original context Statement it reproduces. (claim:materialises, domain rdfs:Resource, range none, no declared domain)'
+                reliedOnPromotion:
+                  $ref: "https://iac.chthonios.org/json-schemas/claim-chthonios-org-v1-PromotionRefs"
+                  description: 'Identifies a Promotion on which the subject relied. (claim:reliedOnPromotion, domain rdfs:Resource, range claim:Promotion, no declared domain)'
             commitment:
               type: object
               description: 'commitment properties whose domain is time:Year or one of its super-classes'
