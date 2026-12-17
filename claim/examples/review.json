@@ -1,0 +1,203 @@
+{
+  "coverage": "complete",
+  "owners": [
+    {
+      "graph": {"apiVersion":"prov.chthonios.org/v1","kind":"Entity","namespace":"claim-demo","name":"challenge-log"},
+      "owner": {"apiVersion":"prov.chthonios.org/v1","kind":"Person","namespace":"claim-demo","name":"challenger"}
+    }
+  ],
+  "bindings": [
+    {
+      "link": {"apiVersion":"context.chthonios.org/v1","kind":"Statement","namespace":"claim-demo","name":"use-1"},
+      "side": "object",
+      "endpoint": {"apiVersion":"claim.chthonios.org/v1","kind":"Promotion","namespace":"claim-demo","name":"P1"},
+      "recordedAt": "2026-12-17T03:25:00Z",
+      "issuer": "urn:example:ledger",
+      "identity": "urn:record:P1",
+      "revision": "1"
+    },
+    {
+      "link": {"apiVersion":"context.chthonios.org/v1","kind":"Statement","namespace":"claim-demo","name":"use-2"},
+      "side": "object",
+      "endpoint": {"apiVersion":"claim.chthonios.org/v1","kind":"Promotion","namespace":"claim-demo","name":"P2"},
+      "recordedAt": "2026-12-17T03:25:00Z",
+      "issuer": "urn:example:ledger",
+      "identity": "urn:record:P2",
+      "revision": "1"
+    },
+    {
+      "link": {"apiVersion":"context.chthonios.org/v1","kind":"Statement","namespace":"claim-demo","name":"challenge"},
+      "side": "object",
+      "endpoint": {"apiVersion":"context.chthonios.org/v1","kind":"Statement","namespace":"claim-demo","name":"S-orders"},
+      "recordedAt": "2026-12-17T03:30:00Z",
+      "issuer": "urn:example:ledger",
+      "identity": "urn:record:S-orders",
+      "revision": "1"
+    },
+    {
+      "link": {"apiVersion":"context.chthonios.org/v1","kind":"Statement","namespace":"claim-demo","name":"suspend-actor"},
+      "side": "object",
+      "endpoint": {"apiVersion":"prov.chthonios.org/v1","kind":"Organization","namespace":"claim-demo","name":"billing-authority"},
+      "recordedAt": "2026-12-17T03:35:00Z",
+      "issuer": "urn:example:ledger",
+      "identity": "urn:record:billing-authority",
+      "revision": "1"
+    },
+    {
+      "link": {"apiVersion":"context.chthonios.org/v1","kind":"Statement","namespace":"claim-demo","name":"suspend-policy"},
+      "side": "object",
+      "endpoint": {"apiVersion":"prov.chthonios.org/v1","kind":"Plan","namespace":"claim-demo","name":"billing-policy"},
+      "recordedAt": "2026-12-17T03:35:00Z",
+      "issuer": "urn:example:ledger",
+      "identity": "urn:record:billing-policy",
+      "revision": "1"
+    },
+    {
+      "link": {"apiVersion":"context.chthonios.org/v1","kind":"Statement","namespace":"claim-demo","name":"suspend-target"},
+      "side": "object",
+      "endpoint": {"apiVersion":"claim.chthonios.org/v1","kind":"Promotion","namespace":"claim-demo","name":"P1"},
+      "recordedAt": "2026-12-17T03:35:00Z",
+      "issuer": "urn:example:ledger",
+      "identity": "urn:record:P1",
+      "revision": "1"
+    },
+    {
+      "link": {"apiVersion":"context.chthonios.org/v1","kind":"Statement","namespace":"claim-demo","name":"pause-target"},
+      "side": "object",
+      "endpoint": {"apiVersion":"claim.chthonios.org/v1","kind":"Promotion","namespace":"claim-demo","name":"P1"},
+      "recordedAt": "2026-12-17T03:35:00Z",
+      "issuer": "urn:example:ledger",
+      "identity": "urn:record:P1",
+      "revision": "1"
+    },
+    {
+      "link": {"apiVersion":"context.chthonios.org/v1","kind":"Statement","namespace":"claim-demo","name":"pause-decision"},
+      "side": "object",
+      "endpoint": {"apiVersion":"commitment.chthonios.org/v1","kind":"Decision","namespace":"claim-demo","name":"suspend"},
+      "recordedAt": "2026-12-17T03:35:00Z",
+      "issuer": "urn:example:ledger",
+      "identity": "urn:record:suspend",
+      "revision": "1"
+    },
+    {
+      "link": {"apiVersion":"context.chthonios.org/v1","kind":"Statement","namespace":"claim-demo","name":"pause-basis"},
+      "side": "object",
+      "endpoint": {"apiVersion":"context.chthonios.org/v1","kind":"Statement","namespace":"claim-demo","name":"challenge"},
+      "recordedAt": "2026-12-17T03:35:00Z",
+      "issuer": "urn:example:ledger",
+      "identity": "urn:record:challenge",
+      "revision": "1"
+    }
+  ],
+  "links": [
+    {"apiVersion":"context.chthonios.org/v1","kind":"Statement","namespace":"claim-demo","name":"canonical-1"},
+    {"apiVersion":"context.chthonios.org/v1","kind":"Statement","namespace":"claim-demo","name":"source-orders"},
+    {"apiVersion":"context.chthonios.org/v1","kind":"Statement","namespace":"claim-demo","name":"source-billing"},
+    {"apiVersion":"context.chthonios.org/v1","kind":"Statement","namespace":"claim-demo","name":"D1-examined-S-orders"},
+    {"apiVersion":"context.chthonios.org/v1","kind":"Statement","namespace":"claim-demo","name":"D1-examined-S-billing"},
+    {"apiVersion":"context.chthonios.org/v1","kind":"Statement","namespace":"claim-demo","name":"admit-1-review"},
+    {"apiVersion":"context.chthonios.org/v1","kind":"Statement","namespace":"claim-demo","name":"canonical-2"},
+    {"apiVersion":"context.chthonios.org/v1","kind":"Statement","namespace":"claim-demo","name":"member-Q1"},
+    {"apiVersion":"context.chthonios.org/v1","kind":"Statement","namespace":"claim-demo","name":"member-Q2"},
+    {"apiVersion":"context.chthonios.org/v1","kind":"Statement","namespace":"claim-demo","name":"D2-examined-K2"},
+    {"apiVersion":"context.chthonios.org/v1","kind":"Statement","namespace":"claim-demo","name":"D2-examined-Q1"},
+    {"apiVersion":"context.chthonios.org/v1","kind":"Statement","namespace":"claim-demo","name":"D2-examined-Q2"},
+    {"apiVersion":"context.chthonios.org/v1","kind":"Statement","namespace":"claim-demo","name":"admit-2-review"},
+    {"apiVersion":"context.chthonios.org/v1","kind":"Statement","namespace":"claim-demo","name":"review-1-orders"},
+    {"apiVersion":"context.chthonios.org/v1","kind":"Statement","namespace":"claim-demo","name":"review-1-terms"},
+    {"apiVersion":"context.chthonios.org/v1","kind":"Statement","namespace":"claim-demo","name":"decision-1-basis"},
+    {"apiVersion":"context.chthonios.org/v1","kind":"Statement","namespace":"claim-demo","name":"P1-claim"},
+    {"apiVersion":"context.chthonios.org/v1","kind":"Statement","namespace":"claim-demo","name":"P1-authorised"},
+    {"apiVersion":"context.chthonios.org/v1","kind":"Statement","namespace":"claim-demo","name":"review-2-terms"},
+    {"apiVersion":"context.chthonios.org/v1","kind":"Statement","namespace":"claim-demo","name":"decision-2-basis"},
+    {"apiVersion":"context.chthonios.org/v1","kind":"Statement","namespace":"claim-demo","name":"P2-claim"},
+    {"apiVersion":"context.chthonios.org/v1","kind":"Statement","namespace":"claim-demo","name":"P2-authorised"},
+    {"apiVersion":"context.chthonios.org/v1","kind":"Statement","namespace":"claim-demo","name":"P2-local-K2"},
+    {"apiVersion":"context.chthonios.org/v1","kind":"Statement","namespace":"claim-demo","name":"P2-local-Q1"},
+    {"apiVersion":"context.chthonios.org/v1","kind":"Statement","namespace":"claim-demo","name":"P2-local-Q2"},
+    {"apiVersion":"context.chthonios.org/v1","kind":"Statement","namespace":"claim-demo","name":"use-1"},
+    {"apiVersion":"context.chthonios.org/v1","kind":"Statement","namespace":"claim-demo","name":"use-2"},
+    {"apiVersion":"context.chthonios.org/v1","kind":"Statement","namespace":"claim-demo","name":"pause-target"}
+  ],
+  "grant": {
+    "actor": {"apiVersion":"prov.chthonios.org/v1","kind":"Organization","namespace":"claim-demo","name":"billing-authority"},
+    "scope": "Impact review",
+    "graphs": [
+      {"apiVersion":"prov.chthonios.org/v1","kind":"Entity","namespace":"claim-demo","name":"orders"},
+      {"apiVersion":"prov.chthonios.org/v1","kind":"Entity","namespace":"claim-demo","name":"billing"},
+      {"apiVersion":"prov.chthonios.org/v1","kind":"Entity","namespace":"claim-demo","name":"propositions"},
+      {"apiVersion":"prov.chthonios.org/v1","kind":"Entity","namespace":"claim-demo","name":"billing-knowledge"},
+      {"apiVersion":"prov.chthonios.org/v1","kind":"Entity","namespace":"claim-demo","name":"audit-knowledge"},
+      {"apiVersion":"prov.chthonios.org/v1","kind":"Entity","namespace":"claim-demo","name":"challenge-log"}
+    ],
+    "from": "2026-12-17T03:30:00Z",
+    "until": "2026-12-17T03:50:00Z"
+  },
+  "suspension": {
+    "authority": {"apiVersion":"prov.chthonios.org/v1","kind":"Organization","namespace":"claim-demo","name":"billing-authority"},
+    "scope": "Billing settlement",
+    "mandate": {"apiVersion":"prov.chthonios.org/v1","kind":"Plan","namespace":"claim-demo","name":"billing-policy"},
+    "promotion": {"apiVersion":"claim.chthonios.org/v1","kind":"Promotion","namespace":"claim-demo","name":"P1"},
+    "decision": {"apiVersion":"commitment.chthonios.org/v1","kind":"Decision","namespace":"claim-demo","name":"suspend"},
+    "effect": {"apiVersion":"commitment.chthonios.org/v1","kind":"Effect","namespace":"claim-demo","name":"pause"},
+    "decidedAt": "2026-12-17T03:35:00Z",
+    "effectiveFrom": "2026-12-17T03:40:00Z",
+    "effectiveUntil": "2026-12-17T03:45:00Z"
+  },
+  "dependencies": [
+    {
+      "link": {"apiVersion":"context.chthonios.org/v1","kind":"Statement","namespace":"claim-demo","name":"use-1"},
+      "graph": {"apiVersion":"prov.chthonios.org/v1","kind":"Entity","namespace":"claim-demo","name":"billing-knowledge"},
+      "subject": {"apiVersion":"prov.chthonios.org/v1","kind":"Entity","namespace":"claim-demo","name":"finding-1"},
+      "predicate": {"apiVersion":"owl.chthonios.org/v1","kind":"ObjectProperty","namespace":"claim","name":"reliedOnPromotion"}
+    },
+    {
+      "link": {"apiVersion":"context.chthonios.org/v1","kind":"Statement","namespace":"claim-demo","name":"use-2"},
+      "graph": {"apiVersion":"prov.chthonios.org/v1","kind":"Entity","namespace":"claim-demo","name":"audit-knowledge"},
+      "subject": {"apiVersion":"prov.chthonios.org/v1","kind":"Entity","namespace":"claim-demo","name":"finding-2"},
+      "predicate": {"apiVersion":"owl.chthonios.org/v1","kind":"ObjectProperty","namespace":"claim","name":"reliedOnPromotion"}
+    },
+    {
+      "link": {"apiVersion":"context.chthonios.org/v1","kind":"Statement","namespace":"claim-demo","name":"challenge"},
+      "graph": {"apiVersion":"prov.chthonios.org/v1","kind":"Entity","namespace":"claim-demo","name":"challenge-log"},
+      "subject": {"apiVersion":"prov.chthonios.org/v1","kind":"Entity","namespace":"claim-demo","name":"counterexample"},
+      "predicate": {"apiVersion":"owl.chthonios.org/v1","kind":"ObjectProperty","namespace":"claim","name":"challenges"}
+    },
+    {
+      "link": {"apiVersion":"context.chthonios.org/v1","kind":"Statement","namespace":"claim-demo","name":"suspend-actor"},
+      "graph": {"apiVersion":"prov.chthonios.org/v1","kind":"Entity","namespace":"claim-demo","name":"billing-knowledge"},
+      "subject": {"apiVersion":"commitment.chthonios.org/v1","kind":"Decision","namespace":"claim-demo","name":"suspend"},
+      "predicate": {"apiVersion":"owl.chthonios.org/v1","kind":"ObjectProperty","namespace":"commitment","name":"actor"}
+    },
+    {
+      "link": {"apiVersion":"context.chthonios.org/v1","kind":"Statement","namespace":"claim-demo","name":"suspend-policy"},
+      "graph": {"apiVersion":"prov.chthonios.org/v1","kind":"Entity","namespace":"claim-demo","name":"billing-knowledge"},
+      "subject": {"apiVersion":"commitment.chthonios.org/v1","kind":"Decision","namespace":"claim-demo","name":"suspend"},
+      "predicate": {"apiVersion":"owl.chthonios.org/v1","kind":"ObjectProperty","namespace":"commitment","name":"authorityBasis"}
+    },
+    {
+      "link": {"apiVersion":"context.chthonios.org/v1","kind":"Statement","namespace":"claim-demo","name":"suspend-target"},
+      "graph": {"apiVersion":"prov.chthonios.org/v1","kind":"Entity","namespace":"claim-demo","name":"billing-knowledge"},
+      "subject": {"apiVersion":"commitment.chthonios.org/v1","kind":"Decision","namespace":"claim-demo","name":"suspend"},
+      "predicate": {"apiVersion":"owl.chthonios.org/v1","kind":"ObjectProperty","namespace":"commitment","name":"addresses"}
+    },
+    {
+      "link": {"apiVersion":"context.chthonios.org/v1","kind":"Statement","namespace":"claim-demo","name":"pause-target"},
+      "graph": {"apiVersion":"prov.chthonios.org/v1","kind":"Entity","namespace":"claim-demo","name":"billing-knowledge"},
+      "subject": {"apiVersion":"commitment.chthonios.org/v1","kind":"Effect","namespace":"claim-demo","name":"pause"},
+      "predicate": {"apiVersion":"owl.chthonios.org/v1","kind":"ObjectProperty","namespace":"commitment","name":"affects"}
+    },
+    {
+      "link": {"apiVersion":"context.chthonios.org/v1","kind":"Statement","namespace":"claim-demo","name":"pause-decision"},
+      "graph": {"apiVersion":"prov.chthonios.org/v1","kind":"Entity","namespace":"claim-demo","name":"billing-knowledge"},
+      "subject": {"apiVersion":"commitment.chthonios.org/v1","kind":"Effect","namespace":"claim-demo","name":"pause"},
+      "predicate": {"apiVersion":"owl.chthonios.org/v1","kind":"ObjectProperty","namespace":"commitment","name":"followsDecision"}
+    },
+    {
+      "link": {"apiVersion":"context.chthonios.org/v1","kind":"Statement","namespace":"claim-demo","name":"pause-basis"},
+      "graph": {"apiVersion":"prov.chthonios.org/v1","kind":"Entity","namespace":"claim-demo","name":"billing-knowledge"},
+      "subject": {"apiVersion":"commitment.chthonios.org/v1","kind":"Effect","namespace":"claim-demo","name":"pause"},
+      "predicate": {"apiVersion":"owl.chthonios.org/v1","kind":"ObjectProperty","namespace":"commitment","name":"supportedBy"}
+    }
+  ]
+}

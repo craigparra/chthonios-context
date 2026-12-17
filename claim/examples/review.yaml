@@ -1,0 +1,413 @@
+---
+apiVersion: prov.chthonios.org/v1
+kind: Entity
+metadata: {"namespace":"claim-demo","name":"finding-1"}
+spec:
+  dcterms: {"title":"Billing identifies Ledger as reader using the Orders assertion and settlement terms."}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {"namespace":"claim-demo","name":"use-1","annotations":{"iac.chthonios.org/parent-resource":"prov.chthonios.org/v1/claim-demo/Entity/billing-knowledge"}}
+spec:
+  context: {"apiVersion":"prov.chthonios.org/v1","kind":"Entity","namespace":"claim-demo","name":"billing-knowledge"}
+  subject: {"apiVersion":"prov.chthonios.org/v1","kind":"Entity","namespace":"claim-demo","name":"finding-1"}
+  predicate: {"apiVersion":"owl.chthonios.org/v1","kind":"ObjectProperty","namespace":"claim","name":"reliedOnPromotion"}
+  object: {"apiVersion":"claim.chthonios.org/v1","kind":"Promotion","namespace":"claim-demo","name":"P1"}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {"namespace":"claim-demo","name":"use-1-status","annotations":{"iac.chthonios.org/parent-resource":"prov.chthonios.org/v1/claim-demo/Entity/billing-knowledge"}}
+spec:
+  context: {"apiVersion":"prov.chthonios.org/v1","kind":"Entity","namespace":"claim-demo","name":"billing-knowledge"}
+  subject: {"apiVersion":"context.chthonios.org/v1","kind":"Statement","namespace":"claim-demo","name":"use-1"}
+  predicate: {"apiVersion":"owl.chthonios.org/v1","kind":"ObjectProperty","namespace":"context","name":"status"}
+  object: {"apiVersion":"skos.chthonios.org/v1","kind":"Concept","namespace":"context","name":"accepted"}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {"namespace":"claim-demo","name":"use-1-object","annotations":{"iac.chthonios.org/parent-resource":"prov.chthonios.org/v1/claim-demo/Entity/billing-knowledge"}}
+spec:
+  context: {"apiVersion":"prov.chthonios.org/v1","kind":"Entity","namespace":"claim-demo","name":"billing-knowledge"}
+  subject: {"apiVersion":"context.chthonios.org/v1","kind":"Statement","namespace":"claim-demo","name":"use-1"}
+  predicate: {"apiVersion":"owl.chthonios.org/v1","kind":"ObjectProperty","namespace":"context","name":"objectRevision"}
+  object: {"apiVersion":"prov.chthonios.org/v1","kind":"Entity","namespace":"claim-demo","name":"pin-P1-billing-knowledge"}
+---
+apiVersion: prov.chthonios.org/v1
+kind: Entity
+metadata: {"namespace":"claim-demo","name":"finding-2"}
+spec:
+  dcterms: {"title":"Audit retains the finding because the independent contract trace establishes both reader and qualifications."}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {"namespace":"claim-demo","name":"use-2","annotations":{"iac.chthonios.org/parent-resource":"prov.chthonios.org/v1/claim-demo/Entity/audit-knowledge"}}
+spec:
+  context: {"apiVersion":"prov.chthonios.org/v1","kind":"Entity","namespace":"claim-demo","name":"audit-knowledge"}
+  subject: {"apiVersion":"prov.chthonios.org/v1","kind":"Entity","namespace":"claim-demo","name":"finding-2"}
+  predicate: {"apiVersion":"owl.chthonios.org/v1","kind":"ObjectProperty","namespace":"claim","name":"reliedOnPromotion"}
+  object: {"apiVersion":"claim.chthonios.org/v1","kind":"Promotion","namespace":"claim-demo","name":"P2"}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {"namespace":"claim-demo","name":"use-2-status","annotations":{"iac.chthonios.org/parent-resource":"prov.chthonios.org/v1/claim-demo/Entity/audit-knowledge"}}
+spec:
+  context: {"apiVersion":"prov.chthonios.org/v1","kind":"Entity","namespace":"claim-demo","name":"audit-knowledge"}
+  subject: {"apiVersion":"context.chthonios.org/v1","kind":"Statement","namespace":"claim-demo","name":"use-2"}
+  predicate: {"apiVersion":"owl.chthonios.org/v1","kind":"ObjectProperty","namespace":"context","name":"status"}
+  object: {"apiVersion":"skos.chthonios.org/v1","kind":"Concept","namespace":"context","name":"accepted"}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {"namespace":"claim-demo","name":"use-2-object","annotations":{"iac.chthonios.org/parent-resource":"prov.chthonios.org/v1/claim-demo/Entity/audit-knowledge"}}
+spec:
+  context: {"apiVersion":"prov.chthonios.org/v1","kind":"Entity","namespace":"claim-demo","name":"audit-knowledge"}
+  subject: {"apiVersion":"context.chthonios.org/v1","kind":"Statement","namespace":"claim-demo","name":"use-2"}
+  predicate: {"apiVersion":"owl.chthonios.org/v1","kind":"ObjectProperty","namespace":"context","name":"objectRevision"}
+  object: {"apiVersion":"prov.chthonios.org/v1","kind":"Entity","namespace":"claim-demo","name":"pin-P2-audit-knowledge"}
+---
+apiVersion: prov.chthonios.org/v1
+kind: Entity
+metadata: {"namespace":"claim-demo","name":"challenge-log"}
+spec:
+  dcterms: {"title":"Challenger observations"}
+---
+apiVersion: prov.chthonios.org/v1
+kind: Person
+metadata: {"namespace":"claim-demo","name":"challenger"}
+spec:
+  dcterms: {"title":"Orders reviewer"}
+---
+apiVersion: prov.chthonios.org/v1
+kind: Entity
+metadata: {"namespace":"claim-demo","name":"counterexample"}
+spec:
+  dcterms: {"title":"Orders export names a different reader for the same field."}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {"namespace":"claim-demo","name":"challenge","annotations":{"iac.chthonios.org/parent-resource":"prov.chthonios.org/v1/claim-demo/Entity/challenge-log"}}
+spec:
+  context: {"apiVersion":"prov.chthonios.org/v1","kind":"Entity","namespace":"claim-demo","name":"challenge-log"}
+  subject: {"apiVersion":"prov.chthonios.org/v1","kind":"Entity","namespace":"claim-demo","name":"counterexample"}
+  predicate: {"apiVersion":"owl.chthonios.org/v1","kind":"ObjectProperty","namespace":"claim","name":"challenges"}
+  object: {"apiVersion":"context.chthonios.org/v1","kind":"Statement","namespace":"claim-demo","name":"S-orders"}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {"namespace":"claim-demo","name":"challenge-status","annotations":{"iac.chthonios.org/parent-resource":"prov.chthonios.org/v1/claim-demo/Entity/challenge-log"}}
+spec:
+  context: {"apiVersion":"prov.chthonios.org/v1","kind":"Entity","namespace":"claim-demo","name":"challenge-log"}
+  subject: {"apiVersion":"context.chthonios.org/v1","kind":"Statement","namespace":"claim-demo","name":"challenge"}
+  predicate: {"apiVersion":"owl.chthonios.org/v1","kind":"ObjectProperty","namespace":"context","name":"status"}
+  object: {"apiVersion":"skos.chthonios.org/v1","kind":"Concept","namespace":"context","name":"accepted"}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {"namespace":"claim-demo","name":"challenge-object","annotations":{"iac.chthonios.org/parent-resource":"prov.chthonios.org/v1/claim-demo/Entity/challenge-log"}}
+spec:
+  context: {"apiVersion":"prov.chthonios.org/v1","kind":"Entity","namespace":"claim-demo","name":"challenge-log"}
+  subject: {"apiVersion":"context.chthonios.org/v1","kind":"Statement","namespace":"claim-demo","name":"challenge"}
+  predicate: {"apiVersion":"owl.chthonios.org/v1","kind":"ObjectProperty","namespace":"context","name":"objectRevision"}
+  object: {"apiVersion":"prov.chthonios.org/v1","kind":"Entity","namespace":"claim-demo","name":"pin-S-orders-challenge-log"}
+---
+apiVersion: prov.chthonios.org/v1
+kind: Entity
+metadata: {"namespace":"claim-demo","name":"pin-S-orders-challenge-log"}
+spec:
+  dcterms: {"title":"Revision of S-orders"}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {"namespace":"claim-demo","name":"pin-S-orders-challenge-log-revisionOf","annotations":{"iac.chthonios.org/parent-resource":"prov.chthonios.org/v1/claim-demo/Entity/challenge-log"}}
+spec:
+  context: {"apiVersion":"prov.chthonios.org/v1","kind":"Entity","namespace":"claim-demo","name":"challenge-log"}
+  subject: {"apiVersion":"prov.chthonios.org/v1","kind":"Entity","namespace":"claim-demo","name":"pin-S-orders-challenge-log"}
+  predicate: {"apiVersion":"owl.chthonios.org/v1","kind":"ObjectProperty","namespace":"context","name":"revisionOf"}
+  object: {"apiVersion":"context.chthonios.org/v1","kind":"Statement","namespace":"claim-demo","name":"S-orders"}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {"namespace":"claim-demo","name":"pin-S-orders-challenge-log-issuingContext","annotations":{"iac.chthonios.org/parent-resource":"prov.chthonios.org/v1/claim-demo/Entity/challenge-log"}}
+spec:
+  context: {"apiVersion":"prov.chthonios.org/v1","kind":"Entity","namespace":"claim-demo","name":"challenge-log"}
+  subject: {"apiVersion":"prov.chthonios.org/v1","kind":"Entity","namespace":"claim-demo","name":"pin-S-orders-challenge-log"}
+  predicate: {"apiVersion":"owl.chthonios.org/v1","kind":"DatatypeProperty","namespace":"context","name":"issuingContext"}
+  object: "urn:example:ledger"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {"namespace":"claim-demo","name":"pin-S-orders-challenge-log-resourceIdentity","annotations":{"iac.chthonios.org/parent-resource":"prov.chthonios.org/v1/claim-demo/Entity/challenge-log"}}
+spec:
+  context: {"apiVersion":"prov.chthonios.org/v1","kind":"Entity","namespace":"claim-demo","name":"challenge-log"}
+  subject: {"apiVersion":"prov.chthonios.org/v1","kind":"Entity","namespace":"claim-demo","name":"pin-S-orders-challenge-log"}
+  predicate: {"apiVersion":"owl.chthonios.org/v1","kind":"DatatypeProperty","namespace":"context","name":"resourceIdentity"}
+  object: "urn:record:S-orders"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {"namespace":"claim-demo","name":"pin-S-orders-challenge-log-resourceRevision","annotations":{"iac.chthonios.org/parent-resource":"prov.chthonios.org/v1/claim-demo/Entity/challenge-log"}}
+spec:
+  context: {"apiVersion":"prov.chthonios.org/v1","kind":"Entity","namespace":"claim-demo","name":"challenge-log"}
+  subject: {"apiVersion":"prov.chthonios.org/v1","kind":"Entity","namespace":"claim-demo","name":"pin-S-orders-challenge-log"}
+  predicate: {"apiVersion":"owl.chthonios.org/v1","kind":"DatatypeProperty","namespace":"context","name":"resourceRevision"}
+  object: "1"
+---
+apiVersion: commitment.chthonios.org/v1
+kind: Decision
+metadata: {"namespace":"claim-demo","name":"suspend"}
+spec:
+  dcterms: {"title":"Suspend Billing reliance pending review of the reader identity"}
+  commitment: {"decidedAt":"2026-12-17T03:35:00Z","authorisedScope":"Billing settlement","decisionType":{"apiVersion":"skos.chthonios.org/v1","kind":"Concept","namespace":"commitment","name":"amendment"}}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {"namespace":"claim-demo","name":"suspend-actor","annotations":{"iac.chthonios.org/parent-resource":"prov.chthonios.org/v1/claim-demo/Entity/billing-knowledge"}}
+spec:
+  context: {"apiVersion":"prov.chthonios.org/v1","kind":"Entity","namespace":"claim-demo","name":"billing-knowledge"}
+  subject: {"apiVersion":"commitment.chthonios.org/v1","kind":"Decision","namespace":"claim-demo","name":"suspend"}
+  predicate: {"apiVersion":"owl.chthonios.org/v1","kind":"ObjectProperty","namespace":"commitment","name":"actor"}
+  object: {"apiVersion":"prov.chthonios.org/v1","kind":"Organization","namespace":"claim-demo","name":"billing-authority"}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {"namespace":"claim-demo","name":"suspend-actor-status","annotations":{"iac.chthonios.org/parent-resource":"prov.chthonios.org/v1/claim-demo/Entity/billing-knowledge"}}
+spec:
+  context: {"apiVersion":"prov.chthonios.org/v1","kind":"Entity","namespace":"claim-demo","name":"billing-knowledge"}
+  subject: {"apiVersion":"context.chthonios.org/v1","kind":"Statement","namespace":"claim-demo","name":"suspend-actor"}
+  predicate: {"apiVersion":"owl.chthonios.org/v1","kind":"ObjectProperty","namespace":"context","name":"status"}
+  object: {"apiVersion":"skos.chthonios.org/v1","kind":"Concept","namespace":"context","name":"accepted"}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {"namespace":"claim-demo","name":"suspend-actor-object","annotations":{"iac.chthonios.org/parent-resource":"prov.chthonios.org/v1/claim-demo/Entity/billing-knowledge"}}
+spec:
+  context: {"apiVersion":"prov.chthonios.org/v1","kind":"Entity","namespace":"claim-demo","name":"billing-knowledge"}
+  subject: {"apiVersion":"context.chthonios.org/v1","kind":"Statement","namespace":"claim-demo","name":"suspend-actor"}
+  predicate: {"apiVersion":"owl.chthonios.org/v1","kind":"ObjectProperty","namespace":"context","name":"objectRevision"}
+  object: {"apiVersion":"prov.chthonios.org/v1","kind":"Entity","namespace":"claim-demo","name":"pin-billing-authority-billing-knowledge"}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {"namespace":"claim-demo","name":"suspend-policy","annotations":{"iac.chthonios.org/parent-resource":"prov.chthonios.org/v1/claim-demo/Entity/billing-knowledge"}}
+spec:
+  context: {"apiVersion":"prov.chthonios.org/v1","kind":"Entity","namespace":"claim-demo","name":"billing-knowledge"}
+  subject: {"apiVersion":"commitment.chthonios.org/v1","kind":"Decision","namespace":"claim-demo","name":"suspend"}
+  predicate: {"apiVersion":"owl.chthonios.org/v1","kind":"ObjectProperty","namespace":"commitment","name":"authorityBasis"}
+  object: {"apiVersion":"prov.chthonios.org/v1","kind":"Plan","namespace":"claim-demo","name":"billing-policy"}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {"namespace":"claim-demo","name":"suspend-policy-status","annotations":{"iac.chthonios.org/parent-resource":"prov.chthonios.org/v1/claim-demo/Entity/billing-knowledge"}}
+spec:
+  context: {"apiVersion":"prov.chthonios.org/v1","kind":"Entity","namespace":"claim-demo","name":"billing-knowledge"}
+  subject: {"apiVersion":"context.chthonios.org/v1","kind":"Statement","namespace":"claim-demo","name":"suspend-policy"}
+  predicate: {"apiVersion":"owl.chthonios.org/v1","kind":"ObjectProperty","namespace":"context","name":"status"}
+  object: {"apiVersion":"skos.chthonios.org/v1","kind":"Concept","namespace":"context","name":"accepted"}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {"namespace":"claim-demo","name":"suspend-policy-object","annotations":{"iac.chthonios.org/parent-resource":"prov.chthonios.org/v1/claim-demo/Entity/billing-knowledge"}}
+spec:
+  context: {"apiVersion":"prov.chthonios.org/v1","kind":"Entity","namespace":"claim-demo","name":"billing-knowledge"}
+  subject: {"apiVersion":"context.chthonios.org/v1","kind":"Statement","namespace":"claim-demo","name":"suspend-policy"}
+  predicate: {"apiVersion":"owl.chthonios.org/v1","kind":"ObjectProperty","namespace":"context","name":"objectRevision"}
+  object: {"apiVersion":"prov.chthonios.org/v1","kind":"Entity","namespace":"claim-demo","name":"pin-billing-policy-billing-knowledge"}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {"namespace":"claim-demo","name":"suspend-target","annotations":{"iac.chthonios.org/parent-resource":"prov.chthonios.org/v1/claim-demo/Entity/billing-knowledge"}}
+spec:
+  context: {"apiVersion":"prov.chthonios.org/v1","kind":"Entity","namespace":"claim-demo","name":"billing-knowledge"}
+  subject: {"apiVersion":"commitment.chthonios.org/v1","kind":"Decision","namespace":"claim-demo","name":"suspend"}
+  predicate: {"apiVersion":"owl.chthonios.org/v1","kind":"ObjectProperty","namespace":"commitment","name":"addresses"}
+  object: {"apiVersion":"claim.chthonios.org/v1","kind":"Promotion","namespace":"claim-demo","name":"P1"}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {"namespace":"claim-demo","name":"suspend-target-status","annotations":{"iac.chthonios.org/parent-resource":"prov.chthonios.org/v1/claim-demo/Entity/billing-knowledge"}}
+spec:
+  context: {"apiVersion":"prov.chthonios.org/v1","kind":"Entity","namespace":"claim-demo","name":"billing-knowledge"}
+  subject: {"apiVersion":"context.chthonios.org/v1","kind":"Statement","namespace":"claim-demo","name":"suspend-target"}
+  predicate: {"apiVersion":"owl.chthonios.org/v1","kind":"ObjectProperty","namespace":"context","name":"status"}
+  object: {"apiVersion":"skos.chthonios.org/v1","kind":"Concept","namespace":"context","name":"accepted"}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {"namespace":"claim-demo","name":"suspend-target-object","annotations":{"iac.chthonios.org/parent-resource":"prov.chthonios.org/v1/claim-demo/Entity/billing-knowledge"}}
+spec:
+  context: {"apiVersion":"prov.chthonios.org/v1","kind":"Entity","namespace":"claim-demo","name":"billing-knowledge"}
+  subject: {"apiVersion":"context.chthonios.org/v1","kind":"Statement","namespace":"claim-demo","name":"suspend-target"}
+  predicate: {"apiVersion":"owl.chthonios.org/v1","kind":"ObjectProperty","namespace":"context","name":"objectRevision"}
+  object: {"apiVersion":"prov.chthonios.org/v1","kind":"Entity","namespace":"claim-demo","name":"pin-P1-billing-knowledge"}
+---
+apiVersion: commitment.chthonios.org/v1
+kind: Effect
+metadata: {"namespace":"claim-demo","name":"pause"}
+spec:
+  dcterms: {"title":"Pause local reliance during review"}
+  commitment: {"effectiveFrom":"2026-12-17T03:40:00Z","effectiveUntil":"2026-12-17T03:45:00Z","effectType":{"apiVersion":"skos.chthonios.org/v1","kind":"Concept","namespace":"commitment","name":"amend"}}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {"namespace":"claim-demo","name":"pause-target","annotations":{"iac.chthonios.org/parent-resource":"prov.chthonios.org/v1/claim-demo/Entity/billing-knowledge"}}
+spec:
+  context: {"apiVersion":"prov.chthonios.org/v1","kind":"Entity","namespace":"claim-demo","name":"billing-knowledge"}
+  subject: {"apiVersion":"commitment.chthonios.org/v1","kind":"Effect","namespace":"claim-demo","name":"pause"}
+  predicate: {"apiVersion":"owl.chthonios.org/v1","kind":"ObjectProperty","namespace":"commitment","name":"affects"}
+  object: {"apiVersion":"claim.chthonios.org/v1","kind":"Promotion","namespace":"claim-demo","name":"P1"}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {"namespace":"claim-demo","name":"pause-target-status","annotations":{"iac.chthonios.org/parent-resource":"prov.chthonios.org/v1/claim-demo/Entity/billing-knowledge"}}
+spec:
+  context: {"apiVersion":"prov.chthonios.org/v1","kind":"Entity","namespace":"claim-demo","name":"billing-knowledge"}
+  subject: {"apiVersion":"context.chthonios.org/v1","kind":"Statement","namespace":"claim-demo","name":"pause-target"}
+  predicate: {"apiVersion":"owl.chthonios.org/v1","kind":"ObjectProperty","namespace":"context","name":"status"}
+  object: {"apiVersion":"skos.chthonios.org/v1","kind":"Concept","namespace":"context","name":"accepted"}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {"namespace":"claim-demo","name":"pause-target-object","annotations":{"iac.chthonios.org/parent-resource":"prov.chthonios.org/v1/claim-demo/Entity/billing-knowledge"}}
+spec:
+  context: {"apiVersion":"prov.chthonios.org/v1","kind":"Entity","namespace":"claim-demo","name":"billing-knowledge"}
+  subject: {"apiVersion":"context.chthonios.org/v1","kind":"Statement","namespace":"claim-demo","name":"pause-target"}
+  predicate: {"apiVersion":"owl.chthonios.org/v1","kind":"ObjectProperty","namespace":"context","name":"objectRevision"}
+  object: {"apiVersion":"prov.chthonios.org/v1","kind":"Entity","namespace":"claim-demo","name":"pin-P1-billing-knowledge"}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {"namespace":"claim-demo","name":"pause-decision","annotations":{"iac.chthonios.org/parent-resource":"prov.chthonios.org/v1/claim-demo/Entity/billing-knowledge"}}
+spec:
+  context: {"apiVersion":"prov.chthonios.org/v1","kind":"Entity","namespace":"claim-demo","name":"billing-knowledge"}
+  subject: {"apiVersion":"commitment.chthonios.org/v1","kind":"Effect","namespace":"claim-demo","name":"pause"}
+  predicate: {"apiVersion":"owl.chthonios.org/v1","kind":"ObjectProperty","namespace":"commitment","name":"followsDecision"}
+  object: {"apiVersion":"commitment.chthonios.org/v1","kind":"Decision","namespace":"claim-demo","name":"suspend"}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {"namespace":"claim-demo","name":"pause-decision-status","annotations":{"iac.chthonios.org/parent-resource":"prov.chthonios.org/v1/claim-demo/Entity/billing-knowledge"}}
+spec:
+  context: {"apiVersion":"prov.chthonios.org/v1","kind":"Entity","namespace":"claim-demo","name":"billing-knowledge"}
+  subject: {"apiVersion":"context.chthonios.org/v1","kind":"Statement","namespace":"claim-demo","name":"pause-decision"}
+  predicate: {"apiVersion":"owl.chthonios.org/v1","kind":"ObjectProperty","namespace":"context","name":"status"}
+  object: {"apiVersion":"skos.chthonios.org/v1","kind":"Concept","namespace":"context","name":"accepted"}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {"namespace":"claim-demo","name":"pause-decision-object","annotations":{"iac.chthonios.org/parent-resource":"prov.chthonios.org/v1/claim-demo/Entity/billing-knowledge"}}
+spec:
+  context: {"apiVersion":"prov.chthonios.org/v1","kind":"Entity","namespace":"claim-demo","name":"billing-knowledge"}
+  subject: {"apiVersion":"context.chthonios.org/v1","kind":"Statement","namespace":"claim-demo","name":"pause-decision"}
+  predicate: {"apiVersion":"owl.chthonios.org/v1","kind":"ObjectProperty","namespace":"context","name":"objectRevision"}
+  object: {"apiVersion":"prov.chthonios.org/v1","kind":"Entity","namespace":"claim-demo","name":"pin-suspend-billing-knowledge"}
+---
+apiVersion: prov.chthonios.org/v1
+kind: Entity
+metadata: {"namespace":"claim-demo","name":"pin-suspend-billing-knowledge"}
+spec:
+  dcterms: {"title":"Revision of suspend"}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {"namespace":"claim-demo","name":"pin-suspend-billing-knowledge-revisionOf","annotations":{"iac.chthonios.org/parent-resource":"prov.chthonios.org/v1/claim-demo/Entity/billing-knowledge"}}
+spec:
+  context: {"apiVersion":"prov.chthonios.org/v1","kind":"Entity","namespace":"claim-demo","name":"billing-knowledge"}
+  subject: {"apiVersion":"prov.chthonios.org/v1","kind":"Entity","namespace":"claim-demo","name":"pin-suspend-billing-knowledge"}
+  predicate: {"apiVersion":"owl.chthonios.org/v1","kind":"ObjectProperty","namespace":"context","name":"revisionOf"}
+  object: {"apiVersion":"commitment.chthonios.org/v1","kind":"Decision","namespace":"claim-demo","name":"suspend"}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {"namespace":"claim-demo","name":"pin-suspend-billing-knowledge-issuingContext","annotations":{"iac.chthonios.org/parent-resource":"prov.chthonios.org/v1/claim-demo/Entity/billing-knowledge"}}
+spec:
+  context: {"apiVersion":"prov.chthonios.org/v1","kind":"Entity","namespace":"claim-demo","name":"billing-knowledge"}
+  subject: {"apiVersion":"prov.chthonios.org/v1","kind":"Entity","namespace":"claim-demo","name":"pin-suspend-billing-knowledge"}
+  predicate: {"apiVersion":"owl.chthonios.org/v1","kind":"DatatypeProperty","namespace":"context","name":"issuingContext"}
+  object: "urn:example:ledger"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {"namespace":"claim-demo","name":"pin-suspend-billing-knowledge-resourceIdentity","annotations":{"iac.chthonios.org/parent-resource":"prov.chthonios.org/v1/claim-demo/Entity/billing-knowledge"}}
+spec:
+  context: {"apiVersion":"prov.chthonios.org/v1","kind":"Entity","namespace":"claim-demo","name":"billing-knowledge"}
+  subject: {"apiVersion":"prov.chthonios.org/v1","kind":"Entity","namespace":"claim-demo","name":"pin-suspend-billing-knowledge"}
+  predicate: {"apiVersion":"owl.chthonios.org/v1","kind":"DatatypeProperty","namespace":"context","name":"resourceIdentity"}
+  object: "urn:record:suspend"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {"namespace":"claim-demo","name":"pin-suspend-billing-knowledge-resourceRevision","annotations":{"iac.chthonios.org/parent-resource":"prov.chthonios.org/v1/claim-demo/Entity/billing-knowledge"}}
+spec:
+  context: {"apiVersion":"prov.chthonios.org/v1","kind":"Entity","namespace":"claim-demo","name":"billing-knowledge"}
+  subject: {"apiVersion":"prov.chthonios.org/v1","kind":"Entity","namespace":"claim-demo","name":"pin-suspend-billing-knowledge"}
+  predicate: {"apiVersion":"owl.chthonios.org/v1","kind":"DatatypeProperty","namespace":"context","name":"resourceRevision"}
+  object: "1"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {"namespace":"claim-demo","name":"pause-basis","annotations":{"iac.chthonios.org/parent-resource":"prov.chthonios.org/v1/claim-demo/Entity/billing-knowledge"}}
+spec:
+  context: {"apiVersion":"prov.chthonios.org/v1","kind":"Entity","namespace":"claim-demo","name":"billing-knowledge"}
+  subject: {"apiVersion":"commitment.chthonios.org/v1","kind":"Effect","namespace":"claim-demo","name":"pause"}
+  predicate: {"apiVersion":"owl.chthonios.org/v1","kind":"ObjectProperty","namespace":"commitment","name":"supportedBy"}
+  object: {"apiVersion":"context.chthonios.org/v1","kind":"Statement","namespace":"claim-demo","name":"challenge"}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {"namespace":"claim-demo","name":"pause-basis-status","annotations":{"iac.chthonios.org/parent-resource":"prov.chthonios.org/v1/claim-demo/Entity/billing-knowledge"}}
+spec:
+  context: {"apiVersion":"prov.chthonios.org/v1","kind":"Entity","namespace":"claim-demo","name":"billing-knowledge"}
+  subject: {"apiVersion":"context.chthonios.org/v1","kind":"Statement","namespace":"claim-demo","name":"pause-basis"}
+  predicate: {"apiVersion":"owl.chthonios.org/v1","kind":"ObjectProperty","namespace":"context","name":"status"}
+  object: {"apiVersion":"skos.chthonios.org/v1","kind":"Concept","namespace":"context","name":"accepted"}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {"namespace":"claim-demo","name":"pause-basis-object","annotations":{"iac.chthonios.org/parent-resource":"prov.chthonios.org/v1/claim-demo/Entity/billing-knowledge"}}
+spec:
+  context: {"apiVersion":"prov.chthonios.org/v1","kind":"Entity","namespace":"claim-demo","name":"billing-knowledge"}
+  subject: {"apiVersion":"context.chthonios.org/v1","kind":"Statement","namespace":"claim-demo","name":"pause-basis"}
+  predicate: {"apiVersion":"owl.chthonios.org/v1","kind":"ObjectProperty","namespace":"context","name":"objectRevision"}
+  object: {"apiVersion":"prov.chthonios.org/v1","kind":"Entity","namespace":"claim-demo","name":"pin-challenge-billing-knowledge"}
+---
+apiVersion: prov.chthonios.org/v1
+kind: Entity
+metadata: {"namespace":"claim-demo","name":"pin-challenge-billing-knowledge"}
+spec:
+  dcterms: {"title":"Revision of challenge"}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {"namespace":"claim-demo","name":"pin-challenge-billing-knowledge-revisionOf","annotations":{"iac.chthonios.org/parent-resource":"prov.chthonios.org/v1/claim-demo/Entity/billing-knowledge"}}
+spec:
+  context: {"apiVersion":"prov.chthonios.org/v1","kind":"Entity","namespace":"claim-demo","name":"billing-knowledge"}
+  subject: {"apiVersion":"prov.chthonios.org/v1","kind":"Entity","namespace":"claim-demo","name":"pin-challenge-billing-knowledge"}
+  predicate: {"apiVersion":"owl.chthonios.org/v1","kind":"ObjectProperty","namespace":"context","name":"revisionOf"}
+  object: {"apiVersion":"context.chthonios.org/v1","kind":"Statement","namespace":"claim-demo","name":"challenge"}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {"namespace":"claim-demo","name":"pin-challenge-billing-knowledge-issuingContext","annotations":{"iac.chthonios.org/parent-resource":"prov.chthonios.org/v1/claim-demo/Entity/billing-knowledge"}}
+spec:
+  context: {"apiVersion":"prov.chthonios.org/v1","kind":"Entity","namespace":"claim-demo","name":"billing-knowledge"}
+  subject: {"apiVersion":"prov.chthonios.org/v1","kind":"Entity","namespace":"claim-demo","name":"pin-challenge-billing-knowledge"}
+  predicate: {"apiVersion":"owl.chthonios.org/v1","kind":"DatatypeProperty","namespace":"context","name":"issuingContext"}
+  object: "urn:example:ledger"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {"namespace":"claim-demo","name":"pin-challenge-billing-knowledge-resourceIdentity","annotations":{"iac.chthonios.org/parent-resource":"prov.chthonios.org/v1/claim-demo/Entity/billing-knowledge"}}
+spec:
+  context: {"apiVersion":"prov.chthonios.org/v1","kind":"Entity","namespace":"claim-demo","name":"billing-knowledge"}
+  subject: {"apiVersion":"prov.chthonios.org/v1","kind":"Entity","namespace":"claim-demo","name":"pin-challenge-billing-knowledge"}
+  predicate: {"apiVersion":"owl.chthonios.org/v1","kind":"DatatypeProperty","namespace":"context","name":"resourceIdentity"}
+  object: "urn:record:challenge"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {"namespace":"claim-demo","name":"pin-challenge-billing-knowledge-resourceRevision","annotations":{"iac.chthonios.org/parent-resource":"prov.chthonios.org/v1/claim-demo/Entity/billing-knowledge"}}
+spec:
+  context: {"apiVersion":"prov.chthonios.org/v1","kind":"Entity","namespace":"claim-demo","name":"billing-knowledge"}
+  subject: {"apiVersion":"prov.chthonios.org/v1","kind":"Entity","namespace":"claim-demo","name":"pin-challenge-billing-knowledge"}
+  predicate: {"apiVersion":"owl.chthonios.org/v1","kind":"DatatypeProperty","namespace":"context","name":"resourceRevision"}
+  object: "1"
