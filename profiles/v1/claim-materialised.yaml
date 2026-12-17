@@ -1,0 +1,55 @@
+version: "1"
+operation: verify-materialised
+subject: {apiVersion: claim.chthonios.org/v1, kind: Promotion}
+links:
+  - predicate: {apiVersion: owl.chthonios.org/v1, namespace: claim, kind: ObjectProperty, name: promotes}
+    graph: owning
+    minimum: 1
+    maximum: 1
+    targets: [{apiVersion: claim.chthonios.org/v1, kind: Claim}]
+    pin: object
+  - predicate: {apiVersion: owl.chthonios.org/v1, namespace: claim, kind: ObjectProperty, name: destinationGraph}
+    graph: owning
+    minimum: 1
+    maximum: 1
+    targets: [{apiVersion: prov.chthonios.org/v1, kind: Entity}]
+    pin: object
+  - predicate: {apiVersion: owl.chthonios.org/v1, namespace: claim, kind: ObjectProperty, name: responsibleAuthority}
+    graph: owning
+    minimum: 1
+    maximum: 1
+    targets:
+      - {apiVersion: prov.chthonios.org/v1, kind: Agent}
+      - {apiVersion: prov.chthonios.org/v1, kind: Organization}
+      - {apiVersion: prov.chthonios.org/v1, kind: Person}
+      - {apiVersion: prov.chthonios.org/v1, kind: SoftwareAgent}
+    pin: object
+  - predicate: {apiVersion: owl.chthonios.org/v1, namespace: claim, kind: ObjectProperty, name: promotionMode}
+    graph: owning
+    minimum: 1
+    maximum: 1
+    targets: [{apiVersion: skos.chthonios.org/v1, kind: Concept}]
+    scheme: {apiVersion: skos.chthonios.org/v1, kind: ConceptScheme, namespace: claim, name: PromotionModeScheme}
+  - predicate: {apiVersion: owl.chthonios.org/v1, namespace: claim, kind: ObjectProperty, name: incorporates}
+    graph: owning
+    minimum: 1
+    maximum: 1
+    targets: &statements [{apiVersion: context.chthonios.org/v1, kind: Statement}]
+    pin: object
+  - predicate: {apiVersion: owl.chthonios.org/v1, namespace: claim, kind: ObjectProperty, name: authorisedBy}
+    graph: owning
+    minimum: 1
+    maximum: 1
+    targets: [{apiVersion: commitment.chthonios.org/v1, kind: Decision}]
+    pin: object
+  - predicate: {apiVersion: owl.chthonios.org/v1, namespace: claim, kind: ObjectProperty, name: localCanonical}
+    graph: owning
+    minimum: 1
+    maximum: 1
+    targets: *statements
+    pin: object
+  - predicate: {apiVersion: owl.chthonios.org/v1, namespace: claim, kind: ObjectProperty, name: localQualification}
+    graph: owning
+    minimum: 0
+    targets: *statements
+    pin: object
