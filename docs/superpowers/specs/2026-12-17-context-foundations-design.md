@@ -1,6 +1,6 @@
 # Context foundations for revision identity and graph profiles
 
-17 December 2026 · Draft for review · 1 of 3 · [Claim](2026-12-17-claim-vocabulary-design.md) · [Lesson and Ledger](2026-12-17-lesson-vocabulary-design.md)
+17 December 2026 · Approved · [Implementation plan](../plans/2026-12-17-context-foundations.md) · 1 of 3 · [Claim](2026-12-17-claim-vocabulary-design.md) · [Lesson and Ledger](2026-12-17-lesson-vocabulary-design.md)
 
 A reviewer following a finding back to a mapping needs the mapping that the analyst saw. An address may now resolve to a different resource, even one with the same revision number. A reviewer with limited access might see no mapping at all. The two cases require different answers.
 

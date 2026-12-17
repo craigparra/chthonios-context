@@ -1,6 +1,6 @@
 # A vocabulary for Claims and promotion
 
-17 December 2026 · Draft for review · 2 of 3 · [Context foundations](2026-12-17-context-foundations-design.md) · [Lesson and Ledger](2026-12-17-lesson-vocabulary-design.md)
+17 December 2026 · Approved · [Implementation plan](../plans/2026-12-17-claim-vocabulary.md) · 2 of 3 · [Context foundations](2026-12-17-context-foundations-design.md) · [Lesson and Ledger](2026-12-17-lesson-vocabulary-design.md)
 
 Orders and Billing separately assert that Ledger consumes Orders data. A reviewer wants to assess the proposition across both sources. If Orders retracts its assertion, the reviewer must still know exactly what was assessed, who asserted it and which organisations relied on it.
 

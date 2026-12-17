@@ -1,6 +1,6 @@
 # A vocabulary for Lessons and their use
 
-17 December 2026 · Draft for review · 3 of 3 · [Foundations](2026-12-17-context-foundations-design.md) · [Claim](2026-12-17-claim-vocabulary-design.md) · [Approved 3.3d contract](../../../../chthonios-agent-server/docs/superpowers/specs/2026-12-17-class-memory-design.md#shared-contract-with-chthonios-context) · [Handoff](../../../../chthonios-agent-server/docs/superpowers/notes/2026-12-17-lesson-vocabulary.md)
+17 December 2026 · Approved · [Implementation plan](../plans/2026-12-17-lesson-vocabulary.md) · 3 of 3 · [Foundations](2026-12-17-context-foundations-design.md) · [Claim](2026-12-17-claim-vocabulary-design.md) · [Approved 3.3d contract](../../../../chthonios-agent-server/docs/superpowers/specs/2026-12-17-class-memory-design.md#shared-contract-with-chthonios-context) · [Handoff](../../../../chthonios-agent-server/docs/superpowers/notes/2026-12-17-lesson-vocabulary.md)
 
 **Can we still explain why an analyst followed a technique after its authors have retired and the technique has been corrected?** A Lesson synthesises practical guidance. Keep the knowledge, its evidence, its adoption and its actual use independently traceable. People, organisations and software agents can contribute, learn and challenge. A class adopts a particular revision for a use in its own graph. The Lesson can outlive the class.
 
