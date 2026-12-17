@@ -1,0 +1,341 @@
+
+# Ledger assertions before a Claim exists. The Orders analyst and Billing read the same mapping.
+---
+apiVersion: prov.chthonios.org/v1
+kind: Entity
+metadata: {namespace: claim-demo, name: orders}
+spec:
+  dcterms: {title: orders}
+---
+apiVersion: prov.chthonios.org/v1
+kind: Entity
+metadata: {namespace: claim-demo, name: billing}
+spec:
+  dcterms: {title: billing}
+---
+apiVersion: prov.chthonios.org/v1
+kind: Organization
+metadata: {namespace: claim-demo, name: orders-team}
+spec:
+  dcterms: {title: orders-team}
+---
+apiVersion: prov.chthonios.org/v1
+kind: Organization
+metadata: {namespace: claim-demo, name: billing-team}
+spec:
+  dcterms: {title: billing-team}
+---
+apiVersion: prov.chthonios.org/v1
+kind: Person
+metadata: {namespace: claim-demo, name: analyst}
+spec:
+  dcterms: {title: analyst}
+---
+apiVersion: eai.chthonios.org/v1
+kind: IntegrationFlow
+metadata: {namespace: claim-demo, name: Ledger}
+spec:
+  dcterms: {title: Ledger}
+---
+apiVersion: eai.chthonios.org/v1
+kind: SchemaComponent
+metadata: {namespace: claim-demo, name: orderNumber}
+spec:
+  dcterms: {title: orderNumber}
+---
+apiVersion: prov.chthonios.org/v1
+kind: Entity
+metadata: {namespace: claim-demo, name: orders-mapping}
+spec:
+  dcterms: {title: orders-mapping}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: claim-demo, name: S-orders, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/claim-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: claim-demo, name: orders}
+  subject: {apiVersion: eai.chthonios.org/v1, kind: IntegrationFlow, namespace: claim-demo, name: Ledger}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: eai, name: readsField}
+  object: {apiVersion: eai.chthonios.org/v1, kind: SchemaComponent, namespace: claim-demo, name: orderNumber}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: claim-demo, name: S-orders-status, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/claim-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: claim-demo, name: orders}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: claim-demo, name: S-orders}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: status}
+  object: {apiVersion: skos.chthonios.org/v1, kind: Concept, namespace: context, name: accepted}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: claim-demo, name: S-orders-author, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/claim-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: claim-demo, name: orders}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: claim-demo, name: S-orders}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: prov, name: wasAttributedTo}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Person, namespace: claim-demo, name: analyst}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: claim-demo, name: S-orders-author-status, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/claim-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: claim-demo, name: orders}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: claim-demo, name: S-orders-author}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: status}
+  object: {apiVersion: skos.chthonios.org/v1, kind: Concept, namespace: context, name: accepted}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: claim-demo, name: S-orders-origin, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/claim-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: claim-demo, name: orders}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: claim-demo, name: S-orders}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: prov, name: wasDerivedFrom}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: claim-demo, name: orders-mapping}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: claim-demo, name: S-orders-origin-status, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/claim-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: claim-demo, name: orders}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: claim-demo, name: S-orders-origin}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: status}
+  object: {apiVersion: skos.chthonios.org/v1, kind: Concept, namespace: context, name: accepted}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: claim-demo, name: S-orders-origin-object, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/claim-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: claim-demo, name: orders}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: claim-demo, name: S-orders-origin}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: objectRevision}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: claim-demo, name: pin-orders-mapping-orders}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: claim-demo, name: S-billing, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/claim-demo/Entity/billing}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: claim-demo, name: billing}
+  subject: {apiVersion: eai.chthonios.org/v1, kind: IntegrationFlow, namespace: claim-demo, name: Ledger}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: eai, name: readsField}
+  object: {apiVersion: eai.chthonios.org/v1, kind: SchemaComponent, namespace: claim-demo, name: orderNumber}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: claim-demo, name: S-billing-status, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/claim-demo/Entity/billing}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: claim-demo, name: billing}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: claim-demo, name: S-billing}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: status}
+  object: {apiVersion: skos.chthonios.org/v1, kind: Concept, namespace: context, name: candidate}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: claim-demo, name: S-billing-author, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/claim-demo/Entity/billing}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: claim-demo, name: billing}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: claim-demo, name: S-billing}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: prov, name: wasAttributedTo}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Organization, namespace: claim-demo, name: billing-team}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: claim-demo, name: S-billing-author-status, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/claim-demo/Entity/billing}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: claim-demo, name: billing}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: claim-demo, name: S-billing-author}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: status}
+  object: {apiVersion: skos.chthonios.org/v1, kind: Concept, namespace: context, name: accepted}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: claim-demo, name: S-billing-origin, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/claim-demo/Entity/billing}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: claim-demo, name: billing}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: claim-demo, name: S-billing}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: prov, name: wasDerivedFrom}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: claim-demo, name: orders-mapping}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: claim-demo, name: S-billing-origin-status, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/claim-demo/Entity/billing}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: claim-demo, name: billing}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: claim-demo, name: S-billing-origin}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: status}
+  object: {apiVersion: skos.chthonios.org/v1, kind: Concept, namespace: context, name: accepted}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: claim-demo, name: S-billing-origin-object, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/claim-demo/Entity/billing}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: claim-demo, name: billing}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: claim-demo, name: S-billing-origin}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: objectRevision}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: claim-demo, name: pin-orders-mapping-billing}
+
+# Revision evidence for the preceding records.
+---
+apiVersion: prov.chthonios.org/v1
+kind: Entity
+metadata: {namespace: claim-demo, name: pin-orders-mapping-orders}
+spec:
+  dcterms: {title: pin-orders-mapping-orders}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: claim-demo, name: pin-orders-mapping-orders-of, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/claim-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: claim-demo, name: orders}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: claim-demo, name: pin-orders-mapping-orders}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: revisionOf}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: claim-demo, name: orders-mapping}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: claim-demo, name: pin-orders-mapping-orders-issuingContext, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/claim-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: claim-demo, name: orders}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: claim-demo, name: pin-orders-mapping-orders}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: DatatypeProperty, namespace: context, name: issuingContext}
+  object: "urn:example:ledger"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: claim-demo, name: pin-orders-mapping-orders-resourceIdentity, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/claim-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: claim-demo, name: orders}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: claim-demo, name: pin-orders-mapping-orders}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: DatatypeProperty, namespace: context, name: resourceIdentity}
+  object: "urn:record:orders-mapping"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: claim-demo, name: pin-orders-mapping-orders-resourceRevision, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/claim-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: claim-demo, name: orders}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: claim-demo, name: pin-orders-mapping-orders}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: DatatypeProperty, namespace: context, name: resourceRevision}
+  object: "1"
+---
+apiVersion: prov.chthonios.org/v1
+kind: Entity
+metadata: {namespace: claim-demo, name: pin-orders-mapping-billing}
+spec:
+  dcterms: {title: pin-orders-mapping-billing}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: claim-demo, name: pin-orders-mapping-billing-of, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/claim-demo/Entity/billing}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: claim-demo, name: billing}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: claim-demo, name: pin-orders-mapping-billing}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: revisionOf}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: claim-demo, name: orders-mapping}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: claim-demo, name: pin-orders-mapping-billing-issuingContext, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/claim-demo/Entity/billing}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: claim-demo, name: billing}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: claim-demo, name: pin-orders-mapping-billing}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: DatatypeProperty, namespace: context, name: issuingContext}
+  object: "urn:example:ledger"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: claim-demo, name: pin-orders-mapping-billing-resourceIdentity, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/claim-demo/Entity/billing}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: claim-demo, name: billing}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: claim-demo, name: pin-orders-mapping-billing}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: DatatypeProperty, namespace: context, name: resourceIdentity}
+  object: "urn:record:orders-mapping"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: claim-demo, name: pin-orders-mapping-billing-resourceRevision, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/claim-demo/Entity/billing}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: claim-demo, name: billing}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: claim-demo, name: pin-orders-mapping-billing}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: DatatypeProperty, namespace: context, name: resourceRevision}
+  object: "1"
+
+# Orders retracts its assertion without overwriting the original review status.
+---
+apiVersion: prov.chthonios.org/v1
+kind: Activity
+metadata: {namespace: claim-demo, name: retraction, labels: {stage: after-retraction}}
+spec:
+  prov: {endedAtTime: "2026-12-17T04:00:00Z", wasAssociatedWith: {apiVersion: prov.chthonios.org/v1, kind: Person, namespace: claim-demo, name: analyst}}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: claim-demo, name: orders-retraction, labels: {stage: after-retraction}, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/claim-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: claim-demo, name: orders}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: claim-demo, name: S-orders}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: prov, name: wasInvalidatedBy}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Activity, namespace: claim-demo, name: retraction}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: claim-demo, name: orders-retraction-status, labels: {stage: after-retraction}, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/claim-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: claim-demo, name: orders}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: claim-demo, name: orders-retraction}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: status}
+  object: {apiVersion: skos.chthonios.org/v1, kind: Concept, namespace: context, name: accepted}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: claim-demo, name: orders-retraction-subject, labels: {stage: after-retraction}, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/claim-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: claim-demo, name: orders}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: claim-demo, name: orders-retraction}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: subjectRevision}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: claim-demo, name: pin-S-orders-orders}
+
+# Revision evidence for the preceding records.
+---
+apiVersion: prov.chthonios.org/v1
+kind: Entity
+metadata: {namespace: claim-demo, name: pin-S-orders-orders, labels: {stage: after-retraction}}
+spec:
+  dcterms: {title: pin-S-orders-orders}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: claim-demo, name: pin-S-orders-orders-of, labels: {stage: after-retraction}, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/claim-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: claim-demo, name: orders}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: claim-demo, name: pin-S-orders-orders}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: revisionOf}
+  object: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: claim-demo, name: S-orders}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: claim-demo, name: pin-S-orders-orders-issuingContext, labels: {stage: after-retraction}, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/claim-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: claim-demo, name: orders}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: claim-demo, name: pin-S-orders-orders}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: DatatypeProperty, namespace: context, name: issuingContext}
+  object: "urn:example:ledger"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: claim-demo, name: pin-S-orders-orders-resourceIdentity, labels: {stage: after-retraction}, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/claim-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: claim-demo, name: orders}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: claim-demo, name: pin-S-orders-orders}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: DatatypeProperty, namespace: context, name: resourceIdentity}
+  object: "urn:record:S-orders"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: claim-demo, name: pin-S-orders-orders-resourceRevision, labels: {stage: after-retraction}, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/claim-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: claim-demo, name: orders}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: claim-demo, name: pin-S-orders-orders}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: DatatypeProperty, namespace: context, name: resourceRevision}
+  object: "1"

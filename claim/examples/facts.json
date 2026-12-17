@@ -1,0 +1,996 @@
+{
+  "stages": {
+    "sources": "2026-12-17T01:00:00Z",
+    "original": "2026-12-17T03:00:00Z",
+    "after-retraction": "2026-12-17T04:00:00Z",
+    "corrected": "2026-12-17T06:00:00Z",
+    "independent": "2026-12-17T08:00:00Z",
+    "consolidated": "2026-12-17T10:00:00Z"
+  },
+  "coverage": "complete",
+  "retired": [{"link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "canonical-2"}, "at": "2026-12-17T06:00:00Z"}],
+  "owners": [
+    {
+      "graph": {"apiVersion": "prov.chthonios.org/v1", "kind": "Entity", "namespace": "claim-demo", "name": "orders"},
+      "owner": {"apiVersion": "prov.chthonios.org/v1", "kind": "Organization", "namespace": "claim-demo", "name": "orders-team"}
+    },
+    {
+      "graph": {"apiVersion": "prov.chthonios.org/v1", "kind": "Entity", "namespace": "claim-demo", "name": "billing"},
+      "owner": {"apiVersion": "prov.chthonios.org/v1", "kind": "Organization", "namespace": "claim-demo", "name": "billing-team"}
+    },
+    {
+      "graph": {"apiVersion": "prov.chthonios.org/v1", "kind": "Entity", "namespace": "claim-demo", "name": "propositions"},
+      "owner": {"apiVersion": "prov.chthonios.org/v1", "kind": "Organization", "namespace": "claim-demo", "name": "council"}
+    },
+    {
+      "graph": {"apiVersion": "prov.chthonios.org/v1", "kind": "Entity", "namespace": "claim-demo", "name": "peer-graph"},
+      "owner": {"apiVersion": "prov.chthonios.org/v1", "kind": "Organization", "namespace": "claim-demo", "name": "peer"}
+    },
+    {
+      "graph": {"apiVersion": "prov.chthonios.org/v1", "kind": "Entity", "namespace": "claim-demo", "name": "joint-graph"},
+      "owner": {"apiVersion": "prov.chthonios.org/v1", "kind": "Organization", "namespace": "claim-demo", "name": "joint"}
+    }
+  ],
+  "origins": [
+    {
+      "assertion": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "S-orders"},
+      "derivation": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "S-orders-origin"},
+      "occurrence": "urn:orders:observation:42"
+    },
+    {
+      "assertion": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "S-billing"},
+      "derivation": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "S-billing-origin"},
+      "occurrence": "urn:orders:observation:42"
+    }
+  ],
+  "assertions": [
+    {
+      "statement": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "S-orders"},
+      "graph": {"apiVersion": "prov.chthonios.org/v1", "kind": "Entity", "namespace": "claim-demo", "name": "orders"},
+      "owner": {"apiVersion": "prov.chthonios.org/v1", "kind": "Organization", "namespace": "claim-demo", "name": "orders-team"},
+      "author": {"apiVersion": "prov.chthonios.org/v1", "kind": "Person", "namespace": "claim-demo", "name": "analyst"},
+      "status": {"apiVersion": "skos.chthonios.org/v1", "kind": "Concept", "namespace": "context", "name": "accepted"},
+      "subject": {"apiVersion": "eai.chthonios.org/v1", "kind": "IntegrationFlow", "namespace": "claim-demo", "name": "Ledger"},
+      "predicate": {"apiVersion": "owl.chthonios.org/v1", "kind": "ObjectProperty", "namespace": "eai", "name": "readsField"},
+      "object": {"apiVersion": "eai.chthonios.org/v1", "kind": "SchemaComponent", "namespace": "claim-demo", "name": "orderNumber"}
+    },
+    {
+      "statement": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "S-billing"},
+      "graph": {"apiVersion": "prov.chthonios.org/v1", "kind": "Entity", "namespace": "claim-demo", "name": "billing"},
+      "owner": {"apiVersion": "prov.chthonios.org/v1", "kind": "Organization", "namespace": "claim-demo", "name": "billing-team"},
+      "author": {"apiVersion": "prov.chthonios.org/v1", "kind": "Organization", "namespace": "claim-demo", "name": "billing-team"},
+      "status": {"apiVersion": "skos.chthonios.org/v1", "kind": "Concept", "namespace": "context", "name": "candidate"},
+      "subject": {"apiVersion": "eai.chthonios.org/v1", "kind": "IntegrationFlow", "namespace": "claim-demo", "name": "Ledger"},
+      "predicate": {"apiVersion": "owl.chthonios.org/v1", "kind": "ObjectProperty", "namespace": "eai", "name": "readsField"},
+      "object": {"apiVersion": "eai.chthonios.org/v1", "kind": "SchemaComponent", "namespace": "claim-demo", "name": "orderNumber"}
+    },
+    {
+      "statement": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "K"},
+      "graph": {"apiVersion": "prov.chthonios.org/v1", "kind": "Entity", "namespace": "claim-demo", "name": "propositions"},
+      "owner": {"apiVersion": "prov.chthonios.org/v1", "kind": "Organization", "namespace": "claim-demo", "name": "council"},
+      "author": {"apiVersion": "prov.chthonios.org/v1", "kind": "Person", "namespace": "claim-demo", "name": "curator"},
+      "status": {"apiVersion": "skos.chthonios.org/v1", "kind": "Concept", "namespace": "context", "name": "draft"},
+      "subject": {"apiVersion": "eai.chthonios.org/v1", "kind": "IntegrationFlow", "namespace": "claim-demo", "name": "Ledger"},
+      "predicate": {"apiVersion": "owl.chthonios.org/v1", "kind": "ObjectProperty", "namespace": "eai", "name": "readsField"},
+      "object": {"apiVersion": "eai.chthonios.org/v1", "kind": "SchemaComponent", "namespace": "claim-demo", "name": "orderNumber"}
+    },
+    {
+      "statement": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "K2"},
+      "graph": {"apiVersion": "prov.chthonios.org/v1", "kind": "Entity", "namespace": "claim-demo", "name": "propositions"},
+      "owner": {"apiVersion": "prov.chthonios.org/v1", "kind": "Organization", "namespace": "claim-demo", "name": "council"},
+      "author": {"apiVersion": "prov.chthonios.org/v1", "kind": "Person", "namespace": "claim-demo", "name": "curator"},
+      "status": {"apiVersion": "skos.chthonios.org/v1", "kind": "Concept", "namespace": "context", "name": "draft"},
+      "subject": {"apiVersion": "eai.chthonios.org/v1", "kind": "IntegrationFlow", "namespace": "claim-demo", "name": "Ledger"},
+      "predicate": {"apiVersion": "owl.chthonios.org/v1", "kind": "ObjectProperty", "namespace": "eai", "name": "readsField"},
+      "object": {"apiVersion": "eai.chthonios.org/v1", "kind": "SchemaComponent", "namespace": "claim-demo", "name": "orderNumber"}
+    },
+    {
+      "statement": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "Q1"},
+      "graph": {"apiVersion": "prov.chthonios.org/v1", "kind": "Entity", "namespace": "claim-demo", "name": "propositions"},
+      "owner": {"apiVersion": "prov.chthonios.org/v1", "kind": "Organization", "namespace": "claim-demo", "name": "council"},
+      "author": {"apiVersion": "prov.chthonios.org/v1", "kind": "Person", "namespace": "claim-demo", "name": "curator"},
+      "status": {"apiVersion": "skos.chthonios.org/v1", "kind": "Concept", "namespace": "context", "name": "draft"},
+      "subject": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "K2"},
+      "predicate": {"apiVersion": "owl.chthonios.org/v1", "kind": "ObjectProperty", "namespace": "claim-demo", "name": "usesInterface"},
+      "object": {"apiVersion": "eai.chthonios.org/v1", "kind": "ServiceInterface", "namespace": "claim-demo", "name": "settlement"}
+    },
+    {
+      "statement": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "Q2"},
+      "graph": {"apiVersion": "prov.chthonios.org/v1", "kind": "Entity", "namespace": "claim-demo", "name": "propositions"},
+      "owner": {"apiVersion": "prov.chthonios.org/v1", "kind": "Organization", "namespace": "claim-demo", "name": "council"},
+      "author": {"apiVersion": "prov.chthonios.org/v1", "kind": "Person", "namespace": "claim-demo", "name": "curator"},
+      "status": {"apiVersion": "skos.chthonios.org/v1", "kind": "Concept", "namespace": "context", "name": "draft"},
+      "subject": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "K2"},
+      "predicate": {"apiVersion": "owl.chthonios.org/v1", "kind": "ObjectProperty", "namespace": "claim-demo", "name": "governedByContract"},
+      "object": {"apiVersion": "eai.chthonios.org/v1", "kind": "Contract", "namespace": "claim-demo", "name": "contract-7"}
+    },
+    {
+      "statement": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "K3"},
+      "graph": {"apiVersion": "prov.chthonios.org/v1", "kind": "Entity", "namespace": "claim-demo", "name": "peer-graph"},
+      "owner": {"apiVersion": "prov.chthonios.org/v1", "kind": "Organization", "namespace": "claim-demo", "name": "peer"},
+      "author": {"apiVersion": "prov.chthonios.org/v1", "kind": "Organization", "namespace": "claim-demo", "name": "peer"},
+      "status": {"apiVersion": "skos.chthonios.org/v1", "kind": "Concept", "namespace": "context", "name": "draft"},
+      "subject": {"apiVersion": "eai.chthonios.org/v1", "kind": "IntegrationFlow", "namespace": "claim-demo", "name": "Ledger"},
+      "predicate": {"apiVersion": "owl.chthonios.org/v1", "kind": "ObjectProperty", "namespace": "eai", "name": "readsField"},
+      "object": {"apiVersion": "eai.chthonios.org/v1", "kind": "SchemaComponent", "namespace": "claim-demo", "name": "orderNumber"}
+    },
+    {
+      "statement": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "K4"},
+      "graph": {"apiVersion": "prov.chthonios.org/v1", "kind": "Entity", "namespace": "claim-demo", "name": "joint-graph"},
+      "owner": {"apiVersion": "prov.chthonios.org/v1", "kind": "Organization", "namespace": "claim-demo", "name": "joint"},
+      "author": {"apiVersion": "prov.chthonios.org/v1", "kind": "Person", "namespace": "claim-demo", "name": "curator"},
+      "status": {"apiVersion": "skos.chthonios.org/v1", "kind": "Concept", "namespace": "context", "name": "draft"},
+      "subject": {"apiVersion": "eai.chthonios.org/v1", "kind": "IntegrationFlow", "namespace": "claim-demo", "name": "Ledger"},
+      "predicate": {"apiVersion": "owl.chthonios.org/v1", "kind": "ObjectProperty", "namespace": "eai", "name": "readsField"},
+      "object": {"apiVersion": "eai.chthonios.org/v1", "kind": "SchemaComponent", "namespace": "claim-demo", "name": "orderNumber"}
+    }
+  ],
+  "admissions": [
+    {
+      "cutoff": "2026-12-17T03:00:00Z",
+      "scope": "Admit the named Ledger expression",
+      "claim": {"apiVersion": "claim.chthonios.org/v1", "kind": "Claim", "namespace": "claim-demo", "name": "claim-1"},
+      "decision": {"apiVersion": "commitment.chthonios.org/v1", "kind": "Decision", "namespace": "claim-demo", "name": "admit-1"},
+      "graph": {"apiVersion": "prov.chthonios.org/v1", "kind": "Entity", "namespace": "claim-demo", "name": "propositions"},
+      "steward": {"apiVersion": "prov.chthonios.org/v1", "kind": "Organization", "namespace": "claim-demo", "name": "council"},
+      "author": {"apiVersion": "prov.chthonios.org/v1", "kind": "Person", "namespace": "claim-demo", "name": "curator"},
+      "mandate": {"apiVersion": "prov.chthonios.org/v1", "kind": "Plan", "namespace": "claim-demo", "name": "charter"},
+      "review": {"apiVersion": "commitment.chthonios.org/v1", "kind": "Determination", "namespace": "claim-demo", "name": "D1"},
+      "criterion": {"apiVersion": "commitment.chthonios.org/v1", "kind": "Requirement", "namespace": "claim-demo", "name": "identity-criterion"},
+      "examined": [
+        {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "S-orders"},
+        {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "S-billing"}
+      ],
+      "members": [
+        {
+          "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "canonical-1"},
+          "role": {"apiVersion": "owl.chthonios.org/v1", "kind": "ObjectProperty", "namespace": "claim", "name": "canonicalStatement"},
+          "endpoint": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "K"}
+        },
+        {
+          "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "source-billing"},
+          "role": {"apiVersion": "owl.chthonios.org/v1", "kind": "ObjectProperty", "namespace": "claim", "name": "sourceAssertion"},
+          "endpoint": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "S-billing"}
+        },
+        {
+          "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "source-orders"},
+          "role": {"apiVersion": "owl.chthonios.org/v1", "kind": "ObjectProperty", "namespace": "claim", "name": "sourceAssertion"},
+          "endpoint": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "S-orders"}
+        }
+      ]
+    },
+    {
+      "cutoff": "2026-12-17T03:00:00Z",
+      "scope": "Admit the named Ledger expression",
+      "claim": {"apiVersion": "claim.chthonios.org/v1", "kind": "Claim", "namespace": "claim-demo", "name": "claim-2"},
+      "decision": {"apiVersion": "commitment.chthonios.org/v1", "kind": "Decision", "namespace": "claim-demo", "name": "admit-2"},
+      "graph": {"apiVersion": "prov.chthonios.org/v1", "kind": "Entity", "namespace": "claim-demo", "name": "propositions"},
+      "steward": {"apiVersion": "prov.chthonios.org/v1", "kind": "Organization", "namespace": "claim-demo", "name": "council"},
+      "author": {"apiVersion": "prov.chthonios.org/v1", "kind": "Person", "namespace": "claim-demo", "name": "curator"},
+      "mandate": {"apiVersion": "prov.chthonios.org/v1", "kind": "Plan", "namespace": "claim-demo", "name": "charter"},
+      "review": {"apiVersion": "commitment.chthonios.org/v1", "kind": "Determination", "namespace": "claim-demo", "name": "D2"},
+      "criterion": {"apiVersion": "commitment.chthonios.org/v1", "kind": "Requirement", "namespace": "claim-demo", "name": "identity-criterion"},
+      "examined": [
+        {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "K2"},
+        {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "Q1"},
+        {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "Q2"}
+      ],
+      "members": [
+        {
+          "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "canonical-2"},
+          "role": {"apiVersion": "owl.chthonios.org/v1", "kind": "ObjectProperty", "namespace": "claim", "name": "canonicalStatement"},
+          "endpoint": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "K2"}
+        },
+        {
+          "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "member-Q1"},
+          "role": {"apiVersion": "owl.chthonios.org/v1", "kind": "ObjectProperty", "namespace": "claim", "name": "qualification"},
+          "endpoint": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "Q1"}
+        },
+        {
+          "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "member-Q2"},
+          "role": {"apiVersion": "owl.chthonios.org/v1", "kind": "ObjectProperty", "namespace": "claim", "name": "qualification"},
+          "endpoint": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "Q2"}
+        }
+      ]
+    },
+    {
+      "cutoff": "2026-12-17T06:00:00Z",
+      "scope": "Admit the named Ledger expression",
+      "claim": {"apiVersion": "claim.chthonios.org/v1", "kind": "Claim", "namespace": "claim-demo", "name": "claim-2"},
+      "decision": {"apiVersion": "commitment.chthonios.org/v1", "kind": "Decision", "namespace": "claim-demo", "name": "admit-correction"},
+      "graph": {"apiVersion": "prov.chthonios.org/v1", "kind": "Entity", "namespace": "claim-demo", "name": "propositions"},
+      "steward": {"apiVersion": "prov.chthonios.org/v1", "kind": "Organization", "namespace": "claim-demo", "name": "council"},
+      "author": {"apiVersion": "prov.chthonios.org/v1", "kind": "Person", "namespace": "claim-demo", "name": "curator"},
+      "mandate": {"apiVersion": "prov.chthonios.org/v1", "kind": "Plan", "namespace": "claim-demo", "name": "charter"},
+      "review": {"apiVersion": "commitment.chthonios.org/v1", "kind": "Determination", "namespace": "claim-demo", "name": "spelling"},
+      "criterion": {"apiVersion": "commitment.chthonios.org/v1", "kind": "Requirement", "namespace": "claim-demo", "name": "identity-criterion"},
+      "examined": [
+        {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "canonical-2"},
+        {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "canonical-corrected"}
+      ],
+      "members": [
+        {
+          "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "canonical-corrected"},
+          "role": {"apiVersion": "owl.chthonios.org/v1", "kind": "ObjectProperty", "namespace": "claim", "name": "canonicalStatement"},
+          "endpoint": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "K2"}
+        },
+        {
+          "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "member-Q1"},
+          "role": {"apiVersion": "owl.chthonios.org/v1", "kind": "ObjectProperty", "namespace": "claim", "name": "qualification"},
+          "endpoint": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "Q1"}
+        },
+        {
+          "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "member-Q2"},
+          "role": {"apiVersion": "owl.chthonios.org/v1", "kind": "ObjectProperty", "namespace": "claim", "name": "qualification"},
+          "endpoint": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "Q2"}
+        }
+      ]
+    },
+    {
+      "cutoff": "2026-12-17T08:00:00Z",
+      "scope": "Admit the named Ledger expression",
+      "claim": {"apiVersion": "claim.chthonios.org/v1", "kind": "Claim", "namespace": "claim-demo", "name": "claim-3"},
+      "decision": {"apiVersion": "commitment.chthonios.org/v1", "kind": "Decision", "namespace": "claim-demo", "name": "admit-3"},
+      "graph": {"apiVersion": "prov.chthonios.org/v1", "kind": "Entity", "namespace": "claim-demo", "name": "peer-graph"},
+      "steward": {"apiVersion": "prov.chthonios.org/v1", "kind": "Organization", "namespace": "claim-demo", "name": "peer"},
+      "author": {"apiVersion": "prov.chthonios.org/v1", "kind": "Organization", "namespace": "claim-demo", "name": "peer"},
+      "mandate": {"apiVersion": "prov.chthonios.org/v1", "kind": "Plan", "namespace": "claim-demo", "name": "charter"},
+      "review": {"apiVersion": "commitment.chthonios.org/v1", "kind": "Determination", "namespace": "claim-demo", "name": "D3"},
+      "criterion": {"apiVersion": "commitment.chthonios.org/v1", "kind": "Requirement", "namespace": "claim-demo", "name": "identity-criterion"},
+      "examined": [{"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "K3"}],
+      "members": [
+        {
+          "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "canonical-3"},
+          "role": {"apiVersion": "owl.chthonios.org/v1", "kind": "ObjectProperty", "namespace": "claim", "name": "canonicalStatement"},
+          "endpoint": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "K3"}
+        }
+      ]
+    },
+    {
+      "cutoff": "2026-12-17T10:00:00Z",
+      "scope": "Admit the named Ledger expression",
+      "claim": {"apiVersion": "claim.chthonios.org/v1", "kind": "Claim", "namespace": "claim-demo", "name": "claim-4"},
+      "decision": {"apiVersion": "commitment.chthonios.org/v1", "kind": "Decision", "namespace": "claim-demo", "name": "admit-4"},
+      "graph": {"apiVersion": "prov.chthonios.org/v1", "kind": "Entity", "namespace": "claim-demo", "name": "joint-graph"},
+      "steward": {"apiVersion": "prov.chthonios.org/v1", "kind": "Organization", "namespace": "claim-demo", "name": "joint"},
+      "author": {"apiVersion": "prov.chthonios.org/v1", "kind": "Person", "namespace": "claim-demo", "name": "curator"},
+      "mandate": {"apiVersion": "prov.chthonios.org/v1", "kind": "Plan", "namespace": "claim-demo", "name": "charter"},
+      "review": {"apiVersion": "commitment.chthonios.org/v1", "kind": "Determination", "namespace": "claim-demo", "name": "D4"},
+      "criterion": {"apiVersion": "commitment.chthonios.org/v1", "kind": "Requirement", "namespace": "claim-demo", "name": "identity-criterion"},
+      "examined": [
+        {"apiVersion": "claim.chthonios.org/v1", "kind": "Claim", "namespace": "claim-demo", "name": "claim-1"},
+        {"apiVersion": "claim.chthonios.org/v1", "kind": "Claim", "namespace": "claim-demo", "name": "claim-3"},
+        {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "equivalence"}
+      ],
+      "members": [
+        {
+          "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "canonical-4"},
+          "role": {"apiVersion": "owl.chthonios.org/v1", "kind": "ObjectProperty", "namespace": "claim", "name": "canonicalStatement"},
+          "endpoint": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "K4"}
+        }
+      ]
+    }
+  ],
+  "bindings": [
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "S-orders-origin"},
+      "side": "object",
+      "endpoint": {"apiVersion": "prov.chthonios.org/v1", "kind": "Entity", "namespace": "claim-demo", "name": "orders-mapping"},
+      "issuer": "urn:example:ledger",
+      "identity": "urn:record:orders-mapping",
+      "revision": "1",
+      "recordedAt": "2026-12-17T01:00:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "S-billing-origin"},
+      "side": "object",
+      "endpoint": {"apiVersion": "prov.chthonios.org/v1", "kind": "Entity", "namespace": "claim-demo", "name": "orders-mapping"},
+      "issuer": "urn:example:ledger",
+      "identity": "urn:record:orders-mapping",
+      "revision": "1",
+      "recordedAt": "2026-12-17T01:00:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "orders-retraction"},
+      "side": "subject",
+      "endpoint": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "S-orders"},
+      "issuer": "urn:example:ledger",
+      "identity": "urn:record:S-orders",
+      "revision": "1",
+      "recordedAt": "2026-12-17T04:00:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "criterion-policy"},
+      "side": "object",
+      "endpoint": {"apiVersion": "prov.chthonios.org/v1", "kind": "Plan", "namespace": "claim-demo", "name": "charter"},
+      "issuer": "urn:example:ledger",
+      "identity": "urn:record:charter",
+      "revision": "1",
+      "recordedAt": "2026-12-17T02:00:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "admit-1-actor"},
+      "side": "object",
+      "endpoint": {"apiVersion": "prov.chthonios.org/v1", "kind": "Organization", "namespace": "claim-demo", "name": "council"},
+      "issuer": "urn:example:ledger",
+      "identity": "urn:record:council",
+      "revision": "1",
+      "recordedAt": "2026-12-17T03:00:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "admit-1-mandate"},
+      "side": "object",
+      "endpoint": {"apiVersion": "prov.chthonios.org/v1", "kind": "Plan", "namespace": "claim-demo", "name": "charter"},
+      "issuer": "urn:example:ledger",
+      "identity": "urn:record:charter",
+      "revision": "1",
+      "recordedAt": "2026-12-17T03:00:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "admit-1-claim"},
+      "side": "object",
+      "endpoint": {"apiVersion": "claim.chthonios.org/v1", "kind": "Claim", "namespace": "claim-demo", "name": "claim-1"},
+      "issuer": "urn:example:ledger",
+      "identity": "urn:record:claim-1",
+      "revision": "1",
+      "recordedAt": "2026-12-17T03:00:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "admit-1-review"},
+      "side": "object",
+      "endpoint": {"apiVersion": "commitment.chthonios.org/v1", "kind": "Determination", "namespace": "claim-demo", "name": "D1"},
+      "issuer": "urn:example:ledger",
+      "identity": "urn:record:D1",
+      "revision": "1",
+      "recordedAt": "2026-12-17T03:00:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "D1-assesses"},
+      "side": "object",
+      "endpoint": {"apiVersion": "claim.chthonios.org/v1", "kind": "Claim", "namespace": "claim-demo", "name": "claim-1"},
+      "issuer": "urn:example:ledger",
+      "identity": "urn:record:claim-1",
+      "revision": "1",
+      "recordedAt": "2026-12-17T02:00:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "D1-criterion"},
+      "side": "object",
+      "endpoint": {"apiVersion": "commitment.chthonios.org/v1", "kind": "Requirement", "namespace": "claim-demo", "name": "identity-criterion"},
+      "issuer": "urn:example:ledger",
+      "identity": "urn:record:identity-criterion",
+      "revision": "1",
+      "recordedAt": "2026-12-17T02:00:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "D1-examined-S-orders"},
+      "side": "object",
+      "endpoint": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "S-orders"},
+      "issuer": "urn:example:ledger",
+      "identity": "urn:record:S-orders",
+      "revision": "1",
+      "recordedAt": "2026-12-17T02:00:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "D1-examined-S-billing"},
+      "side": "object",
+      "endpoint": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "S-billing"},
+      "issuer": "urn:example:ledger",
+      "identity": "urn:record:S-billing",
+      "revision": "1",
+      "recordedAt": "2026-12-17T02:00:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "admit-1-canonical-1"},
+      "side": "object",
+      "endpoint": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "canonical-1"},
+      "issuer": "urn:example:ledger",
+      "identity": "urn:record:canonical-1",
+      "revision": "1",
+      "recordedAt": "2026-12-17T03:00:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "canonical-1"},
+      "side": "subject",
+      "endpoint": {"apiVersion": "claim.chthonios.org/v1", "kind": "Claim", "namespace": "claim-demo", "name": "claim-1"},
+      "issuer": "urn:example:ledger",
+      "identity": "urn:record:claim-1",
+      "revision": "1",
+      "recordedAt": "2026-12-17T02:00:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "canonical-1"},
+      "side": "object",
+      "endpoint": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "K"},
+      "issuer": "urn:example:ledger",
+      "identity": "urn:record:K",
+      "revision": "1",
+      "recordedAt": "2026-12-17T02:00:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "admit-1-source-billing"},
+      "side": "object",
+      "endpoint": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "source-billing"},
+      "issuer": "urn:example:ledger",
+      "identity": "urn:record:source-billing",
+      "revision": "1",
+      "recordedAt": "2026-12-17T03:00:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "source-billing"},
+      "side": "subject",
+      "endpoint": {"apiVersion": "claim.chthonios.org/v1", "kind": "Claim", "namespace": "claim-demo", "name": "claim-1"},
+      "issuer": "urn:example:ledger",
+      "identity": "urn:record:claim-1",
+      "revision": "1",
+      "recordedAt": "2026-12-17T02:00:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "source-billing"},
+      "side": "object",
+      "endpoint": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "S-billing"},
+      "issuer": "urn:example:ledger",
+      "identity": "urn:record:S-billing",
+      "revision": "1",
+      "recordedAt": "2026-12-17T02:00:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "admit-1-source-orders"},
+      "side": "object",
+      "endpoint": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "source-orders"},
+      "issuer": "urn:example:ledger",
+      "identity": "urn:record:source-orders",
+      "revision": "1",
+      "recordedAt": "2026-12-17T03:00:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "source-orders"},
+      "side": "subject",
+      "endpoint": {"apiVersion": "claim.chthonios.org/v1", "kind": "Claim", "namespace": "claim-demo", "name": "claim-1"},
+      "issuer": "urn:example:ledger",
+      "identity": "urn:record:claim-1",
+      "revision": "1",
+      "recordedAt": "2026-12-17T02:00:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "source-orders"},
+      "side": "object",
+      "endpoint": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "S-orders"},
+      "issuer": "urn:example:ledger",
+      "identity": "urn:record:S-orders",
+      "revision": "1",
+      "recordedAt": "2026-12-17T02:00:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "admit-2-actor"},
+      "side": "object",
+      "endpoint": {"apiVersion": "prov.chthonios.org/v1", "kind": "Organization", "namespace": "claim-demo", "name": "council"},
+      "issuer": "urn:example:ledger",
+      "identity": "urn:record:council",
+      "revision": "1",
+      "recordedAt": "2026-12-17T03:00:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "admit-2-mandate"},
+      "side": "object",
+      "endpoint": {"apiVersion": "prov.chthonios.org/v1", "kind": "Plan", "namespace": "claim-demo", "name": "charter"},
+      "issuer": "urn:example:ledger",
+      "identity": "urn:record:charter",
+      "revision": "1",
+      "recordedAt": "2026-12-17T03:00:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "admit-2-claim"},
+      "side": "object",
+      "endpoint": {"apiVersion": "claim.chthonios.org/v1", "kind": "Claim", "namespace": "claim-demo", "name": "claim-2"},
+      "issuer": "urn:example:ledger",
+      "identity": "urn:record:claim-2",
+      "revision": "1",
+      "recordedAt": "2026-12-17T03:00:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "admit-2-review"},
+      "side": "object",
+      "endpoint": {"apiVersion": "commitment.chthonios.org/v1", "kind": "Determination", "namespace": "claim-demo", "name": "D2"},
+      "issuer": "urn:example:ledger",
+      "identity": "urn:record:D2",
+      "revision": "1",
+      "recordedAt": "2026-12-17T03:00:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "D2-assesses"},
+      "side": "object",
+      "endpoint": {"apiVersion": "claim.chthonios.org/v1", "kind": "Claim", "namespace": "claim-demo", "name": "claim-2"},
+      "issuer": "urn:example:ledger",
+      "identity": "urn:record:claim-2",
+      "revision": "1",
+      "recordedAt": "2026-12-17T02:00:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "D2-criterion"},
+      "side": "object",
+      "endpoint": {"apiVersion": "commitment.chthonios.org/v1", "kind": "Requirement", "namespace": "claim-demo", "name": "identity-criterion"},
+      "issuer": "urn:example:ledger",
+      "identity": "urn:record:identity-criterion",
+      "revision": "1",
+      "recordedAt": "2026-12-17T02:00:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "D2-examined-K2"},
+      "side": "object",
+      "endpoint": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "K2"},
+      "issuer": "urn:example:ledger",
+      "identity": "urn:record:K2",
+      "revision": "1",
+      "recordedAt": "2026-12-17T02:00:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "D2-examined-Q1"},
+      "side": "object",
+      "endpoint": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "Q1"},
+      "issuer": "urn:example:ledger",
+      "identity": "urn:record:Q1",
+      "revision": "1",
+      "recordedAt": "2026-12-17T02:00:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "D2-examined-Q2"},
+      "side": "object",
+      "endpoint": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "Q2"},
+      "issuer": "urn:example:ledger",
+      "identity": "urn:record:Q2",
+      "revision": "1",
+      "recordedAt": "2026-12-17T02:00:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "admit-2-canonical-2"},
+      "side": "object",
+      "endpoint": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "canonical-2"},
+      "issuer": "urn:example:ledger",
+      "identity": "urn:record:canonical-2",
+      "revision": "1",
+      "recordedAt": "2026-12-17T03:00:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "canonical-2"},
+      "side": "subject",
+      "endpoint": {"apiVersion": "claim.chthonios.org/v1", "kind": "Claim", "namespace": "claim-demo", "name": "claim-2"},
+      "issuer": "urn:example:ledger",
+      "identity": "urn:record:claim-2",
+      "revision": "1",
+      "recordedAt": "2026-12-17T02:00:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "canonical-2"},
+      "side": "object",
+      "endpoint": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "K2"},
+      "issuer": "urn:example:ledger",
+      "identity": "urn:record:K2",
+      "revision": "1",
+      "recordedAt": "2026-12-17T02:00:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "admit-2-member-Q1"},
+      "side": "object",
+      "endpoint": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "member-Q1"},
+      "issuer": "urn:example:ledger",
+      "identity": "urn:record:member-Q1",
+      "revision": "1",
+      "recordedAt": "2026-12-17T03:00:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "member-Q1"},
+      "side": "subject",
+      "endpoint": {"apiVersion": "claim.chthonios.org/v1", "kind": "Claim", "namespace": "claim-demo", "name": "claim-2"},
+      "issuer": "urn:example:ledger",
+      "identity": "urn:record:claim-2",
+      "revision": "1",
+      "recordedAt": "2026-12-17T02:00:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "member-Q1"},
+      "side": "object",
+      "endpoint": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "Q1"},
+      "issuer": "urn:example:ledger",
+      "identity": "urn:record:Q1",
+      "revision": "1",
+      "recordedAt": "2026-12-17T02:00:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "admit-2-member-Q2"},
+      "side": "object",
+      "endpoint": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "member-Q2"},
+      "issuer": "urn:example:ledger",
+      "identity": "urn:record:member-Q2",
+      "revision": "1",
+      "recordedAt": "2026-12-17T03:00:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "member-Q2"},
+      "side": "subject",
+      "endpoint": {"apiVersion": "claim.chthonios.org/v1", "kind": "Claim", "namespace": "claim-demo", "name": "claim-2"},
+      "issuer": "urn:example:ledger",
+      "identity": "urn:record:claim-2",
+      "revision": "1",
+      "recordedAt": "2026-12-17T02:00:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "member-Q2"},
+      "side": "object",
+      "endpoint": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "Q2"},
+      "issuer": "urn:example:ledger",
+      "identity": "urn:record:Q2",
+      "revision": "1",
+      "recordedAt": "2026-12-17T02:00:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "admit-correction-actor"},
+      "side": "object",
+      "endpoint": {"apiVersion": "prov.chthonios.org/v1", "kind": "Organization", "namespace": "claim-demo", "name": "council"},
+      "issuer": "urn:example:ledger",
+      "identity": "urn:record:council",
+      "revision": "1",
+      "recordedAt": "2026-12-17T06:00:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "admit-correction-mandate"},
+      "side": "object",
+      "endpoint": {"apiVersion": "prov.chthonios.org/v1", "kind": "Plan", "namespace": "claim-demo", "name": "charter"},
+      "issuer": "urn:example:ledger",
+      "identity": "urn:record:charter",
+      "revision": "1",
+      "recordedAt": "2026-12-17T06:00:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "admit-correction-claim"},
+      "side": "object",
+      "endpoint": {"apiVersion": "claim.chthonios.org/v1", "kind": "Claim", "namespace": "claim-demo", "name": "claim-2"},
+      "issuer": "urn:example:ledger",
+      "identity": "urn:record:claim-2",
+      "revision": "1",
+      "recordedAt": "2026-12-17T06:00:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "admit-correction-review"},
+      "side": "object",
+      "endpoint": {"apiVersion": "commitment.chthonios.org/v1", "kind": "Determination", "namespace": "claim-demo", "name": "spelling"},
+      "issuer": "urn:example:ledger",
+      "identity": "urn:record:spelling",
+      "revision": "1",
+      "recordedAt": "2026-12-17T06:00:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "spelling-assesses"},
+      "side": "object",
+      "endpoint": {"apiVersion": "claim.chthonios.org/v1", "kind": "Claim", "namespace": "claim-demo", "name": "claim-2"},
+      "issuer": "urn:example:ledger",
+      "identity": "urn:record:claim-2",
+      "revision": "1",
+      "recordedAt": "2026-12-17T05:00:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "spelling-criterion"},
+      "side": "object",
+      "endpoint": {"apiVersion": "commitment.chthonios.org/v1", "kind": "Requirement", "namespace": "claim-demo", "name": "identity-criterion"},
+      "issuer": "urn:example:ledger",
+      "identity": "urn:record:identity-criterion",
+      "revision": "1",
+      "recordedAt": "2026-12-17T05:00:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "spelling-examined-canonical-2"},
+      "side": "object",
+      "endpoint": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "canonical-2"},
+      "issuer": "urn:example:ledger",
+      "identity": "urn:record:canonical-2",
+      "revision": "1",
+      "recordedAt": "2026-12-17T05:00:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "spelling-examined-canonical-corrected"},
+      "side": "object",
+      "endpoint": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "canonical-corrected"},
+      "issuer": "urn:example:ledger",
+      "identity": "urn:record:canonical-corrected",
+      "revision": "1",
+      "recordedAt": "2026-12-17T05:00:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "admit-correction-canonical-corrected"},
+      "side": "object",
+      "endpoint": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "canonical-corrected"},
+      "issuer": "urn:example:ledger",
+      "identity": "urn:record:canonical-corrected",
+      "revision": "1",
+      "recordedAt": "2026-12-17T06:00:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "canonical-corrected"},
+      "side": "subject",
+      "endpoint": {"apiVersion": "claim.chthonios.org/v1", "kind": "Claim", "namespace": "claim-demo", "name": "claim-2"},
+      "issuer": "urn:example:ledger",
+      "identity": "urn:record:claim-2",
+      "revision": "1",
+      "recordedAt": "2026-12-17T05:00:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "canonical-corrected"},
+      "side": "object",
+      "endpoint": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "K2"},
+      "issuer": "urn:example:ledger",
+      "identity": "urn:record:K2",
+      "revision": "1",
+      "recordedAt": "2026-12-17T05:00:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "admit-correction-member-Q1"},
+      "side": "object",
+      "endpoint": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "member-Q1"},
+      "issuer": "urn:example:ledger",
+      "identity": "urn:record:member-Q1",
+      "revision": "1",
+      "recordedAt": "2026-12-17T06:00:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "admit-correction-member-Q2"},
+      "side": "object",
+      "endpoint": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "member-Q2"},
+      "issuer": "urn:example:ledger",
+      "identity": "urn:record:member-Q2",
+      "revision": "1",
+      "recordedAt": "2026-12-17T06:00:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "admit-3-actor"},
+      "side": "object",
+      "endpoint": {"apiVersion": "prov.chthonios.org/v1", "kind": "Organization", "namespace": "claim-demo", "name": "peer"},
+      "issuer": "urn:example:ledger",
+      "identity": "urn:record:peer",
+      "revision": "1",
+      "recordedAt": "2026-12-17T08:00:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "admit-3-mandate"},
+      "side": "object",
+      "endpoint": {"apiVersion": "prov.chthonios.org/v1", "kind": "Plan", "namespace": "claim-demo", "name": "charter"},
+      "issuer": "urn:example:ledger",
+      "identity": "urn:record:charter",
+      "revision": "1",
+      "recordedAt": "2026-12-17T08:00:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "admit-3-claim"},
+      "side": "object",
+      "endpoint": {"apiVersion": "claim.chthonios.org/v1", "kind": "Claim", "namespace": "claim-demo", "name": "claim-3"},
+      "issuer": "urn:example:ledger",
+      "identity": "urn:record:claim-3",
+      "revision": "1",
+      "recordedAt": "2026-12-17T08:00:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "admit-3-review"},
+      "side": "object",
+      "endpoint": {"apiVersion": "commitment.chthonios.org/v1", "kind": "Determination", "namespace": "claim-demo", "name": "D3"},
+      "issuer": "urn:example:ledger",
+      "identity": "urn:record:D3",
+      "revision": "1",
+      "recordedAt": "2026-12-17T08:00:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "D3-assesses"},
+      "side": "object",
+      "endpoint": {"apiVersion": "claim.chthonios.org/v1", "kind": "Claim", "namespace": "claim-demo", "name": "claim-3"},
+      "issuer": "urn:example:ledger",
+      "identity": "urn:record:claim-3",
+      "revision": "1",
+      "recordedAt": "2026-12-17T07:00:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "D3-criterion"},
+      "side": "object",
+      "endpoint": {"apiVersion": "commitment.chthonios.org/v1", "kind": "Requirement", "namespace": "claim-demo", "name": "identity-criterion"},
+      "issuer": "urn:example:ledger",
+      "identity": "urn:record:identity-criterion",
+      "revision": "1",
+      "recordedAt": "2026-12-17T07:00:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "D3-examined-K3"},
+      "side": "object",
+      "endpoint": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "K3"},
+      "issuer": "urn:example:ledger",
+      "identity": "urn:record:K3",
+      "revision": "1",
+      "recordedAt": "2026-12-17T07:00:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "admit-3-canonical-3"},
+      "side": "object",
+      "endpoint": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "canonical-3"},
+      "issuer": "urn:example:ledger",
+      "identity": "urn:record:canonical-3",
+      "revision": "1",
+      "recordedAt": "2026-12-17T08:00:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "canonical-3"},
+      "side": "subject",
+      "endpoint": {"apiVersion": "claim.chthonios.org/v1", "kind": "Claim", "namespace": "claim-demo", "name": "claim-3"},
+      "issuer": "urn:example:ledger",
+      "identity": "urn:record:claim-3",
+      "revision": "1",
+      "recordedAt": "2026-12-17T07:00:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "canonical-3"},
+      "side": "object",
+      "endpoint": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "K3"},
+      "issuer": "urn:example:ledger",
+      "identity": "urn:record:K3",
+      "revision": "1",
+      "recordedAt": "2026-12-17T07:00:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "admit-4-actor"},
+      "side": "object",
+      "endpoint": {"apiVersion": "prov.chthonios.org/v1", "kind": "Organization", "namespace": "claim-demo", "name": "joint"},
+      "issuer": "urn:example:ledger",
+      "identity": "urn:record:joint",
+      "revision": "1",
+      "recordedAt": "2026-12-17T10:00:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "admit-4-mandate"},
+      "side": "object",
+      "endpoint": {"apiVersion": "prov.chthonios.org/v1", "kind": "Plan", "namespace": "claim-demo", "name": "charter"},
+      "issuer": "urn:example:ledger",
+      "identity": "urn:record:charter",
+      "revision": "1",
+      "recordedAt": "2026-12-17T10:00:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "admit-4-claim"},
+      "side": "object",
+      "endpoint": {"apiVersion": "claim.chthonios.org/v1", "kind": "Claim", "namespace": "claim-demo", "name": "claim-4"},
+      "issuer": "urn:example:ledger",
+      "identity": "urn:record:claim-4",
+      "revision": "1",
+      "recordedAt": "2026-12-17T10:00:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "admit-4-review"},
+      "side": "object",
+      "endpoint": {"apiVersion": "commitment.chthonios.org/v1", "kind": "Determination", "namespace": "claim-demo", "name": "D4"},
+      "issuer": "urn:example:ledger",
+      "identity": "urn:record:D4",
+      "revision": "1",
+      "recordedAt": "2026-12-17T10:00:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "D4-assesses"},
+      "side": "object",
+      "endpoint": {"apiVersion": "claim.chthonios.org/v1", "kind": "Claim", "namespace": "claim-demo", "name": "claim-4"},
+      "issuer": "urn:example:ledger",
+      "identity": "urn:record:claim-4",
+      "revision": "1",
+      "recordedAt": "2026-12-17T09:00:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "D4-criterion"},
+      "side": "object",
+      "endpoint": {"apiVersion": "commitment.chthonios.org/v1", "kind": "Requirement", "namespace": "claim-demo", "name": "identity-criterion"},
+      "issuer": "urn:example:ledger",
+      "identity": "urn:record:identity-criterion",
+      "revision": "1",
+      "recordedAt": "2026-12-17T09:00:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "D4-examined-claim-1"},
+      "side": "object",
+      "endpoint": {"apiVersion": "claim.chthonios.org/v1", "kind": "Claim", "namespace": "claim-demo", "name": "claim-1"},
+      "issuer": "urn:example:ledger",
+      "identity": "urn:record:claim-1",
+      "revision": "1",
+      "recordedAt": "2026-12-17T09:00:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "D4-examined-claim-3"},
+      "side": "object",
+      "endpoint": {"apiVersion": "claim.chthonios.org/v1", "kind": "Claim", "namespace": "claim-demo", "name": "claim-3"},
+      "issuer": "urn:example:ledger",
+      "identity": "urn:record:claim-3",
+      "revision": "1",
+      "recordedAt": "2026-12-17T09:00:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "D4-examined-equivalence"},
+      "side": "object",
+      "endpoint": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "equivalence"},
+      "issuer": "urn:example:ledger",
+      "identity": "urn:record:equivalence",
+      "revision": "1",
+      "recordedAt": "2026-12-17T09:00:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "admit-4-canonical-4"},
+      "side": "object",
+      "endpoint": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "canonical-4"},
+      "issuer": "urn:example:ledger",
+      "identity": "urn:record:canonical-4",
+      "revision": "1",
+      "recordedAt": "2026-12-17T10:00:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "canonical-4"},
+      "side": "subject",
+      "endpoint": {"apiVersion": "claim.chthonios.org/v1", "kind": "Claim", "namespace": "claim-demo", "name": "claim-4"},
+      "issuer": "urn:example:ledger",
+      "identity": "urn:record:claim-4",
+      "revision": "1",
+      "recordedAt": "2026-12-17T09:00:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "canonical-4"},
+      "side": "object",
+      "endpoint": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "K4"},
+      "issuer": "urn:example:ledger",
+      "identity": "urn:record:K4",
+      "revision": "1",
+      "recordedAt": "2026-12-17T09:00:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "equivalence"},
+      "side": "subject",
+      "endpoint": {"apiVersion": "claim.chthonios.org/v1", "kind": "Claim", "namespace": "claim-demo", "name": "claim-1"},
+      "issuer": "urn:example:ledger",
+      "identity": "urn:record:claim-1",
+      "revision": "1",
+      "recordedAt": "2026-12-17T09:00:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "equivalence"},
+      "side": "object",
+      "endpoint": {"apiVersion": "claim.chthonios.org/v1", "kind": "Claim", "namespace": "claim-demo", "name": "claim-3"},
+      "issuer": "urn:example:ledger",
+      "identity": "urn:record:claim-3",
+      "revision": "1",
+      "recordedAt": "2026-12-17T09:00:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "derived-1"},
+      "side": "subject",
+      "endpoint": {"apiVersion": "claim.chthonios.org/v1", "kind": "Claim", "namespace": "claim-demo", "name": "claim-4"},
+      "issuer": "urn:example:ledger",
+      "identity": "urn:record:claim-4",
+      "revision": "1",
+      "recordedAt": "2026-12-17T09:00:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "derived-1"},
+      "side": "object",
+      "endpoint": {"apiVersion": "claim.chthonios.org/v1", "kind": "Claim", "namespace": "claim-demo", "name": "claim-1"},
+      "issuer": "urn:example:ledger",
+      "identity": "urn:record:claim-1",
+      "revision": "1",
+      "recordedAt": "2026-12-17T09:00:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "derived-3"},
+      "side": "subject",
+      "endpoint": {"apiVersion": "claim.chthonios.org/v1", "kind": "Claim", "namespace": "claim-demo", "name": "claim-4"},
+      "issuer": "urn:example:ledger",
+      "identity": "urn:record:claim-4",
+      "revision": "1",
+      "recordedAt": "2026-12-17T09:00:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "claim-demo", "name": "derived-3"},
+      "side": "object",
+      "endpoint": {"apiVersion": "claim.chthonios.org/v1", "kind": "Claim", "namespace": "claim-demo", "name": "claim-3"},
+      "issuer": "urn:example:ledger",
+      "identity": "urn:record:claim-3",
+      "revision": "1",
+      "recordedAt": "2026-12-17T09:00:00Z"
+    }
+  ]
+}
