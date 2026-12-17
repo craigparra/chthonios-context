@@ -52,7 +52,7 @@ export function extendView(view, docs, evidence) {
   if (evidence.coverage === 'complete') {
     for (const d of [...docs, ...extraTerms]) {
       view.coverage.set(key(reference(d)), 'complete');
-      if (isStatement(d)) {
+      if (isStatement(d) && id(d.spec.subject) && id(d.spec.context) && id(d.spec.predicate)) {
         const { context, subject, predicate } = d.spec;
         view.coverage.set(search(context, subject, predicate), 'complete');
       }
@@ -112,7 +112,7 @@ export function inspection(view) {
   const outgoing = new Map();
   for (const link of view.docs.filter(isStatement)) {
     const { spec } = link;
-    if (!id(spec.predicate) || !id(spec.context)) continue;
+    if (!id(spec.subject) || !id(spec.predicate) || !id(spec.context)) continue;
     const lookup = search(spec.context, spec.subject, spec.predicate);
     if (!outgoing.has(lookup)) outgoing.set(lookup, []);
     outgoing.get(lookup).push(link);
@@ -148,7 +148,7 @@ export function inspection(view) {
   return { check, covered, resolve, parent, exact, result, include: value => results.add(value) };
 }
 
-function verifyDecision(admission, audit) {
+function verifyDecision(admission, audit, comparePin) {
   const { graph, decision, claim, steward, mandate, review, author, criterion, examined, members, cutoff } = admission;
   const { check, resolve, exact } = audit;
   const ruling = resolve(decision);
@@ -161,6 +161,7 @@ function verifyDecision(admission, audit) {
     same(finding.outcome, ref('Concept', 'satisfied', 'commitment')));
   function verified(subject, predicate, targets, pin = true) {
     for (const link of exact(graph, subject, commitment(predicate), targets, pin)) {
+      if (['addresses', 'assesses', 'examined'].includes(predicate)) comparePin(link, 'object');
       exact(graph, reference(link), status, [ref('Concept', 'accepted', 'context')]);
     }
   }
@@ -189,13 +190,33 @@ export function membership(view, claim, decision) {
   const audit = inspection(snapshot);
   const { check, resolve, exact } = audit;
   audit.include(evaluate(profile, claim, snapshot).result);
+  // checkPin verifies each link independently. A shared address must also
+  // identify the same historical resource across all uses in this ruling.
+  const versions = new Map();
+  function comparePin(link, side) {
+    const linkId = key(reference(link));
+    for (const binding of history.bindings) {
+      if (binding.side !== side || key(binding.link) !== linkId ||
+          Date.parse(binding.recordedAt) > Date.parse(cutoff)) continue;
+      const endpoint = key(binding.endpoint);
+      const version = JSON.stringify([binding.issuer, binding.identity, binding.revision]);
+      if (versions.has(endpoint)) check(versions.get(endpoint) === version);
+      versions.set(endpoint, version);
+    }
+  }
   const ruling = inspection(history);
-  verifyDecision(admission, ruling);
+  verifyDecision(admission, ruling, comparePin);
   audit.include(ruling.result());
   exact(graph, claim, role('inGraph'), [graph]);
   exact(graph, claim, role('steward'), [steward]);
   exact(graph, claim, attr, [author]);
 
+  // Inspect a named member even if a malformed subject excluded it from
+  // the outgoing search and the caller has only a partial page.
+  for (const member of members) {
+    const link = resource(snapshot, member.link);
+    if (link) check(same(link.spec.subject, claim));
+  }
   const expression = {};
   for (const name of ['canonicalStatement', 'qualification', 'sourceAssertion']) {
     const predicate = role(name);
@@ -203,6 +224,8 @@ export function membership(view, claim, decision) {
     const links = exact(graph, claim, predicate, expected.map(m => m.endpoint));
     expression[name] = links.map(link => link.spec.object);
     for (const link of links) {
+      comparePin(link, 'subject');
+      comparePin(link, 'object');
       const member = expected.find(m => same(m.link, reference(link)));
       check(member && same(member.endpoint, link.spec.object));
       const fact = view.assertions.find(a => same(a.statement, link.spec.object));

@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { key } from './memory-profile.js';
-import { claimView, membership, originCount, ref, resource, search, term } from './claim-membership.js';
+import { checkPin } from './revision.js';
+import { claimView, extendView, membership, originCount, ref, resource, search, term } from './claim-membership.js';
 
 const claim = n => ref('Claim', 'claim-' + n);
 const decision = n => ref('Decision', 'admit-' + n);
@@ -124,4 +125,50 @@ test('provenance and ownership are independent of the identical source triples',
   assert.equal(originCount(view, sources), 2);
   view.owners.set(key(ref('Entity', 'orders')), ref('Organization', 'billing-team'));
   assert.deepEqual(check(view, 1), { result: 'violated' });
+});
+
+// Point only one relationship at a different, independently corroborated
+// revision entity. The two pins remain individually valid.
+function splitPin(view, name, side, field, value) {
+  const pin = doc(view, name + '-' + side);
+  const original = pin.spec.object;
+  const alternative = structuredClone(resource(view, original));
+  alternative.metadata.name += '-alternative';
+  const links = view.docs.filter(d => d.kind === 'Statement' && key(d.spec.subject) === key(original));
+  const copies = structuredClone(links);
+  for (const copy of copies) {
+    copy.metadata.name += '-alternative';
+    copy.spec.subject.name = alternative.metadata.name;
+    if (copy.spec.predicate.name === field) copy.spec.object = value;
+  }
+  pin.spec.object.name = alternative.metadata.name;
+  extendView(view, [alternative, ...copies], { coverage: 'complete', owners: [], bindings: [] });
+  const binding = view.bindings.find(b => key(b.link) === key(statement(name)) && b.side === side);
+  const fields = { resourceRevision: 'revision', resourceIdentity: 'identity', issuingContext: 'issuer' };
+  binding[fields[field]] = value;
+  assert.equal(checkPin(view, doc(view, name), side), 'satisfied');
+}
+
+test('individually valid pins must agree across review, admission and expression', () => {
+  for (const [name, side, field, other, n] of [
+    ['D2-examined-Q2', 'object', 'resourceRevision', 'member-Q2', 2],
+    ['D1-examined-S-orders', 'object', 'resourceIdentity', 'source-orders', 1],
+    ['admit-2-claim', 'object', 'issuingContext', 'D2-assesses', 2],
+    ['canonical-2', 'subject', 'resourceIdentity', 'admit-2-claim', 2],
+  ]) {
+    const view = claimView();
+    splitPin(view, name, side, field, 'other');
+    assert.equal(checkPin(view, doc(view, other), 'object'), 'satisfied');
+    assert.deepEqual(check(view, n), { result: 'violated' }, name);
+  }
+});
+
+test('malformed subjects cannot crash or escape a partial membership search', () => {
+  const view = claimView();
+  delete doc(view, 'S-billing-author').spec.subject.apiVersion;
+  assert.equal(check(view).result, 'satisfied');
+  const member = doc(view, 'member-Q1');
+  view.coverage.delete(search(member.spec.context, claim(2), member.spec.predicate));
+  delete member.spec.subject.apiVersion;
+  assert.deepEqual(check(view), { result: 'violated' });
 });
