@@ -1,0 +1,2810 @@
+# Authorised Ledger records in lesson-demo. The private note stays in the source store.
+---
+apiVersion: prov.chthonios.org/v1
+kind: Entity
+metadata: {namespace: lesson-demo, name: orders}
+spec:
+  dcterms: {title: orders}
+---
+apiVersion: prov.chthonios.org/v1
+kind: Entity
+metadata: {namespace: lesson-demo, name: knowledge}
+spec:
+  dcterms: {title: knowledge}
+---
+apiVersion: prov.chthonios.org/v1
+kind: Entity
+metadata: {namespace: lesson-demo, name: class}
+spec:
+  dcterms: {title: class}
+---
+apiVersion: prov.chthonios.org/v1
+kind: Organization
+metadata: {namespace: lesson-demo, name: orders-team}
+spec:
+  dcterms: {title: "orders team"}
+---
+apiVersion: prov.chthonios.org/v1
+kind: Organization
+metadata: {namespace: lesson-demo, name: knowledge-office}
+spec:
+  dcterms: {title: "knowledge office"}
+---
+apiVersion: prov.chthonios.org/v1
+kind: Organization
+metadata: {namespace: lesson-demo, name: analyst-class}
+spec:
+  dcterms: {title: "analyst class"}
+---
+apiVersion: prov.chthonios.org/v1
+kind: Person
+metadata: {namespace: lesson-demo, name: Jo}
+spec:
+  dcterms: {title: Jo}
+---
+apiVersion: prov.chthonios.org/v1
+kind: Person
+metadata: {namespace: lesson-demo, name: Sam}
+spec:
+  dcterms: {title: Sam}
+---
+apiVersion: prov.chthonios.org/v1
+kind: Person
+metadata: {namespace: lesson-demo, name: curator}
+spec:
+  dcterms: {title: curator}
+---
+apiVersion: prov.chthonios.org/v1
+kind: Person
+metadata: {namespace: lesson-demo, name: successor}
+spec:
+  dcterms: {title: successor}
+---
+apiVersion: prov.chthonios.org/v1
+kind: SoftwareAgent
+metadata: {namespace: lesson-demo, name: capture-service}
+spec:
+  dcterms: {title: "capture service"}
+---
+apiVersion: prov.chthonios.org/v1
+kind: Entity
+metadata: {namespace: lesson-demo, name: submission-mandate}
+spec:
+  dcterms: {title: "submission mandate"}
+---
+apiVersion: prov.chthonios.org/v1
+kind: Plan
+metadata: {namespace: lesson-demo, name: capture-plan}
+spec:
+  dcterms: {title: "capture plan"}
+---
+apiVersion: prov.chthonios.org/v1
+kind: Activity
+metadata: {namespace: lesson-demo, name: policy-capture}
+spec:
+  dcterms: {title: "policy capture"}
+---
+apiVersion: prov.chthonios.org/v1
+kind: Activity
+metadata: {namespace: lesson-demo, name: synthesis}
+spec:
+  dcterms: {title: synthesis}
+---
+apiVersion: prov.chthonios.org/v1
+kind: Entity
+metadata: {namespace: lesson-demo, name: analyst-class-3}
+spec:
+  dcterms: {title: "analyst class 3"}
+---
+apiVersion: prov.chthonios.org/v1
+kind: Entity
+metadata: {namespace: lesson-demo, name: analyst-persona-6}
+spec:
+  dcterms: {title: "analyst persona 6"}
+
+# Observations from two different mappings. The first interprets an alias as an indirect read.
+---
+apiVersion: prov.chthonios.org/v1
+kind: Entity
+metadata: {namespace: lesson-demo, name: orders-mapping}
+spec:
+  dcterms: {title: "orders mapping"}
+---
+apiVersion: prov.chthonios.org/v1
+kind: Entity
+metadata: {namespace: lesson-demo, name: returns-mapping}
+spec:
+  dcterms: {title: "returns mapping"}
+---
+apiVersion: prov.chthonios.org/v1
+kind: Entity
+metadata: {namespace: lesson-demo, name: field-note}
+spec:
+  dcterms: {title: "field note"}
+---
+apiVersion: prov.chthonios.org/v1
+kind: Activity
+metadata: {namespace: lesson-demo, name: trace-orders}
+spec:
+  dcterms: {title: "trace orders"}
+---
+apiVersion: prov.chthonios.org/v1
+kind: Activity
+metadata: {namespace: lesson-demo, name: trace-returns}
+spec:
+  dcterms: {title: "trace returns"}
+---
+apiVersion: prov.chthonios.org/v1
+kind: Activity
+metadata: {namespace: lesson-demo, name: anonymous-report}
+spec:
+  dcterms: {title: "anonymous report"}
+---
+apiVersion: eai.chthonios.org/v1
+kind: SchemaComponent
+metadata: {namespace: lesson-demo, name: orderNumber}
+spec:
+  dcterms: {title: orderNumber}
+---
+apiVersion: eai.chthonios.org/v1
+kind: IntegrationFlow
+metadata: {namespace: lesson-demo, name: Ledger}
+spec:
+  dcterms: {title: Ledger}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: S-orders-reader, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: eai.chthonios.org/v1, kind: IntegrationFlow, namespace: lesson-demo, name: Ledger}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: eai, name: readsField}
+  object: {apiVersion: eai.chthonios.org/v1, kind: SchemaComponent, namespace: lesson-demo, name: orderNumber}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: S-orders-reader-status, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: S-orders-reader}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: status}
+  object: {apiVersion: skos.chthonios.org/v1, kind: Concept, namespace: context, name: accepted}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: S-orders-reader-author, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: S-orders-reader}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: prov, name: wasAttributedTo}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Person, namespace: lesson-demo, name: Sam}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: S-orders-reader-author-status, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: S-orders-reader-author}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: status}
+  object: {apiVersion: skos.chthonios.org/v1, kind: Concept, namespace: context, name: accepted}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: S-orders-reader-origin, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: S-orders-reader}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: prov, name: wasGeneratedBy}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Activity, namespace: lesson-demo, name: trace-orders}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: S-orders-reader-origin-status, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: S-orders-reader-origin}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: status}
+  object: {apiVersion: skos.chthonios.org/v1, kind: Concept, namespace: context, name: accepted}
+---
+apiVersion: prov.chthonios.org/v1
+kind: Entity
+metadata: {namespace: lesson-demo, name: orders-trace-orders-v1}
+spec:
+  dcterms: {title: orders-trace-orders-v1}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: orders-trace-orders-v1-of, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders-trace-orders-v1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: revisionOf}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Activity, namespace: lesson-demo, name: trace-orders}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: orders-trace-orders-v1-issuingContext, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders-trace-orders-v1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: DatatypeProperty, namespace: context, name: issuingContext}
+  object: "urn:example:ledger"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: orders-trace-orders-v1-resourceIdentity, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders-trace-orders-v1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: DatatypeProperty, namespace: context, name: resourceIdentity}
+  object: "Activity-trace-orders"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: orders-trace-orders-v1-resourceRevision, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders-trace-orders-v1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: DatatypeProperty, namespace: context, name: resourceRevision}
+  object: "1"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: S-orders-reader-origin-object, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: S-orders-reader-origin}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: objectRevision}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders-trace-orders-v1}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: S-orders-reader-input, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Activity, namespace: lesson-demo, name: trace-orders}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: prov, name: used}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders-mapping}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: S-orders-reader-input-status, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: S-orders-reader-input}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: status}
+  object: {apiVersion: skos.chthonios.org/v1, kind: Concept, namespace: context, name: accepted}
+---
+apiVersion: prov.chthonios.org/v1
+kind: Entity
+metadata: {namespace: lesson-demo, name: mapping-at-7}
+spec:
+  dcterms: {title: mapping-at-7}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: mapping-at-7-of, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: mapping-at-7}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: revisionOf}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders-mapping}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: mapping-at-7-issuingContext, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: mapping-at-7}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: DatatypeProperty, namespace: context, name: issuingContext}
+  object: "urn:example:orders"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: mapping-at-7-resourceIdentity, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: mapping-at-7}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: DatatypeProperty, namespace: context, name: resourceIdentity}
+  object: "mapping-41"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: mapping-at-7-resourceRevision, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: mapping-at-7}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: DatatypeProperty, namespace: context, name: resourceRevision}
+  object: "7"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: S-orders-reader-input-object, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: S-orders-reader-input}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: objectRevision}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: mapping-at-7}
+---
+apiVersion: eai.chthonios.org/v1
+kind: IntegrationFlow
+metadata: {namespace: lesson-demo, name: Returns}
+spec:
+  dcterms: {title: Returns}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: S-other-reader, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: eai.chthonios.org/v1, kind: IntegrationFlow, namespace: lesson-demo, name: Returns}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: eai, name: readsField}
+  object: {apiVersion: eai.chthonios.org/v1, kind: SchemaComponent, namespace: lesson-demo, name: orderNumber}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: S-other-reader-status, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: S-other-reader}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: status}
+  object: {apiVersion: skos.chthonios.org/v1, kind: Concept, namespace: context, name: accepted}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: S-other-reader-author, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: S-other-reader}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: prov, name: wasAttributedTo}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Person, namespace: lesson-demo, name: Jo}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: S-other-reader-author-status, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: S-other-reader-author}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: status}
+  object: {apiVersion: skos.chthonios.org/v1, kind: Concept, namespace: context, name: accepted}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: S-other-reader-origin, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: S-other-reader}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: prov, name: wasGeneratedBy}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Activity, namespace: lesson-demo, name: trace-returns}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: S-other-reader-origin-status, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: S-other-reader-origin}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: status}
+  object: {apiVersion: skos.chthonios.org/v1, kind: Concept, namespace: context, name: accepted}
+---
+apiVersion: prov.chthonios.org/v1
+kind: Entity
+metadata: {namespace: lesson-demo, name: orders-trace-returns-v1}
+spec:
+  dcterms: {title: orders-trace-returns-v1}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: orders-trace-returns-v1-of, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders-trace-returns-v1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: revisionOf}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Activity, namespace: lesson-demo, name: trace-returns}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: orders-trace-returns-v1-issuingContext, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders-trace-returns-v1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: DatatypeProperty, namespace: context, name: issuingContext}
+  object: "urn:example:ledger"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: orders-trace-returns-v1-resourceIdentity, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders-trace-returns-v1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: DatatypeProperty, namespace: context, name: resourceIdentity}
+  object: "Activity-trace-returns"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: orders-trace-returns-v1-resourceRevision, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders-trace-returns-v1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: DatatypeProperty, namespace: context, name: resourceRevision}
+  object: "1"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: S-other-reader-origin-object, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: S-other-reader-origin}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: objectRevision}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders-trace-returns-v1}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: S-other-reader-input, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Activity, namespace: lesson-demo, name: trace-returns}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: prov, name: used}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: returns-mapping}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: S-other-reader-input-status, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: S-other-reader-input}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: status}
+  object: {apiVersion: skos.chthonios.org/v1, kind: Concept, namespace: context, name: accepted}
+---
+apiVersion: prov.chthonios.org/v1
+kind: Entity
+metadata: {namespace: lesson-demo, name: orders-returns-mapping-v2}
+spec:
+  dcterms: {title: orders-returns-mapping-v2}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: orders-returns-mapping-v2-of, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders-returns-mapping-v2}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: revisionOf}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: returns-mapping}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: orders-returns-mapping-v2-issuingContext, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders-returns-mapping-v2}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: DatatypeProperty, namespace: context, name: issuingContext}
+  object: "urn:example:orders"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: orders-returns-mapping-v2-resourceIdentity, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders-returns-mapping-v2}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: DatatypeProperty, namespace: context, name: resourceIdentity}
+  object: "mapping-55"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: orders-returns-mapping-v2-resourceRevision, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders-returns-mapping-v2}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: DatatypeProperty, namespace: context, name: resourceRevision}
+  object: "2"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: S-other-reader-input-object, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: S-other-reader-input}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: objectRevision}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders-returns-mapping-v2}
+
+# Jo submits Sam’s research. Only Jo uses class and persona revisions.
+---
+apiVersion: lesson.chthonios.org/v1
+kind: Contribution
+metadata: {namespace: lesson-demo, name: C1}
+spec:
+  prov: {generatedAtTime: "2026-12-01T08:00:00Z"}
+  lesson: {circumstances: "Followed the orderNumber alias in Orders mapping 7.", outcome: "Ledger reads the field indirectly.", submittedAt: "2026-12-01T08:00:00Z", submissionMode: deliberate}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: C1-inGraph, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: lesson.chthonios.org/v1, kind: Contribution, namespace: lesson-demo, name: C1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: lesson, name: inGraph}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: C1-inGraph-status, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: C1-inGraph}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: status}
+  object: {apiVersion: skos.chthonios.org/v1, kind: Concept, namespace: context, name: accepted}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: C1-contributor, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: lesson.chthonios.org/v1, kind: Contribution, namespace: lesson-demo, name: C1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: lesson, name: contributor}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Person, namespace: lesson-demo, name: Jo}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: C1-contributor-status, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: C1-contributor}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: status}
+  object: {apiVersion: skos.chthonios.org/v1, kind: Concept, namespace: context, name: accepted}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: C1-wasAttributedTo, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: lesson.chthonios.org/v1, kind: Contribution, namespace: lesson-demo, name: C1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: prov, name: wasAttributedTo}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Person, namespace: lesson-demo, name: Sam}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: C1-wasAttributedTo-status, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: C1-wasAttributedTo}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: status}
+  object: {apiVersion: skos.chthonios.org/v1, kind: Concept, namespace: context, name: accepted}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: C1-sourceOccurrence, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: lesson.chthonios.org/v1, kind: Contribution, namespace: lesson-demo, name: C1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: lesson, name: sourceOccurrence}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Activity, namespace: lesson-demo, name: trace-orders}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: C1-sourceOccurrence-status, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: C1-sourceOccurrence}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: status}
+  object: {apiVersion: skos.chthonios.org/v1, kind: Concept, namespace: context, name: accepted}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: C1-sourceOccurrence-object, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: C1-sourceOccurrence}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: objectRevision}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders-trace-orders-v1}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: source-link, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: lesson.chthonios.org/v1, kind: Contribution, namespace: lesson-demo, name: C1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: lesson, name: source}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders-mapping}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: source-link-status, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: source-link}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: status}
+  object: {apiVersion: skos.chthonios.org/v1, kind: Concept, namespace: context, name: accepted}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: source-link-object, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: source-link}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: objectRevision}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: mapping-at-7}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: C1-evidence, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: lesson.chthonios.org/v1, kind: Contribution, namespace: lesson-demo, name: C1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: lesson, name: evidence}
+  object: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: S-orders-reader}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: C1-evidence-status, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: C1-evidence}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: status}
+  object: {apiVersion: skos.chthonios.org/v1, kind: Concept, namespace: context, name: accepted}
+---
+apiVersion: prov.chthonios.org/v1
+kind: Entity
+metadata: {namespace: lesson-demo, name: orders-S-orders-reader-v1}
+spec:
+  dcterms: {title: orders-S-orders-reader-v1}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: orders-S-orders-reader-v1-of, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders-S-orders-reader-v1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: revisionOf}
+  object: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: S-orders-reader}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: orders-S-orders-reader-v1-issuingContext, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders-S-orders-reader-v1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: DatatypeProperty, namespace: context, name: issuingContext}
+  object: "urn:example:ledger"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: orders-S-orders-reader-v1-resourceIdentity, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders-S-orders-reader-v1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: DatatypeProperty, namespace: context, name: resourceIdentity}
+  object: "Statement-S-orders-reader"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: orders-S-orders-reader-v1-resourceRevision, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders-S-orders-reader-v1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: DatatypeProperty, namespace: context, name: resourceRevision}
+  object: "1"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: C1-evidence-object, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: C1-evidence}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: objectRevision}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders-S-orders-reader-v1}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: C1-observation, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: lesson.chthonios.org/v1, kind: Contribution, namespace: lesson-demo, name: C1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: lesson, name: observation}
+  object: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: S-orders-reader}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: C1-observation-status, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: C1-observation}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: status}
+  object: {apiVersion: skos.chthonios.org/v1, kind: Concept, namespace: context, name: accepted}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: C1-observation-object, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: C1-observation}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: objectRevision}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders-S-orders-reader-v1}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: C1-authorityBasis, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: lesson.chthonios.org/v1, kind: Contribution, namespace: lesson-demo, name: C1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: lesson, name: authorityBasis}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: submission-mandate}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: C1-authorityBasis-status, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: C1-authorityBasis}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: status}
+  object: {apiVersion: skos.chthonios.org/v1, kind: Concept, namespace: context, name: accepted}
+---
+apiVersion: prov.chthonios.org/v1
+kind: Entity
+metadata: {namespace: lesson-demo, name: orders-submission-mandate-v1}
+spec:
+  dcterms: {title: orders-submission-mandate-v1}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: orders-submission-mandate-v1-of, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders-submission-mandate-v1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: revisionOf}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: submission-mandate}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: orders-submission-mandate-v1-issuingContext, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders-submission-mandate-v1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: DatatypeProperty, namespace: context, name: issuingContext}
+  object: "urn:example:ledger"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: orders-submission-mandate-v1-resourceIdentity, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders-submission-mandate-v1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: DatatypeProperty, namespace: context, name: resourceIdentity}
+  object: "Entity-submission-mandate"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: orders-submission-mandate-v1-resourceRevision, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders-submission-mandate-v1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: DatatypeProperty, namespace: context, name: resourceRevision}
+  object: "1"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: C1-authorityBasis-object, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: C1-authorityBasis}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: objectRevision}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders-submission-mandate-v1}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: C1-originatingClassRevision, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: lesson.chthonios.org/v1, kind: Contribution, namespace: lesson-demo, name: C1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: lesson, name: originatingClassRevision}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: analyst-class-3}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: C1-originatingClassRevision-status, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: C1-originatingClassRevision}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: status}
+  object: {apiVersion: skos.chthonios.org/v1, kind: Concept, namespace: context, name: accepted}
+---
+apiVersion: prov.chthonios.org/v1
+kind: Entity
+metadata: {namespace: lesson-demo, name: orders-analyst-class-3-v1}
+spec:
+  dcterms: {title: orders-analyst-class-3-v1}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: orders-analyst-class-3-v1-of, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders-analyst-class-3-v1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: revisionOf}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: analyst-class-3}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: orders-analyst-class-3-v1-issuingContext, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders-analyst-class-3-v1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: DatatypeProperty, namespace: context, name: issuingContext}
+  object: "urn:example:ledger"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: orders-analyst-class-3-v1-resourceIdentity, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders-analyst-class-3-v1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: DatatypeProperty, namespace: context, name: resourceIdentity}
+  object: "Entity-analyst-class-3"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: orders-analyst-class-3-v1-resourceRevision, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders-analyst-class-3-v1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: DatatypeProperty, namespace: context, name: resourceRevision}
+  object: "1"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: C1-originatingClassRevision-object, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: C1-originatingClassRevision}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: objectRevision}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders-analyst-class-3-v1}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: C1-personaRevision, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: lesson.chthonios.org/v1, kind: Contribution, namespace: lesson-demo, name: C1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: lesson, name: personaRevision}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: analyst-persona-6}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: C1-personaRevision-status, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: C1-personaRevision}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: status}
+  object: {apiVersion: skos.chthonios.org/v1, kind: Concept, namespace: context, name: accepted}
+---
+apiVersion: prov.chthonios.org/v1
+kind: Entity
+metadata: {namespace: lesson-demo, name: orders-analyst-persona-6-v1}
+spec:
+  dcterms: {title: orders-analyst-persona-6-v1}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: orders-analyst-persona-6-v1-of, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders-analyst-persona-6-v1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: revisionOf}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: analyst-persona-6}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: orders-analyst-persona-6-v1-issuingContext, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders-analyst-persona-6-v1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: DatatypeProperty, namespace: context, name: issuingContext}
+  object: "urn:example:ledger"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: orders-analyst-persona-6-v1-resourceIdentity, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders-analyst-persona-6-v1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: DatatypeProperty, namespace: context, name: resourceIdentity}
+  object: "Entity-analyst-persona-6"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: orders-analyst-persona-6-v1-resourceRevision, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders-analyst-persona-6-v1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: DatatypeProperty, namespace: context, name: resourceRevision}
+  object: "1"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: C1-personaRevision-object, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: C1-personaRevision}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: objectRevision}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders-analyst-persona-6-v1}
+
+# An organisation submits its separate review.
+---
+apiVersion: lesson.chthonios.org/v1
+kind: Contribution
+metadata: {namespace: lesson-demo, name: C2}
+spec:
+  prov: {generatedAtTime: "2026-12-01T08:30:00Z"}
+  lesson: {circumstances: "Followed the alias in the Returns mapping.", outcome: "Returns reads the field indirectly.", submittedAt: "2026-12-01T08:30:00Z", submissionMode: deliberate}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: C2-inGraph, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: lesson.chthonios.org/v1, kind: Contribution, namespace: lesson-demo, name: C2}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: lesson, name: inGraph}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: C2-inGraph-status, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: C2-inGraph}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: status}
+  object: {apiVersion: skos.chthonios.org/v1, kind: Concept, namespace: context, name: accepted}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: C2-contributor, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: lesson.chthonios.org/v1, kind: Contribution, namespace: lesson-demo, name: C2}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: lesson, name: contributor}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Organization, namespace: lesson-demo, name: orders-team}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: C2-contributor-status, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: C2-contributor}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: status}
+  object: {apiVersion: skos.chthonios.org/v1, kind: Concept, namespace: context, name: accepted}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: C2-wasAttributedTo, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: lesson.chthonios.org/v1, kind: Contribution, namespace: lesson-demo, name: C2}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: prov, name: wasAttributedTo}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Person, namespace: lesson-demo, name: Jo}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: C2-wasAttributedTo-status, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: C2-wasAttributedTo}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: status}
+  object: {apiVersion: skos.chthonios.org/v1, kind: Concept, namespace: context, name: accepted}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: C2-sourceOccurrence, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: lesson.chthonios.org/v1, kind: Contribution, namespace: lesson-demo, name: C2}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: lesson, name: sourceOccurrence}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Activity, namespace: lesson-demo, name: trace-returns}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: C2-sourceOccurrence-status, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: C2-sourceOccurrence}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: status}
+  object: {apiVersion: skos.chthonios.org/v1, kind: Concept, namespace: context, name: accepted}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: C2-sourceOccurrence-object, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: C2-sourceOccurrence}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: objectRevision}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders-trace-returns-v1}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: C2-source, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: lesson.chthonios.org/v1, kind: Contribution, namespace: lesson-demo, name: C2}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: lesson, name: source}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: returns-mapping}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: C2-source-status, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: C2-source}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: status}
+  object: {apiVersion: skos.chthonios.org/v1, kind: Concept, namespace: context, name: accepted}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: C2-source-object, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: C2-source}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: objectRevision}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders-returns-mapping-v2}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: C2-evidence, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: lesson.chthonios.org/v1, kind: Contribution, namespace: lesson-demo, name: C2}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: lesson, name: evidence}
+  object: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: S-other-reader}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: C2-evidence-status, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: C2-evidence}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: status}
+  object: {apiVersion: skos.chthonios.org/v1, kind: Concept, namespace: context, name: accepted}
+---
+apiVersion: prov.chthonios.org/v1
+kind: Entity
+metadata: {namespace: lesson-demo, name: orders-S-other-reader-v1}
+spec:
+  dcterms: {title: orders-S-other-reader-v1}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: orders-S-other-reader-v1-of, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders-S-other-reader-v1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: revisionOf}
+  object: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: S-other-reader}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: orders-S-other-reader-v1-issuingContext, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders-S-other-reader-v1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: DatatypeProperty, namespace: context, name: issuingContext}
+  object: "urn:example:ledger"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: orders-S-other-reader-v1-resourceIdentity, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders-S-other-reader-v1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: DatatypeProperty, namespace: context, name: resourceIdentity}
+  object: "Statement-S-other-reader"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: orders-S-other-reader-v1-resourceRevision, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders-S-other-reader-v1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: DatatypeProperty, namespace: context, name: resourceRevision}
+  object: "1"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: C2-evidence-object, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: C2-evidence}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: objectRevision}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders-S-other-reader-v1}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: C2-observation, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: lesson.chthonios.org/v1, kind: Contribution, namespace: lesson-demo, name: C2}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: lesson, name: observation}
+  object: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: S-other-reader}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: C2-observation-status, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: C2-observation}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: status}
+  object: {apiVersion: skos.chthonios.org/v1, kind: Concept, namespace: context, name: accepted}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: C2-observation-object, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: C2-observation}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: objectRevision}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders-S-other-reader-v1}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: C2-authorityBasis, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: lesson.chthonios.org/v1, kind: Contribution, namespace: lesson-demo, name: C2}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: lesson, name: authorityBasis}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: submission-mandate}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: C2-authorityBasis-status, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: C2-authorityBasis}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: status}
+  object: {apiVersion: skos.chthonios.org/v1, kind: Concept, namespace: context, name: accepted}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: C2-authorityBasis-object, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: C2-authorityBasis}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: objectRevision}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders-submission-mandate-v1}
+
+# The service records the same occurrence after Sam becomes inactive.
+---
+apiVersion: lesson.chthonios.org/v1
+kind: Contribution
+metadata: {namespace: lesson-demo, name: C-copy}
+spec:
+  prov: {generatedAtTime: "2026-12-01T09:30:00Z"}
+  lesson: {circumstances: "Captured an archived report under the policy.", outcome: "Repeats the Ledger observation.", submittedAt: "2026-12-01T09:30:00Z", submissionMode: policy}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: C-copy-inGraph, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: lesson.chthonios.org/v1, kind: Contribution, namespace: lesson-demo, name: C-copy}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: lesson, name: inGraph}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: C-copy-inGraph-status, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: C-copy-inGraph}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: status}
+  object: {apiVersion: skos.chthonios.org/v1, kind: Concept, namespace: context, name: accepted}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: C-copy-contributor, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: lesson.chthonios.org/v1, kind: Contribution, namespace: lesson-demo, name: C-copy}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: lesson, name: contributor}
+  object: {apiVersion: prov.chthonios.org/v1, kind: SoftwareAgent, namespace: lesson-demo, name: capture-service}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: C-copy-contributor-status, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: C-copy-contributor}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: status}
+  object: {apiVersion: skos.chthonios.org/v1, kind: Concept, namespace: context, name: accepted}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: C-copy-wasAttributedTo, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: lesson.chthonios.org/v1, kind: Contribution, namespace: lesson-demo, name: C-copy}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: prov, name: wasAttributedTo}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Person, namespace: lesson-demo, name: Sam}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: C-copy-wasAttributedTo-status, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: C-copy-wasAttributedTo}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: status}
+  object: {apiVersion: skos.chthonios.org/v1, kind: Concept, namespace: context, name: accepted}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: C-copy-sourceOccurrence, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: lesson.chthonios.org/v1, kind: Contribution, namespace: lesson-demo, name: C-copy}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: lesson, name: sourceOccurrence}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Activity, namespace: lesson-demo, name: trace-orders}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: C-copy-sourceOccurrence-status, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: C-copy-sourceOccurrence}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: status}
+  object: {apiVersion: skos.chthonios.org/v1, kind: Concept, namespace: context, name: accepted}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: C-copy-sourceOccurrence-object, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: C-copy-sourceOccurrence}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: objectRevision}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders-trace-orders-v1}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: C-copy-source, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: lesson.chthonios.org/v1, kind: Contribution, namespace: lesson-demo, name: C-copy}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: lesson, name: source}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders-mapping}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: C-copy-source-status, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: C-copy-source}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: status}
+  object: {apiVersion: skos.chthonios.org/v1, kind: Concept, namespace: context, name: accepted}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: C-copy-source-object, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: C-copy-source}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: objectRevision}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: mapping-at-7}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: C-copy-evidence, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: lesson.chthonios.org/v1, kind: Contribution, namespace: lesson-demo, name: C-copy}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: lesson, name: evidence}
+  object: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: S-orders-reader}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: C-copy-evidence-status, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: C-copy-evidence}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: status}
+  object: {apiVersion: skos.chthonios.org/v1, kind: Concept, namespace: context, name: accepted}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: C-copy-evidence-object, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: C-copy-evidence}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: objectRevision}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders-S-orders-reader-v1}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: C-copy-observation, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: lesson.chthonios.org/v1, kind: Contribution, namespace: lesson-demo, name: C-copy}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: lesson, name: observation}
+  object: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: S-orders-reader}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: C-copy-observation-status, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: C-copy-observation}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: status}
+  object: {apiVersion: skos.chthonios.org/v1, kind: Concept, namespace: context, name: accepted}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: C-copy-observation-object, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: C-copy-observation}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: objectRevision}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders-S-orders-reader-v1}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: C-copy-authorityBasis, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: lesson.chthonios.org/v1, kind: Contribution, namespace: lesson-demo, name: C-copy}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: lesson, name: authorityBasis}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: submission-mandate}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: C-copy-authorityBasis-status, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: C-copy-authorityBasis}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: status}
+  object: {apiVersion: skos.chthonios.org/v1, kind: Concept, namespace: context, name: accepted}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: C-copy-authorityBasis-object, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: C-copy-authorityBasis}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: objectRevision}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders-submission-mandate-v1}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: C-copy-wasDerivedFrom, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: lesson.chthonios.org/v1, kind: Contribution, namespace: lesson-demo, name: C-copy}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: prov, name: wasDerivedFrom}
+  object: {apiVersion: lesson.chthonios.org/v1, kind: Contribution, namespace: lesson-demo, name: C1}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: C-copy-wasDerivedFrom-status, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: C-copy-wasDerivedFrom}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: status}
+  object: {apiVersion: skos.chthonios.org/v1, kind: Concept, namespace: context, name: accepted}
+---
+apiVersion: prov.chthonios.org/v1
+kind: Entity
+metadata: {namespace: lesson-demo, name: orders-C1-v1}
+spec:
+  dcterms: {title: orders-C1-v1}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: orders-C1-v1-of, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders-C1-v1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: revisionOf}
+  object: {apiVersion: lesson.chthonios.org/v1, kind: Contribution, namespace: lesson-demo, name: C1}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: orders-C1-v1-issuingContext, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders-C1-v1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: DatatypeProperty, namespace: context, name: issuingContext}
+  object: "urn:example:ledger"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: orders-C1-v1-resourceIdentity, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders-C1-v1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: DatatypeProperty, namespace: context, name: resourceIdentity}
+  object: "Contribution-C1"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: orders-C1-v1-resourceRevision, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders-C1-v1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: DatatypeProperty, namespace: context, name: resourceRevision}
+  object: "1"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: C-copy-wasDerivedFrom-object, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: C-copy-wasDerivedFrom}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: objectRevision}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders-C1-v1}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: C-copy-policy, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: lesson.chthonios.org/v1, kind: Contribution, namespace: lesson-demo, name: C-copy}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: lesson, name: policy}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Plan, namespace: lesson-demo, name: capture-plan}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: C-copy-policy-status, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: C-copy-policy}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: status}
+  object: {apiVersion: skos.chthonios.org/v1, kind: Concept, namespace: context, name: accepted}
+---
+apiVersion: prov.chthonios.org/v1
+kind: Entity
+metadata: {namespace: lesson-demo, name: orders-capture-plan-v1}
+spec:
+  dcterms: {title: orders-capture-plan-v1}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: orders-capture-plan-v1-of, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders-capture-plan-v1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: revisionOf}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Plan, namespace: lesson-demo, name: capture-plan}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: orders-capture-plan-v1-issuingContext, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders-capture-plan-v1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: DatatypeProperty, namespace: context, name: issuingContext}
+  object: "urn:example:ledger"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: orders-capture-plan-v1-resourceIdentity, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders-capture-plan-v1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: DatatypeProperty, namespace: context, name: resourceIdentity}
+  object: "Plan-capture-plan"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: orders-capture-plan-v1-resourceRevision, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders-capture-plan-v1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: DatatypeProperty, namespace: context, name: resourceRevision}
+  object: "1"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: C-copy-policy-object, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: C-copy-policy}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: objectRevision}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders-capture-plan-v1}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: C-copy-wasGeneratedBy, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: lesson.chthonios.org/v1, kind: Contribution, namespace: lesson-demo, name: C-copy}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: prov, name: wasGeneratedBy}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Activity, namespace: lesson-demo, name: policy-capture}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: C-copy-wasGeneratedBy-status, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: C-copy-wasGeneratedBy}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: status}
+  object: {apiVersion: skos.chthonios.org/v1, kind: Concept, namespace: context, name: accepted}
+---
+apiVersion: prov.chthonios.org/v1
+kind: Entity
+metadata: {namespace: lesson-demo, name: orders-policy-capture-v1}
+spec:
+  dcterms: {title: orders-policy-capture-v1}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: orders-policy-capture-v1-of, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders-policy-capture-v1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: revisionOf}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Activity, namespace: lesson-demo, name: policy-capture}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: orders-policy-capture-v1-issuingContext, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders-policy-capture-v1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: DatatypeProperty, namespace: context, name: issuingContext}
+  object: "urn:example:ledger"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: orders-policy-capture-v1-resourceIdentity, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders-policy-capture-v1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: DatatypeProperty, namespace: context, name: resourceIdentity}
+  object: "Activity-policy-capture"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: orders-policy-capture-v1-resourceRevision, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders-policy-capture-v1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: DatatypeProperty, namespace: context, name: resourceRevision}
+  object: "1"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: C-copy-wasGeneratedBy-object, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: C-copy-wasGeneratedBy}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: objectRevision}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders-policy-capture-v1}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: capture-associated, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Activity, namespace: lesson-demo, name: policy-capture}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: prov, name: wasAssociatedWith}
+  object: {apiVersion: prov.chthonios.org/v1, kind: SoftwareAgent, namespace: lesson-demo, name: capture-service}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: capture-associated-status, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: capture-associated}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: status}
+  object: {apiVersion: skos.chthonios.org/v1, kind: Concept, namespace: context, name: accepted}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: capture-used, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Activity, namespace: lesson-demo, name: policy-capture}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: prov, name: used}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Plan, namespace: lesson-demo, name: capture-plan}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: capture-used-status, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: capture-used}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: status}
+  object: {apiVersion: skos.chthonios.org/v1, kind: Concept, namespace: context, name: accepted}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: capture-used-object, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: capture-used}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: objectRevision}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders-capture-plan-v1}
+
+# An unverified lead is retained for investigation.
+---
+apiVersion: lesson.chthonios.org/v1
+kind: Contribution
+metadata: {namespace: lesson-demo, name: C-unknown}
+spec:
+  prov: {generatedAtTime: "2026-12-01T09:40:00Z"}
+  lesson: {circumstances: "Received an unattributed field note.", outcome: "Reader and mapping remain unconfirmed.", submittedAt: "2026-12-01T09:40:00Z", submissionMode: deliberate}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: C-unknown-inGraph, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: lesson.chthonios.org/v1, kind: Contribution, namespace: lesson-demo, name: C-unknown}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: lesson, name: inGraph}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: C-unknown-inGraph-status, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: C-unknown-inGraph}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: status}
+  object: {apiVersion: skos.chthonios.org/v1, kind: Concept, namespace: context, name: accepted}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: C-unknown-contributor, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: lesson.chthonios.org/v1, kind: Contribution, namespace: lesson-demo, name: C-unknown}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: lesson, name: contributor}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Person, namespace: lesson-demo, name: Jo}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: C-unknown-contributor-status, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: C-unknown-contributor}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: status}
+  object: {apiVersion: skos.chthonios.org/v1, kind: Concept, namespace: context, name: accepted}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: C-unknown-wasAttributedTo, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: lesson.chthonios.org/v1, kind: Contribution, namespace: lesson-demo, name: C-unknown}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: prov, name: wasAttributedTo}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Person, namespace: lesson-demo, name: Jo}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: C-unknown-wasAttributedTo-status, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: C-unknown-wasAttributedTo}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: status}
+  object: {apiVersion: skos.chthonios.org/v1, kind: Concept, namespace: context, name: accepted}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: C-unknown-sourceOccurrence, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: lesson.chthonios.org/v1, kind: Contribution, namespace: lesson-demo, name: C-unknown}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: lesson, name: sourceOccurrence}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Activity, namespace: lesson-demo, name: anonymous-report}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: C-unknown-sourceOccurrence-status, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: C-unknown-sourceOccurrence}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: status}
+  object: {apiVersion: skos.chthonios.org/v1, kind: Concept, namespace: context, name: accepted}
+---
+apiVersion: prov.chthonios.org/v1
+kind: Entity
+metadata: {namespace: lesson-demo, name: orders-anonymous-report-v1}
+spec:
+  dcterms: {title: orders-anonymous-report-v1}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: orders-anonymous-report-v1-of, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders-anonymous-report-v1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: revisionOf}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Activity, namespace: lesson-demo, name: anonymous-report}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: orders-anonymous-report-v1-issuingContext, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders-anonymous-report-v1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: DatatypeProperty, namespace: context, name: issuingContext}
+  object: "urn:example:ledger"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: orders-anonymous-report-v1-resourceIdentity, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders-anonymous-report-v1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: DatatypeProperty, namespace: context, name: resourceIdentity}
+  object: "Activity-anonymous-report"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: orders-anonymous-report-v1-resourceRevision, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders-anonymous-report-v1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: DatatypeProperty, namespace: context, name: resourceRevision}
+  object: "1"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: C-unknown-sourceOccurrence-object, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: C-unknown-sourceOccurrence}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: objectRevision}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders-anonymous-report-v1}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: C-unknown-source, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: lesson.chthonios.org/v1, kind: Contribution, namespace: lesson-demo, name: C-unknown}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: lesson, name: source}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: field-note}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: C-unknown-source-status, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: C-unknown-source}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: status}
+  object: {apiVersion: skos.chthonios.org/v1, kind: Concept, namespace: context, name: accepted}
+---
+apiVersion: prov.chthonios.org/v1
+kind: Entity
+metadata: {namespace: lesson-demo, name: orders-field-note-v1}
+spec:
+  dcterms: {title: orders-field-note-v1}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: orders-field-note-v1-of, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders-field-note-v1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: revisionOf}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: field-note}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: orders-field-note-v1-issuingContext, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders-field-note-v1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: DatatypeProperty, namespace: context, name: issuingContext}
+  object: "urn:example:ledger"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: orders-field-note-v1-resourceIdentity, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders-field-note-v1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: DatatypeProperty, namespace: context, name: resourceIdentity}
+  object: "Entity-field-note"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: orders-field-note-v1-resourceRevision, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders-field-note-v1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: DatatypeProperty, namespace: context, name: resourceRevision}
+  object: "1"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: C-unknown-source-object, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: C-unknown-source}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: objectRevision}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders-field-note-v1}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: C-unknown-evidence, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: lesson.chthonios.org/v1, kind: Contribution, namespace: lesson-demo, name: C-unknown}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: lesson, name: evidence}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: field-note}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: C-unknown-evidence-status, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: C-unknown-evidence}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: status}
+  object: {apiVersion: skos.chthonios.org/v1, kind: Concept, namespace: context, name: accepted}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: C-unknown-evidence-object, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: C-unknown-evidence}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: objectRevision}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders-field-note-v1}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: C-unknown-authorityBasis, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: lesson.chthonios.org/v1, kind: Contribution, namespace: lesson-demo, name: C-unknown}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: lesson, name: authorityBasis}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: submission-mandate}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: C-unknown-authorityBasis-status, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: C-unknown-authorityBasis}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: status}
+  object: {apiVersion: skos.chthonios.org/v1, kind: Concept, namespace: context, name: accepted}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: C-unknown-authorityBasis-object, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/orders}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: C-unknown-authorityBasis}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: objectRevision}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: orders-submission-mandate-v1}
+
+# The steward keeps the Lesson and its original revision distinct.
+---
+apiVersion: lesson.chthonios.org/v1
+kind: Lesson
+metadata: {namespace: lesson-demo, name: L}
+spec:
+  prov: {generatedAtTime: "2026-12-01T10:00:00Z"}
+  dcterms: {title: "Tracing indirect readers", description: "Reader discovery from the Orders and Returns reviews."}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: L-graph, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/knowledge}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge}
+  subject: {apiVersion: lesson.chthonios.org/v1, kind: Lesson, namespace: lesson-demo, name: L}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: lesson, name: inGraph}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: L-graph-status, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/knowledge}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: L-graph}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: status}
+  object: {apiVersion: skos.chthonios.org/v1, kind: Concept, namespace: context, name: accepted}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: L-author, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/knowledge}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge}
+  subject: {apiVersion: lesson.chthonios.org/v1, kind: Lesson, namespace: lesson-demo, name: L}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: prov, name: wasAttributedTo}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Person, namespace: lesson-demo, name: curator}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: L-author-status, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/knowledge}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: L-author}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: status}
+  object: {apiVersion: skos.chthonios.org/v1, kind: Concept, namespace: context, name: accepted}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: L-steward, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/knowledge}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge}
+  subject: {apiVersion: lesson.chthonios.org/v1, kind: Lesson, namespace: lesson-demo, name: L}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: lesson, name: steward}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Organization, namespace: lesson-demo, name: knowledge-office}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: L-steward-status, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/knowledge}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: L-steward}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: status}
+  object: {apiVersion: skos.chthonios.org/v1, kind: Concept, namespace: context, name: accepted}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: L-activity, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/knowledge}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge}
+  subject: {apiVersion: lesson.chthonios.org/v1, kind: Lesson, namespace: lesson-demo, name: L}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: prov, name: wasGeneratedBy}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Activity, namespace: lesson-demo, name: synthesis}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: L-activity-status, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/knowledge}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: L-activity}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: status}
+  object: {apiVersion: skos.chthonios.org/v1, kind: Concept, namespace: context, name: accepted}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: synthesis-curator, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/knowledge}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Activity, namespace: lesson-demo, name: synthesis}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: prov, name: wasAssociatedWith}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Person, namespace: lesson-demo, name: curator}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: synthesis-curator-status, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/knowledge}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: synthesis-curator}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: status}
+  object: {apiVersion: skos.chthonios.org/v1, kind: Concept, namespace: context, name: accepted}
+---
+apiVersion: lesson.chthonios.org/v1
+kind: LessonRevision
+metadata: {namespace: lesson-demo, name: L1}
+spec:
+  prov: {generatedAtTime: "2026-12-01T11:00:00Z"}
+  lesson: {revision: "1", guidance: "Use a matching alias as evidence of an indirect reader.", rationale: "Two separate reviews found readers by tracing aliases.", purpose: "Identify indirect readers.", applicability: "Eligible reviewed mappings.", limitations: "Assumes unique aliases."}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: L1-graph, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/knowledge}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge}
+  subject: {apiVersion: lesson.chthonios.org/v1, kind: LessonRevision, namespace: lesson-demo, name: L1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: lesson, name: inGraph}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: L1-graph-status, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/knowledge}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: L1-graph}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: status}
+  object: {apiVersion: skos.chthonios.org/v1, kind: Concept, namespace: context, name: accepted}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: L1-author, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/knowledge}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge}
+  subject: {apiVersion: lesson.chthonios.org/v1, kind: LessonRevision, namespace: lesson-demo, name: L1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: prov, name: wasAttributedTo}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Person, namespace: lesson-demo, name: curator}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: L1-author-status, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/knowledge}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: L1-author}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: status}
+  object: {apiVersion: skos.chthonios.org/v1, kind: Concept, namespace: context, name: accepted}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: L1-activity, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/knowledge}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge}
+  subject: {apiVersion: lesson.chthonios.org/v1, kind: LessonRevision, namespace: lesson-demo, name: L1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: prov, name: wasGeneratedBy}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Activity, namespace: lesson-demo, name: synthesis}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: L1-activity-status, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/knowledge}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: L1-activity}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: status}
+  object: {apiVersion: skos.chthonios.org/v1, kind: Concept, namespace: context, name: accepted}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: L1-lesson, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/knowledge}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge}
+  subject: {apiVersion: lesson.chthonios.org/v1, kind: LessonRevision, namespace: lesson-demo, name: L1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: lesson, name: revisionOf}
+  object: {apiVersion: lesson.chthonios.org/v1, kind: Lesson, namespace: lesson-demo, name: L}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: L1-lesson-status, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/knowledge}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: L1-lesson}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: status}
+  object: {apiVersion: skos.chthonios.org/v1, kind: Concept, namespace: context, name: accepted}
+---
+apiVersion: prov.chthonios.org/v1
+kind: Entity
+metadata: {namespace: lesson-demo, name: knowledge-L1-v1}
+spec:
+  dcterms: {title: knowledge-L1-v1}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: knowledge-L1-v1-of, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/knowledge}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge-L1-v1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: revisionOf}
+  object: {apiVersion: lesson.chthonios.org/v1, kind: LessonRevision, namespace: lesson-demo, name: L1}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: knowledge-L1-v1-issuingContext, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/knowledge}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge-L1-v1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: DatatypeProperty, namespace: context, name: issuingContext}
+  object: "urn:example:ledger"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: knowledge-L1-v1-resourceIdentity, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/knowledge}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge-L1-v1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: DatatypeProperty, namespace: context, name: resourceIdentity}
+  object: "LessonRevision-L1"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: knowledge-L1-v1-resourceRevision, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/knowledge}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge-L1-v1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: DatatypeProperty, namespace: context, name: resourceRevision}
+  object: "1"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: L1-lesson-subject, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/knowledge}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: L1-lesson}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: subjectRevision}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge-L1-v1}
+---
+apiVersion: prov.chthonios.org/v1
+kind: Entity
+metadata: {namespace: lesson-demo, name: knowledge-L-v1}
+spec:
+  dcterms: {title: knowledge-L-v1}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: knowledge-L-v1-of, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/knowledge}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge-L-v1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: revisionOf}
+  object: {apiVersion: lesson.chthonios.org/v1, kind: Lesson, namespace: lesson-demo, name: L}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: knowledge-L-v1-issuingContext, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/knowledge}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge-L-v1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: DatatypeProperty, namespace: context, name: issuingContext}
+  object: "urn:example:ledger"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: knowledge-L-v1-resourceIdentity, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/knowledge}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge-L-v1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: DatatypeProperty, namespace: context, name: resourceIdentity}
+  object: "Lesson-L"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: knowledge-L-v1-resourceRevision, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/knowledge}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge-L-v1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: DatatypeProperty, namespace: context, name: resourceRevision}
+  object: "1"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: L1-lesson-object, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/knowledge}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: L1-lesson}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: objectRevision}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge-L-v1}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: L1-technique, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/knowledge}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge}
+  subject: {apiVersion: lesson.chthonios.org/v1, kind: LessonRevision, namespace: lesson-demo, name: L1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: lesson, name: lessonType}
+  object: {apiVersion: skos.chthonios.org/v1, kind: Concept, namespace: lesson, name: technique}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: L1-technique-status, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/knowledge}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: L1-technique}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: status}
+  object: {apiVersion: skos.chthonios.org/v1, kind: Concept, namespace: context, name: accepted}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: L1-C1, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/knowledge}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge}
+  subject: {apiVersion: lesson.chthonios.org/v1, kind: LessonRevision, namespace: lesson-demo, name: L1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: lesson, name: synthesisedFrom}
+  object: {apiVersion: lesson.chthonios.org/v1, kind: Contribution, namespace: lesson-demo, name: C1}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: L1-C1-status, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/knowledge}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: L1-C1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: status}
+  object: {apiVersion: skos.chthonios.org/v1, kind: Concept, namespace: context, name: accepted}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: L1-C1-subject, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/knowledge}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: L1-C1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: subjectRevision}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge-L1-v1}
+---
+apiVersion: prov.chthonios.org/v1
+kind: Entity
+metadata: {namespace: lesson-demo, name: knowledge-C1-v1}
+spec:
+  dcterms: {title: knowledge-C1-v1}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: knowledge-C1-v1-of, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/knowledge}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge-C1-v1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: revisionOf}
+  object: {apiVersion: lesson.chthonios.org/v1, kind: Contribution, namespace: lesson-demo, name: C1}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: knowledge-C1-v1-issuingContext, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/knowledge}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge-C1-v1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: DatatypeProperty, namespace: context, name: issuingContext}
+  object: "urn:example:ledger"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: knowledge-C1-v1-resourceIdentity, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/knowledge}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge-C1-v1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: DatatypeProperty, namespace: context, name: resourceIdentity}
+  object: "Contribution-C1"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: knowledge-C1-v1-resourceRevision, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/knowledge}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge-C1-v1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: DatatypeProperty, namespace: context, name: resourceRevision}
+  object: "1"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: L1-C1-object, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/knowledge}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: L1-C1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: objectRevision}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge-C1-v1}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: L1-C2, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/knowledge}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge}
+  subject: {apiVersion: lesson.chthonios.org/v1, kind: LessonRevision, namespace: lesson-demo, name: L1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: lesson, name: synthesisedFrom}
+  object: {apiVersion: lesson.chthonios.org/v1, kind: Contribution, namespace: lesson-demo, name: C2}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: L1-C2-status, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/knowledge}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: L1-C2}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: status}
+  object: {apiVersion: skos.chthonios.org/v1, kind: Concept, namespace: context, name: accepted}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: L1-C2-subject, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/knowledge}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: L1-C2}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: subjectRevision}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge-L1-v1}
+---
+apiVersion: prov.chthonios.org/v1
+kind: Entity
+metadata: {namespace: lesson-demo, name: knowledge-C2-v1}
+spec:
+  dcterms: {title: knowledge-C2-v1}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: knowledge-C2-v1-of, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/knowledge}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge-C2-v1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: revisionOf}
+  object: {apiVersion: lesson.chthonios.org/v1, kind: Contribution, namespace: lesson-demo, name: C2}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: knowledge-C2-v1-issuingContext, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/knowledge}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge-C2-v1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: DatatypeProperty, namespace: context, name: issuingContext}
+  object: "urn:example:ledger"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: knowledge-C2-v1-resourceIdentity, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/knowledge}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge-C2-v1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: DatatypeProperty, namespace: context, name: resourceIdentity}
+  object: "Contribution-C2"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: knowledge-C2-v1-resourceRevision, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/knowledge}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge-C2-v1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: DatatypeProperty, namespace: context, name: resourceRevision}
+  object: "1"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: L1-C2-object, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/knowledge}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: L1-C2}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: objectRevision}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge-C2-v1}
+
+# Separate optional example. A Claim gives the interpretation its own identity.
+---
+apiVersion: claim.chthonios.org/v1
+kind: Claim
+metadata: {namespace: lesson-demo, name: alias-interpretation, labels: {variant: claim}}
+spec:
+  dcterms: {title: "Ledger reads orderNumber indirectly"}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: claim-expression, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/knowledge}, labels: {variant: claim}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge}
+  subject: {apiVersion: claim.chthonios.org/v1, kind: Claim, namespace: lesson-demo, name: alias-interpretation}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: claim, name: canonicalStatement}
+  object: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: S-orders-reader}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: claim-expression-status, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/knowledge}, labels: {variant: claim}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: claim-expression}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: status}
+  object: {apiVersion: skos.chthonios.org/v1, kind: Concept, namespace: context, name: accepted}
+---
+apiVersion: prov.chthonios.org/v1
+kind: Entity
+metadata: {namespace: lesson-demo, name: knowledge-alias-interpretation-v1, labels: {variant: claim}}
+spec:
+  dcterms: {title: knowledge-alias-interpretation-v1}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: knowledge-alias-interpretation-v1-of, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/knowledge}, labels: {variant: claim}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge-alias-interpretation-v1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: revisionOf}
+  object: {apiVersion: claim.chthonios.org/v1, kind: Claim, namespace: lesson-demo, name: alias-interpretation}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: knowledge-alias-interpretation-v1-issuingContext, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/knowledge}, labels: {variant: claim}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge-alias-interpretation-v1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: DatatypeProperty, namespace: context, name: issuingContext}
+  object: "urn:example:ledger"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: knowledge-alias-interpretation-v1-resourceIdentity, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/knowledge}, labels: {variant: claim}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge-alias-interpretation-v1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: DatatypeProperty, namespace: context, name: resourceIdentity}
+  object: "Claim-alias-interpretation"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: knowledge-alias-interpretation-v1-resourceRevision, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/knowledge}, labels: {variant: claim}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge-alias-interpretation-v1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: DatatypeProperty, namespace: context, name: resourceRevision}
+  object: "1"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: claim-expression-subject, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/knowledge}, labels: {variant: claim}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: claim-expression}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: subjectRevision}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge-alias-interpretation-v1}
+---
+apiVersion: prov.chthonios.org/v1
+kind: Entity
+metadata: {namespace: lesson-demo, name: knowledge-S-orders-reader-v1}
+spec:
+  dcterms: {title: knowledge-S-orders-reader-v1}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: knowledge-S-orders-reader-v1-of, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/knowledge}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge-S-orders-reader-v1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: revisionOf}
+  object: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: S-orders-reader}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: knowledge-S-orders-reader-v1-issuingContext, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/knowledge}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge-S-orders-reader-v1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: DatatypeProperty, namespace: context, name: issuingContext}
+  object: "urn:example:ledger"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: knowledge-S-orders-reader-v1-resourceIdentity, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/knowledge}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge-S-orders-reader-v1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: DatatypeProperty, namespace: context, name: resourceIdentity}
+  object: "Statement-S-orders-reader"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: knowledge-S-orders-reader-v1-resourceRevision, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/knowledge}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge-S-orders-reader-v1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: DatatypeProperty, namespace: context, name: resourceRevision}
+  object: "1"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: claim-expression-object, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/knowledge}, labels: {variant: claim}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: claim-expression}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: objectRevision}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge-S-orders-reader-v1}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: L1-claim, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/knowledge}, labels: {variant: claim}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge}
+  subject: {apiVersion: lesson.chthonios.org/v1, kind: LessonRevision, namespace: lesson-demo, name: L1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: lesson, name: synthesisedFrom}
+  object: {apiVersion: claim.chthonios.org/v1, kind: Claim, namespace: lesson-demo, name: alias-interpretation}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: L1-claim-status, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/knowledge}, labels: {variant: claim}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: L1-claim}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: status}
+  object: {apiVersion: skos.chthonios.org/v1, kind: Concept, namespace: context, name: accepted}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: L1-claim-subject, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/knowledge}, labels: {variant: claim}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: L1-claim}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: subjectRevision}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge-L1-v1}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: L1-claim-object, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/knowledge}, labels: {variant: claim}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: L1-claim}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: objectRevision}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge-alias-interpretation-v1}
+
+# Separate optional example. A direct interpretation needs no Claim.
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: L1-interpretation, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/knowledge}, labels: {variant: interpretation}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge}
+  subject: {apiVersion: lesson.chthonios.org/v1, kind: LessonRevision, namespace: lesson-demo, name: L1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: lesson, name: synthesisedFrom}
+  object: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: S-orders-reader}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: L1-interpretation-status, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/knowledge}, labels: {variant: interpretation}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: L1-interpretation}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: status}
+  object: {apiVersion: skos.chthonios.org/v1, kind: Concept, namespace: context, name: accepted}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: L1-interpretation-subject, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/knowledge}, labels: {variant: interpretation}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: L1-interpretation}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: subjectRevision}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge-L1-v1}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: L1-interpretation-object, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/knowledge}, labels: {variant: interpretation}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: L1-interpretation}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: objectRevision}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge-S-orders-reader-v1}
+
+# Separate optional example. Roles can overlap.
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: L1-heuristic, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/knowledge}, labels: {variant: overlap}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge}
+  subject: {apiVersion: lesson.chthonios.org/v1, kind: LessonRevision, namespace: lesson-demo, name: L1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: lesson, name: lessonType}
+  object: {apiVersion: skos.chthonios.org/v1, kind: Concept, namespace: lesson, name: heuristic}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: L1-heuristic-status, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/knowledge}, labels: {variant: overlap}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: L1-heuristic}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: status}
+  object: {apiVersion: skos.chthonios.org/v1, kind: Concept, namespace: context, name: accepted}
+
+# Separate optional example. Supersession and refinement are explicit at their own levels.
+---
+apiVersion: lesson.chthonios.org/v1
+kind: Lesson
+metadata: {namespace: lesson-demo, name: prior, labels: {variant: relationships}}
+spec:
+  dcterms: {title: "Earlier tracing guidance"}
+  prov: {generatedAtTime: "2026-11-15T08:00:00Z"}
+---
+apiVersion: lesson.chthonios.org/v1
+kind: LessonRevision
+metadata: {namespace: lesson-demo, name: prior-1, labels: {variant: relationships}}
+spec:
+  prov: {generatedAtTime: "2026-11-16T08:00:00Z"}
+  lesson: {revision: "1", guidance: "Consult the mapping."}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: prior-author, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/knowledge}, labels: {variant: relationships}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge}
+  subject: {apiVersion: lesson.chthonios.org/v1, kind: Lesson, namespace: lesson-demo, name: prior}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: prov, name: wasAttributedTo}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Person, namespace: lesson-demo, name: curator}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: prior-author-status, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/knowledge}, labels: {variant: relationships}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: prior-author}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: status}
+  object: {apiVersion: skos.chthonios.org/v1, kind: Concept, namespace: context, name: accepted}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: prior-graph, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/knowledge}, labels: {variant: relationships}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge}
+  subject: {apiVersion: lesson.chthonios.org/v1, kind: Lesson, namespace: lesson-demo, name: prior}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: lesson, name: inGraph}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: prior-graph-status, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/knowledge}, labels: {variant: relationships}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: prior-graph}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: status}
+  object: {apiVersion: skos.chthonios.org/v1, kind: Concept, namespace: context, name: accepted}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: prior-1-author, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/knowledge}, labels: {variant: relationships}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge}
+  subject: {apiVersion: lesson.chthonios.org/v1, kind: LessonRevision, namespace: lesson-demo, name: prior-1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: prov, name: wasAttributedTo}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Person, namespace: lesson-demo, name: curator}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: prior-1-author-status, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/knowledge}, labels: {variant: relationships}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: prior-1-author}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: status}
+  object: {apiVersion: skos.chthonios.org/v1, kind: Concept, namespace: context, name: accepted}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: prior-1-graph, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/knowledge}, labels: {variant: relationships}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge}
+  subject: {apiVersion: lesson.chthonios.org/v1, kind: LessonRevision, namespace: lesson-demo, name: prior-1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: lesson, name: inGraph}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: prior-1-graph-status, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/knowledge}, labels: {variant: relationships}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: prior-1-graph}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: status}
+  object: {apiVersion: skos.chthonios.org/v1, kind: Concept, namespace: context, name: accepted}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: prior-steward, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/knowledge}, labels: {variant: relationships}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge}
+  subject: {apiVersion: lesson.chthonios.org/v1, kind: Lesson, namespace: lesson-demo, name: prior}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: lesson, name: steward}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Organization, namespace: lesson-demo, name: knowledge-office}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: prior-steward-status, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/knowledge}, labels: {variant: relationships}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: prior-steward}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: status}
+  object: {apiVersion: skos.chthonios.org/v1, kind: Concept, namespace: context, name: accepted}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: prior-lesson, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/knowledge}, labels: {variant: relationships}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge}
+  subject: {apiVersion: lesson.chthonios.org/v1, kind: LessonRevision, namespace: lesson-demo, name: prior-1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: lesson, name: revisionOf}
+  object: {apiVersion: lesson.chthonios.org/v1, kind: Lesson, namespace: lesson-demo, name: prior}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: prior-lesson-status, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/knowledge}, labels: {variant: relationships}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: prior-lesson}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: status}
+  object: {apiVersion: skos.chthonios.org/v1, kind: Concept, namespace: context, name: accepted}
+---
+apiVersion: prov.chthonios.org/v1
+kind: Entity
+metadata: {namespace: lesson-demo, name: knowledge-prior-1-v1, labels: {variant: relationships}}
+spec:
+  dcterms: {title: knowledge-prior-1-v1}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: knowledge-prior-1-v1-of, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/knowledge}, labels: {variant: relationships}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge-prior-1-v1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: revisionOf}
+  object: {apiVersion: lesson.chthonios.org/v1, kind: LessonRevision, namespace: lesson-demo, name: prior-1}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: knowledge-prior-1-v1-issuingContext, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/knowledge}, labels: {variant: relationships}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge-prior-1-v1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: DatatypeProperty, namespace: context, name: issuingContext}
+  object: "urn:example:ledger"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: knowledge-prior-1-v1-resourceIdentity, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/knowledge}, labels: {variant: relationships}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge-prior-1-v1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: DatatypeProperty, namespace: context, name: resourceIdentity}
+  object: "LessonRevision-prior-1"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: knowledge-prior-1-v1-resourceRevision, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/knowledge}, labels: {variant: relationships}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge-prior-1-v1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: DatatypeProperty, namespace: context, name: resourceRevision}
+  object: "1"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: prior-lesson-subject, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/knowledge}, labels: {variant: relationships}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: prior-lesson}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: subjectRevision}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge-prior-1-v1}
+---
+apiVersion: prov.chthonios.org/v1
+kind: Entity
+metadata: {namespace: lesson-demo, name: knowledge-prior-v1, labels: {variant: relationships}}
+spec:
+  dcterms: {title: knowledge-prior-v1}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: knowledge-prior-v1-of, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/knowledge}, labels: {variant: relationships}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge-prior-v1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: revisionOf}
+  object: {apiVersion: lesson.chthonios.org/v1, kind: Lesson, namespace: lesson-demo, name: prior}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: knowledge-prior-v1-issuingContext, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/knowledge}, labels: {variant: relationships}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge-prior-v1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: DatatypeProperty, namespace: context, name: issuingContext}
+  object: "urn:example:ledger"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: knowledge-prior-v1-resourceIdentity, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/knowledge}, labels: {variant: relationships}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge-prior-v1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: DatatypeProperty, namespace: context, name: resourceIdentity}
+  object: "Lesson-prior"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: knowledge-prior-v1-resourceRevision, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/knowledge}, labels: {variant: relationships}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge}
+  subject: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge-prior-v1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: DatatypeProperty, namespace: context, name: resourceRevision}
+  object: "1"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: prior-lesson-object, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/knowledge}, labels: {variant: relationships}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: prior-lesson}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: objectRevision}
+  object: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge-prior-v1}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: L-replaces, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/knowledge}, labels: {variant: relationships}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge}
+  subject: {apiVersion: lesson.chthonios.org/v1, kind: Lesson, namespace: lesson-demo, name: L}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: lesson, name: supersedes}
+  object: {apiVersion: lesson.chthonios.org/v1, kind: Lesson, namespace: lesson-demo, name: prior}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: L-replaces-status, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/knowledge}, labels: {variant: relationships}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: L-replaces}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: status}
+  object: {apiVersion: skos.chthonios.org/v1, kind: Concept, namespace: context, name: accepted}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: L1-refines, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/knowledge}, labels: {variant: relationships}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge}
+  subject: {apiVersion: lesson.chthonios.org/v1, kind: LessonRevision, namespace: lesson-demo, name: L1}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: lesson, name: refines}
+  object: {apiVersion: lesson.chthonios.org/v1, kind: LessonRevision, namespace: lesson-demo, name: prior-1}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata: {namespace: lesson-demo, name: L1-refines-status, annotations: {iac.chthonios.org/parent-resource: prov.chthonios.org/v1/lesson-demo/Entity/knowledge}, labels: {variant: relationships}}
+spec:
+  context: {apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: lesson-demo, name: knowledge}
+  subject: {apiVersion: context.chthonios.org/v1, kind: Statement, namespace: lesson-demo, name: L1-refines}
+  predicate: {apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: status}
+  object: {apiVersion: skos.chthonios.org/v1, kind: Concept, namespace: context, name: accepted}

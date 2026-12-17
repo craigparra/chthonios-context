@@ -1,0 +1,78 @@
+version: "1"
+operation: verify-submission
+subject: {apiVersion: lesson.chthonios.org/v1, kind: Contribution}
+links:
+  - predicate: {apiVersion: owl.chthonios.org/v1, namespace: lesson, kind: ObjectProperty, name: inGraph}
+    graph: owning
+    minimum: 1
+    maximum: 1
+    targets: &entities [{apiVersion: prov.chthonios.org/v1, kind: Entity}]
+  - predicate: {apiVersion: owl.chthonios.org/v1, namespace: lesson, kind: ObjectProperty, name: contributor}
+    graph: owning
+    minimum: 1
+    maximum: 1
+    targets: &agents
+      - {apiVersion: prov.chthonios.org/v1, kind: Agent}
+      - {apiVersion: prov.chthonios.org/v1, kind: Organization}
+      - {apiVersion: prov.chthonios.org/v1, kind: Person}
+      - {apiVersion: prov.chthonios.org/v1, kind: SoftwareAgent}
+  - predicate: {apiVersion: owl.chthonios.org/v1, namespace: prov, kind: ObjectProperty, name: wasAttributedTo}
+    graph: owning
+    minimum: 1
+    maximum: 1
+    targets: *agents
+  - predicate: {apiVersion: owl.chthonios.org/v1, namespace: lesson, kind: ObjectProperty, name: sourceOccurrence}
+    graph: owning
+    minimum: 1
+    maximum: 1
+    anyResource: true
+    pin: object
+  - predicate: {apiVersion: owl.chthonios.org/v1, namespace: lesson, kind: ObjectProperty, name: source}
+    graph: owning
+    minimum: 1
+    anyResource: true
+    pin: object
+  - predicate: {apiVersion: owl.chthonios.org/v1, namespace: lesson, kind: ObjectProperty, name: evidence}
+    graph: owning
+    minimum: 1
+    anyResource: true
+    pin: object
+  - predicate: {apiVersion: owl.chthonios.org/v1, namespace: lesson, kind: ObjectProperty, name: authorityBasis}
+    graph: owning
+    minimum: 1
+    anyResource: true
+    pin: object
+  - predicate: {apiVersion: owl.chthonios.org/v1, namespace: lesson, kind: ObjectProperty, name: observation}
+    graph: owning
+    minimum: 0
+    targets: [{apiVersion: context.chthonios.org/v1, kind: Statement}]
+    pin: object
+  - predicate: {apiVersion: owl.chthonios.org/v1, namespace: lesson, kind: ObjectProperty, name: policy}
+    graph: owning
+    minimum: 0
+    maximum: 1
+    targets: [{apiVersion: prov.chthonios.org/v1, kind: Plan}]
+    pin: object
+  - predicate: {apiVersion: owl.chthonios.org/v1, namespace: prov, kind: ObjectProperty, name: wasGeneratedBy}
+    graph: owning
+    minimum: 0
+    maximum: 1
+    targets: [{apiVersion: prov.chthonios.org/v1, kind: Activity}]
+    pin: object
+  - predicate: {apiVersion: owl.chthonios.org/v1, namespace: lesson, kind: ObjectProperty, name: originatingClassRevision}
+    graph: owning
+    minimum: 0
+    maximum: 1
+    targets: *entities
+    pin: object
+  - predicate: {apiVersion: owl.chthonios.org/v1, namespace: lesson, kind: ObjectProperty, name: personaRevision}
+    graph: owning
+    minimum: 0
+    maximum: 1
+    targets: *entities
+    pin: object
+  - predicate: {apiVersion: owl.chthonios.org/v1, namespace: prov, kind: ObjectProperty, name: wasDerivedFrom}
+    graph: owning
+    minimum: 0
+    anyResource: true
+    pin: object

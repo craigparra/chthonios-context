@@ -1,0 +1,39 @@
+version: "1"
+operation: trace-draft
+subject: {apiVersion: lesson.chthonios.org/v1, kind: LessonRevision}
+links:
+  - predicate: {apiVersion: owl.chthonios.org/v1, namespace: lesson, kind: ObjectProperty, name: inGraph}
+    graph: owning
+    minimum: 1
+    maximum: 1
+    targets: [{apiVersion: prov.chthonios.org/v1, kind: Entity}]
+  - predicate: {apiVersion: owl.chthonios.org/v1, namespace: prov, kind: ObjectProperty, name: wasAttributedTo}
+    graph: owning
+    minimum: 1
+    maximum: 1
+    targets:
+      - {apiVersion: prov.chthonios.org/v1, kind: Agent}
+      - {apiVersion: prov.chthonios.org/v1, kind: Organization}
+      - {apiVersion: prov.chthonios.org/v1, kind: Person}
+      - {apiVersion: prov.chthonios.org/v1, kind: SoftwareAgent}
+  - predicate: {apiVersion: owl.chthonios.org/v1, namespace: prov, kind: ObjectProperty, name: wasGeneratedBy}
+    graph: owning
+    minimum: 1
+    maximum: 1
+    targets: [{apiVersion: prov.chthonios.org/v1, kind: Activity}]
+  - predicate: {apiVersion: owl.chthonios.org/v1, namespace: lesson, kind: ObjectProperty, name: revisionOf}
+    graph: owning
+    minimum: 1
+    maximum: 1
+    targets: [{apiVersion: lesson.chthonios.org/v1, kind: Lesson}]
+    pin: both
+  - predicate: {apiVersion: owl.chthonios.org/v1, namespace: lesson, kind: ObjectProperty, name: lessonType}
+    graph: owning
+    minimum: 1
+    targets: [{apiVersion: skos.chthonios.org/v1, kind: Concept}]
+    scheme: {apiVersion: skos.chthonios.org/v1, kind: ConceptScheme, namespace: lesson, name: LessonTypeScheme}
+  - predicate: {apiVersion: owl.chthonios.org/v1, namespace: lesson, kind: ObjectProperty, name: synthesisedFrom}
+    graph: owning
+    minimum: 1
+    anyResource: true
+    pin: both
