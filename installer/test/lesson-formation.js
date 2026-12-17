@@ -149,10 +149,13 @@ export function audit(view) {
 
 const role = name => term('lesson', name);
 const prov = name => term('prov', name);
+const sameSource = (source, other) => same(source.endpoint, other.endpoint) &&
+  source.issuer === other.issuer && source.identity === other.identity && source.revision === other.revision;
+
 function checkSource(a, graph, subject, source) {
   for (const link of a.asserted(graph, subject, subject.kind === 'Activity' ? prov('used') : role('source'), source.endpoint)) {
     const binding = a.pin(link);
-    if (binding) a.check(['issuer', 'identity', 'revision'].every(field => source[field] === binding[field]));
+    if (binding) a.check(sameSource(source, binding));
   }
 }
 
@@ -185,7 +188,7 @@ function verifySubmission(view, a, s) {
   if (!observation) return;
   const fact = observations.find(o => same(o.statement, observation));
   if (!fact) return a.include('indeterminate');
-  a.check(same(occurrence, fact.occurrence) && same(source.endpoint, fact.source.endpoint) && same(author, fact.author));
+  a.check(same(occurrence, fact.occurrence) && sameSource(source, fact.source) && same(author, fact.author));
   const assertion = a.resolve(observation);
   if (assertion) {
     const found = a.asserted(graph, fact.subject, fact.predicate, fact.object);
@@ -205,7 +208,10 @@ function verifyCustody(view, a) {
   a.resolve(owner);
   if (a.covered(key(graph))) a.check(same(view.owners.get(key(graph)), owner));
   a.resolve(current);
-  a.check(!retired(current, view.cutoff) && !privateNote.readers.some(r => same(r, successor)));
+  a.check(!retired(current, view.cutoff));
+  const { noteGrant } = view.formation;
+  a.check(noteGrant && !same(noteGrant, successor) &&
+    privateNote.readers.length === 1 && same(privateNote.readers[0], noteGrant));
   for (const s of view.formation.submissions) {
     a.check(!retired(s.contributor, s.submittedAt));
     if (s.submissionMode === 'policy') a.check(retired(s.author, s.submittedAt));
@@ -295,6 +301,9 @@ export function formation(view, revision) {
   // the named original inputs even in examples with additional sources.
   if (same(revision, view.formation.revision)) {
     for (const { link, input } of view.formation.basis) {
+      if (input.apiVersion === 'lesson.chthonios.org/v1' && input.kind === 'Contribution' && a.covered(key(input))) {
+        a.check(view.formation.submissions.some(s => same(s.record, input)));
+      }
       const found = inputs.find(d => same(reference(d), link));
       if (found) a.check(same(found.spec.object, input));
       else if (a.covered(search(graph, revision, predicate))) a.check(false);

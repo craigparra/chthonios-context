@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { key } from './memory-profile.js';
-import { formation, lessonView, links, ref, reference, resource, term } from './lesson-formation.js';
+import { checkPin } from './revision.js';
+import { formation, lessonView, links, ref, reference, resource, search, term } from './lesson-formation.js';
 
 const L1 = ref('LessonRevision', 'L1');
 
@@ -149,4 +150,47 @@ test('the original synthesis needs both named inputs and an attributed, dated re
   assert.equal(read(v => { delete resource(v, L1).spec.prov.generatedAtTime; }).result, 'violated');
   assert.equal(read(v => { delete resource(v, L1).spec.lesson.rationale; }).result, 'violated');
   assert.equal(read(v => { link(v, 'L1-author').spec.object = ref('Person', 'Jo'); }).result, 'violated');
+});
+
+test('each original Contribution must have an independent submission record', () => {
+  const report = read(v => {
+    const c2 = link(v, 'L1-C2').spec.object;
+    v.formation.submissions = v.formation.submissions.filter(s => key(s.record) !== key(c2));
+  });
+  assert.equal(report.result, 'violated');
+  assert.deepEqual(report.origins, []);
+});
+
+test('two individually valid source pins must identify the same historical mapping', () => {
+  for (const [field, predicate] of [['revision', 'resourceRevision'], ['issuer', 'issuingContext'], ['identity', 'resourceIdentity']]) {
+    const v = lessonView();
+    const source = link(v, 'source-link');
+    const pin = link(v, 'source-link-object');
+    // Fork only C1's pin. The source occurrence and C-copy keep mapping 7.
+    const version = structuredClone(resource(v, pin.spec.object));
+    version.metadata.name = 'other-version';
+    pin.spec.object = reference(version);
+    v.docs.push(version);
+    v.coverage.set(key(reference(version)), 'complete');
+    for (const name of ['of', 'issuingContext', 'resourceIdentity', 'resourceRevision']) {
+      const metadata = structuredClone(link(v, 'mapping-at-7-' + name));
+      metadata.metadata.name = 'other-version-' + name;
+      metadata.spec.subject = reference(version);
+      if (name === predicate) metadata.spec.object = '8';
+      v.docs.push(metadata);
+      v.coverage.set(key(reference(metadata)), 'complete');
+      v.coverage.set(search(orders, reference(version), metadata.spec.predicate), 'complete');
+    }
+    v.bindings.find(b => key(b.link) === key(reference(source)))[field] = '8';
+    v.formation.submissions.find(s => key(s.record) === key(source.spec.subject)).source[field] = '8';
+    assert.equal(checkPin(v, source, 'object'), 'satisfied');
+    assert.equal(checkPin(v, link(v, 'S-orders-reader-input'), 'object'), 'satisfied');
+    assert.equal(formation(v, L1).result, 'violated', field);
+  }
+});
+
+test('the note grant excludes the curator and unrelated readers', () => {
+  for (const readers of [[ref('Person', 'Sam'), ref('Person', 'curator')], [ref('Person', 'Jo')], []]) {
+    assert.equal(read(v => { v.formation.custody.privateNote.readers = readers; }).result, 'violated');
+  }
 });
