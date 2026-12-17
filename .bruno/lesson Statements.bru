@@ -1,0 +1,19 @@
+meta {
+  name: lesson Statements
+  type: http
+  seq: 190
+}
+
+post {
+  url: {{iac-base-url}}/resources
+  body: file
+  auth: none
+}
+
+headers {
+  Content-Type: application/yaml
+}
+
+body:file {
+  file: @file(../lesson/statements.yaml) @contentType(application/yaml)
+}

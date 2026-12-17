@@ -1,0 +1,23 @@
+meta {
+  name: 33 lesson/CustomResourceDefinitions.yaml
+  type: http
+  seq: 33
+}
+
+post {
+  url: {{iac-base-url}}/resources
+  body: file
+  auth: none
+}
+
+headers {
+  Content-Type: application/yaml
+}
+
+body:file {
+  file: @file(../lesson/CustomResourceDefinitions.yaml) @contentType(application/yaml)
+}
+
+docs {
+  Part 33 of 33 of "lesson kinds".
+}

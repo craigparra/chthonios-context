@@ -1,0 +1,15 @@
+meta {
+  name: lesson index.ttl upload
+  type: http
+  seq: 192
+}
+
+post {
+  url: {{iac-base-url}}/documents/lesson
+  body: multipartForm
+  auth: none
+}
+
+body:multipart-form {
+  document: @file(../lesson/index.ttl) @contentType(text/turtle)
+}

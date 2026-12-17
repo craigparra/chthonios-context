@@ -154,3 +154,10 @@ test('claim ships definitions only', () => {
   assert.ok(plan.steps.indexOf(step('value-schemas')) < plan.steps.indexOf(step('kinds')));
   assert.doesNotMatch(JSON.stringify(plan), /claim\/examples|claim-demo/);
 });
+
+test('lesson ships definitions only', () => {
+  const documents = step('documents').documents.filter((d) => d.namespace === 'lesson');
+  assert.deepEqual(documents.map((d) => d.file), ['lesson/index.md', 'lesson/index.ttl']);
+  assert.ok(plan.steps.indexOf(step('value-schemas')) < plan.steps.indexOf(step('kinds')));
+  assert.doesNotMatch(JSON.stringify(plan), /lesson\/examples|lesson-demo/);
+});

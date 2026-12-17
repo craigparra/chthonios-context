@@ -1,0 +1,23 @@
+meta {
+  name: 22 oslc-cm/CustomResourceDefinitions.yaml
+  type: http
+  seq: 22
+}
+
+post {
+  url: {{iac-base-url}}/resources
+  body: file
+  auth: none
+}
+
+headers {
+  Content-Type: application/yaml
+}
+
+body:file {
+  file: @file(../oslc-cm/CustomResourceDefinitions.yaml) @contentType(application/yaml)
+}
+
+docs {
+  Part 22 of 33 of "lesson kinds".
+}

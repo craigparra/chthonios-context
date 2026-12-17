@@ -1,0 +1,23 @@
+meta {
+  name: 31 commitment/CustomResourceDefinitions.yaml
+  type: http
+  seq: 31
+}
+
+post {
+  url: {{iac-base-url}}/resources
+  body: file
+  auth: none
+}
+
+headers {
+  Content-Type: application/yaml
+}
+
+body:file {
+  file: @file(../commitment/CustomResourceDefinitions.yaml) @contentType(application/yaml)
+}
+
+docs {
+  Part 31 of 33 of "lesson kinds".
+}

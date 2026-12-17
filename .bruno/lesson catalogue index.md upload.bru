@@ -1,0 +1,15 @@
+meta {
+  name: lesson catalogue index.md upload
+  type: http
+  seq: 193
+}
+
+post {
+  url: {{iac-base-url}}/documents/context
+  body: multipartForm
+  auth: none
+}
+
+body:multipart-form {
+  document: @file(../context/index.md) @contentType(text/markdown)
+}

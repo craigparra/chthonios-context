@@ -21,6 +21,7 @@ This README is for maintainers. It isn't uploaded. The reader-facing overview is
 | `default/ResourceSchema/index.yaml` | A verbatim copy of the server's seeded value schemas (chthonios `api-iac`, `org/chthonios/iac/resource-schema/`), so `tools/validate.py` can resolve them offline. Never applied: the server creates them itself. Recopy it when the server's seeds change. |
 | `default/` | Service-level resources: the `Statement` CRD, namespaces, the `Statement` index policies, and the pack's own schemas. The server seeds API groups, log policies and the `Event` index policy itself, so the pack has none. |
 | `context/` | The `context` namespace's documents and sample resources. `context/status.yaml` is hand-written: the `context:status` property and the `StatementStatus` scheme (candidate, draft, accepted, published) used to mark a Statement's curation status. The hand-written `context/revisions.yaml` defines historical endpoint predicates. |
+| [`lesson/examples/`](lesson/examples/README.md) | Offline Ledger exchange. The installer excludes the example resources, independent records and local profiles. |
 | `vocabularies.yaml` | The single list of vocabularies, in load order. The pipeline and the installer read it. |
 | `installer/` | The npm package `@chthonios/context`: the installer (`src/`, `bin/`), its tests, and `scripts/release.sh`, which builds the bundle, runs the tests and builds the eval image. `installer/bundle/` is generated and gitignored. See `installer/README.md`. |
 | `tools/` | The pipeline. |
@@ -55,9 +56,9 @@ In zsh, keep file lists in arrays. A string variable isn't split into separate a
 
 ## Applying
 
-**Before upgrading to a pack that adds `memory`, `commitment` or `claim`**, inspect each newly reserved namespace. Move local resources and documents to a namespace you control and update references. The installer can overwrite matching resources and documents. It also removes legacy graph views by name (`index.html`, the BIBO Document `index-html` and context Statements named `index-html-*`), even if they were never in the manifest. Once the pack owns a namespace, `uninstall --force` empties and deletes the entire namespace.
+**Before upgrading to a pack that adds `memory`, `commitment`, `claim` or `lesson`**, inspect each newly reserved namespace. Move local resources and documents to a namespace you control and update references. The installer can overwrite matching resources and documents. It also removes legacy graph views by name (`index.html`, the BIBO Document `index-html` and context Statements named `index-html-*`), even if they were never in the manifest. Once the pack owns a namespace, `uninstall --force` empties and deletes the entire namespace.
 
-Check existing instances of generated kinds across all namespaces for custom `spec.memory`, `spec.commitment` or `spec.claim` fields. Each formerly open group now accepts only properties declared for the kind. Move conflicting fields to a different prefix before upgrading so later writes still validate.
+Check existing instances of generated kinds across all namespaces for custom `spec.memory`, `spec.commitment`, `spec.claim` or `spec.lesson` fields. Each formerly open group now accepts only properties declared for the kind. Move conflicting fields to a different prefix before upgrading so later writes still validate.
 
 For each vocabulary, `.http/http-client.http` applies, in order:
 

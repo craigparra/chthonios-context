@@ -161,3 +161,10 @@ test('the manifest owns exactly the six revision terms', () => {
   assert.deepEqual(names('ObjectProperty'), ['objectRevision', 'revisionOf', 'subjectRevision']);
   assert.deepEqual(names('DatatypeProperty'), ['issuingContext', 'resourceIdentity', 'resourceRevision']);
 });
+
+test('lesson installs five kinds, ten references, two schemes, twelve concepts and documents only', () => {
+  assertDefinitions('lesson', ['AccountOfUse', 'Adoption', 'Contribution', 'Lesson', 'LessonRevision'], {
+    LessonTypeScheme: ['technique', 'precaution', 'failure-pattern', 'success-pattern', 'heuristic', 'principle', 'exception'],
+    AdoptionLevelScheme: ['informative', 'recommended', 'required-consideration', 'presumptive', 'mandatory'],
+  });
+});

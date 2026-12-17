@@ -1,0 +1,23 @@
+meta {
+  name: 29 kit/CustomResourceDefinitions.yaml
+  type: http
+  seq: 29
+}
+
+post {
+  url: {{iac-base-url}}/resources
+  body: file
+  auth: none
+}
+
+headers {
+  Content-Type: application/yaml
+}
+
+body:file {
+  file: @file(../kit/CustomResourceDefinitions.yaml) @contentType(application/yaml)
+}
+
+docs {
+  Part 29 of 33 of "lesson kinds".
+}

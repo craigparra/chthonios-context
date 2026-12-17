@@ -136,6 +136,20 @@ it('claim installs both kinds and linked definitions without examples', async ()
   await checkLinks('context', catalogue);
 });
 
+it('lesson installs five kinds and linked definitions without examples', async () => {
+  await assertDemoAbsent('lesson-demo');
+  for (const kind of ['Contribution', 'Lesson', 'LessonRevision', 'Adoption', 'AccountOfUse']) {
+    assert.ok(await client.exists(IAC, 'CustomResourceDefinition', null, 'lesson-chthonios-org-v1-' + kind), kind);
+  }
+  const page = await client.getDocument('lesson', 'index.md');
+  assert.match(page, /\]\(\.\.\/context\/index\.md\)/);
+  assert.match(page, /\]\(index\.ttl\)/);
+  assert.match(await client.getDocument('lesson', 'index.ttl'), /lesson:Lesson a owl:Class/);
+  await checkLinks('lesson', page);
+  const catalogue = await client.getDocument('context', 'index.md');
+  assert.match(catalogue, /\]\(\.\.\/lesson\/index\.md\)/);
+});
+
 it('commitment is installed without examples', async () => {
   assert.equal(await client.exists(IAC, 'Namespace', null, 'commitment-demo'), false);
   const page = await client.getDocument('commitment', 'index.md');

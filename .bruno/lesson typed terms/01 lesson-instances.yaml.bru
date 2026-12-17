@@ -1,0 +1,23 @@
+meta {
+  name: 01 lesson/instances.yaml
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{iac-base-url}}/resources
+  body: file
+  auth: none
+}
+
+headers {
+  Content-Type: application/yaml
+}
+
+body:file {
+  file: @file(../lesson/instances.yaml) @contentType(application/yaml)
+}
+
+docs {
+  Part 1 of 3 of "lesson typed terms".
+}
