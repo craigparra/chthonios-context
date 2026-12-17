@@ -1,0 +1,24 @@
+version: "1"
+operation: verify-revision
+subject: {apiVersion: prov.chthonios.org/v1, kind: Entity}
+links:
+  - predicate: {apiVersion: owl.chthonios.org/v1, namespace: context, kind: ObjectProperty, name: revisionOf}
+    minimum: 1
+    maximum: 1
+    anyResource: true
+    graph: owning
+  - predicate: {apiVersion: owl.chthonios.org/v1, namespace: context, kind: DatatypeProperty, name: issuingContext}
+    minimum: 1
+    maximum: 1
+    literal: string
+    graph: owning
+  - predicate: {apiVersion: owl.chthonios.org/v1, namespace: context, kind: DatatypeProperty, name: resourceIdentity}
+    minimum: 1
+    maximum: 1
+    literal: string
+    graph: owning
+  - predicate: {apiVersion: owl.chthonios.org/v1, namespace: context, kind: DatatypeProperty, name: resourceRevision}
+    minimum: 1
+    maximum: 1
+    literal: string
+    graph: owning

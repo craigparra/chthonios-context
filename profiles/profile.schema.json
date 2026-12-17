@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Bounded graph profile, version 1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "operation", "subject", "links"],
+  "properties": {
+    "version": { "const": "1" },
+    "operation": { "$ref": "#/$defs/nonempty" },
+    "subject": { "$ref": "#/$defs/resourceType" },
+    "links": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/link" }
+    },
+    "closedNamespaces": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/nonempty" }
+    }
+  },
+  "$defs": {
+    "nonempty": { "type": "string", "minLength": 1 },
+    "resourceType": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["apiVersion", "kind"],
+      "properties": {
+        "apiVersion": { "$ref": "#/$defs/nonempty" },
+        "kind": { "$ref": "#/$defs/nonempty" }
+      }
+    },
+    "term": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["apiVersion", "kind", "namespace", "name"],
+      "properties": {
+        "apiVersion": { "$ref": "#/$defs/nonempty" },
+        "kind": { "$ref": "#/$defs/nonempty" },
+        "namespace": { "$ref": "#/$defs/nonempty" },
+        "name": { "$ref": "#/$defs/nonempty" }
+      }
+    },
+    "scheme": {
+      "$ref": "#/$defs/term",
+      "properties": {
+        "apiVersion": { "const": "skos.chthonios.org/v1" },
+        "kind": { "const": "ConceptScheme" }
+      }
+    },
+    "link": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["predicate", "minimum", "graph"],
+      "properties": {
+        "predicate": { "$ref": "#/$defs/term" },
+        "minimum": { "type": "integer", "minimum": 0 },
+        "maximum": { "type": "integer", "minimum": 0 },
+        "graph": { "enum": ["owning", "asserting"] },
+        "targets": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/resourceType" }
+        },
+        "anyResource": { "const": true },
+        "literal": { "const": "string" },
+        "pin": { "enum": ["subject", "object", "both"] },
+        "scheme": { "$ref": "#/$defs/scheme" },
+        "allowedExtensionSchemes": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/scheme" }
+        }
+      },
+      "oneOf": [
+        { "required": ["targets"] },
+        { "required": ["anyResource"] },
+        { "required": ["literal"] }
+      ],
+      "dependentRequired": { "allowedExtensionSchemes": ["scheme"] },
+      "if": { "required": ["literal"] },
+      "then": {
+        "properties": { "pin": { "const": "subject" } },
+        "not": { "required": ["scheme"] }
+      }
+    }
+  }
+}
