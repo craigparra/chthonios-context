@@ -82,8 +82,7 @@ test('a batch cannot reuse a determination or include a different lookup', () =>
 test('a conflicting determination or known violation blocks reliance', () => {
   for (const name of ['disputed', 'insufficient', 'unsatisfied']) {
     const f = fixture();
-    f.assurances.push({ ...f.assurances[0], determination: ref('commitment', 'Determination', name),
-      outcome: outcome(name) });
+    f.assurances[0].outcome = outcome(name);
     assert.equal(decide(f).permitted, false);
   }
   const f = fixture();
@@ -99,6 +98,17 @@ test('direct satisfaction still needs current operation authority', () => {
   assert.equal(check().permitted, true);
   request.instant = window.until;
   assert.equal(check().permitted, false);
+});
+
+test('adverse findings block reliance even when the direct report is satisfied', () => {
+  const f = fixture();
+  f.report = { result: 'satisfied', issues: [] };
+  f.request.delegate = false;
+  assert.deepEqual(decide(f), { direct: 'satisfied', permitted: true });
+  for (const name of ['disputed', 'insufficient', 'unsatisfied']) {
+    f.assurances[0].outcome = outcome(name);
+    assert.deepEqual(decide(f), { direct: 'satisfied', permitted: false }, name);
+  }
 });
 
 test('ordinary review and confidential suspension return identical public responses', () => {

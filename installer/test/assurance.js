@@ -43,8 +43,12 @@ function permitted(report, request, assurances) {
   }
   checkGrant(grants.operation, actor);
   assert(Array.isArray(report.issues));
-  if (report.result === 'satisfied') return report.issues.length === 0;
-  if (report.result !== 'indeterminate' || request.delegate !== true || !report.issues.length) return false;
+  const direct = report.result === 'satisfied';
+  if (direct) {
+    if (report.issues.length) return false;
+  } else if (report.result !== 'indeterminate' || request.delegate !== true || !report.issues.length) {
+    return false;
+  }
 
   // Require the complete batch for this decision. A favourable finding
   // alongside a dispute, stale finding or unknown record cannot suffice.
@@ -61,7 +65,7 @@ function permitted(report, request, assurances) {
     checkGrant(grants.reviewer, assessor);
     assert(time(grants.reviewer.from) <= time(assessedAt) && time(assessedAt) <= now && now < time(until));
     assert(key(outcome) === satisfied);
-    assert(pending.delete(requirement(issue)));
+    if (!direct) assert(pending.delete(requirement(issue)));
   }
   return pending.size === 0;
 }
