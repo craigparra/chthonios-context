@@ -100,34 +100,24 @@ test('memory installs one kind, its reference schemas, terms and documents witho
   assert.doesNotMatch(JSON.stringify(manifest), /memory-demo/);
 });
 
-test('commitment installs seven kinds, their references, schemes, terms and documents only', () => {
+function assertDefinitions(namespace, kinds, schemes) {
   const iac = 'iac.chthonios.org/v1';
   const skos = 'skos.chthonios.org/v1';
   const names = (step, kind, apiVersion = iac, namespace = null) => manifest.entries
     .filter((e) => e.step === step && e.apiVersion === apiVersion && e.kind === kind && e.namespace === namespace)
     .map((e) => e.name).sort();
-  const prefix = 'commitment-chthonios-org-v1-';
-  const kinds = ['Commitment', 'Coverage', 'Decision', 'Determination', 'Effect', 'Obligation', 'Requirement'];
-  assert.ok(names('namespaces', 'Namespace').includes('commitment'));
+  const prefix = `${namespace}-chthonios-org-v1-`;
+  assert.ok(names('namespaces', 'Namespace').includes(namespace));
   assert.deepEqual(names('kinds', 'CustomResourceDefinition').filter((n) => n.startsWith(prefix)),
     kinds.map((k) => prefix + k));
   assert.deepEqual(names('value-schemas', 'ResourceSchema').filter((n) => n.startsWith(prefix)),
     kinds.flatMap((k) => [prefix + k + 'Ref', prefix + k + 'Refs']));
-  const schemes = {
-    ResponsibilityScheme: ['accountability', 'performance'],
-    PerformanceModeScheme: ['joint', 'independent', 'alternative'],
-    OutcomeScheme: ['satisfied', 'unsatisfied', 'included', 'excluded', 'insufficient', 'disputed'],
-    DecisionTypeScheme: ['assignment', 'acceptance', 'transfer', 'amendment', 'escalation',
-      'disposition', 'adjudication', 'commissioning'],
-    EffectTypeScheme: ['arise', 'attach', 'detach', 'amend', 'replace', 'supplement', 'breach',
-      'cure', 'discharge', 'reopen', 'invalidate'],
-  };
-  assert.deepEqual(names('typed-resources', 'ConceptScheme', skos, 'commitment'), Object.keys(schemes).sort());
-  assert.deepEqual(names('typed-resources', 'Concept', skos, 'commitment'), Object.values(schemes).flat().sort());
+  assert.deepEqual(names('typed-resources', 'ConceptScheme', skos, namespace), Object.keys(schemes).sort());
+  assert.deepEqual(names('typed-resources', 'Concept', skos, namespace), Object.values(schemes).flat().sort());
 
   // The manifest lists identities. Check membership in the resources the plan applies.
   const instances = plan.steps.find((step) => step.id === 'typed-resources').files
-    .find((file) => file === 'commitment/instances.yaml');
+    .find((file) => file === `${namespace}/instances.yaml`);
   assert.ok(instances);
   const concepts = parseAllDocuments(readFileSync(join(root, instances), 'utf8'))
     .map((doc) => doc.toJS()).filter((item) => item.apiVersion === skos && item.kind === 'Concept');
@@ -136,15 +126,32 @@ test('commitment installs seven kinds, their references, schemes, terms and docu
     assert.deepEqual(group.map((item) => item.metadata.name).sort(), [...members].sort(), name);
     for (const item of group) {
       assert.deepEqual(item.spec.skos.inScheme, {
-        apiVersion: skos, namespace: 'commitment', kind: 'ConceptScheme', name,
+        apiVersion: skos, namespace, kind: 'ConceptScheme', name,
       });
     }
   }
 
-  assert.deepEqual(manifest.entries.filter((e) => e.step === 'documents' && e.namespace === 'commitment')
+  assert.deepEqual(manifest.entries.filter((e) => e.step === 'documents' && e.namespace === namespace)
     .map((e) => e.document), ['index.md', 'index.ttl']);
-  assert.ok(!manifest.entries.some((e) => e.apiVersion === 'commitment.chthonios.org/v1'));
-  assert.doesNotMatch(JSON.stringify(manifest), /commitment-demo/);
+  assert.ok(!manifest.entries.some((e) => e.apiVersion === `${namespace}.chthonios.org/v1`));
+  assert.doesNotMatch(JSON.stringify(manifest), new RegExp(namespace + '-demo'));
+}
+
+test('commitment installs seven kinds, their references, schemes, terms and documents only', () => {
+  assertDefinitions('commitment',
+    ['Commitment', 'Coverage', 'Decision', 'Determination', 'Effect', 'Obligation', 'Requirement'], {
+      ResponsibilityScheme: ['accountability', 'performance'],
+      PerformanceModeScheme: ['joint', 'independent', 'alternative'],
+      OutcomeScheme: ['satisfied', 'unsatisfied', 'included', 'excluded', 'insufficient', 'disputed'],
+      DecisionTypeScheme: ['assignment', 'acceptance', 'transfer', 'amendment', 'escalation',
+        'disposition', 'adjudication', 'commissioning'],
+      EffectTypeScheme: ['arise', 'attach', 'detach', 'amend', 'replace', 'supplement', 'breach',
+        'cure', 'discharge', 'reopen', 'invalidate'],
+    });
+});
+
+test('claim installs two kinds, four references, promotion modes and documents only', () => {
+  assertDefinitions('claim', ['Claim', 'Promotion'], { PromotionModeScheme: ['referential', 'materialised'] });
 });
 
 test('the manifest owns exactly the six revision terms', () => {

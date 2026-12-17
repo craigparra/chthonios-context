@@ -1,0 +1,19 @@
+meta {
+  name: claim namespace
+  type: http
+  seq: 178
+}
+
+post {
+  url: {{iac-base-url}}/resources
+  body: file
+  auth: none
+}
+
+headers {
+  Content-Type: application/yaml
+}
+
+body:file {
+  file: @file(../default/Namespace/index.yaml) @contentType(application/yaml)
+}

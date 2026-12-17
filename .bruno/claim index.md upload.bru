@@ -1,0 +1,15 @@
+meta {
+  name: claim index.md upload
+  type: http
+  seq: 183
+}
+
+post {
+  url: {{iac-base-url}}/documents/claim
+  body: multipartForm
+  auth: none
+}
+
+body:multipart-form {
+  document: @file(../claim/index.md) @contentType(text/markdown)
+}

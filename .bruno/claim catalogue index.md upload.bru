@@ -1,0 +1,15 @@
+meta {
+  name: claim catalogue index.md upload
+  type: http
+  seq: 185
+}
+
+post {
+  url: {{iac-base-url}}/documents/context
+  body: multipartForm
+  auth: none
+}
+
+body:multipart-form {
+  document: @file(../context/index.md) @contentType(text/markdown)
+}

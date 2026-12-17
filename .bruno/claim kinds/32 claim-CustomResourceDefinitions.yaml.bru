@@ -1,0 +1,23 @@
+meta {
+  name: 32 claim/CustomResourceDefinitions.yaml
+  type: http
+  seq: 32
+}
+
+post {
+  url: {{iac-base-url}}/resources
+  body: file
+  auth: none
+}
+
+headers {
+  Content-Type: application/yaml
+}
+
+body:file {
+  file: @file(../claim/CustomResourceDefinitions.yaml) @contentType(application/yaml)
+}
+
+docs {
+  Part 32 of 32 of "claim kinds".
+}

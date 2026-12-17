@@ -1625,3 +1625,109 @@ POST {{iac-base-url}}/resources
 Content-Type: application/yaml
 
 < ../context/revisions.yaml
+
+###
+# @name claim namespace
+POST {{iac-base-url}}/resources
+Content-Type: application/yaml
+
+< ../default/Namespace/index.yaml
+
+###
+# @name claim reference schemas
+POST {{iac-base-url}}/resources
+Content-Type: application/yaml
+
+< ../prov/ref-schemas.yaml
+< ../claim/ref-schemas.yaml
+
+###
+# @name claim kinds
+# Every generated kind declares the claim group. For large applies use tools/apply.py --batch 10.
+POST {{iac-base-url}}/resources
+Content-Type: application/yaml
+
+< ../rdfs/CustomResourceDefinitions.yaml
+< ../rdf/CustomResourceDefinitions.yaml
+< ../dcam/CustomResourceDefinitions.yaml
+< ../dcterms/CustomResourceDefinitions.yaml
+< ../dcmitype/CustomResourceDefinitions.yaml
+< ../owl/CustomResourceDefinitions.yaml
+< ../skos/CustomResourceDefinitions.yaml
+< ../skosxl/CustomResourceDefinitions.yaml
+< ../foaf/CustomResourceDefinitions.yaml
+< ../prov/CustomResourceDefinitions.yaml
+< ../time/CustomResourceDefinitions.yaml
+< ../vcard/CustomResourceDefinitions.yaml
+< ../org/CustomResourceDefinitions.yaml
+< ../dcat/CustomResourceDefinitions.yaml
+< ../rfc/CustomResourceDefinitions.yaml
+< ../bcp14/CustomResourceDefinitions.yaml
+< ../bibo/CustomResourceDefinitions.yaml
+< ../eval/CustomResourceDefinitions.yaml
+< ../oslc/CustomResourceDefinitions.yaml
+< ../oslc-rm/CustomResourceDefinitions.yaml
+< ../oslc-qm/CustomResourceDefinitions.yaml
+< ../oslc-cm/CustomResourceDefinitions.yaml
+< ../oslc-config/CustomResourceDefinitions.yaml
+< ../sdlc/CustomResourceDefinitions.yaml
+< ../eai/CustomResourceDefinitions.yaml
+< ../togaf/CustomResourceDefinitions.yaml
+< ../babok/CustomResourceDefinitions.yaml
+< ../pmbok/CustomResourceDefinitions.yaml
+< ../kit/CustomResourceDefinitions.yaml
+< ../memory/CustomResourceDefinitions.yaml
+< ../commitment/CustomResourceDefinitions.yaml
+< ../claim/CustomResourceDefinitions.yaml
+
+###
+# @name claim typed terms
+POST {{iac-base-url}}/resources
+Content-Type: application/yaml
+
+< ../claim/instances.yaml
+< ../claim/classes.yaml
+< ../claim/properties.yaml
+
+###
+# @name claim Statements
+POST {{iac-base-url}}/resources
+Content-Type: application/yaml
+
+< ../claim/statements.yaml
+
+###
+# @name claim index.md upload
+POST {{iac-base-url}}/documents/claim
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="document"; filename="index.md"
+Content-Type: text/markdown
+
+< ../claim/index.md
+--WebAppBoundary--
+
+###
+# @name claim index.ttl upload
+POST {{iac-base-url}}/documents/claim
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="document"; filename="index.ttl"
+Content-Type: text/turtle
+
+< ../claim/index.ttl
+--WebAppBoundary--
+
+###
+# @name claim catalogue index.md upload
+POST {{iac-base-url}}/documents/context
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="document"; filename="index.md"
+Content-Type: text/markdown
+
+< ../context/index.md
+--WebAppBoundary--

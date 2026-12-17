@@ -146,3 +146,10 @@ test('revision terms precede assertions', () => {
   assert.ok(plan.steps.indexOf(step('status')) < plan.steps.indexOf(step('statements')));
   assert.doesNotMatch(JSON.stringify(plan), /context\/examples/);
 });
+
+test('claim ships definitions only', () => {
+  const documents = step('documents').documents.filter((d) => d.namespace === 'claim');
+  assert.deepEqual(documents.map((d) => d.file), ['claim/index.md', 'claim/index.ttl']);
+  assert.ok(plan.steps.indexOf(step('value-schemas')) < plan.steps.indexOf(step('kinds')));
+  assert.doesNotMatch(JSON.stringify(plan), /claim\/examples|claim-demo/);
+});

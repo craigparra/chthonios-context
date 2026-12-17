@@ -1,0 +1,23 @@
+meta {
+  name: 27 babok/CustomResourceDefinitions.yaml
+  type: http
+  seq: 27
+}
+
+post {
+  url: {{iac-base-url}}/resources
+  body: file
+  auth: none
+}
+
+headers {
+  Content-Type: application/yaml
+}
+
+body:file {
+  file: @file(../babok/CustomResourceDefinitions.yaml) @contentType(application/yaml)
+}
+
+docs {
+  Part 27 of 32 of "claim kinds".
+}

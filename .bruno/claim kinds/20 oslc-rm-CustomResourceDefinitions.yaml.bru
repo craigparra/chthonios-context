@@ -1,0 +1,23 @@
+meta {
+  name: 20 oslc-rm/CustomResourceDefinitions.yaml
+  type: http
+  seq: 20
+}
+
+post {
+  url: {{iac-base-url}}/resources
+  body: file
+  auth: none
+}
+
+headers {
+  Content-Type: application/yaml
+}
+
+body:file {
+  file: @file(../oslc-rm/CustomResourceDefinitions.yaml) @contentType(application/yaml)
+}
+
+docs {
+  Part 20 of 32 of "claim kinds".
+}

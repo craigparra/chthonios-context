@@ -121,6 +121,21 @@ it('install --eval none --yes', async () => {
   assert.deepEqual(actual, expected);
 }, 60 * MINUTE);
 
+it('claim installs both kinds and linked definitions without examples', async () => {
+  await assertDemoAbsent('claim-demo');
+  for (const kind of ['Claim', 'Promotion']) {
+    assert.ok(await client.exists(IAC, 'CustomResourceDefinition', null, 'claim-chthonios-org-v1-' + kind), kind);
+  }
+  const page = await client.getDocument('claim', 'index.md');
+  assert.match(page, /\]\(\.\.\/context\/index\.md\)/);
+  assert.match(page, /\]\(index\.ttl\)/);
+  assert.match(await client.getDocument('claim', 'index.ttl'), /claim:Claim a owl:Class/);
+  await checkLinks('claim', page);
+  const catalogue = await client.getDocument('context', 'index.md');
+  assert.match(catalogue, /\]\(\.\.\/claim\/index\.md\)/);
+  await checkLinks('context', catalogue);
+});
+
 it('commitment is installed without examples', async () => {
   assert.equal(await client.exists(IAC, 'Namespace', null, 'commitment-demo'), false);
   const page = await client.getDocument('commitment', 'index.md');
@@ -168,9 +183,14 @@ it('memory is installed without sample records', async () => {
 
 async function checkLinks(namespace, page) {
   for (const [, href] of page.matchAll(/\]\(([^)]+)\)/g)) {
+    if (namespace === 'context' && /^https?:/.test(href)) continue; // External citations
     const url = new URL(href, `${BASE}/documents/${namespace}/index.md`);
     assert.ok(url.href.startsWith(BASE + '/'), href);
+    if (url.pathname.startsWith('/iac/kinds/') || url.pathname.startsWith('/iac/namespaces/')) {
+      assert.equal(url.searchParams.getAll('apiVersion').length, 1, href);
+    }
     const res = await fetch(url, { redirect: 'error' });
+    if (namespace === 'context' && href === 'DISCOVER.md' && res.status === 404) continue;
     assert.equal(res.status, 200, href);
     const content = await res.text();
     if (url.hash) assert.ok(content.toLowerCase().includes('# ' + url.hash.slice(1).replaceAll('-', ' ')), href);

@@ -1,0 +1,23 @@
+meta {
+  name: 02 claim/classes.yaml
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{iac-base-url}}/resources
+  body: file
+  auth: none
+}
+
+headers {
+  Content-Type: application/yaml
+}
+
+body:file {
+  file: @file(../claim/classes.yaml) @contentType(application/yaml)
+}
+
+docs {
+  Part 2 of 3 of "claim typed terms".
+}

@@ -1,0 +1,15 @@
+meta {
+  name: claim index.ttl upload
+  type: http
+  seq: 184
+}
+
+post {
+  url: {{iac-base-url}}/documents/claim
+  body: multipartForm
+  auth: none
+}
+
+body:multipart-form {
+  document: @file(../claim/index.ttl) @contentType(text/turtle)
+}
