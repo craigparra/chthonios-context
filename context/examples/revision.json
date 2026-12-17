@@ -1,0 +1,59 @@
+{
+  "cutoff": "2026-12-17T02:00:00Z",
+  "owners": [
+    {
+      "graph": {
+        "apiVersion": "prov.chthonios.org/v1",
+        "kind": "Entity",
+        "namespace": "revision-demo",
+        "name": "orders-graph"
+      },
+      "owner": {
+        "apiVersion": "prov.chthonios.org/v1",
+        "kind": "Organization",
+        "namespace": "revision-demo",
+        "name": "orders-team"
+      }
+    }
+  ],
+  "bindings": [
+    {
+      "link": {
+        "apiVersion": "context.chthonios.org/v1",
+        "kind": "Statement",
+        "namespace": "revision-demo",
+        "name": "source-link"
+      },
+      "side": "object",
+      "endpoint": {
+        "apiVersion": "prov.chthonios.org/v1",
+        "kind": "Entity",
+        "namespace": "revision-demo",
+        "name": "orders-mapping"
+      },
+      "issuer": "urn:example:orders",
+      "identity": "mapping-41",
+      "revision": "7",
+      "recordedAt": "2026-12-17T01:00:00Z"
+    },
+    {
+      "link": {
+        "apiVersion": "context.chthonios.org/v1",
+        "kind": "Statement",
+        "namespace": "revision-demo",
+        "name": "source-link"
+      },
+      "side": "subject",
+      "endpoint": {
+        "apiVersion": "prov.chthonios.org/v1",
+        "kind": "Activity",
+        "namespace": "revision-demo",
+        "name": "review-mapping"
+      },
+      "issuer": "urn:example:orders",
+      "identity": "review-12",
+      "revision": "1",
+      "recordedAt": "2026-12-17T01:00:00Z"
+    }
+  ]
+}

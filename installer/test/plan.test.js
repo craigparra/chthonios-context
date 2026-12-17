@@ -125,3 +125,9 @@ test('commitment ships definitions only', () => {
   assert.ok(plan.steps.indexOf(step('value-schemas')) < plan.steps.indexOf(step('kinds')));
   assert.doesNotMatch(JSON.stringify(plan), /commitment\/examples|commitment-demo/);
 });
+
+test('revision terms precede assertions', () => {
+  assert.ok(step('status').files.includes('context/revisions.yaml'));
+  assert.ok(plan.steps.indexOf(step('status')) < plan.steps.indexOf(step('statements')));
+  assert.doesNotMatch(JSON.stringify(plan), /context\/examples/);
+});

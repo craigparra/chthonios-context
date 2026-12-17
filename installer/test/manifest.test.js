@@ -146,3 +146,11 @@ test('commitment installs seven kinds, their references, schemes, terms and docu
   assert.ok(!manifest.entries.some((e) => e.apiVersion === 'commitment.chthonios.org/v1'));
   assert.doesNotMatch(JSON.stringify(manifest), /commitment-demo/);
 });
+
+test('the manifest owns exactly the six revision terms', () => {
+  const names = (kind) => manifest.entries.filter((e) => e.step === 'status' &&
+    e.apiVersion === 'owl.chthonios.org/v1' && e.kind === kind && e.namespace === 'context')
+    .map((e) => e.name).filter((name) => name !== 'status').sort();
+  assert.deepEqual(names('ObjectProperty'), ['objectRevision', 'revisionOf', 'subjectRevision']);
+  assert.deepEqual(names('DatatypeProperty'), ['issuingContext', 'resourceIdentity', 'resourceRevision']);
+});

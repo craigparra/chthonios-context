@@ -198,6 +198,31 @@ GET /iac/namespaces/acme/Statement?apiVersion=context.chthonios.org/v1&w=predica
 
 Repeat `w=` to combine conditions. The [property](../../namespaces/context/ObjectProperty/status?apiVersion=owl.chthonios.org/v1) and the [status concepts](../../namespaces/context/Concept?apiVersion=skos.chthonios.org/v1&offset=0&limit=25) are in the `context` namespace.
 
+## Historical references
+
+A relationship can identify the exact revision of either endpoint. Write a
+separate Statement whose subject is the relationship Statement and whose object
+is a [PROV Entity](../prov/index.md) describing the revision. Use
+`context:subjectRevision` for the subject or `context:objectRevision` for the
+object. Keep the relationship's ordinary endpoint reference.
+
+For example, a review activity uses `orders-mapping` through a `prov:used`
+Statement. An `objectRevision` Statement links that use to `mapping-at-7`.
+Four Statements about `mapping-at-7` establish its binding:
+
+| Predicate | Value |
+| --- | --- |
+| `context:revisionOf` | Full reference to `orders-mapping` |
+| `context:issuingContext` | `urn:example:orders` |
+| `context:resourceIdentity` | `mapping-41` |
+| `context:resourceRevision` | `"7"` |
+
+The issuer identifier survives network address changes. The resource identity
+distinguishes recreations at the same address, even when they reuse a revision
+value. Verify these facts against independent records at the historical cutoff.
+A complete lookup can establish a mismatch or absence. A restricted lookup
+leaves the pin indeterminate.
+
 ## The apiVersion collision
 
 Two kinds are named `Statement`, one in `context.chthonios.org/v1` and one in `rdf.chthonios.org/v1`. A bare `Statement` is ambiguous, and the service refuses it:

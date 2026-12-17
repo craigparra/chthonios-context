@@ -1,0 +1,23 @@
+meta {
+  name: Context historical endpoint predicates
+  type: http
+  seq: 177
+}
+
+post {
+  url: {{iac-base-url}}/resources
+  body: file
+  auth: none
+}
+
+headers {
+  Content-Type: application/yaml
+}
+
+body:file {
+  file: @file(../context/revisions.yaml) @contentType(application/yaml)
+}
+
+docs {
+  Apply after the pack terms. Re-upload the context index with the Markdown index upload request.
+}

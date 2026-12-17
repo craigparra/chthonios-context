@@ -20,7 +20,7 @@ This README is for maintainers. It isn't uploaded. The reader-facing overview is
 | `default/ResourceSchema/context.yaml` | The pack's own value schemas, side by side with the server's: `dns-label-rfc-1123-context` (`_` allowed, up to 128 characters, for `MUST_NOT` and `version-1_2`), and `Metadata-context` and `ResourceReference-context` (names with that label; a reference's `apiVersion` and `namespace` may be null). Every pack kind, the `Statement` kind and `rdfs/schemas.yaml` reference these instead of the seeded `Metadata` and `ResourceReference`. Hand-written; applied first. |
 | `default/ResourceSchema/index.yaml` | A verbatim copy of the server's seeded value schemas (chthonios `api-iac`, `org/chthonios/iac/resource-schema/`), so `tools/validate.py` can resolve them offline. Never applied: the server creates them itself. Recopy it when the server's seeds change. |
 | `default/` | Service-level resources: the `Statement` CRD, namespaces, the `Statement` index policies, and the pack's own schemas. The server seeds API groups, log policies and the `Event` index policy itself, so the pack has none. |
-| `context/` | The `context` namespace's documents and sample resources. `context/status.yaml` is hand-written: the `context:status` property and the `StatementStatus` scheme (candidate, draft, accepted, published) used to mark a Statement's curation status. |
+| `context/` | The `context` namespace's documents and sample resources. `context/status.yaml` is hand-written: the `context:status` property and the `StatementStatus` scheme (candidate, draft, accepted, published) used to mark a Statement's curation status. The hand-written `context/revisions.yaml` defines historical endpoint predicates. |
 | `vocabularies.yaml` | The single list of vocabularies, in load order. The pipeline and the installer read it. |
 | `installer/` | The npm package `@chthonios/context`: the installer (`src/`, `bin/`), its tests, and `scripts/release.sh`, which builds the bundle, runs the tests and builds the eval image. `installer/bundle/` is generated and gitignored. See `installer/README.md`. |
 | `tools/` | The pipeline. |
@@ -100,8 +100,8 @@ apply rdfs/schemas.yaml $^VOCABS/ref-schemas.yaml
 apply --batch 10 $^VOCABS/CustomResourceDefinitions.yaml
 # 6. Typed term resources
 T=(); for ns in $VOCABS; do T+=($ns/instances.yaml $ns/classes.yaml $ns/properties.yaml); done; apply $T
-# 7. The context status vocabulary (needs owl and skos), then Statements (PROV's statements about statements follow its triples)
-apply context/status.yaml eval/gates.yaml
+# 7. The core context terms, then Statements (PROV's statements about statements follow its triples)
+apply context/status.yaml context/revisions.yaml eval/gates.yaml
 apply $^VOCABS/statements.yaml
 # 8. Documents: index.md and index.ttl per namespace (rfc also has rfc-bcp14-example.ttl)
 for ns in context $VOCABS schema; do

@@ -41,7 +41,7 @@ export function buildPlan(repoRoot, vocabs) {
     apply('kinds', per('CustomResourceDefinitions.yaml'), { batch: 10 }),
     apply('typed-resources', vocabs.flatMap((v) =>
       ['instances.yaml', 'classes.yaml', 'properties.yaml'].map((f) => `${v}/${f}`).filter(exists))),
-    apply('status', ['context/status.yaml', 'eval/gates.yaml']),
+    apply('status', ['context/status.yaml', 'context/revisions.yaml', 'eval/gates.yaml']),
     apply('statements', per('statements.yaml').filter(exists)),
     { id: 'documents', phase: 'documents', type: 'upload', documents },
     {

@@ -537,3 +537,31 @@ test('install and upgrade refuse to resume an interrupted install of a newer ver
   assert.equal(await stateOf(client), 'resumable');
   assert.equal((await install(ctxOf(client, newer), {})).code, 0, 'the same or a newer CLI resumes');
 });
+
+function revisionTermCount(fake) {
+  return inNs(fake, 'context').filter((r) => r.apiVersion === 'owl.chthonios.org/v1' &&
+    ['ObjectProperty', 'DatatypeProperty'].includes(r.kind)).length;
+}
+
+test('fresh install owns the revision terms and uploads the context overview', async () => {
+  const { fake, client } = await server();
+  const ctx = ctxOf(client, bundle('0.2.0', { revisions: true }));
+  assert.equal((await install(ctx, { eval: 'none' })).code, 0);
+  assert.equal(revisionTermCount(fake), 6);
+  assert.equal((await manifestOf(client)).entries.filter((e) => e.step === 'status').length, 6);
+  assert.match(await client.getDocument('context', 'index.md'), /Historical references/);
+  assert.equal((await verify(ctx)).code, 0);
+});
+
+test('upgrade owns revision terms', async () => {
+  const { fake, client } = await server();
+  assert.equal((await install(ctxOf(client, bundle('0.1.0')), { eval: 'none' })).code, 0);
+  const before = revisionTermCount(fake);
+  const ctx = ctxOf(client, bundle('0.2.0', { revisions: true }));
+  assert.equal((await upgrade(ctx, {})).code, 0);
+  const after = revisionTermCount(fake);
+  assert.equal((await manifestOf(client)).entries.filter((e) => e.step === 'status').length, 6);
+  assert.equal((await verify(ctx)).code, 0);
+  assert.equal((await uninstall(ctx, { force: true })).code, 0);
+  assert.deepEqual([before, after, revisionTermCount(fake)], [0, 6, 0]);
+});

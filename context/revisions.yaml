@@ -1,0 +1,67 @@
+# Predicates for binding a Statement endpoint to a historical resource revision.
+---
+apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
+  name: revisionOf
+  namespace: context
+spec:
+  rdfs:
+    label: { value: revisionOf, language: en }
+    comment: { value: "The original resource address described by a revision entity.", language: en }
+    range: { apiVersion: rdfs.chthonios.org/v1, kind: Class, namespace: rdfs, name: Resource }
+---
+apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
+  name: objectRevision
+  namespace: context
+spec:
+  rdfs:
+    label: { value: objectRevision, language: en }
+    comment: { value: "The revision entity that identifies the object of a Statement at historical use.", language: en }
+    range: { apiVersion: owl.chthonios.org/v1, kind: Class, namespace: prov, name: Entity }
+---
+apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
+  name: subjectRevision
+  namespace: context
+spec:
+  rdfs:
+    label: { value: subjectRevision, language: en }
+    comment: { value: "The revision entity that identifies the subject of a Statement at historical use.", language: en }
+    range: { apiVersion: owl.chthonios.org/v1, kind: Class, namespace: prov, name: Entity }
+---
+apiVersion: owl.chthonios.org/v1
+kind: DatatypeProperty
+metadata:
+  name: issuingContext
+  namespace: context
+spec:
+  rdfs:
+    label: { value: issuingContext, language: en }
+    comment: { value: "The stable identifier of the issuer of a resource revision.", language: en }
+    range: { apiVersion: rdfs.chthonios.org/v1, kind: Datatype, namespace: xsd, name: string }
+---
+apiVersion: owl.chthonios.org/v1
+kind: DatatypeProperty
+metadata:
+  name: resourceIdentity
+  namespace: context
+spec:
+  rdfs:
+    label: { value: resourceIdentity, language: en }
+    comment: { value: "The stable identifier of the original resource within its issuer.", language: en }
+    range: { apiVersion: rdfs.chthonios.org/v1, kind: Datatype, namespace: xsd, name: string }
+---
+apiVersion: owl.chthonios.org/v1
+kind: DatatypeProperty
+metadata:
+  name: resourceRevision
+  namespace: context
+spec:
+  rdfs:
+    label: { value: resourceRevision, language: en }
+    comment: { value: "The exact opaque revision value of the original resource, expressed as text.", language: en }
+    range: { apiVersion: rdfs.chthonios.org/v1, kind: Datatype, namespace: xsd, name: string }

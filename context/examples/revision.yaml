@@ -1,0 +1,199 @@
+# Create the revision-demo namespace separately before applying this graph.
+---
+apiVersion: prov.chthonios.org/v1
+kind: Entity
+metadata: { namespace: revision-demo, name: orders-graph }
+spec:
+  dcterms:
+    title: "Orders history"
+---
+apiVersion: prov.chthonios.org/v1
+kind: Organization
+metadata: { namespace: revision-demo, name: orders-team }
+spec:
+  dcterms:
+    title: "Orders team"
+---
+apiVersion: prov.chthonios.org/v1
+kind: Activity
+metadata: { namespace: revision-demo, name: review-mapping }
+spec:
+  dcterms:
+    title: "Review orders mapping"
+---
+apiVersion: prov.chthonios.org/v1
+kind: Entity
+metadata: { namespace: revision-demo, name: orders-mapping }
+spec:
+  dcterms:
+    title: "Orders mapping"
+---
+apiVersion: prov.chthonios.org/v1
+kind: Entity
+metadata: { namespace: revision-demo, name: mapping-at-7 }
+spec:
+  dcterms:
+    title: "Orders mapping at revision 7"
+---
+apiVersion: prov.chthonios.org/v1
+kind: Entity
+metadata: { namespace: revision-demo, name: review-at-1 }
+spec:
+  dcterms:
+    title: "Mapping review at revision 1"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: revision-demo
+  name: source-link
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/revision-demo/Entity/orders-graph
+spec:
+  context: { apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: revision-demo, name: orders-graph }
+  subject: { apiVersion: prov.chthonios.org/v1, kind: Activity, namespace: revision-demo, name: review-mapping }
+  predicate: { apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: prov, name: used }
+  object: { apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: revision-demo, name: orders-mapping }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: revision-demo
+  name: source-link-status
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/revision-demo/Entity/orders-graph
+spec:
+  context: { apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: revision-demo, name: orders-graph }
+  subject: { apiVersion: context.chthonios.org/v1, kind: Statement, namespace: revision-demo, name: source-link }
+  predicate: { apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: status }
+  object: { apiVersion: skos.chthonios.org/v1, kind: Concept, namespace: context, name: candidate }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: revision-demo
+  name: source-pin
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/revision-demo/Entity/orders-graph
+spec:
+  context: { apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: revision-demo, name: orders-graph }
+  subject: { apiVersion: context.chthonios.org/v1, kind: Statement, namespace: revision-demo, name: source-link }
+  predicate: { apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: objectRevision }
+  object: { apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: revision-demo, name: mapping-at-7 }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: revision-demo
+  name: mapping-original
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/revision-demo/Entity/orders-graph
+spec:
+  context: { apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: revision-demo, name: orders-graph }
+  subject: { apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: revision-demo, name: mapping-at-7 }
+  predicate: { apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: revisionOf }
+  object: { apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: revision-demo, name: orders-mapping }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: revision-demo
+  name: mapping-issuer
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/revision-demo/Entity/orders-graph
+spec:
+  context: { apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: revision-demo, name: orders-graph }
+  subject: { apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: revision-demo, name: mapping-at-7 }
+  predicate: { apiVersion: owl.chthonios.org/v1, kind: DatatypeProperty, namespace: context, name: issuingContext }
+  object: { value: "urn:example:orders", datatype: xsd:string }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: revision-demo
+  name: mapping-identity
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/revision-demo/Entity/orders-graph
+spec:
+  context: { apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: revision-demo, name: orders-graph }
+  subject: { apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: revision-demo, name: mapping-at-7 }
+  predicate: { apiVersion: owl.chthonios.org/v1, kind: DatatypeProperty, namespace: context, name: resourceIdentity }
+  object: { value: "mapping-41", datatype: xsd:string }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: revision-demo
+  name: mapping-revision
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/revision-demo/Entity/orders-graph
+spec:
+  context: { apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: revision-demo, name: orders-graph }
+  subject: { apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: revision-demo, name: mapping-at-7 }
+  predicate: { apiVersion: owl.chthonios.org/v1, kind: DatatypeProperty, namespace: context, name: resourceRevision }
+  object: { value: "7", datatype: xsd:string }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: revision-demo
+  name: review-pin
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/revision-demo/Entity/orders-graph
+spec:
+  context: { apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: revision-demo, name: orders-graph }
+  subject: { apiVersion: context.chthonios.org/v1, kind: Statement, namespace: revision-demo, name: source-link }
+  predicate: { apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: subjectRevision }
+  object: { apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: revision-demo, name: review-at-1 }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: revision-demo
+  name: review-original
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/revision-demo/Entity/orders-graph
+spec:
+  context: { apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: revision-demo, name: orders-graph }
+  subject: { apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: revision-demo, name: review-at-1 }
+  predicate: { apiVersion: owl.chthonios.org/v1, kind: ObjectProperty, namespace: context, name: revisionOf }
+  object: { apiVersion: prov.chthonios.org/v1, kind: Activity, namespace: revision-demo, name: review-mapping }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: revision-demo
+  name: review-issuer
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/revision-demo/Entity/orders-graph
+spec:
+  context: { apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: revision-demo, name: orders-graph }
+  subject: { apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: revision-demo, name: review-at-1 }
+  predicate: { apiVersion: owl.chthonios.org/v1, kind: DatatypeProperty, namespace: context, name: issuingContext }
+  object: { value: "urn:example:orders", datatype: xsd:string }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: revision-demo
+  name: review-identity
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/revision-demo/Entity/orders-graph
+spec:
+  context: { apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: revision-demo, name: orders-graph }
+  subject: { apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: revision-demo, name: review-at-1 }
+  predicate: { apiVersion: owl.chthonios.org/v1, kind: DatatypeProperty, namespace: context, name: resourceIdentity }
+  object: { value: "review-12", datatype: xsd:string }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  namespace: revision-demo
+  name: review-revision
+  annotations:
+    iac.chthonios.org/parent-resource: prov.chthonios.org/v1/revision-demo/Entity/orders-graph
+spec:
+  context: { apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: revision-demo, name: orders-graph }
+  subject: { apiVersion: prov.chthonios.org/v1, kind: Entity, namespace: revision-demo, name: review-at-1 }
+  predicate: { apiVersion: owl.chthonios.org/v1, kind: DatatypeProperty, namespace: context, name: resourceRevision }
+  object: { value: "1", datatype: xsd:string }
