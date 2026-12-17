@@ -1,0 +1,30 @@
+version: "1"
+operation: disclose-guidance
+subject: {apiVersion: prov.chthonios.org/v1, kind: Entity}
+links:
+  - predicate: {apiVersion: owl.chthonios.org/v1, namespace: lesson, kind: ObjectProperty, name: inGraph}
+    graph: owning
+    minimum: 1
+    maximum: 1
+    targets: [{apiVersion: prov.chthonios.org/v1, kind: Entity}]
+  - predicate: {apiVersion: owl.chthonios.org/v1, namespace: prov, kind: ObjectProperty, name: wasAttributedTo}
+    graph: owning
+    minimum: 1
+    maximum: 1
+    targets:
+      - {apiVersion: prov.chthonios.org/v1, kind: Agent}
+      - {apiVersion: prov.chthonios.org/v1, kind: Organization}
+      - {apiVersion: prov.chthonios.org/v1, kind: Person}
+      - {apiVersion: prov.chthonios.org/v1, kind: SoftwareAgent}
+  - predicate: {apiVersion: owl.chthonios.org/v1, namespace: prov, kind: ObjectProperty, name: wasDerivedFrom}
+    graph: owning
+    minimum: 1
+    maximum: 1
+    targets: [{apiVersion: lesson.chthonios.org/v1, kind: LessonRevision}]
+    pin: both
+  - predicate: {apiVersion: owl.chthonios.org/v1, namespace: lesson, kind: ObjectProperty, name: releasedBy}
+    graph: owning
+    minimum: 1
+    maximum: 1
+    targets: [{apiVersion: commitment.chthonios.org/v1, kind: Decision}]
+    pin: both

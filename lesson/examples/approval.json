@@ -1,0 +1,1108 @@
+{
+  "cutoff": "2026-12-02T12:00:00Z",
+  "coverage": "complete",
+  "owners": [],
+  "formation": {
+    "graph": {"apiVersion": "prov.chthonios.org/v1", "kind": "Entity", "namespace": "lesson-demo", "name": "knowledge"},
+    "owner": {"apiVersion": "prov.chthonios.org/v1", "kind": "Organization", "namespace": "lesson-demo", "name": "knowledge-office"},
+    "links": [
+      {
+        "record": {
+          "endpoint": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "lesson-demo", "name": "L1-graph"},
+          "issuer": "urn:example:ledger",
+          "identity": "Statement-L1-graph",
+          "revision": "1"
+        },
+        "predicate": {"apiVersion": "owl.chthonios.org/v1", "kind": "ObjectProperty", "namespace": "lesson", "name": "inGraph"},
+        "input": {
+          "endpoint": {"apiVersion": "prov.chthonios.org/v1", "kind": "Entity", "namespace": "lesson-demo", "name": "knowledge"},
+          "issuer": "urn:example:ledger",
+          "identity": "Entity-knowledge",
+          "revision": "1"
+        }
+      },
+      {
+        "record": {
+          "endpoint": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "lesson-demo", "name": "L1-author"},
+          "issuer": "urn:example:ledger",
+          "identity": "Statement-L1-author",
+          "revision": "1"
+        },
+        "predicate": {"apiVersion": "owl.chthonios.org/v1", "kind": "ObjectProperty", "namespace": "prov", "name": "wasAttributedTo"},
+        "input": {
+          "endpoint": {"apiVersion": "prov.chthonios.org/v1", "kind": "Person", "namespace": "lesson-demo", "name": "curator"},
+          "issuer": "urn:example:ledger",
+          "identity": "Person-curator",
+          "revision": "1"
+        }
+      },
+      {
+        "record": {
+          "endpoint": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "lesson-demo", "name": "L1-activity"},
+          "issuer": "urn:example:ledger",
+          "identity": "Statement-L1-activity",
+          "revision": "1"
+        },
+        "predicate": {"apiVersion": "owl.chthonios.org/v1", "kind": "ObjectProperty", "namespace": "prov", "name": "wasGeneratedBy"},
+        "input": {
+          "endpoint": {"apiVersion": "prov.chthonios.org/v1", "kind": "Activity", "namespace": "lesson-demo", "name": "synthesis"},
+          "issuer": "urn:example:ledger",
+          "identity": "Activity-synthesis",
+          "revision": "1"
+        }
+      },
+      {
+        "record": {
+          "endpoint": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "lesson-demo", "name": "L1-lesson"},
+          "issuer": "urn:example:ledger",
+          "identity": "Statement-L1-lesson",
+          "revision": "1"
+        },
+        "predicate": {"apiVersion": "owl.chthonios.org/v1", "kind": "ObjectProperty", "namespace": "lesson", "name": "revisionOf"},
+        "input": {
+          "endpoint": {"apiVersion": "lesson.chthonios.org/v1", "kind": "Lesson", "namespace": "lesson-demo", "name": "L"},
+          "issuer": "urn:example:ledger",
+          "identity": "Lesson-L",
+          "revision": "1"
+        }
+      },
+      {
+        "record": {
+          "endpoint": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "lesson-demo", "name": "L1-technique"},
+          "issuer": "urn:example:ledger",
+          "identity": "Statement-L1-technique",
+          "revision": "1"
+        },
+        "predicate": {"apiVersion": "owl.chthonios.org/v1", "kind": "ObjectProperty", "namespace": "lesson", "name": "lessonType"},
+        "concept": {"apiVersion": "skos.chthonios.org/v1", "kind": "Concept", "namespace": "lesson", "name": "technique"}
+      },
+      {
+        "record": {
+          "endpoint": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "lesson-demo", "name": "L1-C1"},
+          "issuer": "urn:example:ledger",
+          "identity": "Statement-L1-C1",
+          "revision": "1"
+        },
+        "predicate": {"apiVersion": "owl.chthonios.org/v1", "kind": "ObjectProperty", "namespace": "lesson", "name": "synthesisedFrom"},
+        "input": {
+          "endpoint": {"apiVersion": "lesson.chthonios.org/v1", "kind": "Contribution", "namespace": "lesson-demo", "name": "C1"},
+          "issuer": "urn:example:ledger",
+          "identity": "Contribution-C1",
+          "revision": "1"
+        }
+      },
+      {
+        "record": {
+          "endpoint": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "lesson-demo", "name": "L1-C2"},
+          "issuer": "urn:example:ledger",
+          "identity": "Statement-L1-C2",
+          "revision": "1"
+        },
+        "predicate": {"apiVersion": "owl.chthonios.org/v1", "kind": "ObjectProperty", "namespace": "lesson", "name": "synthesisedFrom"},
+        "input": {
+          "endpoint": {"apiVersion": "lesson.chthonios.org/v1", "kind": "Contribution", "namespace": "lesson-demo", "name": "C2"},
+          "issuer": "urn:example:ledger",
+          "identity": "Contribution-C2",
+          "revision": "1"
+        }
+      }
+    ],
+    "completeAt": "2026-12-02T08:00:00Z",
+    "guidance": {
+      "revision": "1",
+      "guidance": "Use a matching alias as evidence of an indirect reader.",
+      "rationale": "Two separate reviews found readers by tracing aliases.",
+      "purpose": "Identify indirect readers.",
+      "applicability": "Eligible reviewed mappings.",
+      "limitations": "Assumes unique aliases."
+    }
+  },
+  "criterion": {
+    "endpoint": {"apiVersion": "commitment.chthonios.org/v1", "kind": "Requirement", "namespace": "lesson-demo", "name": "reader-review"},
+    "issuer": "urn:example:ledger",
+    "identity": "Requirement-reader-review",
+    "revision": "1"
+  },
+  "requirement": {
+    "triggerRule": "Assess each revision proposed for use.",
+    "unitRule": "One assessment per revision.",
+    "applicability": "Reviewed mappings.",
+    "performanceMode": {"apiVersion": "skos.chthonios.org/v1", "kind": "Concept", "namespace": "commitment", "name": "independent"},
+    "satisfactionRule": "Verify evidence and disclose assumptions.",
+    "consequenceRule": "Withhold unassessed guidance."
+  },
+  "target": {
+    "endpoint": {"apiVersion": "lesson.chthonios.org/v1", "kind": "LessonRevision", "namespace": "lesson-demo", "name": "L1"},
+    "issuer": "urn:example:ledger",
+    "identity": "LessonRevision-L1",
+    "revision": "1"
+  },
+  "basis": [
+    {
+      "endpoint": {"apiVersion": "lesson.chthonios.org/v1", "kind": "Contribution", "namespace": "lesson-demo", "name": "C1"},
+      "issuer": "urn:example:ledger",
+      "identity": "Contribution-C1",
+      "revision": "1"
+    },
+    {
+      "endpoint": {"apiVersion": "lesson.chthonios.org/v1", "kind": "Contribution", "namespace": "lesson-demo", "name": "C2"},
+      "issuer": "urn:example:ledger",
+      "identity": "Contribution-C2",
+      "revision": "1"
+    }
+  ],
+  "determination": {
+    "record": {
+      "endpoint": {"apiVersion": "commitment.chthonios.org/v1", "kind": "Determination", "namespace": "lesson-demo", "name": "assess-1"},
+      "issuer": "urn:example:ledger",
+      "identity": "Determination-assess-1",
+      "revision": "1"
+    },
+    "assessor": {
+      "endpoint": {"apiVersion": "prov.chthonios.org/v1", "kind": "Person", "namespace": "lesson-demo", "name": "reader-specialist"},
+      "issuer": "urn:example:ledger",
+      "identity": "Person-reader-specialist",
+      "revision": "1"
+    },
+    "at": "2026-12-02T08:00:00Z",
+    "assessedAt": "2026-12-02T08:15:00Z",
+    "until": "2027-01-01T00:00:00Z",
+    "recordedAt": "2026-12-02T08:16:00Z",
+    "question": "Do both observations support this technique under the stated limits?",
+    "reasoning": "Two different readers were located via aliases. The method assumes uniqueness."
+  },
+  "judgement": "satisfied",
+  "delegate": true,
+  "reviewer": {
+    "purpose": "check-reader-guidance",
+    "criterion": {
+      "endpoint": {"apiVersion": "commitment.chthonios.org/v1", "kind": "Requirement", "namespace": "lesson-demo", "name": "reader-review"},
+      "issuer": "urn:example:ledger",
+      "identity": "Requirement-reader-review",
+      "revision": "1"
+    },
+    "target": {
+      "endpoint": {"apiVersion": "lesson.chthonios.org/v1", "kind": "LessonRevision", "namespace": "lesson-demo", "name": "L1"},
+      "issuer": "urn:example:ledger",
+      "identity": "LessonRevision-L1",
+      "revision": "1"
+    },
+    "basis": [
+      {
+        "endpoint": {"apiVersion": "lesson.chthonios.org/v1", "kind": "Contribution", "namespace": "lesson-demo", "name": "C1"},
+        "issuer": "urn:example:ledger",
+        "identity": "Contribution-C1",
+        "revision": "1"
+      },
+      {
+        "endpoint": {"apiVersion": "lesson.chthonios.org/v1", "kind": "Contribution", "namespace": "lesson-demo", "name": "C2"},
+        "issuer": "urn:example:ledger",
+        "identity": "Contribution-C2",
+        "revision": "1"
+      }
+    ],
+    "actor": {"apiVersion": "prov.chthonios.org/v1", "kind": "Person", "namespace": "lesson-demo", "name": "reader-specialist"},
+    "active": true,
+    "from": "2026-12-02T07:00:00Z",
+    "until": "2027-01-01T00:00:00Z"
+  },
+  "endorsement": {
+    "endpoint": {"apiVersion": "commitment.chthonios.org/v1", "kind": "Decision", "namespace": "lesson-demo", "name": "endorse-1"},
+    "issuer": "urn:example:ledger",
+    "identity": "Decision-endorse-1",
+    "revision": "1"
+  },
+  "release": {
+    "record": {
+      "endpoint": {"apiVersion": "prov.chthonios.org/v1", "kind": "Entity", "namespace": "lesson-demo", "name": "brief-1"},
+      "issuer": "urn:example:ledger",
+      "identity": "Entity-brief-1",
+      "revision": "1"
+    },
+    "active": true,
+    "decision": {
+      "endpoint": {"apiVersion": "commitment.chthonios.org/v1", "kind": "Decision", "namespace": "lesson-demo", "name": "release-1"},
+      "issuer": "urn:example:ledger",
+      "identity": "Decision-release-1",
+      "revision": "1"
+    },
+    "payload": {
+      "delivery": "brief-1",
+      "audience": "Billing",
+      "use": "Identify indirect readers.",
+      "technique": "Use a matching alias as evidence of an indirect reader.",
+      "conditions": "Eligible reviewed mappings.",
+      "limitations": "Assumes unique aliases.",
+      "from": "2026-12-02T10:00:00Z",
+      "until": "2027-01-01T00:00:00Z",
+      "alternative": "Independent contract tracing."
+    },
+    "adoption": {
+      "endpoint": {"apiVersion": "lesson.chthonios.org/v1", "kind": "Adoption", "namespace": "lesson-demo", "name": "A1"},
+      "issuer": "urn:example:ledger",
+      "identity": "Adoption-A1",
+      "revision": "1"
+    }
+  },
+  "applications": [
+    {
+      "graph": {"apiVersion": "prov.chthonios.org/v1", "kind": "Entity", "namespace": "lesson-demo", "name": "class"},
+      "owner": {"apiVersion": "prov.chthonios.org/v1", "kind": "Organization", "namespace": "lesson-demo", "name": "analyst-class"},
+      "activity": {"apiVersion": "prov.chthonios.org/v1", "kind": "Activity", "namespace": "lesson-demo", "name": "A1-proposal"},
+      "record": {
+        "endpoint": {"apiVersion": "lesson.chthonios.org/v1", "kind": "Adoption", "namespace": "lesson-demo", "name": "A1"},
+        "issuer": "urn:example:ledger",
+        "identity": "Adoption-A1",
+        "revision": "1"
+      },
+      "mode": "release",
+      "audience": "Billing",
+      "terms": {
+        "purpose": "Identify indirect readers.",
+        "conditions": "Eligible reviewed mappings.",
+        "effectiveFrom": "2026-12-02T10:00:00Z",
+        "effectiveUntil": "2027-01-01T00:00:00Z",
+        "successionTerms": "Review changed skills and approve each new revision separately."
+      },
+      "level": {"apiVersion": "skos.chthonios.org/v1", "kind": "Concept", "namespace": "lesson", "name": "mandatory"},
+      "expectation": "mandatory",
+      "policy": {
+        "endpoint": {"apiVersion": "prov.chthonios.org/v1", "kind": "Plan", "namespace": "lesson-demo", "name": "A1-policy"},
+        "issuer": "urn:example:ledger",
+        "identity": "Plan-A1-policy",
+        "revision": "1"
+      },
+      "rule": "Require reader proof using the alias check or independently assessed contract tracing.",
+      "decision": {
+        "endpoint": {"apiVersion": "commitment.chthonios.org/v1", "kind": "Decision", "namespace": "lesson-demo", "name": "approve-1"},
+        "issuer": "urn:example:ledger",
+        "identity": "Decision-approve-1",
+        "revision": "1"
+      },
+      "skill": "alias-trace-1",
+      "grant": {
+        "purpose": "check-reader-guidance",
+        "criterion": {
+          "endpoint": {"apiVersion": "commitment.chthonios.org/v1", "kind": "Requirement", "namespace": "lesson-demo", "name": "reader-review"},
+          "issuer": "urn:example:ledger",
+          "identity": "Requirement-reader-review",
+          "revision": "1"
+        },
+        "target": {
+          "endpoint": {"apiVersion": "lesson.chthonios.org/v1", "kind": "LessonRevision", "namespace": "lesson-demo", "name": "L1"},
+          "issuer": "urn:example:ledger",
+          "identity": "LessonRevision-L1",
+          "revision": "1"
+        },
+        "basis": [
+          {
+            "endpoint": {"apiVersion": "lesson.chthonios.org/v1", "kind": "Contribution", "namespace": "lesson-demo", "name": "C1"},
+            "issuer": "urn:example:ledger",
+            "identity": "Contribution-C1",
+            "revision": "1"
+          },
+          {
+            "endpoint": {"apiVersion": "lesson.chthonios.org/v1", "kind": "Contribution", "namespace": "lesson-demo", "name": "C2"},
+            "issuer": "urn:example:ledger",
+            "identity": "Contribution-C2",
+            "revision": "1"
+          }
+        ],
+        "actor": {"apiVersion": "prov.chthonios.org/v1", "kind": "Organization", "namespace": "lesson-demo", "name": "billing-team"},
+        "active": true,
+        "from": "2026-12-02T10:00:00Z",
+        "until": "2027-01-01T00:00:00Z",
+        "adoption": {
+          "endpoint": {"apiVersion": "lesson.chthonios.org/v1", "kind": "Adoption", "namespace": "lesson-demo", "name": "A1"},
+          "issuer": "urn:example:ledger",
+          "identity": "Adoption-A1",
+          "revision": "1"
+        },
+        "audience": "Billing",
+        "use": "Identify indirect readers."
+      },
+      "alternative": "Independent contract tracing."
+    },
+    {
+      "graph": {"apiVersion": "prov.chthonios.org/v1", "kind": "Entity", "namespace": "lesson-demo", "name": "orders"},
+      "owner": {"apiVersion": "prov.chthonios.org/v1", "kind": "Organization", "namespace": "lesson-demo", "name": "orders-team"},
+      "activity": {"apiVersion": "prov.chthonios.org/v1", "kind": "Activity", "namespace": "lesson-demo", "name": "orders-training-proposal"},
+      "record": {
+        "endpoint": {"apiVersion": "lesson.chthonios.org/v1", "kind": "Adoption", "namespace": "lesson-demo", "name": "orders-training"},
+        "issuer": "urn:example:ledger",
+        "identity": "Adoption-orders-training",
+        "revision": "1"
+      },
+      "mode": "direct",
+      "audience": "Orders",
+      "terms": {
+        "purpose": "Train Orders reviewers.",
+        "conditions": "Eligible reviewed mappings.",
+        "effectiveFrom": "2026-12-02T10:00:00Z",
+        "effectiveUntil": "2027-01-01T00:00:00Z",
+        "successionTerms": "Review changed skills and approve each new revision separately."
+      },
+      "level": {"apiVersion": "skos.chthonios.org/v1", "kind": "Concept", "namespace": "lesson", "name": "informative"},
+      "expectation": "informative",
+      "policy": {
+        "endpoint": {"apiVersion": "prov.chthonios.org/v1", "kind": "Plan", "namespace": "lesson-demo", "name": "orders-training-policy"},
+        "issuer": "urn:example:ledger",
+        "identity": "Plan-orders-training-policy",
+        "revision": "1"
+      },
+      "rule": "Consult within Orders training.",
+      "decision": {
+        "endpoint": {"apiVersion": "commitment.chthonios.org/v1", "kind": "Decision", "namespace": "lesson-demo", "name": "approve-training"},
+        "issuer": "urn:example:ledger",
+        "identity": "Decision-approve-training",
+        "revision": "1"
+      },
+      "skill": "alias-trace-1",
+      "grant": {
+        "purpose": "check-reader-guidance",
+        "criterion": {
+          "endpoint": {"apiVersion": "commitment.chthonios.org/v1", "kind": "Requirement", "namespace": "lesson-demo", "name": "reader-review"},
+          "issuer": "urn:example:ledger",
+          "identity": "Requirement-reader-review",
+          "revision": "1"
+        },
+        "target": {
+          "endpoint": {"apiVersion": "lesson.chthonios.org/v1", "kind": "LessonRevision", "namespace": "lesson-demo", "name": "L1"},
+          "issuer": "urn:example:ledger",
+          "identity": "LessonRevision-L1",
+          "revision": "1"
+        },
+        "basis": [
+          {
+            "endpoint": {"apiVersion": "lesson.chthonios.org/v1", "kind": "Contribution", "namespace": "lesson-demo", "name": "C1"},
+            "issuer": "urn:example:ledger",
+            "identity": "Contribution-C1",
+            "revision": "1"
+          },
+          {
+            "endpoint": {"apiVersion": "lesson.chthonios.org/v1", "kind": "Contribution", "namespace": "lesson-demo", "name": "C2"},
+            "issuer": "urn:example:ledger",
+            "identity": "Contribution-C2",
+            "revision": "1"
+          }
+        ],
+        "actor": {"apiVersion": "prov.chthonios.org/v1", "kind": "Organization", "namespace": "lesson-demo", "name": "orders-team"},
+        "active": true,
+        "from": "2026-12-02T10:00:00Z",
+        "until": "2027-01-01T00:00:00Z",
+        "adoption": {
+          "endpoint": {"apiVersion": "lesson.chthonios.org/v1", "kind": "Adoption", "namespace": "lesson-demo", "name": "orders-training"},
+          "issuer": "urn:example:ledger",
+          "identity": "Adoption-orders-training",
+          "revision": "1"
+        },
+        "audience": "Orders",
+        "use": "Train Orders reviewers."
+      }
+    }
+  ],
+  "current": {
+    "skill": "alias-trace-1",
+    "budget": 100
+  },
+  "clearance": "clear",
+  "mandates": [
+    {
+      "record": {
+        "endpoint": {"apiVersion": "commitment.chthonios.org/v1", "kind": "Decision", "namespace": "lesson-demo", "name": "endorse-1"},
+        "issuer": "urn:example:ledger",
+        "identity": "Decision-endorse-1",
+        "revision": "1"
+      },
+      "actor": {
+        "endpoint": {"apiVersion": "prov.chthonios.org/v1", "kind": "Organization", "namespace": "lesson-demo", "name": "knowledge-office"},
+        "issuer": "urn:example:ledger",
+        "identity": "Organization-knowledge-office",
+        "revision": "1"
+      },
+      "authority": {
+        "endpoint": {"apiVersion": "prov.chthonios.org/v1", "kind": "Plan", "namespace": "lesson-demo", "name": "reader-mandate"},
+        "issuer": "urn:example:ledger",
+        "identity": "Plan-reader-mandate",
+        "revision": "1"
+      },
+      "graph": {"apiVersion": "prov.chthonios.org/v1", "kind": "Entity", "namespace": "lesson-demo", "name": "knowledge"},
+      "role": "endorsedBy",
+      "scope": "Endorse the reviewed technique on its recorded basis.",
+      "from": "2026-12-02T07:00:00Z",
+      "until": "2027-01-01T00:00:00Z",
+      "decidedAt": "2026-12-02T08:30:00Z",
+      "recordedAt": "2026-12-02T08:30:00Z",
+      "active": true
+    },
+    {
+      "record": {
+        "endpoint": {"apiVersion": "commitment.chthonios.org/v1", "kind": "Decision", "namespace": "lesson-demo", "name": "release-1"},
+        "issuer": "urn:example:ledger",
+        "identity": "Decision-release-1",
+        "revision": "1"
+      },
+      "actor": {
+        "endpoint": {"apiVersion": "prov.chthonios.org/v1", "kind": "Person", "namespace": "lesson-demo", "name": "disclosure-officer"},
+        "issuer": "urn:example:ledger",
+        "identity": "Person-disclosure-officer",
+        "revision": "1"
+      },
+      "authority": {
+        "endpoint": {"apiVersion": "prov.chthonios.org/v1", "kind": "Plan", "namespace": "lesson-demo", "name": "reader-mandate"},
+        "issuer": "urn:example:ledger",
+        "identity": "Plan-reader-mandate",
+        "revision": "1"
+      },
+      "graph": {"apiVersion": "prov.chthonios.org/v1", "kind": "Entity", "namespace": "lesson-demo", "name": "knowledge"},
+      "role": "releasedBy",
+      "scope": "Billing reader checks on eligible reviewed mappings only.",
+      "from": "2026-12-02T07:00:00Z",
+      "until": "2027-01-01T00:00:00Z",
+      "decidedAt": "2026-12-02T09:00:00Z",
+      "recordedAt": "2026-12-02T09:00:00Z",
+      "active": true
+    },
+    {
+      "record": {
+        "endpoint": {"apiVersion": "commitment.chthonios.org/v1", "kind": "Decision", "namespace": "lesson-demo", "name": "approve-1"},
+        "issuer": "urn:example:ledger",
+        "identity": "Decision-approve-1",
+        "revision": "1"
+      },
+      "actor": {
+        "endpoint": {"apiVersion": "prov.chthonios.org/v1", "kind": "Person", "namespace": "lesson-demo", "name": "practice-director"},
+        "issuer": "urn:example:ledger",
+        "identity": "Person-practice-director",
+        "revision": "1"
+      },
+      "authority": {
+        "endpoint": {"apiVersion": "prov.chthonios.org/v1", "kind": "Plan", "namespace": "lesson-demo", "name": "reader-mandate"},
+        "issuer": "urn:example:ledger",
+        "identity": "Plan-reader-mandate",
+        "revision": "1"
+      },
+      "graph": {"apiVersion": "prov.chthonios.org/v1", "kind": "Entity", "namespace": "lesson-demo", "name": "class"},
+      "role": "authorisedBy",
+      "scope": "Require reader proof using the alias check or independently assessed contract tracing.",
+      "from": "2026-12-02T07:00:00Z",
+      "until": "2027-01-01T00:00:00Z",
+      "decidedAt": "2026-12-02T09:30:00Z",
+      "recordedAt": "2026-12-02T09:30:00Z",
+      "active": true
+    },
+    {
+      "record": {
+        "endpoint": {"apiVersion": "commitment.chthonios.org/v1", "kind": "Decision", "namespace": "lesson-demo", "name": "approve-training"},
+        "issuer": "urn:example:ledger",
+        "identity": "Decision-approve-training",
+        "revision": "1"
+      },
+      "actor": {
+        "endpoint": {"apiVersion": "prov.chthonios.org/v1", "kind": "Organization", "namespace": "lesson-demo", "name": "orders-team"},
+        "issuer": "urn:example:ledger",
+        "identity": "Organization-orders-team",
+        "revision": "1"
+      },
+      "authority": {
+        "endpoint": {"apiVersion": "prov.chthonios.org/v1", "kind": "Plan", "namespace": "lesson-demo", "name": "reader-mandate"},
+        "issuer": "urn:example:ledger",
+        "identity": "Plan-reader-mandate",
+        "revision": "1"
+      },
+      "graph": {"apiVersion": "prov.chthonios.org/v1", "kind": "Entity", "namespace": "lesson-demo", "name": "orders"},
+      "role": "authorisedBy",
+      "scope": "Consult within Orders training.",
+      "from": "2026-12-02T07:00:00Z",
+      "until": "2027-01-01T00:00:00Z",
+      "decidedAt": "2026-12-02T09:45:00Z",
+      "recordedAt": "2026-12-02T09:45:00Z",
+      "active": true
+    }
+  ],
+  "purpose": "check-reader-guidance",
+  "policy": {
+    "endpoint": {"apiVersion": "prov.chthonios.org/v1", "kind": "Plan", "namespace": "lesson-demo", "name": "reader-mandate"},
+    "issuer": "urn:example:ledger",
+    "identity": "Plan-reader-mandate",
+    "revision": "1"
+  },
+  "bindings": [
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "lesson-demo", "name": "L1-graph"},
+      "side": "object",
+      "endpoint": {"apiVersion": "prov.chthonios.org/v1", "kind": "Entity", "namespace": "lesson-demo", "name": "knowledge"},
+      "issuer": "urn:example:ledger",
+      "identity": "Entity-knowledge",
+      "revision": "1",
+      "recordedAt": "2026-12-02T08:00:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "lesson-demo", "name": "L1-author"},
+      "side": "object",
+      "endpoint": {"apiVersion": "prov.chthonios.org/v1", "kind": "Person", "namespace": "lesson-demo", "name": "curator"},
+      "issuer": "urn:example:ledger",
+      "identity": "Person-curator",
+      "revision": "1",
+      "recordedAt": "2026-12-02T08:00:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "lesson-demo", "name": "L1-activity"},
+      "side": "object",
+      "endpoint": {"apiVersion": "prov.chthonios.org/v1", "kind": "Activity", "namespace": "lesson-demo", "name": "synthesis"},
+      "issuer": "urn:example:ledger",
+      "identity": "Activity-synthesis",
+      "revision": "1",
+      "recordedAt": "2026-12-02T08:00:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "lesson-demo", "name": "reader-policy"},
+      "side": "object",
+      "endpoint": {"apiVersion": "prov.chthonios.org/v1", "kind": "Plan", "namespace": "lesson-demo", "name": "reader-mandate"},
+      "issuer": "urn:example:ledger",
+      "identity": "Plan-reader-mandate",
+      "revision": "1",
+      "recordedAt": "2026-12-02T07:00:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "lesson-demo", "name": "assess-1-assessor-reader-specialist"},
+      "side": "object",
+      "endpoint": {"apiVersion": "prov.chthonios.org/v1", "kind": "Person", "namespace": "lesson-demo", "name": "reader-specialist"},
+      "issuer": "urn:example:ledger",
+      "identity": "Person-reader-specialist",
+      "revision": "1",
+      "recordedAt": "2026-12-02T08:15:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "lesson-demo", "name": "assess-1-assesses-L1"},
+      "side": "object",
+      "endpoint": {"apiVersion": "lesson.chthonios.org/v1", "kind": "LessonRevision", "namespace": "lesson-demo", "name": "L1"},
+      "issuer": "urn:example:ledger",
+      "identity": "LessonRevision-L1",
+      "revision": "1",
+      "recordedAt": "2026-12-02T08:15:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "lesson-demo", "name": "assess-1-criterion-reader-review"},
+      "side": "object",
+      "endpoint": {"apiVersion": "commitment.chthonios.org/v1", "kind": "Requirement", "namespace": "lesson-demo", "name": "reader-review"},
+      "issuer": "urn:example:ledger",
+      "identity": "Requirement-reader-review",
+      "revision": "1",
+      "recordedAt": "2026-12-02T08:15:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "lesson-demo", "name": "assess-1-examined-C1"},
+      "side": "object",
+      "endpoint": {"apiVersion": "lesson.chthonios.org/v1", "kind": "Contribution", "namespace": "lesson-demo", "name": "C1"},
+      "issuer": "urn:example:ledger",
+      "identity": "Contribution-C1",
+      "revision": "1",
+      "recordedAt": "2026-12-02T08:15:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "lesson-demo", "name": "assess-1-examined-C2"},
+      "side": "object",
+      "endpoint": {"apiVersion": "lesson.chthonios.org/v1", "kind": "Contribution", "namespace": "lesson-demo", "name": "C2"},
+      "issuer": "urn:example:ledger",
+      "identity": "Contribution-C2",
+      "revision": "1",
+      "recordedAt": "2026-12-02T08:15:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "lesson-demo", "name": "endorse-1-actor"},
+      "side": "object",
+      "endpoint": {"apiVersion": "prov.chthonios.org/v1", "kind": "Organization", "namespace": "lesson-demo", "name": "knowledge-office"},
+      "issuer": "urn:example:ledger",
+      "identity": "Organization-knowledge-office",
+      "revision": "1",
+      "recordedAt": "2026-12-02T08:30:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "lesson-demo", "name": "endorse-1-basis"},
+      "side": "object",
+      "endpoint": {"apiVersion": "prov.chthonios.org/v1", "kind": "Plan", "namespace": "lesson-demo", "name": "reader-mandate"},
+      "issuer": "urn:example:ledger",
+      "identity": "Plan-reader-mandate",
+      "revision": "1",
+      "recordedAt": "2026-12-02T08:30:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "lesson-demo", "name": "endorse-1-relies"},
+      "side": "object",
+      "endpoint": {"apiVersion": "commitment.chthonios.org/v1", "kind": "Determination", "namespace": "lesson-demo", "name": "assess-1"},
+      "issuer": "urn:example:ledger",
+      "identity": "Determination-assess-1",
+      "revision": "1",
+      "recordedAt": "2026-12-02T08:30:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "lesson-demo", "name": "endorse-1-address-0"},
+      "side": "object",
+      "endpoint": {"apiVersion": "lesson.chthonios.org/v1", "kind": "LessonRevision", "namespace": "lesson-demo", "name": "L1"},
+      "issuer": "urn:example:ledger",
+      "identity": "LessonRevision-L1",
+      "revision": "1",
+      "recordedAt": "2026-12-02T08:30:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "lesson-demo", "name": "endorse-1-address-1"},
+      "side": "object",
+      "endpoint": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "lesson-demo", "name": "L1-graph"},
+      "issuer": "urn:example:ledger",
+      "identity": "Statement-L1-graph",
+      "revision": "1",
+      "recordedAt": "2026-12-02T08:30:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "lesson-demo", "name": "endorse-1-address-2"},
+      "side": "object",
+      "endpoint": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "lesson-demo", "name": "L1-author"},
+      "issuer": "urn:example:ledger",
+      "identity": "Statement-L1-author",
+      "revision": "1",
+      "recordedAt": "2026-12-02T08:30:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "lesson-demo", "name": "endorse-1-address-3"},
+      "side": "object",
+      "endpoint": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "lesson-demo", "name": "L1-activity"},
+      "issuer": "urn:example:ledger",
+      "identity": "Statement-L1-activity",
+      "revision": "1",
+      "recordedAt": "2026-12-02T08:30:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "lesson-demo", "name": "endorse-1-address-4"},
+      "side": "object",
+      "endpoint": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "lesson-demo", "name": "L1-lesson"},
+      "issuer": "urn:example:ledger",
+      "identity": "Statement-L1-lesson",
+      "revision": "1",
+      "recordedAt": "2026-12-02T08:30:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "lesson-demo", "name": "endorse-1-address-5"},
+      "side": "object",
+      "endpoint": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "lesson-demo", "name": "L1-technique"},
+      "issuer": "urn:example:ledger",
+      "identity": "Statement-L1-technique",
+      "revision": "1",
+      "recordedAt": "2026-12-02T08:30:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "lesson-demo", "name": "endorse-1-address-6"},
+      "side": "object",
+      "endpoint": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "lesson-demo", "name": "L1-C1"},
+      "issuer": "urn:example:ledger",
+      "identity": "Statement-L1-C1",
+      "revision": "1",
+      "recordedAt": "2026-12-02T08:30:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "lesson-demo", "name": "endorse-1-address-7"},
+      "side": "object",
+      "endpoint": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "lesson-demo", "name": "L1-C2"},
+      "issuer": "urn:example:ledger",
+      "identity": "Statement-L1-C2",
+      "revision": "1",
+      "recordedAt": "2026-12-02T08:30:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "lesson-demo", "name": "endorse-1-role"},
+      "side": "subject",
+      "endpoint": {"apiVersion": "lesson.chthonios.org/v1", "kind": "LessonRevision", "namespace": "lesson-demo", "name": "L1"},
+      "issuer": "urn:example:ledger",
+      "identity": "LessonRevision-L1",
+      "revision": "1",
+      "recordedAt": "2026-12-02T08:30:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "lesson-demo", "name": "endorse-1-role"},
+      "side": "object",
+      "endpoint": {"apiVersion": "commitment.chthonios.org/v1", "kind": "Decision", "namespace": "lesson-demo", "name": "endorse-1"},
+      "issuer": "urn:example:ledger",
+      "identity": "Decision-endorse-1",
+      "revision": "1",
+      "recordedAt": "2026-12-02T08:30:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "lesson-demo", "name": "brief-source"},
+      "side": "subject",
+      "endpoint": {"apiVersion": "prov.chthonios.org/v1", "kind": "Entity", "namespace": "lesson-demo", "name": "brief-1"},
+      "issuer": "urn:example:ledger",
+      "identity": "Entity-brief-1",
+      "revision": "1",
+      "recordedAt": "2026-12-02T08:45:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "lesson-demo", "name": "brief-source"},
+      "side": "object",
+      "endpoint": {"apiVersion": "lesson.chthonios.org/v1", "kind": "LessonRevision", "namespace": "lesson-demo", "name": "L1"},
+      "issuer": "urn:example:ledger",
+      "identity": "LessonRevision-L1",
+      "revision": "1",
+      "recordedAt": "2026-12-02T08:45:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "lesson-demo", "name": "release-1-actor"},
+      "side": "object",
+      "endpoint": {"apiVersion": "prov.chthonios.org/v1", "kind": "Person", "namespace": "lesson-demo", "name": "disclosure-officer"},
+      "issuer": "urn:example:ledger",
+      "identity": "Person-disclosure-officer",
+      "revision": "1",
+      "recordedAt": "2026-12-02T09:00:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "lesson-demo", "name": "release-1-basis"},
+      "side": "object",
+      "endpoint": {"apiVersion": "prov.chthonios.org/v1", "kind": "Plan", "namespace": "lesson-demo", "name": "reader-mandate"},
+      "issuer": "urn:example:ledger",
+      "identity": "Plan-reader-mandate",
+      "revision": "1",
+      "recordedAt": "2026-12-02T09:00:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "lesson-demo", "name": "release-1-relies"},
+      "side": "object",
+      "endpoint": {"apiVersion": "commitment.chthonios.org/v1", "kind": "Determination", "namespace": "lesson-demo", "name": "assess-1"},
+      "issuer": "urn:example:ledger",
+      "identity": "Determination-assess-1",
+      "revision": "1",
+      "recordedAt": "2026-12-02T09:00:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "lesson-demo", "name": "release-1-address-0"},
+      "side": "object",
+      "endpoint": {"apiVersion": "prov.chthonios.org/v1", "kind": "Entity", "namespace": "lesson-demo", "name": "brief-1"},
+      "issuer": "urn:example:ledger",
+      "identity": "Entity-brief-1",
+      "revision": "1",
+      "recordedAt": "2026-12-02T09:00:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "lesson-demo", "name": "release-1-address-1"},
+      "side": "object",
+      "endpoint": {"apiVersion": "lesson.chthonios.org/v1", "kind": "LessonRevision", "namespace": "lesson-demo", "name": "L1"},
+      "issuer": "urn:example:ledger",
+      "identity": "LessonRevision-L1",
+      "revision": "1",
+      "recordedAt": "2026-12-02T09:00:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "lesson-demo", "name": "release-1-address-2"},
+      "side": "object",
+      "endpoint": {"apiVersion": "commitment.chthonios.org/v1", "kind": "Decision", "namespace": "lesson-demo", "name": "endorse-1"},
+      "issuer": "urn:example:ledger",
+      "identity": "Decision-endorse-1",
+      "revision": "1",
+      "recordedAt": "2026-12-02T09:00:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "lesson-demo", "name": "release-1-role"},
+      "side": "subject",
+      "endpoint": {"apiVersion": "prov.chthonios.org/v1", "kind": "Entity", "namespace": "lesson-demo", "name": "brief-1"},
+      "issuer": "urn:example:ledger",
+      "identity": "Entity-brief-1",
+      "revision": "1",
+      "recordedAt": "2026-12-02T09:00:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "lesson-demo", "name": "release-1-role"},
+      "side": "object",
+      "endpoint": {"apiVersion": "commitment.chthonios.org/v1", "kind": "Decision", "namespace": "lesson-demo", "name": "release-1"},
+      "issuer": "urn:example:ledger",
+      "identity": "Decision-release-1",
+      "revision": "1",
+      "recordedAt": "2026-12-02T09:00:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "lesson-demo", "name": "A1-revision"},
+      "side": "subject",
+      "endpoint": {"apiVersion": "lesson.chthonios.org/v1", "kind": "Adoption", "namespace": "lesson-demo", "name": "A1"},
+      "issuer": "urn:example:ledger",
+      "identity": "Adoption-A1",
+      "revision": "1",
+      "recordedAt": "2026-12-02T09:05:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "lesson-demo", "name": "A1-revision"},
+      "side": "object",
+      "endpoint": {"apiVersion": "lesson.chthonios.org/v1", "kind": "LessonRevision", "namespace": "lesson-demo", "name": "L1"},
+      "issuer": "urn:example:ledger",
+      "identity": "LessonRevision-L1",
+      "revision": "1",
+      "recordedAt": "2026-12-02T09:05:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "lesson-demo", "name": "A1-policy"},
+      "side": "object",
+      "endpoint": {"apiVersion": "prov.chthonios.org/v1", "kind": "Plan", "namespace": "lesson-demo", "name": "A1-policy"},
+      "issuer": "urn:example:ledger",
+      "identity": "Plan-A1-policy",
+      "revision": "1",
+      "recordedAt": "2026-12-02T09:05:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "lesson-demo", "name": "approve-1-actor"},
+      "side": "object",
+      "endpoint": {"apiVersion": "prov.chthonios.org/v1", "kind": "Person", "namespace": "lesson-demo", "name": "practice-director"},
+      "issuer": "urn:example:ledger",
+      "identity": "Person-practice-director",
+      "revision": "1",
+      "recordedAt": "2026-12-02T09:30:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "lesson-demo", "name": "approve-1-basis"},
+      "side": "object",
+      "endpoint": {"apiVersion": "prov.chthonios.org/v1", "kind": "Plan", "namespace": "lesson-demo", "name": "reader-mandate"},
+      "issuer": "urn:example:ledger",
+      "identity": "Plan-reader-mandate",
+      "revision": "1",
+      "recordedAt": "2026-12-02T09:30:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "lesson-demo", "name": "approve-1-relies"},
+      "side": "object",
+      "endpoint": {"apiVersion": "commitment.chthonios.org/v1", "kind": "Determination", "namespace": "lesson-demo", "name": "assess-1"},
+      "issuer": "urn:example:ledger",
+      "identity": "Determination-assess-1",
+      "revision": "1",
+      "recordedAt": "2026-12-02T09:30:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "lesson-demo", "name": "approve-1-address-0"},
+      "side": "object",
+      "endpoint": {"apiVersion": "lesson.chthonios.org/v1", "kind": "Adoption", "namespace": "lesson-demo", "name": "A1"},
+      "issuer": "urn:example:ledger",
+      "identity": "Adoption-A1",
+      "revision": "1",
+      "recordedAt": "2026-12-02T09:30:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "lesson-demo", "name": "approve-1-address-1"},
+      "side": "object",
+      "endpoint": {"apiVersion": "lesson.chthonios.org/v1", "kind": "LessonRevision", "namespace": "lesson-demo", "name": "L1"},
+      "issuer": "urn:example:ledger",
+      "identity": "LessonRevision-L1",
+      "revision": "1",
+      "recordedAt": "2026-12-02T09:30:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "lesson-demo", "name": "approve-1-address-2"},
+      "side": "object",
+      "endpoint": {"apiVersion": "prov.chthonios.org/v1", "kind": "Plan", "namespace": "lesson-demo", "name": "A1-policy"},
+      "issuer": "urn:example:ledger",
+      "identity": "Plan-A1-policy",
+      "revision": "1",
+      "recordedAt": "2026-12-02T09:30:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "lesson-demo", "name": "approve-1-address-3"},
+      "side": "object",
+      "endpoint": {"apiVersion": "commitment.chthonios.org/v1", "kind": "Decision", "namespace": "lesson-demo", "name": "endorse-1"},
+      "issuer": "urn:example:ledger",
+      "identity": "Decision-endorse-1",
+      "revision": "1",
+      "recordedAt": "2026-12-02T09:30:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "lesson-demo", "name": "approve-1-address-4"},
+      "side": "object",
+      "endpoint": {"apiVersion": "commitment.chthonios.org/v1", "kind": "Decision", "namespace": "lesson-demo", "name": "release-1"},
+      "issuer": "urn:example:ledger",
+      "identity": "Decision-release-1",
+      "revision": "1",
+      "recordedAt": "2026-12-02T09:30:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "lesson-demo", "name": "approve-1-role"},
+      "side": "subject",
+      "endpoint": {"apiVersion": "lesson.chthonios.org/v1", "kind": "Adoption", "namespace": "lesson-demo", "name": "A1"},
+      "issuer": "urn:example:ledger",
+      "identity": "Adoption-A1",
+      "revision": "1",
+      "recordedAt": "2026-12-02T09:30:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "lesson-demo", "name": "approve-1-role"},
+      "side": "object",
+      "endpoint": {"apiVersion": "commitment.chthonios.org/v1", "kind": "Decision", "namespace": "lesson-demo", "name": "approve-1"},
+      "issuer": "urn:example:ledger",
+      "identity": "Decision-approve-1",
+      "revision": "1",
+      "recordedAt": "2026-12-02T09:30:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "lesson-demo", "name": "orders-training-revision"},
+      "side": "subject",
+      "endpoint": {"apiVersion": "lesson.chthonios.org/v1", "kind": "Adoption", "namespace": "lesson-demo", "name": "orders-training"},
+      "issuer": "urn:example:ledger",
+      "identity": "Adoption-orders-training",
+      "revision": "1",
+      "recordedAt": "2026-12-02T09:05:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "lesson-demo", "name": "orders-training-revision"},
+      "side": "object",
+      "endpoint": {"apiVersion": "lesson.chthonios.org/v1", "kind": "LessonRevision", "namespace": "lesson-demo", "name": "L1"},
+      "issuer": "urn:example:ledger",
+      "identity": "LessonRevision-L1",
+      "revision": "1",
+      "recordedAt": "2026-12-02T09:05:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "lesson-demo", "name": "orders-training-policy"},
+      "side": "object",
+      "endpoint": {"apiVersion": "prov.chthonios.org/v1", "kind": "Plan", "namespace": "lesson-demo", "name": "orders-training-policy"},
+      "issuer": "urn:example:ledger",
+      "identity": "Plan-orders-training-policy",
+      "revision": "1",
+      "recordedAt": "2026-12-02T09:05:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "lesson-demo", "name": "approve-training-actor"},
+      "side": "object",
+      "endpoint": {"apiVersion": "prov.chthonios.org/v1", "kind": "Organization", "namespace": "lesson-demo", "name": "orders-team"},
+      "issuer": "urn:example:ledger",
+      "identity": "Organization-orders-team",
+      "revision": "1",
+      "recordedAt": "2026-12-02T09:45:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "lesson-demo", "name": "approve-training-basis"},
+      "side": "object",
+      "endpoint": {"apiVersion": "prov.chthonios.org/v1", "kind": "Plan", "namespace": "lesson-demo", "name": "reader-mandate"},
+      "issuer": "urn:example:ledger",
+      "identity": "Plan-reader-mandate",
+      "revision": "1",
+      "recordedAt": "2026-12-02T09:45:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "lesson-demo", "name": "approve-training-relies"},
+      "side": "object",
+      "endpoint": {"apiVersion": "commitment.chthonios.org/v1", "kind": "Determination", "namespace": "lesson-demo", "name": "assess-1"},
+      "issuer": "urn:example:ledger",
+      "identity": "Determination-assess-1",
+      "revision": "1",
+      "recordedAt": "2026-12-02T09:45:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "lesson-demo", "name": "approve-training-address-0"},
+      "side": "object",
+      "endpoint": {"apiVersion": "lesson.chthonios.org/v1", "kind": "Adoption", "namespace": "lesson-demo", "name": "orders-training"},
+      "issuer": "urn:example:ledger",
+      "identity": "Adoption-orders-training",
+      "revision": "1",
+      "recordedAt": "2026-12-02T09:45:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "lesson-demo", "name": "approve-training-address-1"},
+      "side": "object",
+      "endpoint": {"apiVersion": "lesson.chthonios.org/v1", "kind": "LessonRevision", "namespace": "lesson-demo", "name": "L1"},
+      "issuer": "urn:example:ledger",
+      "identity": "LessonRevision-L1",
+      "revision": "1",
+      "recordedAt": "2026-12-02T09:45:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "lesson-demo", "name": "approve-training-address-2"},
+      "side": "object",
+      "endpoint": {"apiVersion": "prov.chthonios.org/v1", "kind": "Plan", "namespace": "lesson-demo", "name": "orders-training-policy"},
+      "issuer": "urn:example:ledger",
+      "identity": "Plan-orders-training-policy",
+      "revision": "1",
+      "recordedAt": "2026-12-02T09:45:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "lesson-demo", "name": "approve-training-address-3"},
+      "side": "object",
+      "endpoint": {"apiVersion": "commitment.chthonios.org/v1", "kind": "Decision", "namespace": "lesson-demo", "name": "endorse-1"},
+      "issuer": "urn:example:ledger",
+      "identity": "Decision-endorse-1",
+      "revision": "1",
+      "recordedAt": "2026-12-02T09:45:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "lesson-demo", "name": "approve-training-role"},
+      "side": "subject",
+      "endpoint": {"apiVersion": "lesson.chthonios.org/v1", "kind": "Adoption", "namespace": "lesson-demo", "name": "orders-training"},
+      "issuer": "urn:example:ledger",
+      "identity": "Adoption-orders-training",
+      "revision": "1",
+      "recordedAt": "2026-12-02T09:45:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "lesson-demo", "name": "approve-training-role"},
+      "side": "object",
+      "endpoint": {"apiVersion": "commitment.chthonios.org/v1", "kind": "Decision", "namespace": "lesson-demo", "name": "approve-training"},
+      "issuer": "urn:example:ledger",
+      "identity": "Decision-approve-training",
+      "revision": "1",
+      "recordedAt": "2026-12-02T09:45:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "lesson-demo", "name": "C4-sourceOccurrence"},
+      "side": "object",
+      "endpoint": {"apiVersion": "prov.chthonios.org/v1", "kind": "Activity", "namespace": "lesson-demo", "name": "trace-dispatch"},
+      "issuer": "urn:example:ledger",
+      "identity": "Activity-trace-dispatch",
+      "revision": "1",
+      "recordedAt": "2026-12-02T11:00:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "lesson-demo", "name": "C4-source"},
+      "side": "object",
+      "endpoint": {"apiVersion": "prov.chthonios.org/v1", "kind": "Entity", "namespace": "lesson-demo", "name": "dispatch-mapping"},
+      "issuer": "urn:example:ledger",
+      "identity": "Entity-dispatch-mapping",
+      "revision": "1",
+      "recordedAt": "2026-12-02T11:00:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "lesson-demo", "name": "C4-evidence"},
+      "side": "object",
+      "endpoint": {"apiVersion": "prov.chthonios.org/v1", "kind": "Entity", "namespace": "lesson-demo", "name": "dispatch-mapping"},
+      "issuer": "urn:example:ledger",
+      "identity": "Entity-dispatch-mapping",
+      "revision": "1",
+      "recordedAt": "2026-12-02T11:00:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "lesson-demo", "name": "C4-authorityBasis"},
+      "side": "object",
+      "endpoint": {"apiVersion": "prov.chthonios.org/v1", "kind": "Entity", "namespace": "lesson-demo", "name": "submission-mandate"},
+      "issuer": "urn:example:ledger",
+      "identity": "Entity-submission-mandate",
+      "revision": "1",
+      "recordedAt": "2026-12-02T11:00:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "lesson-demo", "name": "C4-support"},
+      "side": "object",
+      "endpoint": {"apiVersion": "lesson.chthonios.org/v1", "kind": "LessonRevision", "namespace": "lesson-demo", "name": "L1"},
+      "issuer": "urn:example:ledger",
+      "identity": "LessonRevision-L1",
+      "revision": "1",
+      "recordedAt": "2026-12-02T11:00:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "lesson-demo", "name": "late-procedure-link"},
+      "side": "subject",
+      "endpoint": {"apiVersion": "lesson.chthonios.org/v1", "kind": "LessonRevision", "namespace": "lesson-demo", "name": "L1"},
+      "issuer": "urn:example:ledger",
+      "identity": "LessonRevision-L1",
+      "revision": "1",
+      "recordedAt": "2026-12-02T12:00:00Z"
+    },
+    {
+      "link": {"apiVersion": "context.chthonios.org/v1", "kind": "Statement", "namespace": "lesson-demo", "name": "late-procedure-link"},
+      "side": "object",
+      "endpoint": {"apiVersion": "prov.chthonios.org/v1", "kind": "Plan", "namespace": "lesson-demo", "name": "late-procedure"},
+      "issuer": "urn:example:ledger",
+      "identity": "Plan-late-procedure",
+      "revision": "1",
+      "recordedAt": "2026-12-02T12:00:00Z"
+    }
+  ]
+}

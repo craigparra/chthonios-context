@@ -61,7 +61,7 @@ for p in ["context/revisions.yaml", "context/examples/revision.yaml",
           "commitment/examples/challenge.yaml",
           "claim/examples/sources.yaml", "claim/examples/membership.yaml",
           "claim/examples/promotions.yaml", "claim/examples/review.yaml",
-          "lesson/examples/formation.yaml"]:
+          "lesson/examples/formation.yaml", "lesson/examples/approval.yaml"]:
     check_file(p, strict=True)
 
 ex = docs("rdfs/examples.yaml")
