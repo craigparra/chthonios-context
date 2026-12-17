@@ -174,20 +174,38 @@ export function usesOf(input, revision) {
     same(d.spec.predicate, predicate) && same(d.spec.object, target));
   const reliance = incoming(role('reliedUpon'), revision);
   const dependent = [], independent = [], unresolved = new Set();
-  // Inventory the reported findings from the graph before consulting the
-  // protected records. Even a report with no matching account must survive.
-  const visible = reliance.map(link => link.spec.subject);
-  for (const account of incoming(role('concernsRevision'), revision)) {
-    for (const link of billing) {
-      if (same(link.spec.subject, account.spec.subject) && same(link.spec.predicate, role('informed')) &&
-        statement(link.spec.object)) visible.push(link.spec.object);
+  // A declaration cannot stand in for a delivery or a contrary report.
+  // Recover accounts from both the revision and the acts they describe.
+  const accounts = new Set(incoming(role('concernsRevision'), revision).map(l => key(l.spec.subject)));
+  for (const act of billing) {
+    if (!same(act.spec.object, revision) || !conduct.some(p => same(p, act.spec.predicate))) continue;
+    for (const link of incoming(role('accountsFor'), reference(act))) accounts.add(key(link.spec.subject));
+  }
+  const unresolvedReport = target => {
+    a.include(use.coverage === 'complete' ? 'violated' : 'indeterminate');
+    unresolved.add(id(target));
+  };
+  for (const account of accounts) {
+    const records = use.findings.flatMap(f => f.accounts
+      .filter(r => key(r.record.endpoint) === account).map(() => f.record.endpoint));
+    const targets = predicate => billing.filter(l => same(l.spec.predicate, role(predicate)) &&
+      key(l.spec.subject) === account).map(l => l.spec.object);
+    const findings = targets('informed').filter(statement);
+    if (records.length !== 1) {
+      a.include(use.coverage === 'complete' ? 'violated' : 'indeterminate');
+      // Keep a report traceable via its activity even if the finding edge
+      // and its protected entry are both missing.
+      const activities = targets('concernsActivity');
+      for (const f of use.findings) {
+        if (activities.some(activity => same(activity, f.activity.endpoint))) unresolved.add(id(f.record.endpoint));
+      }
+    }
+    for (const finding of findings) {
+      if (records.length !== 1 || !same(records[0], finding)) unresolvedReport(finding);
     }
   }
-  for (const finding of visible) {
-    if (!statement(finding) || !use.findings.some(f => same(f.record.endpoint, finding))) {
-      a.include(use.coverage === 'complete' ? 'violated' : 'indeterminate');
-      unresolved.add(id(finding));
-    }
+  for (const { spec: { subject } } of reliance) {
+    if (!statement(subject) || !use.findings.some(f => same(f.record.endpoint, subject))) unresolvedReport(subject);
   }
   for (const finding of use.findings) {
     const target = finding.record.endpoint;
@@ -199,6 +217,7 @@ export function usesOf(input, revision) {
     const reports = reliance.filter(link => same(link.spec.subject, target));
     const checked = examine(view, finding, reports, incoming);
     a.include(checked);
+    if (unresolved.has(id(target))) continue;
     if (checked !== 'satisfied' || scopeResult !== 'satisfied') unresolved.add(id(target));
     else (reports.length ? dependent : independent).push(id(target));
   }

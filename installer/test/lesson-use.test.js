@@ -164,3 +164,40 @@ test('a duplicate protected finding does not count twice or select evidence by i
   assert.deepEqual(answer.independent, []);
   assert.deepEqual(answer.unresolved, ['finding-83']);
 });
+
+for (const name of ['review-account', 'delivery-account']) {
+  test('a visible ' + name + ' needs its own protected record for finding 82', () => {
+    const answer = uses(v => {
+      const finding = v.use.findings[0];
+      finding.accounts = finding.accounts.filter(a => !same(a.record.endpoint, ref('AccountOfUse', name)));
+    });
+    assert.deepEqual(answer, { result: 'violated', dependent: ['provisional'],
+      independent: ['finding-83'], unresolved: ['finding-82'] });
+  });
+}
+
+test('reverse accountsFor still finds an unrecorded reviewer without its revision edge', () => {
+  const answer = uses(v => {
+    remove(v, stmt('review-account-revision'));
+    const finding = v.use.findings[0];
+    finding.accounts = finding.accounts.filter(a => a.fields.perspective !== 'review');
+  });
+  assert.deepEqual(answer.unresolved, ['finding-82']);
+});
+
+test('a visible account cannot select among duplicate protected records', () => {
+  const answer = uses(v => {
+    const accounts = v.use.findings[0].accounts;
+    accounts.push(structuredClone(accounts.find(a => a.fields.perspective === 'delivery')));
+  });
+  assert.deepEqual(answer.unresolved, ['finding-82']);
+});
+
+test('a visible reviewer can still be traced by activity if its finding link is missing', () => {
+  const answer = uses(v => {
+    remove(v, stmt('review-account-finding'));
+    const finding = v.use.findings[0];
+    finding.accounts = finding.accounts.filter(a => a.fields.perspective !== 'review');
+  });
+  assert.deepEqual(answer.unresolved, ['finding-82']);
+});
