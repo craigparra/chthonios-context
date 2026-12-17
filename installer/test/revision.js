@@ -45,7 +45,8 @@ export function checkPin(view, link, side) {
   function resolve(docs, lookup) {
     const count = docs.filter((doc) => resourceKey(doc) === lookup).length;
     if (count > 1) results.add('violated');
-    if (count === 0) missing(lookup);
+    else if (count === 0) missing(lookup);
+    else if (!complete(lookup)) results.add('indeterminate');
   }
   function one(subject, predicate) {
     resolve(view.terms, predicate);

@@ -88,3 +88,18 @@ test('mapping at 7', () => {
   assert.equal(pin('partial-pin'), 'indeterminate');
   assert.equal(pin('original', 'subject'), 'satisfied');
 });
+
+test('a visible revision Entity requires complete resolution coverage', () => {
+  const view = example();
+  const link = find(view.docs, 'source-link');
+  const revision = find(view.docs, 'mapping-at-7');
+  const lookup = key(ref(revision));
+
+  view.coverage.set(lookup, 'partial');
+  assert.equal(checkPin(view, link, 'object'), 'indeterminate');
+  view.coverage.delete(lookup);
+  assert.equal(checkPin(view, link, 'object'), 'indeterminate');
+
+  view.docs.push(structuredClone(revision));
+  assert.equal(checkPin(view, link, 'object'), 'violated');
+});
