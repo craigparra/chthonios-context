@@ -75,9 +75,12 @@ export function evaluate(profile, subjectRef, view) {
       resolve(terms, scheme, 'scheme');
       return;
     }
-    const local = extensions.find(candidate => memberships.has(key(candidate)));
-    if (!local) return issue('scheme', id(value));
-    resolve(terms, local, 'scheme');
+    const allowed = extensions.map(key).filter(candidate => memberships.has(candidate));
+    if (!allowed.length) return issue('scheme', id(value));
+    if (!allowed.some(candidate => complete(candidate) && terms.has(candidate))) {
+      const partial = allowed.some(candidate => !complete(candidate));
+      issue('scheme', id(value), partial ? 'indeterminate' : 'violated');
+    }
     const broader = [fields.broader].flat();
     if (broader.length !== 1 || !broader[0]) return issue('broader', id(value));
     concept(broader[0], scheme);

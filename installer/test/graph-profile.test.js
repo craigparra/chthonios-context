@@ -153,6 +153,16 @@ test('an allowed local concept must map directly and uniquely to the core scheme
   check(f, 'satisfied');
   concept.spec.skos.inScheme = [{ ...local, namespace: 'unrelated' }, local];
   check(f, 'satisfied');
+  const alternate = { ...local, namespace: 'alternate' };
+  f.view.terms.push({ ...type(alternate), metadata: alternate });
+  concept.spec.skos.inScheme = [alternate, local];
+  rule.allowedExtensionSchemes = [alternate, local];
+  check(f, 'satisfied');
+  rule.allowedExtensionSchemes.reverse();
+  check(f, 'satisfied');
+  f.view.coverage.delete(key(local));
+  check(f, 'indeterminate');
+  f.view.coverage.set(key(local), 'complete');
   concept.spec.skos.broader.push(ref(find(f.view.terms, 'draft')));
   check(f, 'violated');
   concept.spec.skos.broader = [ref(concept)];
