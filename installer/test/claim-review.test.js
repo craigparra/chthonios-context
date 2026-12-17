@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { ref, resource, term } from './claim-membership.js';
+import { checkPin } from './revision.js';
+import { extendView, ref, resource, term } from './claim-membership.js';
 import { reviewView, impact, active, reverse } from './claim-review.js';
 
 const statement = name => ref('Statement', name);
@@ -86,4 +87,23 @@ test('only the authorised local Effect can establish suspension', () => {
     assert.deepEqual(active(v, '2026-12-17T03:41:00Z'), []);
     assert.deepEqual(impact(v, orders).promotions, ['P1']);
   }
+});
+
+test('a separately pinned finding must use the exact revision approved by its Decision', () => {
+  const v = reviewView();
+  const original = spec(v, 'use-1-object').object.name;
+  const revised = original + '-second';
+  const copies = structuredClone(v.docs.filter(d => d.metadata.name.startsWith(original)));
+  for (const d of copies) {
+    d.metadata.name = d.metadata.name.replace(original, revised);
+    if (d.kind !== 'Statement') continue;
+    d.spec.subject.name = revised;
+    if (d.spec.predicate.name === 'resourceRevision') d.spec.object = '2';
+  }
+  extendView(v, copies, { bindings: [], owners: [], coverage: 'complete' });
+  spec(v, 'use-1-object').object.name = revised;
+  v.bindings.find(b => b.link.name === 'use-1').revision = '2';
+  for (const id of ['use-1', 'decision-1-P1'])
+    assert.equal(checkPin(v, resource(v, statement(id)), 'object'), 'satisfied');
+  assert.deepEqual(impact(v, orders), { result: 'violated', promotions: [], findings: [] });
 });

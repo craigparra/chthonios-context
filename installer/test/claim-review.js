@@ -80,6 +80,14 @@ function dependencies(view, audit, effects) {
   for (const link of view.docs) {
     if (link.kind !== 'Statement' || link.apiVersion !== 'context.chthonios.org/v1') continue;
     const { subject, predicate, object, context } = link.spec;
+    // authorisedBy pins the Decision. Its addresses link pins the
+    // Promotion and must agree with every finding's reliedOnPromotion.
+    if (same(predicate, term('commitment', 'addresses'))) {
+      const action = view.actions.find(a => same(a.graph, context) &&
+        same(a.decision, subject) && same(a.promotion, object));
+      if (action) pin(link, action.decidedAt);
+      continue;
+    }
     const p = predicates.find(r => same(r, predicate));
     if (!p || (!effects && p.name === 'affects')) continue;
     audit.check(expected.delete(key(reference(link))));
