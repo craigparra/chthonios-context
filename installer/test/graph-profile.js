@@ -70,33 +70,40 @@ export function evaluate(profile, subjectRef, view) {
     const doc = resolve(terms, value, 'concept');
     if (!doc) return;
     const fields = doc.spec?.skos;
-    const membership = id(fields?.inScheme);
-    if (membership === key(scheme)) {
+    const memberships = new Set([fields?.inScheme].flat().map(id));
+    if (memberships.has(key(scheme))) {
       resolve(terms, scheme, 'scheme');
       return;
     }
-    if (!extensions.some(local => key(local) === membership)) return issue('scheme', id(value));
-    resolve(terms, fields.inScheme, 'scheme');
+    const local = extensions.find(candidate => memberships.has(key(candidate)));
+    if (!local) return issue('scheme', id(value));
+    resolve(terms, local, 'scheme');
     const broader = [fields.broader].flat();
     if (broader.length !== 1 || !broader[0]) return issue('broader', id(value));
     concept(broader[0], scheme);
+  }
+
+  function parentKey(link) {
+    const parent = link.metadata.annotations?.['iac.chthonios.org/parent-resource'];
+    if (typeof parent === 'string') return parent.replace(/[^/]+$/, name => name.toLowerCase());
   }
 
   function select(graph, who, predicate, minimum, maximum) {
     const rule = key(predicate);
     resolve(terms, predicate, 'predicate');
     const lookup = JSON.stringify([graph, who, rule]);
-    const found = links.filter(({ spec }) => id(spec.subject) === who && id(spec.predicate) === rule &&
-      id(spec.context) === graph);
+    const found = [];
+    for (const link of links) {
+      const { spec } = link;
+      if (id(spec.subject) !== who || id(spec.predicate) !== rule) continue;
+      const contextMatches = id(spec.context) === graph;
+      const parentMatches = parentKey(link) === graph;
+      if (contextMatches !== parentMatches) issue('parent', key(ref(link)), 'violated', who);
+      else if (contextMatches) found.push(link);
+    }
     if (!complete(lookup)) issue(rule, lookup, 'indeterminate', who);
     else if (found.length < minimum) issue(rule, lookup, 'violated', who);
     if (found.length > maximum) issue(rule, 'maximum', 'violated', who);
-    for (const link of found) {
-      const parent = link.metadata.annotations?.['iac.chthonios.org/parent-resource'];
-      if (typeof parent !== 'string' || parent.replace(/[^/]+$/, name => name.toLowerCase()) !== graph) {
-        issue('parent', key(ref(link)), 'violated', who);
-      }
-    }
     return found;
   }
 
@@ -137,8 +144,9 @@ export function evaluate(profile, subjectRef, view) {
     if (profile.closedNamespaces?.length) {
       const lookup = JSON.stringify([graph, subject, '*']);
       if (!complete(lookup)) issue('closure', lookup, 'indeterminate');
-      for (const { spec } of links) {
-        if (id(spec.context) !== graph || id(spec.subject) !== subject ||
+      for (const link of links) {
+        const { spec } = link;
+        if ((id(spec.context) !== graph && parentKey(link) !== graph) || id(spec.subject) !== subject ||
             !profile.closedNamespaces.includes(spec.predicate.namespace)) continue;
         const predicate = id(spec.predicate);
         if (predicate !== key(status) && !rules.some(rule => key(rule.predicate) === predicate)) {

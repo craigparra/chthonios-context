@@ -151,6 +151,8 @@ test('an allowed local concept must map directly and uniquely to the core scheme
   check(f, 'violated');
   rule.allowedExtensionSchemes = [local];
   check(f, 'satisfied');
+  concept.spec.skos.inScheme = [{ ...local, namespace: 'unrelated' }, local];
+  check(f, 'satisfied');
   concept.spec.skos.broader.push(ref(find(f.view.terms, 'draft')));
   check(f, 'violated');
   concept.spec.skos.broader = [ref(concept)];
@@ -189,4 +191,29 @@ test('resolve a named Statement as an endpoint by its own full identity', () => 
   check(f, 'indeterminate');
   target.apiVersion = 'rdf.chthonios.org/v1';
   check(f, 'violated');
+});
+
+test('a qualified core membership also works inside a SKOS array', () => {
+  const f = fixture();
+  const fields = find(f.view.terms, 'candidate').spec.skos;
+  const core = fields.inScheme;
+  fields.inScheme = [{ ...core, name: core.name.toUpperCase() }];
+  check(f, 'satisfied');
+  fields.inScheme = [{ ...core, namespace: 'other' }];
+  check(f, 'violated');
+  fields.inScheme.push(core);
+  check(f, 'satisfied');
+});
+
+test('a second link cannot contradict its parent graph even alongside a valid link', () => {
+  const f = fixture();
+  const extra = structuredClone(f.link);
+  extra.metadata.name = 'contradiction';
+  extra.spec.context = source.object;
+  f.view.docs.push(extra);
+  check(f, 'violated');
+  f.view.coverage.clear();
+  check(f, 'violated');
+  extra.metadata.annotations['iac.chthonios.org/parent-resource'] = key(source.object);
+  check(f, 'indeterminate');
 });
