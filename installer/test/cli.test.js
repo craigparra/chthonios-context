@@ -107,7 +107,7 @@ test('compose prints a parseable file and needs no server', async () => {
   assert.equal(r.code, 0, r.stderr);
   const doc = parse(r.stdout);
   assert.equal(doc.services.eval.image, 'chthonios/context-eval:0.1.0');
-  assert.equal(doc.services.chthonios.image, 'craigparra/chthonios:test');
+  assert.equal(doc.services.chthonios.image, 'chthonios/chthonios:test');
   assert.deepEqual(doc.services.chthonios.ports, ['9000:8080']);
   const over = parse((await run(['compose', '--server-image', 'x/y:1'], b.bundleDir)).stdout);
   assert.equal(over.services.chthonios.image, 'x/y:1');

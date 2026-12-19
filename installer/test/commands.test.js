@@ -408,7 +408,7 @@ test('status and plan summarize without changing anything', async () => {
   const s = await status(ctx);
   assert.equal(s.code, 0);
   assert.equal(s.summary.cli, '0.2.0');
-  assert.equal(s.summary.serverImage, 'craigparra/chthonios:test');
+  assert.equal(s.summary.serverImage, 'chthonios/chthonios:test');
   assert.equal(s.summary.state, 'installed');
   assert.deepEqual(s.summary.installed, { version: '0.1.0', eval: 'standalone' });
   assert.deepEqual(s.summary.upgrade, { add: 1, remove: 1 });

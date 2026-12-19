@@ -93,7 +93,7 @@ export function makeBundle(version, { statements = ['s1', 's2', 's3'], xsd = 0, 
 
   const plan = { version, steps };
   const manifest = { entries };
-  const bundle = { version, commit: 'test', hash: `hash-${version}`, serverImage: 'craigparra/chthonios:test', canary: CANARY };
+  const bundle = { version, commit: 'test', hash: `hash-${version}`, serverImage: 'chthonios/chthonios:test', canary: CANARY };
   text('plan.json', JSON.stringify(plan));
   text('manifest.json', JSON.stringify(manifest));
   text('bundle.json', JSON.stringify(bundle));

@@ -14,7 +14,7 @@ const root = fileURLToPath(new URL('../..', import.meta.url));
 const vocabs = readVocabularies(root);
 const plan = buildPlan(root, vocabs);
 const manifest = buildManifest(root, plan);
-const opts = { repoRoot: root, version: '0.1.0', commit: 'abc', serverImage: 'craigparra/chthonios:unstable' };
+const opts = { repoRoot: root, version: '0.1.0', commit: 'abc', serverImage: 'chthonios/chthonios:unstable' };
 
 test('the manifest lists the canary', () => {
   assert.ok(manifest.entries.some((e) => e.apiVersion === 'iac.chthonios.org/v1'

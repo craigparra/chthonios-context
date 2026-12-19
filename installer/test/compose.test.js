@@ -4,7 +4,7 @@ import { parse } from 'yaml';
 import { composeFile } from '../src/compose.js';
 import { offerFor } from '../src/wizard.js';
 
-const base = { serverImage: 'craigparra/chthonios:unstable', evalImage: 'chthonios/context-eval:0.1.0', port: 9090 };
+const base = { serverImage: 'chthonios/chthonios:unstable', evalImage: 'chthonios/context-eval:0.1.0', port: 9090 };
 
 test('compose without eval has one service', () => {
   const doc = parse(composeFile({ ...base, eval: false }));
