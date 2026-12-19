@@ -41,9 +41,9 @@ docker build -t "chthonios/context-eval:$version" "$repo/services/eval"
 cat <<DONE
 
 Built $version locally. Nothing was published.
-  (cd $installer && npm pack)
 After pushing the tested version to main, run "Publish eval image" on main
 with the release option enabled. Check both platforms before publishing npm.
   docker buildx imagetools inspect chthonios/context-eval:$version
-  npm publish "$installer/chthonios-context-$version.tgz" --access public --tag next
+Then run npm login, and publish under next and latest:
+  $here/publish.sh publish
 DONE

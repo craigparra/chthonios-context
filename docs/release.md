@@ -65,8 +65,8 @@ npm login
 installer/scripts/publish.sh publish
 ```
 
-The script checks the bundle, publishes it under `next` and waits until npm serves the new version. To repeat only that
-last check, run `installer/scripts/publish.sh verify`.
+The script checks the bundle, publishes it under `next`, points `latest` at the same version and waits until npm serves
+both. npm may ask for a one-time code twice. To repeat only the last check, run `installer/scripts/publish.sh verify`.
 
 ## If something goes wrong
 
@@ -74,4 +74,5 @@ last check, run `installer/scripts/publish.sh verify`.
 |---------|----|
 | `Profile validation failed` | Create the [Python environment](change-a-vocabulary.md#before-you-begin), then read the messages above it |
 | `version must be 0.major.minor` | Use a version that starts with `0.` |
-| `Could not verify ... under next` | Wait, then run `publish.sh verify` again |
+| `latest did not move` | The version is published. Run the `npm dist-tag` command that the script prints, then `publish.sh verify` |
+| `Could not verify ... under next and latest` | Wait, then run `publish.sh verify` again |
