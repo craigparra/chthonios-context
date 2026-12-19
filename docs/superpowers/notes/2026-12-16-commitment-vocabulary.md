@@ -4,7 +4,7 @@
 
 Begin with the general question **who owes what, to whom, under which authority, and from when until what disposition?** A person, organisation or agent can be responsible. A two-day analytical assignment and seven years of subsequent evidence custody have different lifetimes.
 
-Read the adjacent agent server’s [governance decisions and shared contract](../../../../chthonios-agent-server/docs/commitments-and-custody.md) first. The [Monday example](../../../../chthonios-agent-server/docs/commitments-and-custody.md#the-missed-monday-notification) and [comparison scenarios](../../../../chthonios-agent-server/docs/commitments-and-custody.md#how-to-compare-the-designs) are shared with the formation work. Links between repositories assume adjacent checkouts.
+Read the adjacent agent server’s [governance decisions and shared contract](../../../../chthonios-context-agents-server/docs/commitments-and-custody.md) first. The [Monday example](../../../../chthonios-context-agents-server/docs/commitments-and-custody.md#the-missed-monday-notification) and [comparison scenarios](../../../../chthonios-context-agents-server/docs/commitments-and-custody.md#how-to-compare-the-designs) are shared with the formation work. Links between repositories assume adjacent checkouts.
 
 ## Agreed boundaries
 
@@ -26,4 +26,4 @@ Read the adjacent agent server’s [governance decisions and shared contract](..
 
 Use Superpowers brainstorming in `chthonios-context`. Compare possible representations with the [memory design](../specs/2026-12-16-memory-vocabulary-design.md) and the [pack conventions](../../../AGENTS.md). Start with the identity and lifetime of the obligation. Namespace, term names, kinds, schemas and the first implementation boundary are open. Bring the design back for approval before planning implementation.
 
-The other session uses controlled facts to exercise formation and reconciliation. Return a mapping to the [shared facts](../../../../chthonios-agent-server/docs/commitments-and-custody.md#shared-contract-for-the-two-workstreams), example decisions and any mismatches. Keep the pack independent of the prototype’s fixture types. Runtime listeners, custody operations, agent code and live deployment are outside this design session.
+The other session uses controlled facts to exercise formation and reconciliation. Return a mapping to the [shared facts](../../../../chthonios-context-agents-server/docs/commitments-and-custody.md#shared-contract-for-the-two-workstreams), example decisions and any mismatches. Keep the pack independent of the prototype’s fixture types. Runtime listeners, custody operations, agent code and live deployment are outside this design session.

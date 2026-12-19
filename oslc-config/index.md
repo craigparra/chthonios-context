@@ -31,10 +31,10 @@ The namespace IRI is `http://open-services.net/ns/config#`. The OASIS specificat
 
 | | | Query |
 |---|---|---|
-| **Kinds** (`oslc-config.chthonios.org/v1`) | `VersionResource`, `Configuration`, `Stream`, `Baseline`, `ChangeSet`, `Component`, `Contribution`, `PersonalConfiguration`, `Selections`, `ChangeSetSelections`, `UnboundSelections`, `Removals`, `RemoveAll`, `Activity`, `ConfigurationSettings` | [list](../../kinds/CustomResourceDefinition?w=name%20like%20oslc-config-chthonios-org-v1%25&offset=0&limit=25) |
+| **Kinds** (`oslc-config.chthonios.org/v1`) | `VersionResource`, `Configuration`, `Stream`, `Baseline`, `ChangeSet`, `Component`, `Contribution`, `PersonalConfiguration`, `Selections`, `ChangeSetSelections`, `UnboundSelections`, `Removals`, `RemoveAll`, `Activity`, `ConfigurationSettings` | [list](../../kinds/CustomResourceDefinition?apiVersion=iac.chthonios.org%2Fv1&w=name%20like%20oslc-config-chthonios-org-v1%25&offset=0&limit=25) |
 | **Properties** | `versionId`, `committed`, `committer`, `component`, `configurations`, `baselines`, `baselineOfStream`, `previousBaseline`, `streams`, `branch`, `selects`, `selections`, `contribution`, `contributionOrder`, `overrides`, `accepts`, `acceptedBy`, `release`, `progressMessage` | [list](../../namespaces/oslc-config/Property?apiVersion=rdf.chthonios.org/v1&offset=0&limit=25) |
 
-Each query link lists with `apiVersion` (required: kind names repeat across vocabularies) and pages with `offset` and `limit`.
+Every query needs `apiVersion`, because kind names repeat across vocabularies. To get the next page, raise `offset` by `limit`.
 
 **Domains and ranges come from the resource shapes.** The OASIS vocabulary declares no domains or ranges; the specification's resource shapes (config-shapes.ttl) say which properties each class has. [`index.ttl`](index.ttl) adds them as `schema:domainIncludes` and `schema:rangeIncludes` statements, so a property is accepted only on the kinds whose shapes list it. Those statements aren't in the OASIS vocabulary file; everything else is as published.
 

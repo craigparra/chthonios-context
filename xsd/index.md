@@ -49,7 +49,7 @@ A datatype names a set of literal values, and literals have no names, so a datat
 | The ontology `XMLSchema` | `Ontology` (`owl.chthonios.org/v1`) | 1 | [get](../../namespaces/xsd/Ontology/XMLSchema?apiVersion=owl.chthonios.org/v1) |
 | Statements | `Statement` (`context.chthonios.org/v1`) | 182 | [list](../../namespaces/xsd/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) |
 
-Each query link lists with `apiVersion` (required: kind names repeat across vocabularies) and pages with `offset` and `limit`. Raise `offset` by `limit` for the next page.
+Every query needs `apiVersion`, because kind names repeat across vocabularies. To get the next page, raise `offset` by `limit`.
 
 A literal names its datatype as a CURIE (`datatype: xsd:date`), which resolves to the `Datatype` resource `xsd/date`.
 

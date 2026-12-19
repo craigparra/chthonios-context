@@ -31,10 +31,10 @@ It's the base of [`oslc-rm`](../oslc-rm/index.md), [`oslc-qm`](../oslc-qm/index.
 
 | | | Query |
 |---|---|---|
-| **Kinds** (`oslc.chthonios.org/v1`) | `Discussion`, `Comment`, `ImpactType` | [list](../../kinds/CustomResourceDefinition?w=name%20like%20oslc-chthonios-org-v1%25&offset=0&limit=25) |
+| **Kinds** (`oslc.chthonios.org/v1`) | `Discussion`, `Comment`, `ImpactType` | [list](../../kinds/CustomResourceDefinition?apiVersion=iac.chthonios.org%2Fv1&w=name%20like%20oslc-chthonios-org-v1%25&offset=0&limit=25) |
 | **Properties** | `discussedBy`, `discussionAbout`, `partOfDiscussion`, `inReplyTo`, `comment` (resource `comment-2`), `shortId`, `shortTitle`, `modifiedBy`, `impactType` (resource `impactType-2`), `inverseLabel` | [list](../../namespaces/oslc/Property?apiVersion=rdf.chthonios.org/v1&offset=0&limit=25) |
 
-Each query link lists with `apiVersion` (required: kind names repeat across vocabularies) and pages with `offset` and `limit`.
+Every query needs `apiVersion`, because kind names repeat across vocabularies. To get the next page, raise `offset` by `limit`.
 
 **Domains and ranges come from the resource shapes.** The OASIS vocabulary declares no domains or ranges; the specification's resource shapes (core-shapes.ttl, and the RM, QM, CM and Config shapes) say which properties each class has. [`index.ttl`](index.ttl) adds them as `schema:domainIncludes` and `schema:rangeIncludes` statements, so a property is accepted only on the kinds whose shapes list it. Those statements aren't in the OASIS vocabulary file; everything else is as published.
 

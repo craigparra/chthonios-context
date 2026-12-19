@@ -10,8 +10,6 @@ sources:
   - {id: erl, resource: "https://www.thomaserl.com/book/service-oriented-architecture-concepts-technology-and-design/table-of-contents/index.html", title: "Service-Oriented Architecture: Concepts, Technology, and Design"}
 ---
 
-# Enterprise application integration
-
 Part of the [chthonios context reference](../context/index.md). The [Turtle vocabulary](index.ttl) defines the kinds in `eai.chthonios.org/v1`.
 
 A service offers a capability through a versioned contract. An operation uses messages in distinct roles. For an HTTP API, describe each parameter, request representation and status-specific response as a MessageUse. Record its media type and link its schema with usesSchema. Identify schema components by source document and location. Preserve both the written reference and the resolved target when a schema is shared. The Schema Object rules depend on the OpenAPI version and dialect. [OpenAPI 3.0](https://spec.openapis.org/oas/v3.0.4.html) · [OpenAPI 3.1](https://spec.openapis.org/oas/v3.1.1.html)

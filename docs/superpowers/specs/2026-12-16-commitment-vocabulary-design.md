@@ -4,7 +4,7 @@
 
 **Who owes what, to whom, under which authority, and from when until what disposition?** An overseer needs to answer for a past instant, both from the history recorded then and in light of later corrections. People, organisations and software agents can undertake duties. The answer must survive a participant’s departure, missed notifications and changes in authority.
 
-The [brief](../notes/2026-12-16-commitment-vocabulary.md) and [governance decisions](../../../../chthonios-agent-server/docs/commitments-and-custody.md) set the scope. The lifecycle below records the design choices agreed in discussion. Approval covers the context pack design and the scope of its first increment. The exchange mapping remains a proposal for comparison with the agent server.
+The [brief](../notes/2026-12-16-commitment-vocabulary.md) and [governance decisions](../../../../chthonios-context-agents-server/docs/commitments-and-custody.md) set the scope. The lifecycle below records the design choices agreed in discussion. Approval covers the context pack design and the scope of its first increment. The exchange mapping remains a proposal for comparison with the agent server.
 
 ## Start with a transfer
 
@@ -113,7 +113,7 @@ Generated schemas can express domains, ranges and property groups. The applicati
 
 ## Proposed exchange with the agent server
 
-The [shared facts](../../../../chthonios-agent-server/docs/commitments-and-custody.md#shared-contract-for-the-two-workstreams) describe the controlled examples. The following mapping is for comparison. It leaves transport, fixture types and service operations open.
+The [shared facts](../../../../chthonios-context-agents-server/docs/commitments-and-custody.md#shared-contract-for-the-two-workstreams) describe the controlled examples. The following mapping is for comparison. It leaves transport, fixture types and service operations open.
 
 | Shared fact | Context representation | What the reader must distinguish |
 | --- | --- | --- |

@@ -17,14 +17,14 @@ sources:
     title: The RDF Concepts Vocabulary (RDF)
 ---
 
-The `context` namespace is the entry point to the chthonios context base: a distributed knowledge base in which every fact is a resource. You can read it, permission it and extend it with the same API and role-based access control as everything else in chthonios.
+The context base is a set of vocabularies, and the knowledge described with them, in which every fact is a chthonios resource. You read it, extend it and control access to it with the same API as everything else in chthonios. Start here, in the `context` namespace.
 
-Two documents in this namespace tell you what the server holds:
-- **[`DISCOVER.md`](DISCOVER.md)** is the entry point to the server as a whole. It lists every indexed corpus: its namespace, its title, what it covers and its parent. Start there to find which namespace could answer a question. It appears once the first corpus is indexed, so if the file is missing, no corpus has been indexed yet.
+Two documents in this namespace say what the server holds:
+- **[`DISCOVER.md`](DISCOVER.md)** lists every indexed corpus: its namespace, its title, what it covers and its parent. Read it to find which namespace could answer a question. If the file is missing, no corpus has been indexed yet.
 - **`index.md`**, this page, is the reference for the loaded vocabularies and the data model.
 
 The base has two layers:
-- **Reference data.** A curated set of W3C, DCMI and related vocabularies. Each one is loaded into a namespace of its own as kinds, typed term resources and `Statement`s.
+- **Vocabularies.** W3C, DCMI and OASIS standards, with others for software delivery, evidence and memory. Each one has a namespace of its own, holding kinds, typed term resources and `Statement`s.
 - **Your knowledge.** New namespaces whose resources are instances of those kinds, linked by `Statement`s that use the reference terms as predicates.
 
 Every reference namespace publishes two documents next to its resources:
@@ -35,7 +35,7 @@ Both are served at `/iac/documents/<namespace>/<file>`, so the links on this pag
 
 # Reference namespaces
 
-The vocabularies are listed in dependency order: each one builds on those above it. The Kinds and Statements counts link to the API queries that list them. Each list query takes `apiVersion` (required, because kind names collide), and `offset` and `limit` to page through the results: the links start at `offset=0&limit=25`.
+Vocabularies that others build on come first. The Kinds and Statements counts link to the queries that list them, 25 at a time. To get the next page, raise `offset` by `limit`.
 
 | Namespace | Vocabulary | Role in the context base | API group | Kinds | Statements | Shape |
 |---|---|---|---|---|---|---|
@@ -79,12 +79,12 @@ The vocabularies are listed in dependency order: each one builds on those above 
 
 ## What's left out, and why
 
-The set is opinionated. A vocabulary is included when it's an established standard with a clear, specific job that nothing already loaded does. Heavy or overlapping vocabularies are left out:
+These vocabularies aren't loaded:
 
-- **schema.org** redefines types the loaded vocabularies already cover (`Person`, `Organization`, `PostalAddress`, `Dataset`). It models most things too generically for detailed work, and it's unwieldy at its size. See [`schema`](../schema/index.md).
+- **schema.org** redefines types that the loaded vocabularies cover (`Person`, `Organization`, `PostalAddress`, `Dataset`), in more general terms. See [`schema`](../schema/index.md).
 - **SHACL.** The kind schemas already behave like closed shapes, and further constraints belong in chthonios statement advice.
 - **VoID, UDC and IATA ONE Record.** They're out of scope. UDC is classification data rather than a schema, and IATA is a large domain model.
-- **SPARQL Service Description** isn't loaded.
+- **SPARQL Service Description.**
 
 # Corpus namespaces
 
@@ -155,7 +155,7 @@ A reference is `{namespace, apiVersion, kind, name}`. The service indexes every 
 
 ## How it differs from rdf:Statement
 
-RDF has its own `rdf:Statement` class, loaded here as kind `Statement` in `rdf.chthonios.org/v1`, with properties `rdf:subject`, `rdf:predicate` and `rdf:object`. The two are deliberately different:
+RDF has its own `rdf:Statement` class, loaded here as kind `Statement` in `rdf.chthonios.org/v1`, with properties `rdf:subject`, `rdf:predicate` and `rdf:object`. They differ:
 
 | | `context.chthonios.org/v1` `Statement` | `rdf.chthonios.org/v1` `Statement` |
 |---|---|---|

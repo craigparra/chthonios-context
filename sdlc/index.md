@@ -64,7 +64,7 @@ Extend a scheme in your own namespace with a concept whose `skos:broader` is one
 
 | | Query |
 |---|---|
-| **Kinds** (`sdlc.chthonios.org/v1`) | [list](../../kinds/CustomResourceDefinition?w=name%20like%20sdlc-chthonios-org-v1%25&offset=0&limit=25) |
+| **Kinds** (`sdlc.chthonios.org/v1`) | [list](../../kinds/CustomResourceDefinition?apiVersion=iac.chthonios.org%2Fv1&w=name%20like%20sdlc-chthonios-org-v1%25&offset=0&limit=25) |
 | **Statements** | [list](../../namespaces/sdlc/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) |
 
 Always give `apiVersion`: `Constraint`, `Option` and `Result` are also kind names elsewhere.

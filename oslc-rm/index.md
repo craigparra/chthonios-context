@@ -31,10 +31,10 @@ The namespace IRI is `http://open-services.net/ns/rm#`. The OASIS specification 
 
 | | | Query |
 |---|---|---|
-| **Kinds** (`oslc-rm.chthonios.org/v1`) | `Requirement`, `RequirementCollection` | [list](../../kinds/CustomResourceDefinition?w=name%20like%20oslc-rm-chthonios-org-v1%25&offset=0&limit=25) |
+| **Kinds** (`oslc-rm.chthonios.org/v1`) | `Requirement`, `RequirementCollection` | [list](../../kinds/CustomResourceDefinition?apiVersion=iac.chthonios.org%2Fv1&w=name%20like%20oslc-rm-chthonios-org-v1%25&offset=0&limit=25) |
 | **Properties** | `elaborates`/`elaboratedBy`, `decomposes`/`decomposedBy`, `specifies`/`specifiedBy`, `satisfies`/`satisfiedBy`, `constrains`/`constrainedBy`, `validatedBy`, `implementedBy`, `trackedBy`, `affectedBy`, `uses` | [list](../../namespaces/oslc-rm/Property?apiVersion=rdf.chthonios.org/v1&offset=0&limit=25) |
 
-Each query link lists with `apiVersion` (required: kind names repeat across vocabularies) and pages with `offset` and `limit`.
+Every query needs `apiVersion`, because kind names repeat across vocabularies. To get the next page, raise `offset` by `limit`.
 
 **Domains and ranges come from the resource shapes.** The OASIS vocabulary declares no domains or ranges; the specification's resource shapes (requirements-management-shapes.ttl) say which properties each class has. [`index.ttl`](index.ttl) adds them as `schema:domainIncludes` and `schema:rangeIncludes` statements, so a property is accepted only on the kinds whose shapes list it. Those statements aren't in the OASIS vocabulary file; everything else is as published.
 

@@ -4,7 +4,7 @@ Billing found three possible readers of `orderNumber`. An alias match supported 
 
 ## Run the exchange offline
 
-From the repository root with Node.js 20+, the installer dependencies and the [Python environment](../../README.md#pipeline) present, run the checks below. The installer ships the [Lesson definitions](../index.md) only. Keep these synthetic protected records, `lesson-demo` and the [local profiles](../../profiles/README.md) out of a service load.
+From the repository root with Node.js 20+, the installer dependencies and the [Python environment](../../docs/change-a-vocabulary.md#before-you-begin) present, run the checks below. The installer ships the [Lesson definitions](../index.md) only. Keep these synthetic protected records, `lesson-demo` and the [local profiles](../../profiles/README.md) out of a service load.
 
 ```sh
 .venv/bin/python -I tools/validate-profiles.py

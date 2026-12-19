@@ -67,7 +67,7 @@ Readers also check the following, and refuse a version that breaks one:
 - A hook handler has one of the five events. Only `PreToolUse` and `PostToolUse` take a `matcher`, which must be a valid regular expression. Other kinds have neither.
 - `runtime` entries use only `A-Z a-z 0-9 . _ + -`.
 
-Some things are left out on purpose:
+These are left out of the hash:
 
 - **Document names.** A document's name contains the version's name, which ends in the first 12 characters of the hash. Hashing it would make the hash depend on itself. The path and the file's SHA-256 already say what is in each file.
 - **The sequence, the change note and the revised version.** They describe where a version sits in its history, not what it contains.

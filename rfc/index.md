@@ -40,7 +40,7 @@ Use it to reference the standards a requirement, design or document depends on, 
 
 | Resources | Kind | Count | Query |
 |---|---|---|---|
-| Kinds in `rfc.chthonios.org/v1` | `CustomResourceDefinition` | 7: `RfcDocument`, `InternetDraft`, `Erratum`, `Series`, `PublicationStream`, `PublicationCategory`, `StandardsMaturity` | [list](../../kinds/CustomResourceDefinition?w=name%20like%20rfc-chthonios-org-v1%25&offset=0&limit=25) |
+| Kinds in `rfc.chthonios.org/v1` | `CustomResourceDefinition` | 7: `RfcDocument`, `InternetDraft`, `Erratum`, `Series`, `PublicationStream`, `PublicationCategory`, `StandardsMaturity` | [list](../../kinds/CustomResourceDefinition?apiVersion=iac.chthonios.org%2Fv1&w=name%20like%20rfc-chthonios-org-v1%25&offset=0&limit=25) |
 | Classes | `Class` (`owl.chthonios.org/v1`) | 7 | [list](../../namespaces/rfc/Class?apiVersion=owl.chthonios.org/v1&offset=0&limit=25) |
 | Properties | `ObjectProperty`: `publicationStream`, `publicationCategory`, `standardsMaturity`, `seriesMembership`, `updates`, each with domain `RfcDocument` | 5 | [list](../../namespaces/rfc/ObjectProperty?apiVersion=owl.chthonios.org/v1&offset=0&limit=25) |
 | Concept schemes | `ConceptScheme` (`skos.chthonios.org/v1`) | 3 | [list](../../namespaces/rfc/ConceptScheme?apiVersion=skos.chthonios.org/v1&offset=0&limit=25) |
@@ -50,7 +50,7 @@ Use it to reference the standards a requirement, design or document depends on, 
 | The ontology `rfc` | `Ontology` (`owl.chthonios.org/v1`) | 1 | [get](../../namespaces/rfc/Ontology/rfc?apiVersion=owl.chthonios.org/v1) |
 | Statements | `Statement` (`context.chthonios.org/v1`) | 137 | [list](../../namespaces/rfc/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) |
 
-Each query link lists with `apiVersion` (required: kind names repeat across vocabularies) and pages with `offset` and `limit`. Raise `offset` by `limit` for the next page.
+Every query needs `apiVersion`, because kind names repeat across vocabularies. To get the next page, raise `offset` by `limit`.
 
 Notes:
 - **Renamed properties.** `publicationStream`, `publicationCategory` and `standardsMaturity` share names with classes apart from case. So they're the resources `publicationStream-2`, `publicationCategory-2` and `standardsMaturity-2`. In a `spec`, the keys are unchanged.

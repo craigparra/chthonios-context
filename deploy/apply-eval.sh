@@ -1,5 +1,5 @@
 #!/bin/sh
-# Applies the eval deployment's wiring to a chthonios that already has the context pack (AGENTS.md):
+# Applies the eval deployment's wiring to a chthonios that already has the context pack (docs/load-by-hand.md):
 # the Routes, rendered for this deployment, and the Assessment index policy.
 #   deploy/apply-eval.sh http://localhost:8080/iac deploy/eval/standalone.env
 #

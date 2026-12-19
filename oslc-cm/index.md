@@ -31,10 +31,10 @@ A Jira, GitLab or Trello item is a `ChangeRequest` or one of its subclasses. [`s
 
 | | | Query |
 |---|---|---|
-| **Kinds** (`oslc-cm.chthonios.org/v1`) | `ChangeRequest`, `Defect`, `Enhancement`, `Task`, `ReviewTask`, `ChangeNotice`, `State`, `Priority`, `Severity` | [list](../../kinds/CustomResourceDefinition?w=name%20like%20oslc-cm-chthonios-org-v1%25&offset=0&limit=25) |
+| **Kinds** (`oslc-cm.chthonios.org/v1`) | `ChangeRequest`, `Defect`, `Enhancement`, `Task`, `ReviewTask`, `ChangeNotice`, `State`, `Priority`, `Severity` | [list](../../kinds/CustomResourceDefinition?apiVersion=iac.chthonios.org%2Fv1&w=name%20like%20oslc-cm-chthonios-org-v1%25&offset=0&limit=25) |
 | **Properties** | `implementsRequirement`, `affectsRequirement`, `tracksRequirement`, `tracksChangeSet`, `affectedByDefect`, `affectsPlanItem`, `relatedChangeRequest`, `parent`, `authorizer`, `closeDate`, `state`, `priority`, `severity`, and the state flags `approved`, `closed`, `fixed`, `inProgress`, `reviewed`, `verified` | [list](../../namespaces/oslc-cm/Property?apiVersion=rdf.chthonios.org/v1&offset=0&limit=25) |
 
-Each query link lists with `apiVersion` (required: kind names repeat across vocabularies) and pages with `offset` and `limit`.
+Every query needs `apiVersion`, because kind names repeat across vocabularies. To get the next page, raise `offset` by `limit`.
 
 **Domains and ranges come from the resource shapes.** The OASIS vocabulary declares no domains or ranges; the specification's resource shapes (change-mgt-shapes.ttl) say which properties each class has. [`index.ttl`](index.ttl) adds them as `schema:domainIncludes` and `schema:rangeIncludes` statements, so a property is accepted only on the kinds whose shapes list it. Those statements aren't in the OASIS vocabulary file; everything else is as published.
 

@@ -43,7 +43,7 @@ The `dcterms` namespace itself holds:
 
 | Resources | Kind | Count | Query |
 |---|---|---|---|
-| Kinds in `dcterms.chthonios.org/v1` | `CustomResourceDefinition` | 22 | [list](../../kinds/CustomResourceDefinition?w=name%20like%20dcterms-chthonios-org-v1%25&offset=0&limit=25) |
+| Kinds in `dcterms.chthonios.org/v1` | `CustomResourceDefinition` | 22 | [list](../../kinds/CustomResourceDefinition?apiVersion=iac.chthonios.org%2Fv1&w=name%20like%20dcterms-chthonios-org-v1%25&offset=0&limit=25) |
 | Classes | 21 `Class` (`rdfs.chthonios.org/v1`), 1 `AgentClass` (`dcterms.chthonios.org/v1`) | 22 | [Class](../../namespaces/dcterms/Class?apiVersion=rdfs.chthonios.org/v1&offset=0&limit=25), [AgentClass](../../namespaces/dcterms/AgentClass?apiVersion=dcterms.chthonios.org/v1&offset=0&limit=25) |
 | Datatypes | `Datatype` (`rdfs.chthonios.org/v1`) | 12 | [list](../../namespaces/dcterms/Datatype?apiVersion=rdfs.chthonios.org/v1&offset=0&limit=25) |
 | Properties | `Property` (`rdf.chthonios.org/v1`) | 55 | [list](../../namespaces/dcterms/Property?apiVersion=rdf.chthonios.org/v1&offset=0&limit=25) |
@@ -51,7 +51,7 @@ The `dcterms` namespace itself holds:
 | The ontology `terms` | `Ontology` (`owl.chthonios.org/v1`) | 1 | [get](../../namespaces/dcterms/Ontology/terms?apiVersion=owl.chthonios.org/v1) |
 | Statements | `Statement` (`context.chthonios.org/v1`) | 700 | [list](../../namespaces/dcterms/Statement?apiVersion=context.chthonios.org/v1&offset=0&limit=25) |
 
-Each query link lists with `apiVersion` (required: kind names repeat across vocabularies) and pages with `offset` and `limit`. Raise `offset` by `limit` for the next page.
+Every query needs `apiVersion`, because kind names repeat across vocabularies. To get the next page, raise `offset` by `limit`.
 
 Each namespace also has its ontology header: `dcterms:terms` is kind `Ontology` (`owl.chthonios.org/v1`). `dcam:dcam`, `dc:elements-1_1` and `dcmitype:dcmitype` declare no type, so they're kind `Resource` (`rdfs.chthonios.org/v1`).
 
