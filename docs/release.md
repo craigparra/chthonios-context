@@ -12,21 +12,29 @@ also need write access to the npm package and permission to run workflows in thi
 
 The workflow signs in to Docker Hub with the Actions variable `DOCKERHUB_USERNAME` and the secret `DOCKERHUB_TOKEN`.
 
-## 1. Build and test
+## 1. Set the version
+
+The bundle records the commit it is built from, so commit the version before you build.
 
 ```bash
-version=0.1.6
+version=0.1.7
+(cd installer && npm version "$version" --no-git-tag-version)
+git add installer/package.json installer/package-lock.json
+git commit -m "chore(release): $version"
+```
+
+## 2. Build and test
+
+```bash
 installer/scripts/release.sh "$version"
 ```
 
-The script validates the profiles, sets the version, builds the bundle, runs the unit and integration tests and builds
-the eval image. The integration tests start a disposable server and take about 20 minutes. Nothing is published.
+The script validates the profiles, builds the bundle, runs the unit and integration tests and builds the eval image. The
+integration tests start a disposable server and take 20 minutes or more. Nothing is published.
 
 To rehearse without the integration tests, set `SKIP_IT=1`.
 
-## 2. Commit
-
-Commit `installer/package.json`, `installer/package-lock.json` and any eval changes. Push them to `main`.
+When everything passes, push the commit to `main`. If you change a file that the pack contains, commit it and build again.
 
 ## 3. Publish the eval image
 

@@ -33,9 +33,6 @@ can change it.
 
 The packages are pre-release. Use the `next` tag, because `latest` is an older version.
 
-Version 0.1.5 has 32 of the vocabularies. `memory`, `commitment`, `claim` and `lesson` come with the next version. Until
-then, load them [from this repository](installer/README.md#build-from-source).
-
 ## What the pack contains
 
 | Group | Vocabularies |
