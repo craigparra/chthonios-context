@@ -16,7 +16,7 @@ The server must not have the pack yet, and it must accept documents of a few meg
 before it changes anything. Current servers accept 20,000,000 bytes. On an older one, set
 `chthonios.service.iac.document.stores.default.max.size` to 20000000.
 
-An install takes 20 minutes or more. When it finishes, the installer verifies it. To check again later, run `verify`.
+An install takes about 5 minutes. When it finishes, the installer verifies it. To check again later, run `verify`.
 
 If an install stops partway, run the same command again. It resumes.
 

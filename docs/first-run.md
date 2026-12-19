@@ -30,8 +30,7 @@ until curl -fs -o /dev/null "$BASE/namespaces/default/ApiGroup/iac.chthonios.org
 npx @chthonios/context@next install --server "$BASE" --eval standalone
 ```
 
-The installer prints each step as it finishes. The whole load takes 20 minutes or more, most of it on the
-Statements. If it stops, run the same command again.
+The installer prints each step as it finishes. The whole load takes about 5 minutes. If it stops, run the same command again.
 
 ## 3. Look up a term
 

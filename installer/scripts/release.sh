@@ -3,7 +3,7 @@
 # (Docker, Node and the repository Python environment), from anywhere:
 #   installer/scripts/release.sh 0.1.0
 # It builds locally. GitHub Actions publishes the multi-platform eval image.
-#   SKIP_IT=1  skips `npm run test:integration` (about 20 minutes), for a dry run of the rest.
+#   SKIP_IT=1  skips `npm run test:integration` (about 10 minutes), for a dry run of the rest.
 set -eu
 [ $# -eq 1 ] || { echo "usage: $0 <version>" >&2; exit 2; }
 version=$1

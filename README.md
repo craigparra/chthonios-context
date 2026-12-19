@@ -17,7 +17,7 @@ npx @chthonios/context@next compose --eval > compose.yml
 docker compose up -d
 ```
 
-Wait until it is ready, then load the pack. The load takes 20 minutes or more.
+Wait until it is ready, then load the pack. The load takes about 5 minutes.
 
 ```bash
 BASE=http://localhost:8080/iac

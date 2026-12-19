@@ -72,7 +72,7 @@ groovy tools/test-eval-expressions.groovy
 (cd services/eval && .venv/bin/pytest -q)
 ```
 
-`npm run test:integration` in `installer/` needs Docker and takes about 20 minutes. `deploy/e2e.sh` tests eval end to end
+`npm run test:integration` in `installer/` needs Docker and takes about 10 minutes. `deploy/e2e.sh` tests eval end to end
 on a fresh deployment.
 
 ## Writing documentation

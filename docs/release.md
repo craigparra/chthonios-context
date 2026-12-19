@@ -30,7 +30,7 @@ installer/scripts/release.sh "$version"
 ```
 
 The script validates the profiles, builds the bundle, runs the unit and integration tests and builds the eval image. The
-integration tests start a disposable server and take 20 minutes or more. Nothing is published.
+integration tests start a disposable server and take about 10 minutes. Nothing is published.
 
 To rehearse without the integration tests, set `SKIP_IT=1`.
 
