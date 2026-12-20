@@ -9,6 +9,7 @@ services:
     environment:
       SPRING_PROFILES_ACTIVE: ${CHTHONIOS_PROFILES:-standalone}
       CHTHONIOS_SERVICE_IAC_DOCUMENT_STORES_DEFAULT_MAX_SIZE: "20000000"
+      JAVA_OPTS: ${CHTHONIOS_JAVA_OPTS:--Xmx1g}
     ports:
       - "${CHTHONIOS_PORT:-8080}:8080"
     networks: [context]

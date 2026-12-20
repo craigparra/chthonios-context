@@ -8,6 +8,8 @@ export function composeFile({ serverImage, evalImage, eval: withEval = false, po
       environment: {
         SPRING_PROFILES_ACTIVE: 'standalone',
         CHTHONIOS_SERVICE_IAC_DOCUMENT_STORES_DEFAULT_MAX_SIZE: '20000000',
+        // Without a limit, Java may take a quarter of Docker's memory for its heap.
+        JAVA_OPTS: '-Xmx1g',
       },
       ports: [`${port}:8080`],
       networks: ['context'],

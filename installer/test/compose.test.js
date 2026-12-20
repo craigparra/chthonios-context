@@ -12,6 +12,7 @@ test('compose without eval has one service', () => {
   assert.equal(doc.services.chthonios.image, base.serverImage);
   assert.deepEqual(doc.services.chthonios.ports, ['9090:8080']);
   assert.equal(doc.services.chthonios.environment.CHTHONIOS_SERVICE_IAC_DOCUMENT_STORES_DEFAULT_MAX_SIZE, '20000000');
+  assert.equal(doc.services.chthonios.environment.JAVA_OPTS, '-Xmx1g');
   assert.equal(doc.services.chthonios.environment.SPRING_PROFILES_ACTIVE, 'standalone');
   assert.ok('context' in doc.networks);
 });

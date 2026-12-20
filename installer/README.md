@@ -40,6 +40,9 @@ npx @chthonios/context@next install --server "$BASE" --eval standalone
 
 This runs Chthonios and the service that scores evidence. Leave out both `--eval` flags to run Chthonios alone.
 
+Chthonios uses about 1.5 GB of memory. Its heap is limited to 1 GB, which holds the pack and a small corpus. For more
+data, raise `-Xmx1g` in `compose.yml`.
+
 > **Development only.** The server has public passwords and no roles, and Compose publishes its port on every network
 > interface.
 

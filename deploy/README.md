@@ -30,6 +30,7 @@ npx @chthonios/context@next install --server "$BASE" --eval standalone
 | `CHTHONIOS_TAG` | `unstable` | The tag of the `chthonios/chthonios` image |
 | `CHTHONIOS_PORT` | `8080` | The published port |
 | `CHTHONIOS_PROFILES` | `standalone` | The Spring profiles |
+| `CHTHONIOS_JAVA_OPTS` | `-Xmx1g` | Java options for Chthonios. 1 GB of heap holds the pack and a small corpus |
 | `EVAL_TAG` | `dev` | The tag given to the eval image |
 | `EVAL_DEBOUNCE_SECONDS` | `2` | How long eval waits for more evidence before it scores |
 
