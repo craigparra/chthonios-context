@@ -6,8 +6,10 @@ from __future__ import annotations
 
 import logging
 import time
+from dataclasses import replace
 from datetime import datetime, timezone
 
+from . import corpus as corpora
 from .model import Evidence, Heuristic, Link, Method
 from .refs import (CLAIM, COMPETES, CTX_API, DECIDED, DISJOINT, EV_API, LINKS, RDF_TYPE, STATUS, gate_ref, is_eval_link, is_ref,
                    literal, of, ref, ref_key)
@@ -15,7 +17,7 @@ from .score import gate, margins, score_node
 
 log = logging.getLogger("eval")
 
-HEURISTICS_TTL, COMPETITION_TTL, CLASSES_TTL = 60.0, 300.0, 300.0
+HEURISTICS_TTL, COMPETITION_TTL, CLASSES_TTL, CORPUS_TTL = 60.0, 300.0, 300.0, 10.0
 CLASS_APIS = ("owl.chthonios.org/v1", "rdfs.chthonios.org/v1")
 TYPE_KEY, STATUS_KEY = ref_key(RDF_TYPE), ref_key(STATUS)
 
@@ -50,6 +52,7 @@ class Rescorer:
         self._heuristics: tuple[float, dict[str, Heuristic]] | None = None
         self._competition: tuple[float, set[frozenset[str]]] | None = None
         self._parents: tuple[float, dict[str, list]] = (time.monotonic(), {})
+        self._corpora: dict[str | None, tuple[float, corpora.Corpus | None]] = {}
         self._method_published = False
         self._graphs: dict[str, list[dict]] | None = None  # held only while a namespace is rescored
 
@@ -118,6 +121,12 @@ class Rescorer:
                     frontier.append((p, depth + 1))
         return out
 
+    def corpus(self, ns: str | None) -> corpora.Corpus | None:
+        held = self._corpora.get(ns)
+        if held is None or (self._graphs is None and time.monotonic() - held[0] >= CORPUS_TTL):
+            held = self._corpora[ns] = (time.monotonic(), corpora.load(self.client, ns))
+        return held[1]
+
     # Entry points
 
     def rescore(self, target: dict) -> list[dict]:
@@ -134,6 +143,7 @@ class Rescorer:
     def rescore_namespace(self, ns: str) -> int:
         self.ensure_method()
         self._graphs = {}
+        self._corpora = {}
         try:
             return self._rescore_links(ns)
         finally:
@@ -202,8 +212,25 @@ class Rescorer:
                         strength=float(literal(e.get("strength", 1.0))), source_key=src,
                         heuristic=cites["name"] if is_ref(cites) else None)
 
-    def _graph(self, node_key: str, ns: str) -> tuple[dict[str, Evidence], list[Link]]:
-        evidence, links, seen, frontier = {}, [], set(), [(node_key, ns, 0)]
+    def _checked(self, key: str, ns: str | None, doc: dict, notes: list[str]) -> Evidence | None:
+        """The evidence as its corpus lets it count, with a note of anything that changed or couldn't be checked."""
+        e, c, name = self._evidence(key, doc), self.corpus(ns), doc["metadata"]["name"]
+        if c is None:
+            return e
+        if e.basis == "web" and c.closed:
+            notes.append(f"Ignored {name} because it is web evidence on a closed corpus")
+            return None
+        if e.basis == "corpus-verbatim":
+            found = c.quotes(literal(doc.get("spec", {}).get("eval", {}).get("quote")))
+            if found is None:
+                notes.append(f"Quotation in {name} not checked: can't read {', '.join(c.unreadable()) or 'any source'}")
+            elif not found:
+                notes.append(f"Counted {name} as inferred: its quotation isn't in the corpus")
+                return replace(e, basis="corpus-inferred")
+        return e
+
+    def _graph(self, node_key: str, ns: str) -> tuple[dict[str, Evidence], list[Link], list[str]]:
+        evidence, links, notes, seen, frontier = {}, [], [], set(), [(node_key, ns, 0)]
         while frontier:
             key, at, depth = frontier.pop()
             if key in seen or depth >= self.method.max_depth:
@@ -217,10 +244,11 @@ class Rescorer:
                 links.append(Link(ek, key, kind))
                 if ek not in evidence:
                     doc = self.client.get(subj.get("apiVersion", EV_API), ens, "Evidence", subj["name"])
-                    if doc:
-                        evidence[ek] = self._evidence(ek, doc)
+                    counted = self._checked(ek, ens, doc, notes) if doc else None
+                    if counted:
+                        evidence[ek] = counted
                         frontier.append((ek, ens, depth + 1))
-        return evidence, links
+        return evidence, links, sorted(set(notes))
 
     @staticmethod
     def _is_type(doc: dict) -> bool:
@@ -307,9 +335,9 @@ class Rescorer:
             return []
         group, rivals = self._group(doc)
         heuristics = self.heuristics()
-        own = {}
+        own, remarks = {}, {}
         for key, d in group.items():
-            evidence, links = self._graph(key, d["metadata"].get("namespace"))
+            evidence, links, remarks[key] = self._graph(key, d["metadata"].get("namespace"))
             own[key] = score_node(key, evidence, links, heuristics, self.method)
         # A subtype entails its supertypes (rdfs:subClassOf): a type is at least as justified as any type that entails it.
         entailers, results, notes = self._entailers(group), {}, {}
@@ -317,8 +345,11 @@ class Rescorer:
             best = max([key] + entailers[key], key=lambda k: own[k].score)
             results[key] = own[best]
             if best != key:
+                remarks[key] = remarks[best]
                 notes[key] = f"Entailed by {group[best]['metadata']['name']} through rdfs:subClassOf"
         m = margins({k: r.score for k, r in results.items()}, rivals)
+        c = self.corpus(ns)
+        against = {"againstCorpus": of(c.current)} if c and c.current else {}
         stamp = self.now().isoformat(timespec="seconds")
         status = {key: self._current_status(d) for key, d in group.items()}
         deps = {key: self._dependents(d) + len(entailers[key]) for key, d in group.items()}
@@ -335,6 +366,7 @@ class Rescorer:
             done.add(key)
             r, g = results[key], gates[key]
             measured = {k: round(v, 6) for k, v in (("fidelity", r.fidelity), ("veracity", r.veracity)) if v is not None}
+            said = ". ".join(([notes[key]] if key in notes else []) + remarks[key])
             docs.append({
                 "apiVersion": EV_API, "kind": "Assessment",
                 "metadata": {"name": f"{d['metadata']['name']}-assessment", "namespace": d["metadata"].get("namespace")},
@@ -342,9 +374,9 @@ class Rescorer:
                     "assesses": of(d), "score": round(r.score, 6), **measured,
                     "margin": round(m[key], 6), "supportSources": r.support_sources,
                     "refuteSources": r.refute_sources, "depth": r.depth, "dependents": deps[key], "gate": gate_ref(g),
-                    "computedBy": ref(EV_API, "eval", "Method", self.method.name)},
+                    "computedBy": ref(EV_API, "eval", "Method", self.method.name), **against},
                     "prov": {"generatedAtTime": {"value": stamp, "datatype": "xsd:dateTime"}},
-                    **({"rdfs": {"comment": {"value": notes[key], "language": "en"}}} if key in notes else {})}})
+                    **({"rdfs": {"comment": {"value": said, "language": "en"}}} if said else {})}})
             st = self._status(d, g, status[key])
             if st:
                 docs.append(st)

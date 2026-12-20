@@ -11,6 +11,7 @@ class FakeChthonios:
     def __init__(self, docs=()):
         self.docs = {}
         self.applied, self.deleted = [], []
+        self.documents, self.reads = {}, []
         for d in docs:
             self._put(d)
 
@@ -41,3 +42,7 @@ class FakeChthonios:
     def delete(self, api, ns, kind, name):
         self.deleted.append((api, ns, kind, name))
         self.docs.pop((api, ns, kind, name.lower()), None)
+
+    def document(self, ns, name):
+        self.reads.append((ns, name))
+        return self.documents.get((ns, name))

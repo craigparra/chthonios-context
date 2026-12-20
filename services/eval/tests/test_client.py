@@ -65,3 +65,12 @@ def test_apply_posts_yaml():
 def test_delete_tolerates_missing():
     c = client_with(lambda req: httpx.Response(404))
     c.delete("eval.chthonios.org/v1", "acme", "Assessment", "gone-assessment")
+
+
+def test_document_reads_bytes_and_a_missing_one_is_none():
+    def handler(req):
+        return httpx.Response(200, content=b"caf\xc3\xa9") if req.url.raw_path == b"/iac/documents/acme/a%20b.md" else httpx.Response(404)
+
+    c = client_with(handler)
+    assert c.document("acme", "a b.md") == b"caf\xc3\xa9"
+    assert c.document("acme", "nope.md") is None

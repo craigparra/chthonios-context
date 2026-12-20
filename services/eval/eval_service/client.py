@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from urllib.parse import quote
+
 import httpx
 import yaml
 
@@ -21,6 +23,13 @@ class Chthonios:
             return None
         r.raise_for_status()
         return r.json()
+
+    def document(self, ns: str, name: str) -> bytes | None:
+        r = self.http.get(f"{self.base}/documents/{quote(ns)}/{quote(name)}")
+        if r.status_code in (403, 404):
+            return None
+        r.raise_for_status()
+        return r.content
 
     def _paged(self, url: str, params: list[tuple[str, str]]) -> list[dict]:
         out, offset = [], 0
