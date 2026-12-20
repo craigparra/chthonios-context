@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chthonios Context | Bossfight</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#102e38;--blue:#175360;--sea:#0c706a;--line:#cdd8d5;--mint:#b7ecd5;--paper:#f7f8f5;--gold:#f1bd7d}
+body{margin:0;background:var(--paper);color:var(--ink);font:clamp(16px,1.22vw,21px)/1.45 "Inter","Helvetica Neue",Arial,sans-serif}
+button,input{font:inherit;cursor:pointer;accent-color:var(--sea)}
+button{background:none;border:0;color:inherit;padding:0}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #d7923a;outline-offset:4px}
+header,footer,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header{background:#0b2834;color:white;padding:17px 5vw}
+.brand{font-size:21px;letter-spacing:-.04em;font-weight:650}
+.brand span{color:var(--mint);font-weight:400}
+small,.kicker,.status,footer>span{font:600 12px/1.45 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase}
+small,.kicker{color:var(--sea)}
+header small,.dark small{color:var(--mint)}
+main,nav,footer{width:min(90%,1540px);margin:auto}
+nav{overflow:auto;border-bottom:1px solid var(--line);justify-content:flex-start;gap:3vw}
+nav button{padding:15px 0 12px;white-space:nowrap;color:#52666b;font-size:14px;border-bottom:3px solid transparent}
+nav [aria-current]{border-color:var(--sea);color:var(--sea);font-weight:bold}
+section{padding:clamp(24px,4.7vh,68px) 0;min-height:min(73vh,855px);align-content:center}
+h1,h2{font:normal clamp(42px,4.65vw,86px)/1.04 Georgia,serif;letter-spacing:-.048em;margin:16px 0 22px;text-wrap:balance}
+h1{font-size:clamp(48px,5.3vw,96px)}
+em{color:var(--sea)}
+h3{font-size:1.2em;letter-spacing:-.025em;margin:5px 0}
+p{margin:8px 0 16px;color:#435c62;max-width:78ch}
+.lead{font-size:1.13em;max-width:70ch}
+.split{display:grid;grid-template-columns:1fr 1.08fr;gap:5vw;align-items:center}
+.dark{background:linear-gradient(124deg,#0b2937,#13454c);color:white;padding:clamp(21px,2.4vw,44px);border-radius:6px}
+.dark p{color:#d2e3e4}
+.dark p:last-child{margin-bottom:0}
+.dark strong,.big{font:normal clamp(28px,2.7vw,48px)/1.14 Georgia,serif;letter-spacing:-.03em;display:block;margin:14px 0}
+.stack{display:grid;gap:7px;padding:12px 0}
+.layer{position:relative;padding:13px 20px;margin-inline:var(--inset);background:var(--tone);color:white;box-shadow:0 4px 0 #09283522;border-radius:3px}
+.layer b{font-size:1.04em;display:block}
+.layer span{display:block;font-size:.84em;opacity:.96}
+.layer:first-child{color:#133942}
+.legend{display:flex;justify-content:space-between;font-size:.79em;color:#486066;margin-top:6px}
+.line{border-top:1px solid var(--line);padding:14px 0}
+.line p{margin:4px 0;font-size:.94em}
+.columns{display:grid;grid-template-columns:repeat(3,1fr);gap:3vw;margin-top:28px}
+.columns article{border-top:2px solid var(--sea);padding-top:15px}
+.columns p,.note,details{font-size:.9em}
+.note{color:#50696e;margin:18px 0 0}
+.rail{display:flex;align-items:stretch;gap:30px;margin:32px 0}
+.rail>div{flex:1;padding:20px 16px;position:relative;background:#dfece8;border-top:3px solid var(--sea)}
+.rail>div+div:before{content:'→';position:absolute;left:-26px;top:40%;color:var(--sea)}
+.rail b{display:block;margin-bottom:8px}
+.rail span{display:block;font-size:.87em}
+.rail>div:last-child{background:var(--ink);color:white}
+.choices,footer div{display:flex;gap:8px;flex-wrap:wrap}
+.choices{margin:18px 0}
+.choices button,footer button,#play{border:1px solid #a5b6b5;padding:8px 15px;font-size:15px;border-radius:4px}
+.choices [aria-pressed=true],#next,#play{background:var(--ink);border-color:var(--ink);color:white}
+button:disabled{opacity:.4;cursor:default}
+footer{border-top:1px solid var(--line);padding:14px 0 22px}
+footer>span{color:#50686d}
+@media(max-width:850px){
+ .split,.columns{grid-template-columns:1fr;gap:20px}
+ .rail{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+ .rail>div+div:before{display:none}
+ .layer{margin-inline:calc(var(--inset) / 2);padding:12px}
+ header small{display:none}
+ nav{gap:22px}
+ section{min-height:auto}
+ footer button,.choices button{padding:8px 10px}
+ .origin{font-size:.87em}
+ .consumer{padding:10px}
+ .network{grid-template-columns:1fr 10% 1.2fr}
+ .rail>div{padding:12px}
+ .row{flex-wrap:wrap}
+}
+@media(min-width:851px){
+ section{min-height:calc(100svh - 196px);padding:2.5vh 0}
+ h2{font-size:min(4.4vw,6.7vh);margin:12px 0 18px}
+ .line{padding:10px 0}
+}
+@media(min-width:851px) and (max-height:800px){
+ body{font-size:16px;line-height:1.35}
+ header{padding-block:10px}
+ nav button{padding-block:10px}
+ section{min-height:calc(100svh - 165px);padding:14px 0}
+ .layer{padding-block:9px}
+ .dark{padding:22px}
+ .choices{margin:10px 0}
+ .line{padding:7px 0}
+ .note{margin-top:10px}
+ .rail{margin:20px 0}
+ #scrub{margin:8px 0}
+ footer{padding-block:10px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{header,footer,nav,#play,input{display:none}section[hidden],section{display:block;break-after:page;min-height:0}body{print-color-adjust:exact;font-size:14px}h1,h2{font-size:38px}.choices button[aria-pressed=false]{display:none}}
+#player{display:flex;flex-direction:column;gap:18px;margin:22px 0}
+#steps{display:flex;align-items:end;gap:4px;height:76px}
+#steps i{flex:1;background:#628483;height:5px}
+#steps [data-sound=K]{height:100%;background:var(--mint)}
+#steps [data-sound=S]{height:68%;background:var(--gold)}
+#steps [data-sound=h]{height:32%;background:#8abcbf}
+#steps i.now{background:white;box-shadow:0 0 12px #e9fff8}
+#listen{background:var(--mint);padding:9px 18px;color:var(--ink);border-radius:4px;align-self:start;font-weight:600}
+#hits{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;margin:24px 0}
+#hits i{height:26px;border-radius:3px;background:#517077}
+#hits .cue{background:var(--mint)}
+#hits .extra{background:var(--gold)}
+.result{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:9px 16px;align-items:center;border-bottom:1px solid var(--line);padding:16px 0}
+.result b{grid-row:span 2}
+.result i{height:7px;background:linear-gradient(to right,var(--sea) var(--width),#d4dfdb var(--width))}
+.result:last-child{color:var(--sea);font-weight:bold}
+section[data-title="The rematch"] .choices{margin:12px 0 0}
+section[data-title="The rematch"] .note{margin-top:10px}
+@media(max-width:800px){#steps{gap:2px}.result{font-size:15px;gap:8px}}
+@media(max-height:800px) and (min-width:851px){#steps{height:50px}#player{margin:12px 0;gap:10px}h1{font-size:4.6vw}}
+</style>
+</head>
+<body>
+<header><div class="brand">chthonios <span>/ context</span></div><small>Bossfight &nbsp; / &nbsp; Inside the studio</small></header>
+<nav aria-label="Briefing chapters"></nav>
+<main>
+<section data-title="The brief">
+<div class="split">
+<div><div class="kicker">Bossfight · A Chthonios thought experiment</div>
+<h1>The door blows open. <em>Where’s the beat?</em></h1>
+<p class="lead">A game director, a composer and an engineer want a one-button drum machine. Hit play, the boss walks in, and the music loops cleanly. Even on a five-year-old phone.</p>
+<p>They give a team of agents one weekend, 48 builds and permission to ship if more tracks fit unseen scenes without editing and every loop plays cleanly.</p></div>
+<div>
+<div class="dark"><small>From the studio session · Two bars</small>
+<strong id="track"></strong>
+<div id="player"><div id="steps" aria-hidden="true"></div><button id="listen">▶ Hear beat</button></div>
+<p id="description"></p></div>
+<div class="choices" id="tracks"></div>
+<p class="note">The studio and results are fictional. The beats play in your browser.</p>
+</div></div>
+</section>
+<section data-title="Who does what" hidden>
+<div class="split">
+<div><div class="kicker">The Chthonios vision</div>
+<h2>Three people set the direction. <em>Who does the work?</em></h2>
+<p class="lead">The expert panel agrees on what good sounds like and what the team can spend. Then the agents take it from there.</p>
+<p>The coordinating agents, called the secretariat, split the job into rhythm, timing and playback. They commission alternatives, bring in independent judges and send promising ideas back for another round.</p>
+<p>When a creative choice falls outside the brief, the panel gets a question it can actually answer.</p></div>
+<div><div class="legend"><span>↑ Results and challenges</span><span>Direction and authority ↓</span></div>
+<div class="stack">
+<div class="layer" style="--tone:#afe3cb;--inset:9%"><b>Expert panel</b><span>Sets the brief, budget and release rules</span></div>
+<div class="layer" style="--tone:#11776e;--inset:7%"><b>Agent secretariat</b><span>Commissions work and arranges independent review</span></div>
+<div class="layer" style="--tone:#146469;--inset:5%"><b>Delivery and evaluation agents</b><span>Build, test, challenge and refine the candidates</span></div>
+<div class="layer" style="--tone:#185160;--inset:3%"><b>Shared skills</b><span>Agents can reuse a technique or try a different version</span></div>
+<div class="layer" style="--tone:#163f50;--inset:1.5%"><b>Context pack</b><span>Links claims to sources, recordings and test results</span></div>
+<div class="layer" style="--tone:#0b2937;--inset:0%"><b>Integration as Code</b><span>Manages custom resources, permissions and events</span></div>
+</div></div></div>
+</section>
+<section data-title="The auditions" hidden>
+<div class="kicker">First round · 24 builds</div>
+<h2>One brief. <em>Very different ideas.</em></h2>
+<p class="lead">The agents try different combinations of rhythm, sounds and timing. Each build comes with a record of the source material, model, skills and tools that produced it.</p>
+<div class="split">
+<div><div id="studio"></div><div class="choices" id="auditions"></div></div>
+<div><small>What the team learned</small><div class="big" id="trait"></div><p id="takeaway"></p>
+<div class="line"><b>Why keep the losing takes?</b><p>Another agent can pick up the exact version, change one ingredient and find out whether that made the difference.</p></div></div></div>
+</section>
+<section data-title="The judging" hidden>
+<div class="kicker">Independent review · Eight cues in a scene</div>
+<h2>The highest score went to <em>the worst drummer.</em></h2>
+<div class="split">
+<div><p class="lead">The judges gave a point for every cue the drummer hit. Shredder hit all eight. It also hit everything in between.</p>
+<p>An editing agent tried to fit dialogue over the track. Good luck hearing the villain.</p>
+<div class="choices" id="judges"></div>
+<p id="judgeText" aria-live="polite"></p></div>
+<div class="dark"><small id="chartTitle"></small><strong id="chartScore"></strong><div id="hits" aria-hidden="true"></div><p id="legend"></p></div>
+</div>
+<p class="note">The agents kept the recordings and the observations, so they could test a better scoring rule without spending another weekend rebuilding the app.</p>
+</section>
+<section data-title="The rematch" hidden>
+<div class="kicker">Second round · 24 more builds</div>
+<h2>Keep the groove. <em>Borrow the clock.</em></h2>
+<p class="lead">The agents pair Goblin’s rhythm with Brick’s timing. Testers run ten new scenes three times each.</p>
+<div class="split"><div><div id="finalists"></div><div class="choices" id="finalChoices"></div></div>
+<div><small>Results across 30 trials per build</small>
+<div id="results"></div>
+<p class="note">Usable takes fit the cut. Clean loops play without gaps.</p></div></div>
+<p class="note"><b>Hybrid ships.</b> It beats the current version on usable takes and loops cleanly every time. The release agent has the panel’s go-ahead.</p>
+</section>
+<section data-title="The trade-off" hidden>
+<div class="kicker">Back to the panel</div>
+<h2>Does the villain get <em>the last word?</em></h2>
+<div class="split">
+<div class="dark"><small>From the agent secretariat</small><strong>“The speech starts on the downbeat. Which one gets to be loud?”</strong><p>The studio wants to use Bossfight under dialogue. The original brief covered entrances. Now two creative goals are competing for the same second.</p></div>
+<div><div class="line"><small>Game director</small><h3>“I paid for that line. Let’s hear it.”</h3><p>The panel gives dialogue priority, keeps the phone requirement and agrees on a budget for another round.</p></div>
+<div class="line"><small>Agent team</small><h3>Try a quieter beat under speech.</h3><p>One agent builds a version that lowers the drums when speech starts. Others test whether listeners can follow the line and still feel the entrance.</p></div>
+<p class="note">The team records who changed the brief and why. The original release decision still applies to scenes without dialogue.</p></div>
+</div>
+</section>
+<section data-title="After launch" hidden>
+<div class="kicker">A month later · Learning from real use</div>
+<h2>The loop was perfect. <em>The entrance was late.</em></h2>
+<div class="rail">
+<div><b>Notice the workaround</b><span>Editors keep shifting Hybrid’s first beat earlier on older phones.</span></div>
+<div><b>Reopen the decision</b><span>An agent follows the winning build back to the test. The timer started after the audio loaded.</span></div>
+<div><b>Change the test</b><span>Start the clock when the door blows open. Repeat the comparison on phones loading the track for the first time.</span></div>
+<div><b>Pass it on</b><span>Save the test, the reason it changed and the limits of the original result for the next team.</span></div>
+</div>
+<div class="split"><div class="line"><small>What teams can use today</small><p>Chthonios stores shared knowledge, evidence and versioned skills. The agent toolkit can replay decisions, compare recorded trials and reassess work with a revised scorecard.</p></div>
+<div class="line"><small>Where this is going</small><p>Persistent agents could follow a release into use and start the next experiment within their remit. The same idea works for a song in a film or a screenplay at a table read. How did it land?</p></div></div>
+</section>
+</main>
+<footer><span id="progress" aria-live="polite"></span><div><button id="back">← Back</button><button id="next">Next →</button></div></footer>
+<script>
+const get = id => document.getElementById(id);
+function set(id, value) {
+  get(id).textContent = value;
+}
+function button(parent, label, action) {
+  const element = document.createElement('button');
+  element.textContent = label;
+  element.onclick = action;
+  parent.append(element);
+  return element;
+}
+function select(group, index) {
+  Array.from(get(group).children).forEach((item, i) => {
+    item.setAttribute('aria-pressed', String(i === index));
+  });
+}
+function choices(group, labels, render) {
+  labels.forEach((label, i) => button(get(group), label, () => {
+    select(group, i);
+    render(i);
+  }));
+  get(group).firstChild.click();
+}
+const beats = {
+  old:      'K...S...K...S...K...S...K...S...',
+  brick:    'K...K...K...K...K...K...K...K...',
+  goblin:   'K.h.S..K.hK.S.h.K..KS.h..KK.S.Sh',
+  shredder: 'KhhhShKhKhhhShKhKhhhShKhKhhhSSSh',
+  hybrid:   'K...S..KK...S.h.K..KS...K.K.S.Sh'
+};
+let context;
+let playback;
+function stopBeat() {
+  if (!playback) return;
+  cancelAnimationFrame(playback.frame);
+  playback.bus.disconnect();
+  playback = null;
+  get('steps').querySelector('.now')?.classList.remove('now');
+  get('listen').textContent = '▶ Hear beat';
+}
+function drum(bus, sound, at) {
+  const tone = context.createOscillator();
+  const volume = context.createGain();
+  const kick = sound === 'K';
+  const hat = sound === 'h';
+  tone.type = kick ? 'sine' : hat ? 'square' : 'triangle';
+  tone.frequency.setValueAtTime(kick ? 165 : hat ? 6100 : 510, at);
+  tone.frequency.exponentialRampToValueAtTime(kick ? 46 : hat ? 4100 : 145, at + 0.07);
+  volume.gain.setValueAtTime(kick ? 0.32 : hat ? 0.018 : 0.16, at);
+  volume.gain.exponentialRampToValueAtTime(0.0001, at + (kick ? 0.32 : hat ? 0.045 : 0.17));
+  tone.connect(volume).connect(bus);
+  tone.start(at);
+  tone.stop(at + 0.33);
+}
+function audition(key) {
+  stopBeat();
+  get('player').hidden = !key;
+  if (!key) return;
+  const pattern = beats[key];
+  const steps = get('steps');
+  steps.replaceChildren();
+  for (const sound of pattern) {
+    const cell = document.createElement('i');
+    cell.dataset.sound = sound;
+    steps.append(cell);
+  }
+  get('listen').onclick = async () => {
+    if (playback) return stopBeat();
+    context ??= new AudioContext();
+    const bus = context.createGain();
+    const session = {bus};
+    playback = session;
+    await context.resume();
+    if (session !== playback) return;
+    bus.connect(context.destination);
+    const start = context.currentTime + 0.04;
+    Array.from(pattern).forEach((sound, i) => {
+      if (sound !== '.') drum(bus, sound, start + i / 8);
+    });
+    get('listen').textContent = '■ Stop';
+    function drawStep() {
+      const step = Math.floor((context.currentTime - start) * 8);
+      if (step >= pattern.length) return stopBeat();
+      steps.querySelector('.now')?.classList.remove('now');
+      steps.children[step]?.classList.add('now');
+      session.frame = requestAnimationFrame(drawStep);
+    }
+    drawStep();
+  };
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) stopBeat();
+});
+const takes = {
+  old: ['The current version','Here’s what the studio uses today.'],
+  brick: ['Brick','Steady and spare. The sort of drummer who arrives early to help set up.'],
+  goblin: ['Goblin','A little restless. Listen for the extra kicks just before the beat.'],
+  shredder: ['Shredder','Somewhere in here there’s a rest. Just kidding.'],
+  hybrid: ['Hybrid','Goblin’s offbeat kicks, with Brick keeping time.']
+};
+const deck = get('player').parentElement;
+const home = deck.parentElement;
+function mountPlayer(container, key) {
+  stopBeat();
+  container.prepend(deck);
+  set('track', takes[key][0]);
+  set('description', takes[key][1]);
+  audition(key);
+}
+function makeAuditions(id, target, keys, describe) {
+  choices(id, keys.map(key => takes[key][0]), index => {
+    mountPlayer(target, keys[index]);
+    describe?.(index);
+  });
+}
+makeAuditions('tracks', home, ['old','hybrid']);
+makeAuditions('auditions', get('studio'), ['brick','goblin','shredder'], index => {
+  const notes = [
+    ['Brick keeps time.', 'It runs cleanly even on the cheapest test phone. The editors would love a little more surprise.'],
+    ['Goblin has the groove.', 'The editors love the fills. On a slower phone, the audio sometimes catches as the loop starts over.'],
+    ['Shredder never misses.', 'The scoring system loves it. The dialogue editor has a slightly different view.']
+  ];
+  set('trait', notes[index][0]);
+  set('takeaway', notes[index][1]);
+});
+makeAuditions('finalChoices', get('finalists'), ['hybrid','old','goblin']);
+const finalists = [['Current version',18,30],['Goblin',25,27],['Hybrid',27,30]];
+for (const [name, usable, clean] of finalists) {
+  const row = document.createElement('div');
+  row.className = 'result';
+  row.innerHTML = '<b>' + name + '</b><span>' + usable + ' usable</span><span>' + clean + ' clean</span>';
+  for (const count of [usable, clean]) {
+    const bar = document.createElement('i');
+    bar.style.setProperty('--width', count / 30 * 100 + '%');
+    row.append(bar);
+  }
+  get('results').append(row);
+}
+choices('judges', ['First score','Test the judge','Revised score'], i => {
+  set('chartTitle', ['Cues hit','Same score, 24 extra hits','Hits that landed on a cue'][i]);
+  set('chartScore', ['8 out of 8','Still 8 out of 8','8 out of 32'][i]);
+  set('judgeText', [
+    'The first scorecard checks whether every cue has a hit. It gives Shredder full marks.',
+    'A second agent takes a good track and adds 24 unwanted hits. The score stays perfect. Now they know what the test missed.',
+    'The judges also count how many hits belong in the scene. Only a quarter of Shredder’s hits land on a cue.'
+  ][i]);
+  set('legend', i ? 'Green marks the eight cues. Orange marks the extra hits.' : 'Green marks the eight cues. The judge ignores the grey slots.');
+  get('hits').replaceChildren();
+  for (let n = 0; n < 32; n++) {
+    const cell = document.createElement('i');
+    cell.className = n % 4 === 0 ? 'cue' : i ? 'extra' : '';
+    get('hits').append(cell);
+  }
+});
+const slides = Array.from(document.querySelectorAll('main section'));
+const nav = document.querySelector('nav');
+let current = 0;
+function show(index) {
+  stopBeat();
+  current = Math.max(0, Math.min(index, slides.length - 1));
+  if ([0, 2, 4].includes(current)) {
+    slides[current].querySelector('[aria-pressed="true"]').click();
+  }
+  slides.forEach((slide, i) => {
+    slide.hidden = i !== current;
+    nav.children[i].removeAttribute('aria-current');
+  });
+  const active = nav.children[current];
+  active.setAttribute('aria-current', 'page');
+  active.scrollIntoView({block:'nearest', inline:'nearest'});
+  get('back').disabled = current === 0;
+  set('next', current === slides.length - 1 ? 'Overview ↺' : 'Next →');
+  set('progress', (current + 1) + ' / ' + slides.length + ' · ' + slides[current].dataset.title);
+  window.scrollTo(0, 0);
+}
+slides.forEach((slide, i) => button(nav, slide.dataset.title, () => show(i)));
+get('back').onclick = () => show(current - 1);
+get('next').onclick = () => show((current + 1) % slides.length);
+document.addEventListener('keydown', e => {
+  if (e.target.matches('input') || e.altKey || e.ctrlKey || e.metaKey) return;
+  if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+    e.preventDefault();
+    show(current + (e.key === 'ArrowRight' ? 1 : -1));
+  }
+});
+show(0);
+</script>
+</body>
+</html>
