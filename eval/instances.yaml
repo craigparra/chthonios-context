@@ -720,6 +720,26 @@ spec:
 apiVersion: eval.chthonios.org/v1
 kind: Access
 metadata:
+  name: guarded
+  namespace: eval
+spec:
+  skos:
+    inScheme:
+      namespace: eval
+      apiVersion: skos.chthonios.org/v1
+      kind: ConceptScheme
+      name: AccessScheme
+    prefLabel:
+      value: guarded
+      language: en
+    notation: guarded
+    definition:
+      value: 'Web research may use public terms only: standards, products, technologies, laws and general concepts. Set by the ontologist.'
+      language: en
+---
+apiVersion: eval.chthonios.org/v1
+kind: Access
+metadata:
   name: closed
   namespace: eval
 spec:

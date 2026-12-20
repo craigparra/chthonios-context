@@ -59,9 +59,10 @@ Each member of a corpus has an `eval:genre`, a concept in `GenreScheme` (`agent-
 | Access | Meaning |
 |---|---|
 | `open` | Words from it may leave the corpus, so web research may run. The default |
+| `guarded` | Web research may use public terms only: standards, products, technologies, laws and general concepts. Never a quotation, an internal name, a person or an amount. A check compares each query with the sources, but it can miss a paraphrase that reveals something |
 | `closed` | Words from it must not leave the corpus. Set by the ontologist, not inferred from markings |
 
-A corpus is closed at a version if any member is. A session's driver is the ontologist, or a persona a pipeline acts as (`prov:actedOnBehalfOf` a person). Research in a session may use the driver's connections (`eval:connectedTo`), whatever the access, and, on an open corpus, the web and models. Evidence with the basis `web` counts for nothing on a closed corpus. An assessment records the corpus version it was computed against (`eval:againstCorpus`), when the namespace has one current version.
+A corpus takes the most restrictive access of its members at that version. A session's driver is the ontologist, or a persona a pipeline acts as (`prov:actedOnBehalfOf` a person). Research in a session may use the driver's connections (`eval:connectedTo`), whatever the access, and, as far as the access allows, the web and models. Evidence with the basis `web` counts for nothing on a closed corpus. An assessment records the corpus version it was computed against (`eval:againstCorpus`), when the namespace has one current version.
 
 ## Coverage
 

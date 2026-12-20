@@ -1309,6 +1309,20 @@ spec:
 apiVersion: iac.chthonios.org/v1
 kind: Resource
 metadata:
+  name: guarded
+  namespace: eval
+spec:
+  rdf:
+    type: eval:Access
+  skos:
+    inScheme: eval:AccessScheme
+    prefLabel: { value: "guarded", language: en }
+    notation: "guarded"
+    definition: { value: "Web research may use public terms only: standards, products, technologies, laws and general concepts. Set by the ontologist.", language: en }
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
   name: closed
   namespace: eval
 spec:

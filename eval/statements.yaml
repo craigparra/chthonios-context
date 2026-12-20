@@ -9262,6 +9262,104 @@ spec:
 apiVersion: context.chthonios.org/v1
 kind: Statement
 metadata:
+  name: guarded-a-eval-Access
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: eval.chthonios.org/v1
+    kind: Access
+    name: guarded
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Access
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: guarded-skos-inScheme-eval-AccessScheme
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: eval.chthonios.org/v1
+    kind: Access
+    name: guarded
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: inScheme
+  object:
+    namespace: eval
+    apiVersion: skos.chthonios.org/v1
+    kind: ConceptScheme
+    name: AccessScheme
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: guarded-skos-prefLabel
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: eval.chthonios.org/v1
+    kind: Access
+    name: guarded
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: prefLabel
+  object: { value: "guarded", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: guarded-skos-notation
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: eval.chthonios.org/v1
+    kind: Access
+    name: guarded
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: notation
+  object: "guarded"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: guarded-skos-definition
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: eval.chthonios.org/v1
+    kind: Access
+    name: guarded
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: definition
+  object: { value: "Web research may use public terms only: standards, products, technologies, laws and general concepts. Set by the ontologist.", language: en }
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
   name: closed-a-eval-Access
   namespace: eval
 spec:
