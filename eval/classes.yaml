@@ -188,3 +188,18 @@ spec:
       name: Entity
     label: corpus gap
     comment: A part of a source that the Statements don't capture. Its rdfs:comment gives the reason.
+---
+apiVersion: owl.chthonios.org/v1
+kind: Class
+metadata:
+  name: Verdict
+  namespace: eval
+spec:
+  rdfs:
+    subClassOf:
+      namespace: prov
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: Entity
+    label: verdict
+    comment: One judgement on whether a claim says what its passage says, or whether a unit's claims leave anything out. A newer verdict on the same claim or unit replaces it.

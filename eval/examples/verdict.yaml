@@ -1,0 +1,62 @@
+# Two verdicts from a corpus check: one claim that says more than its passage, and one unit whose claims leave out an
+# exception. The agents server writes them. A newer verdict on the same claim or unit replaces it.
+---
+apiVersion: eval.chthonios.org/v1
+kind: Verdict
+metadata:
+  name: faithful-s02-c01
+  namespace: eval-demo
+spec:
+  rdfs:
+    comment:
+      value: The passage gives suppliers five business days. The claim says two.
+      language: en
+  eval:
+    question: faithful
+    claim: s02-c01
+    inSource: { namespace: eval-demo, apiVersion: bibo.chthonios.org/v1, kind: Manual, name: supplier-handbook }
+    sourceDigest: 9f2c4e1a7b3d5f60812a4c6e8b0d2f4a6c8e0b2d4f6a8c0e2b4d6f8a0c2e4b6d
+    revisions: '[{"name": "supplier-handbook-s02-c01-1", "revision": "1"}, {"name": "supplier-handbook-s02-c01-2", "revision": "1"}]'
+    judgedText: |-
+      Passage: Suppliers must notify the Trust of any delay within five business days.
+      Claim: Suppliers must notify the Trust of a delay within 2 days.
+    answer: overstated
+    votes: '{"overstated": 3}'
+    correction: Suppliers must notify the Trust of any delay within five business days.
+    judgedBy: agents-server
+    judgeModel: deepseek-v4.1-flash
+    judgeProvider: opencode
+    skillVersion: task-claim-check-1
+    personaVersion: checker-1
+  prov:
+    generatedAtTime: "2026-12-21T10:00:00Z"
+---
+apiVersion: eval.chthonios.org/v1
+kind: Verdict
+metadata:
+  name: complete-supplier-handbook-u2-cfa2
+  namespace: eval-demo
+spec:
+  rdfs:
+    comment:
+      value: The claims leave out the exception for emergency orders.
+      language: en
+  eval:
+    question: complete
+    unit: u2-cfa2
+    inSource: { namespace: eval-demo, apiVersion: bibo.chthonios.org/v1, kind: Manual, name: supplier-handbook }
+    sourceDigest: 9f2c4e1a7b3d5f60812a4c6e8b0d2f4a6c8e0b2d4f6a8c0e2b4d6f8a0c2e4b6d
+    revisions: '[{"name": "supplier-handbook-s02-c03-1", "revision": "2"}]'
+    judgedText: |-
+      Unit: Orders are confirmed within one day, except emergency orders, which are confirmed at once.
+      Claims: Orders are confirmed within one day.
+    answer: incomplete
+    votes: '{"incomplete": 2, "complete": 1}'
+    omissions: '[{"kind": "exception", "words": "except emergency orders, which are confirmed at once", "add": "Emergency orders are confirmed at once."}]'
+    judgedBy: agents-server
+    judgeModel: deepseek-v4.1-flash
+    judgeProvider: opencode
+    skillVersion: task-unit-check-1
+    personaVersion: checker-1
+  prov:
+    generatedAtTime: "2026-12-21T10:00:00Z"

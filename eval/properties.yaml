@@ -848,16 +848,15 @@ spec:
   rdfs:
     label: unit
     comment: The unit's identifier in the ledger of its source.
-    domain:
-      namespace: eval
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: CorpusGap
     range:
       namespace: xsd
       apiVersion: rdfs.chthonios.org/v1
       kind: Datatype
       name: string
+  schema:
+    domainIncludes:
+    - eval:CorpusGap
+    - eval:Verdict
 ---
 apiVersion: owl.chthonios.org/v1
 kind: DatatypeProperty
@@ -873,6 +872,301 @@ spec:
       apiVersion: owl.chthonios.org/v1
       kind: Class
       name: CorpusGap
+    range:
+      namespace: xsd
+      apiVersion: rdfs.chthonios.org/v1
+      kind: Datatype
+      name: string
+---
+apiVersion: owl.chthonios.org/v1
+kind: DatatypeProperty
+metadata:
+  name: question
+  namespace: eval
+spec:
+  rdfs:
+    label: question
+    comment: 'What was asked: faithful, whether a claim says what its passage says, or complete, whether a unit''s claims leave anything out.'
+    domain:
+      namespace: eval
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: Verdict
+    range:
+      namespace: xsd
+      apiVersion: rdfs.chthonios.org/v1
+      kind: Datatype
+      name: string
+---
+apiVersion: owl.chthonios.org/v1
+kind: DatatypeProperty
+metadata:
+  name: claim
+  namespace: eval
+spec:
+  rdfs:
+    label: claim
+    comment: The identifier of the claim judged, for the question faithful.
+    domain:
+      namespace: eval
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: Verdict
+    range:
+      namespace: xsd
+      apiVersion: rdfs.chthonios.org/v1
+      kind: Datatype
+      name: string
+---
+apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
+  name: inSource
+  namespace: eval
+spec:
+  rdfs:
+    label: in source
+    comment: The corpus member whose text was judged.
+    domain:
+      namespace: eval
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: Verdict
+---
+apiVersion: owl.chthonios.org/v1
+kind: DatatypeProperty
+metadata:
+  name: sourceDigest
+  namespace: eval
+spec:
+  rdfs:
+    label: source digest
+    comment: The SHA-256 of the member's bytes when it was judged, in hex. The verdict is current while it is unchanged.
+    domain:
+      namespace: eval
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: Verdict
+    range:
+      namespace: xsd
+      apiVersion: rdfs.chthonios.org/v1
+      kind: Datatype
+      name: string
+---
+apiVersion: owl.chthonios.org/v1
+kind: DatatypeProperty
+metadata:
+  name: revisions
+  namespace: eval
+spec:
+  rdfs:
+    label: revisions
+    comment: 'The Statements judged, as JSON: each one''s name and revision. The verdict is current while they are unchanged.'
+    domain:
+      namespace: eval
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: Verdict
+    range:
+      namespace: xsd
+      apiVersion: rdfs.chthonios.org/v1
+      kind: Datatype
+      name: string
+---
+apiVersion: owl.chthonios.org/v1
+kind: DatatypeProperty
+metadata:
+  name: judgedText
+  namespace: eval
+spec:
+  rdfs:
+    label: judged text
+    comment: The text the judge saw.
+    domain:
+      namespace: eval
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: Verdict
+    range:
+      namespace: xsd
+      apiVersion: rdfs.chthonios.org/v1
+      kind: Datatype
+      name: string
+---
+apiVersion: owl.chthonios.org/v1
+kind: DatatypeProperty
+metadata:
+  name: answer
+  namespace: eval
+spec:
+  rdfs:
+    label: answer
+    comment: 'The answer: entailed, overstated, unsupported, contradicted, complete, incomplete or unsure. Only entailed and complete pass.'
+    domain:
+      namespace: eval
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: Verdict
+    range:
+      namespace: xsd
+      apiVersion: rdfs.chthonios.org/v1
+      kind: Datatype
+      name: string
+---
+apiVersion: owl.chthonios.org/v1
+kind: DatatypeProperty
+metadata:
+  name: votes
+  namespace: eval
+spec:
+  rdfs:
+    label: votes
+    comment: Each answer the runs gave and how many gave it, as JSON.
+    domain:
+      namespace: eval
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: Verdict
+    range:
+      namespace: xsd
+      apiVersion: rdfs.chthonios.org/v1
+      kind: Datatype
+      name: string
+---
+apiVersion: owl.chthonios.org/v1
+kind: DatatypeProperty
+metadata:
+  name: correction
+  namespace: eval
+spec:
+  rdfs:
+    label: correction
+    comment: For a claim that isn't faithful, the claim as it should read.
+    domain:
+      namespace: eval
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: Verdict
+    range:
+      namespace: xsd
+      apiVersion: rdfs.chthonios.org/v1
+      kind: Datatype
+      name: string
+---
+apiVersion: owl.chthonios.org/v1
+kind: DatatypeProperty
+metadata:
+  name: omissions
+  namespace: eval
+spec:
+  rdfs:
+    label: omissions
+    comment: What a unit's claims leave out, as a JSON list of objects with kind, words and add.
+    domain:
+      namespace: eval
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: Verdict
+    range:
+      namespace: xsd
+      apiVersion: rdfs.chthonios.org/v1
+      kind: Datatype
+      name: string
+---
+apiVersion: owl.chthonios.org/v1
+kind: DatatypeProperty
+metadata:
+  name: judgedBy
+  namespace: eval
+spec:
+  rdfs:
+    label: judged by
+    comment: 'Who judged: agents-server, or person when a person overrules a check.'
+    domain:
+      namespace: eval
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: Verdict
+    range:
+      namespace: xsd
+      apiVersion: rdfs.chthonios.org/v1
+      kind: Datatype
+      name: string
+---
+apiVersion: owl.chthonios.org/v1
+kind: DatatypeProperty
+metadata:
+  name: judgeModel
+  namespace: eval
+spec:
+  rdfs:
+    label: judge model
+    comment: The model that judged.
+    domain:
+      namespace: eval
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: Verdict
+    range:
+      namespace: xsd
+      apiVersion: rdfs.chthonios.org/v1
+      kind: Datatype
+      name: string
+---
+apiVersion: owl.chthonios.org/v1
+kind: DatatypeProperty
+metadata:
+  name: judgeProvider
+  namespace: eval
+spec:
+  rdfs:
+    label: judge provider
+    comment: The provider of that model.
+    domain:
+      namespace: eval
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: Verdict
+    range:
+      namespace: xsd
+      apiVersion: rdfs.chthonios.org/v1
+      kind: Datatype
+      name: string
+---
+apiVersion: owl.chthonios.org/v1
+kind: DatatypeProperty
+metadata:
+  name: skillVersion
+  namespace: eval
+spec:
+  rdfs:
+    label: skill version
+    comment: The kit Version of the task skill that judged.
+    domain:
+      namespace: eval
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: Verdict
+    range:
+      namespace: xsd
+      apiVersion: rdfs.chthonios.org/v1
+      kind: Datatype
+      name: string
+---
+apiVersion: owl.chthonios.org/v1
+kind: DatatypeProperty
+metadata:
+  name: personaVersion
+  namespace: eval
+spec:
+  rdfs:
+    label: persona version
+    comment: The kit Version of the persona that judged.
+    domain:
+      namespace: eval
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: Verdict
     range:
       namespace: xsd
       apiVersion: rdfs.chthonios.org/v1

@@ -49,6 +49,10 @@ def check_file(p, strict=False):
 for p in [f"{v}/{f}.yaml" for v in VOCABS for f in ["classes", "properties", "instances", "statements"]] + \
          ["rdfs/examples.yaml", "context/resources/index.yaml", "eval/gates.yaml", "eval/examples/alice.yaml", "eval/examples/alice-human.yaml", "sdlc/examples/example.yaml", "kit/examples/example.yaml"]:
     check_file(p)
+check_file("eval/examples/verdict.yaml", strict=True)
+_verdict = copy.deepcopy(docs("eval/examples/verdict.yaml")[0])
+_verdict["spec"]["eval"]["verdikt"] = "x"
+check("negative: Verdict with a misspelt eval property", _verdict, False)
 
 # The demo namespace is created separately. Every example resource has a CRD.
 for p in ["context/revisions.yaml", "context/examples/revision.yaml",

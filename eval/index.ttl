@@ -306,12 +306,92 @@ eval:gapIn a owl:ObjectProperty ;
 eval:unit a owl:DatatypeProperty ;
     rdfs:label "unit" ;
     rdfs:comment "The unit's identifier in the ledger of its source." ;
-    rdfs:domain eval:CorpusGap ; rdfs:range xsd:string .
+    schema:domainIncludes eval:CorpusGap, eval:Verdict ; rdfs:range xsd:string .
 
 eval:lines a owl:DatatypeProperty ;
     rdfs:label "lines" ;
     rdfs:comment "The first and last line of the unit, such as 25-25." ;
     rdfs:domain eval:CorpusGap ; rdfs:range xsd:string .
+
+eval:Verdict a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:label "verdict" ;
+    rdfs:comment "One judgement on whether a claim says what its passage says, or whether a unit's claims leave anything out. A newer verdict on the same claim or unit replaces it." .
+
+eval:question a owl:DatatypeProperty ;
+    rdfs:label "question" ;
+    rdfs:comment "What was asked: faithful, whether a claim says what its passage says, or complete, whether a unit's claims leave anything out." ;
+    rdfs:domain eval:Verdict ; rdfs:range xsd:string .
+
+eval:claim a owl:DatatypeProperty ;
+    rdfs:label "claim" ;
+    rdfs:comment "The identifier of the claim judged, for the question faithful." ;
+    rdfs:domain eval:Verdict ; rdfs:range xsd:string .
+
+eval:inSource a owl:ObjectProperty ;
+    rdfs:label "in source" ;
+    rdfs:comment "The corpus member whose text was judged." ;
+    rdfs:domain eval:Verdict .
+
+eval:sourceDigest a owl:DatatypeProperty ;
+    rdfs:label "source digest" ;
+    rdfs:comment "The SHA-256 of the member's bytes when it was judged, in hex. The verdict is current while it is unchanged." ;
+    rdfs:domain eval:Verdict ; rdfs:range xsd:string .
+
+eval:revisions a owl:DatatypeProperty ;
+    rdfs:label "revisions" ;
+    rdfs:comment "The Statements judged, as JSON: each one's name and revision. The verdict is current while they are unchanged." ;
+    rdfs:domain eval:Verdict ; rdfs:range xsd:string .
+
+eval:judgedText a owl:DatatypeProperty ;
+    rdfs:label "judged text" ;
+    rdfs:comment "The text the judge saw." ;
+    rdfs:domain eval:Verdict ; rdfs:range xsd:string .
+
+eval:answer a owl:DatatypeProperty ;
+    rdfs:label "answer" ;
+    rdfs:comment "The answer: entailed, overstated, unsupported, contradicted, complete, incomplete or unsure. Only entailed and complete pass." ;
+    rdfs:domain eval:Verdict ; rdfs:range xsd:string .
+
+eval:votes a owl:DatatypeProperty ;
+    rdfs:label "votes" ;
+    rdfs:comment "Each answer the runs gave and how many gave it, as JSON." ;
+    rdfs:domain eval:Verdict ; rdfs:range xsd:string .
+
+eval:correction a owl:DatatypeProperty ;
+    rdfs:label "correction" ;
+    rdfs:comment "For a claim that isn't faithful, the claim as it should read." ;
+    rdfs:domain eval:Verdict ; rdfs:range xsd:string .
+
+eval:omissions a owl:DatatypeProperty ;
+    rdfs:label "omissions" ;
+    rdfs:comment "What a unit's claims leave out, as a JSON list of objects with kind, words and add." ;
+    rdfs:domain eval:Verdict ; rdfs:range xsd:string .
+
+eval:judgedBy a owl:DatatypeProperty ;
+    rdfs:label "judged by" ;
+    rdfs:comment "Who judged: agents-server, or person when a person overrules a check." ;
+    rdfs:domain eval:Verdict ; rdfs:range xsd:string .
+
+eval:judgeModel a owl:DatatypeProperty ;
+    rdfs:label "judge model" ;
+    rdfs:comment "The model that judged." ;
+    rdfs:domain eval:Verdict ; rdfs:range xsd:string .
+
+eval:judgeProvider a owl:DatatypeProperty ;
+    rdfs:label "judge provider" ;
+    rdfs:comment "The provider of that model." ;
+    rdfs:domain eval:Verdict ; rdfs:range xsd:string .
+
+eval:skillVersion a owl:DatatypeProperty ;
+    rdfs:label "skill version" ;
+    rdfs:comment "The kit Version of the task skill that judged." ;
+    rdfs:domain eval:Verdict ; rdfs:range xsd:string .
+
+eval:personaVersion a owl:DatatypeProperty ;
+    rdfs:label "persona version" ;
+    rdfs:comment "The kit Version of the persona that judged." ;
+    rdfs:domain eval:Verdict ; rdfs:range xsd:string .
 
 # Concept schemes
 
