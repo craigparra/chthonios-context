@@ -22,6 +22,7 @@ A Statement in a context namespace asserts its triple. `eval` records **why** it
 | `Assessment` (⊑ `prov:Entity`) | The current cogency of one Statement, named `<statement>-assessment` | `eval.assesses`, `score`, `fidelity`, `veracity`, `margin`, `supportSources`, `refuteSources`, `depth`, `dependents`, `gate`, `computedBy` |
 | `CorpusAssessment` (⊑ `prov:Entity`) | How much of a corpus its Statements account for, named `<corpus>-assessment` | `eval.againstCorpus`, `unitsCaptured`, `unitsClaimed`, `unitsSkipped`, `unitsGap`, `unitsUnexamined`, `accountedFor`, `completeness`, `skipRate`, `statementsAssessed`, `statementsAccepted`, `agentChecks`, `computedBy` |
 | `CorpusGap` (⊑ `prov:Entity`) | One part of a source that the Statements don't capture | `rdfs.comment` (the reason), `eval.againstCorpus`, `gapIn`, `unit`, `lines` |
+| `Verdict` (⊑ `prov:Entity`) | One judgement on whether a claim says what its passage says, or whether a unit's claims leave anything out | `eval.question`, `claim` or `unit`, `inSource`, `sourceDigest`, `revisions`, `judgedText`, `answer`, `votes`, `correction`, `omissions`, `judgedBy`, `judgeModel`, `judgeProvider`, `skillVersion`, `personaVersion`, `rdfs.comment` (the reason), `prov.generatedAtTime` |
 | `Method` (⊑ `prov:Plan`) | The deterministic method that computes assessments, with its version and parameters | `eval.version`, `eval.parameters` (JSON) |
 | `Heuristic` (⊑ `prov:Plan`) | A modelling rule, written once, that evidence can cite | `rdfs.comment` (the rule), `eval.appliesTo`, `prefers`, `over`, `unless`, `priority`, `weight`, `heuristicMode` |
 | `Corpus` (⊑ `dcmitype:Collection`, `prov:Entity`) | The source material Statements are made from, versioned as members are added | `dcterms.hasPart` (its members), `dcterms.isVersionOf`, `prov.wasRevisionOf` |
@@ -81,6 +82,25 @@ A `CorpusAssessment` counts them. `accountedFor` is the share of units in scope 
 ```
 /namespaces/<ns>/CorpusAssessment?apiVersion=eval.chthonios.org/v1
 /namespaces/<ns>/CorpusGap?apiVersion=eval.chthonios.org/v1
+```
+
+## Verdicts
+
+A check of a corpus asks two questions. Each answer is a `Verdict`.
+
+| `question` | Asks | Named | Passing `answer` | Other answers |
+|---|---|---|---|---|
+| `faithful` | Does the claim say what its passage says? | `faithful-<claim>` | `entailed` | `overstated`, `unsupported`, `contradicted`, `unsure` |
+| `complete` | Do the unit's claims leave anything out? | `complete-<member>-<unit>` | `complete` | `incomplete`, `unsure` |
+
+`unsure` means the runs disagreed, and it doesn't pass. A faulty claim has a `correction`, the claim as it should read. An incomplete unit has `omissions`, a JSON list of what is missing: its `kind` (fact, condition, exception, date, party or modality), the exact `words` in the unit and what to `add`.
+
+There is one verdict for each question and each claim or unit, and a newer one replaces it. A verdict is current while its `sourceDigest` and its `revisions`, the Statements it judged with their revisions, are unchanged. A new model or skill version doesn't make it stale. `judgedText` keeps the text the judge saw.
+
+The agents server writes verdicts, with `judgedBy` set to `agents-server`. When a person overrules a check, the verdict is replaced by theirs, with `judgedBy` set to `person` and their reason.
+
+```
+/namespaces/<ns>/Verdict?apiVersion=eval.chthonios.org/v1
 ```
 
 ## Gates
