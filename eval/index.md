@@ -90,14 +90,14 @@ A check of a corpus asks two questions. Each answer is a `Verdict`.
 
 | `question` | Asks | Named | Passing `answer` | Other answers |
 |---|---|---|---|---|
-| `faithful` | Does the claim say what its passage says? | `faithful-<claim>` | `entailed` | `overstated`, `unsupported`, `contradicted`, `unsure` |
+| `faithful` | Does the claim say what its passage says? | `faithful-<member>-<claim>` | `entailed` | `overstated`, `unsupported`, `contradicted`, `unsure` |
 | `complete` | Do the unit's claims leave anything out? | `complete-<member>-<unit>` | `complete` | `incomplete`, `unsure` |
 
 `unsure` means the runs disagreed, and it doesn't pass. A faulty claim has a `correction`, the claim as it should read. An incomplete unit has `omissions`, a JSON list of what is missing: its `kind` (fact, condition, exception, date, party or modality), the exact `words` in the unit and what to `add`.
 
 There is one verdict for each question and each claim or unit, and a newer one replaces it. A verdict is current while its `sourceDigest` and its `revisions`, the Statements it judged with their revisions, are unchanged. A new model or skill version doesn't make it stale. `judgedText` keeps the text the judge saw.
 
-The agents server writes verdicts, with `judgedBy` set to `agents-server`. When a person overrules a check, the verdict is replaced by theirs, with `judgedBy` set to `person` and their reason.
+`judgedBy` says who judged: `agents-server` for a check, or `person` for a person who overrules one, with their reason in `rdfs:comment`.
 
 ```
 /namespaces/<ns>/Verdict?apiVersion=eval.chthonios.org/v1

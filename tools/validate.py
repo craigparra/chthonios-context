@@ -53,6 +53,10 @@ check_file("eval/examples/verdict.yaml", strict=True)
 _verdict = copy.deepcopy(docs("eval/examples/verdict.yaml")[0])
 _verdict["spec"]["eval"]["verdikt"] = "x"
 check("negative: Verdict with a misspelt eval property", _verdict, False)
+for _v in docs("eval/examples/verdict.yaml"):
+    _e = _v["spec"]["eval"]
+    _want = f'{_e["question"]}-{_e["inSource"]["name"]}-{_e.get("claim") or _e.get("unit")}'
+    print(("PASS" if _v["metadata"]["name"] == _want else "UNEXPECTED") + f": verdict named {_want}: {_v['metadata']['name']}")
 
 # The demo namespace is created separately. Every example resource has a CRD.
 for p in ["context/revisions.yaml", "context/examples/revision.yaml",
