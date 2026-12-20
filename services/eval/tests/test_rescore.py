@@ -179,7 +179,7 @@ def test_method_published():
     fake = FakeChthonios([])
     Rescorer(fake, Method.default()).publish_method()
     m = fake.get(EV_API, "eval", "Method", "default")
-    assert m["spec"]["eval"]["version"] == "1.3.0" and '"max_depth": 5' in m["spec"]["eval"]["parameters"]
+    assert m["spec"]["eval"]["version"] == "2.0.0" and '"max_depth": 5' in m["spec"]["eval"]["parameters"]
 
 
 # Types entailed through rdfs:subClassOf, and subclass types counted as dependents
@@ -275,6 +275,74 @@ def test_method_published_lazily_and_retried():
     r.rescore(sref("t"))  # the publish fails: the rescore still runs
     assert fake.get(EV_API, "eval", "Method", "default") is None
     r.rescore_namespace(NS)  # retried, and now it lands
-    assert fake.get(EV_API, "eval", "Method", "default")["spec"]["eval"]["version"] == "1.3.0"
+    assert fake.get(EV_API, "eval", "Method", "default")["spec"]["eval"]["version"] == "2.0.0"
     r.rescore(sref("t"))
     assert fake.method_applies == 1  # once published, not again
+
+
+# Method 2.0.0: a claim is accepted as a whole, and only for fidelity
+
+RULE = ref(OWL, NS, "Thing", "rule")
+
+
+def part(name, claim="c1", context=GRAPH, predicate="says"):
+    d = stmt(name, RULE, predicate, name, context=context)
+    d["metadata"]["annotations"] = {"context.chthonios.org/claim": claim}
+    return d
+
+
+def gates(fake, *names):
+    return [fake.get(CTX_API, NS, "Statement", f"{n}-status")["spec"]["object"]["name"] for n in names]
+
+
+def test_a_claim_is_held_back_by_its_weakest_statement():
+    fake = FakeChthonios([part("a"), part("b"), evidence("ea", "corpus-verbatim", "s1"), link("ea", "supports", sref("a")),
+                          evidence("eb", "corpus-inferred", "s1"), link("eb", "supports", sref("b"))])
+    r = Rescorer(fake, Method.default())
+    r.rescore(sref("a"))
+    assert gates(fake, "a", "b") == ["insufficient", "insufficient"]
+    a = fake.get(EV_API, NS, "Assessment", "a-assessment")["spec"]
+    assert a["eval"]["score"] == pytest.approx(0.9)
+    assert "b" in a["rdfs"]["comment"]["value"].split()
+    assert "rdfs" not in fake.get(EV_API, NS, "Assessment", "b-assessment")["spec"]
+    fake.apply([evidence("eb", "corpus-verbatim", "s1")])
+    r.rescore(sref("b"))
+    assert gates(fake, "a", "b") == ["auto-accepted", "auto-accepted"]
+    assert "rdfs" not in fake.get(EV_API, NS, "Assessment", "a-assessment")["spec"]
+
+
+def test_a_statement_without_evidence_holds_its_claim_back():
+    fake = FakeChthonios([part("a"), part("b"), evidence("ea", "corpus-verbatim", "s1"), link("ea", "supports", sref("a"))])
+    Rescorer(fake, Method.default()).rescore_namespace(NS)
+    assert gates(fake, "a", "b") == ["insufficient", "insufficient"]
+
+
+def test_other_claims_graphs_and_types_are_not_in_the_group():
+    other = ref("prov.chthonios.org/v1", NS, "Entity", "g-other")
+    kind = part("t", predicate=RDF_TYPE)
+    kind["spec"]["object"] = cls("foaf", "Person")
+    fake = FakeChthonios([part("a"), part("b", claim="c2"), part("c", context=other), kind,
+                          evidence("ea", "corpus-verbatim", "s1"), link("ea", "supports", sref("a"))])
+    docs = Rescorer(fake, Method.default()).rescore(sref("a"))
+    assert [d["metadata"]["name"] for d in of_kind(docs, "Assessment")] == ["a-assessment"]
+    assert gates(fake, "a") == ["auto-accepted"]
+
+
+def test_a_persons_decision_stands_and_counts():
+    def decided(name, status):
+        return stmt(f"{name}-status", sref(name), STATUS, ref("skos.chthonios.org/v1", "context", "Concept", status))
+    fake = FakeChthonios([part("a"), part("b"), decided("b", "accepted"),
+                          evidence("ea", "corpus-verbatim", "s1"), link("ea", "supports", sref("a"))])
+    Rescorer(fake, Method.default()).rescore(sref("a"))
+    assert gates(fake, "a", "b") == ["auto-accepted", "accepted"]
+
+
+def test_the_web_alone_accepts_nothing():
+    docs = [stmt("t", ALICE, "likes", "tea")]
+    for i in range(3):
+        docs += [evidence(f"w{i}", "web", f"http://{i}"), link(f"w{i}", "supports", sref("t"))]
+    fake = FakeChthonios(docs)
+    (a,) = of_kind(Rescorer(fake, Method.default()).rescore(sref("t")), "Assessment")
+    assert a["spec"]["eval"]["score"] == pytest.approx(0.936)
+    assert "fidelity" not in a["spec"]["eval"]
+    assert gates(fake, "t") == ["insufficient"]

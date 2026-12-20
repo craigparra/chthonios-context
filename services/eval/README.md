@@ -29,7 +29,8 @@ is not retried. The `rescore` verb repairs it.
 ## What a rescore writes
 
 Eval rescores the target and every Statement that competes with it. Two `rdf:type` Statements about one subject compete
-when their classes are linked by `owl:disjointWith` or `eval:competesWith`.
+when their classes are linked by `owl:disjointWith` or `eval:competesWith`. It also rescores the rest of the target's
+claim.
 
 | Resource | Contents |
 |----------|----------|
@@ -89,7 +90,7 @@ The endpoints have no authentication. Keep the service on a private network.
 
 ## Method
 
-This is the method `default`, version 1.3.0.
+This is the method `default`, version 2.0.0.
 
 ### Evidence
 
@@ -114,8 +115,10 @@ it. Each is multiplied by the piece's strength and by 1 minus its own refutation
 - A source is an `eval:sourceKey`, or `dcterms:source` if there is none. It counts once, at the best value by which it
   reaches the Statement. All `model` evidence is one source.
 - The score is support × (1 − refutation).
-- `fidelity` uses only the corpus, heuristic and human bases. `veracity` uses only the model, web, authenticated and
-  human bases.
+- `fidelity` counts only sources with a corpus, heuristic or human basis. `veracity` counts only sources with a model,
+  web, authenticated or human basis. This applies through chains, so a web page that supports corpus evidence raises
+  `veracity` and leaves `fidelity` alone.
+- A figure with no source of its kind is left out. That means nobody has checked. 0 means the evidence refutes it.
 - `margin` is the score minus the best competing score.
 
 ### Heuristics
@@ -132,9 +135,16 @@ of it. The Assessment's `rdfs:comment` then names the Statement that raised the 
 
 | Gate | Set when |
 |------|----------|
-| `auto-accepted` | The score is at least 0.85 and the margin at least 0.2 |
+| `auto-accepted` | The fidelity is at least 0.85, the margin is at least 0.2, and the rest of its claim is accepted |
 | `escalated` | Otherwise, if the score is at least 0.5 and at least 3 Statements depend on this one |
 | `insufficient` | Otherwise |
+
+`auto-accepted` means that the Statement is faithful to its source, not that the source is right.
+
+A claim is the set of Statements in one graph that share a `context.chthonios.org/claim` annotation, without the types.
+Part of a claim can say the opposite of the whole, such as "subcontract" without its "must not". If one Statement is not
+accepted, the others are `insufficient`, and their Assessments' `rdfs:comment` names it. A Statement that a person
+accepted counts as accepted.
 
 For a type, the dependents are the subject's relation Statements and its subclass types.
 

@@ -24,7 +24,7 @@ def test_single_corpus_verbatim():
     r = run([ev("e1", "corpus-verbatim", source_key="s3")], [Link("e1", T, "supports")])
     assert r.score == pytest.approx(0.9)
     assert r.fidelity == pytest.approx(0.9)
-    assert r.veracity == 0
+    assert r.veracity is None
     assert r.support_sources == 1 and r.depth == 1
 
 
@@ -40,7 +40,7 @@ def test_independent_sources_noisy_or():
             [Link("e1", T, "supports"), Link("e2", T, "supports")])
     assert r.score == pytest.approx(1 - 0.6 * 0.4)
     assert r.veracity == pytest.approx(0.76)
-    assert r.fidelity == 0
+    assert r.fidelity is None
 
 
 def test_refutation():
@@ -105,10 +105,12 @@ def test_constraint_veto():
 
 
 def test_gate_thresholds():
-    assert gate(0.9, 0.3, 0, M) == "auto-accepted"
-    assert gate(0.9, 0.1, 5, M) == "escalated"
-    assert gate(0.6, 0.6, 2, M) == "insufficient"
-    assert gate(0.4, 0.4, 9, M) == "insufficient"
+    assert gate(0.9, 0.9, 0.3, 0, M) == "auto-accepted"
+    assert gate(0.9, 0.9, 0.1, 5, M) == "escalated"
+    assert gate(0.6, 0.6, 0.6, 2, M) == "insufficient"
+    assert gate(0.4, 0.4, 0.4, 9, M) == "insufficient"
+    assert gate(0.95, None, 0.9, 0, M) == "insufficient"
+    assert gate(0.1, 0.9, 0.3, 0, M) == "auto-accepted"  # others disagree with the source, which still says it
 
 
 def test_margins():
@@ -161,10 +163,40 @@ def test_deep_chain_carries_sources_through():
 def test_authenticated_base():
     m = Method.default()
     assert m.bases["authenticated"] == 0.75
-    assert m.version == "1.3.0"
+    assert m.version == "2.0.0"
 
 
 def test_authenticated_is_veracity():
     r = run([ev("e1", "authenticated", source_key="jira:PROJ-1")], [Link("e1", T, "supports")])
     assert r.veracity == pytest.approx(0.75)
-    assert r.fidelity == 0
+    assert r.fidelity is None
+
+
+# Method 2.0.0: fidelity and veracity follow the kind of each source through chains
+
+def _result(evidence, links):
+    return score_node("T", {e.name: e for e in evidence}, links, {}, Method.default())
+
+
+def test_web_support_for_corpus_evidence_raises_veracity_not_fidelity():
+    r = _result([Evidence("c", "corpus-inferred", source_key="s1"), Evidence("w", "web", source_key="http://a")],
+                [Link("c", "T", "supports"), Link("w", "c", "supports")])
+    assert r.fidelity == pytest.approx(0.6)
+    assert r.veracity == pytest.approx(0.6)
+    assert r.score == pytest.approx(0.84)
+
+
+def test_unchecked_is_none_and_refuted_is_zero():
+    web = _result([Evidence("w", "web", source_key="http://a")], [Link("w", "T", "supports")])
+    assert web.fidelity is None and web.veracity == pytest.approx(0.6)
+    nothing = _result([], [])
+    assert nothing.fidelity is None and nothing.veracity is None and nothing.score == 0
+    against = _result([Evidence("c", "corpus-verbatim", source_key="s1")], [Link("c", "T", "refutes")])
+    assert against.fidelity == 0.0 and against.veracity is None
+
+
+def test_a_web_page_that_disagrees_leaves_fidelity_alone():
+    r = _result([Evidence("c", "corpus-verbatim", source_key="s1"), Evidence("w", "web", source_key="http://a")],
+                [Link("c", "T", "supports"), Link("w", "c", "refutes"), Link("w", "T", "refutes")])
+    assert r.fidelity == pytest.approx(0.9)
+    assert r.score < 0.2

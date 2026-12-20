@@ -9,7 +9,7 @@ import time
 from datetime import datetime, timezone
 
 from .model import Evidence, Heuristic, Link, Method
-from .refs import (COMPETES, CTX_API, DISJOINT, EV_API, LINKS, RDF_TYPE, STATUS, gate_ref, is_eval_link, is_ref,
+from .refs import (CLAIM, COMPETES, CTX_API, DECIDED, DISJOINT, EV_API, LINKS, RDF_TYPE, STATUS, gate_ref, is_eval_link, is_ref,
                    literal, of, ref, ref_key)
 from .score import gate, margins, score_node
 
@@ -34,6 +34,16 @@ def _class_key(c) -> str | None:
     return None
 
 
+def _claim_id(doc: dict) -> str | None:
+    return (doc["metadata"].get("annotations") or {}).get(CLAIM)
+
+
+def _is_support(doc: dict) -> bool:
+    """A status or an evidence link, which is about a Statement rather than part of a claim."""
+    p = doc["spec"].get("predicate")
+    return bool(is_eval_link(p)) or _pred_key(p) == STATUS_KEY
+
+
 class Rescorer:
     def __init__(self, client, method: Method, now=lambda: datetime.now(timezone.utc)):
         self.client, self.method, self.now = client, method, now
@@ -41,6 +51,7 @@ class Rescorer:
         self._competition: tuple[float, set[frozenset[str]]] | None = None
         self._parents: tuple[float, dict[str, list]] = (time.monotonic(), {})
         self._method_published = False
+        self._graphs: dict[str, list[dict]] | None = None  # held only while a namespace is rescored
 
     @property
     def method_label(self) -> str:
@@ -122,6 +133,13 @@ class Rescorer:
 
     def rescore_namespace(self, ns: str) -> int:
         self.ensure_method()
+        self._graphs = {}
+        try:
+            return self._rescore_links(ns)
+        finally:
+            self._graphs = None
+
+    def _rescore_links(self, ns: str) -> int:
         done: set[str] = set()
         for pred in LINKS.values():
             for link in self.client.statements(ns, predicate=ref_key(pred)):
@@ -210,11 +228,12 @@ class Rescorer:
         return _pred_key(s.get("predicate")) == TYPE_KEY and is_ref(s.get("object")) and is_ref(s.get("subject"))
 
     def _group(self, doc: dict) -> tuple[dict[str, dict], dict[str, set[str]]]:
-        """The Statement and, for a type, every other type of the same subject, and who competes with whom."""
+        """The Statements scored together, and who competes with whom: for a type, every other type of the same
+        subject; for anything else, the rest of its claim."""
         key = ref_key(of(doc))
         group = {key: doc}
         if not self._is_type(doc):
-            return group, {}
+            return group | self._claim(doc), {}
         pairs, ns, spec = self.competition(), doc["metadata"].get("namespace"), doc["spec"]
         for sib in self.client.statements(ns, subject=ref_key(spec["subject"]), predicate=TYPE_KEY):
             so = sib["spec"].get("object")
@@ -223,6 +242,19 @@ class Rescorer:
         classes = {k: ref_key(d["spec"]["object"]) for k, d in group.items()}
         rivals = {k: {o for o in group if o != k and frozenset({classes[k], classes[o]}) in pairs} for k in group}
         return group, rivals
+
+    def _claim(self, doc: dict) -> dict[str, dict]:
+        """The Statements of one graph made from the same claim. Types aside: competing types share a claim."""
+        ns, graph, claim = doc["metadata"].get("namespace"), doc["spec"].get("context"), _claim_id(doc)
+        if not claim or not is_ref(graph):
+            return {}
+        key = f"{ns} {ref_key(graph)}"
+        found = self._graphs.get(key) if self._graphs is not None else None
+        if found is None:
+            found = self.client.statements(ns, context=ref_key(graph))
+            if self._graphs is not None:
+                self._graphs[key] = found
+        return {ref_key(of(d)): d for d in found if _claim_id(d) == claim and not self._is_type(d) and not _is_support(d)}
 
     def _entailers(self, group: dict[str, dict]) -> dict[str, list[str]]:
         """For each type Statement, the types of the same subject whose class is a subclass of its class."""
@@ -243,10 +275,17 @@ class Rescorer:
             seen[st["metadata"]["name"]] = st
         return len(seen)
 
-    def _status(self, doc: dict, g: str) -> dict | None:
+    def _current_status(self, doc: dict) -> dict | None:
+        return self.client.get(CTX_API, doc["metadata"].get("namespace"), "Statement", f"{doc['metadata']['name']}-status")
+
+    @staticmethod
+    def _decided(status: dict | None) -> bool:
+        o = status["spec"].get("object") if status else None
+        return is_ref(o) and (o.get("namespace"), o["name"]) in DECIDED
+
+    def _status(self, doc: dict, g: str, existing: dict | None) -> dict | None:
         """The gate as the Statement's status, unless a person set it or it is already this gate."""
         name, ns = doc["metadata"]["name"], doc["metadata"].get("namespace")
-        existing = self.client.get(CTX_API, ns, "Statement", f"{name}-status")
         if existing:
             o = existing["spec"].get("object")
             if not is_ref(o):
@@ -281,22 +320,32 @@ class Rescorer:
                 notes[key] = f"Entailed by {group[best]['metadata']['name']} through rdfs:subClassOf"
         m = margins({k: r.score for k, r in results.items()}, rivals)
         stamp = self.now().isoformat(timespec="seconds")
+        status = {key: self._current_status(d) for key, d in group.items()}
+        deps = {key: self._dependents(d) + len(entailers[key]) for key, d in group.items()}
+        gates = {key: gate(r.score, r.fidelity, m[key], deps[key], self.method) for key, r in results.items()}
+        if not self._is_type(doc):
+            # Part of a rule can say the opposite of the rule ("subcontract" without its "must not").
+            weak = sorted(group[k]["metadata"]["name"] for k, g in gates.items()
+                          if g != "auto-accepted" and not self._decided(status[k]))
+            for key in [k for k, g in gates.items() if weak and g == "auto-accepted"]:
+                gates[key] = "insufficient"
+                notes[key] = f"Held back with the rest of its claim, because these are not accepted: {' '.join(weak)}"
         docs = []
         for key, d in group.items():
             done.add(key)
-            r, deps = results[key], self._dependents(d) + len(entailers[key])
-            g = gate(r.score, m[key], deps, self.method)
+            r, g = results[key], gates[key]
+            measured = {k: round(v, 6) for k, v in (("fidelity", r.fidelity), ("veracity", r.veracity)) if v is not None}
             docs.append({
                 "apiVersion": EV_API, "kind": "Assessment",
                 "metadata": {"name": f"{d['metadata']['name']}-assessment", "namespace": d["metadata"].get("namespace")},
                 "spec": {"eval": {
-                    "assesses": of(d), "score": round(r.score, 6), "fidelity": round(r.fidelity, 6),
-                    "veracity": round(r.veracity, 6), "margin": round(m[key], 6), "supportSources": r.support_sources,
-                    "refuteSources": r.refute_sources, "depth": r.depth, "dependents": deps, "gate": gate_ref(g),
+                    "assesses": of(d), "score": round(r.score, 6), **measured,
+                    "margin": round(m[key], 6), "supportSources": r.support_sources,
+                    "refuteSources": r.refute_sources, "depth": r.depth, "dependents": deps[key], "gate": gate_ref(g),
                     "computedBy": ref(EV_API, "eval", "Method", self.method.name)},
                     "prov": {"generatedAtTime": {"value": stamp, "datatype": "xsd:dateTime"}},
                     **({"rdfs": {"comment": {"value": notes[key], "language": "en"}}} if key in notes else {})}})
-            st = self._status(d, g)
+            st = self._status(d, g, status[key])
             if st:
                 docs.append(st)
         self.client.apply(docs)

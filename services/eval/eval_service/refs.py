@@ -22,6 +22,8 @@ COMPETES = ref(OWL_API, "eval", "SymmetricProperty", "competesWith")
 DISJOINT = ref(RDF_API, "owl", "Property", "disjointWith")
 RDF_TYPE = ref(RDF_API, "rdf", "Property", "type")
 STATUS = ref(OWL_API, "context", "ObjectProperty", "status")
+CLAIM = "context.chthonios.org/claim"
+DECIDED = {("context", "accepted"), ("context", "published")}  # statuses only a person sets
 LINKS = {"supports": SUPPORTS, "refutes": REFUTES}
 
 

@@ -7,7 +7,8 @@ all scaled by strength(e) x (1 - R(e)), so confirming a claim never raises how m
 S(n), R(n) = noisy-OR over sources of the best value each source reaches n with, directly or through evidence.
 A source reaching n by several paths counts once, so how evidence is linked doesn't change the score.
 With one path this equals cred(e) = (base + (1 - base) x S(e)) x (1 - R(e)) x strength(e).
-score(T) = S(T) x (1 - R(T)); fidelity and veracity over subsets of bases of the evidence about T
+score(T) = S(T) x (1 - R(T)). Fidelity and veracity are the same sum over only the sources whose own basis is about
+the text, or about the world, wherever they are in a chain (2.0.0). With no such source they are None: not checked.
 """
 
 from __future__ import annotations
@@ -22,8 +23,8 @@ from .model import FIDELITY_BASES, VERACITY_BASES, Evidence, Heuristic, Link, Me
 @dataclass(frozen=True)
 class Result:
     score: float
-    fidelity: float
-    veracity: float
+    fidelity: float | None
+    veracity: float | None
     support_sources: int
     refute_sources: int
     depth: int
@@ -62,13 +63,13 @@ class _Scorer:
             return "heuristic:" + e.heuristic
         return "evidence:" + e.name
 
-    def counted(self, node: str, kind: str, visiting: frozenset[str], bases: frozenset[str] | None) -> list[Evidence]:
+    def counted(self, node: str, kind: str, visiting: frozenset[str]) -> list[Evidence]:
         links = self.about.get(node, [])
         cited = {self.evidence[l.evidence].heuristic for l in links} - {None}
         out = []
         for link in links:
             e = self.evidence[link.evidence]
-            if link.kind != kind or e.name in visiting or (bases is not None and e.basis not in bases):
+            if link.kind != kind or e.name in visiting:
                 continue
             h = self.heuristics.get(e.heuristic) if e.heuristic else None
             if h and cited & set(h.unless):
@@ -76,14 +77,14 @@ class _Scorer:
             out.append(e)
         return out
 
-    def cred(self, e: Evidence, visiting: frozenset[str], depth: int) -> tuple[dict[str, float], int]:
+    def cred(self, e: Evidence, visiting: frozenset[str], depth: int, bases: frozenset[str] | None) -> tuple[dict[str, float], int]:
         """What e contributes to its target, per independent source."""
-        own = {self.source(e): self.base(e)}
+        own = {self.source(e): self.base(e)} if bases is None or e.basis in bases else {}
         refuted, d = 0.0, 0
         if depth < self.method.max_depth:
             inner = visiting | {e.name}
-            s = self.agg(e.name, "supports", inner, depth + 1, None)
-            r = self.agg(e.name, "refutes", inner, depth + 1, None)
+            s = self.agg(e.name, "supports", inner, depth + 1, bases)
+            r = self.agg(e.name, "refutes", inner, depth + 1, bases)
             for key, v in s.by_source.items():
                 own[key] = max(own.get(key, 0.0), v)
             refuted, d = r.value, max(s.depth, r.depth)
@@ -94,8 +95,8 @@ class _Scorer:
         best: dict[str, float] = {}
         deepest = 0
         veto = False
-        for e in self.counted(node, kind, visiting, bases):
-            c, d = self.cred(e, visiting, depth)
+        for e in self.counted(node, kind, visiting):
+            c, d = self.cred(e, visiting, depth, bases)
             deepest = max(deepest, 1 + d)
             for key, v in c.items():
                 best[key] = max(best.get(key, 0.0), v)
@@ -114,9 +115,12 @@ class _Scorer:
 def score_node(node: str, evidence: dict[str, Evidence], links: list[Link], heuristics: dict[str, Heuristic], method: Method) -> Result:
     sc = _Scorer(evidence, links, heuristics, method)
     score, s, r = sc.node(node, None)
-    fidelity = sc.node(node, FIDELITY_BASES)[0]
-    veracity = sc.node(node, VERACITY_BASES)[0]
-    return Result(score=score, fidelity=fidelity, veracity=veracity,
+
+    def over(bases: frozenset[str]) -> float | None:
+        value, up, down = sc.node(node, bases)
+        return value if up.sources or down.sources else None
+
+    return Result(score=score, fidelity=over(FIDELITY_BASES), veracity=over(VERACITY_BASES),
                   support_sources=s.sources, refute_sources=r.sources, depth=max(s.depth, r.depth))
 
 
@@ -128,8 +132,9 @@ def margins(scores: dict[str, float], competitors: dict[str, set[str]]) -> dict[
     return out
 
 
-def gate(score: float, margin: float, dependents: int, method: Method) -> str:
-    if score >= method.accept_score and margin >= method.accept_margin:
+def gate(score: float, fidelity: float | None, margin: float, dependents: int, method: Method) -> str:
+    """Accepted means faithful to the source, so only fidelity earns it."""
+    if fidelity is not None and fidelity >= method.accept_score and margin >= method.accept_margin:
         return "auto-accepted"
     if score >= method.escalate_score and dependents >= method.escalate_dependents:
         return "escalated"
