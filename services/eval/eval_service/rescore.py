@@ -145,9 +145,29 @@ class Rescorer:
         self._graphs = {}
         self._corpora = {}
         try:
-            return self._rescore_links(ns)
+            rescored = self._rescore_links(ns)
+            self._assess_corpus(ns)
+            return rescored
         finally:
             self._graphs = None
+
+    def _assess_corpus(self, ns: str) -> None:
+        c = self.corpus(ns)
+        if c is None:
+            return
+        if c.current is None:
+            log.warning("%s has several current corpora, so none is assessed", ns)
+            return
+        docs, closed = corpora.assess(self.client, c, ns, gate_ref("auto-accepted"), self._stamp(), self._computed_by())
+        self.client.apply(docs)
+        for name in closed:
+            self.client.delete(EV_API, ns, "CorpusGap", name)
+
+    def _stamp(self) -> dict:
+        return {"generatedAtTime": {"value": self.now().isoformat(timespec="seconds"), "datatype": "xsd:dateTime"}}
+
+    def _computed_by(self) -> dict:
+        return ref(EV_API, "eval", "Method", self.method.name)
 
     def _rescore_links(self, ns: str) -> int:
         done: set[str] = set()
@@ -350,7 +370,7 @@ class Rescorer:
         m = margins({k: r.score for k, r in results.items()}, rivals)
         c = self.corpus(ns)
         against = {"againstCorpus": of(c.current)} if c and c.current else {}
-        stamp = self.now().isoformat(timespec="seconds")
+        stamp = self._stamp()
         status = {key: self._current_status(d) for key, d in group.items()}
         deps = {key: self._dependents(d) + len(entailers[key]) for key, d in group.items()}
         gates = {key: gate(r.score, r.fidelity, m[key], deps[key], self.method) for key, r in results.items()}
@@ -374,8 +394,8 @@ class Rescorer:
                     "assesses": of(d), "score": round(r.score, 6), **measured,
                     "margin": round(m[key], 6), "supportSources": r.support_sources,
                     "refuteSources": r.refute_sources, "depth": r.depth, "dependents": deps[key], "gate": gate_ref(g),
-                    "computedBy": ref(EV_API, "eval", "Method", self.method.name), **against},
-                    "prov": {"generatedAtTime": {"value": stamp, "datatype": "xsd:dateTime"}},
+                    "computedBy": self._computed_by(), **against},
+                    "prov": stamp,
                     **({"rdfs": {"comment": {"value": said, "language": "en"}}} if said else {})}})
             st = self._status(d, g, status[key])
             if st:

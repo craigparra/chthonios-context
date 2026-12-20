@@ -1,3 +1,6 @@
+import hashlib
+import json
+
 import pytest
 
 from eval_service.model import Method
@@ -84,4 +87,100 @@ def test_a_namespace_reads_its_corpus_once():
         stmt(f"t{i}", ALICE, "likes", f"tea{i}"), quoted(f"e{i}", "the contact changes"), link(f"e{i}", "supports", sref(f"t{i}")))])
     fake.documents[(NS, "handbook.md")] = TEXT.encode()
     Rescorer(fake, Method.default()).rescore_namespace(NS)
-    assert fake.reads == [(NS, "handbook.md")]
+    assert fake.reads.count((NS, "handbook.md")) == 1
+
+
+# The corpus assessment
+
+def ledger(states, text=TEXT, file="handbook.md", **over):
+    sha = hashlib.sha256(text.encode()).hexdigest()
+    units = [{"id": f"u{i}", "kind": "sentence", "lines": [i, i + 1], "state": s, **({"reason": f"reason {i}"} if s == "gap" else {})}
+             for i, s in enumerate(states)]
+    doc = {"format": "chthonios-ledger/1", "splitter": "units/1", "source": {"name": file, "sha256": sha}, "units": units, **over}
+    return f"{file}.{sha[:8]}.ledger.json", json.dumps(doc).encode()
+
+
+def assess_corpus(*ledgers, docs=(), text=TEXT):
+    fake = FakeChthonios([corpus(), member(), *docs])
+    if text is not None:
+        fake.documents[(NS, "handbook.md")] = text.encode()
+    fake.documents |= {(NS, name): data for name, data in ledgers}
+    r = Rescorer(fake, Method.default())
+    r.rescore_namespace(NS)
+    return fake, r
+
+
+def result(fake):
+    s = fake.get(EV_API, NS, "CorpusAssessment", "corpus-assessment")["spec"]
+    return s["eval"], s.get("rdfs", {}).get("comment", {}).get("value", "")
+
+
+HANDBOOK = ["structure"] * 6 + ["claimed"] * 19 + ["gap"] * 4
+FIGURES = {"unitsClaimed", "unitsGap", "accountedFor", "completeness", "skipRate"}
+
+
+def test_the_ledger_is_counted_and_completeness_stays_unknown():
+    fake, _ = assess_corpus(ledger(HANDBOOK))
+    e, note = result(fake)
+    assert (e["unitsClaimed"], e["unitsGap"], e["unitsSkipped"], e["unitsUnexamined"], e["unitsCaptured"]) == (19, 4, 0, 0, 0)
+    assert e["accountedFor"] == pytest.approx(19 / 23, abs=1e-6) and e["skipRate"] == 0
+    assert "completeness" not in e and e["agentChecks"] == "not-run" and "checks have not run" in note
+    assert e["againstCorpus"]["name"] == "corpus" and e["computedBy"]["name"] == "default"
+
+
+def test_checked_units_give_completeness():
+    e, _ = result(assess_corpus(ledger(["captured"] * 3 + ["claimed"] + ["skipped"]))[0])
+    assert (e["completeness"], e["accountedFor"], e["skipRate"], e["agentChecks"]) == (0.75, 1, 0.2, "partial")
+    e, _ = result(assess_corpus(ledger(["captured"] * 3 + ["gap"]))[0])
+    assert (e["completeness"], e["agentChecks"]) == (0.75, "complete")
+
+
+@pytest.mark.parametrize("ledgers, text", [
+    ([], TEXT),
+    ([ledger(HANDBOOK, text="an older version")], TEXT),
+    ([(ledger(HANDBOOK)[0], ledger(HANDBOOK, text="an older version")[1])], TEXT),
+    ([(ledger(HANDBOOK)[0], b"not json")], TEXT),
+    ([ledger(["claimed", "mislaid"])], TEXT),
+    ([ledger(HANDBOOK, format="chthonios-ledger/9")], TEXT),
+    ([ledger(HANDBOOK)], None),
+])
+def test_without_a_usable_ledger_there_are_no_figures(ledgers, text):
+    e, note = result(assess_corpus(*ledgers, text=text)[0])
+    assert not FIGURES & set(e)
+    assert "handbook" in note
+
+
+def test_every_source_needs_a_ledger():
+    fake = FakeChthonios([corpus(parts=("handbook", "annex")), member(), member("annex", uri=f"/iac/documents/{NS}/annex.md")])
+    name, data = ledger(HANDBOOK)
+    fake.documents = {(NS, "handbook.md"): TEXT.encode(), (NS, "annex.md"): b"Annex.", (NS, name): data}
+    Rescorer(fake, Method.default()).rescore_namespace(NS)
+    e, note = result(fake)
+    assert not FIGURES & set(e) and "annex" in note and "handbook" not in note
+
+
+def test_each_gap_is_recorded_and_removed_once_closed():
+    fake, r = assess_corpus(ledger(["claimed", "gap"]))
+    (gap,) = fake.list(EV_API, NS, "CorpusGap")
+    assert gap["spec"]["eval"]["unit"] == "u1" and gap["spec"]["eval"]["lines"] == "1-2"
+    assert gap["spec"]["eval"]["gapIn"]["name"] == "handbook" and gap["spec"]["rdfs"]["comment"]["value"] == "reason 1"
+    name, data = ledger(["claimed", "claimed"])
+    fake.documents[(NS, name)] = data
+    r.rescore_namespace(NS)
+    assert fake.list(EV_API, NS, "CorpusGap") == []
+
+
+def test_statements_are_counted_and_the_result_repeats():
+    docs = (stmt("a", ALICE, "likes", "tea"), quoted("ea", "the contact changes"), link("ea", "supports", sref("a")),
+            stmt("b", ALICE, "likes", "gin"), quoted("eb", "the contact changes", "corpus-inferred"), link("eb", "supports", sref("b")))
+    fake, r = assess_corpus(ledger(HANDBOOK), docs=docs)
+    first = result(fake)
+    assert (first[0]["statementsAssessed"], first[0]["statementsAccepted"]) == (2, 1)
+    r.rescore_namespace(NS)
+    assert result(fake) == first
+
+
+def test_no_corpus_means_no_corpus_assessment():
+    fake = FakeChthonios([])
+    Rescorer(fake, Method.default()).rescore_namespace(NS)
+    assert fake.list(EV_API, NS, "CorpusAssessment") == []

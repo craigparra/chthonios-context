@@ -133,7 +133,7 @@ eval:Method a owl:Class ;
 eval:computedBy a owl:ObjectProperty ;
     rdfs:label "computed by" ;
     rdfs:comment "The method, and so the version and parameters, that produced the assessment." ;
-    rdfs:domain eval:Assessment ; rdfs:range eval:Method .
+    schema:domainIncludes eval:Assessment, eval:CorpusAssessment ; rdfs:range eval:Method .
 
 eval:version a owl:DatatypeProperty ;
     rdfs:label "version" ;
@@ -230,8 +230,88 @@ eval:connectedTo a owl:ObjectProperty ;
 
 eval:againstCorpus a owl:ObjectProperty ;
     rdfs:label "against corpus" ;
-    rdfs:comment "The corpus version an assessment was computed against." ;
-    rdfs:domain eval:Assessment ; rdfs:range eval:Corpus .
+    rdfs:comment "The corpus version an assessment was computed against, or a gap was found in." ;
+    schema:domainIncludes eval:Assessment, eval:CorpusAssessment, eval:CorpusGap ; rdfs:range eval:Corpus .
+
+eval:CorpusAssessment a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:label "corpus assessment" ;
+    rdfs:comment "How much of a corpus version its Statements account for, counted from the ledgers of its sources. A figure that nothing establishes is left out." .
+
+eval:unitsCaptured a owl:DatatypeProperty ;
+    rdfs:label "units captured" ;
+    rdfs:comment "The number of units that an independent check found nothing missing from." ;
+    rdfs:domain eval:CorpusAssessment ; rdfs:range xsd:integer .
+
+eval:unitsClaimed a owl:DatatypeProperty ;
+    rdfs:label "units claimed" ;
+    rdfs:comment "The number of units that a claim covers, without a check that the claim is complete." ;
+    rdfs:domain eval:CorpusAssessment ; rdfs:range xsd:integer .
+
+eval:unitsSkipped a owl:DatatypeProperty ;
+    rdfs:label "units skipped" ;
+    rdfs:comment "The number of units left out on purpose, each with a reason." ;
+    rdfs:domain eval:CorpusAssessment ; rdfs:range xsd:integer .
+
+eval:unitsGap a owl:DatatypeProperty ;
+    rdfs:label "units with a gap" ;
+    rdfs:comment "The number of units where something is known to be missing, ambiguous or unreadable." ;
+    rdfs:domain eval:CorpusAssessment ; rdfs:range xsd:integer .
+
+eval:unitsUnexamined a owl:DatatypeProperty ;
+    rdfs:label "units unexamined" ;
+    rdfs:comment "The number of units that nothing accounts for yet." ;
+    rdfs:domain eval:CorpusAssessment ; rdfs:range xsd:integer .
+
+eval:accountedFor a owl:DatatypeProperty ;
+    rdfs:label "accounted for" ;
+    rdfs:comment "The share of units in scope that are captured or claimed, from 0 to 1. It doesn't show that the claims are complete." ;
+    rdfs:domain eval:CorpusAssessment ; rdfs:range xsd:decimal .
+
+eval:completeness a owl:DatatypeProperty ;
+    rdfs:label "completeness" ;
+    rdfs:comment "The share of units in scope that are captured, from 0 to 1. Left out until the independent checks have run." ;
+    rdfs:domain eval:CorpusAssessment ; rdfs:range xsd:decimal .
+
+eval:skipRate a owl:DatatypeProperty ;
+    rdfs:label "skip rate" ;
+    rdfs:comment "The share of all units that were skipped, from 0 to 1." ;
+    rdfs:domain eval:CorpusAssessment ; rdfs:range xsd:decimal .
+
+eval:statementsAssessed a owl:DatatypeProperty ;
+    rdfs:label "statements assessed" ;
+    rdfs:comment "The number of Statements in the corpus's namespace that have an assessment." ;
+    rdfs:domain eval:CorpusAssessment ; rdfs:range xsd:integer .
+
+eval:statementsAccepted a owl:DatatypeProperty ;
+    rdfs:label "statements accepted" ;
+    rdfs:comment "The number of those Statements whose gate is auto-accepted." ;
+    rdfs:domain eval:CorpusAssessment ; rdfs:range xsd:integer .
+
+eval:agentChecks a owl:DatatypeProperty ;
+    rdfs:label "agent checks" ;
+    rdfs:comment "Whether the independent checks have run: not-run, partial or complete." ;
+    rdfs:domain eval:CorpusAssessment ; rdfs:range xsd:string .
+
+eval:CorpusGap a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:label "corpus gap" ;
+    rdfs:comment "A part of a source that the Statements don't capture. Its rdfs:comment gives the reason." .
+
+eval:gapIn a owl:ObjectProperty ;
+    rdfs:label "gap in" ;
+    rdfs:comment "The corpus member that has the gap." ;
+    rdfs:domain eval:CorpusGap .
+
+eval:unit a owl:DatatypeProperty ;
+    rdfs:label "unit" ;
+    rdfs:comment "The unit's identifier in the ledger of its source." ;
+    rdfs:domain eval:CorpusGap ; rdfs:range xsd:string .
+
+eval:lines a owl:DatatypeProperty ;
+    rdfs:label "lines" ;
+    rdfs:comment "The first and last line of the unit, such as 25-25." ;
+    rdfs:domain eval:CorpusGap ; rdfs:range xsd:string .
 
 # Concept schemes
 

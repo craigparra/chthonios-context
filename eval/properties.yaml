@@ -334,16 +334,15 @@ spec:
   rdfs:
     label: computed by
     comment: The method, and so the version and parameters, that produced the assessment.
-    domain:
-      namespace: eval
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: Assessment
     range:
       namespace: eval
       apiVersion: owl.chthonios.org/v1
       kind: Class
       name: Method
+  schema:
+    domainIncludes:
+    - eval:Assessment
+    - eval:CorpusAssessment
 ---
 apiVersion: owl.chthonios.org/v1
 kind: DatatypeProperty
@@ -593,14 +592,289 @@ metadata:
 spec:
   rdfs:
     label: against corpus
-    comment: The corpus version an assessment was computed against.
-    domain:
-      namespace: eval
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: Assessment
+    comment: The corpus version an assessment was computed against, or a gap was found in.
     range:
       namespace: eval
       apiVersion: owl.chthonios.org/v1
       kind: Class
       name: Corpus
+  schema:
+    domainIncludes:
+    - eval:Assessment
+    - eval:CorpusAssessment
+    - eval:CorpusGap
+---
+apiVersion: owl.chthonios.org/v1
+kind: DatatypeProperty
+metadata:
+  name: unitsCaptured
+  namespace: eval
+spec:
+  rdfs:
+    label: units captured
+    comment: The number of units that an independent check found nothing missing from.
+    domain:
+      namespace: eval
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: CorpusAssessment
+    range:
+      namespace: xsd
+      apiVersion: rdfs.chthonios.org/v1
+      kind: Datatype
+      name: integer
+---
+apiVersion: owl.chthonios.org/v1
+kind: DatatypeProperty
+metadata:
+  name: unitsClaimed
+  namespace: eval
+spec:
+  rdfs:
+    label: units claimed
+    comment: The number of units that a claim covers, without a check that the claim is complete.
+    domain:
+      namespace: eval
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: CorpusAssessment
+    range:
+      namespace: xsd
+      apiVersion: rdfs.chthonios.org/v1
+      kind: Datatype
+      name: integer
+---
+apiVersion: owl.chthonios.org/v1
+kind: DatatypeProperty
+metadata:
+  name: unitsSkipped
+  namespace: eval
+spec:
+  rdfs:
+    label: units skipped
+    comment: The number of units left out on purpose, each with a reason.
+    domain:
+      namespace: eval
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: CorpusAssessment
+    range:
+      namespace: xsd
+      apiVersion: rdfs.chthonios.org/v1
+      kind: Datatype
+      name: integer
+---
+apiVersion: owl.chthonios.org/v1
+kind: DatatypeProperty
+metadata:
+  name: unitsGap
+  namespace: eval
+spec:
+  rdfs:
+    label: units with a gap
+    comment: The number of units where something is known to be missing, ambiguous or unreadable.
+    domain:
+      namespace: eval
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: CorpusAssessment
+    range:
+      namespace: xsd
+      apiVersion: rdfs.chthonios.org/v1
+      kind: Datatype
+      name: integer
+---
+apiVersion: owl.chthonios.org/v1
+kind: DatatypeProperty
+metadata:
+  name: unitsUnexamined
+  namespace: eval
+spec:
+  rdfs:
+    label: units unexamined
+    comment: The number of units that nothing accounts for yet.
+    domain:
+      namespace: eval
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: CorpusAssessment
+    range:
+      namespace: xsd
+      apiVersion: rdfs.chthonios.org/v1
+      kind: Datatype
+      name: integer
+---
+apiVersion: owl.chthonios.org/v1
+kind: DatatypeProperty
+metadata:
+  name: accountedFor
+  namespace: eval
+spec:
+  rdfs:
+    label: accounted for
+    comment: The share of units in scope that are captured or claimed, from 0 to 1. It doesn't show that the claims are complete.
+    domain:
+      namespace: eval
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: CorpusAssessment
+    range:
+      namespace: xsd
+      apiVersion: rdfs.chthonios.org/v1
+      kind: Datatype
+      name: decimal
+---
+apiVersion: owl.chthonios.org/v1
+kind: DatatypeProperty
+metadata:
+  name: completeness
+  namespace: eval
+spec:
+  rdfs:
+    label: completeness
+    comment: The share of units in scope that are captured, from 0 to 1. Left out until the independent checks have run.
+    domain:
+      namespace: eval
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: CorpusAssessment
+    range:
+      namespace: xsd
+      apiVersion: rdfs.chthonios.org/v1
+      kind: Datatype
+      name: decimal
+---
+apiVersion: owl.chthonios.org/v1
+kind: DatatypeProperty
+metadata:
+  name: skipRate
+  namespace: eval
+spec:
+  rdfs:
+    label: skip rate
+    comment: The share of all units that were skipped, from 0 to 1.
+    domain:
+      namespace: eval
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: CorpusAssessment
+    range:
+      namespace: xsd
+      apiVersion: rdfs.chthonios.org/v1
+      kind: Datatype
+      name: decimal
+---
+apiVersion: owl.chthonios.org/v1
+kind: DatatypeProperty
+metadata:
+  name: statementsAssessed
+  namespace: eval
+spec:
+  rdfs:
+    label: statements assessed
+    comment: The number of Statements in the corpus's namespace that have an assessment.
+    domain:
+      namespace: eval
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: CorpusAssessment
+    range:
+      namespace: xsd
+      apiVersion: rdfs.chthonios.org/v1
+      kind: Datatype
+      name: integer
+---
+apiVersion: owl.chthonios.org/v1
+kind: DatatypeProperty
+metadata:
+  name: statementsAccepted
+  namespace: eval
+spec:
+  rdfs:
+    label: statements accepted
+    comment: The number of those Statements whose gate is auto-accepted.
+    domain:
+      namespace: eval
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: CorpusAssessment
+    range:
+      namespace: xsd
+      apiVersion: rdfs.chthonios.org/v1
+      kind: Datatype
+      name: integer
+---
+apiVersion: owl.chthonios.org/v1
+kind: DatatypeProperty
+metadata:
+  name: agentChecks
+  namespace: eval
+spec:
+  rdfs:
+    label: agent checks
+    comment: 'Whether the independent checks have run: not-run, partial or complete.'
+    domain:
+      namespace: eval
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: CorpusAssessment
+    range:
+      namespace: xsd
+      apiVersion: rdfs.chthonios.org/v1
+      kind: Datatype
+      name: string
+---
+apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
+  name: gapIn
+  namespace: eval
+spec:
+  rdfs:
+    label: gap in
+    comment: The corpus member that has the gap.
+    domain:
+      namespace: eval
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: CorpusGap
+---
+apiVersion: owl.chthonios.org/v1
+kind: DatatypeProperty
+metadata:
+  name: unit
+  namespace: eval
+spec:
+  rdfs:
+    label: unit
+    comment: The unit's identifier in the ledger of its source.
+    domain:
+      namespace: eval
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: CorpusGap
+    range:
+      namespace: xsd
+      apiVersion: rdfs.chthonios.org/v1
+      kind: Datatype
+      name: string
+---
+apiVersion: owl.chthonios.org/v1
+kind: DatatypeProperty
+metadata:
+  name: lines
+  namespace: eval
+spec:
+  rdfs:
+    label: lines
+    comment: The first and last line of the unit, such as 25-25.
+    domain:
+      namespace: eval
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: CorpusGap
+    range:
+      namespace: xsd
+      apiVersion: rdfs.chthonios.org/v1
+      kind: Datatype
+      name: string

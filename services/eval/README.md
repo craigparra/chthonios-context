@@ -34,13 +34,17 @@ claim.
 
 | Resource | Contents |
 |----------|----------|
-| `Assessment` `<statement>-assessment` | `score`, `fidelity`, `veracity`, `margin`, `supportSources`, `refuteSources`, `depth`, `dependents`, `gate`, `computedBy` and the time |
+| `Assessment` `<statement>-assessment` | `score`, `fidelity`, `veracity`, `margin`, `supportSources`, `refuteSources`, `depth`, `dependents`, `gate`, `computedBy`, `againstCorpus` and the time |
 | `Statement` `<statement>-status` | The gate, as the Statement's `context:status` |
 
 Eval writes the status only if it is missing, `context:candidate` or another gate. It never changes a status that a
 person set. If the target no longer exists, eval deletes its Assessment.
 
 When it starts, eval also publishes its method and parameters as a `Method` in the `eval` namespace.
+
+The `rescore` verb also writes the corpus's `CorpusAssessment` and `CorpusGap`s, if the namespace has one current `Corpus`.
+Eval counts them from the [ledgers](../../eval/index.md#coverage), which it finds beside each source as
+`<file>.<first 8 characters of its SHA-256>.ledger.json`.
 
 ### When to rescore by hand
 
@@ -49,6 +53,7 @@ Only evidence links cause a rescore. Use the `rescore` verb after you:
 - load a corpus again, because its own status Statements reset the gates to `context:candidate`
 - delete an `Evidence` resource but leave its links
 - find that an event was lost
+- upload a ledger, or a new version of a source
 
 ## Verbs
 
@@ -107,6 +112,10 @@ Each piece of evidence starts from a value for its basis.
 
 Evidence can support other evidence, to a depth of 5. A piece passes on its own source and every source that supports
 it. Each is multiplied by the piece's strength and by 1 minus its own refutation.
+
+Eval checks evidence against the namespace's `Corpus`. A `corpus-verbatim` quotation that is in none of its sources
+counts as `corpus-inferred`. If a source can't be read, the evidence counts as it is and the Assessment says that it
+wasn't checked. On a closed corpus, `web` evidence is ignored. Eval reads only documents in the member's own namespace.
 
 ### Score
 

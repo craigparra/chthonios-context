@@ -158,3 +158,33 @@ spec:
     label: session
     comment: 'One curation session. Its driver is prov:wasAssociatedWith it: the ontologist, or a persona a pipeline acts as, which prov:actedOnBehalfOf a person. Research in the session may reach the driver''s
       connections, the public web and models.'
+---
+apiVersion: owl.chthonios.org/v1
+kind: Class
+metadata:
+  name: CorpusAssessment
+  namespace: eval
+spec:
+  rdfs:
+    subClassOf:
+      namespace: prov
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: Entity
+    label: corpus assessment
+    comment: How much of a corpus version its Statements account for, counted from the ledgers of its sources. A figure that nothing establishes is left out.
+---
+apiVersion: owl.chthonios.org/v1
+kind: Class
+metadata:
+  name: CorpusGap
+  namespace: eval
+spec:
+  rdfs:
+    subClassOf:
+      namespace: prov
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: Entity
+    label: corpus gap
+    comment: A part of a source that the Statements don't capture. Its rdfs:comment gives the reason.

@@ -2160,7 +2160,7 @@ spec:
 apiVersion: context.chthonios.org/v1
 kind: Statement
 metadata:
-  name: computedBy-rdfs-domain-eval-Assessment
+  name: computedBy-schema-domainIncludes-eval-Assessment
   namespace: eval
 spec:
   subject:
@@ -2168,16 +2168,30 @@ spec:
     apiVersion: owl.chthonios.org/v1
     kind: ObjectProperty
     name: computedBy
-  predicate:
-    namespace: rdfs
-    apiVersion: rdf.chthonios.org/v1
-    kind: Property
-    name: domain
+  predicate: schema:domainIncludes
   object:
     namespace: eval
     apiVersion: owl.chthonios.org/v1
     kind: Class
     name: Assessment
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: computedBy-schema-domainIncludes-eval-CorpusAssessment
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: computedBy
+  predicate: schema:domainIncludes
+  object:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: CorpusAssessment
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
@@ -4019,12 +4033,12 @@ spec:
     apiVersion: rdf.chthonios.org/v1
     kind: Property
     name: comment
-  object: "The corpus version an assessment was computed against."
+  object: "The corpus version an assessment was computed against, or a gap was found in."
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
 metadata:
-  name: againstCorpus-rdfs-domain-eval-Assessment
+  name: againstCorpus-schema-domainIncludes-eval-Assessment
   namespace: eval
 spec:
   subject:
@@ -4032,16 +4046,48 @@ spec:
     apiVersion: owl.chthonios.org/v1
     kind: ObjectProperty
     name: againstCorpus
-  predicate:
-    namespace: rdfs
-    apiVersion: rdf.chthonios.org/v1
-    kind: Property
-    name: domain
+  predicate: schema:domainIncludes
   object:
     namespace: eval
     apiVersion: owl.chthonios.org/v1
     kind: Class
     name: Assessment
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: againstCorpus-schema-domainIncludes-eval-CorpusAssessment
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: againstCorpus
+  predicate: schema:domainIncludes
+  object:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: CorpusAssessment
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: againstCorpus-schema-domainIncludes-eval-CorpusGap
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: againstCorpus
+  predicate: schema:domainIncludes
+  object:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: CorpusGap
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
@@ -4064,6 +4110,1572 @@ spec:
     apiVersion: owl.chthonios.org/v1
     kind: Class
     name: Corpus
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: CorpusAssessment-a-owl-Class
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: CorpusAssessment
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Class
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: CorpusAssessment-rdfs-subClassOf-prov-Entity
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: CorpusAssessment
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subClassOf
+  object:
+    namespace: prov
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Entity
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: CorpusAssessment-rdfs-label
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: CorpusAssessment
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "corpus assessment"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: CorpusAssessment-rdfs-comment
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: CorpusAssessment
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: "How much of a corpus version its Statements account for, counted from the ledgers of its sources. A figure that nothing establishes is left out."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: unitsCaptured-a-owl-DatatypeProperty
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: unitsCaptured
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: DatatypeProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: unitsCaptured-rdfs-label
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: unitsCaptured
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "units captured"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: unitsCaptured-rdfs-comment
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: unitsCaptured
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: "The number of units that an independent check found nothing missing from."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: unitsCaptured-rdfs-domain-eval-CorpusAssessment
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: unitsCaptured
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: CorpusAssessment
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: unitsCaptured-rdfs-range-xsd-integer
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: unitsCaptured
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: xsd
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Datatype
+    name: integer
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: unitsClaimed-a-owl-DatatypeProperty
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: unitsClaimed
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: DatatypeProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: unitsClaimed-rdfs-label
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: unitsClaimed
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "units claimed"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: unitsClaimed-rdfs-comment
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: unitsClaimed
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: "The number of units that a claim covers, without a check that the claim is complete."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: unitsClaimed-rdfs-domain-eval-CorpusAssessment
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: unitsClaimed
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: CorpusAssessment
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: unitsClaimed-rdfs-range-xsd-integer
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: unitsClaimed
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: xsd
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Datatype
+    name: integer
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: unitsSkipped-a-owl-DatatypeProperty
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: unitsSkipped
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: DatatypeProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: unitsSkipped-rdfs-label
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: unitsSkipped
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "units skipped"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: unitsSkipped-rdfs-comment
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: unitsSkipped
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: "The number of units left out on purpose, each with a reason."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: unitsSkipped-rdfs-domain-eval-CorpusAssessment
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: unitsSkipped
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: CorpusAssessment
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: unitsSkipped-rdfs-range-xsd-integer
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: unitsSkipped
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: xsd
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Datatype
+    name: integer
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: unitsGap-a-owl-DatatypeProperty
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: unitsGap
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: DatatypeProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: unitsGap-rdfs-label
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: unitsGap
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "units with a gap"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: unitsGap-rdfs-comment
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: unitsGap
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: "The number of units where something is known to be missing, ambiguous or unreadable."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: unitsGap-rdfs-domain-eval-CorpusAssessment
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: unitsGap
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: CorpusAssessment
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: unitsGap-rdfs-range-xsd-integer
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: unitsGap
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: xsd
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Datatype
+    name: integer
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: unitsUnexamined-a-owl-DatatypeProperty
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: unitsUnexamined
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: DatatypeProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: unitsUnexamined-rdfs-label
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: unitsUnexamined
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "units unexamined"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: unitsUnexamined-rdfs-comment
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: unitsUnexamined
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: "The number of units that nothing accounts for yet."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: unitsUnexamined-rdfs-domain-eval-CorpusAssessment
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: unitsUnexamined
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: CorpusAssessment
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: unitsUnexamined-rdfs-range-xsd-integer
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: unitsUnexamined
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: xsd
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Datatype
+    name: integer
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: accountedFor-a-owl-DatatypeProperty
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: accountedFor
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: DatatypeProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: accountedFor-rdfs-label
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: accountedFor
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "accounted for"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: accountedFor-rdfs-comment
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: accountedFor
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: "The share of units in scope that are captured or claimed, from 0 to 1. It doesn't show that the claims are complete."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: accountedFor-rdfs-domain-eval-CorpusAssessment
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: accountedFor
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: CorpusAssessment
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: accountedFor-rdfs-range-xsd-decimal
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: accountedFor
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: xsd
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Datatype
+    name: decimal
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: completeness-a-owl-DatatypeProperty
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: completeness
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: DatatypeProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: completeness-rdfs-label
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: completeness
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "completeness"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: completeness-rdfs-comment
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: completeness
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: "The share of units in scope that are captured, from 0 to 1. Left out until the independent checks have run."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: completeness-rdfs-domain-eval-CorpusAssessment
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: completeness
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: CorpusAssessment
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: completeness-rdfs-range-xsd-decimal
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: completeness
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: xsd
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Datatype
+    name: decimal
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: skipRate-a-owl-DatatypeProperty
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: skipRate
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: DatatypeProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: skipRate-rdfs-label
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: skipRate
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "skip rate"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: skipRate-rdfs-comment
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: skipRate
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: "The share of all units that were skipped, from 0 to 1."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: skipRate-rdfs-domain-eval-CorpusAssessment
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: skipRate
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: CorpusAssessment
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: skipRate-rdfs-range-xsd-decimal
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: skipRate
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: xsd
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Datatype
+    name: decimal
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: statementsAssessed-a-owl-DatatypeProperty
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: statementsAssessed
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: DatatypeProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: statementsAssessed-rdfs-label
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: statementsAssessed
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "statements assessed"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: statementsAssessed-rdfs-comment
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: statementsAssessed
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: "The number of Statements in the corpus's namespace that have an assessment."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: statementsAssessed-rdfs-domain-eval-CorpusAssessment
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: statementsAssessed
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: CorpusAssessment
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: statementsAssessed-rdfs-range-xsd-integer
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: statementsAssessed
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: xsd
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Datatype
+    name: integer
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: statementsAccepted-a-owl-DatatypeProperty
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: statementsAccepted
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: DatatypeProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: statementsAccepted-rdfs-label
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: statementsAccepted
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "statements accepted"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: statementsAccepted-rdfs-comment
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: statementsAccepted
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: "The number of those Statements whose gate is auto-accepted."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: statementsAccepted-rdfs-domain-eval-CorpusAssessment
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: statementsAccepted
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: CorpusAssessment
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: statementsAccepted-rdfs-range-xsd-integer
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: statementsAccepted
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: xsd
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Datatype
+    name: integer
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: agentChecks-a-owl-DatatypeProperty
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: agentChecks
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: DatatypeProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: agentChecks-rdfs-label
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: agentChecks
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "agent checks"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: agentChecks-rdfs-comment
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: agentChecks
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: "Whether the independent checks have run: not-run, partial or complete."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: agentChecks-rdfs-domain-eval-CorpusAssessment
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: agentChecks
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: CorpusAssessment
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: agentChecks-rdfs-range-xsd-string
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: agentChecks
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: xsd
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Datatype
+    name: string
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: CorpusGap-a-owl-Class
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: CorpusGap
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Class
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: CorpusGap-rdfs-subClassOf-prov-Entity
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: CorpusGap
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subClassOf
+  object:
+    namespace: prov
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Entity
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: CorpusGap-rdfs-label
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: CorpusGap
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "corpus gap"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: CorpusGap-rdfs-comment
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: CorpusGap
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: "A part of a source that the Statements don't capture. Its rdfs:comment gives the reason."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: gapIn-a-owl-ObjectProperty
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: gapIn
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: ObjectProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: gapIn-rdfs-label
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: gapIn
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "gap in"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: gapIn-rdfs-comment
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: gapIn
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: "The corpus member that has the gap."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: gapIn-rdfs-domain-eval-CorpusGap
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: gapIn
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: CorpusGap
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: unit-a-owl-DatatypeProperty
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: unit
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: DatatypeProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: unit-rdfs-label
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: unit
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "unit"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: unit-rdfs-comment
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: unit
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: "The unit's identifier in the ledger of its source."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: unit-rdfs-domain-eval-CorpusGap
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: unit
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: CorpusGap
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: unit-rdfs-range-xsd-string
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: unit
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: xsd
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Datatype
+    name: string
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: lines-a-owl-DatatypeProperty
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: lines
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: DatatypeProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: lines-rdfs-label
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: lines
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "lines"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: lines-rdfs-comment
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: lines
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: "The first and last line of the unit, such as 25-25."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: lines-rdfs-domain-eval-CorpusGap
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: lines
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: CorpusGap
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: lines-rdfs-range-xsd-string
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: lines
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: xsd
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Datatype
+    name: string
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement

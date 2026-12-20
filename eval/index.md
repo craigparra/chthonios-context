@@ -20,6 +20,8 @@ A Statement in a context namespace asserts its triple. `eval` records **why** it
 |---|---|---|
 | `Evidence` (⊑ `prov:Entity`) | One atomic piece of evidence, such as "Alice is mentioned as an employee in section 3" | `rdfs.comment` (the claim), `eval.basedOn` (a `Basis`), `eval.quote` (verbatim), `eval.strength` (0 to 1), `eval.sourceKey`, `eval.cites` (a `Heuristic`), `dcterms.source`, `prov.wasAttributedTo` |
 | `Assessment` (⊑ `prov:Entity`) | The current cogency of one Statement, named `<statement>-assessment` | `eval.assesses`, `score`, `fidelity`, `veracity`, `margin`, `supportSources`, `refuteSources`, `depth`, `dependents`, `gate`, `computedBy` |
+| `CorpusAssessment` (⊑ `prov:Entity`) | How much of a corpus its Statements account for, named `<corpus>-assessment` | `eval.againstCorpus`, `unitsCaptured`, `unitsClaimed`, `unitsSkipped`, `unitsGap`, `unitsUnexamined`, `accountedFor`, `completeness`, `skipRate`, `statementsAssessed`, `statementsAccepted`, `agentChecks`, `computedBy` |
+| `CorpusGap` (⊑ `prov:Entity`) | One part of a source that the Statements don't capture | `rdfs.comment` (the reason), `eval.againstCorpus`, `gapIn`, `unit`, `lines` |
 | `Method` (⊑ `prov:Plan`) | The deterministic method that computes assessments, with its version and parameters | `eval.version`, `eval.parameters` (JSON) |
 | `Heuristic` (⊑ `prov:Plan`) | A modelling rule, written once, that evidence can cite | `rdfs.comment` (the rule), `eval.appliesTo`, `prefers`, `over`, `unless`, `priority`, `weight`, `heuristicMode` |
 | `Corpus` (⊑ `dcmitype:Collection`, `prov:Entity`) | The source material Statements are made from, versioned as members are added | `dcterms.hasPart` (its members), `dcterms.isVersionOf`, `prov.wasRevisionOf` |
@@ -46,7 +48,9 @@ Each piece of evidence has one basis, a concept in `BasisScheme`:
 | `authenticated` | A source that needs credentials to read, such as a corporate system, a private repository or a paywalled publication. The evidence names the item (`dcterms:source`) and the session it was found in (`prov:wasGeneratedBy`) |
 | `human` | A person's judgement, such as an ontologist's yes or no |
 
-`fidelity` is computed from evidence about what the text says (corpus, heuristic and human bases), `veracity` from evidence about the world (model, web, authenticated and human), and `score` from all of it.
+`fidelity` is computed from evidence about what the text says (corpus, heuristic and human bases), `veracity` from evidence about the world (model, web, authenticated and human), and `score` from all of it. A source counts by its own basis, so a web page that supports corpus evidence raises `veracity` and leaves `fidelity` alone. An assessment leaves out a figure that has no evidence behind it: nobody has checked. A figure of 0 means that the evidence refutes it.
+
+A `corpus-verbatim` quotation that isn't in the corpus counts as `corpus-inferred`. The assessment's `rdfs:comment` says so.
 
 ## Corpora, sessions and access
 
@@ -57,7 +61,26 @@ Each member of a corpus has an `eval:genre`, a concept in `GenreScheme` (`agent-
 | `open` | Words from it may leave the corpus, so web research may run. The default |
 | `closed` | Words from it must not leave the corpus. Set by the ontologist, not inferred from markings |
 
-A corpus is closed at a version if any member is. A session's driver is the ontologist, or a persona a pipeline acts as (`prov:actedOnBehalfOf` a person). Research in a session may use the driver's connections (`eval:connectedTo`), whatever the access, and, on an open corpus, the web and models. An assessment records the corpus version it was computed against (`eval:againstCorpus`).
+A corpus is closed at a version if any member is. A session's driver is the ontologist, or a persona a pipeline acts as (`prov:actedOnBehalfOf` a person). Research in a session may use the driver's connections (`eval:connectedTo`), whatever the access, and, on an open corpus, the web and models. Evidence with the basis `web` counts for nothing on a closed corpus. An assessment records the corpus version it was computed against (`eval:againstCorpus`), when the namespace has one current version.
+
+## Coverage
+
+An ingest splits each source into **units**: sentences, list items, table rows and the parts of a sentence between semicolons. A **ledger** stored beside the source gives each unit one state:
+
+| State | Meaning |
+|---|---|
+| `captured` | An independent check found nothing missing |
+| `claimed` | A claim covers it, and nobody has checked that the claim is complete |
+| `skipped` | Left out on purpose, with a reason |
+| `gap` | Something is known to be missing, ambiguous or unreadable |
+| `unexamined` | Nothing accounts for it yet |
+
+A `CorpusAssessment` counts them. `accountedFor` is the share of units in scope that are captured or claimed. `completeness` is the share that are captured, and is left out until the checks have run. `skipRate` is the share of all units that were skipped. Without a ledger for the current version of every source, there are no figures, and `rdfs:comment` names the source. Each gap is also a `CorpusGap`, deleted once a later ledger closes it.
+
+```
+/namespaces/<ns>/CorpusAssessment?apiVersion=eval.chthonios.org/v1
+/namespaces/<ns>/CorpusGap?apiVersion=eval.chthonios.org/v1
+```
 
 ## Gates
 
@@ -65,7 +88,7 @@ A method sets a gate as the Statement's `context:status`. Each gate is `skos:bro
 
 | Gate | Broader | When |
 |---|---|---|
-| `auto-accepted` | `context:accepted` | The score is high and clearly ahead of any competing Statement |
+| `auto-accepted` | `context:accepted` | The fidelity is high, the Statement is clearly ahead of any that competes with it, and the rest of its claim is accepted. It is faithful to its source, which may still be wrong |
 | `escalated` | `context:draft` | The evidence is inconclusive and other Statements depend on this one: a person is asked |
 | `insufficient` | `context:candidate` | Otherwise |
 

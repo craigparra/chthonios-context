@@ -314,8 +314,11 @@ spec:
   rdfs:
     label: "computed by"
     comment: "The method, and so the version and parameters, that produced the assessment."
-    domain: eval:Assessment
     range: eval:Method
+  schema:
+    domainIncludes:
+      - eval:Assessment
+      - eval:CorpusAssessment
 ---
 apiVersion: iac.chthonios.org/v1
 kind: Resource
@@ -580,9 +583,234 @@ spec:
     type: owl:ObjectProperty
   rdfs:
     label: "against corpus"
-    comment: "The corpus version an assessment was computed against."
-    domain: eval:Assessment
+    comment: "The corpus version an assessment was computed against, or a gap was found in."
     range: eval:Corpus
+  schema:
+    domainIncludes:
+      - eval:Assessment
+      - eval:CorpusAssessment
+      - eval:CorpusGap
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: CorpusAssessment
+  namespace: eval
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: prov:Entity
+    label: "corpus assessment"
+    comment: "How much of a corpus version its Statements account for, counted from the ledgers of its sources. A figure that nothing establishes is left out."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: unitsCaptured
+  namespace: eval
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "units captured"
+    comment: "The number of units that an independent check found nothing missing from."
+    domain: eval:CorpusAssessment
+    range: xsd:integer
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: unitsClaimed
+  namespace: eval
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "units claimed"
+    comment: "The number of units that a claim covers, without a check that the claim is complete."
+    domain: eval:CorpusAssessment
+    range: xsd:integer
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: unitsSkipped
+  namespace: eval
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "units skipped"
+    comment: "The number of units left out on purpose, each with a reason."
+    domain: eval:CorpusAssessment
+    range: xsd:integer
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: unitsGap
+  namespace: eval
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "units with a gap"
+    comment: "The number of units where something is known to be missing, ambiguous or unreadable."
+    domain: eval:CorpusAssessment
+    range: xsd:integer
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: unitsUnexamined
+  namespace: eval
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "units unexamined"
+    comment: "The number of units that nothing accounts for yet."
+    domain: eval:CorpusAssessment
+    range: xsd:integer
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: accountedFor
+  namespace: eval
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "accounted for"
+    comment: "The share of units in scope that are captured or claimed, from 0 to 1. It doesn't show that the claims are complete."
+    domain: eval:CorpusAssessment
+    range: xsd:decimal
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: completeness
+  namespace: eval
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "completeness"
+    comment: "The share of units in scope that are captured, from 0 to 1. Left out until the independent checks have run."
+    domain: eval:CorpusAssessment
+    range: xsd:decimal
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: skipRate
+  namespace: eval
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "skip rate"
+    comment: "The share of all units that were skipped, from 0 to 1."
+    domain: eval:CorpusAssessment
+    range: xsd:decimal
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: statementsAssessed
+  namespace: eval
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "statements assessed"
+    comment: "The number of Statements in the corpus's namespace that have an assessment."
+    domain: eval:CorpusAssessment
+    range: xsd:integer
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: statementsAccepted
+  namespace: eval
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "statements accepted"
+    comment: "The number of those Statements whose gate is auto-accepted."
+    domain: eval:CorpusAssessment
+    range: xsd:integer
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: agentChecks
+  namespace: eval
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "agent checks"
+    comment: "Whether the independent checks have run: not-run, partial or complete."
+    domain: eval:CorpusAssessment
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: CorpusGap
+  namespace: eval
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: prov:Entity
+    label: "corpus gap"
+    comment: "A part of a source that the Statements don't capture. Its rdfs:comment gives the reason."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: gapIn
+  namespace: eval
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "gap in"
+    comment: "The corpus member that has the gap."
+    domain: eval:CorpusGap
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: unit
+  namespace: eval
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "unit"
+    comment: "The unit's identifier in the ledger of its source."
+    domain: eval:CorpusGap
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: lines
+  namespace: eval
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "lines"
+    comment: "The first and last line of the unit, such as 25-25."
+    domain: eval:CorpusGap
+    range: xsd:string
 ---
 apiVersion: iac.chthonios.org/v1
 kind: Resource
