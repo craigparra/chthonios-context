@@ -44,12 +44,12 @@ It also showed that an agent can raise a score by relabelling its evidence. Arit
 
 **Produces:** `Result.fidelity: float | None`, `Result.veracity: float | None`.
 
-- [ ] Test: corpus evidence (0.6) supported by a web page gives fidelity 0.6, not 0.84, and a veracity above 0.
-- [ ] Test: web evidence alone gives `fidelity is None`. Refuted corpus evidence gives `fidelity == 0.0`.
-- [ ] Test: with one kind of source, every 1.3.0 result is unchanged.
-- [ ] Count a source towards fidelity or veracity by its own basis, at every depth. Leave the overall score as it is.
-- [ ] Leave `fidelity` or `veracity` out of the Assessment when it is `None`.
-- [ ] Run `.venv/bin/pytest -q`, then commit.
+- [x] Test: corpus evidence (0.6) supported by a web page gives fidelity 0.6, not 0.84, and a veracity above 0.
+- [x] Test: web evidence alone gives `fidelity is None`. Refuted corpus evidence gives `fidelity == 0.0`.
+- [x] Test: with one kind of source, every 1.3.0 result is unchanged.
+- [x] Count a source towards fidelity or veracity by its own basis, at every depth. Leave the overall score as it is.
+- [x] Leave `fidelity` or `veracity` out of the Assessment when it is `None`.
+- [x] Run `.venv/bin/pytest -q`, then commit.
 
 ### Task 2: Accept a claim as a whole, and only for fidelity
 
@@ -57,14 +57,14 @@ It also showed that an agent can raise a score by relabelling its evidence. Arit
 
 **Consumes:** `Result.fidelity` from task 1.
 
-- [ ] Test: of four Statements with one `context.chthonios.org/claim`, one scores 0.71. All four are `insufficient`, and each Assessment's comment names the one that failed.
-- [ ] Test: when the weak one later passes, all four become `auto-accepted`, whichever is rescored last.
-- [ ] Test: `rdf:type` Statements are never grouped by claim.
-- [ ] Test: the same claim ID in two graphs makes two groups.
-- [ ] Test: three web pages and no corpus evidence no longer give `auto-accepted`.
-- [ ] Test: a Statement that a person accepted keeps its status when its group is held back.
-- [ ] Group by `spec.context` and the claim annotation. `auto-accepted` needs fidelity of at least 0.85 and every member to pass.
-- [ ] Read each graph once for a namespace rescore. Commit.
+- [x] Test: of four Statements with one `context.chthonios.org/claim`, one scores 0.71. All four are `insufficient`, and each Assessment's comment names the one that failed.
+- [x] Test: when the weak one later passes, all four become `auto-accepted`, whichever is rescored last.
+- [x] Test: `rdf:type` Statements are never grouped by claim.
+- [x] Test: the same claim ID in two graphs makes two groups.
+- [x] Test: three web pages and no corpus evidence no longer give `auto-accepted`.
+- [x] Test: a Statement that a person accepted keeps its status when its group is held back.
+- [x] Group by `spec.context` and the claim annotation. `auto-accepted` needs fidelity of at least 0.85 and every member to pass.
+- [x] Read each graph once for a namespace rescore. Commit.
 
 ### Task 3: Check quotations, access and corpus version
 
@@ -72,11 +72,11 @@ It also showed that an agent can raise a score by relabelling its evidence. Arit
 
 **Produces:** `Client.document(ns, name) -> bytes | None`; `corpus_of(ns) -> Corpus | None` with its version, access and sources.
 
-- [ ] Test: `corpus-verbatim` evidence whose quotation isn't in any source of the corpus counts as `corpus-inferred`, and the Assessment says so. White space and case don't matter.
-- [ ] Test: if the source can't be read, nothing is downgraded and the Assessment says the quotation is unchecked.
-- [ ] Test: `web` evidence on a closed corpus counts for nothing, and the Assessment says why.
-- [ ] Test: the Assessment has `eval:againstCorpus` when the namespace has one current corpus version, and omits it otherwise.
-- [ ] Implement, then commit.
+- [x] Test: `corpus-verbatim` evidence whose quotation isn't in any source of the corpus counts as `corpus-inferred`, and the Assessment says so. White space and case don't matter.
+- [x] Test: if the source can't be read, nothing is downgraded and the Assessment says the quotation is unchecked.
+- [x] Test: `web` evidence on a closed corpus counts for nothing, and the Assessment says why.
+- [x] Test: the Assessment has `eval:againstCorpus` when the namespace has one current corpus version, and omits it otherwise.
+- [x] Implement, then commit.
 
 ### Task 4: Assess the corpus
 
@@ -84,11 +84,11 @@ It also showed that an agent can raise a score by relabelling its evidence. Arit
 
 **Produces:** kind `CorpusAssessment`, named `<corpus>-assessment`, with `unitsCaptured`, `unitsClaimed`, `unitsSkipped`, `unitsGap`, `unitsUnexamined`, `accountedFor`, `completeness`, `skipRate`, `statementsHeld`, `agentChecks` and one `CorpusGap` for each gap.
 
-- [ ] Test: the handbook ledger (19 claimed, 4 gap, 0 skipped) gives `accountedFor` 0.826, `skipRate` 0 and no `completeness`.
-- [ ] Test: with no ledger, or one whose SHA-256 differs from the stored source, there are no figures and the comment says which source is the problem.
-- [ ] Test: `agentChecks` is `not-run` until a unit is `captured`. A missing check is reported, not skipped silently.
-- [ ] Test: running it twice on the same records writes the same resource, apart from its time.
-- [ ] Add the terms and regenerate. Assess the corpus at the end of every namespace rescore. Commit.
+- [x] Test: the handbook ledger (19 claimed, 4 gap, 0 skipped) gives `accountedFor` 0.826, `skipRate` 0 and no `completeness`.
+- [x] Test: with no ledger, or one whose SHA-256 differs from the stored source, there are no figures and the comment says which source is the problem.
+- [x] Test: `agentChecks` is `not-run` until a unit is `captured`. A missing check is reported, not skipped silently.
+- [x] Test: running it twice on the same records writes the same resource, apart from its time.
+- [x] Add the terms and regenerate. Assess the corpus at the end of every namespace rescore. Commit.
 
 ### Task 5: Guarded access
 
@@ -96,26 +96,31 @@ It also showed that an agent can raise a score by relabelling its evidence. Arit
 
 **Produces:** concept `eval:guarded`; `chth-ctx query-check --source FILE --entities FILE [--allow NAME] --log FILE QUERY`, which exits with 1 and the reason if the query may not be sent.
 
-- [ ] Test: it refuses four or more consecutive words from a source, an entity's name or mention, an amount, and an email address.
-- [ ] Test: it allows `ISO 27001 supplier access control`, and a name given with `--allow`.
-- [ ] Test: every query is logged with its result, including refused ones.
-- [ ] Say in the skill and its page that a revealing paraphrase can still pass, which is why `closed` stays.
-- [ ] Commit.
+- [x] Test: it refuses four or more consecutive words from a source, an entity's name or mention, an amount, and an email address.
+- [x] Test: it allows `ISO 27001 supplier access control`, and a name given with `--allow`.
+- [x] Test: every query is logged with its result, including refused ones.
+- [x] Say in the skill and its page that a revealing paraphrase can still pass, which is why `closed` stays.
+- [x] Commit.
 
 ### Task 6: Store negatives and strengths
 
 **Files:** agents repository `skills/ingest/patterns.md`, `SKILL.md`; `src/tools/check.js`; tests. Bench repository `expected.yaml`.
 
-- [ ] Replace "RDF has no negation" with an `owl:NegativePropertyAssertion`: its source, property and target are three Statements of one claim, so task 2 accepts them together or not at all.
-- [ ] Test: `check` fails if a claim with modality `negated` has an ordinary Statement with that same subject, predicate and object.
-- [ ] Lower-case "must", "should" and "may" in a policy are strengths the text states. Quote them as `corpus-verbatim`, and don't refute them for being lower case.
-- [ ] Commit.
+- [x] Replace "RDF has no negation" with an `owl:NegativePropertyAssertion`: its source, property and target are three Statements of one claim, so task 2 accepts them together or not at all.
+- [x] Test: `check` fails if a claim with modality `negated` has an ordinary Statement with that same subject, predicate and object.
+- [x] Lower-case "must", "should" and "may" in a policy are strengths the text states. Quote them as `corpus-verbatim`, and don't refute them for being lower case.
+- [x] Commit.
 
 ### Task 7: Repeat the handbook run
 
-- [ ] Run the ingest again on one throwaway server, with the new eval image and skills.
-- [ ] Compare it with the first run: 23 of 23 facts stored, no rule accepted without its strength, 4 gaps reported by eval.
-- [ ] Update `services/eval/README.md` and the served pages. Run every check in `AGENTS.md`.
+- [x] Run the ingest again on one throwaway server, with the new eval image and skills.
+- [x] Compare it with the first run: 23 of 23 facts stored, no rule accepted without its strength, 4 gaps reported by eval.
+- [x] Update `services/eval/README.md` and the served pages. Run every check in `AGENTS.md`.
+
+**Result.** The second run stored 22 of 23 facts: the skill deferred "otherwise payment may be late", and never asked eval
+for the corpus assessment. With both fixed in the skill, a third run stored 23 of 23. Eval accepted no claim in part and
+reported both planted gaps, with completeness unknown. The same document was used to find and to check the fixes, so it
+doesn't show how the skill does on an unseen one.
 
 ## Not in this stage
 
