@@ -92,6 +92,11 @@ Read on 20 December 2026 at `9e3d059`: `docs/named-tasks.md`, `examples/tasks/ev
 10. **Design:** repair stops when a pass finds nothing new, or after three passes. What is left becomes a `gap`.
 11. **Design:** if the checks don't run, completeness is unknown and nothing is accepted automatically.
 
+12. **Decided:** the checks and the repair loop work on any corpus, including one ingested before ledgers. For an old
+    corpus, list the units of its source and match the stored quotations to them. Never ingest it again from scratch,
+    because that would lose its review decisions.
+13. **Decided:** reconcile stays as it is, for new versions of a source.
+
 ## Proposed shape
 
 1. **Judge a claim, not a Statement.** The handbook stores "Except in emergencies, suppliers must notify the Trust within
@@ -175,6 +180,18 @@ after three passes, that leftovers become gaps, and that the extractor can't wri
 
 Accept a Statement only if its claim passes the backward check and its units are `captured`. Measure completeness before
 and after repair on the handbook and on an unseen document.
+
+### Task 8: Tidy an older corpus
+
+A separate command for a corpus split into topic graphs. It uses no model, and previews its changes first.
+
+- Move each Statement and its status into the corpus graph, keeping its name, evidence, current status and history.
+- Record its section in `context.chthonios.org/source`. Where a topic graph names one document part, use that. Otherwise
+  find the quotation in the source, and leave anything unclear for a person.
+- Leave graphs of reported claims where they are.
+- Write a baseline at the end, so that reconcile can work on the corpus.
+
+Try it on a copy of `common-sense-vbvz0j` on a demo server first. Check that its gates are the same before and after.
 
 ## Cost
 
