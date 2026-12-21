@@ -1,0 +1,63 @@
+PREFIX agent:   <https://chthonios.org/ns/agent#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX kit:     <https://chthonios.org/ns/kit#>
+PREFIX owl:     <http://www.w3.org/2002/07/owl#>
+PREFIX prov:    <http://www.w3.org/ns/prov#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX vann:    <http://purl.org/vocab/vann/>
+PREFIX xsd:     <http://www.w3.org/2001/XMLSchema#>
+
+<https://chthonios.org/ns/agent>
+    a owl:Ontology ;
+    dcterms:title "Agent vocabulary" ;
+    dcterms:description "How the Chthonios server tells the agent server what to do with each request: which tool prepares the input, which skill and model answer, and what is written back." ;
+    vann:preferredNamespacePrefix "agent" ;
+    vann:preferredNamespaceUri "https://chthonios.org/ns/agent#" ;
+    owl:versionInfo "1.0.0" .
+
+# Routes
+
+agent:AgentRoute a owl:Class ;
+    rdfs:subClassOf prov:Plan ;
+    rdfs:label "agent route" ;
+    rdfs:comment "What the agent server does with a request Event that it matches. Exactly one route must match a request. A route needs a tool, a skill or both. A route with a dcterms:description is offered to people as a task." .
+
+agent:task a owl:DatatypeProperty ;
+    rdfs:label "task" ;
+    rdfs:comment "The task name a request gives in spec.context.task." ;
+    rdfs:domain agent:AgentRoute ; rdfs:range xsd:string .
+
+agent:takes a owl:DatatypeProperty ;
+    rdfs:label "takes" ;
+    rdfs:comment "An input a request may carry: statement, corpus, claim or unit." ;
+    rdfs:domain agent:AgentRoute ; rdfs:range xsd:string .
+
+agent:tool a owl:DatatypeProperty ;
+    rdfs:label "tool" ;
+    rdfs:comment "The kit's MCP tool that prepares the input." ;
+    rdfs:domain agent:AgentRoute ; rdfs:range xsd:string .
+
+agent:args a owl:DatatypeProperty ;
+    rdfs:label "arguments" ;
+    rdfs:comment "The tool's arguments as JSON: each argument's name, and a dotted path into the request Event's spec. A path that leads nowhere leaves the argument out." ;
+    rdfs:domain agent:AgentRoute ; rdfs:range xsd:string .
+
+agent:skill a owl:ObjectProperty ;
+    rdfs:label "skill" ;
+    rdfs:comment "The released skill for the one model call." ;
+    rdfs:domain agent:AgentRoute ; rdfs:range kit:Skill .
+
+agent:persona a owl:ObjectProperty ;
+    rdfs:label "persona" ;
+    rdfs:comment "The persona for the model call. Without one, the persona profile the skill requires." ;
+    rdfs:domain agent:AgentRoute ; rdfs:range kit:PersonaProfile .
+
+agent:profile a owl:DatatypeProperty ;
+    rdfs:label "profile" ;
+    rdfs:comment "The name of a model profile in the agent server's settings." ;
+    rdfs:domain agent:AgentRoute ; rdfs:range xsd:string .
+
+agent:emit a owl:DatatypeProperty ;
+    rdfs:label "emit" ;
+    rdfs:comment "What is written besides the result Event: result (nothing more), verdict (a Verdict), or requests (one request for each entry in the tool's requests)." ;
+    rdfs:domain agent:AgentRoute ; rdfs:range xsd:string .

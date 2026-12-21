@@ -90,3 +90,95 @@ spec:
         minItems: 1
         items:
           $ref: "https://iac.chthonios.org/json-schemas/kit-chthonios-org-v1-VersionRef"
+---
+# A reference whose target must be an instance of kit:Skill: a CURIE or an absolute IRI (not type-checked), an embedded
+# blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
+# ResourceReference whose apiVersion (if given) and kind are kit:Skill or one of its subclasses.
+# Generated; re-run when vocabularies are added.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: kit-chthonios-org-v1-SkillRef
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/kit-chthonios-org-v1-SkillRef'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'kit.chthonios.org/v1/ResourceSchema/SkillRef'
+    description: A reference to an instance of kit:Skill
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
+      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context"
+        anyOf:
+          - properties:
+              apiVersion:
+                const: 'kit.chthonios.org/v1'
+              kind:
+                enum: [Skill]
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: kit-chthonios-org-v1-SkillRefs
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/kit-chthonios-org-v1-SkillRefs'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'kit.chthonios.org/v1/ResourceSchema/SkillRefs'
+    description: One or more references to instances of kit:Skill
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/kit-chthonios-org-v1-SkillRef"
+      - type: array
+        minItems: 1
+        items:
+          $ref: "https://iac.chthonios.org/json-schemas/kit-chthonios-org-v1-SkillRef"
+---
+# A reference whose target must be an instance of kit:PersonaProfile: a CURIE or an absolute IRI (not type-checked), an embedded
+# blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
+# ResourceReference whose apiVersion (if given) and kind are kit:PersonaProfile or one of its subclasses.
+# Generated; re-run when vocabularies are added.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: kit-chthonios-org-v1-PersonaProfileRef
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/kit-chthonios-org-v1-PersonaProfileRef'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'kit.chthonios.org/v1/ResourceSchema/PersonaProfileRef'
+    description: A reference to an instance of kit:PersonaProfile
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
+      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context"
+        anyOf:
+          - properties:
+              apiVersion:
+                const: 'kit.chthonios.org/v1'
+              kind:
+                enum: [PersonaProfile]
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: kit-chthonios-org-v1-PersonaProfileRefs
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/kit-chthonios-org-v1-PersonaProfileRefs'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'kit.chthonios.org/v1/ResourceSchema/PersonaProfileRefs'
+    description: One or more references to instances of kit:PersonaProfile
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/kit-chthonios-org-v1-PersonaProfileRef"
+      - type: array
+        minItems: 1
+        items:
+          $ref: "https://iac.chthonios.org/json-schemas/kit-chthonios-org-v1-PersonaProfileRef"

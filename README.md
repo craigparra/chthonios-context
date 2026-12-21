@@ -45,7 +45,7 @@ The packages are pre-release. Use the `next` tag, because `latest` is an older v
 | Documents and standards | [`bibo`](bibo/index.md), [`rfc`](rfc/index.md), [`bcp14`](bcp14/index.md) |
 | Software delivery | [`oslc`](oslc/index.md), [`oslc-rm`](oslc-rm/index.md), [`oslc-qm`](oslc-qm/index.md), [`oslc-cm`](oslc-cm/index.md), [`oslc-config`](oslc-config/index.md), [`sdlc`](sdlc/index.md), [`eai`](eai/index.md) |
 | Professional terms | [`togaf`](togaf/index.md), [`babok`](babok/index.md), [`pmbok`](pmbok/index.md) |
-| Evidence and agents | [`eval`](eval/index.md), [`kit`](kit/index.md), [`memory`](memory/index.md), [`commitment`](commitment/index.md), [`claim`](claim/index.md), [`lesson`](lesson/index.md) |
+| Evidence and agents | [`eval`](eval/index.md), [`kit`](kit/index.md), [`agent`](agent/index.md), [`memory`](memory/index.md), [`commitment`](commitment/index.md), [`claim`](claim/index.md), [`lesson`](lesson/index.md) |
 
 The [context reference](context/index.md) describes the data model and counts the kinds and Statements in each
 vocabulary. An installed server serves the same page at `/iac/documents/context/index.md`.

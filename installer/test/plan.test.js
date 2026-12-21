@@ -12,9 +12,9 @@ const root = fileURLToPath(new URL('../..', import.meta.url));
 
 test('lesson follows claim in vocabulary load order', () => {
   const v = readVocabularies(root);
-  assert.equal(v.length, 36);
+  assert.equal(v.length, 37);
   assert.equal(v[0], 'rdfs');
-  assert.deepEqual(v.slice(-5), ['kit', 'memory', 'commitment', 'claim', 'lesson']);
+  assert.deepEqual(v.slice(-6), ['kit', 'agent', 'memory', 'commitment', 'claim', 'lesson']);
 });
 
 test('readVocabularies rejects an unlisted vocabulary', () => {

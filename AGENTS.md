@@ -1,6 +1,6 @@
 # chthonios-context: agent guide
 
-This repository builds the context pack: 36 vocabularies as Chthonios kinds, terms and `Statement`s, with a page that
+This repository builds the context pack: 37 vocabularies as Chthonios kinds, terms and `Statement`s, with a page that
 describes each. It also holds the installer and the eval service.
 
 | Repository | Holds |

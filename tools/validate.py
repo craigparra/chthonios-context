@@ -58,6 +58,27 @@ for _v in docs("eval/examples/verdict.yaml"):
     _want = f'{_e["question"]}-{_e["inSource"]["name"]}-{_e.get("claim") or _e.get("unit")}'
     print(("PASS" if _v["metadata"]["name"] == _want else "UNEXPECTED") + f": verdict named {_want}: {_v['metadata']['name']}")
 
+# AgentRoutes: a route needs a tool or a skill, emit and takes take known values, args is a JSON object of paths,
+# and no two routes match the same task.
+import json
+check_file("agent/examples/routes.yaml", strict=True)
+_route = copy.deepcopy(docs("agent/examples/routes.yaml")[0])
+_route["spec"]["agent"]["tooll"] = "x"
+check("negative: AgentRoute with a misspelt agent property", _route, False)
+_tasks = []
+for _r in docs("agent/examples/routes.yaml"):
+    _a, _n = _r["spec"]["agent"], _r["metadata"]["name"]
+    _takes = _a.get("takes", [])
+    _takes = _takes if isinstance(_takes, list) else [_takes]
+    try: _args = json.loads(_a["args"]) if "args" in _a else {}
+    except ValueError: _args = None
+    _ok = (("tool" in _a or "skill" in _a) and _a.get("emit") in ("result", "verdict", "requests")
+           and all(t in ("statement", "corpus", "claim", "unit") for t in _takes)
+           and isinstance(_args, dict) and all(isinstance(v, str) for v in _args.values()))
+    print(("PASS" if _ok else "UNEXPECTED") + f": route {_n} has a tool or skill, a known emit and takes, and JSON args")
+    _tasks.append(_a.get("task"))
+print(("PASS" if len(_tasks) == len(set(_tasks)) else "UNEXPECTED") + f": each example task has one route: {_tasks}")
+
 # The demo namespace is created separately. Every example resource has a CRD.
 for p in ["context/revisions.yaml", "context/examples/revision.yaml",
           "memory/examples/acceptance.yaml", "memory/examples/ledger.yaml",

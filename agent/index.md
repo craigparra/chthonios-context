@@ -1,0 +1,68 @@
+---
+okf_version: "0.3"
+type: Reference
+title: The agent namespace (what the agent server does with each request)
+description: The chthonios vocabulary for agent routes, which tell the agent server which tool prepares a request's input, which skill and model answer it, and what is written back.
+tags: [agent, routes, requests, tasks, tools, skills, vocabulary, namespace, chthonios]
+status: draft
+---
+
+Part of the [chthonios context reference](../context/index.md). The vocabulary is [`index.ttl`](index.ttl), with the namespace `https://chthonios.org/ns/agent#` (version `1.0.0`).
+
+A person or an agent asks for work by creating a request: an `Event` whose `spec.reason` is `TaskRequested` and whose `spec.context.task` names a task. The agent server takes each request, finds the one `AgentRoute` that matches it, and does what the route says. It holds no task logic of its own. Adding a task means applying a route, and releasing a skill if the route calls a model.
+
+The routes are also the catalogue of tasks. A route with a `dcterms.description` is offered to people. A route without one is an internal step.
+
+# The model
+
+| Kind | What it is | Its `spec` |
+|---|---|---|
+| `AgentRoute` (⊑ `prov:Plan`) | What the agent server does with a request that it matches | `dcterms.description` (offers the task to people), `agent.task`, `agent.takes`, `agent.tool`, `agent.args`, `agent.skill` (a `kit:Skill`), `agent.persona` (a `kit:PersonaProfile`), `agent.profile`, `agent.emit` |
+
+| Property | Holds |
+|---|---|
+| `agent.task` | The task name a request gives in `spec.context.task` |
+| `agent.takes` | The inputs a request may carry: `statement`, `corpus`, `claim` or `unit`. One value or a list |
+| `agent.tool` | The kit's MCP tool that prepares the input |
+| `agent.args` | The tool's arguments as JSON. Each value is a dotted path into the request Event's `spec`, such as `context.corpus.namespace`. A path that leads nowhere leaves the argument out |
+| `agent.skill` | The released skill for one model call |
+| `agent.persona` | The persona for that call. Without one, the persona profile the skill requires |
+| `agent.profile` | The name of a model profile in the agent server's settings |
+| `agent.emit` | What is written besides the result Event |
+
+A route needs a tool, a skill or both. With a tool and no skill, the tool's output is the answer. With a skill, one model call answers, given the tool's output if there is one.
+
+# How a request finds its route
+
+The agent server keeps a copy of the routes in the requests namespace. A request matches a route when its `spec.context.task` equals the route's `agent.task`. Exactly one route must match. If none or several do, the request fails with a reason.
+
+Every request gets a result `Event` named `result-<request name>`, with the reason `TaskCompleted` or `TaskFailed`. `agent.emit` says what is written as well:
+
+| `agent.emit` | Writes |
+|---|---|
+| `result` | Nothing more |
+| `verdict` | A `Verdict` in the corpus's namespace |
+| `requests` | One new request for each entry in the tool's `requests`. Each entry is that request's `spec.context` |
+
+# An example
+
+```yaml
+apiVersion: agent.chthonios.org/v1
+kind: AgentRoute
+metadata:
+  name: check-corpus
+  namespace: context-requests
+spec:
+  dcterms:
+    description:
+      value: Check that a corpus's claims say what their source says, and that no claimed unit leaves anything out.
+      language: en
+  agent:
+    task: check-corpus
+    takes: corpus
+    tool: corpus_work
+    args: '{"namespace": "context.corpus.namespace", "again": "context.again"}'
+    emit: requests
+```
+
+[`examples/routes.yaml`](examples/routes.yaml) has the routes for a whole check of a corpus, and for one task on a Statement. It isn't loaded with the pack.

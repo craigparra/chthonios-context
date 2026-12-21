@@ -1,0 +1,142 @@
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: agent
+  namespace: agent
+spec:
+  rdf:
+    type: owl:Ontology
+  dcterms:
+    title: "Agent vocabulary"
+    description: "How the Chthonios server tells the agent server what to do with each request: which tool prepares the input, which skill and model answer, and what is written back."
+  vann:
+    preferredNamespacePrefix: "agent"
+    preferredNamespaceUri: "https://chthonios.org/ns/agent#"
+  owl:
+    versionInfo: "1.0.0"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: AgentRoute
+  namespace: agent
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: prov:Plan
+    label: "agent route"
+    comment: "What the agent server does with a request Event that it matches. Exactly one route must match a request. A route needs a tool, a skill or both. A route with a dcterms:description is offered to people as a task."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: task
+  namespace: agent
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "task"
+    comment: "The task name a request gives in spec.context.task."
+    domain: agent:AgentRoute
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: takes
+  namespace: agent
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "takes"
+    comment: "An input a request may carry: statement, corpus, claim or unit."
+    domain: agent:AgentRoute
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: tool
+  namespace: agent
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "tool"
+    comment: "The kit's MCP tool that prepares the input."
+    domain: agent:AgentRoute
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: args
+  namespace: agent
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "arguments"
+    comment: "The tool's arguments as JSON: each argument's name, and a dotted path into the request Event's spec. A path that leads nowhere leaves the argument out."
+    domain: agent:AgentRoute
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: skill
+  namespace: agent
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "skill"
+    comment: "The released skill for the one model call."
+    domain: agent:AgentRoute
+    range: kit:Skill
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: persona
+  namespace: agent
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "persona"
+    comment: "The persona for the model call. Without one, the persona profile the skill requires."
+    domain: agent:AgentRoute
+    range: kit:PersonaProfile
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: profile
+  namespace: agent
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "profile"
+    comment: "The name of a model profile in the agent server's settings."
+    domain: agent:AgentRoute
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: emit
+  namespace: agent
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "emit"
+    comment: "What is written besides the result Event: result (nothing more), verdict (a Verdict), or requests (one request for each entry in the tool's requests)."
+    domain: agent:AgentRoute
+    range: xsd:string
