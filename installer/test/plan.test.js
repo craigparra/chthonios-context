@@ -161,3 +161,8 @@ test('lesson ships definitions only', () => {
   assert.ok(plan.steps.indexOf(step('value-schemas')) < plan.steps.indexOf(step('kinds')));
   assert.doesNotMatch(JSON.stringify(plan), /lesson\/examples|lesson-demo/);
 });
+
+test('the rules are applied after the statements', () => {
+  assert.deepEqual(step('rules').files, ['agent/rules.yaml']);
+  assert.ok(plan.steps.indexOf(step('statements')) < plan.steps.indexOf(step('rules')));
+});

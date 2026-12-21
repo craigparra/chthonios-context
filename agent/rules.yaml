@@ -1,0 +1,198 @@
+# The completion rule for a check of a corpus. When every item request of a check has a result, it creates the
+# check's summary request. It counts results by querying the Chthonios server, because rule sessions don't share
+# facts between instances and Events are handled at the same time and out of order.
+#
+# A check is the request Event <check>. Its record is the result Event result-<check>, whose spec.context.items lists
+# the item requests' names. Each item's result is result-<item>, with the label check: <check>. The summary request is
+# named <check>-summary.
+---
+apiVersion: iac.chthonios.org/v1
+kind: RuleSession
+metadata:
+  namespace: agent
+  name: agent-checks
+spec:
+  kinds:
+    iac.chthonios.org/v1/Event: [create, update]
+  ruleSetSelector:
+    matchLabels:
+      agent-checks: active
+---
+apiVersion: iac.chthonios.org/v1
+kind: RuleSet
+metadata:
+  namespace: agent
+  name: check-completion
+  labels:
+    agent-checks: active
+spec: |
+  import org.chthonios.iac.model.core.Event
+  import org.chthonios.iac.model.core.Resource
+  import org.chthonios.iac.model.core.ResourceEventContext
+  import org.chthonios.iac.model.core.ResourceSelectors
+  import org.chthonios.iac.service.ResourceService
+  import tools.jackson.databind.ObjectMapper
+  import java.util.ArrayList
+  import java.util.HashSet
+  import java.util.LinkedHashMap
+  import java.util.List
+  import java.util.Map
+  import java.util.Set
+
+  global org.springframework.context.ApplicationContext applicationContext;
+  global org.chthonios.iac.service.ResourceService resourceService;
+  global org.chthonios.iac.service.ResourceRepository resourceRepository;
+
+  function Map asMap(ObjectMapper mapper, Object o) {
+    return o == null ? null : (Map) mapper.convertValue(o, Map.class);
+  }
+
+  function Map field(Map m, String key) {
+    Object v = m == null ? null : m.get(key);
+    return v instanceof Map ? (Map) v : null;
+  }
+
+  function String text(Map m, String key) {
+    Object v = m == null ? null : m.get(key);
+    return v == null ? null : v.toString();
+  }
+
+  function boolean finished(Map event) {
+    String reason = text(field(event, "spec"), "reason");
+    return "TaskCompleted".equals(reason) || "TaskFailed".equals(reason);
+  }
+
+  // The check an Event concerns, or null: an item's result names its check in a label, and a check's record is
+  // result-<check> with a list of items. The summary's own result has the label step and concerns nothing.
+  function String checkOf(Map event) {
+    Map metadata = field(event, "metadata");
+    Map labels = field(metadata, "labels");
+    String check = text(labels, "check");
+    if (check != null) return text(labels, "step") == null && finished(event) ? check : null;
+    String name = text(metadata, "name");
+    Map spec = field(event, "spec");
+    if (name != null && name.startsWith("result-") && "TaskCompleted".equals(text(spec, "reason"))
+        && field(spec, "context") != null && field(spec, "context").get("items") instanceof List) {
+      return name.substring("result-".length());
+    }
+    return null;
+  }
+
+  function Map read(ResourceService service, ObjectMapper mapper, String namespace, String name) {
+    try {
+      return asMap(mapper, service.get("iac.chthonios.org/v1", namespace, "Event", name));
+    } catch (Exception e) {
+      return null;
+    }
+  }
+
+  // Creates the summary request once every item of the check has a result. Counts by listing, never by keeping a count.
+  function void complete(ResourceService service, ObjectMapper mapper, String namespace, String check) {
+    try {
+      completeChecked(service, mapper, namespace, check);
+    } catch (Exception e) {
+      throw new RuntimeException(e.getMessage(), e);
+    }
+  }
+
+  function void completeChecked(ResourceService service, ObjectMapper mapper, String namespace, String check) {
+    Map record = read(service, mapper, namespace, "result-" + check);
+    if (record == null || !"TaskCompleted".equals(text(field(record, "spec"), "reason"))) return;
+    Object listed = field(field(record, "spec"), "context") == null ? null : field(field(record, "spec"), "context").get("items");
+    if (!(listed instanceof List)) return;
+    List items = (List) listed;
+
+    Set done = new HashSet();
+    if (!items.isEmpty()) {
+      ResourceSelectors selectors = new ResourceSelectors();
+      List labelSelectors = new ArrayList();
+      labelSelectors.add("check=" + check);
+      selectors.setLabelSelectors(labelSelectors);
+      Map results = field(asMap(mapper, service.list("iac.chthonios.org/v1", namespace, "Event", selectors, 0, 10000)), "spec");
+      Object found = results == null ? null : results.get("items");
+      if (found instanceof List) {
+        for (Object o : (List) found) {
+          Map e = (Map) o;
+          if (check.equals(text(field(field(e, "metadata"), "labels"), "check")) && finished(e)) {
+            done.add(text(field(e, "metadata"), "name"));
+          }
+        }
+      }
+    }
+    for (Object item : items) {
+      if (!done.contains("result-" + item)) return;
+    }
+
+    String summary = check + "-summary";
+    if (read(service, mapper, namespace, summary) != null) return;
+    Map request = read(service, mapper, namespace, check);
+    Map requestAnnotations = field(field(request, "metadata"), "annotations");
+    Map requestContext = field(field(request, "spec"), "context");
+
+    Map labels = new LinkedHashMap();
+    labels.put("check", check);
+    labels.put("step", "summary");
+    Map annotations = new LinkedHashMap();
+    annotations.put("context.chthonios.org/protocol", "1");
+    annotations.put("context.chthonios.org/process", "task");
+    annotations.put("context.chthonios.org/transition", "requested");
+    if (requestAnnotations != null && requestAnnotations.get("context.chthonios.org/participants") != null) {
+      annotations.put("context.chthonios.org/participants", requestAnnotations.get("context.chthonios.org/participants"));
+    }
+    Map metadata = new LinkedHashMap();
+    metadata.put("namespace", namespace);
+    metadata.put("name", summary);
+    metadata.put("labels", labels);
+    metadata.put("annotations", annotations);
+    Map context = new LinkedHashMap();
+    context.put("task", "summarise-check");
+    if (requestContext != null && requestContext.get("corpus") != null) context.put("corpus", requestContext.get("corpus"));
+    context.put("check", check);
+    Map spec = new LinkedHashMap();
+    spec.put("type", "Normal");
+    spec.put("reason", "TaskRequested");
+    spec.put("time", Long.valueOf(System.currentTimeMillis()));
+    spec.put("note", "Summarise check " + check);
+    spec.put("context", context);
+    Map event = new LinkedHashMap();
+    event.put("apiVersion", "iac.chthonios.org/v1");
+    event.put("kind", "Event");
+    event.put("metadata", metadata);
+    event.put("spec", spec);
+    service.create((Resource) mapper.convertValue(event, Event.class));
+  }
+
+  rule "a check's item finished, or its record was written"
+  when
+    $ctx : ResourceEventContext(verb == "create" || verb == "update", resource != null, resource.kind == "Event")
+  then
+    ObjectMapper mapper = applicationContext.getBean(ObjectMapper.class);
+    Map event = asMap(mapper, $ctx.resource);
+    String check = checkOf(event);
+    if (check != null) {
+      try {
+        complete(resourceService.withContext($ctx), mapper, text(field(event, "metadata"), "namespace"), check);
+      } catch (Exception e) {
+        org.slf4j.LoggerFactory.getLogger("org.chthonios.context.agent").warn(
+            "check {}: could not start its summary: {}", check, e.getMessage());
+      }
+    }
+  end
+
+  // Every Event reaches this session. Forget each one once the rules have run, so facts don't pile up.
+  rule "forget the event"
+  salience -100
+  when
+    $ctx : ResourceEventContext()
+  then
+    delete($ctx);
+  end
+
+  rule "forget the resource"
+  salience -100
+  when
+    $resource : Resource()
+    not ResourceEventContext(resource == $resource)
+  then
+    delete($resource);
+  end

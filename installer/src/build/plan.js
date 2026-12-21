@@ -43,6 +43,7 @@ export function buildPlan(repoRoot, vocabs) {
       ['instances.yaml', 'classes.yaml', 'properties.yaml'].map((f) => `${v}/${f}`).filter(exists))),
     apply('status', ['context/status.yaml', 'context/revisions.yaml', 'eval/gates.yaml']),
     apply('statements', per('statements.yaml').filter(exists)),
+    apply('rules', ['agent/rules.yaml']),
     { id: 'documents', phase: 'documents', type: 'upload', documents },
     {
       id: 'eval', phase: 'eval', type: 'routes', when: 'eval',

@@ -44,6 +44,21 @@ Every request gets a result `Event` named `result-<request name>`, with the reas
 | `verdict` | A `Verdict` in the corpus's namespace |
 | `requests` | One new request for each entry in the tool's `requests`. Each entry is that request's `spec.context` |
 
+# How a check finishes
+
+A check of a corpus is one request, `<check>`, for the task `check-corpus`. Its route writes one request for each claim
+and unit, and then the check's record: the result Event `result-<check>`, whose `spec.context.items` lists the item
+requests' names. Each item's request and result carry the label `check: <check>`.
+
+The pack's rule set `check-completion`, in this namespace, watches Events in every namespace. When an item's result or
+the check's record is created, it lists the check's results and counts those that finished, as `TaskCompleted` or
+`TaskFailed`. When every item has one, it creates the summary request `<check>-summary` in the same namespace, for the
+task `summarise-check`, with the labels `check: <check>` and `step: summary`. It copies the check request's corpus and
+participants. A check with no items gets its summary as soon as its record is written.
+
+The rule counts by listing results, so it gives the same answer however many instances of the Chthonios server run, and
+in whatever order the results arrive. It creates the summary once: it checks first that the summary doesn't exist.
+
 # An example
 
 ```yaml

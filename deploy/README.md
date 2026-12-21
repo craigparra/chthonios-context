@@ -109,6 +109,15 @@ deploy/e2e.sh http://localhost:8080/iac deploy
 
 It loads `eval/examples/alice.yaml` into the `eval-demo` namespace and checks the scores, the verbs and the event flow.
 
+To test the rule that finishes a check of a corpus, give the script a development server.
+
+```bash
+.venv/bin/python -I deploy/agent/check-completion.py --server http://127.0.0.1:18080/iac
+```
+
+It applies `agent/rules.yaml`, writes Events in the namespace `check-completion-test`, and checks when the summary request
+appears. It deletes the Events it wrote, and leaves the namespace and the rules. It refuses a server on port 8080.
+
 ## Files
 
 | File | Contents |
@@ -120,3 +129,4 @@ It loads `eval/examples/alice.yaml` into the `eval-demo` namespace and checks th
 | `eval/assessment-index-policy.yaml` | What is indexed on an `Assessment` |
 | `apply-eval.sh <server> <env-file>` | Applies the Routes and the index policy |
 | `e2e.sh <server> <project>` | The end-to-end test |
+| `agent/check-completion.py --server <server>` | The test of the rule that finishes a check |
