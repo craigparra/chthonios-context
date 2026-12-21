@@ -1,10 +1,10 @@
 # The completion rule for a check of a corpus. When every item request of a check has a result, it creates the
-# check's summary request. It counts results by querying the Chthonios server, because rule sessions don't share
+# check's summary request. It reads each item's result from the Chthonios server, because rule sessions don't share
 # facts between instances and Events are handled at the same time and out of order.
 #
 # A check is the request Event <check>. Its record is the result Event result-<check>, whose spec.context.items lists
 # the item requests' names. Each item's result is result-<item>, with the label check: <check>. The summary request is
-# named <check>-summary.
+# named <check>-summary. Writing the record again, unchanged, runs the rule again.
 ---
 apiVersion: iac.chthonios.org/v1
 kind: RuleSession
@@ -29,15 +29,12 @@ spec: |
   import org.chthonios.iac.model.core.Event
   import org.chthonios.iac.model.core.Resource
   import org.chthonios.iac.model.core.ResourceEventContext
-  import org.chthonios.iac.model.core.ResourceSelectors
+  import org.chthonios.core.lang.ResourceNotFoundException
   import org.chthonios.iac.service.ResourceService
   import tools.jackson.databind.ObjectMapper
-  import java.util.ArrayList
-  import java.util.HashSet
   import java.util.LinkedHashMap
   import java.util.List
   import java.util.Map
-  import java.util.Set
 
   global org.springframework.context.ApplicationContext applicationContext;
   global org.chthonios.iac.service.ResourceService resourceService;
@@ -78,15 +75,20 @@ spec: |
     return null;
   }
 
+  // An Event as a Map, or null when it doesn't exist. Any other failure is thrown, so the rule logs it rather than
+  // taking the Event for missing.
   function Map read(ResourceService service, ObjectMapper mapper, String namespace, String name) {
     try {
       return asMap(mapper, service.get("iac.chthonios.org/v1", namespace, "Event", name));
-    } catch (Exception e) {
+    } catch (ResourceNotFoundException e) {
       return null;
+    } catch (Exception e) {
+      throw new RuntimeException("could not read " + name + ": " + e.getMessage(), e);
     }
   }
 
-  // Creates the summary request once every item of the check has a result. Counts by listing, never by keeping a count.
+  // Creates the summary request once every item of the check has a result. Reads each item's result by name, never
+  // keeps a count, and never lists: a list is cut to one page before labels are matched.
   function void complete(ResourceService service, ObjectMapper mapper, String namespace, String check) {
     try {
       completeChecked(service, mapper, namespace, check);
@@ -102,25 +104,9 @@ spec: |
     if (!(listed instanceof List)) return;
     List items = (List) listed;
 
-    Set done = new HashSet();
-    if (!items.isEmpty()) {
-      ResourceSelectors selectors = new ResourceSelectors();
-      List labelSelectors = new ArrayList();
-      labelSelectors.add("check=" + check);
-      selectors.setLabelSelectors(labelSelectors);
-      Map results = field(asMap(mapper, service.list("iac.chthonios.org/v1", namespace, "Event", selectors, 0, 10000)), "spec");
-      Object found = results == null ? null : results.get("items");
-      if (found instanceof List) {
-        for (Object o : (List) found) {
-          Map e = (Map) o;
-          if (check.equals(text(field(field(e, "metadata"), "labels"), "check")) && finished(e)) {
-            done.add(text(field(e, "metadata"), "name"));
-          }
-        }
-      }
-    }
     for (Object item : items) {
-      if (!done.contains("result-" + item)) return;
+      Map result = read(service, mapper, namespace, "result-" + item);
+      if (result == null || !finished(result)) return;
     }
 
     String summary = check + "-summary";

@@ -4,7 +4,7 @@
 # It applies agent/rules.yaml, writes Events in the namespace check-completion-test, and deletes them at the end.
 # It prints PASS or FAIL for each case and exits 1 if any fails.
 
-import argparse, json, os, sys, threading, time, urllib.error, urllib.parse, urllib.request, uuid
+import argparse, concurrent.futures, json, os, sys, threading, time, urllib.error, urllib.parse, urllib.request, uuid
 
 CORE = "iac.chthonios.org/v1"
 NS = "check-completion-test"
@@ -157,10 +157,39 @@ try:
     names = [e["metadata"]["name"] for e in (listed or {}).get("spec", {}).get("items", [])]
     report(status == 200 and [n for n in names if n.startswith(f"{c1}-summary")] == [f"{c1}-summary"],
            "1. exactly one summary request for the check")
+
+    # 6. A namespace with more Events than one page of a list: 1,000 requests that sort before every result.
+    run = uuid.uuid4().hex[:8]
+    fillers = [f"request-0-filler-{run}-{i:04d}" for i in range(1000)]
+    def post_batch(names):
+        docs = [json.dumps({"apiVersion": CORE, "kind": "Event",
+                            "metadata": {"namespace": NS, "name": n, "labels": {"filler": run}},
+                            "spec": {"type": "Normal", "reason": "TaskRequested", "time": int(time.time() * 1000),
+                                     "note": "check-completion filler", "context": {"task": "filler"}}}) for n in names]
+        return call("POST", "/resources", "\n---\n".join(docs).encode(), "application/yaml")[0]
+    written.extend(fillers)
+    with concurrent.futures.ThreadPoolExecutor(4) as pool:
+        statuses = list(pool.map(post_batch, [fillers[i:i + 250] for i in range(0, 1000, 250)]))
+    if any(st >= 300 for st in statuses):
+        sys.exit(f"could not write the filler Events: {statuses}")
+    c6, items6 = fresh(), [fresh(), fresh()]
+    request(c6); record(c6, items6); item_result(c6, items6[0]); item_result(c6, items6[1])
+    report(bool(wait_for([f"{c6}-summary"])[f"{c6}-summary"]), "6. more Events than one page: the summary exists")
+
+    # 7. Writing the record again starts a lost summary again.
+    call("DELETE", f"/namespaces/{NS}/Event/{c3}-summary?apiVersion={CORE}")
+    record(c3, [])
+    report(bool(wait_for([f"{c3}-summary"])[f"{c3}-summary"]), "7. the record written again: the summary is created again")
 finally:
-    for check in [v for k, v in list(globals().items()) if k in ("c1", "c2", "c3", "c4", "c5")]:
+    for check in [v for k, v in list(globals().items()) if k in ("c1", "c2", "c3", "c4", "c5", "c6")]:
         written.append(f"{check}-summary")
-    for name in written:
-        call("DELETE", f"/namespaces/{NS}/Event/{name}?apiVersion={CORE}")
+    # Deletes run four at a time; the Chthonios server refuses some under load, so those are retried one by one.
+    def delete(name):
+        return name, call("DELETE", f"/namespaces/{NS}/Event/{name}?apiVersion={CORE}")[0]
+    with concurrent.futures.ThreadPoolExecutor(4) as pool:
+        failed = [n for n, st in pool.map(delete, set(written)) if st >= 300 and st != 404]
+    left = [n for n in failed if delete(n)[1] not in (200, 204, 404)]
+    if left:
+        print(f"could not delete {len(left)} test Events in {NS}, such as {left[0]}")
 
 sys.exit(1 if failures else 0)

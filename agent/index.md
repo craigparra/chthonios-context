@@ -51,13 +51,16 @@ and unit, and then the check's record: the result Event `result-<check>`, whose 
 requests' names. Each item's request and result carry the label `check: <check>`.
 
 The pack's rule set `check-completion`, in this namespace, watches Events in every namespace. When an item's result or
-the check's record is created, it lists the check's results and counts those that finished, as `TaskCompleted` or
-`TaskFailed`. When every item has one, it creates the summary request `<check>-summary` in the same namespace, for the
+the check's record is created, it reads the result `result-<item>` of each item in the record. When every item has a
+result that finished, as `TaskCompleted` or `TaskFailed`, it creates the summary request `<check>-summary` in the same namespace, for the
 task `summarise-check`, with the labels `check: <check>` and `step: summary`. It copies the check request's corpus and
 participants. A check with no items gets its summary as soon as its record is written.
 
-The rule counts by listing results, so it gives the same answer however many instances of the Chthonios server run, and
-in whatever order the results arrive. It creates the summary once: it checks first that the summary doesn't exist.
+The rule reads every result by name, so it gives the same answer however many instances of the Chthonios server run,
+and in whatever order the results arrive. It creates the summary once: it checks first that the summary doesn't exist.
+
+If the summary never appears, for instance because the Chthonios server failed while the last result was handled, write
+the check's record `result-<check>` again, unchanged. The update runs the rule again.
 
 # An example
 
