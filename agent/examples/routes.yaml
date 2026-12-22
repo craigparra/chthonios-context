@@ -1,87 +1,80 @@
-# agent worked example: the routes for a check of a corpus, and for one task on a Statement.
+# agent worked example: the routes of a small praxis that marks a set of answers.
 # A request Event in context-requests names its task in spec.context.task. Exactly one route must match it.
 # A route with a dcterms:description is offered to people. The others are internal steps.
-# Apply after the vocabularies, to a server where context-requests and the kit's skills exist.
+# The tools and skills are invented, so these routes show the shape and don't run.
 ---
-# Lists what a check of a corpus has to judge, and writes one request for each claim and unit.
+# Splits: writes one request for each answer in the set.
 apiVersion: agent.chthonios.org/v1
 kind: AgentRoute
 metadata:
-  name: check-corpus
+  name: mark-set
   namespace: context-requests
+  labels:
+    praxis: marking
 spec:
   dcterms:
     description:
-      value: Check that a corpus's claims say what their source says, and that no claimed unit leaves anything out.
+      value: Mark every answer in a set.
       language: en
   agent:
-    task: check-corpus
-    takes: corpus
-    tool: corpus_work
-    args: '{"namespace": "context.corpus.namespace", "again": "context.again"}'
+    task: mark-set
+    takes: refs
+    tool: list_answers
+    args: '{"namespace": "context.refs.0.namespace", "set": "context.refs.0.name"}'
     emit: requests
 ---
-# Judges whether one claim says what its passage says, and stores the Verdict.
+# Records: a model marks one answer, and record_mark turns what it said into the resource to store.
 apiVersion: agent.chthonios.org/v1
 kind: AgentRoute
 metadata:
-  name: check-claim
+  name: mark-answer
   namespace: context-requests
+  labels:
+    praxis: marking
 spec:
   agent:
-    task: check-claim
-    takes: claim
-    tool: write_claim
-    args: '{"namespace": "context.claim.namespace", "member": "context.claim.member", "claim": "context.claim.id"}'
-    skill: { namespace: context-kit, apiVersion: kit.chthonios.org/v1, kind: Skill, name: task-evidence-check }
+    task: mark-answer
+    takes: refs
+    tool: write_answer
+    args: '{"namespace": "context.refs.0.namespace", "set": "context.refs.0.name", "answer": "context.refs.0.part"}'
+    skill: { namespace: context-kit, apiVersion: kit.chthonios.org/v1, kind: Skill, name: task-mark-answer }
     profile: routine
-    emit: verdict
+    emit: record
+    record: record_mark
 ---
-# Judges whether one unit's claims leave anything out, and stores the Verdict.
+# Gathers: the follow-up once every answer is marked. A tool's text is the answer, with no model call.
 apiVersion: agent.chthonios.org/v1
 kind: AgentRoute
 metadata:
-  name: check-unit
+  name: gather-marks
   namespace: context-requests
+  labels:
+    praxis: marking
 spec:
   agent:
-    task: check-unit
-    takes: unit
-    tool: write_unit
-    args: '{"namespace": "context.unit.namespace", "member": "context.unit.member", "unit": "context.unit.id"}'
-    skill: { namespace: context-kit, apiVersion: kit.chthonios.org/v1, kind: Skill, name: task-completeness-check }
-    profile: routine
-    emit: verdict
----
-# Summarises a check of a whole corpus once every item has a result. The completion rule requests it.
-apiVersion: agent.chthonios.org/v1
-kind: AgentRoute
-metadata:
-  name: summarise-check
-  namespace: context-requests
-spec:
-  agent:
-    task: summarise-check
-    tool: corpus_summary
-    args: '{"namespace": "context.corpus.namespace", "check": "context.check"}'
+    task: gather-marks
+    takes: refs
+    tool: gather_marks
+    args: '{"request": "context.refs.0.name", "namespace": "context.refs.1.namespace", "set": "context.refs.1.name"}'
     emit: result
 ---
-# Asks a model which field Ledger reads for a Statement. write_statement writes the Statement out with its evidence.
+# Answers in one turn, from the text and refs the request carries.
 apiVersion: agent.chthonios.org/v1
 kind: AgentRoute
 metadata:
-  name: ledger-field
+  name: review-marking
   namespace: context-requests
+  labels:
+    praxis: marking
 spec:
   dcterms:
     description:
-      value: Check which field Ledger reads for a Statement.
+      value: Review how a set was marked.
       language: en
   agent:
-    task: ledger-field
-    takes: statement
-    tool: write_statement
-    args: '{"namespace": "context.statement.namespace", "name": "context.statement.name"}'
-    skill: { namespace: context-kit, apiVersion: kit.chthonios.org/v1, kind: Skill, name: task-ledger-field }
+    task: review-marking
+    takes: [refs, text?]
+    refKinds: iac.chthonios.org/v1/Event
+    skill: { namespace: context-kit, apiVersion: kit.chthonios.org/v1, kind: Skill, name: task-review-marking }
     profile: routine
     emit: result

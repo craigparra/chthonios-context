@@ -13,26 +13,27 @@ A person or an agent asks for work by creating a request: an `Event` whose `spec
 
 The routes are also the catalogue of tasks. A route with a `dcterms.description` is offered to people. A route without one is an internal step.
 
-A praxis is one area of agent work, such as drafting and reviewing text, or the checks of a corpus. It is a manifest: the kit items it uses, and the routes and rules it owns.
+A praxis is one area of agent work, such as marking a set of answers and reviewing the marking. It is a manifest: the kit items it uses, and the routes and rules it owns.
 
 # The model
 
 | Kind | What it is | Its `spec` |
 |---|---|---|
-| `AgentRoute` (⊑ `prov:Plan`) | What the agent server does with a request that it matches | `dcterms.description` (offers the task to people), `agent.task`, `agent.takes`, `agent.refKinds`, `agent.tool`, `agent.args`, `agent.skill` (a `kit:Skill`), `agent.persona` (a `kit:PersonaProfile`), `agent.profile`, `agent.emit` |
+| `AgentRoute` (⊑ `prov:Plan`) | What the agent server does with a request that it matches | `dcterms.description` (offers the task to people), `agent.task`, `agent.takes`, `agent.refKinds`, `agent.tool`, `agent.args`, `agent.skill` (a `kit:Skill`), `agent.persona` (a `kit:PersonaProfile`), `agent.profile`, `agent.emit`, `agent.record` |
 | `Praxis` (⊑ `prov:Plan`) | One area of agent work | `dcterms.description`, `agent.version`, `agent.uses`, `agent.needs`, `agent.routes`, `agent.rules` |
 
 | Property | Holds |
 |---|---|
 | `agent.task` | The task name a request gives in `spec.context.task` |
-| `agent.takes` | The inputs a request may carry: `text` or `refs`, with `?` when optional, such as `[refs, text?]`. Until the checks of a corpus move into a praxis, also `statement`, `corpus`, `claim` or `unit`. One value or a list |
+| `agent.takes` | The inputs a request may carry: `text` or `refs`, with `?` when optional, such as `[refs, text?]`. One value or a list |
 | `agent.refKinds` | The kinds a ref may be, as `<apiVersion>/<kind>`, such as `iac.chthonios.org/v1/Event`. Without it, any kind |
 | `agent.tool` | The kit's MCP tool that prepares the input |
-| `agent.args` | The tool's arguments as JSON. Each value is a dotted path into the request Event's `spec`, such as `context.corpus.namespace`. A path that leads nowhere leaves the argument out |
+| `agent.args` | The tool's arguments as JSON. Each value is a dotted path into the request Event's `spec`, such as `context.refs.0.namespace`. A path that leads nowhere leaves the argument out |
 | `agent.skill` | The released skill for one model call |
 | `agent.persona` | The persona for that call. Without one, the persona profile the skill requires |
 | `agent.profile` | The name of a model profile in the agent server's settings |
 | `agent.emit` | What is written besides the result Event |
+| `agent.record` | With `agent.emit: record`, the kit's MCP tool that turns the answer into the resource to store |
 
 A route needs a tool, a skill or both. With a tool and no skill, the tool's output is the answer. With a skill, one model call answers, given the tool's output if there is one.
 
@@ -76,26 +77,25 @@ Every request gets a result `Event` named `result-<request name>`, with the reas
 | `agent.emit` | Writes |
 |---|---|
 | `result` | Nothing more |
-| `verdict` | A `Verdict` in the corpus's namespace |
-| `requests` | One new request for each entry in the tool's `requests`. Each entry is that request's `spec.context` |
+| `record` | The resource that the `agent.record` tool makes from the answer |
+| `requests` | One new request for each entry in the tool's `requests`. Each entry is that request's `spec.context`. See [How a split request finishes](#how-a-split-request-finishes) |
 
-# How a check finishes
+# How a split request finishes
 
-A check of a corpus is one request, `<check>`, for the task `check-corpus`. Its route writes one request for each claim
-and unit, and then the check's record: the result Event `result-<check>`, whose `spec.context.items` lists the item
-requests' names. Each item's request and result carry the label `check: <check>`.
+A route with `agent.emit: requests` splits its request into parts. Each part is a request of its own, and it and its
+result carry the label `part-of: <request>`. The split request's own result, `result-<request>`, lists the parts' names in
+`spec.context.items`.
 
-The pack's rule set `check-completion`, in this namespace, watches Events in every namespace. When an item's result or
-the check's record is created, it reads the result `result-<item>` of each item in the record. When every item has a
-result that finished, as `TaskCompleted` or `TaskFailed`, it creates the summary request `<check>-summary` in the same namespace, for the
-task `summarise-check`, with the labels `check: <check>` and `step: summary`. It copies the check request's corpus and
-participants. A check with no items gets its summary as soon as its record is written.
+A praxis may own a rule that gathers the parts. When every part has a result, `TaskCompleted` or `TaskFailed`, the rule
+writes one follow-up request in the same namespace. It is named `<request>-final` and labelled `part-of: <request>` and
+`step: final`. The whole request is running until `result-<request>-final` exists, and that result is its answer.
 
-The rule reads every result by name, so it gives the same answer however many instances of the Chthonios server run,
-and in whatever order the results arrive. It creates the summary once: it checks first that the summary doesn't exist.
+A rule reads each part's result by name from the Chthonios server, because Events are handled at the same time and out of
+order. It checks that the follow-up doesn't exist before it writes it. If a follow-up never appears, write
+`result-<request>` again, unchanged, which runs the rule again.
 
-If the summary never appears, for instance because the Chthonios server failed while the last result was handled, write
-the check's record `result-<check>` again, unchanged. The update runs the rule again.
+The rule session `agent-rules`, in this namespace, runs every `RuleSet` here with the label `agent-rules: active`, for
+each Event that is created or updated.
 
 # An example
 
@@ -103,19 +103,22 @@ the check's record `result-<check>` again, unchanged. The update runs the rule a
 apiVersion: agent.chthonios.org/v1
 kind: AgentRoute
 metadata:
-  name: check-corpus
+  name: review-marking
   namespace: context-requests
+  labels:
+    praxis: marking
 spec:
   dcterms:
     description:
-      value: Check that a corpus's claims say what their source says, and that no claimed unit leaves anything out.
+      value: Review how a set was marked.
       language: en
   agent:
-    task: check-corpus
-    takes: corpus
-    tool: corpus_work
-    args: '{"namespace": "context.corpus.namespace", "again": "context.again"}'
-    emit: requests
+    task: review-marking
+    takes: [refs, text?]
+    refKinds: iac.chthonios.org/v1/Event
+    skill: { namespace: context-kit, apiVersion: kit.chthonios.org/v1, kind: Skill, name: task-review-marking }
+    profile: routine
+    emit: result
 ```
 
-[`examples/routes.yaml`](examples/routes.yaml) has the routes for a whole check of a corpus, and for one task on a Statement. [`examples/praxis.yaml`](examples/praxis.yaml) has a praxis. Neither is loaded with the pack.
+[`examples/routes.yaml`](examples/routes.yaml) has the routes of a whole praxis, and [`examples/praxis.yaml`](examples/praxis.yaml) its manifest. Neither is loaded with the pack.

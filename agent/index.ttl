@@ -29,7 +29,7 @@ agent:task a owl:DatatypeProperty ;
 
 agent:takes a owl:DatatypeProperty ;
     rdfs:label "takes" ;
-    rdfs:comment "An input a request may carry: text or refs, with ? when optional; or, until the corpus move, statement, corpus, claim or unit." ;
+    rdfs:comment "An input a request may carry: text or refs, with ? when optional." ;
     rdfs:domain agent:AgentRoute ; rdfs:range xsd:string .
 
 agent:tool a owl:DatatypeProperty ;
@@ -59,7 +59,12 @@ agent:profile a owl:DatatypeProperty ;
 
 agent:emit a owl:DatatypeProperty ;
     rdfs:label "emit" ;
-    rdfs:comment "What is written besides the result Event: result (nothing more), verdict (a Verdict), or requests (one request for each entry in the tool's requests)." ;
+    rdfs:comment "What is written besides the result Event: result (nothing more), record (a resource that the record tool makes from the answer), or requests (one request for each entry in the tool's requests)." ;
+    rdfs:domain agent:AgentRoute ; rdfs:range xsd:string .
+
+agent:record a owl:DatatypeProperty ;
+    rdfs:label "record" ;
+    rdfs:comment "With emit record, the kit's MCP tool that turns the answer into the resource to store." ;
     rdfs:domain agent:AgentRoute ; rdfs:range xsd:string .
 
 agent:refKinds a owl:DatatypeProperty ;

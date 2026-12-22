@@ -72,8 +72,9 @@ for _r in docs("agent/examples/routes.yaml"):
     _takes = _takes if isinstance(_takes, list) else [_takes]
     try: _args = json.loads(_a["args"]) if "args" in _a else {}
     except ValueError: _args = None
-    _ok = (("tool" in _a or "skill" in _a) and _a.get("emit") in ("result", "verdict", "requests")
-           and all(t in ("statement", "corpus", "claim", "unit", "text", "refs", "text?", "refs?") for t in _takes)
+    _ok = (("tool" in _a or "skill" in _a) and _a.get("emit") in ("result", "record", "requests")
+           and (_a.get("emit") == "record") == ("record" in _a)
+           and all(t in ("text", "refs", "text?", "refs?") for t in _takes)
            and isinstance(_args, dict) and all(isinstance(v, str) for v in _args.values()))
     print(("PASS" if _ok else "UNEXPECTED") + f": route {_n} has a tool or skill, a known emit and takes, and JSON args")
     _tasks.append(_a.get("task"))

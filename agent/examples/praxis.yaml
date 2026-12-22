@@ -5,23 +5,22 @@
 apiVersion: agent.chthonios.org/v1
 kind: Praxis
 metadata:
-  name: poetry
+  name: marking
   namespace: context-requests
   labels:
-    praxis: poetry
+    praxis: marking
 spec:
   dcterms:
     description:
-      value: A writer-in-residence who drafts and revises poems, and an editor who reviews them.
+      value: A marker who marks a set of answers, and a reviewer who reviews the marking.
       language: en
   agent:
     version: 0.1.0
     uses:
-      - PersonaProfile/writer-in-residence
-      - PersonaProfile/editor
-      - Skill/task-poetry-draft
-      - Skill/task-poetry-review
-      - Skill/task-poetry-revise
-      - Skill/fiction-writing-poetry
+      - PersonaProfile/marker
+      - PersonaProfile/reviewer
+      - Skill/task-mark-answer
+      - Skill/task-review-marking
       - Skill/give-feedback
-    routes: [poetry-draft, poetry-review, poetry-revise]
+    routes: [mark-set, mark-answer, gather-marks, review-marking]
+    rules: [marking-completion]

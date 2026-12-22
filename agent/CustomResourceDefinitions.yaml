@@ -59,7 +59,7 @@ spec:
                   description: 'The task name a request gives in spec.context.task. (agent:task, domain agent:AgentRoute, range xsd:string)'
                 takes:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
-                  description: 'An input a request may carry: text or refs, with ? when optional; or, until the corpus move, statement, corpus, claim or unit. (agent:takes, domain agent:AgentRoute, range xsd:string)'
+                  description: 'An input a request may carry: text or refs, with ? when optional. (agent:takes, domain agent:AgentRoute, range xsd:string)'
                 tool:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
                   description: 'The kit''s MCP tool that prepares the input. (agent:tool, domain agent:AgentRoute, range xsd:string)'
@@ -77,7 +77,10 @@ spec:
                   description: 'The name of a model profile in the agent server''s settings. (agent:profile, domain agent:AgentRoute, range xsd:string)'
                 emit:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
-                  description: 'What is written besides the result Event: result (nothing more), verdict (a Verdict), or requests (one request for each entry in the tool''s requests). (agent:emit, domain agent:AgentRoute, range xsd:string)'
+                  description: 'What is written besides the result Event: result (nothing more), record (a resource that the record tool makes from the answer), or requests (one request for each entry in the tool''s requests). (agent:emit, domain agent:AgentRoute, range xsd:string)'
+                record:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
+                  description: 'With emit record, the kit''s MCP tool that turns the answer into the resource to store. (agent:record, domain agent:AgentRoute, range xsd:string)'
                 refKinds:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
                   description: 'A kind a ref may be, as <apiVersion>/<kind>. Without it, a ref may be any kind. (agent:refKinds, domain agent:AgentRoute, range xsd:string)'

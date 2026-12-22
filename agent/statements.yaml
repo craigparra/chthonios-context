@@ -349,7 +349,7 @@ spec:
     apiVersion: rdf.chthonios.org/v1
     kind: Property
     name: comment
-  object: "An input a request may carry: text or refs, with ? when optional; or, until the corpus move, statement, corpus, claim or unit."
+  object: "An input a request may carry: text or refs, with ? when optional."
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
@@ -961,7 +961,7 @@ spec:
     apiVersion: rdf.chthonios.org/v1
     kind: Property
     name: comment
-  object: "What is written besides the result Event: result (nothing more), verdict (a Verdict), or requests (one request for each entry in the tool's requests)."
+  object: "What is written besides the result Event: result (nothing more), record (a resource that the record tool makes from the answer), or requests (one request for each entry in the tool's requests)."
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
@@ -996,6 +996,108 @@ spec:
     apiVersion: owl.chthonios.org/v1
     kind: DatatypeProperty
     name: emit
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: xsd
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Datatype
+    name: string
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: record-a-owl-DatatypeProperty
+  namespace: agent
+spec:
+  subject:
+    namespace: agent
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: record
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: DatatypeProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: record-rdfs-label
+  namespace: agent
+spec:
+  subject:
+    namespace: agent
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: record
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "record"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: record-rdfs-comment
+  namespace: agent
+spec:
+  subject:
+    namespace: agent
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: record
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: "With emit record, the kit's MCP tool that turns the answer into the resource to store."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: record-rdfs-domain-agent-AgentRoute
+  namespace: agent
+spec:
+  subject:
+    namespace: agent
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: record
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: agent
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: AgentRoute
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: record-rdfs-range-xsd-string
+  namespace: agent
+spec:
+  subject:
+    namespace: agent
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: record
   predicate:
     namespace: rdfs
     apiVersion: rdf.chthonios.org/v1

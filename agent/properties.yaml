@@ -28,7 +28,7 @@ metadata:
 spec:
   rdfs:
     label: takes
-    comment: 'An input a request may carry: text or refs, with ? when optional; or, until the corpus move, statement, corpus, claim or unit.'
+    comment: 'An input a request may carry: text or refs, with ? when optional.'
     domain:
       namespace: agent
       apiVersion: owl.chthonios.org/v1
@@ -148,7 +148,27 @@ metadata:
 spec:
   rdfs:
     label: emit
-    comment: 'What is written besides the result Event: result (nothing more), verdict (a Verdict), or requests (one request for each entry in the tool''s requests).'
+    comment: 'What is written besides the result Event: result (nothing more), record (a resource that the record tool makes from the answer), or requests (one request for each entry in the tool''s requests).'
+    domain:
+      namespace: agent
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: AgentRoute
+    range:
+      namespace: xsd
+      apiVersion: rdfs.chthonios.org/v1
+      kind: Datatype
+      name: string
+---
+apiVersion: owl.chthonios.org/v1
+kind: DatatypeProperty
+metadata:
+  name: record
+  namespace: agent
+spec:
+  rdfs:
+    label: record
+    comment: With emit record, the kit's MCP tool that turns the answer into the resource to store.
     domain:
       namespace: agent
       apiVersion: owl.chthonios.org/v1
