@@ -12,7 +12,7 @@
 
 ## Global Constraints
 
-- Work in the worktree `.worktrees/bacm/chthonios-context`, branch `bacm`. **Never push it.** The licence gate is Craig's.
+- Work in the worktree `.worktrees/bacm/chthonios-context`, branch `bacm`. Ask Craig before pushing it. The licence is settled.
 - Follow [AGENTS.md](../../../AGENTS.md). Never edit generated files. Apply nothing to a server.
 - Source SHA-256: `40383c7cb860fd6516767f8f2b356fd46a8ed42d01148ae4225579228e89d2fe`.
 - Vocabulary order: `bacm, bacm-smm, bacm-sgy, bacm-cap, bacm-prd, bacm-prc, bacm-cus, bacm-org`, before `togaf`. 45 in all.
@@ -121,8 +121,7 @@ def test_axioms_are_loaded(self):       # bacm/instances.yaml has disjoint-abstr
   against 0.1.8. Check that `source/` and `examples/` aren't in it.
 - [ ] **Step 3:** `npm run test:integration`, on its own disposable server. Compare its time with `main`.
 - [ ] **Step 4:** Request a code review, fix what it finds, and commit.
-- [ ] **Step 5:** Update the board and index in `chthonios-session-work` with the commits. State the licence decision as
-  the one thing left before a push. Leave the version alone: the release sets it.
+- [ ] **Step 5:** Update the board and index in `chthonios-session-work` with the commits. Leave the version alone: the release sets it.
 
 **When General Agents merges:** whichever branch is second takes both sources, then regenerates everything. Never merge
 generated files by hand.

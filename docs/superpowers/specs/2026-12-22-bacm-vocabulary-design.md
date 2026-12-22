@@ -62,15 +62,15 @@ They load in this order, before `togaf`. The modules refer to each other, so the
 A scratch run without the two axioms gave 138 kinds and 1,626 Statements, with no `UNEXPECTED` line. All kind files grow
 from 35 MB to 56 MB, or 3.0 MB to 4.1 MB compressed.
 
-## Licence: a gate before anything is pushed
+## Licence
 
 This repository is public, and the npm package is MIT. The [specification](https://www.omg.org/spec/BACM/1.0/PDF), page
 ii, licenses use for building and distributing software based on it. It lets the specification itself be copied only with
 its notices, unmodified, for informational purposes, and not posted on a network computer. It doesn't mention the Turtle
 file separately. Whether the pack may carry it is not clear from that text.
 
-So the work stays on the local branch `bacm`. Craig decides before a push, merge or release: ask OMG, accept the reading
-that this is software based on the specification, or ship without OMG's file and prose. The pages carry OMG's copyright
+**Decided by Craig, 22 December:** this is compliant. The pack is software based on the specification, which the licence
+lets us create and distribute, and it needs the Turtle to work. The pages carry OMG's copyright notice, link to its terms
 and say that MIT doesn't cover its text.
 
 ## Left to the builder
