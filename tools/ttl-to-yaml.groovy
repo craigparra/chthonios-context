@@ -234,7 +234,7 @@ Object plain(Map t, Map prefixes, String xsd, Map bnodes, String rdfNs, Set<Stri
 
 // ---- YAML rendering -----------------------------------------------------------------------------
 
-String quote(String s) { '"' + s.replace('\\', '\\\\').replace('"', '\\"').replace('\n', '\\n') + '"' }
+String quote(String s) { '"' + s.replace('\\', '\\\\').replace('"', '\\"').replace('\n', '\\n').replace('\r', '\\r') + '"' }
 
 /** The value for a Resource spec: a CURIE, an absolute IRI, or a literal. */
 String yamlValue(Map t, Map prefixes, String xsd, Map bnodes = [:], String rdfNs = '') {

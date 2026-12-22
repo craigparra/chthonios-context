@@ -3,6 +3,8 @@
     .venv/bin/python -I -m unittest discover -s tools -p 'test_bacm.py' -v
 """
 import hashlib
+import json
+import re
 import subprocess
 import unittest
 from pathlib import Path
@@ -56,7 +58,6 @@ class BacmTest(unittest.TestCase):
                          {"disjoint-abstracts": 4, "disjoint-elements": 9})
 
     def test_pages_name_real_kinds(self):
-        import re
         for v in KINDS:
             page = (ROOT / v / "index.md").read_text()
             kinds = {d["spec"]["kind"] for d in docs(f"{v}/CustomResourceDefinitions.yaml")}
@@ -64,6 +65,23 @@ class BacmTest(unittest.TestCase):
             listed = set(re.findall(r"`([^`]+)`", row.split("|")[2]))
             relations = {l.split("`")[1] for l in page.splitlines() if re.match(r"\| `[^`]+` \| `", l) and v != "bacm"}
             self.assertEqual(listed | relations, kinds, v)
+
+    def test_text_is_exact(self):
+        # OMG's definitions, usage notes and examples reach the Statements unchanged, CRLF line ends included.
+        fields = {"definition", "usageNote", "example"}
+        want, got = set(), set()
+        for v in KINDS:
+            for line in (ROOT / v / "index.ttl").read_text().splitlines():
+                m = re.match(r'<\S+/([^/>]+)> <\S*[#/](\w+)> (".*") \.$', line)
+                if m and m[2] in fields:
+                    want.add((m[1], m[2], json.loads(m[3])))
+            for d in docs(f"{v}/statements.yaml"):
+                s = d["spec"]
+                p = s["predicate"] if isinstance(s["predicate"], str) else s["predicate"]["name"]
+                if p.split(":")[-1] in fields:
+                    got.add((s["subject"]["name"], p.split(":")[-1], s["object"]))
+        self.assertEqual(len(want), 249)
+        self.assertEqual(len(want - got), 0)
 
 
 if __name__ == "__main__":
