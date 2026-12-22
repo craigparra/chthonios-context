@@ -1,0 +1,691 @@
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Customer
+  namespace: bacm-cus
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf:
+      - bacm-sgy:AbstractValueModel
+      - bacm-org:LegalEntity
+      - bacm:AbstractThing
+      - bacm:BACMPlainEntity
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-cus:customer"}},"onClass":"bacm-cus:ValueCharacteristic","minQualifiedCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-cus:from_takes"}},"onClass":"bacm-cus:takes","minQualifiedCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-cus:to_target"}},"onClass":"bacm-cus:target","minQualifiedCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-cus:to_describes"}},"onClass":"bacm-cus:describes","minQualifiedCardinality":0}}
+  skos:
+    definition: "<b>Definition:</b> <i>Customer </i>represents a customer type or a class of customers. <i>Customer</i> also represents partner businesses and other forms of contracted business relationships.  "
+  cmns-av:
+    usageNote: "<b>Usage: </b><i>Customer </i>effectively owns a set of <i>CustomerSegments</i>, each of which contains a partial description of the <i>Customer</i>. The <i>CustomerSegments </i>of a <i>Customer </i>may characterize <i>CustomerJourneyStages </i>or <i>Touchpoints </i>(i.e. they describe the <i>Customer </i>characteristics and state of mind at the <i>CustomerJourneyStage </i>or <i>Touchpoint</i>. When this is the case, the Customer should take the <i>CustomerJourney </i>owning the <i>CustomerJourneyStages </i>and <i>Youchpoints</i>. \r\nThe <i>Customer </i>is an <i>acceptor </i>of one or more <i>ProductOfferings </i>and <i>target </i>of the <i>ValuePropositions </i>of these <i>ProductOfferings</i>."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: CustomerJourney
+  namespace: bacm-cus
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf:
+      - bacm:BACMPlainEntity
+      - bacm-sgy:AbstractValueModel
+      - bacm:AbstractAction
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-cus:owns_2"}},"onClass":"bacm-cus:CustomerJourneyStage","qualifiedCardinality":1}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-cus:to_takes"}},"onClass":"bacm-cus:takes","minQualifiedCardinality":0}}
+  skos:
+    definition: "<b>Definition: </b>A <i>CustomerJourney </i>represents a sequence of stages through which a <i>Customer </i>may pass with respect to a <i>ProductOffering</i> and its <i>ValueProposition</i>. The <i>CustomerJourneyStages </i>of the <i>CustomerJourney </i>capture the notion that the customer experience is cumulative.\r\n"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: CustomerJourneyStage
+  namespace: bacm-cus
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf:
+      - bacm-cus:JSTP
+      - bacm:BACMPlainEntity
+      - bacm:AbstractAction
+      - bacm-sgy:AbstractValueModel
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-cus:owns_2","onClass":"bacm-cus:CustomerJourney","minQualifiedCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-cus:owns_3","onClass":"bacm-cus:Touchpoint","minQualifiedCardinality":0}}
+  skos:
+    definition: "<b>Definition:</b> The <i>CustomerJourneyStage </i>represents a significant stage in the <i>CustomerJourney</i>. An example of the stages of a customer journey would be: awareness, seeking a solution, weighting alternatives, acquiring the solution, using the solution, disposing the solution."
+  cmns-av:
+    usageNote: "<b>Usage:</b> <i>CustomerJourneyStages </i>are often associated with decisions by the customer to proceed to the next stage or abandon the journey. However, the <i>CustomerJourney </i>is not a process and has no alternative sequences or paths"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: CustomerSegment
+  namespace: bacm-cus
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf:
+      - bacm:AbstractResult
+      - bacm:BACMPlainEntity
+      - bacm-sgy:AbstractValueModel
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-cus:segment"}},"onClass":"bacm-cus:ValueCharacteristic","minQualifiedCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-cus:from_describes"}},"onClass":"bacm-cus:describes","minQualifiedCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-cus:from_characterizes"}},"onClass":"bacm-cus:characterizes","minQualifiedCardinality":0}}
+  skos:
+    definition: "<b>Definition: </b>The <i>CustomerSegment </i>represents a characteristic of the <i>Customer </i>or a component of customer state of mind. <i>CustomerSegments </i>are owned by the Customer they describe."
+  cmns-av:
+    usageNote: "<b>Usage:</b> When the owning <i>Customer </i>takes a <i>Customerjourney</i>, <i>CustomerSegments </i>should be created for each <i>CustomerJourneyStage </i>and <i>Touchpoint </i>in the <i>CustomerJourney</i>. These <i>CustomerSegments </i>characterize the customer or the customer's state of mind at the <i>CustomerJourneyStage </i>or <i>Touchpoint</i>."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: JSTP
+  namespace: bacm-cus
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf:
+      - owl:Thing
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-cus:to_characterizes"}},"onClass":"bacm-cus:characterizes","minQualifiedCardinality":0}}
+  cmns-av:
+    usageNote: "<b>usage:</b> This abstract class provides a union type for CustomerJourneyStage and Touchpoint, allowing the characterizes association to link instances of any concrete subclass of these classes."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Touchpoint
+  namespace: bacm-cus
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf:
+      - bacm:AbstractAction
+      - bacm-cus:JSTP
+      - bacm:BACMPlainEntity
+      - bacm-sgy:AbstractValueModel
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-cap:from_experiences"}},"onClass":"bacm-cap:experiences","minQualifiedCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-cus:owns_3"}},"onClass":"bacm-cus:CustomerJourneyStage","qualifiedCardinality":1}}
+  skos:
+    definition: "<b>Definition:</b> The <i>Touchpoint </i>represents an interaction between the business and the <i>Customer</i>. "
+  cmns-av:
+    usageNote: "<b>Usage:</b> One or more <i>Outcomes </i>created by the business are experienced by the <i>Customer </i>at the <i>Touchpoint </i>(e.g. the customer finds the answer to a question in a brochure created by the business, or the customer receives the business object that was ordered in good condition and on time). Alternatively, one or more <i>Outcomes </i>created by customer uses of the business objects contained in the <i>ProductOffering </i>are experienced by the customer (e.g. the customer uses the purchased hammer to drive nails).\r\nThe analysis of value exchanged at the <i>Touchpoint </i>is represented by the <i>ValueCharacteristic </i>associated with the <i>Touchpoint</i>."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: ValueCharacteristic
+  namespace: bacm-cus
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf:
+      - bacm-sgy:AbstractValueModel
+      - bacm:BACMRelation
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-cus:customer","onClass":"bacm-cus:Customer","qualifiedCardinality":1}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-cus:segment","onClass":"bacm-cus:CustomerSegment","minQualifiedCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-cus:segment","onClass":"bacm-cus:CustomerSegment","maxQualifiedCardinality":1}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-cus:proposition","onClass":"bacm-cus:ValueProposition","qualifiedCardinality":1}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-cus:item","onClass":"bacm-cus:ValueItem","minQualifiedCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-cus:item","onClass":"bacm-cus:ValueItem","maxQualifiedCardinality":1}}
+  skos:
+    definition: "<b>Definition: </b><i>ValueCharacteristic </i>represents the fit between the <i>ValueProposition </i>of a <i>ProductOffering </i>targeted at a <i>Customer</i>."
+    example: "<b>Constraints:</b> A top level <i>ValueCharacteristic </i>defines a fit value for a relationship between a single <i>Customer </i>and a single <i>ValueProposition</i>. The <i>ValueCharacteristic</i> may be decomposed and account for fit between <i>ValueItems</i> and <i>CustomerSegments</i> that are part of the top level <i>ValueProposition</i> and <i>Customer</i>"
+  cmns-av:
+    usageNote: "<b>Usage: </b><i>ValueCharacteristic </i>is intended to be used with a semantic tagging mechanism such as that provided by MEF or its equivalent. This allows the creation of tagging frameworks such as the Value Proposition Canvas categories of \"use\", \"pain\" and  \"gain\". The <i>ValuePropositions</i>, <i>CustomerSegments </i>and <i>ValueItems </i>should be tagged by these categories. The <i>ValueCharacteristic </i>should be similarly tagged and should represent the fit of like tagged <i>ValuePropositions </i>and <i>CustomerSegments</i>. For example, a <i>ValueProposition </i>that relieves a \"pain\" should be fitted to a <i>CustomerSegment </i>that describes the \"pain\" by a <i>ValueCharacteristic </i>tagged as \"pain\"."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: ValueItem
+  namespace: bacm-cus
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf:
+      - bacm:BACMPlainEntity
+      - bacm:AbstractResult
+      - bacm-sgy:AbstractValueModel
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-cap:from_values"}},"onClass":"bacm-cap:values","minQualifiedCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-cus:item"}},"onClass":"bacm-cus:ValueCharacteristic","minQualifiedCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-cus:aggregates_3"}},"onClass":"bacm-cus:ValueProposition","minQualifiedCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-cus:to_produces_2"}},"onClass":"bacm-cus:produces_2","minQualifiedCardinality":0}}
+  skos:
+    definition: "<b>Definition:</b> A <i>ValueItem </i>represents the business belief that a <i>Customer </i>will value one or more <i>Outcomes </i>that are experienced by the <i>Customer</i>. "
+  cmns-av:
+    usageNote: "<b>Usage:</b> For example, the ability of a sales representative to answer customer questions about a product is deemed to be valuable to the customer. Another example <i>Outcome </i>is the exchange of a good for money; the associated <i>ValueItem </i>could represent the buyer's feeling of having gotten a good deal"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: ValueProposition
+  namespace: bacm-cus
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf:
+      - bacm-sgy:AbstractValueModel
+      - bacm:AbstractResult
+      - bacm:BACMPlainEntity
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-cus:proposition"}},"onClass":"bacm-cus:ValueCharacteristic","minQualifiedCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-cus:from_target"}},"onClass":"bacm-cus:target","minQualifiedCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-cus:from_of"}},"onClass":"bacm-cus:of","minQualifiedCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-cus:to_produces_1"}},"onClass":"bacm-cus:produces_1","minQualifiedCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-cus:aggregates_3","onClass":"bacm-cus:ValueItem","minQualifiedCardinality":0}}
+  skos:
+    definition: "<b>Definition:</b> The <i>ValueProposition </i>represents a collection of values the business believes it is offering to customers, partners and other stakeholders through a <i>ProductOffering</i>."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: ValueStream
+  namespace: bacm-cus
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf:
+      - bacm:AbstractAction
+      - bacm:BACMPlainEntity
+      - bacm-prc:VSVSS
+      - bacm-sgy:AbstractValueModel
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-cus:from_produces_1"}},"onClass":"bacm-cus:produces_1","minQualifiedCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-cus:owns_1","onClass":"bacm-cus:ValueStreamStage","minQualifiedCardinality":0}}
+  skos:
+    definition: "<b>Definition:</b> A <i>ValueStream </i>represnts a set of stages that accumulate value represented by the <i>ValueProposition</i>. "
+    example: "<b>Constraint:</b> A <i>ValueStream</i> instance may not <i>own</i>, <i>aggregate</i> or <i>generalize</i> another <i>ValueStream</i> instanc"
+  cmns-av:
+    usageNote: "<b>Usage:</b> The notion that value accumulation can be broken into components has been central to strategic practices such as Michael Porter's value chains and high level, value oriented process architecture. The notion is well established in business architecture and analysis practice.\r\nIn some cases, it may be desirable to order the stages in a <i>ValueStream</i>. For example, there is a natural order to the design, build, inventory, sell and service stages of a manufacturing business. However, in other cases, such as health care, it is difficult to order the stages of triage, diagnosis, treatment, prevention. Consequently, no strong semantic interpretation should be associated with the ordering of <i>ValueStreamStages </i>in a <i>ValueStream</i>. "
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: ValueStreamStage
+  namespace: bacm-cus
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf:
+      - bacm:BACMPlainEntity
+      - bacm:AbstractAction
+      - bacm-sgy:AbstractValueModel
+      - bacm-prc:VSVSS
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-cap:to_supports"}},"onClass":"bacm-cap:supports","minQualifiedCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-cap:to_triggers"}},"onClass":"bacm-cap:triggers","minQualifiedCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-cus:owns_1"}},"onClass":"bacm-cus:ValueStream","qualifiedCardinality":1}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-cus:from_produces_2"}},"onClass":"bacm-cus:produces_2","minQualifiedCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-cus:to_participate"}},"onClass":"bacm-cus:participate","minQualifiedCardinality":0}}
+  skos:
+    definition: "<b>Definition:</b> <i>ValueStreamStages </i>represent significant points of value creation in a <i>ValueStream</i>."
+    example: "<b>Constraint:</b> A <i>ValueStreamStage</i> may only <i>own</i> other <i>ValueStreamStages</i> and be <i>owned</i> by another <i>ValueStreamStage </i>or a <i>ValueStream</i>. <i>ValueStreamStages </i>may not participate in <i>generalizes </i>or <i>aggregates </i>associations.\r\n"
+  cmns-av:
+    usageNote: "<b>Usage:</b> <i>ValueStreamStages </i>are dependent on their containing <i>ValueStream </i>and are not shared with other <i>ValueStreams</i>.  When the business architect intends to represent similar <i>ValueStreamStages </i>in different <i>ValueStreams</i>, the similarity should be represented by having the same set of relationships with the supporting <i>Capabilities</i>. \r\n<i>ValueStreamStages </i>are often defined by analysis and decomposition of the <i>ValueProposition</i>. They may also respresent stages of completion of a \"build to order\" product that are of interest to the <i>Customer </i>(e.g. stages where the <i>Customer </i>may make changes in specifications of the ordered product)."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: aggregates_3
+  namespace: bacm-cus
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    range: bacm-cus:ValueItem
+    domain: bacm-cus:ValueProposition
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: characterizes
+  namespace: bacm-cus
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf:
+      - bacm:BACMBinDirRelation
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-cus:to_characterizes","onClass":"bacm-cus:JSTP","minQualifiedCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-cus:from_characterizes","onClass":"bacm-cus:CustomerSegment","minQualifiedCardinality":0}}
+  skos:
+    definition: "<b>Definition:</b> The <i>characterizes</i> association represents a relationship between a <i>CustomerSegment </i>and a <i>Touchpoint </i>meaning that the <i>CustomerSegment </i>partially describes the state of mind or capability of the <i>Customer </i>at the <i>Touchpoint </i>interaction."
+  cmns-av:
+    usageNote: "<b>Usage:</b> This <i>characterizes </i>association represents the same kind of relationship as the <i>characterizes </i>association between the <i>CustomerSegment </i>and the <i>CustomerJourneyStage</i>. The range of the association is the union of <i>CustomerJourneyStage </i>and <i>Touchpoint</i>."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: customer-2
+  namespace: bacm-cus
+  annotations:
+    rdf.chthonios.org/curie: bacm-cus:customer
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    range: bacm-cus:Customer
+    domain: bacm-cus:ValueCharacteristic
+    subPropertyOf: bacm:BACMRelEntity
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: describes
+  namespace: bacm-cus
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf:
+      - bacm:BACMBinDirRelation
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-cus:from_describes","onClass":"bacm-cus:CustomerSegment","minQualifiedCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-cus:to_describes","onClass":"bacm-cus:Customer","minQualifiedCardinality":1}}
+  skos:
+    definition: "<b>Definition:</b> The <i>describes </i>association represents the relationship between a <i>CustomerSegment </i>and a <i>Customer </i>asserting that the <i>Customer </i>is partially described by the <i>CustomerSegment</i>"
+  cmns-av:
+    usageNote: "<b>Usage:</b> If there is no <i>CustomerJourney </i>associated with a <i>Customer</i>, then the set of all <i>CustomerSegments </i>that <i>describe </i>the <i>Customer </i>represent the total customer description.\r\nIf the <i>Customer </i>takes a <i>CustomerJourney</i>, then the <i>CustomerSegments </i>that <i>describe </i>the <i>Customer </i>may be qualified by the <i>characterizes </i>association to a <i>CustomerJourneyStage </i>or <i>Touchpoint</i>, indicating that the <i>CustomerSegment </i>partially <i>describes </i>the <i>Customer </i>at that <i>CustomerJourneyStage </i>or <i>Touchpoint</i>"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: from_characterizes
+  namespace: bacm-cus
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    range: bacm-cus:CustomerSegment
+    domain: bacm-cus:characterizes
+    subPropertyOf: bacm:BACMRelFromEntity
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: from_describes
+  namespace: bacm-cus
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    range: bacm-cus:CustomerSegment
+    domain: bacm-cus:describes
+    subPropertyOf: bacm:BACMRelFromEntity
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: from_of
+  namespace: bacm-cus
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    range: bacm-cus:ValueProposition
+    domain: bacm-cus:of
+    subPropertyOf: bacm:BACMRelFromEntity
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: from_participate
+  namespace: bacm-cus
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    range: bacm-org:Performer
+    domain: bacm-cus:participate
+    subPropertyOf: bacm:BACMRelFromEntity
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: from_produces_1
+  namespace: bacm-cus
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    range: bacm-cus:ValueStream
+    domain: bacm-cus:produces_1
+    subPropertyOf: bacm:BACMRelFromEntity
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: from_produces_2
+  namespace: bacm-cus
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    range: bacm-cus:ValueStreamStage
+    domain: bacm-cus:produces_2
+    subPropertyOf: bacm:BACMRelFromEntity
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: from_takes
+  namespace: bacm-cus
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    range: bacm-cus:Customer
+    domain: bacm-cus:takes
+    subPropertyOf: bacm:BACMRelFromEntity
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: from_target
+  namespace: bacm-cus
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    range: bacm-cus:ValueProposition
+    domain: bacm-cus:target
+    subPropertyOf: bacm:BACMRelFromEntity
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: item
+  namespace: bacm-cus
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    range: bacm-cus:ValueItem
+    domain: bacm-cus:ValueCharacteristic
+    subPropertyOf: bacm:BACMRelEntity
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: of
+  namespace: bacm-cus
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf:
+      - bacm:BACMBinDirRelation
+      - bacm:BACMShortcut
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-cus:to_of","onClass":"bacm-prd:ProductOffering","minQualifiedCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-cus:from_of","onClass":"bacm-cus:ValueProposition","minQualifiedCardinality":0}}
+  skos:
+    definition: "<b>Definition: </b>The <i>of </i>association links a <i>VslueProposition </i>to a <i>ProductOffering </i>and represents that is the <i>ValueProposition </i>is about the <i>ProductOffering</i>.\r\n<b>Constraint:</b> Let VP1 be a ValueProposition and PO1 be a ProductOffering associated by o1, an \"of\" association. Then for some subset of ValueItems {VIj} aggregated by VP1 such that each VIj values an  Outcome O1 that is incorporated in the ProductOffering PO1. Note that the ProductOfferings typically include Outcomes that are experienced by the Customer at a Touchpoint"
+    example: "<b>Constraint:</b> Let VP1 be a ValueProposition and PO1 be a ProductOffering associated by o1, an \"of\" association. Then for some subset of ValueItems {VIj} aggregated by VP1 such that each VIj values an  Outcome O1 that is incorporated in the ProductOffering PO1. Note that the ProductOfferings typically include Outcomes that are experienced by the Customer at a Touchpoint"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: owns_1
+  namespace: bacm-cus
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    range: bacm-cus:ValueStreamStage
+    domain: bacm-cus:ValueStream
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: owns_2
+  namespace: bacm-cus
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    range: bacm-cus:CustomerJourney
+    domain: bacm-cus:CustomerJourneyStage
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: owns_3
+  namespace: bacm-cus
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    range: bacm-cus:Touchpoint
+    domain: bacm-cus:CustomerJourneyStage
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: participate
+  namespace: bacm-cus
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf:
+      - bacm:BACMBinDirRelation
+      - bacm:BACMShortcut
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-cus:from_participate","onClass":"bacm-org:Performer","minQualifiedCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-cus:to_participate","onClass":"bacm-cus:ValueStreamStage","minQualifiedCardinality":0}}
+  skos:
+    definition: "<b>Definition:</b> The <i>participate </i>shortcut asserts that a <i>Performer </i>is assigned to an unspecified <i>PerformerRole </i>of an unspecified <i>Capability </i>hat supports the <i>ValueStreamStage</i>.\r\n<b>Constraint:</b> Let P1 be a Performer participating in a ValueStreamStage VSS1. There should exist a PerformerRole PR1 that P1 is assignedTo and PR1 is a PerformerRole ofCapability C1 that produces some Outcme O1 valued by a ValueItem VI1 that is produced by ValueStream VSS1"
+    example: "<b>Constraint:</b> Let P1 be a Performer participating in a ValueStreamStage VSS1. There should exist a PerformerRole PR1 that P1 is assignedTo and PR1 is a PerformerRole ofCapability C1 that produces some Outcme O1 valued by a ValueItem VI1 that is produced by ValueStream VSS1"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: produces_1
+  namespace: bacm-cus
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf:
+      - bacm:BACMBinDirRelation
+      - bacm:BACMShortcut
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-cus:from_produces_1","onClass":"bacm-cus:ValueStream","minQualifiedCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-cus:to_produces_1","onClass":"bacm-cus:ValueProposition","minQualifiedCardinality":0}}
+  skos:
+    definition: "<b>Definition:</b> The <i>produces shortcut </i>association represents the creation of a <i>ValueProposition </i>by a <i>ValueStream</i>."
+    example: "<b>Constraint: </b>The <i>produces</i> association is implied by some <i>owned ValueStreamStages </i>that <i>produce ValueItems </i>that are <i>aggregated </i>into the <i>ValueProposition</i>"
+  cmns-av:
+    usageNote: "<b>Usage:</b> The <i>produces </i>relation effectively aggregates the produces relations between the <i>ValueStreamStages </i>that are part of this <i>ValueStream </i>and the <i>ValueItems </i>that comprise the <i>ValueProposition </i>of this <i>ValueStream</i>."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: produces_2
+  namespace: bacm-cus
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf:
+      - bacm:BACMBinDirRelation
+      - bacm:BACMShortcut
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-cus:from_produces_2","onClass":"bacm-cus:ValueStreamStage","minQualifiedCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-cus:to_produces_2","onClass":"bacm-cus:ValueItem","minQualifiedCardinality":0}}
+  skos:
+    definition: "<b>Definition:</b> The <i>produces</i> association represents the fact of a <i>ValueItem </i>being produced by valuing one or more <i>Outcomes </i>produced by <i>Capabilities </i>that support the <i>ValueStreamStage </i>or <i>Processes </i>or <i>Activities </i>that implement the <i>ValueStreamStage</i>."
+    example: "<b>Constraint:</b> The <i>produces </i>association is consistent with the <i>ValueStreamStage </i>being <i>supported </i>by some <i>Capabilities </i>that <i>produce Outcomes </i>that are valued by the <i>ValueItem</i>"
+  cmns-av:
+    usageNote: "<b>Usage:</b> The <i>ValueItems </i>produced in a <i>ValueStreamStage </i>that is part of a <i>ValueStream </i>should contribute to the <i>ValueProposition </i>produced by the <i>ValueStream</i>. The meta-model does not enforce this restriction."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: proposition
+  namespace: bacm-cus
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    range: bacm-cus:ValueProposition
+    domain: bacm-cus:ValueCharacteristic
+    subPropertyOf: bacm:BACMRelEntity
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: segment
+  namespace: bacm-cus
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    range: bacm-cus:CustomerSegment
+    domain: bacm-cus:ValueCharacteristic
+    subPropertyOf: bacm:BACMRelEntity
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: takes
+  namespace: bacm-cus
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf:
+      - bacm:BACMBinDirRelation
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-cus:to_takes","onClass":"bacm-cus:CustomerJourney","minQualifiedCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-cus:from_takes","onClass":"bacm-cus:Customer","minQualifiedCardinality":0}}
+  skos:
+    definition: "<b>Definition:</b> The <i>takes </i>association represents a relationship between a <i>Customer </i>and a <i>CustomerJourney </i>asserting that the <i>Customer </i>is likely to take the <i>CustomerJourney</i>"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: target
+  namespace: bacm-cus
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf:
+      - bacm:BACMBinDirRelation
+      - bacm:BACMShortcut
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-cus:from_target","onClass":"bacm-cus:ValueProposition","minQualifiedCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-cus:to_target","onClass":"bacm-cus:Customer","minQualifiedCardinality":0}}
+  skos:
+    definition: "<b>Definition:</b> The <i>target </i>shortcut association asserts that the <i>ValueProposition </i>is intended to target the <i>Customer</i>."
+    example: "<b>Constraint:</b> Let VP1 be a ValueProposition and Cu1 be a Customer associated by t1, a target association. Then there should be a ValueCharacteristic VC1 with VP1 as its proposition and Cu1 as its customer. Also, there should be ValueItems {VIj} aggregated by VP1 that value Outcomes {Oj} incorporated in ProductOfferings {POj} accepted by LegalEntities {LEj} that are also the Customer Cu1.\r\nNote that it is commonly the case that the set of individuals represented intensionally by the Customer element are also LegalEntities"
+  cmns-av:
+    usageNote: "<b>Usage:</b> This shortcut allows the architect to assert that a <i>ValueProposition </i>targets a <i>Customer </i>and imply that there is an unspecified <i>ValueCharacteristic </i>that represents the value fit analysis of the <i>ValueProposition </i>and <i>Customer</i>."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: to_characterizes
+  namespace: bacm-cus
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    range: bacm-cus:JSTP
+    domain: bacm-cus:characterizes
+    subPropertyOf: bacm:BACMRelToEntity
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: to_describes
+  namespace: bacm-cus
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    range: bacm-cus:Customer
+    domain: bacm-cus:describes
+    subPropertyOf: bacm:BACMRelToEntity
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: to_of
+  namespace: bacm-cus
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    range: bacm-prd:ProductOffering
+    domain: bacm-cus:of
+    subPropertyOf: bacm:BACMRelToEntity
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: to_participate
+  namespace: bacm-cus
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    range: bacm-cus:ValueStreamStage
+    domain: bacm-cus:participate
+    subPropertyOf: bacm:BACMRelToEntity
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: to_produces_1
+  namespace: bacm-cus
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    range: bacm-cus:ValueProposition
+    domain: bacm-cus:produces_1
+    subPropertyOf: bacm:BACMRelToEntity
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: to_produces_2
+  namespace: bacm-cus
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    range: bacm-cus:ValueItem
+    domain: bacm-cus:produces_2
+    subPropertyOf: bacm:BACMRelToEntity
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: to_takes
+  namespace: bacm-cus
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    range: bacm-cus:CustomerJourney
+    domain: bacm-cus:takes
+    subPropertyOf: bacm:BACMRelToEntity
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: to_target
+  namespace: bacm-cus
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    range: bacm-cus:Customer
+    domain: bacm-cus:target
+    subPropertyOf: bacm:BACMRelToEntity

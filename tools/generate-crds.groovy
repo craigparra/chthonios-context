@@ -84,7 +84,8 @@ boolean isSubClassOf(String c, String of, Map superOf, String resource) {
     c == of || ancestors(c, superOf, resource).contains(of)
 }
 
-String kindOf(String curie) { curie.split(':', 2)[1].capitalize() }
+// The server allows no '_' in a kind name: bacm-cap:implements_0 -> Implements0, bacm-org:belongs_to -> BelongsTo.
+String kindOf(String curie) { curie.split(':', 2)[1].split('_').findAll { it }*.capitalize().join('') }
 String groupOf(String curie) { "${curie.split(':', 2)[0]}.chthonios.org/v1" }
 String localOf(String curie) { curie.split(':', 2)[1] }
 String prefixOf(String curie) { curie.split(':', 2)[0] }
@@ -208,6 +209,9 @@ Closure<String> valueSchema = { String range, String p = null ->
 
 // ---- CRDs ---------------------------------------------------------------------------------------
 
+classes.findAll { prefixOf(it) == target }.groupBy { kindOf(it).toLowerCase() }.findAll { k, cs -> cs.size() > 1 }.each { k, cs ->
+    throw new IllegalArgumentException("Classes ${cs.join(', ')} would share the kind ${kindOf(cs[0])}")
+}
 StringBuilder crds = new StringBuilder()
 List<String> skipped = []
 classes.findAll { prefixOf(it) == target }.each { c ->

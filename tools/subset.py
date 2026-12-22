@@ -31,6 +31,9 @@ subset.yaml:
     require-domain: false             # fail, listing them, when a kept property has no rdfs:domain or domainIncludes
     require: []                       # predicates every kept subject that had them must keep at least one of after
                                       # pruning (schema:domainIncludes: a property left with no domain applies everywhere)
+    name-nodes: []                    # [{type, member, name}]: gives an IRI, <namespace><name>, to the one unreferenced
+                                      # blank node of that rdf:type whose owl:members list holds the member (a full IRI),
+                                      # and keeps it. An owl:AllDisjointClasses axiom has no name of its own
 
 Kept: every triple whose subject is a kept term, and the blank nodes those triples reach. Triples about other
 vocabularies' terms are dropped. References from kept triples to namespace terms that aren't kept, and aren't
@@ -100,11 +103,39 @@ def shape_triples(shapes_nt: list[tuple], ns: str, keep: "set | None" = None) ->
     return list(dict.fromkeys(out))
 
 
+def name_nodes(triples: list[tuple], ns: str, entries: list[dict]) -> list[tuple]:
+    """Gives each entry's blank node its IRI. Stops unless exactly one node matches and the IRI is unused."""
+    props = defaultdict(lambda: defaultdict(list))
+    for s, p, o in triples:
+        props[s][p].append(o)
+    used = {o for _, _, o in triples}
+
+    def members(node: str) -> list[str]:
+        out = []
+        for cell in props[node][iri("owl:members")]:
+            while cell in props and cell != iri("rdf:nil"):
+                out += props[cell][iri("rdf:first")]
+                cell = (props[cell][iri("rdf:rest")] or [iri("rdf:nil")])[0]
+        return out
+
+    names = {}
+    for e in entries:
+        target = f"<{ns}{e['name']}>"
+        if target in props or target in names.values():
+            sys.exit(f"{e['name']} is already in the source")
+        found = [s for s in list(props) if s.startswith("_:") and s not in used
+                 and iri(e["type"]) in props[s][iri("rdf:type")] and f"<{e['member']}>" in members(s)]
+        if len(found) != 1 or found[0] in names:
+            sys.exit(f"{e['name']}: {len(found)} nodes match")
+        names[found[0]] = target
+    return [(names.get(s, s), p, o) for s, p, o in triples]
+
+
 def main(folder: Path) -> None:
     conf = yaml.safe_load((folder / "subset.yaml").read_text())
     ns = conf["namespace"]
     src = folder / conf["source"]
-    triples = read_nt(src)
+    triples = name_nodes(read_nt(src), ns, conf.get("name-nodes", []))
 
     by_subject = defaultdict(list)
     for t in triples:
@@ -116,6 +147,7 @@ def main(folder: Path) -> None:
         keep = {f"<{ns}{n}>" for n in conf.get("keep", [])}
     keep -= {f"<{ns}{n}>" for n in conf.get("drop", [])}
     keep |= {f"<{i}>" for i in conf.get("keep-iris", [])}
+    keep |= {f"<{ns}{e['name']}>" for e in conf.get("name-nodes", [])}
     if conf.get("ontology"):
         header = [h for h in (f"<{ns}>", f"<{ns.rstrip('#/')}>") if h in by_subject]
         if not header:

@@ -10,9 +10,9 @@ Each vocabulary in [`vocabularies.yaml`](../vocabularies.yaml) has a directory n
 | File | Contents | Generated | Loaded |
 |------|----------|-----------|--------|
 | `index.md` | The page that describes the vocabulary | No | Yes |
-| `index.ttl` | The vocabulary in Turtle | Only for BIBO and OSLC | Yes |
+| `index.ttl` | The vocabulary in Turtle | Only for BIBO, OSLC and BACM | Yes |
 | `iris.yaml` | Names for IRIs outside the vocabulary's own namespace | No | No |
-| `subset.yaml`, `source/` | What to keep, and the full original (BIBO and OSLC) | No | No |
+| `subset.yaml`, `source/` | What to keep, and the full original (BIBO, OSLC and BACM). The BACM folders share `bacm/source/` | No | No |
 | `resources.yaml` | One untyped `Resource` per subject, the generators' input | Yes | No |
 | `CustomResourceDefinitions.yaml` | The kinds | Yes | Yes |
 | `ref-schemas.yaml` | The value schemas for references to those kinds | Yes | Yes |

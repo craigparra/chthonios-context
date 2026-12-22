@@ -1,0 +1,97 @@
+---
+# A reference whose target must be an instance of bacm-prc:AbstractProcess: a CURIE or an absolute IRI (not type-checked), an embedded
+# blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
+# ResourceReference whose apiVersion (if given) and kind are bacm-prc:AbstractProcess or one of its subclasses.
+# Generated; re-run when vocabularies are added.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: bacm-prc-chthonios-org-v1-AbstractProcessRef
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/bacm-prc-chthonios-org-v1-AbstractProcessRef'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'bacm-prc.chthonios.org/v1/ResourceSchema/AbstractProcessRef'
+    description: A reference to an instance of bacm-prc:AbstractProcess
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
+      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context"
+        anyOf:
+          - properties:
+              apiVersion:
+                const: 'bacm-prc.chthonios.org/v1'
+              kind:
+                enum: [AbstractProcess, Activity, Process]
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: bacm-prc-chthonios-org-v1-AbstractProcessRefs
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/bacm-prc-chthonios-org-v1-AbstractProcessRefs'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'bacm-prc.chthonios.org/v1/ResourceSchema/AbstractProcessRefs'
+    description: One or more references to instances of bacm-prc:AbstractProcess
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/bacm-prc-chthonios-org-v1-AbstractProcessRef"
+      - type: array
+        minItems: 1
+        items:
+          $ref: "https://iac.chthonios.org/json-schemas/bacm-prc-chthonios-org-v1-AbstractProcessRef"
+---
+# A reference whose target must be an instance of bacm-prc:VSVSS: a CURIE or an absolute IRI (not type-checked), an embedded
+# blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
+# ResourceReference whose apiVersion (if given) and kind are bacm-prc:VSVSS or one of its subclasses.
+# Generated; re-run when vocabularies are added.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: bacm-prc-chthonios-org-v1-VSVSSRef
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/bacm-prc-chthonios-org-v1-VSVSSRef'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'bacm-prc.chthonios.org/v1/ResourceSchema/VSVSSRef'
+    description: A reference to an instance of bacm-prc:VSVSS
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
+      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context"
+        anyOf:
+          - properties:
+              apiVersion:
+                const: 'bacm-prc.chthonios.org/v1'
+              kind:
+                enum: [VSVSS]
+          - properties:
+              apiVersion:
+                const: 'bacm-cus.chthonios.org/v1'
+              kind:
+                enum: [ValueStream, ValueStreamStage]
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: bacm-prc-chthonios-org-v1-VSVSSRefs
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/bacm-prc-chthonios-org-v1-VSVSSRefs'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'bacm-prc.chthonios.org/v1/ResourceSchema/VSVSSRefs'
+    description: One or more references to instances of bacm-prc:VSVSS
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/bacm-prc-chthonios-org-v1-VSVSSRef"
+      - type: array
+        minItems: 1
+        items:
+          $ref: "https://iac.chthonios.org/json-schemas/bacm-prc-chthonios-org-v1-VSVSSRef"

@@ -1,0 +1,274 @@
+---
+# A reference whose target must be an instance of bacm:BACMEntity: a CURIE or an absolute IRI (not type-checked), an embedded
+# blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
+# ResourceReference whose apiVersion (if given) and kind are bacm:BACMEntity or one of its subclasses.
+# Generated; re-run when vocabularies are added.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: bacm-chthonios-org-v1-BACMEntityRef
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/bacm-chthonios-org-v1-BACMEntityRef'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'bacm.chthonios.org/v1/ResourceSchema/BACMEntityRef'
+    description: A reference to an instance of bacm:BACMEntity
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
+      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context"
+        anyOf:
+          - properties:
+              apiVersion:
+                const: 'bacm.chthonios.org/v1'
+              kind:
+                enum: [BACMEntity, BACMBinDirRelation, BACMPlainEntity, BACMRelation]
+          - properties:
+              apiVersion:
+                const: 'bacm-sgy.chthonios.org/v1'
+              kind:
+                enum: [Change, Ends, Initiative, Means, StrategyChoices, StrategyModel, Baseline0, Baseline1, Baseline2, Baseline3, Expects0, Expects1, Impacts0, Impacts1, Implements2, Implements4, Needs1, Needs2]
+          - properties:
+              apiVersion:
+                const: 'bacm-cap.chthonios.org/v1'
+              kind:
+                enum: [AbstractBusinessObject, AbstractCapability, BusinessObject, Capability, CapabilityBehavior, CapabilityImplementation, InformationItem, ObjectRelation, Outcome, OutcomeRelation, PerformerRole, ResourceRole, Role, AssignTo3, Contains, Delivers, Experiences, Implements0, Implements3, Implements5, Incorporates0, Informs0, Informs1, Input, IsAbout, Needs0, Object0, Object1, Object2, Output, Produces0, Realize, RecordedAs, Require0, Require1, Scopes, StateOf, Supports, Triggers, Values]
+          - properties:
+              apiVersion:
+                const: 'bacm-prd.chthonios.org/v1'
+              kind:
+                enum: [ContractRelation, MerchandiseOffering, MerchandiseOutcome, Offering, OutsourcedServiceOffering, OutsourcedServiceOutcome, ProcurementOffering, ProcurementOutcome, ProductOffering, ServiceOffering, ServiceOutcome, Incorporates1, Incorporates2, Incorporates3, Incorporates4, Specifies]
+          - properties:
+              apiVersion:
+                const: 'bacm-prc.chthonios.org/v1'
+              kind:
+                enum: [AbstractProcess, Activity, Process, Implements1]
+          - properties:
+              apiVersion:
+                const: 'bacm-cus.chthonios.org/v1'
+              kind:
+                enum: [Customer, CustomerJourney, CustomerJourneyStage, CustomerSegment, Touchpoint, ValueCharacteristic, ValueItem, ValueProposition, ValueStream, ValueStreamStage, Characterizes, Describes, Of, Participate, Produces1, Produces2, Takes, Target]
+          - properties:
+              apiVersion:
+                const: 'bacm-org.chthonios.org/v1'
+              kind:
+                enum: [Jurisdiction, LegalEntity, OrgUnit, Performer, Resource, Responsible, System, Accepts, BelongsTo, Buyer, LegalJurisdiction, Procurer, Provider0, Provider1, Provides, Recipient0, Recipient1, Seller, Supplier, TheBusiness]
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: bacm-chthonios-org-v1-BACMEntityRefs
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/bacm-chthonios-org-v1-BACMEntityRefs'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'bacm.chthonios.org/v1/ResourceSchema/BACMEntityRefs'
+    description: One or more references to instances of bacm:BACMEntity
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/bacm-chthonios-org-v1-BACMEntityRef"
+      - type: array
+        minItems: 1
+        items:
+          $ref: "https://iac.chthonios.org/json-schemas/bacm-chthonios-org-v1-BACMEntityRef"
+---
+# A reference whose target must be an instance of bacm:BusinessElement: a CURIE or an absolute IRI (not type-checked), an embedded
+# blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
+# ResourceReference whose apiVersion (if given) and kind are bacm:BusinessElement or one of its subclasses.
+# Generated; re-run when vocabularies are added.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: bacm-chthonios-org-v1-BusinessElementRef
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/bacm-chthonios-org-v1-BusinessElementRef'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'bacm.chthonios.org/v1/ResourceSchema/BusinessElementRef'
+    description: A reference to an instance of bacm:BusinessElement
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
+      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context"
+        anyOf:
+          - properties:
+              apiVersion:
+                const: 'bacm.chthonios.org/v1'
+              kind:
+                enum: [BusinessElement, BACMBinDirRelation, BACMEntity, BACMPlainEntity, BACMRelation]
+          - properties:
+              apiVersion:
+                const: 'bacm-sgy.chthonios.org/v1'
+              kind:
+                enum: [Change, Ends, Initiative, Means, StrategyChoices, StrategyModel, Baseline0, Baseline1, Baseline2, Baseline3, Expects0, Expects1, Impacts0, Impacts1, Implements2, Implements4, Needs1, Needs2]
+          - properties:
+              apiVersion:
+                const: 'bacm-cap.chthonios.org/v1'
+              kind:
+                enum: [AbstractBusinessObject, AbstractCapability, BusinessObject, Capability, CapabilityBehavior, CapabilityImplementation, InformationItem, ObjectRelation, Outcome, OutcomeRelation, PerformerRole, ResourceRole, Role, AssignTo3, Contains, Delivers, Experiences, Implements0, Implements3, Implements5, Incorporates0, Informs0, Informs1, Input, IsAbout, Needs0, Object0, Object1, Object2, Output, Produces0, Realize, RecordedAs, Require0, Require1, Scopes, StateOf, Supports, Triggers, Values]
+          - properties:
+              apiVersion:
+                const: 'bacm-prd.chthonios.org/v1'
+              kind:
+                enum: [ContractRelation, MerchandiseOffering, MerchandiseOutcome, Offering, OutsourcedServiceOffering, OutsourcedServiceOutcome, ProcurementOffering, ProcurementOutcome, ProductOffering, ServiceOffering, ServiceOutcome, Incorporates1, Incorporates2, Incorporates3, Incorporates4, Specifies]
+          - properties:
+              apiVersion:
+                const: 'bacm-prc.chthonios.org/v1'
+              kind:
+                enum: [AbstractProcess, Activity, Process, Implements1]
+          - properties:
+              apiVersion:
+                const: 'bacm-cus.chthonios.org/v1'
+              kind:
+                enum: [Customer, CustomerJourney, CustomerJourneyStage, CustomerSegment, Touchpoint, ValueCharacteristic, ValueItem, ValueProposition, ValueStream, ValueStreamStage, Characterizes, Describes, Of, Participate, Produces1, Produces2, Takes, Target]
+          - properties:
+              apiVersion:
+                const: 'bacm-org.chthonios.org/v1'
+              kind:
+                enum: [Jurisdiction, LegalEntity, OrgUnit, Performer, Resource, Responsible, System, Accepts, BelongsTo, Buyer, LegalJurisdiction, Procurer, Provider0, Provider1, Provides, Recipient0, Recipient1, Seller, Supplier, TheBusiness]
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: bacm-chthonios-org-v1-BusinessElementRefs
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/bacm-chthonios-org-v1-BusinessElementRefs'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'bacm.chthonios.org/v1/ResourceSchema/BusinessElementRefs'
+    description: One or more references to instances of bacm:BusinessElement
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/bacm-chthonios-org-v1-BusinessElementRef"
+      - type: array
+        minItems: 1
+        items:
+          $ref: "https://iac.chthonios.org/json-schemas/bacm-chthonios-org-v1-BusinessElementRef"
+---
+# A reference whose target must be an instance of bacm:BACMElement: a CURIE or an absolute IRI (not type-checked), an embedded
+# blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
+# ResourceReference whose apiVersion (if given) and kind are bacm:BACMElement or one of its subclasses.
+# Generated; re-run when vocabularies are added.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: bacm-chthonios-org-v1-BACMElementRef
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/bacm-chthonios-org-v1-BACMElementRef'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'bacm.chthonios.org/v1/ResourceSchema/BACMElementRef'
+    description: A reference to an instance of bacm:BACMElement
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
+      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context"
+        anyOf:
+          - properties:
+              apiVersion:
+                const: 'bacm.chthonios.org/v1'
+              kind:
+                enum: [BACMElement, BACMBinDirRelation, BACMEntity, BACMPlainEntity, BACMRelation, BACMModel, BusinessElement, ExternalData, ExternalRelationship]
+          - properties:
+              apiVersion:
+                const: 'bacm-sgy.chthonios.org/v1'
+              kind:
+                enum: [Change, Ends, Initiative, Means, StrategyChoices, StrategyModel, Baseline0, Baseline1, Baseline2, Baseline3, Expects0, Expects1, Impacts0, Impacts1, Implements2, Implements4, Needs1, Needs2]
+          - properties:
+              apiVersion:
+                const: 'bacm-cap.chthonios.org/v1'
+              kind:
+                enum: [AbstractBusinessObject, AbstractCapability, BusinessObject, Capability, CapabilityBehavior, CapabilityImplementation, InformationItem, ObjectRelation, Outcome, OutcomeRelation, PerformerRole, ResourceRole, Role, AssignTo3, Contains, Delivers, Experiences, Implements0, Implements3, Implements5, Incorporates0, Informs0, Informs1, Input, IsAbout, Needs0, Object0, Object1, Object2, Output, Produces0, Realize, RecordedAs, Require0, Require1, Scopes, StateOf, Supports, Triggers, Values]
+          - properties:
+              apiVersion:
+                const: 'bacm-prd.chthonios.org/v1'
+              kind:
+                enum: [ContractRelation, MerchandiseOffering, MerchandiseOutcome, Offering, OutsourcedServiceOffering, OutsourcedServiceOutcome, ProcurementOffering, ProcurementOutcome, ProductOffering, ServiceOffering, ServiceOutcome, Incorporates1, Incorporates2, Incorporates3, Incorporates4, Specifies]
+          - properties:
+              apiVersion:
+                const: 'bacm-prc.chthonios.org/v1'
+              kind:
+                enum: [AbstractProcess, Activity, Process, Implements1]
+          - properties:
+              apiVersion:
+                const: 'bacm-cus.chthonios.org/v1'
+              kind:
+                enum: [Customer, CustomerJourney, CustomerJourneyStage, CustomerSegment, Touchpoint, ValueCharacteristic, ValueItem, ValueProposition, ValueStream, ValueStreamStage, Characterizes, Describes, Of, Participate, Produces1, Produces2, Takes, Target]
+          - properties:
+              apiVersion:
+                const: 'bacm-org.chthonios.org/v1'
+              kind:
+                enum: [Jurisdiction, LegalEntity, OrgUnit, Performer, Resource, Responsible, System, Accepts, BelongsTo, Buyer, LegalJurisdiction, Procurer, Provider0, Provider1, Provides, Recipient0, Recipient1, Seller, Supplier, TheBusiness]
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: bacm-chthonios-org-v1-BACMElementRefs
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/bacm-chthonios-org-v1-BACMElementRefs'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'bacm.chthonios.org/v1/ResourceSchema/BACMElementRefs'
+    description: One or more references to instances of bacm:BACMElement
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/bacm-chthonios-org-v1-BACMElementRef"
+      - type: array
+        minItems: 1
+        items:
+          $ref: "https://iac.chthonios.org/json-schemas/bacm-chthonios-org-v1-BACMElementRef"
+---
+# A reference whose target must be an instance of bacm:ExternalData: a CURIE or an absolute IRI (not type-checked), an embedded
+# blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
+# ResourceReference whose apiVersion (if given) and kind are bacm:ExternalData or one of its subclasses.
+# Generated; re-run when vocabularies are added.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: bacm-chthonios-org-v1-ExternalDataRef
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/bacm-chthonios-org-v1-ExternalDataRef'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'bacm.chthonios.org/v1/ResourceSchema/ExternalDataRef'
+    description: A reference to an instance of bacm:ExternalData
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
+      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context"
+        anyOf:
+          - properties:
+              apiVersion:
+                const: 'bacm.chthonios.org/v1'
+              kind:
+                enum: [ExternalData]
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: bacm-chthonios-org-v1-ExternalDataRefs
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/bacm-chthonios-org-v1-ExternalDataRefs'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'bacm.chthonios.org/v1/ResourceSchema/ExternalDataRefs'
+    description: One or more references to instances of bacm:ExternalData
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/bacm-chthonios-org-v1-ExternalDataRef"
+      - type: array
+        minItems: 1
+        items:
+          $ref: "https://iac.chthonios.org/json-schemas/bacm-chthonios-org-v1-ExternalDataRef"

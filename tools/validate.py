@@ -27,6 +27,9 @@ for p in CRD_FILES:
     for d in docs(p):
         crds[(d["spec"]["apiVersion"], d["spec"]["kind"])] = d["spec"]["schema"]["schema"]
 crd_names = [d["metadata"]["name"] for p in CRD_FILES for d in docs(p)]
+# The server names each kind's Aliases after the kind and accepts only these characters. One bad kind fails its batch.
+_bad = [n for n in crd_names + [f"{k[1]}" for k in crds] if not re.fullmatch(r"[a-zA-Z0-9]([-a-zA-Z0-9]*[a-zA-Z0-9])?", n)]
+print(("UNEXPECTED" if _bad else "PASS") + f": kind names the server accepts, exceptions {_bad[:3]}")
 ids = [s["$id"] for s in schemas + list(crds.values())]
 print("duplicate $ids:", {i for i in ids if ids.count(i) > 1} or "none", "| duplicate CRD names:", {n for n in crd_names if crd_names.count(n) > 1} or "none")
 reg = Registry().with_resources([(s["$id"], Resource.from_contents(s)) for s in schemas + list(crds.values())])
@@ -321,6 +324,16 @@ check("negative: adopting a Lesson without a revision", lesson_record("Adoption"
 check("a release Entity with a Decision", mk(PROVG, "Entity", "release", "context", {"lesson": {"releasedBy": r9("commitment", "Decision", "release-1")}}))
 for kind in ("AccountOfUse", "Adoption", "Contribution", "Lesson", "LessonRevision"):
     check(f"a prov Activity using a {kind}", mk(PROVG, "Activity", "review", "context", {"prov": {"used": r9("lesson", kind, "record")}}))
+
+# BACM: a relationship is a resource of its own, and each end takes only the kinds the metamodel allows.
+check_file("bacm/examples/capability.yaml", strict=True)
+_scopes = next(d for d in docs("bacm/examples/capability.yaml") if d["kind"] == "Scopes")
+_wrong = copy.deepcopy(_scopes)
+_wrong["spec"]["bacm-cap"]["to_scopes"] = r9("bacm-cus", "Customer", "borrower")
+check("negative: a Customer as the capability that scopes points at", _wrong, False)
+_wrong = copy.deepcopy(_scopes)
+_wrong["spec"]["bacm-cap"]["to_scope"] = _wrong["spec"]["bacm-cap"].pop("to_scopes")
+check("negative: misspelt bacm-cap:to_scopes", _wrong, False)
 
 # The sdlc example pins every trace to versions, and its result has a status.
 exs = docs("sdlc/examples/example.yaml")

@@ -84,5 +84,41 @@ class ShapesTest(unittest.TestCase):
             self.assertTrue(any(l.startswith(f"<{V}{n}> ") for l in out), n)
 
 
+
+class NameNodes(unittest.TestCase):
+    SOURCE = f"""@prefix v: <{V}> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+v:A a owl:Class . v:B a owl:Class . v:C a owl:Class .
+[] a owl:AllDisjointClasses ; owl:members (v:A v:B) .
+"""
+
+    def run_nodes(self, entries):
+        with tempfile.TemporaryDirectory() as tmp:
+            d = Path(tmp)
+            (d / "v.ttl").write_text(self.SOURCE)
+            (d / "subset.yaml").write_text(yaml.safe_dump(
+                {"source": "v.ttl", "namespace": V, "keep": "all", "name-nodes": entries}))
+            subset.main(d)
+            return (d / "index.ttl").read_text().splitlines()
+
+    def test_names_the_axiom(self):
+        lines = self.run_nodes([{"type": "owl:AllDisjointClasses", "member": V + "A", "name": "disjoint-ab"}])
+        self.assertTrue(any(l.startswith(f"<{V}disjoint-ab> ") and "AllDisjointClasses" in l for l in lines))
+        self.assertEqual(sum("#first>" in l for l in lines), 2)
+
+    def test_no_match_stops(self):
+        with self.assertRaisesRegex(SystemExit, "disjoint-c: 0 nodes match"):
+            self.run_nodes([{"type": "owl:AllDisjointClasses", "member": V + "C", "name": "disjoint-c"}])
+
+    def test_two_matches_stop(self):
+        self.SOURCE += "[] a owl:AllDisjointClasses ; owl:members (v:A v:C) .\n"
+        with self.assertRaisesRegex(SystemExit, "disjoint-a: 2 nodes match"):
+            self.run_nodes([{"type": "owl:AllDisjointClasses", "member": V + "A", "name": "disjoint-a"}])
+
+    def test_taken_name_stops(self):
+        with self.assertRaisesRegex(SystemExit, "B is already in the source"):
+            self.run_nodes([{"type": "owl:AllDisjointClasses", "member": V + "A", "name": "B"}])
+
+
 if __name__ == "__main__":
     unittest.main()
