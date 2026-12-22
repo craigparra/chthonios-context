@@ -1,0 +1,18 @@
+apiVersion: flow.chthonios.org/v1
+kind: Edge
+metadata:
+  name: e-each
+spec:
+  flow:
+    case: Listed
+    each: out.items
+    via:
+      apiVersion: flow.chthonios.org/v1
+      kind: Flow
+      name: f
+    bind: it
+    bound: 1
+    otherwise:
+      apiVersion: flow.chthonios.org/v1
+      kind: Node
+      name: d

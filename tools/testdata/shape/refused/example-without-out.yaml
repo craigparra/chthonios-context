@@ -1,0 +1,15 @@
+apiVersion: flow.chthonios.org/v1
+kind: Node
+metadata:
+  name: c
+spec:
+  flow:
+    kind: effect
+    in: '{ id: Text }'
+    out: '| Ok | Failed { reason: Text }'
+    ends:
+    - Ok
+    - Failed
+    examples:
+    - in:
+        id: x

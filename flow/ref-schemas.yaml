@@ -1,0 +1,138 @@
+---
+# A reference whose target must be an instance of flow:Node: a CURIE or an absolute IRI (not type-checked), an embedded
+# blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
+# ResourceReference whose apiVersion (if given) and kind are flow:Node or one of its subclasses.
+# Generated; re-run when vocabularies are added.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: flow-chthonios-org-v1-NodeRef
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/flow-chthonios-org-v1-NodeRef'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'flow.chthonios.org/v1/ResourceSchema/NodeRef'
+    description: A reference to an instance of flow:Node
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
+      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context"
+        anyOf:
+          - properties:
+              apiVersion:
+                const: 'flow.chthonios.org/v1'
+              kind:
+                enum: [Node]
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: flow-chthonios-org-v1-NodeRefs
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/flow-chthonios-org-v1-NodeRefs'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'flow.chthonios.org/v1/ResourceSchema/NodeRefs'
+    description: One or more references to instances of flow:Node
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/flow-chthonios-org-v1-NodeRef"
+      - type: array
+        minItems: 1
+        items:
+          $ref: "https://iac.chthonios.org/json-schemas/flow-chthonios-org-v1-NodeRef"
+---
+# A reference whose target must be an instance of flow:Edge: a CURIE or an absolute IRI (not type-checked), an embedded
+# blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
+# ResourceReference whose apiVersion (if given) and kind are flow:Edge or one of its subclasses.
+# Generated; re-run when vocabularies are added.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: flow-chthonios-org-v1-EdgeRef
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/flow-chthonios-org-v1-EdgeRef'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'flow.chthonios.org/v1/ResourceSchema/EdgeRef'
+    description: A reference to an instance of flow:Edge
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
+      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context"
+        anyOf:
+          - properties:
+              apiVersion:
+                const: 'flow.chthonios.org/v1'
+              kind:
+                enum: [Edge]
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: flow-chthonios-org-v1-EdgeRefs
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/flow-chthonios-org-v1-EdgeRefs'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'flow.chthonios.org/v1/ResourceSchema/EdgeRefs'
+    description: One or more references to instances of flow:Edge
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/flow-chthonios-org-v1-EdgeRef"
+      - type: array
+        minItems: 1
+        items:
+          $ref: "https://iac.chthonios.org/json-schemas/flow-chthonios-org-v1-EdgeRef"
+---
+# A reference whose target must be an instance of flow:Flow: a CURIE or an absolute IRI (not type-checked), an embedded
+# blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
+# ResourceReference whose apiVersion (if given) and kind are flow:Flow or one of its subclasses.
+# Generated; re-run when vocabularies are added.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: flow-chthonios-org-v1-FlowRef
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/flow-chthonios-org-v1-FlowRef'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'flow.chthonios.org/v1/ResourceSchema/FlowRef'
+    description: A reference to an instance of flow:Flow
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
+      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context"
+        anyOf:
+          - properties:
+              apiVersion:
+                const: 'flow.chthonios.org/v1'
+              kind:
+                enum: [Flow]
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: flow-chthonios-org-v1-FlowRefs
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/flow-chthonios-org-v1-FlowRefs'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'flow.chthonios.org/v1/ResourceSchema/FlowRefs'
+    description: One or more references to instances of flow:Flow
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/flow-chthonios-org-v1-FlowRef"
+      - type: array
+        minItems: 1
+        items:
+          $ref: "https://iac.chthonios.org/json-schemas/flow-chthonios-org-v1-FlowRef"

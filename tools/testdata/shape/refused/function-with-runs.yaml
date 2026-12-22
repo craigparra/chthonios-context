@@ -1,0 +1,21 @@
+apiVersion: flow.chthonios.org/v1
+kind: Node
+metadata:
+  name: a
+spec:
+  flow:
+    kind: function
+    in: '{ n: Int }'
+    out: '| Done { n: Int }'
+    transform: 'Done { n: in.n + 1 }'
+    ends:
+    - Done
+    ensures: out == out
+    gathers:
+      apiVersion: flow.chthonios.org/v1
+      kind: Edge
+      name: e-each
+    runs:
+      apiVersion: flow.chthonios.org/v1
+      kind: Flow
+      name: f

@@ -30,6 +30,7 @@ Run every command on this page from the repository root, in zsh. The file lists 
 | A VDML definition, or how VDML joins BACM | `bacm-vdml/definitions.yaml`, then run `tools/vdml.py` with [OMG's VDML file](https://www.omg.org/spec/VDML/20180201/vdml.xmi) |
 | A prefix | `tools/prefixes.yaml` |
 | The name of an IRI outside the vocabulary | `<ns>/iris.yaml` |
+| What the server refuses in a resource of its kinds | `<ns>/shape.yaml` |
 | The page that describes it | `<ns>/index.md` |
 | A value schema that vocabularies share | `rdfs/schemas.yaml` |
 

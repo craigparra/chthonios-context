@@ -1,0 +1,205 @@
+PREFIX flow:    <https://chthonios.org/ns/flow#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX owl:     <http://www.w3.org/2002/07/owl#>
+PREFIX prov:    <http://www.w3.org/ns/prov#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX vann:    <http://purl.org/vocab/vann/>
+PREFIX xsd:     <http://www.w3.org/2001/XMLSchema#>
+
+<https://chthonios.org/ns/flow>
+    a owl:Ontology ;
+    dcterms:title "Flow vocabulary" ;
+    dcterms:description "Programs as graphs: typed nodes, rules on edges, and what a check of the graph proved." ;
+    vann:preferredNamespacePrefix "flow" ;
+    vann:preferredNamespaceUri "https://chthonios.org/ns/flow#" ;
+    owl:versionInfo "0.1.0" .
+
+# Flows
+
+flow:Flow a owl:Class ;
+    rdfs:subClassOf prov:Plan ;
+    rdfs:label "flow" ;
+    rdfs:comment "A program written as a graph. Its edges and nodes are the Statements that have it as their context. It starts at one node, and ends with one of the cases its nodes list in ends." .
+
+flow:start a owl:ObjectProperty ;
+    rdfs:label "start" ;
+    rdfs:comment "The node a run of the flow begins at. The node's in is the flow's input." ;
+    rdfs:domain flow:Flow ; rdfs:range flow:Node .
+
+flow:types a owl:DatatypeProperty ;
+    rdfs:label "types" ;
+    rdfs:comment "Named types that the flow's nodes and edges may use, in the flow language." ;
+    rdfs:domain flow:Flow ; rdfs:range xsd:string .
+
+# Nodes
+
+flow:Node a owl:Class ;
+    rdfs:subClassOf prov:Plan ;
+    rdfs:label "node" ;
+    rdfs:comment "One function of a flow, with a strict input and output. Its output is a union of cases, and errors are ordinary cases." .
+
+flow:kind a owl:DatatypeProperty ;
+    rdfs:label "kind" ;
+    rdfs:comment "What the node is: function (computes its output), relation (its output can be judged but not computed), effect (acts on the world), handoff (hands the work to a person or another party) or flow (stands for another flow)." ;
+    rdfs:domain flow:Node ; rdfs:range xsd:string .
+
+flow:in a owl:DatatypeProperty ;
+    rdfs:label "in" ;
+    rdfs:comment "The type of the node's input, in the flow language." ;
+    rdfs:domain flow:Node ; rdfs:range xsd:string .
+
+flow:out a owl:DatatypeProperty ;
+    rdfs:label "out" ;
+    rdfs:comment "The cases of the node's output, in the flow language. A handoff has none." ;
+    rdfs:domain flow:Node ; rdfs:range xsd:string .
+
+flow:ends a owl:DatatypeProperty ;
+    rdfs:label "ends" ;
+    rdfs:comment "A case of out that ends the run. Every other case needs an edge." ;
+    rdfs:domain flow:Node ; rdfs:range xsd:string .
+
+flow:transform a owl:DatatypeProperty ;
+    rdfs:label "transform" ;
+    rdfs:comment "For a function node, the expression that computes out from in, in the flow language." ;
+    rdfs:domain flow:Node ; rdfs:range xsd:string .
+
+flow:ensures a owl:DatatypeProperty ;
+    rdfs:label "ensures" ;
+    rdfs:comment "What the node promises of every output, as a Bool expression over in and out in the flow language. A flow node takes none." ;
+    rdfs:domain flow:Node ; rdfs:range xsd:string .
+
+flow:examples a owl:DatatypeProperty ;
+    rdfs:label "examples" ;
+    rdfs:comment "An input and the output the node gave for it, as in and out. A simulated run answers with them. Each must be of the node's types and keep its ensures." ;
+    rdfs:domain flow:Node ; rdfs:range xsd:string .
+
+flow:gathers a owl:ObjectProperty ;
+    rdfs:label "gathers" ;
+    rdfs:comment "The each edge whose runs meet at this node. The node's input is then from, the output that was split, and results, one place for each run." ;
+    rdfs:domain flow:Node ; rdfs:range flow:Edge .
+
+flow:runs a owl:ObjectProperty ;
+    rdfs:label "runs" ;
+    rdfs:comment "For a flow node, the flow it stands for. The node's in is that flow's input, and its out has every case that flow can end with." ;
+    rdfs:domain flow:Node ; rdfs:range flow:Flow .
+
+flow:implementedBy a owl:ObjectProperty ;
+    rdfs:label "implemented by" ;
+    rdfs:comment "Existing code that should behave as the node says, such as an AgentRoute, a RuleSet or a kit item. Written as a Statement with the flow as its context." ;
+    rdfs:domain flow:Node .
+
+# Edges
+
+flow:Edge a owl:Class ;
+    rdfs:subClassOf prov:Plan ;
+    rdfs:label "edge" ;
+    rdfs:comment "One rule of a flow: which case of a node's output it handles, when it is taken, and what it gives the next node. Where it leaves and arrives is said by Statements, not by the edge." .
+
+flow:case a owl:DatatypeProperty ;
+    rdfs:label "case" ;
+    rdfs:comment "The case of the source node's output that the edge handles." ;
+    rdfs:domain flow:Edge ; rdfs:range xsd:string .
+
+flow:guard a owl:DatatypeProperty ;
+    rdfs:label "guard" ;
+    rdfs:comment "A Bool expression over out and in, in the flow language, for when several edges share a case. Exactly one must hold for every output." ;
+    rdfs:domain flow:Edge ; rdfs:range xsd:string .
+
+flow:bind a owl:DatatypeProperty ;
+    rdfs:label "bind" ;
+    rdfs:comment "The expression that builds the next node's input from out and in, in the flow language. On an each edge it builds the input of the flow in via, with the element as it." ;
+    rdfs:domain flow:Edge ; rdfs:range xsd:string .
+
+flow:each a owl:DatatypeProperty ;
+    rdfs:label "each" ;
+    rdfs:comment "An expression that gives a list, in the flow language. The flow in via is run once for each element, and the edge arrives at the node that gathers the runs." ;
+    rdfs:domain flow:Edge ; rdfs:range xsd:string .
+
+flow:via a owl:ObjectProperty ;
+    rdfs:label "via" ;
+    rdfs:comment "On an each edge, the flow that is run for each element." ;
+    rdfs:domain flow:Edge ; rdfs:range flow:Flow .
+
+flow:bound a owl:DatatypeProperty ;
+    rdfs:label "bound" ;
+    rdfs:comment "The most times one path of a run may take the edge. Every cycle needs an edge with one." ;
+    rdfs:domain flow:Edge ; rdfs:range xsd:nonNegativeInteger .
+
+flow:otherwise a owl:ObjectProperty ;
+    rdfs:label "otherwise" ;
+    rdfs:comment "The node a run goes to when the bound is spent, usually a handoff." ;
+    rdfs:domain flow:Edge ; rdfs:range flow:Node .
+
+flow:from a owl:ObjectProperty ;
+    rdfs:label "from" ;
+    rdfs:comment "The node the edge leaves. Written only as a Statement with the flow as its context, so one edge can be part of several flows." ;
+    rdfs:domain flow:Edge ; rdfs:range flow:Node .
+
+flow:to a owl:ObjectProperty ;
+    rdfs:label "to" ;
+    rdfs:comment "The node the edge arrives at. Written only as a Statement with the flow as its context." ;
+    rdfs:domain flow:Edge ; rdfs:range flow:Node .
+
+# Checks
+
+flow:FlowCheck a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:label "flow check" ;
+    rdfs:comment "What the flow service found when it checked one flow. Only the service writes it." .
+
+flow:checks a owl:ObjectProperty ;
+    rdfs:label "checks" ;
+    rdfs:comment "The flow that was checked." ;
+    rdfs:domain flow:FlowCheck ; rdfs:range flow:Flow .
+
+flow:status a owl:DatatypeProperty ;
+    rdfs:label "status" ;
+    rdfs:comment "sound when every obligation is proved, open when some are open and none refuted, unsound when the structure has a fault or an obligation is refuted." ;
+    rdfs:domain flow:FlowCheck ; rdfs:range xsd:string .
+
+flow:graph a owl:DatatypeProperty ;
+    rdfs:label "graph" ;
+    rdfs:comment "A digest of the nodes, edges and Statements that were checked." ;
+    rdfs:domain flow:FlowCheck ; rdfs:range xsd:string .
+
+flow:faults a owl:DatatypeProperty ;
+    rdfs:label "faults" ;
+    rdfs:comment "A fault in the structure: the node or edge, and what is wrong." ;
+    rdfs:domain flow:FlowCheck ; rdfs:range xsd:string .
+
+flow:obligations a owl:DatatypeProperty ;
+    rdfs:label "obligations" ;
+    rdfs:comment "Something the structure can't settle: its node, its statement in the flow language, and whether it is proved, refuted with a counterexample, or open." ;
+    rdfs:domain flow:FlowCheck ; rdfs:range xsd:string .
+
+flow:unreached a owl:DatatypeProperty ;
+    rdfs:label "unreached" ;
+    rdfs:comment "A node that no path from the start reaches." ;
+    rdfs:domain flow:FlowCheck ; rdfs:range xsd:string .
+
+flow:computedBy a owl:DatatypeProperty ;
+    rdfs:label "computed by" ;
+    rdfs:comment "The version of the flow service that made the check." ;
+    rdfs:domain flow:FlowCheck ; rdfs:range xsd:string .
+
+# Proofs
+
+flow:Proof a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:label "proof" ;
+    rdfs:comment "A Lean proof of one obligation of a flow. The flow service checks it before it counts." .
+
+flow:proves a owl:ObjectProperty ;
+    rdfs:label "proves" ;
+    rdfs:comment "The flow whose obligation is proved." ;
+    rdfs:domain flow:Proof ; rdfs:range flow:Flow .
+
+flow:obligation a owl:DatatypeProperty ;
+    rdfs:label "obligation" ;
+    rdfs:comment "The id of the obligation, as the flow's check gives it." ;
+    rdfs:domain flow:Proof ; rdfs:range xsd:string .
+
+flow:lean a owl:DatatypeProperty ;
+    rdfs:label "lean" ;
+    rdfs:comment "The proof, as Lean source. It is the only place Lean source is stored." ;
+    rdfs:domain flow:Proof ; rdfs:range xsd:string .

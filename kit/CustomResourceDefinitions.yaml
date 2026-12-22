@@ -7,7 +7,7 @@ metadata:
     iac.chthonios.org/version: '1.0.0'
     kit.chthonios.org/class: 'kit:Item'
     kit.chthonios.org/super-classes: 'prov:Plan, prov:Entity, rdfs:Resource'
-    kit.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, bacm/resources.yaml, bacm-smm/resources.yaml, bacm-sgy/resources.yaml, bacm-cap/resources.yaml, bacm-prd/resources.yaml, bacm-prc/resources.yaml, bacm-cus/resources.yaml, bacm-org/resources.yaml, bacm-vdml/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, agent/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml, lesson/resources.yaml'
+    kit.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, bacm/resources.yaml, bacm-smm/resources.yaml, bacm-sgy/resources.yaml, bacm-cap/resources.yaml, bacm-prd/resources.yaml, bacm-prc/resources.yaml, bacm-cus/resources.yaml, bacm-org/resources.yaml, bacm-vdml/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, agent/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml, lesson/resources.yaml, flow/resources.yaml'
 spec:
   apiVersion: 'kit.chthonios.org/v1'
   kind: Item
@@ -489,6 +489,11 @@ spec:
                 genre:
                   $ref: "https://iac.chthonios.org/json-schemas/eval-chthonios-org-v1-CorpusGenreRefs"
                   description: 'What kind of source a corpus member is: a transcript, meeting notes, an email thread, a ticket, a page, a commit, a test. (eval:genre, domain prov:Entity, range eval:CorpusGenre)'
+            flow:
+              type: object
+              description: 'flow properties whose domain is kit:Item or one of its super-classes'
+              additionalProperties: false
+              properties: {}
             foaf:
               type: object
               description: 'foaf properties whose domain is kit:Item or one of its super-classes'
@@ -1321,7 +1326,7 @@ metadata:
     iac.chthonios.org/version: '1.0.0'
     kit.chthonios.org/class: 'kit:Skill'
     kit.chthonios.org/super-classes: 'kit:Item, prov:Plan, prov:Entity, rdfs:Resource'
-    kit.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, bacm/resources.yaml, bacm-smm/resources.yaml, bacm-sgy/resources.yaml, bacm-cap/resources.yaml, bacm-prd/resources.yaml, bacm-prc/resources.yaml, bacm-cus/resources.yaml, bacm-org/resources.yaml, bacm-vdml/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, agent/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml, lesson/resources.yaml'
+    kit.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, bacm/resources.yaml, bacm-smm/resources.yaml, bacm-sgy/resources.yaml, bacm-cap/resources.yaml, bacm-prd/resources.yaml, bacm-prc/resources.yaml, bacm-cus/resources.yaml, bacm-org/resources.yaml, bacm-vdml/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, agent/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml, lesson/resources.yaml, flow/resources.yaml'
 spec:
   apiVersion: 'kit.chthonios.org/v1'
   kind: Skill
@@ -1803,6 +1808,11 @@ spec:
                 genre:
                   $ref: "https://iac.chthonios.org/json-schemas/eval-chthonios-org-v1-CorpusGenreRefs"
                   description: 'What kind of source a corpus member is: a transcript, meeting notes, an email thread, a ticket, a page, a commit, a test. (eval:genre, domain prov:Entity, range eval:CorpusGenre)'
+            flow:
+              type: object
+              description: 'flow properties whose domain is kit:Skill or one of its super-classes'
+              additionalProperties: false
+              properties: {}
             foaf:
               type: object
               description: 'foaf properties whose domain is kit:Skill or one of its super-classes'
@@ -2635,7 +2645,7 @@ metadata:
     iac.chthonios.org/version: '1.0.0'
     kit.chthonios.org/class: 'kit:HookHandler'
     kit.chthonios.org/super-classes: 'kit:Item, prov:Plan, prov:Entity, rdfs:Resource'
-    kit.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, bacm/resources.yaml, bacm-smm/resources.yaml, bacm-sgy/resources.yaml, bacm-cap/resources.yaml, bacm-prd/resources.yaml, bacm-prc/resources.yaml, bacm-cus/resources.yaml, bacm-org/resources.yaml, bacm-vdml/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, agent/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml, lesson/resources.yaml'
+    kit.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, bacm/resources.yaml, bacm-smm/resources.yaml, bacm-sgy/resources.yaml, bacm-cap/resources.yaml, bacm-prd/resources.yaml, bacm-prc/resources.yaml, bacm-cus/resources.yaml, bacm-org/resources.yaml, bacm-vdml/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, agent/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml, lesson/resources.yaml, flow/resources.yaml'
 spec:
   apiVersion: 'kit.chthonios.org/v1'
   kind: HookHandler
@@ -3117,6 +3127,11 @@ spec:
                 genre:
                   $ref: "https://iac.chthonios.org/json-schemas/eval-chthonios-org-v1-CorpusGenreRefs"
                   description: 'What kind of source a corpus member is: a transcript, meeting notes, an email thread, a ticket, a page, a commit, a test. (eval:genre, domain prov:Entity, range eval:CorpusGenre)'
+            flow:
+              type: object
+              description: 'flow properties whose domain is kit:HookHandler or one of its super-classes'
+              additionalProperties: false
+              properties: {}
             foaf:
               type: object
               description: 'foaf properties whose domain is kit:HookHandler or one of its super-classes'
@@ -3949,7 +3964,7 @@ metadata:
     iac.chthonios.org/version: '1.0.0'
     kit.chthonios.org/class: 'kit:PersonaProfile'
     kit.chthonios.org/super-classes: 'kit:Item, prov:Plan, prov:Entity, rdfs:Resource'
-    kit.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, bacm/resources.yaml, bacm-smm/resources.yaml, bacm-sgy/resources.yaml, bacm-cap/resources.yaml, bacm-prd/resources.yaml, bacm-prc/resources.yaml, bacm-cus/resources.yaml, bacm-org/resources.yaml, bacm-vdml/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, agent/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml, lesson/resources.yaml'
+    kit.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, bacm/resources.yaml, bacm-smm/resources.yaml, bacm-sgy/resources.yaml, bacm-cap/resources.yaml, bacm-prd/resources.yaml, bacm-prc/resources.yaml, bacm-cus/resources.yaml, bacm-org/resources.yaml, bacm-vdml/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, agent/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml, lesson/resources.yaml, flow/resources.yaml'
 spec:
   apiVersion: 'kit.chthonios.org/v1'
   kind: PersonaProfile
@@ -4431,6 +4446,11 @@ spec:
                 genre:
                   $ref: "https://iac.chthonios.org/json-schemas/eval-chthonios-org-v1-CorpusGenreRefs"
                   description: 'What kind of source a corpus member is: a transcript, meeting notes, an email thread, a ticket, a page, a commit, a test. (eval:genre, domain prov:Entity, range eval:CorpusGenre)'
+            flow:
+              type: object
+              description: 'flow properties whose domain is kit:PersonaProfile or one of its super-classes'
+              additionalProperties: false
+              properties: {}
             foaf:
               type: object
               description: 'foaf properties whose domain is kit:PersonaProfile or one of its super-classes'
@@ -5266,7 +5286,7 @@ metadata:
     iac.chthonios.org/version: '1.0.0'
     kit.chthonios.org/class: 'kit:Version'
     kit.chthonios.org/super-classes: 'prov:Plan, prov:Entity, rdfs:Resource'
-    kit.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, bacm/resources.yaml, bacm-smm/resources.yaml, bacm-sgy/resources.yaml, bacm-cap/resources.yaml, bacm-prd/resources.yaml, bacm-prc/resources.yaml, bacm-cus/resources.yaml, bacm-org/resources.yaml, bacm-vdml/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, agent/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml, lesson/resources.yaml'
+    kit.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, bacm/resources.yaml, bacm-smm/resources.yaml, bacm-sgy/resources.yaml, bacm-cap/resources.yaml, bacm-prd/resources.yaml, bacm-prc/resources.yaml, bacm-cus/resources.yaml, bacm-org/resources.yaml, bacm-vdml/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, agent/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml, lesson/resources.yaml, flow/resources.yaml'
 spec:
   apiVersion: 'kit.chthonios.org/v1'
   kind: Version
@@ -5748,6 +5768,11 @@ spec:
                 genre:
                   $ref: "https://iac.chthonios.org/json-schemas/eval-chthonios-org-v1-CorpusGenreRefs"
                   description: 'What kind of source a corpus member is: a transcript, meeting notes, an email thread, a ticket, a page, a commit, a test. (eval:genre, domain prov:Entity, range eval:CorpusGenre)'
+            flow:
+              type: object
+              description: 'flow properties whose domain is kit:Version or one of its super-classes'
+              additionalProperties: false
+              properties: {}
             foaf:
               type: object
               description: 'foaf properties whose domain is kit:Version or one of its super-classes'
@@ -6607,7 +6632,7 @@ metadata:
     iac.chthonios.org/version: '1.0.0'
     kit.chthonios.org/class: 'kit:Release'
     kit.chthonios.org/super-classes: 'prov:Entity, rdfs:Resource'
-    kit.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, bacm/resources.yaml, bacm-smm/resources.yaml, bacm-sgy/resources.yaml, bacm-cap/resources.yaml, bacm-prd/resources.yaml, bacm-prc/resources.yaml, bacm-cus/resources.yaml, bacm-org/resources.yaml, bacm-vdml/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, agent/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml, lesson/resources.yaml'
+    kit.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, bacm/resources.yaml, bacm-smm/resources.yaml, bacm-sgy/resources.yaml, bacm-cap/resources.yaml, bacm-prd/resources.yaml, bacm-prc/resources.yaml, bacm-cus/resources.yaml, bacm-org/resources.yaml, bacm-vdml/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, agent/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml, lesson/resources.yaml, flow/resources.yaml'
 spec:
   apiVersion: 'kit.chthonios.org/v1'
   kind: Release
@@ -7089,6 +7114,11 @@ spec:
                 genre:
                   $ref: "https://iac.chthonios.org/json-schemas/eval-chthonios-org-v1-CorpusGenreRefs"
                   description: 'What kind of source a corpus member is: a transcript, meeting notes, an email thread, a ticket, a page, a commit, a test. (eval:genre, domain prov:Entity, range eval:CorpusGenre)'
+            flow:
+              type: object
+              description: 'flow properties whose domain is kit:Release or one of its super-classes'
+              additionalProperties: false
+              properties: {}
             foaf:
               type: object
               description: 'foaf properties whose domain is kit:Release or one of its super-classes'

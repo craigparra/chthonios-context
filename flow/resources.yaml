@@ -1,0 +1,517 @@
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: flow-2
+  namespace: flow
+  annotations:
+    rdf.chthonios.org/curie: flow:flow
+spec:
+  rdf:
+    type: owl:Ontology
+  dcterms:
+    title: "Flow vocabulary"
+    description: "Programs as graphs: typed nodes, rules on edges, and what a check of the graph proved."
+  vann:
+    preferredNamespacePrefix: "flow"
+    preferredNamespaceUri: "https://chthonios.org/ns/flow#"
+  owl:
+    versionInfo: "0.1.0"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Flow
+  namespace: flow
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: prov:Plan
+    label: "flow"
+    comment: "A program written as a graph. Its edges and nodes are the Statements that have it as their context. It starts at one node, and ends with one of the cases its nodes list in ends."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: start
+  namespace: flow
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "start"
+    comment: "The node a run of the flow begins at. The node's in is the flow's input."
+    domain: flow:Flow
+    range: flow:Node
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: types
+  namespace: flow
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "types"
+    comment: "Named types that the flow's nodes and edges may use, in the flow language."
+    domain: flow:Flow
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Node
+  namespace: flow
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: prov:Plan
+    label: "node"
+    comment: "One function of a flow, with a strict input and output. Its output is a union of cases, and errors are ordinary cases."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: kind
+  namespace: flow
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "kind"
+    comment: "What the node is: function (computes its output), relation (its output can be judged but not computed), effect (acts on the world), handoff (hands the work to a person or another party) or flow (stands for another flow)."
+    domain: flow:Node
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: in
+  namespace: flow
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "in"
+    comment: "The type of the node's input, in the flow language."
+    domain: flow:Node
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: out
+  namespace: flow
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "out"
+    comment: "The cases of the node's output, in the flow language. A handoff has none."
+    domain: flow:Node
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: ends
+  namespace: flow
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "ends"
+    comment: "A case of out that ends the run. Every other case needs an edge."
+    domain: flow:Node
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: transform
+  namespace: flow
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "transform"
+    comment: "For a function node, the expression that computes out from in, in the flow language."
+    domain: flow:Node
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: ensures
+  namespace: flow
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "ensures"
+    comment: "What the node promises of every output, as a Bool expression over in and out in the flow language. A flow node takes none."
+    domain: flow:Node
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: examples
+  namespace: flow
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "examples"
+    comment: "An input and the output the node gave for it, as in and out. A simulated run answers with them. Each must be of the node's types and keep its ensures."
+    domain: flow:Node
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: gathers
+  namespace: flow
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "gathers"
+    comment: "The each edge whose runs meet at this node. The node's input is then from, the output that was split, and results, one place for each run."
+    domain: flow:Node
+    range: flow:Edge
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: runs
+  namespace: flow
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "runs"
+    comment: "For a flow node, the flow it stands for. The node's in is that flow's input, and its out has every case that flow can end with."
+    domain: flow:Node
+    range: flow:Flow
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: implementedBy
+  namespace: flow
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "implemented by"
+    comment: "Existing code that should behave as the node says, such as an AgentRoute, a RuleSet or a kit item. Written as a Statement with the flow as its context."
+    domain: flow:Node
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Edge
+  namespace: flow
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: prov:Plan
+    label: "edge"
+    comment: "One rule of a flow: which case of a node's output it handles, when it is taken, and what it gives the next node. Where it leaves and arrives is said by Statements, not by the edge."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: case
+  namespace: flow
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "case"
+    comment: "The case of the source node's output that the edge handles."
+    domain: flow:Edge
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: guard
+  namespace: flow
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "guard"
+    comment: "A Bool expression over out and in, in the flow language, for when several edges share a case. Exactly one must hold for every output."
+    domain: flow:Edge
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: bind
+  namespace: flow
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "bind"
+    comment: "The expression that builds the next node's input from out and in, in the flow language. On an each edge it builds the input of the flow in via, with the element as it."
+    domain: flow:Edge
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: each
+  namespace: flow
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "each"
+    comment: "An expression that gives a list, in the flow language. The flow in via is run once for each element, and the edge arrives at the node that gathers the runs."
+    domain: flow:Edge
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: via
+  namespace: flow
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "via"
+    comment: "On an each edge, the flow that is run for each element."
+    domain: flow:Edge
+    range: flow:Flow
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: bound
+  namespace: flow
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "bound"
+    comment: "The most times one path of a run may take the edge. Every cycle needs an edge with one."
+    domain: flow:Edge
+    range: xsd:nonNegativeInteger
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: otherwise
+  namespace: flow
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "otherwise"
+    comment: "The node a run goes to when the bound is spent, usually a handoff."
+    domain: flow:Edge
+    range: flow:Node
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: from
+  namespace: flow
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "from"
+    comment: "The node the edge leaves. Written only as a Statement with the flow as its context, so one edge can be part of several flows."
+    domain: flow:Edge
+    range: flow:Node
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: to
+  namespace: flow
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "to"
+    comment: "The node the edge arrives at. Written only as a Statement with the flow as its context."
+    domain: flow:Edge
+    range: flow:Node
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: FlowCheck
+  namespace: flow
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: prov:Entity
+    label: "flow check"
+    comment: "What the flow service found when it checked one flow. Only the service writes it."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: checks
+  namespace: flow
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "checks"
+    comment: "The flow that was checked."
+    domain: flow:FlowCheck
+    range: flow:Flow
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: status
+  namespace: flow
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "status"
+    comment: "sound when every obligation is proved, open when some are open and none refuted, unsound when the structure has a fault or an obligation is refuted."
+    domain: flow:FlowCheck
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: graph
+  namespace: flow
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "graph"
+    comment: "A digest of the nodes, edges and Statements that were checked."
+    domain: flow:FlowCheck
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: faults
+  namespace: flow
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "faults"
+    comment: "A fault in the structure: the node or edge, and what is wrong."
+    domain: flow:FlowCheck
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: obligations
+  namespace: flow
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "obligations"
+    comment: "Something the structure can't settle: its node, its statement in the flow language, and whether it is proved, refuted with a counterexample, or open."
+    domain: flow:FlowCheck
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: unreached
+  namespace: flow
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "unreached"
+    comment: "A node that no path from the start reaches."
+    domain: flow:FlowCheck
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: computedBy
+  namespace: flow
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "computed by"
+    comment: "The version of the flow service that made the check."
+    domain: flow:FlowCheck
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Proof
+  namespace: flow
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: prov:Entity
+    label: "proof"
+    comment: "A Lean proof of one obligation of a flow. The flow service checks it before it counts."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: proves
+  namespace: flow
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "proves"
+    comment: "The flow whose obligation is proved."
+    domain: flow:Proof
+    range: flow:Flow
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: obligation
+  namespace: flow
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "obligation"
+    comment: "The id of the obligation, as the flow's check gives it."
+    domain: flow:Proof
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: lean
+  namespace: flow
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "lean"
+    comment: "The proof, as Lean source. It is the only place Lean source is stored."
+    domain: flow:Proof
+    range: xsd:string

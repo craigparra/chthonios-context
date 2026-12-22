@@ -51,6 +51,19 @@ final String RESOURCE = 'rdfs:Resource', CLASS = 'rdfs:Class', LITERAL = 'rdfs:L
 
 // ---- load ---------------------------------------------------------------------------------------
 
+// <namespace>/shape.yaml tightens the vocabulary's own group on its kinds: required fields, a schema that replaces a
+// property's, and rules between fields. Without the file, nothing changes.
+File shapeFile = new File(outDir, 'shape.yaml')
+Map<String, Map> shape = shapeFile.exists() ? (new Yaml().load(shapeFile.text) ?: [:]) as Map<String, Map> : [:]
+// Keys that start with x- hold YAML anchors for the file's own use, and name no kind.
+shape = shape.findAll { k, v -> !k.startsWith('x-') }
+DumperOptions blockStyle = new DumperOptions()
+blockStyle.defaultFlowStyle = DumperOptions.FlowStyle.BLOCK
+blockStyle.width = 4096
+Closure<String> block = { Object value, int indent ->
+    new Yaml(blockStyle).dump(value).readLines().collect { (' ' * indent) + it }.join('\n') + '\n'
+}
+
 Map<String, Map> terms = [:]          // CURIE -> Resource document, in file order
 inputs.each { f ->
     new Yaml().loadAll(f.text).each { doc ->
@@ -230,6 +243,9 @@ classes.findAll { prefixOf(it) == target }.each { c ->
     // has no rfc properties). Without it, the open fallback for other vocabularies would accept anything.
     loadedPrefixes.each { byPrefix.putIfAbsent(it, []) }
     String comment = prop(doc, 'rdfs', 'comment')[0] ?: prop(doc, 'rdfs', 'label')[0] ?: c
+    // What the vocabulary's shape file adds to this kind's own group. A kind with required fields needs its group.
+    Map rules = (shape[kind] ?: [:]) as Map
+    boolean needsGroup = rules.required as boolean
 
     crds << """---
 apiVersion: iac.chthonios.org/v1
@@ -258,7 +274,7 @@ spec:
       description: ${q("${comment} (${c})")}
       type: object
       additionalProperties: false
-      properties:
+${needsGroup ? "      required: ['spec']\n" : ''}      properties:
         apiVersion:
           const: '${group}'
         kind:
@@ -266,11 +282,11 @@ spec:
         metadata:
           \$ref: "${SCHEMAS}iac-chthonios-org-v1-Metadata-context"
         spec:
-          type: ["object", "null"]
+          type: ${needsGroup ? 'object' : '["object", "null"]'}
           description: Properties grouped by vocabulary prefix. Groups for other vocabularies are allowed.
           additionalProperties:
             type: object
-          properties:
+${needsGroup ? "          required: ['${target}']\n" : ''}          properties:
 """
     byPrefix.keySet().sort { it == 'rdf' ? '' : it }.each { prefix ->
         boolean loaded = loadedPrefixes.contains(prefix)
@@ -290,10 +306,26 @@ spec:
             String range = rangeOf(p)
             String domain = domainsOf(p).find { order.contains(it) }
             String note = p == TYPE ? ". Classes in addition to ${c}" : ''
+            String about = "${prop(pd, 'rdfs', 'comment')[0] ?: localOf(p)}${note} (${p}, domain ${domain}, range ${rangesOf(p).join(' or ') ?: 'none'}${prop(pd, 'rdfs', 'range') || !range ? '' : ', inherited'}${declared(p, 'domain') ? '' : ', no declared domain'})"
+            // The shape file may replace a property's schema, or forbid the property with `false`.
+            Object tight = prefix == target && rules.properties instanceof Map ? (rules.properties as Map).get(localOf(p)) : null
+            if (tight == false) {
+                crds << "                ${localOf(p)}: false\n"
+                return
+            }
+            if (tight instanceof Map) {
+                crds << "                ${localOf(p)}:\n" << block((tight as Map) + [description: about], 18)
+                return
+            }
             crds << """                ${localOf(p)}:
                   \$ref: "${SCHEMAS}${valueSchema(range, p)}"
                   description: ${q("${prop(pd, 'rdfs', 'comment')[0] ?: localOf(p)}${note} (${p}, domain ${domain}, range ${rangesOf(p).join(' or ') ?: 'none'}${prop(pd, 'rdfs', 'range') || !range ? '' : ', inherited'}${declared(p, 'domain') ? '' : ', no declared domain'})")}
 """
+        }
+        // The rest of the shape: required fields and rules between fields.
+        if (prefix == target) {
+            Map rest = rules.findAll { k, v -> k != 'properties' }
+            if (rest) crds << block(rest, 14)
         }
     }
 }

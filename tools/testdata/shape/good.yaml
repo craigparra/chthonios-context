@@ -1,0 +1,168 @@
+apiVersion: flow.chthonios.org/v1
+kind: Flow
+metadata:
+  name: f
+spec:
+  flow:
+    start:
+      apiVersion: flow.chthonios.org/v1
+      kind: Node
+      name: a
+    types: type T = | A | B
+---
+apiVersion: flow.chthonios.org/v1
+kind: Node
+metadata:
+  name: a
+spec:
+  flow:
+    kind: function
+    in: '{ n: Int }'
+    out: '| Done { n: Int }'
+    transform: 'Done { n: in.n + 1 }'
+    ends:
+    - Done
+    ensures: out == out
+    gathers:
+      apiVersion: flow.chthonios.org/v1
+      kind: Edge
+      name: e-each
+---
+apiVersion: flow.chthonios.org/v1
+kind: Node
+metadata:
+  name: b
+spec:
+  flow:
+    kind: relation
+    in: '{ xs: List Int }'
+    out: '| Sorted { xs: List Int }'
+    ensures: length(out.xs) == length(in.xs)
+---
+apiVersion: flow.chthonios.org/v1
+kind: Node
+metadata:
+  name: c
+spec:
+  flow:
+    kind: effect
+    in: '{ id: Text }'
+    out: '| Ok | Failed { reason: Text }'
+    ends:
+    - Ok
+    - Failed
+    examples:
+    - in:
+        id: x
+      out:
+        tag: Ok
+    - in:
+        id: y
+      out:
+        tag: Failed
+        value:
+          reason: 'no'
+---
+apiVersion: flow.chthonios.org/v1
+kind: Node
+metadata:
+  name: d
+spec:
+  flow:
+    kind: handoff
+    in: '{ n: Int }'
+---
+apiVersion: flow.chthonios.org/v1
+kind: Node
+metadata:
+  name: g
+spec:
+  flow:
+    kind: flow
+    in: '{ n: Int }'
+    out: '| Done { n: Int }'
+    runs:
+      apiVersion: flow.chthonios.org/v1
+      kind: Flow
+      name: f
+---
+apiVersion: flow.chthonios.org/v1
+kind: Edge
+metadata:
+  name: e-plain
+spec:
+  flow:
+    case: Done
+    bind: out
+---
+apiVersion: flow.chthonios.org/v1
+kind: Edge
+metadata:
+  name: e-guard
+spec:
+  flow:
+    case: Done
+    guard: 0 < out.n
+    bind: out
+---
+apiVersion: flow.chthonios.org/v1
+kind: Edge
+metadata:
+  name: e-each
+spec:
+  flow:
+    case: Listed
+    each: out.items
+    via:
+      apiVersion: flow.chthonios.org/v1
+      kind: Flow
+      name: f
+    bind: it
+---
+apiVersion: flow.chthonios.org/v1
+kind: Edge
+metadata:
+  name: e-bound
+spec:
+  flow:
+    case: Again
+    bind: out
+    bound: 2
+    otherwise:
+      apiVersion: flow.chthonios.org/v1
+      kind: Node
+      name: d
+---
+apiVersion: flow.chthonios.org/v1
+kind: FlowCheck
+metadata:
+  name: f-check
+spec:
+  flow:
+    checks:
+      apiVersion: flow.chthonios.org/v1
+      kind: Flow
+      name: f
+    status: open
+    graph: abc
+    faults: []
+    obligations:
+    - id: guards:a:Done
+      status: open
+      searched: 3
+    unreached:
+    - x
+    computedBy: 0.1.0
+---
+apiVersion: flow.chthonios.org/v1
+kind: Proof
+metadata:
+  name: p
+spec:
+  flow:
+    proves:
+      apiVersion: flow.chthonios.org/v1
+      kind: Flow
+      name: f
+    obligation: guards:a:Done
+    lean: 'theorem t : True := trivial'

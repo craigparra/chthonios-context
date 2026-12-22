@@ -1,6 +1,6 @@
 # chthonios-context: agent guide
 
-This repository builds the context pack: 46 vocabularies as Chthonios kinds, terms and `Statement`s, with a page that
+This repository builds the context pack: 47 vocabularies as Chthonios kinds, terms and `Statement`s, with a page that
 describes each. It also holds the installer and the eval service.
 
 | Repository | Holds |
@@ -36,6 +36,12 @@ Do not do corpus work here. An agent that turns a corpus into Statements works i
 - **Never edit generated files.** They are `CustomResourceDefinitions.yaml`, `ref-schemas.yaml`, `classes.yaml`,
   `properties.yaml`, `instances.yaml`, `statements.yaml`, `resources.yaml`, `.bruno/`, `installer/bundle/`, and
   `index.ttl` in `bibo/`, `oslc*/` and `bacm*/`. Change their sources and regenerate.
+- **A vocabulary with a `shape.yaml` has three things that must agree:** its Turtle, its shape file, and whatever
+  reads its resources. Change them together, then regenerate. The shape file is what makes the server refuse a
+  malformed resource when it is written, and early refusal by schema is preferred wherever it is possible. For
+  `flow`, the reader is the flow service in `chthonios-context-flow-server`: every rule in `flow/shape.yaml` is one
+  that service also reports as a fault, and where the two differ the service is right. `tools/test_shape.py` holds
+  documents that must pass and that must be refused.
 - **`default/ResourceSchema/index.yaml`** is a copy of the server's own schemas, for offline validation. Never apply it.
   Edit it only to copy the server's schemas again.
 - **Always give `apiVersion`**, in references and on every list, get and delete by kind. Kind names repeat across API

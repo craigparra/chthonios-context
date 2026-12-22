@@ -1,0 +1,96 @@
+# What the schema of each flow kind holds beyond what the Turtle says. tools/generate-crds.groovy merges each entry
+# into the kind's flow group. Keep it in step with index.ttl and with the flow service's loader: every rule here is
+# one the flow service also reports as a fault, and where the two differ the flow service is right.
+# A reference to exactly one resource of a flow kind, written out in full. A name alone or a list is refused.
+x-refs:
+  node: &node
+    $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context"
+    required: [kind, name]
+    properties: { apiVersion: { const: flow.chthonios.org/v1 }, kind: { const: Node } }
+  edge: &edge
+    $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context"
+    required: [kind, name]
+    properties: { apiVersion: { const: flow.chthonios.org/v1 }, kind: { const: Edge } }
+  flow: &flow
+    $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context"
+    required: [kind, name]
+    properties: { apiVersion: { const: flow.chthonios.org/v1 }, kind: { const: Flow } }
+
+Flow:
+  required: [start]
+  properties:
+    start: *node
+    types: { type: string }
+
+Node:
+  required: [kind, in]
+  properties:
+    kind: { enum: [function, relation, effect, handoff, flow] }
+    in: { type: string }
+    out: { type: string }
+    ends: { type: array, items: { type: string } }
+    transform: { type: string }
+    ensures: { type: string }
+    examples:
+      type: array
+      items:
+        type: object
+        required: [in, out]
+        additionalProperties: false
+        properties: { in: {}, out: {} }
+    gathers: *edge
+    runs: *flow
+    # What implements a node is said only by a Statement.
+    implementedBy: false
+  allOf:
+    # Only a function node computes, and only a function node gathers.
+    - if: { properties: { kind: { const: function } } }
+      then: { required: [transform] }
+      else: { properties: { transform: false, gathers: false } }
+    - if: { properties: { kind: { const: relation } } }
+      then: { required: [ensures] }
+    # A flow node stands for another flow, and promises nothing of its own.
+    - if: { properties: { kind: { const: flow } } }
+      then: { required: [runs], properties: { ensures: false } }
+      else: { properties: { runs: false } }
+    # A handoff takes only its input.
+    - if: { properties: { kind: { const: handoff } } }
+      then: { properties: { out: false, ends: false, ensures: false } }
+
+Edge:
+  required: [case, bind]
+  properties:
+    case: { type: string }
+    guard: { type: string }
+    bind: { type: string }
+    each: { type: string }
+    bound: { type: integer, minimum: 0 }
+    via: *flow
+    otherwise: *node
+    # Where an edge leaves and arrives is said only by Statements.
+    from: false
+    to: false
+  dependentRequired:
+    each: [via]
+    via: [each]
+    bound: [otherwise]
+    otherwise: [bound]
+  not: { required: [each, bound] }
+
+FlowCheck:
+  required: [checks, status]
+  properties:
+    checks: *flow
+    status: { enum: [sound, open, unsound] }
+    graph: { type: string }
+    faults: { type: array, items: { type: object } }
+    obligations: { type: array, items: { type: object } }
+    unreached: { type: array, items: { type: string } }
+    computedBy: { type: string }
+
+Proof:
+  required: [proves, obligation, lean]
+  properties:
+    proves: *flow
+    obligation: { type: string }
+    lean: { type: string }

@@ -1,0 +1,20 @@
+apiVersion: flow.chthonios.org/v1
+kind: FlowCheck
+metadata:
+  name: f-check
+spec:
+  flow:
+    checks:
+      apiVersion: flow.chthonios.org/v1
+      kind: Flow
+      name: f
+    status: fine
+    graph: abc
+    faults: []
+    obligations:
+    - id: guards:a:Done
+      status: open
+      searched: 3
+    unreached:
+    - x
+    computedBy: 0.1.0

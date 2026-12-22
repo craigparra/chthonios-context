@@ -79,6 +79,22 @@ Domains and ranges follow OWL 2 Full.
 A blank node is embedded in the value that uses it, as a map of prefix groups. An RDF list becomes `{'@list': [...]}`.
 A blank node that is used more than once stops the conversion.
 
+## Shape files
+
+A vocabulary may have a `shape.yaml`. It maps a kind to JSON Schema keywords, and the generator merges them into that
+kind's group for the vocabulary, `spec.<prefix>`. Without the file, the kinds are generated as described above.
+
+| In a kind's entry | Does |
+|-------------------|------|
+| `properties.<name>: {…}` | Replaces the schema the range gives that property. The description is kept |
+| `properties.<name>: false` | Forbids the property as a field. Its term stays, so a Statement can still use it |
+| `required` | Requires those fields. The kind then also requires `spec` and the group itself |
+| Any other keyword, such as `allOf`, `dependentRequired` or `not` | Is written into the group as it is |
+
+- A key that starts with `x-` names no kind. Use it to hold YAML anchors.
+- A property the shape names must be one the Turtle gives that kind. `tools/test_shape.py` checks it.
+- A kind in another vocabulary that inherits the property keeps the schema its range gives.
+
 ## Index policies
 
 `default/ResourceIndexPolicy/` cuts each indexed string to 512 characters, the width of the index column.

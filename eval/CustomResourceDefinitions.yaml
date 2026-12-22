@@ -7,7 +7,7 @@ metadata:
     iac.chthonios.org/version: '1.0.0'
     eval.chthonios.org/class: 'eval:Evidence'
     eval.chthonios.org/super-classes: 'prov:Entity, rdfs:Resource'
-    eval.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, bacm/resources.yaml, bacm-smm/resources.yaml, bacm-sgy/resources.yaml, bacm-cap/resources.yaml, bacm-prd/resources.yaml, bacm-prc/resources.yaml, bacm-cus/resources.yaml, bacm-org/resources.yaml, bacm-vdml/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, agent/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml, lesson/resources.yaml'
+    eval.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, bacm/resources.yaml, bacm-smm/resources.yaml, bacm-sgy/resources.yaml, bacm-cap/resources.yaml, bacm-prd/resources.yaml, bacm-prc/resources.yaml, bacm-cus/resources.yaml, bacm-org/resources.yaml, bacm-vdml/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, agent/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml, lesson/resources.yaml, flow/resources.yaml'
 spec:
   apiVersion: 'eval.chthonios.org/v1'
   kind: Evidence
@@ -510,6 +510,11 @@ spec:
                 refutes:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
                   description: 'The evidence counts against a Statement, or against another piece of evidence. (eval:refutes, domain eval:Evidence, range none)'
+            flow:
+              type: object
+              description: 'flow properties whose domain is eval:Evidence or one of its super-classes'
+              additionalProperties: false
+              properties: {}
             foaf:
               type: object
               description: 'foaf properties whose domain is eval:Evidence or one of its super-classes'
@@ -1342,7 +1347,7 @@ metadata:
     iac.chthonios.org/version: '1.0.0'
     eval.chthonios.org/class: 'eval:Basis'
     eval.chthonios.org/super-classes: 'skos:Concept, rdfs:Resource'
-    eval.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, bacm/resources.yaml, bacm-smm/resources.yaml, bacm-sgy/resources.yaml, bacm-cap/resources.yaml, bacm-prd/resources.yaml, bacm-prc/resources.yaml, bacm-cus/resources.yaml, bacm-org/resources.yaml, bacm-vdml/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, agent/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml, lesson/resources.yaml'
+    eval.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, bacm/resources.yaml, bacm-smm/resources.yaml, bacm-sgy/resources.yaml, bacm-cap/resources.yaml, bacm-prd/resources.yaml, bacm-prc/resources.yaml, bacm-cus/resources.yaml, bacm-org/resources.yaml, bacm-vdml/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, agent/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml, lesson/resources.yaml, flow/resources.yaml'
 spec:
   apiVersion: 'eval.chthonios.org/v1'
   kind: Basis
@@ -1813,6 +1818,11 @@ spec:
             eval:
               type: object
               description: 'eval properties whose domain is eval:Basis or one of its super-classes'
+              additionalProperties: false
+              properties: {}
+            flow:
+              type: object
+              description: 'flow properties whose domain is eval:Basis or one of its super-classes'
               additionalProperties: false
               properties: {}
             foaf:
@@ -2623,7 +2633,7 @@ metadata:
     iac.chthonios.org/version: '1.0.0'
     eval.chthonios.org/class: 'eval:Assessment'
     eval.chthonios.org/super-classes: 'prov:Entity, rdfs:Resource'
-    eval.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, bacm/resources.yaml, bacm-smm/resources.yaml, bacm-sgy/resources.yaml, bacm-cap/resources.yaml, bacm-prd/resources.yaml, bacm-prc/resources.yaml, bacm-cus/resources.yaml, bacm-org/resources.yaml, bacm-vdml/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, agent/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml, lesson/resources.yaml'
+    eval.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, bacm/resources.yaml, bacm-smm/resources.yaml, bacm-sgy/resources.yaml, bacm-cap/resources.yaml, bacm-prd/resources.yaml, bacm-prc/resources.yaml, bacm-cus/resources.yaml, bacm-org/resources.yaml, bacm-vdml/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, agent/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml, lesson/resources.yaml, flow/resources.yaml'
 spec:
   apiVersion: 'eval.chthonios.org/v1'
   kind: Assessment
@@ -3141,6 +3151,11 @@ spec:
                 againstCorpus:
                   $ref: "https://iac.chthonios.org/json-schemas/eval-chthonios-org-v1-CorpusRefs"
                   description: 'The corpus version an assessment was computed against, or a gap was found in. (eval:againstCorpus, domain eval:Assessment, range eval:Corpus)'
+            flow:
+              type: object
+              description: 'flow properties whose domain is eval:Assessment or one of its super-classes'
+              additionalProperties: false
+              properties: {}
             foaf:
               type: object
               description: 'foaf properties whose domain is eval:Assessment or one of its super-classes'
@@ -3973,7 +3988,7 @@ metadata:
     iac.chthonios.org/version: '1.0.0'
     eval.chthonios.org/class: 'eval:Method'
     eval.chthonios.org/super-classes: 'prov:Plan, prov:Entity, rdfs:Resource'
-    eval.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, bacm/resources.yaml, bacm-smm/resources.yaml, bacm-sgy/resources.yaml, bacm-cap/resources.yaml, bacm-prd/resources.yaml, bacm-prc/resources.yaml, bacm-cus/resources.yaml, bacm-org/resources.yaml, bacm-vdml/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, agent/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml, lesson/resources.yaml'
+    eval.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, bacm/resources.yaml, bacm-smm/resources.yaml, bacm-sgy/resources.yaml, bacm-cap/resources.yaml, bacm-prd/resources.yaml, bacm-prc/resources.yaml, bacm-cus/resources.yaml, bacm-org/resources.yaml, bacm-vdml/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, agent/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml, lesson/resources.yaml, flow/resources.yaml'
 spec:
   apiVersion: 'eval.chthonios.org/v1'
   kind: Method
@@ -4461,6 +4476,11 @@ spec:
                 parameters:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
                   description: 'The method''s parameters, as JSON. (eval:parameters, domain eval:Method, range xsd:string)'
+            flow:
+              type: object
+              description: 'flow properties whose domain is eval:Method or one of its super-classes'
+              additionalProperties: false
+              properties: {}
             foaf:
               type: object
               description: 'foaf properties whose domain is eval:Method or one of its super-classes'
@@ -5293,7 +5313,7 @@ metadata:
     iac.chthonios.org/version: '1.0.0'
     eval.chthonios.org/class: 'eval:Heuristic'
     eval.chthonios.org/super-classes: 'prov:Plan, prov:Entity, rdfs:Resource'
-    eval.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, bacm/resources.yaml, bacm-smm/resources.yaml, bacm-sgy/resources.yaml, bacm-cap/resources.yaml, bacm-prd/resources.yaml, bacm-prc/resources.yaml, bacm-cus/resources.yaml, bacm-org/resources.yaml, bacm-vdml/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, agent/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml, lesson/resources.yaml'
+    eval.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, bacm/resources.yaml, bacm-smm/resources.yaml, bacm-sgy/resources.yaml, bacm-cap/resources.yaml, bacm-prd/resources.yaml, bacm-prc/resources.yaml, bacm-cus/resources.yaml, bacm-org/resources.yaml, bacm-vdml/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, agent/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml, lesson/resources.yaml, flow/resources.yaml'
 spec:
   apiVersion: 'eval.chthonios.org/v1'
   kind: Heuristic
@@ -5796,6 +5816,11 @@ spec:
                 heuristicMode:
                   $ref: "https://iac.chthonios.org/json-schemas/eval-chthonios-org-v1-ModeRefs"
                   description: 'Advisory heuristics add to a score. A constraint refuting a Statement sets its score to 0. (eval:heuristicMode, domain eval:Heuristic, range eval:Mode)'
+            flow:
+              type: object
+              description: 'flow properties whose domain is eval:Heuristic or one of its super-classes'
+              additionalProperties: false
+              properties: {}
             foaf:
               type: object
               description: 'foaf properties whose domain is eval:Heuristic or one of its super-classes'
@@ -6628,7 +6653,7 @@ metadata:
     iac.chthonios.org/version: '1.0.0'
     eval.chthonios.org/class: 'eval:Mode'
     eval.chthonios.org/super-classes: 'skos:Concept, rdfs:Resource'
-    eval.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, bacm/resources.yaml, bacm-smm/resources.yaml, bacm-sgy/resources.yaml, bacm-cap/resources.yaml, bacm-prd/resources.yaml, bacm-prc/resources.yaml, bacm-cus/resources.yaml, bacm-org/resources.yaml, bacm-vdml/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, agent/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml, lesson/resources.yaml'
+    eval.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, bacm/resources.yaml, bacm-smm/resources.yaml, bacm-sgy/resources.yaml, bacm-cap/resources.yaml, bacm-prd/resources.yaml, bacm-prc/resources.yaml, bacm-cus/resources.yaml, bacm-org/resources.yaml, bacm-vdml/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, agent/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml, lesson/resources.yaml, flow/resources.yaml'
 spec:
   apiVersion: 'eval.chthonios.org/v1'
   kind: Mode
@@ -7099,6 +7124,11 @@ spec:
             eval:
               type: object
               description: 'eval properties whose domain is eval:Mode or one of its super-classes'
+              additionalProperties: false
+              properties: {}
+            flow:
+              type: object
+              description: 'flow properties whose domain is eval:Mode or one of its super-classes'
               additionalProperties: false
               properties: {}
             foaf:
@@ -7909,7 +7939,7 @@ metadata:
     iac.chthonios.org/version: '1.0.0'
     eval.chthonios.org/class: 'eval:Corpus'
     eval.chthonios.org/super-classes: 'dcmitype:Collection, prov:Entity, rdfs:Resource'
-    eval.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, bacm/resources.yaml, bacm-smm/resources.yaml, bacm-sgy/resources.yaml, bacm-cap/resources.yaml, bacm-prd/resources.yaml, bacm-prc/resources.yaml, bacm-cus/resources.yaml, bacm-org/resources.yaml, bacm-vdml/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, agent/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml, lesson/resources.yaml'
+    eval.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, bacm/resources.yaml, bacm-smm/resources.yaml, bacm-sgy/resources.yaml, bacm-cap/resources.yaml, bacm-prd/resources.yaml, bacm-prc/resources.yaml, bacm-cus/resources.yaml, bacm-org/resources.yaml, bacm-vdml/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, agent/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml, lesson/resources.yaml, flow/resources.yaml'
 spec:
   apiVersion: 'eval.chthonios.org/v1'
   kind: Corpus
@@ -8400,6 +8430,11 @@ spec:
                 genre:
                   $ref: "https://iac.chthonios.org/json-schemas/eval-chthonios-org-v1-CorpusGenreRefs"
                   description: 'What kind of source a corpus member is: a transcript, meeting notes, an email thread, a ticket, a page, a commit, a test. (eval:genre, domain prov:Entity, range eval:CorpusGenre)'
+            flow:
+              type: object
+              description: 'flow properties whose domain is eval:Corpus or one of its super-classes'
+              additionalProperties: false
+              properties: {}
             foaf:
               type: object
               description: 'foaf properties whose domain is eval:Corpus or one of its super-classes'
@@ -9232,7 +9267,7 @@ metadata:
     iac.chthonios.org/version: '1.0.0'
     eval.chthonios.org/class: 'eval:CorpusGenre'
     eval.chthonios.org/super-classes: 'skos:Concept, rdfs:Resource'
-    eval.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, bacm/resources.yaml, bacm-smm/resources.yaml, bacm-sgy/resources.yaml, bacm-cap/resources.yaml, bacm-prd/resources.yaml, bacm-prc/resources.yaml, bacm-cus/resources.yaml, bacm-org/resources.yaml, bacm-vdml/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, agent/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml, lesson/resources.yaml'
+    eval.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, bacm/resources.yaml, bacm-smm/resources.yaml, bacm-sgy/resources.yaml, bacm-cap/resources.yaml, bacm-prd/resources.yaml, bacm-prc/resources.yaml, bacm-cus/resources.yaml, bacm-org/resources.yaml, bacm-vdml/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, agent/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml, lesson/resources.yaml, flow/resources.yaml'
 spec:
   apiVersion: 'eval.chthonios.org/v1'
   kind: CorpusGenre
@@ -9703,6 +9738,11 @@ spec:
             eval:
               type: object
               description: 'eval properties whose domain is eval:CorpusGenre or one of its super-classes'
+              additionalProperties: false
+              properties: {}
+            flow:
+              type: object
+              description: 'flow properties whose domain is eval:CorpusGenre or one of its super-classes'
               additionalProperties: false
               properties: {}
             foaf:
@@ -10513,7 +10553,7 @@ metadata:
     iac.chthonios.org/version: '1.0.0'
     eval.chthonios.org/class: 'eval:Access'
     eval.chthonios.org/super-classes: 'skos:Concept, dcterms:RightsStatement, rdfs:Resource'
-    eval.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, bacm/resources.yaml, bacm-smm/resources.yaml, bacm-sgy/resources.yaml, bacm-cap/resources.yaml, bacm-prd/resources.yaml, bacm-prc/resources.yaml, bacm-cus/resources.yaml, bacm-org/resources.yaml, bacm-vdml/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, agent/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml, lesson/resources.yaml'
+    eval.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, bacm/resources.yaml, bacm-smm/resources.yaml, bacm-sgy/resources.yaml, bacm-cap/resources.yaml, bacm-prd/resources.yaml, bacm-prc/resources.yaml, bacm-cus/resources.yaml, bacm-org/resources.yaml, bacm-vdml/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, agent/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml, lesson/resources.yaml, flow/resources.yaml'
 spec:
   apiVersion: 'eval.chthonios.org/v1'
   kind: Access
@@ -10984,6 +11024,11 @@ spec:
             eval:
               type: object
               description: 'eval properties whose domain is eval:Access or one of its super-classes'
+              additionalProperties: false
+              properties: {}
+            flow:
+              type: object
+              description: 'flow properties whose domain is eval:Access or one of its super-classes'
               additionalProperties: false
               properties: {}
             foaf:
@@ -11794,7 +11839,7 @@ metadata:
     iac.chthonios.org/version: '1.0.0'
     eval.chthonios.org/class: 'eval:Session'
     eval.chthonios.org/super-classes: 'prov:Activity, rdfs:Resource'
-    eval.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, bacm/resources.yaml, bacm-smm/resources.yaml, bacm-sgy/resources.yaml, bacm-cap/resources.yaml, bacm-prd/resources.yaml, bacm-prc/resources.yaml, bacm-cus/resources.yaml, bacm-org/resources.yaml, bacm-vdml/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, agent/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml, lesson/resources.yaml'
+    eval.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, bacm/resources.yaml, bacm-smm/resources.yaml, bacm-sgy/resources.yaml, bacm-cap/resources.yaml, bacm-prd/resources.yaml, bacm-prc/resources.yaml, bacm-cus/resources.yaml, bacm-org/resources.yaml, bacm-vdml/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, agent/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml, lesson/resources.yaml, flow/resources.yaml'
 spec:
   apiVersion: 'eval.chthonios.org/v1'
   kind: Session
@@ -12270,6 +12315,11 @@ spec:
                 connectedTo:
                   $ref: "https://iac.chthonios.org/json-schemas/dcat-chthonios-org-v1-DataServiceRefs"
                   description: 'An authenticated source reachable in the session through an MCP server or plugin: an Atlassian site, a SharePoint tenant, a GitLab instance (dcat:endpointURL). (eval:connectedTo, domain eval:Session, range dcat:DataService)'
+            flow:
+              type: object
+              description: 'flow properties whose domain is eval:Session or one of its super-classes'
+              additionalProperties: false
+              properties: {}
             foaf:
               type: object
               description: 'foaf properties whose domain is eval:Session or one of its super-classes'
@@ -13093,7 +13143,7 @@ metadata:
     iac.chthonios.org/version: '1.0.0'
     eval.chthonios.org/class: 'eval:CorpusAssessment'
     eval.chthonios.org/super-classes: 'prov:Entity, rdfs:Resource'
-    eval.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, bacm/resources.yaml, bacm-smm/resources.yaml, bacm-sgy/resources.yaml, bacm-cap/resources.yaml, bacm-prd/resources.yaml, bacm-prc/resources.yaml, bacm-cus/resources.yaml, bacm-org/resources.yaml, bacm-vdml/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, agent/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml, lesson/resources.yaml'
+    eval.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, bacm/resources.yaml, bacm-smm/resources.yaml, bacm-sgy/resources.yaml, bacm-cap/resources.yaml, bacm-prd/resources.yaml, bacm-prc/resources.yaml, bacm-cus/resources.yaml, bacm-org/resources.yaml, bacm-vdml/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, agent/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml, lesson/resources.yaml, flow/resources.yaml'
 spec:
   apiVersion: 'eval.chthonios.org/v1'
   kind: CorpusAssessment
@@ -13614,6 +13664,11 @@ spec:
                 agentChecks:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
                   description: 'Whether the independent checks have run: not-run, partial or complete. (eval:agentChecks, domain eval:CorpusAssessment, range xsd:string)'
+            flow:
+              type: object
+              description: 'flow properties whose domain is eval:CorpusAssessment or one of its super-classes'
+              additionalProperties: false
+              properties: {}
             foaf:
               type: object
               description: 'foaf properties whose domain is eval:CorpusAssessment or one of its super-classes'
@@ -14446,7 +14501,7 @@ metadata:
     iac.chthonios.org/version: '1.0.0'
     eval.chthonios.org/class: 'eval:CorpusGap'
     eval.chthonios.org/super-classes: 'prov:Entity, rdfs:Resource'
-    eval.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, bacm/resources.yaml, bacm-smm/resources.yaml, bacm-sgy/resources.yaml, bacm-cap/resources.yaml, bacm-prd/resources.yaml, bacm-prc/resources.yaml, bacm-cus/resources.yaml, bacm-org/resources.yaml, bacm-vdml/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, agent/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml, lesson/resources.yaml'
+    eval.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, bacm/resources.yaml, bacm-smm/resources.yaml, bacm-sgy/resources.yaml, bacm-cap/resources.yaml, bacm-prd/resources.yaml, bacm-prc/resources.yaml, bacm-cus/resources.yaml, bacm-org/resources.yaml, bacm-vdml/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, agent/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml, lesson/resources.yaml, flow/resources.yaml'
 spec:
   apiVersion: 'eval.chthonios.org/v1'
   kind: CorpusGap
@@ -14940,6 +14995,11 @@ spec:
                 lines:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
                   description: 'The first and last line of the unit, such as 25-25. (eval:lines, domain eval:CorpusGap, range xsd:string)'
+            flow:
+              type: object
+              description: 'flow properties whose domain is eval:CorpusGap or one of its super-classes'
+              additionalProperties: false
+              properties: {}
             foaf:
               type: object
               description: 'foaf properties whose domain is eval:CorpusGap or one of its super-classes'
@@ -15772,7 +15832,7 @@ metadata:
     iac.chthonios.org/version: '1.0.0'
     eval.chthonios.org/class: 'eval:Verdict'
     eval.chthonios.org/super-classes: 'prov:Entity, rdfs:Resource'
-    eval.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, bacm/resources.yaml, bacm-smm/resources.yaml, bacm-sgy/resources.yaml, bacm-cap/resources.yaml, bacm-prd/resources.yaml, bacm-prc/resources.yaml, bacm-cus/resources.yaml, bacm-org/resources.yaml, bacm-vdml/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, agent/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml, lesson/resources.yaml'
+    eval.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, bacm/resources.yaml, bacm-smm/resources.yaml, bacm-sgy/resources.yaml, bacm-cap/resources.yaml, bacm-prd/resources.yaml, bacm-prc/resources.yaml, bacm-cus/resources.yaml, bacm-org/resources.yaml, bacm-vdml/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, agent/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml, lesson/resources.yaml, flow/resources.yaml'
 spec:
   apiVersion: 'eval.chthonios.org/v1'
   kind: Verdict
@@ -16302,6 +16362,11 @@ spec:
                 personaVersion:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
                   description: 'The kit Version of the persona that judged. (eval:personaVersion, domain eval:Verdict, range xsd:string)'
+            flow:
+              type: object
+              description: 'flow properties whose domain is eval:Verdict or one of its super-classes'
+              additionalProperties: false
+              properties: {}
             foaf:
               type: object
               description: 'foaf properties whose domain is eval:Verdict or one of its super-classes'
