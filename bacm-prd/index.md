@@ -27,14 +27,14 @@ Every query needs `apiVersion`, because kind names repeat across vocabularies. T
 
 # Relationships
 
-Each row is a kind. Its two ends are properties named after its class, which starts in lower case. The kind `Incorporates_1` has `from_incorporates_1` and `to_incorporates_1`.
+Each row is a kind. Its two ends are properties named after its class, which OMG writes in lower case, sometimes with an underscore. The kind `Incorporates1` has `from_incorporates_1` and `to_incorporates_1`.
 
 | Kind | From | To |
 |---|---|---|
-| `Incorporates_1` | `ProcurementOffering` | `ProcurementOutcome` |
-| `Incorporates_2` | `MerchandiseOffering` | `MerchandiseOutcome` |
-| `Incorporates_3` | `ServiceOffering` | `ServiceOutcome` |
-| `Incorporates_4` | `OutsourcedServiceOffering` | `OutsourcedServiceOutcome` |
+| `Incorporates1` | `ProcurementOffering` | `ProcurementOutcome` |
+| `Incorporates2` | `MerchandiseOffering` | `MerchandiseOutcome` |
+| `Incorporates3` | `ServiceOffering` | `ServiceOutcome` |
+| `Incorporates4` | `OutsourcedServiceOffering` | `OutsourcedServiceOutcome` |
 | `Specifies` | `OutsourcedServiceOffering` | `APCICB` |
 
 # Source and copyright

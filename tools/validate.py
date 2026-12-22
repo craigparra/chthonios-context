@@ -27,6 +27,9 @@ for p in CRD_FILES:
     for d in docs(p):
         crds[(d["spec"]["apiVersion"], d["spec"]["kind"])] = d["spec"]["schema"]["schema"]
 crd_names = [d["metadata"]["name"] for p in CRD_FILES for d in docs(p)]
+# The server names each kind's Aliases after the kind and accepts only these characters. One bad kind fails its batch.
+_bad = [n for n in crd_names + [f"{k[1]}" for k in crds] if not re.fullmatch(r"[a-zA-Z0-9]([-a-zA-Z0-9]*[a-zA-Z0-9])?", n)]
+print(("UNEXPECTED" if _bad else "PASS") + f": kind names the server accepts, exceptions {_bad[:3]}")
 ids = [s["$id"] for s in schemas + list(crds.values())]
 print("duplicate $ids:", {i for i in ids if ids.count(i) > 1} or "none", "| duplicate CRD names:", {n for n in crd_names if crd_names.count(n) > 1} or "none")
 reg = Registry().with_resources([(s["$id"], Resource.from_contents(s)) for s in schemas + list(crds.values())])

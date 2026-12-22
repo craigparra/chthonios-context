@@ -14,6 +14,9 @@ them, see [Change a vocabulary](change-a-vocabulary.md#regenerate).
 ## Kinds
 
 - Each class has one kind. Subclasses of `rdfs:Literal` have none, because their instances are values.
+- A kind is named after its class, starting with a capital. The server allows no `_` in a kind name, so `implements_0`
+  becomes `Implements0` and `belongs_to` becomes `BelongsTo`. The class and its properties keep their names. The generator
+  stops if two classes would share a kind.
 - A kind copies the properties of all its superclasses. It does not use `$ref`.
 - Each kind has a closed group for every loaded vocabulary, empty if nothing applies. Groups for other prefixes are open.
 

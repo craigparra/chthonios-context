@@ -27,11 +27,11 @@ Every query needs `apiVersion`, because kind names repeat across vocabularies. T
 
 # Relationships
 
-Each row is a kind. Its two ends are properties named after its class, which starts in lower case. The kind `Implements_1` has `from_implements_1` and `to_implements_1`.
+Each row is a kind. Its two ends are properties named after its class, which OMG writes in lower case, sometimes with an underscore. The kind `Implements1` has `from_implements_1` and `to_implements_1`.
 
 | Kind | From | To |
 |---|---|---|
-| `Implements_1` | `AbstractProcess` | `VSVSS` |
+| `Implements1` | `AbstractProcess` | `VSVSS` |
 
 Notes:
 - **Shared name.** `Activity` is a kind in [`prov`](../prov/index.md) and [`oslc-config`](../oslc-config/index.md) too. Always give `apiVersion: bacm-prc.chthonios.org/v1`.

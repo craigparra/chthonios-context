@@ -27,32 +27,32 @@ Every query needs `apiVersion`, because kind names repeat across vocabularies. T
 
 # Relationships
 
-Each row is a kind. Its two ends are properties named after its class, which starts in lower case. The kind `AssignTo_3` has `from_assignTo_3` and `to_assignTo_3`.
+Each row is a kind. Its two ends are properties named after its class, which OMG writes in lower case, sometimes with an underscore. The kind `AssignTo3` has `from_assignTo_3` and `to_assignTo_3`.
 
 | Kind | From | To |
 |---|---|---|
-| `AssignTo_3` | `Role` | `CapabilityImplementation` |
+| `AssignTo3` | `Role` | `CapabilityImplementation` |
 | `Contains` | `BusinessObject` | `bacm-org:System` |
 | `Delivers` | `CapabilityBehavior` | `Capability` |
 | `Experiences` | `bacm-cus:Touchpoint` | `Outcome` |
-| `Implements_0` | `bacm-prc:AbstractProcess` | `AbstractCapability` |
-| `Implements_3` | `CapabilityImplementation` | `bacm-sgy:Initiative` |
-| `Implements_5` | `CapabilityImplementation` | `AbstractCapability` |
-| `Incorporates_0` | `bacm-prd:ProductOffering` | `Outcome` |
-| `Informs_0` | `InformationItem` | `AbstractCapability` |
-| `Informs_1` | `InformationItem` | `bacm-prc:AbstractProcess` |
+| `Implements0` | `bacm-prc:AbstractProcess` | `AbstractCapability` |
+| `Implements3` | `CapabilityImplementation` | `bacm-sgy:Initiative` |
+| `Implements5` | `CapabilityImplementation` | `AbstractCapability` |
+| `Incorporates0` | `bacm-prd:ProductOffering` | `Outcome` |
+| `Informs0` | `InformationItem` | `AbstractCapability` |
+| `Informs1` | `InformationItem` | `bacm-prc:AbstractProcess` |
 | `Input` | `bacm-prc:AbstractProcess` | `Outcome` |
 | `IsAbout` | `InformationItem` | `BusinessObject` |
-| `Needs_0` | `AbstractCapability` | `Outcome` |
-| `Object_0` | `bacm-prd:MerchandiseOffering` | `AbstractBusinessObject` |
-| `Object_1` | `bacm-prd:ProcurementOffering` | `AbstractBusinessObject` |
-| `Object_2` | `bacm-prd:ServiceOffering` | `AbstractCapability` |
+| `Needs0` | `AbstractCapability` | `Outcome` |
+| `Object0` | `bacm-prd:MerchandiseOffering` | `AbstractBusinessObject` |
+| `Object1` | `bacm-prd:ProcurementOffering` | `AbstractBusinessObject` |
+| `Object2` | `bacm-prd:ServiceOffering` | `AbstractCapability` |
 | `Output` | `bacm-prc:AbstractProcess` | `Outcome` |
-| `Produces_0` | `AbstractCapability` | `Outcome` |
+| `Produces0` | `AbstractCapability` | `Outcome` |
 | `Realize` | `BusinessObject` | `InformationItem` |
 | `RecordedAs` | `Outcome` | `AbstractBusinessObject` |
-| `Require_0` | `bacm-sgy:Means` | `AbstractCapability` |
-| `Require_1` | `bacm-sgy:Initiative` | `AbstractCapability` |
+| `Require0` | `bacm-sgy:Means` | `AbstractCapability` |
+| `Require1` | `bacm-sgy:Initiative` | `AbstractCapability` |
 | `Scopes` | `AbstractBusinessObject` | `AbstractCapability` |
 | `StateOf` | `Outcome` | `AbstractBusinessObject` |
 | `Supports` | `Capability` | `bacm-cus:ValueStreamStage` |

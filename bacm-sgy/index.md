@@ -27,22 +27,22 @@ Every query needs `apiVersion`, because kind names repeat across vocabularies. T
 
 # Relationships
 
-Each row is a kind. Its two ends are properties named after its class, which starts in lower case. The kind `Baseline_0` has `from_baseline_0` and `to_baseline_0`.
+Each row is a kind. Its two ends are properties named after its class, which OMG writes in lower case, sometimes with an underscore. The kind `Baseline0` has `from_baseline_0` and `to_baseline_0`.
 
 | Kind | From | To |
 |---|---|---|
-| `Baseline_0` | `Ends` | `AbstractOperatingModel` |
-| `Baseline_1` | `Ends` | `AbstractValueModel` |
-| `Baseline_2` | `Change` | `AbstractOperatingModel` |
-| `Baseline_3` | `Change` | `AbstractValueModel` |
-| `Expects_0` | `Means` | `Ends` |
-| `Expects_1` | `Initiative` | `Change` |
-| `Impacts_0` | `Means` | `AbstractOperatingModel` |
-| `Impacts_1` | `Initiative` | `AbstractOperatingModel` |
-| `Implements_2` | `Change` | `Ends` |
-| `Implements_4` | `Initiative` | `Means` |
-| `Needs_1` | `Ends` | `Means` |
-| `Needs_2` | `Initiative` | `Change` |
+| `Baseline0` | `Ends` | `AbstractOperatingModel` |
+| `Baseline1` | `Ends` | `AbstractValueModel` |
+| `Baseline2` | `Change` | `AbstractOperatingModel` |
+| `Baseline3` | `Change` | `AbstractValueModel` |
+| `Expects0` | `Means` | `Ends` |
+| `Expects1` | `Initiative` | `Change` |
+| `Impacts0` | `Means` | `AbstractOperatingModel` |
+| `Impacts1` | `Initiative` | `AbstractOperatingModel` |
+| `Implements2` | `Change` | `Ends` |
+| `Implements4` | `Initiative` | `Means` |
+| `Needs1` | `Ends` | `Means` |
+| `Needs2` | `Initiative` | `Change` |
 
 # Source and copyright
 

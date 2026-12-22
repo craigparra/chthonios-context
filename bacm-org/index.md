@@ -27,20 +27,20 @@ Every query needs `apiVersion`, because kind names repeat across vocabularies. T
 
 # Relationships
 
-Each row is a kind. Its two ends are properties named after its class, which starts in lower case. The kind `Accepts` has `from_accepts` and `to_accepts`.
+Each row is a kind. Its two ends are properties named after its class, which OMG writes in lower case, sometimes with an underscore. The kind `Accepts` has `from_accepts` and `to_accepts`.
 
 | Kind | From | To |
 |---|---|---|
 | `Accepts` | `LegalEntity` | `bacm-prd:Offering` |
-| `Belongs_to` | `Performer` | `theBusiness` |
+| `BelongsTo` | `Performer` | `theBusiness` |
 | `Buyer` | `bacm-prd:MerchandiseOutcome` | `LegalEntity` |
-| `Legal_jurisdiction` | `LegalEntity` | `Jurisdiction` |
+| `LegalJurisdiction` | `LegalEntity` | `Jurisdiction` |
 | `Procurer` | `bacm-prd:ProcurementOutcome` | `theBusiness` |
-| `Provider_0` | `bacm-prd:OutsourcedServiceOutcome` | `LegalEntity` |
-| `Provider_1` | `bacm-prd:ServiceOutcome` | `theBusiness` |
+| `Provider0` | `bacm-prd:OutsourcedServiceOutcome` | `LegalEntity` |
+| `Provider1` | `bacm-prd:ServiceOutcome` | `theBusiness` |
 | `Provides` | `LegalEntity` | `bacm-prd:Offering` |
-| `Recipient_0` | `bacm-prd:OutsourcedServiceOutcome` | `theBusiness` |
-| `Recipient_1` | `bacm-prd:ServiceOutcome` | `LegalEntity` |
+| `Recipient0` | `bacm-prd:OutsourcedServiceOutcome` | `theBusiness` |
+| `Recipient1` | `bacm-prd:ServiceOutcome` | `LegalEntity` |
 | `Seller` | `bacm-prd:MerchandiseOutcome` | `theBusiness` |
 | `Supplier` | `bacm-prd:ProcurementOutcome` | `LegalEntity` |
 

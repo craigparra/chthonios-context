@@ -27,7 +27,7 @@ Every query needs `apiVersion`, because kind names repeat across vocabularies. T
 
 # Relationships
 
-Each row is a kind. Its two ends are properties named after its class, which starts in lower case. The kind `Characterizes` has `from_characterizes` and `to_characterizes`.
+Each row is a kind. Its two ends are properties named after its class, which OMG writes in lower case, sometimes with an underscore. The kind `Characterizes` has `from_characterizes` and `to_characterizes`.
 
 | Kind | From | To |
 |---|---|---|
@@ -35,8 +35,8 @@ Each row is a kind. Its two ends are properties named after its class, which sta
 | `Describes` | `CustomerSegment` | `Customer` |
 | `Of` | `ValueProposition` | `bacm-prd:ProductOffering` |
 | `Participate` | `bacm-org:Performer` | `ValueStreamStage` |
-| `Produces_1` | `ValueStream` | `ValueProposition` |
-| `Produces_2` | `ValueStreamStage` | `ValueItem` |
+| `Produces1` | `ValueStream` | `ValueProposition` |
+| `Produces2` | `ValueStreamStage` | `ValueItem` |
 | `Takes` | `Customer` | `CustomerJourney` |
 | `Target` | `ValueProposition` | `Customer` |
 
