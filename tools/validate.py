@@ -73,11 +73,23 @@ for _r in docs("agent/examples/routes.yaml"):
     try: _args = json.loads(_a["args"]) if "args" in _a else {}
     except ValueError: _args = None
     _ok = (("tool" in _a or "skill" in _a) and _a.get("emit") in ("result", "verdict", "requests")
-           and all(t in ("statement", "corpus", "claim", "unit") for t in _takes)
+           and all(t in ("statement", "corpus", "claim", "unit", "text", "refs", "text?", "refs?") for t in _takes)
            and isinstance(_args, dict) and all(isinstance(v, str) for v in _args.values()))
     print(("PASS" if _ok else "UNEXPECTED") + f": route {_n} has a tool or skill, a known emit and takes, and JSON args")
     _tasks.append(_a.get("task"))
 print(("PASS" if len(_tasks) == len(set(_tasks)) else "UNEXPECTED") + f": each example task has one route: {_tasks}")
+
+# Praxis: a manifest of what one area of agent work uses and owns.
+import re
+check_file("agent/examples/praxis.yaml", strict=True)
+_praxis = copy.deepcopy(docs("agent/examples/praxis.yaml")[0])
+_praxis["spec"]["agent"]["usess"] = ["Skill/x"]
+check("negative: Praxis with a misspelt agent property", _praxis, False)
+for _p in docs("agent/examples/praxis.yaml"):
+    _a, _n = _p["spec"]["agent"], _p["metadata"]["name"]
+    _ok = (all(re.fullmatch(r"(Skill|PersonaProfile)/[a-z0-9]+(-[a-z0-9]+)*", u) for u in _a.get("uses", []))
+           and all(isinstance(_a.get(k, []), list) and all(isinstance(x, str) for x in _a.get(k, [])) for k in ("routes", "rules", "needs")))
+    print(("PASS" if _ok else "UNEXPECTED") + f": praxis {_n} uses kit items by kind and name, and lists routes, rules and needs by name")
 
 # The demo namespace is created separately. Every example resource has a CRD.
 for p in ["context/revisions.yaml", "context/examples/revision.yaml",

@@ -15,3 +15,18 @@ spec:
     label: agent route
     comment: What the agent server does with a request Event that it matches. Exactly one route must match a request. A route needs a tool, a skill or both. A route with a dcterms:description is offered
       to people as a task.
+---
+apiVersion: owl.chthonios.org/v1
+kind: Class
+metadata:
+  name: Praxis
+  namespace: agent
+spec:
+  rdfs:
+    subClassOf:
+      namespace: prov
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: Plan
+    label: praxis
+    comment: 'One area of agent work: the personas and skills it uses, and the routes and rules it owns. What it owns carries the label praxis with its name.'

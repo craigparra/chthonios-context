@@ -53,7 +53,7 @@ spec:
     type: owl:DatatypeProperty
   rdfs:
     label: "takes"
-    comment: "An input a request may carry: statement, corpus, claim or unit."
+    comment: "An input a request may carry: text or refs, with ? when optional; or, until the corpus move, statement, corpus, claim or unit."
     domain: agent:AgentRoute
     range: xsd:string
 ---
@@ -139,4 +139,101 @@ spec:
     label: "emit"
     comment: "What is written besides the result Event: result (nothing more), verdict (a Verdict), or requests (one request for each entry in the tool's requests)."
     domain: agent:AgentRoute
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: refKinds
+  namespace: agent
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "ref kinds"
+    comment: "A kind a ref may be, as <apiVersion>/<kind>. Without it, a ref may be any kind."
+    domain: agent:AgentRoute
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Praxis
+  namespace: agent
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: prov:Plan
+    label: "praxis"
+    comment: "One area of agent work: the personas and skills it uses, and the routes and rules it owns. What it owns carries the label praxis with its name."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: version
+  namespace: agent
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "version"
+    comment: "The version of the praxis folder it was installed from."
+    domain: agent:Praxis
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: uses
+  namespace: agent
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "uses"
+    comment: "A kit item its routes need, as <kind>/<name>. It refers to the item and doesn't own it."
+    domain: agent:Praxis
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: needs
+  namespace: agent
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "needs"
+    comment: "Another praxis it depends on, by name."
+    domain: agent:Praxis
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: routes
+  namespace: agent
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "routes"
+    comment: "An AgentRoute it owns, by name."
+    domain: agent:Praxis
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: rules
+  namespace: agent
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "rules"
+    comment: "A RuleSet it owns, by name."
+    domain: agent:Praxis
     range: xsd:string

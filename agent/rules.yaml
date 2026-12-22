@@ -18,6 +18,20 @@ spec:
     matchLabels:
       agent-checks: active
 ---
+# The general rule session. A praxis's rules go in this namespace with the label agent-rules: active, and its own
+# label, praxis: <name>.
+apiVersion: iac.chthonios.org/v1
+kind: RuleSession
+metadata:
+  namespace: agent
+  name: agent-rules
+spec:
+  kinds:
+    iac.chthonios.org/v1/Event: [create, update]
+  ruleSetSelector:
+    matchLabels:
+      agent-rules: active
+---
 apiVersion: iac.chthonios.org/v1
 kind: RuleSet
 metadata:

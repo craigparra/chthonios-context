@@ -28,7 +28,7 @@ metadata:
 spec:
   rdfs:
     label: takes
-    comment: 'An input a request may carry: statement, corpus, claim or unit.'
+    comment: 'An input a request may carry: text or refs, with ? when optional; or, until the corpus move, statement, corpus, claim or unit.'
     domain:
       namespace: agent
       apiVersion: owl.chthonios.org/v1
@@ -154,6 +154,126 @@ spec:
       apiVersion: owl.chthonios.org/v1
       kind: Class
       name: AgentRoute
+    range:
+      namespace: xsd
+      apiVersion: rdfs.chthonios.org/v1
+      kind: Datatype
+      name: string
+---
+apiVersion: owl.chthonios.org/v1
+kind: DatatypeProperty
+metadata:
+  name: refKinds
+  namespace: agent
+spec:
+  rdfs:
+    label: ref kinds
+    comment: A kind a ref may be, as <apiVersion>/<kind>. Without it, a ref may be any kind.
+    domain:
+      namespace: agent
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: AgentRoute
+    range:
+      namespace: xsd
+      apiVersion: rdfs.chthonios.org/v1
+      kind: Datatype
+      name: string
+---
+apiVersion: owl.chthonios.org/v1
+kind: DatatypeProperty
+metadata:
+  name: version
+  namespace: agent
+spec:
+  rdfs:
+    label: version
+    comment: The version of the praxis folder it was installed from.
+    domain:
+      namespace: agent
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: Praxis
+    range:
+      namespace: xsd
+      apiVersion: rdfs.chthonios.org/v1
+      kind: Datatype
+      name: string
+---
+apiVersion: owl.chthonios.org/v1
+kind: DatatypeProperty
+metadata:
+  name: uses
+  namespace: agent
+spec:
+  rdfs:
+    label: uses
+    comment: A kit item its routes need, as <kind>/<name>. It refers to the item and doesn't own it.
+    domain:
+      namespace: agent
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: Praxis
+    range:
+      namespace: xsd
+      apiVersion: rdfs.chthonios.org/v1
+      kind: Datatype
+      name: string
+---
+apiVersion: owl.chthonios.org/v1
+kind: DatatypeProperty
+metadata:
+  name: needs
+  namespace: agent
+spec:
+  rdfs:
+    label: needs
+    comment: Another praxis it depends on, by name.
+    domain:
+      namespace: agent
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: Praxis
+    range:
+      namespace: xsd
+      apiVersion: rdfs.chthonios.org/v1
+      kind: Datatype
+      name: string
+---
+apiVersion: owl.chthonios.org/v1
+kind: DatatypeProperty
+metadata:
+  name: routes
+  namespace: agent
+spec:
+  rdfs:
+    label: routes
+    comment: An AgentRoute it owns, by name.
+    domain:
+      namespace: agent
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: Praxis
+    range:
+      namespace: xsd
+      apiVersion: rdfs.chthonios.org/v1
+      kind: Datatype
+      name: string
+---
+apiVersion: owl.chthonios.org/v1
+kind: DatatypeProperty
+metadata:
+  name: rules
+  namespace: agent
+spec:
+  rdfs:
+    label: rules
+    comment: A RuleSet it owns, by name.
+    domain:
+      namespace: agent
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: Praxis
     range:
       namespace: xsd
       apiVersion: rdfs.chthonios.org/v1

@@ -29,7 +29,7 @@ agent:task a owl:DatatypeProperty ;
 
 agent:takes a owl:DatatypeProperty ;
     rdfs:label "takes" ;
-    rdfs:comment "An input a request may carry: statement, corpus, claim or unit." ;
+    rdfs:comment "An input a request may carry: text or refs, with ? when optional; or, until the corpus move, statement, corpus, claim or unit." ;
     rdfs:domain agent:AgentRoute ; rdfs:range xsd:string .
 
 agent:tool a owl:DatatypeProperty ;
@@ -61,3 +61,40 @@ agent:emit a owl:DatatypeProperty ;
     rdfs:label "emit" ;
     rdfs:comment "What is written besides the result Event: result (nothing more), verdict (a Verdict), or requests (one request for each entry in the tool's requests)." ;
     rdfs:domain agent:AgentRoute ; rdfs:range xsd:string .
+
+agent:refKinds a owl:DatatypeProperty ;
+    rdfs:label "ref kinds" ;
+    rdfs:comment "A kind a ref may be, as <apiVersion>/<kind>. Without it, a ref may be any kind." ;
+    rdfs:domain agent:AgentRoute ; rdfs:range xsd:string .
+
+# Praxes
+
+agent:Praxis a owl:Class ;
+    rdfs:subClassOf prov:Plan ;
+    rdfs:label "praxis" ;
+    rdfs:comment "One area of agent work: the personas and skills it uses, and the routes and rules it owns. What it owns carries the label praxis with its name." .
+
+agent:version a owl:DatatypeProperty ;
+    rdfs:label "version" ;
+    rdfs:comment "The version of the praxis folder it was installed from." ;
+    rdfs:domain agent:Praxis ; rdfs:range xsd:string .
+
+agent:uses a owl:DatatypeProperty ;
+    rdfs:label "uses" ;
+    rdfs:comment "A kit item its routes need, as <kind>/<name>. It refers to the item and doesn't own it." ;
+    rdfs:domain agent:Praxis ; rdfs:range xsd:string .
+
+agent:needs a owl:DatatypeProperty ;
+    rdfs:label "needs" ;
+    rdfs:comment "Another praxis it depends on, by name." ;
+    rdfs:domain agent:Praxis ; rdfs:range xsd:string .
+
+agent:routes a owl:DatatypeProperty ;
+    rdfs:label "routes" ;
+    rdfs:comment "An AgentRoute it owns, by name." ;
+    rdfs:domain agent:Praxis ; rdfs:range xsd:string .
+
+agent:rules a owl:DatatypeProperty ;
+    rdfs:label "rules" ;
+    rdfs:comment "A RuleSet it owns, by name." ;
+    rdfs:domain agent:Praxis ; rdfs:range xsd:string .

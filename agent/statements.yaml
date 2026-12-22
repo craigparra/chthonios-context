@@ -349,7 +349,7 @@ spec:
     apiVersion: rdf.chthonios.org/v1
     kind: Property
     name: comment
-  object: "An input a request may carry: statement, corpus, claim or unit."
+  object: "An input a request may carry: text or refs, with ? when optional; or, until the corpus move, statement, corpus, claim or unit."
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
@@ -996,6 +996,698 @@ spec:
     apiVersion: owl.chthonios.org/v1
     kind: DatatypeProperty
     name: emit
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: xsd
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Datatype
+    name: string
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: refKinds-a-owl-DatatypeProperty
+  namespace: agent
+spec:
+  subject:
+    namespace: agent
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: refKinds
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: DatatypeProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: refKinds-rdfs-label
+  namespace: agent
+spec:
+  subject:
+    namespace: agent
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: refKinds
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "ref kinds"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: refKinds-rdfs-comment
+  namespace: agent
+spec:
+  subject:
+    namespace: agent
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: refKinds
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: "A kind a ref may be, as <apiVersion>/<kind>. Without it, a ref may be any kind."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: refKinds-rdfs-domain-agent-AgentRoute
+  namespace: agent
+spec:
+  subject:
+    namespace: agent
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: refKinds
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: agent
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: AgentRoute
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: refKinds-rdfs-range-xsd-string
+  namespace: agent
+spec:
+  subject:
+    namespace: agent
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: refKinds
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: xsd
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Datatype
+    name: string
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Praxis-a-owl-Class
+  namespace: agent
+spec:
+  subject:
+    namespace: agent
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Praxis
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Class
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Praxis-rdfs-subClassOf-prov-Plan
+  namespace: agent
+spec:
+  subject:
+    namespace: agent
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Praxis
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subClassOf
+  object:
+    namespace: prov
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Plan
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Praxis-rdfs-label
+  namespace: agent
+spec:
+  subject:
+    namespace: agent
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Praxis
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "praxis"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Praxis-rdfs-comment
+  namespace: agent
+spec:
+  subject:
+    namespace: agent
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Praxis
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: "One area of agent work: the personas and skills it uses, and the routes and rules it owns. What it owns carries the label praxis with its name."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: version-a-owl-DatatypeProperty
+  namespace: agent
+spec:
+  subject:
+    namespace: agent
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: version
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: DatatypeProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: version-rdfs-label
+  namespace: agent
+spec:
+  subject:
+    namespace: agent
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: version
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "version"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: version-rdfs-comment
+  namespace: agent
+spec:
+  subject:
+    namespace: agent
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: version
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: "The version of the praxis folder it was installed from."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: version-rdfs-domain-agent-Praxis
+  namespace: agent
+spec:
+  subject:
+    namespace: agent
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: version
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: agent
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Praxis
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: version-rdfs-range-xsd-string
+  namespace: agent
+spec:
+  subject:
+    namespace: agent
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: version
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: xsd
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Datatype
+    name: string
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: uses-a-owl-DatatypeProperty
+  namespace: agent
+spec:
+  subject:
+    namespace: agent
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: uses
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: DatatypeProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: uses-rdfs-label
+  namespace: agent
+spec:
+  subject:
+    namespace: agent
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: uses
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "uses"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: uses-rdfs-comment
+  namespace: agent
+spec:
+  subject:
+    namespace: agent
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: uses
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: "A kit item its routes need, as <kind>/<name>. It refers to the item and doesn't own it."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: uses-rdfs-domain-agent-Praxis
+  namespace: agent
+spec:
+  subject:
+    namespace: agent
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: uses
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: agent
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Praxis
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: uses-rdfs-range-xsd-string
+  namespace: agent
+spec:
+  subject:
+    namespace: agent
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: uses
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: xsd
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Datatype
+    name: string
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: needs-a-owl-DatatypeProperty
+  namespace: agent
+spec:
+  subject:
+    namespace: agent
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: needs
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: DatatypeProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: needs-rdfs-label
+  namespace: agent
+spec:
+  subject:
+    namespace: agent
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: needs
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "needs"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: needs-rdfs-comment
+  namespace: agent
+spec:
+  subject:
+    namespace: agent
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: needs
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: "Another praxis it depends on, by name."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: needs-rdfs-domain-agent-Praxis
+  namespace: agent
+spec:
+  subject:
+    namespace: agent
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: needs
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: agent
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Praxis
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: needs-rdfs-range-xsd-string
+  namespace: agent
+spec:
+  subject:
+    namespace: agent
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: needs
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: xsd
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Datatype
+    name: string
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: routes-a-owl-DatatypeProperty
+  namespace: agent
+spec:
+  subject:
+    namespace: agent
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: routes
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: DatatypeProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: routes-rdfs-label
+  namespace: agent
+spec:
+  subject:
+    namespace: agent
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: routes
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "routes"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: routes-rdfs-comment
+  namespace: agent
+spec:
+  subject:
+    namespace: agent
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: routes
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: "An AgentRoute it owns, by name."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: routes-rdfs-domain-agent-Praxis
+  namespace: agent
+spec:
+  subject:
+    namespace: agent
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: routes
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: agent
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Praxis
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: routes-rdfs-range-xsd-string
+  namespace: agent
+spec:
+  subject:
+    namespace: agent
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: routes
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: xsd
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Datatype
+    name: string
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: rules-a-owl-DatatypeProperty
+  namespace: agent
+spec:
+  subject:
+    namespace: agent
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: rules
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: DatatypeProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: rules-rdfs-label
+  namespace: agent
+spec:
+  subject:
+    namespace: agent
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: rules
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "rules"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: rules-rdfs-comment
+  namespace: agent
+spec:
+  subject:
+    namespace: agent
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: rules
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: "A RuleSet it owns, by name."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: rules-rdfs-domain-agent-Praxis
+  namespace: agent
+spec:
+  subject:
+    namespace: agent
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: rules
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: agent
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Praxis
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: rules-rdfs-range-xsd-string
+  namespace: agent
+spec:
+  subject:
+    namespace: agent
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: rules
   predicate:
     namespace: rdfs
     apiVersion: rdf.chthonios.org/v1

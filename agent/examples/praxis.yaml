@@ -1,0 +1,27 @@
+# agent worked example: a praxis, the manifest of one area of agent work. It is also validation's test input.
+# A praxis uses kit items it doesn't own, and owns the routes and rules that carry its label, praxis: <name>.
+# chth-ctx praxis install writes it, with its routes and rules, from a folder of chthonios-context-praxes.
+---
+apiVersion: agent.chthonios.org/v1
+kind: Praxis
+metadata:
+  name: poetry
+  namespace: context-requests
+  labels:
+    praxis: poetry
+spec:
+  dcterms:
+    description:
+      value: A writer-in-residence who drafts and revises poems, and an editor who reviews them.
+      language: en
+  agent:
+    version: 0.1.0
+    uses:
+      - PersonaProfile/writer-in-residence
+      - PersonaProfile/editor
+      - Skill/task-poetry-draft
+      - Skill/task-poetry-review
+      - Skill/task-poetry-revise
+      - Skill/fiction-writing-poetry
+      - Skill/give-feedback
+    routes: [poetry-draft, poetry-review, poetry-revise]
