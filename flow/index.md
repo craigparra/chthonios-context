@@ -91,6 +91,8 @@ spec:
 
 The second has the predicate `to`. A flow is every Statement with that context, so one Node or Edge can be part of several flows. A third predicate, `implementedBy`, links a Node to existing code that should behave as the node says.
 
+The Statement kind used to answer to the aliases `edge` and `edges`. It no longer does, because the server refuses a kind whose name is another kind's alias. List Statements as `Statement` or `statements`.
+
 ## What the schema refuses
 
 The server refuses a flow resource that is malformed when it is written. It refuses:
