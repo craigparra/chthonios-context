@@ -12,15 +12,15 @@ const root = fileURLToPath(new URL('../..', import.meta.url));
 
 test('lesson follows claim in vocabulary load order', () => {
   const v = readVocabularies(root);
-  assert.equal(v.length, 45);
+  assert.equal(v.length, 46);
   assert.equal(v[0], 'rdfs');
   assert.deepEqual(v.slice(-6), ['kit', 'agent', 'memory', 'commitment', 'claim', 'lesson']);
 });
 
-test('the eight BACM vocabularies load together, before togaf', () => {
+test('the BACM vocabularies load together, with bacm-vdml last, before togaf', () => {
   const v = readVocabularies(root);
   assert.deepEqual(v.slice(v.indexOf('bacm'), v.indexOf('togaf')),
-    ['bacm', 'bacm-smm', 'bacm-sgy', 'bacm-cap', 'bacm-prd', 'bacm-prc', 'bacm-cus', 'bacm-org']);
+    ['bacm', 'bacm-smm', 'bacm-sgy', 'bacm-cap', 'bacm-prd', 'bacm-prc', 'bacm-cus', 'bacm-org', 'bacm-vdml']);
 });
 
 test('readVocabularies rejects an unlisted vocabulary', () => {
@@ -175,7 +175,7 @@ test('the rules are applied after the statements', () => {
 
 test('each BACM vocabulary uploads its page and its Turtle', () => {
   const files = step('documents').documents.map((d) => d.file);
-  for (const v of ['bacm', 'bacm-smm', 'bacm-sgy', 'bacm-cap', 'bacm-prd', 'bacm-prc', 'bacm-cus', 'bacm-org']) {
+  for (const v of ['bacm', 'bacm-smm', 'bacm-sgy', 'bacm-cap', 'bacm-prd', 'bacm-prc', 'bacm-cus', 'bacm-org', 'bacm-vdml']) {
     assert.ok(files.includes(`${v}/index.md`), `${v}/index.md`);
     assert.ok(files.includes(`${v}/index.ttl`), `${v}/index.ttl`);
   }

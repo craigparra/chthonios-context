@@ -111,7 +111,7 @@ plain BACM one. The page says: if a thing needs VDML detail, create it as the VD
   says so. The script lists every correction.
 - **Where the XMI and the PDF disagree,** the XMI wins, because it is the normative file. The page lists each case. One is
   `Attribute`, whose fields are `tag` and `value` in the XMI but `text` and `value` in the PDF.
-- **Constraints:** the PDF has about 78, such as "a proposition's provider can't be its recipient". Each is restated in our
+- **Constraints:** the PDF has 68, such as "a proposition's provider can't be its recipient". Each is restated in our
   words as a `skos:scopeNote` on its class, so that a model can read and follow it. Nothing enforces them.
 - **Metrics:** VDML points at four classes of OMG's SMM 1.2. `SmmModel` and `Measurement` are already in `bacm-smm`.
   `Characteristic` and `Observation` aren't, so `bacm-vdml` adds a minimal stand-in for each, marked as SMM's. One further

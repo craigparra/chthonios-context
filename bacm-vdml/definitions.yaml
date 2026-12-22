@@ -1,0 +1,598 @@
+# What OMG's VDML 1.1 XMI doesn't say: definitions, constraints, and how VDML joins BACM. tools/vdml.py reads it.
+# The wording is the context pack's, not OMG's. Don't copy text from the specification.
+corrections:
+  ValueDeliveryModel.capabilitylibrary: capabilityLibrary
+  AnalysisContext.delegationtContext: delegationContext
+  Capability.parentCabability: parentCapability
+
+leave-out:
+  integer: An empty class that nothing uses.
+  VdmlElement.name: BACMElement_name does this.
+  VdmlElement.description: BACMElement_description does this.
+
+classes:
+  # Models, contexts and scenarios
+  ValueDeliveryModel:
+    section: 7.2.3.1.1
+    definition: The top container for one VDML model. It describes how an enterprise, or part of one, delivers value.
+    rules:
+      - At most one of the model's scenarios is the common one.
+    properties:
+      metricsModel: A set of measures that belongs to this model.
+      valueLibrary: A library of value definitions in this model.
+      capabilityLibrary: A library of capabilities in this model.
+      businessItemLibrary: A library of business item definitions in this model.
+      actor: A person or machine in this model.
+      practiceLibrary: A library of practices in this model.
+      scenario: A scenario in this model. There is at least one.
+      collaboration: A collaboration in this model.
+      roleLibrary: A library of role definitions in this model.
+  AnalysisContext:
+    section: 7.2.3.2.1
+    definition: One particular use of some collaborations or stores, with the measurements and role assignments that hold for that use alone.
+    rules:
+      - A delegation context sits inside the context where the delegating activity's own collaboration is used, or inside the scenario when that collaboration is one of the scenario's own.
+      - An activity that delegates in several delegation contexts has each of them in a different parent context.
+    properties:
+      delegationContext: A delegation that happens inside this context.
+      contextObservation: A set of measurements taken for this context. One is enough for modelling. More can record results over time.
+      contextStore: A store analysed in this context. In a scenario it is a buffer between collaborations.
+      contextBasedAssignment: A role assignment that holds only in this context.
+  Scenario:
+    section: 7.2.3.2.2
+    definition: One consistent version of the business to analyse, such as how it works today or how it should work next year. It is the root of a tree of contexts.
+    rules:
+      - The common scenario has no delegation contexts, stores, collaborations or release controls.
+      - A scenario has at most one release control for each capability offer.
+    properties:
+      contextCollaboration: A top-level collaboration that this scenario analyses.
+      horizon: How far into the future the scenario looks.
+      type: What sort of scenario it is, such as as-is or to-be, and whether its numbers are observed, estimated or simulated.
+      releaseControl: A rule for ordering work that applies in this scenario.
+      isCommon: Whether this scenario supplies the starting measurements for all the others.
+      heatThreshold: The level past which a capability offer's heat index means that it needs attention.
+      contextActor: A person or machine that this scenario has measurements for.
+  DelegationContext:
+    section: 7.2.3.2.3
+    definition: One activity handing its work to a collaboration, with the links between their inputs and outputs and the measurements for that use.
+    rules:
+      - Its port delegations join ports of the activity that delegates to ports of the collaboration that does the work.
+    properties:
+      parentContext: The scenario or delegation that this one is inside.
+      contextCollaboration: The collaboration that does the work.
+      contextBasedPortDelegation: A link between a port of the activity and a port of the collaboration, for this use.
+      delegatedActivity: The activity that hands over its work.
+
+  # Core elements
+  VdmlElement:
+    section: 7.2.4.1.1
+    definition: The base of every class in VDML.
+    parents: [bacm:BACMElement]
+    properties:
+      attribute: A name and value that a user adds.
+      represents: The address of what this element stands for elsewhere, such as an element of another model or a database record.
+      annotation: A note that a user adds.
+  Attribute:
+    section: 7.2.4.1.2
+    definition: A name and value added to an element by a user.
+    properties:
+      tag: The attribute's name.
+      value: The attribute's value.
+  Annotation:
+    section: 7.2.4.1.3
+    definition: A note added to an element by a user.
+    properties:
+      text: The words of the note.
+  MeasurableElement:
+    section: 7.2.4.1.4
+    definition: Anything in a model that can carry measurements chosen by the modeller.
+    parents: [bacm:BusinessElement]
+    properties:
+      measuredCharacteristic: A quality of this element that the modeller chose to measure.
+  MeasuredCharacteristic:
+    section: 7.2.4.1.5
+    definition: One measurable quality of one element, such as an activity's cost. It holds the measurements themselves.
+    rules:
+      - When it has several measurements, each belongs to a different observation, and each observation to a different context.
+    properties:
+      measurement: A result of measuring this quality.
+      characteristicDefinition: The shared definition of the quality, from a library of measures.
+  Expression:
+    section: 7.2.4.2.1
+    definition: A statement evaluated over parts of the model, for example to say when a port is used. Evaluating it changes nothing.
+    properties:
+      body: The statement itself.
+      operand: A value that the statement uses.
+  Operand:
+    section: 7.2.4.2.2
+    definition: One value that an expression uses.
+    properties:
+      alias: A short name for the value inside the expression.
+      measuredCharacteristic: The measured quality that supplies the value.
+
+  # Collaborations and those who take part
+  Participant:
+    section: 7.2.1.1.4
+    definition: Whoever or whatever can fill a role. It is a person, a machine, a collaboration, or another role.
+    properties:
+      assignment: An assignment that gives this participant a role.
+      participantCalendar: When this participant is available. It takes precedence over the calendar of the role it fills.
+  Actor:
+    section: 7.2.1.1.1
+    definition: A single participant that can't be divided, such as a person, a machine or a software agent.
+    parents: [bacm-org:Performer]
+    properties:
+      scenario: A scenario that has measurements for this actor.
+  Person:
+    section: 7.2.1.1.2
+    definition: An actor who is human.
+  Collaboration:
+    section: 7.2.1.1.3
+    definition: Participants working together for a shared purpose, each in a role. It may contain a network of activities.
+    rules:
+      - A port delegation that the collaboration owns joins one of its own ports to a port of an activity inside it.
+    properties:
+      collaborationRole: A role in this collaboration.
+      activity: An activity done in this collaboration.
+      flow: A transfer of a deliverable inside this collaboration.
+      businessItem: A business item used or made in this collaboration.
+      internalPortDelegation: A link from one of the collaboration's ports to a port of something inside it. It lets callers ignore how the work is organised.
+      delegationContext: A delegation that hands work to this collaboration.
+      scenario: A scenario that analyses this collaboration at its top level.
+      ownedAssignment: A role assignment that holds in every context.
+  Role:
+    section: 7.2.1.1.5
+    definition: What is expected of whoever takes a certain part in a collaboration. It is a thing of its own, so BACM's Role, which is a relationship, isn't its parent.
+    rules:
+      - An assignment kept in a collaboration only fills roles of that collaboration.
+      - An input port that supplies whoever fills the role belongs to an activity that the role performs.
+      - The ports that a role looks after are ports of stores.
+    properties:
+      performedWork: An activity that this role performs.
+      roleAssignment: An assignment that fills this role.
+      providedProposition: A value proposition that this role offers.
+      isLead: Whether this role leads the collaboration.
+      receivedProposition: A value proposition that is offered to this role.
+      port: A port of a store that this role looks after.
+      roleDefinition: The shared definition that this role follows.
+  CalendarService:
+    section: 7.2.1.1.6
+    definition: Tells when a resource is available. VDML leaves the calendar's own form open.
+  Assignment:
+    section: 7.2.1.2.3
+    definition: Says who fills a role, either by naming a participant or by drawing one from a pool as the work happens.
+    rules:
+      - It gives a participant or a role resource, never both.
+      - Outside any context, a role other than a position has at most one participant. Each context may add one more.
+      - Several people may share a position, but each is an actor, or a position or membership that no collaboration fills.
+      - The same holds when a position is shared inside one context.
+      - A role never fills itself, directly or through other roles.
+      - A role is never filled by the collaboration that contains it.
+      - Business networks and capability methods don't fill positions or memberships.
+      - Business networks don't fill the performer roles of a capability method.
+    properties:
+      participant: Who or what fills the role.
+      assignedRole: The role that is filled.
+      roleResource: An input that delivers whoever will fill the role, usually from a pool.
+  BusinessNetwork:
+    section: 7.2.2.1.1
+    definition: Independent businesses, agencies or people exchanging things of value. Every role in it is a party.
+    properties:
+      party: A party to the exchange.
+  Party:
+    section: 7.2.2.1.2
+    definition: A role in a business network, such as customer, supplier or partner.
+  Community:
+    section: 7.2.2.2.1
+    definition: A loose group with something in common, such as a market segment or a professional body. Every role in it is a member.
+    properties:
+      member: A membership in this community.
+  Member:
+    section: 7.2.2.2.2
+    definition: A role in a community.
+  OrgUnit:
+    section: 7.2.2.3.1
+    definition: A lasting part of an organisation that is answerable for resources, from a whole company down to a team or committee.
+    parents: [bacm-org:OrgUnit]
+    properties:
+      capabilityOffer: A capability that this unit provides and manages.
+      ownedStore: A store of resources that this unit owns.
+      position: A position in this unit.
+      ownedMethod: A capability method that this unit designs and maintains. Another unit may be the one that uses it.
+      location: Where the unit is, in whatever form suits the modeller.
+  Position:
+    section: 7.2.2.3.2
+    definition: A role in an organisation unit, such as a job. It may be vacant.
+    properties:
+      actorPool: A pool that whoever holds this position belongs to.
+
+  # Capabilities as offered and carried out
+  CapabilityOffer:
+    section: 7.2.2.3.3
+    definition: One organisation unit's ability to do a kind of work, with the resources and methods it uses.
+    parents: [bacm-cap:CapabilityImplementation]
+    properties:
+      capabilityProvider: The unit that provides the capability.
+      capability: The capability that is provided.
+      capabilityResource: A store of resources behind the offer.
+      method: A method for carrying out the capability.
+      releaseControl: A rule for which waiting work starts next.
+      applyingActivity: An activity that uses this offer.
+      heatIndex: A score that shows whether the offer needs attention. It is compared with the scenario's threshold.
+      location: Where the offer is available. It can help to choose between offers.
+  ReleaseControl:
+    section: 7.2.2.3.4
+    definition: The rule that decides which waiting piece of work a capability offer takes next, such as first come, first served.
+    properties:
+      strategy: The rule in words, or the address of an operation that applies it.
+      scenario: A scenario in which the rule applies.
+  CapabilityMethod:
+    section: 7.2.2.4.1
+    definition: A repeatable way to carry out a capability, as a network of activities, roles and flows. Many activities can hand work to it. It owns no resources.
+    parents: [bacm-cap:CapabilityBehavior, bacm-prc:Process]
+    rules:
+      - All the capability offers that a method supports are for the same capability.
+      - A method and an offer it supports name the same capability, when both name one.
+    properties:
+      performer: A role in this method.
+      supportedCapability: A capability offer that uses this method.
+      methodOwner: The unit answerable for the method's design.
+      implementedPractice: A known practice that the method follows.
+      methodResource: Something the whole method relies on but doesn't count or use up, such as a patent, a licence or a workflow engine.
+      capability: The capability that the method carries out.
+  Performer:
+    section: 7.2.2.4.2
+    definition: A role in a capability method. BACM's Performer is whoever fills such a role, so it isn't this class's parent.
+
+  # The activity network
+  Activity:
+    section: 7.2.1.2.1
+    definition: Work that one role does in a collaboration. It takes inputs, produces outputs and may add value. It can hand the work to another collaboration.
+    parents: [bacm-prc:Activity]
+    rules:
+      - The role that performs it belongs to the same collaboration.
+      - None of its resource uses lasts longer than the activity.
+      - No port's offset is longer than the activity.
+      - For each port, the offset and the longest resource use together fit within the activity.
+      - It has a recurrence interval only when all its inputs come from stores.
+      - Its resource uses refer to its own ports.
+      - When several inputs could each supply who performs it, a resource use lists them as alternatives, or each delegation context picks one.
+      - When it hands work to a capability method, the method supports the capability offer that the activity applies.
+    properties:
+      capabilityRequirement: The capability needed to do the work.
+      performingRole: The role that does the work.
+      resourceUse: How the activity uses one of its resources.
+      duration: How long the activity takes on average.
+      implementedPractice: A known practice that the activity helps to follow.
+      delegationContext: A delegation in which the activity hands its work to a collaboration.
+      recurrenceInterval: The time between one run of the activity and the next.
+      appliedCapabilityOffer: The offer chosen to supply the capability that is needed.
+  PortContainer:
+    section: 7.2.4.3.4
+    definition: Anything with inputs and outputs. It is an activity, a store or a collaboration.
+    properties:
+      containedPort: An input or output of this element.
+  Port:
+    section: 7.2.4.3.1
+    definition: A point where an activity, store or collaboration takes something in or gives something out.
+    rules:
+      - Only ports of activities and capability methods can be other than intermediate.
+      - A collaboration's port has no planning percentage.
+      - A collaboration's port has no condition.
+      - A collaboration's port has no batch size.
+      - A port of a collaboration or a store has no offset.
+      - A port with an offset is intermediate.
+      - An intermediate port of an activity has an offset.
+      - Its planning percentage is measured in percent.
+    properties:
+      isIntermediate: Whether things can pass while the work is under way, and not only at its start or end.
+      planningPercentage: How likely the port is to be used.
+      batchSize: How many units pass at a time.
+      offset: For an input, the time from the start of the activity until it arrives. For an output, the time from its delivery until the activity ends.
+      condition: When the port is used.
+      handler: The role that deals with what passes through.
+  InputPort:
+    section: 7.2.4.3.3
+    definition: A port that takes something in.
+    rules:
+      - Only an activity's input that receives a particular item from a store, not an interchangeable one, has a correlation expression.
+    properties:
+      input: The flow that arrives here.
+      resourceUse: A use of what arrives here.
+      delegatedInput: A delegation that passes an input to this port.
+      inputDelegation: A delegation that passes this port's input on.
+      inputDefinition: The kind of item that this port takes.
+      correlationExpression: Picks out the particular item wanted, when one can't stand for another.
+      assignment: An assignment whose role is filled by what arrives here.
+  OutputPort:
+    section: 7.2.4.3.2
+    definition: A port that gives something out. It carries the value added on the way.
+    properties:
+      output: The flow that leaves from here.
+      resourceUse: A use of resources that depends on this output.
+      outputDefinition: The kind of item that this port gives out.
+      valueAdd: A value that comes with this output.
+      delegatedOutput: A delegation that passes an output to this port.
+      outputDelegation: A delegation that passes this port's output on.
+  PortDelegation:
+    section: 7.2.4.4.1
+    definition: Joins one port to another so that what reaches the first is passed to the second. One is on a collaboration. The other is on an activity that hands it work, or on one of its own activities.
+  InputDelegation:
+    section: 7.2.4.4.2
+    definition: Passes an input from one port to another.
+    rules:
+      - It runs from an activity to a collaboration, or from a collaboration to an activity inside it.
+      - An input of an activity inside a collaboration is fed by at most one of the collaboration's inputs.
+    properties:
+      target: The port that receives the input.
+      source: The port that hands the input on.
+  OutputDelegation:
+    section: 7.2.4.4.3
+    definition: Passes an output from one port to another.
+    rules:
+      - It joins an activity to a collaboration that does its work, or a collaboration to an activity inside it.
+      - An output of an activity inside a collaboration is linked to at most one of the collaboration's outputs.
+    properties:
+      target: The port that receives the output.
+      source: The port that hands the output on.
+  DeliverableFlow:
+    section: 7.2.1.2.4
+    definition: Something passing from whoever provides it to whoever receives it.
+    rules:
+      - It joins two activities, or an activity and a store.
+      - It has no duration when either end is a store.
+      - It never joins activities in different collaborations.
+    properties:
+      recipient: The input where the item arrives.
+      provider: The output that the item leaves from.
+      isTangible: Whether the item is owed, expected or paid for. If not, it is a favour or courtesy that helps things along.
+      deliverable: What passes.
+      duration: The average delay between leaving and arriving.
+      channel: How it travels, such as post, email, telephone or a REST call.
+  ResourceUse:
+    section: 7.2.1.2.2
+    definition: How an activity uses or uses up one of its inputs, how much, and for how long.
+    rules:
+      - When the resource is used up, it has a duration only if a deliverable is given too.
+      - Its planning percentage is measured in percent.
+      - It only covers resources that come from stores.
+    properties:
+      deliverable: The output that the quantity is counted against, such as four wheels for each car.
+      resource: An input that can supply the resource. When several can, they are in order of preference.
+      quantity: How much is needed.
+      duration: How long a reusable resource is held, or how long it takes to turn one that is used up into the output.
+      planningPercentage: How likely the resource is to be used.
+      inputDriven: Whether the arrival of the resource starts the work. If not, the work asks for the resource when needed.
+      condition: When the resource is used.
+      isExclusive: Whether only one of the alternative resources may be used.
+      resourceIsConsumed: Whether the resource is gone afterwards.
+  BusinessItem:
+    section: 7.2.1.2.5
+    definition: Anything of use that can be made or obtained and passed on, such as a part, an order, a message, a contract or money.
+    parents: [bacm-cap:AbstractBusinessObject]
+    properties:
+      flow: A flow that carries the item.
+      definition: The shared definition that the item follows.
+      isFungible: Whether one instance is as good as another.
+      store: A store that holds the item.
+      method: A capability method that relies on the item.
+      isShareable: Whether one instance can be used in several places at once.
+  Store:
+    section: 7.2.1.2.6
+    definition: Holds a stock of one resource until it is needed.
+    rules:
+      - What flows in and out is the same item that the store holds.
+    properties:
+      storeOwner: The unit that owns the store.
+      supportedCapability: A capability offer that draws on the store.
+      duration: How long a resource stays on average.
+      inventoryLevel: How many are in the store on average.
+      storeContext: A context that analyses the store.
+      resource: What the store holds.
+  Pool:
+    section: 7.2.1.2.7
+    definition: A store of things that come back after use, such as staff or vehicles.
+    rules:
+      - There are never more in the pool than the pool's size.
+      - The positions linked to it aren't filled by collaborations.
+    properties:
+      position: A position whose holders belong to the pool.
+      poolCalendar: When what is in the pool is available. A position's own calendar comes first.
+      poolSize: How many there are on average, both waiting and in use.
+
+  # Value
+  ValueElement:
+    section: 7.2.1.3.4
+    definition: An amount of one kind of value. Such amounts add up into others, so any total can be traced back to the work behind it.
+    rules:
+      - Without a value definition, it doesn't say whether it is atomic.
+      - An atomic one isn't built from values of its own kind.
+      - One that isn't atomic is built from at least one value of its own kind.
+    properties:
+      valueDefinition: The kind of value, such as cost, speed or quality.
+      valueMeasurement: How much of the value there is.
+      benchmark: A level to compare the value with.
+      aggregatedFrom: A value that this one is built from.
+      aggregatedTo: A value that this one helps to build.
+      isAtomic: Whether this is the lowest level of its own kind of value. It may still be built from other kinds, as profit is from cost and revenue.
+  ValueAdd:
+    section: 7.2.1.3.3
+    definition: The value that an activity, store or collaboration contributes through one of its outputs. It can be negative, as cost is.
+  ValueProposition:
+    section: 7.2.1.3.1
+    definition: What one party offers another, judged by how well it satisfies whoever receives it.
+    parents: [bacm-cus:ValueProposition]
+    rules:
+      - The overall satisfaction is one of the proposition's own components.
+      - The overall satisfaction has no weight.
+      - The provider isn't also the recipient.
+    properties:
+      component: One of the values on offer.
+      provider: The role that makes the offer.
+      recipient: The role that the offer is made to.
+      overallSatisfaction: The component that sums up all the others, usually as a weighted average.
+  ValuePropositionComponent:
+    section: 7.2.1.3.2
+    definition: One value in a proposition, as the recipient sees it. It says how much that value matters to them and how satisfied they are.
+    parents: [bacm-cus:ValueItem]
+    rules:
+      - Its weight is measured in percent.
+    properties:
+      percentageWeight: How much this value matters to the recipient, as a percentage.
+      satisfactionLevel: How satisfied the recipient is with this value.
+
+  # Libraries of shared definitions
+  BusinessItemLibrary:
+    section: 7.2.5.1.1
+    definition: Shared definitions of business items, so that a model describes the same thing in the same way each time.
+    properties:
+      businessItemLibraryElement: A definition or category in this library.
+  BusinessItemLibraryElement:
+    section: 7.2.5.1.4
+    definition: A definition of a business item, or a category of such definitions.
+    properties:
+      characteristicDefinition: A quality worth measuring on items of this kind.
+  BusinessItemDefinition:
+    section: 7.2.5.1.2
+    definition: A shared definition that business items can follow.
+    rules:
+      - Its categories are in the same library as itself.
+    properties:
+      practiceDefinition: A practice that uses items of this kind.
+      capabilityDependency: A dependency in which one capability supplies this kind of item to another.
+      isFungible: Whether one instance of this kind is as good as another.
+      category: A category that it belongs to.
+      supportedCapability: A capability that needs items of this kind.
+      isShareable: Whether one instance of this kind can be used in several places at once.
+  BusinessItemCategory:
+    section: 7.2.5.1.3
+    definition: A group of similar business item definitions.
+    rules:
+      - Its parent and child categories are in the same library as itself.
+    properties:
+      categoryItem: A definition in this category.
+      parentCategory: A wider category.
+      childCategory: A narrower category.
+  CapabilityLibrary:
+    section: 7.2.5.3.1
+    definition: Shared definitions of capabilities, arranged from broad to narrow. It is the basis for a capability map.
+    properties:
+      capability: A capability or category in this library.
+      capabilityDependency: A dependency between capabilities in this library.
+  Capability:
+    section: 7.2.5.3.4
+    definition: The ability to do a certain kind of work and deliver value by it, whoever has that ability. It is either a precise definition or a category.
+    parents: [bacm-cap:Capability]
+    properties:
+      parentCapability: A wider capability.
+      childCapability: A narrower capability.
+      characteristicDefinition: A quality worth measuring on activities that need the capability, or on offers of it.
+  CapabilityDefinition:
+    section: 7.2.5.3.2
+    definition: A precise capability that offers, methods and activities can refer to.
+    properties:
+      output: A dependency in which another capability needs something from this one.
+      input: A dependency in which this capability needs something from another one.
+      practiceDefinition: A practice that carrying out the capability may follow.
+      capabilityResourceDefinition: A kind of resource that the capability needs.
+  CapabilityCategory:
+    section: 7.2.5.3.3
+    definition: A group of similar capabilities. Early in a design, an activity can refer to it until the exact capability is known.
+  CapabilityDependency:
+    section: 7.2.5.3.5
+    definition: One capability needing something that another provides. It hints at a flow between activities that use the two.
+    rules:
+      - When its source is external, it names no source capability.
+      - When its target is external, it names no target capability.
+    properties:
+      isTangible: Whether what passes is owed, expected or paid for.
+      deliverableDefinition: What passes between the capabilities.
+      source: The capability that provides it.
+      target: The capability that needs it.
+      isFromExternalSource: Whether it comes from outside the library's capabilities.
+      isForExternalTarget: Whether it goes outside the library's capabilities.
+  PracticeLibrary:
+    section: 7.2.5.4.1
+    definition: Shared definitions of practices.
+    properties:
+      practiceDefinition: A practice in this library.
+      practiceCategory: A category in this library.
+  PracticeDefinition:
+    section: 7.2.5.4.2
+    definition: A proven way of working that activities and capability methods can follow.
+    rules:
+      - Its categories are in the same library as itself.
+    properties:
+      resourceDefinition: A kind of resource needed to follow the practice.
+      category: A category that it belongs to.
+      capability: A capability that uses the practice.
+  PracticeCategory:
+    section: 7.2.5.4.3
+    definition: A group of similar practices.
+    rules:
+      - Its parent and child categories are in the same library as itself.
+    properties:
+      categoryPractice: A practice in this category.
+      parentCategory: A wider category.
+      childCategory: A narrower category.
+  ValueLibrary:
+    section: 7.2.5.2.1
+    definition: Shared definitions of kinds of value.
+    properties:
+      valueDefinition: A kind of value in this library.
+      valueCategory: A category in this library.
+  ValueDefinition:
+    section: 7.2.5.2.2
+    definition: A shared definition of one kind of value, so that amounts of it can be compared and added up.
+    rules:
+      - Its categories are in the same library as itself.
+    properties:
+      category: A category that it belongs to.
+      characteristicDefinition: A quality worth measuring on values of this kind.
+  ValueCategory:
+    section: 7.2.5.2.3
+    definition: A group of similar kinds of value.
+    rules:
+      - Its parent and child categories are in the same library as itself.
+    properties:
+      categoryValue: A kind of value in this category.
+      parentCategory: A wider category.
+      childCategory: A narrower category.
+  RoleLibrary:
+    section: 7.2.5.5.1
+    definition: Shared definitions of roles.
+    properties:
+      roleDefinition: A role definition in this library.
+      roleCategory: A category in this library.
+  RoleDefinition:
+    section: 7.2.5.5.2
+    definition: A shared definition that roles can follow.
+    rules:
+      - Its categories are in the same library as itself.
+    properties:
+      category: A category that it belongs to.
+      characteristicDefinition: A quality worth measuring on roles of this kind.
+  RoleCategory:
+    section: 7.2.5.5.3
+    definition: A group of similar role definitions.
+    rules:
+      - Its parent and child categories are in the same library as itself.
+    properties:
+      categoryRole: A role definition in this category.
+
+# Terms that aren't VDML's
+own:
+  classes:
+    Characteristic:
+      definition: A quality that can be measured, such as cost, duration or satisfaction. A minimal stand-in for the class of that name in OMG's Structured Metrics Metamodel.
+      source: The context pack, for OMG SMM 1.2
+    Observation:
+      definition: One occasion of measuring, which groups the measurements taken then. A minimal stand-in for the class of that name in OMG's Structured Metrics Metamodel.
+      source: The context pack, for OMG SMM 1.2
+  properties:
+    executedBy:
+      label: executed by
+      definition: What carries out the activity or method, such as a flow, a service or a system. Follow it backwards to see what a piece of software is for.
+      domain: [Activity, CapabilityMethod]
+      range: rdfs:Resource
+      source: The context pack
