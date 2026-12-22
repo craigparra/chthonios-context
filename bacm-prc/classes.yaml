@@ -20,50 +20,68 @@ spec:
       apiVersion: owl.chthonios.org/v1
       kind: Class
       name: AbstractOperatingModel
-    - namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: BACMPlainEntity
+    - rdf:
+        type: owl:Restriction
+      owl:
+        onProperty: bacm-prc:follows_1
+        onClass: bacm-prc:AbstractProcess
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
         onProperty:
           owl:
-            inverseOf: bacm-cap:ofProcess
+            inverseOf: bacm-cap:Role_ofProcess
         onClass: bacm-cap:Role
-        minQualifiedCardinality: 0
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
         onProperty:
           owl:
-            inverseOf: bacm-cap:from_implements_0
+            inverseOf: bacm-cap:implements_0_from_implements_0
         onClass: bacm-cap:implements_0
-        minQualifiedCardinality: 0
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
         onProperty:
           owl:
-            inverseOf: bacm-cap:to_informs_1
+            inverseOf: bacm-cap:implements_6_to_implements_6
+        onClass: bacm-cap:implements_6
+        minCardinality: 0
+    - rdf:
+        type: owl:Restriction
+      owl:
+        onProperty:
+          owl:
+            inverseOf: bacm-cap:informs_1_to_informs_1
         onClass: bacm-cap:informs_1
-        minQualifiedCardinality: 0
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
         onProperty:
           owl:
-            inverseOf: bacm-cap:from_input
+            inverseOf: bacm-cap:input_from_input
         onClass: bacm-cap:input
-        minQualifiedCardinality: 0
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
         onProperty:
           owl:
-            inverseOf: bacm-cap:from_output
+            inverseOf: bacm-cap:output_from_output
         onClass: bacm-cap:output
-        minQualifiedCardinality: 0
+        minCardinality: 0
+    - rdf:
+        type: owl:Restriction
+      owl:
+        onProperty:
+          owl:
+            inverseOf: bacm-prc:follows_1
+        onClass: bacm-prc:AbstractProcess
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
@@ -71,15 +89,18 @@ spec:
           owl:
             inverseOf: bacm-prc:aggregates
         onClass: bacm-prc:Process
-        minQualifiedCardinality: 0
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
         onProperty:
           owl:
-            inverseOf: bacm-prc:from_implements_1
+            inverseOf: bacm-prc:implements_1_from_implements_1
         onClass: bacm-prc:implements_1
-        minQualifiedCardinality: 0
+        minCardinality: 0
+    label: AbstractProcess
+  bacm:
+    uuid: EAID_03F45483_3423_491a_84DD_79D096255109
   skos:
     definition: <b>Definition:</b> <i>AbstractProcess </i>is not intended to represent a busines concept. It is a metamodeling technical device to share relationships with <i>Process </i>and <i>Activity
       </i>that would otherwise need to be duplicated.
@@ -101,8 +122,9 @@ spec:
       apiVersion: owl.chthonios.org/v1
       kind: Class
       name: AbstractProcess
-  skos:
-    definition: '<b>Definition: </b><i>Activities </i>represent atomic (non-decomposable) activities'
+    label: Activity
+  bacm:
+    uuid: EAID_24BA748F_3687_40af_B113_669347E7361D
 ---
 apiVersion: owl.chthonios.org/v1
 kind: Class
@@ -121,7 +143,10 @@ spec:
       owl:
         onProperty: bacm-prc:aggregates
         onClass: bacm-prc:AbstractProcess
-        minQualifiedCardinality: 0
+        minCardinality: 0
+    label: Process
+  bacm:
+    uuid: EAID_FE24B71A_CB28_4efc_A921_B34C93C79851
   skos:
     definition: '<b>Definition: </b><i>Process </i>represents an aggregation of <i>Activities </i>and other <i>Processes</i>. '
   cmns-av:
@@ -137,18 +162,17 @@ metadata:
 spec:
   rdfs:
     subClassOf:
-    - namespace: owl
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: Thing
-    - rdf:
+      rdf:
         type: owl:Restriction
       owl:
         onProperty:
           owl:
-            inverseOf: bacm-prc:to_implements_1
+            inverseOf: bacm-prc:implements_1_to_implements_1
         onClass: bacm-prc:implements_1
-        minQualifiedCardinality: 0
+        minCardinality: 0
+    label: VSVSS
+  bacm:
+    uuid: EAID_A19A1F09_22E2_4763_9915_49F18D386D5A
   cmns-av:
     usageNote: <b>Usage:</b> This abstract class provides a union type for <i>ValueStream </i>and <i>ValueStreamStage</i>, allowing instances of the <i>implements_1 </i>association to link to instances
       of any concrete subclass of either of these classes.
@@ -168,15 +192,18 @@ spec:
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm-prc:to_implements_1
+        onProperty: bacm-prc:implements_1_to_implements_1
         onClass: bacm-prc:VSVSS
-        minQualifiedCardinality: 0
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm-prc:from_implements_1
+        onProperty: bacm-prc:implements_1_from_implements_1
         onClass: bacm-prc:AbstractProcess
-        minQualifiedCardinality: 0
+        minCardinality: 0
+    label: implements_1
+  bacm:
+    uuid: EAID_4F655A14_59F9_4d8b_ABA0_F2445C873D25
   skos:
     definition: <b>Definition:</b> The <i>implements </i>association asserts that a <i>Process </i>or <i>Activity </i>implements a <i>ValueStream </i>and implies that <i>Outcomes </i>of the <i>Process </i>are
       valued as <i>ValueItems </i>incorporated into the <i>ValueProposition </i>delivered by the <i>ValueStream</i>.

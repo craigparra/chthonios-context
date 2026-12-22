@@ -90,28 +90,6 @@ spec:
 apiVersion: context.chthonios.org/v1
 kind: Statement
 metadata:
-  name: AbstractProcess-rdfs-subClassOf-bacm-BACMPlainEntity
-  namespace: bacm-prc
-spec:
-  subject:
-    namespace: bacm-prc
-    apiVersion: owl.chthonios.org/v1
-    kind: Class
-    name: AbstractProcess
-  predicate:
-    namespace: rdfs
-    apiVersion: rdf.chthonios.org/v1
-    kind: Property
-    name: subClassOf
-  object:
-    namespace: bacm
-    apiVersion: owl.chthonios.org/v1
-    kind: Class
-    name: BACMPlainEntity
----
-apiVersion: context.chthonios.org/v1
-kind: Statement
-metadata:
   name: AbstractProcess-rdfs-subClassOf
   namespace: bacm-prc
 spec:
@@ -125,7 +103,7 @@ spec:
     apiVersion: rdf.chthonios.org/v1
     kind: Property
     name: subClassOf
-  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-cap:ofProcess"}},"onClass":"bacm-cap:Role","minQualifiedCardinality":0}}
+  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-prc:follows_1","onClass":"bacm-prc:AbstractProcess","minCardinality":0}}
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
@@ -143,7 +121,7 @@ spec:
     apiVersion: rdf.chthonios.org/v1
     kind: Property
     name: subClassOf
-  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-cap:from_implements_0"}},"onClass":"bacm-cap:implements_0","minQualifiedCardinality":0}}
+  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-cap:Role_ofProcess"}},"onClass":"bacm-cap:Role","minCardinality":0}}
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
@@ -161,7 +139,7 @@ spec:
     apiVersion: rdf.chthonios.org/v1
     kind: Property
     name: subClassOf
-  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-cap:to_informs_1"}},"onClass":"bacm-cap:informs_1","minQualifiedCardinality":0}}
+  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-cap:implements_0_from_implements_0"}},"onClass":"bacm-cap:implements_0","minCardinality":0}}
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
@@ -179,7 +157,7 @@ spec:
     apiVersion: rdf.chthonios.org/v1
     kind: Property
     name: subClassOf
-  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-cap:from_input"}},"onClass":"bacm-cap:input","minQualifiedCardinality":0}}
+  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-cap:implements_6_to_implements_6"}},"onClass":"bacm-cap:implements_6","minCardinality":0}}
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
@@ -197,7 +175,7 @@ spec:
     apiVersion: rdf.chthonios.org/v1
     kind: Property
     name: subClassOf
-  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-cap:from_output"}},"onClass":"bacm-cap:output","minQualifiedCardinality":0}}
+  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-cap:informs_1_to_informs_1"}},"onClass":"bacm-cap:informs_1","minCardinality":0}}
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
@@ -215,7 +193,7 @@ spec:
     apiVersion: rdf.chthonios.org/v1
     kind: Property
     name: subClassOf
-  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-prc:aggregates"}},"onClass":"bacm-prc:Process","minQualifiedCardinality":0}}
+  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-cap:input_from_input"}},"onClass":"bacm-cap:input","minCardinality":0}}
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
@@ -233,7 +211,97 @@ spec:
     apiVersion: rdf.chthonios.org/v1
     kind: Property
     name: subClassOf
-  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-prc:from_implements_1"}},"onClass":"bacm-prc:implements_1","minQualifiedCardinality":0}}
+  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-cap:output_from_output"}},"onClass":"bacm-cap:output","minCardinality":0}}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: AbstractProcess-rdfs-subClassOf-8
+  namespace: bacm-prc
+spec:
+  subject:
+    namespace: bacm-prc
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: AbstractProcess
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subClassOf
+  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-prc:follows_1"}},"onClass":"bacm-prc:AbstractProcess","minCardinality":0}}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: AbstractProcess-rdfs-subClassOf-9
+  namespace: bacm-prc
+spec:
+  subject:
+    namespace: bacm-prc
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: AbstractProcess
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subClassOf
+  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-prc:aggregates"}},"onClass":"bacm-prc:Process","minCardinality":0}}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: AbstractProcess-rdfs-subClassOf-10
+  namespace: bacm-prc
+spec:
+  subject:
+    namespace: bacm-prc
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: AbstractProcess
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subClassOf
+  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-prc:implements_1_from_implements_1"}},"onClass":"bacm-prc:implements_1","minCardinality":0}}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: AbstractProcess-rdfs-label
+  namespace: bacm-prc
+spec:
+  subject:
+    namespace: bacm-prc
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: AbstractProcess
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "AbstractProcess"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: AbstractProcess-bacm-uuid
+  namespace: bacm-prc
+spec:
+  subject:
+    namespace: bacm-prc
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: AbstractProcess
+  predicate:
+    namespace: bacm
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: uuid
+  object: "EAID_03F45483_3423_491a_84DD_79D096255109"
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
@@ -314,7 +382,7 @@ spec:
 apiVersion: context.chthonios.org/v1
 kind: Statement
 metadata:
-  name: Activity-skos-definition
+  name: Activity-rdfs-label
   namespace: bacm-prc
 spec:
   subject:
@@ -323,11 +391,29 @@ spec:
     kind: Class
     name: Activity
   predicate:
-    namespace: skos
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "Activity"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Activity-bacm-uuid
+  namespace: bacm-prc
+spec:
+  subject:
+    namespace: bacm-prc
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Activity
+  predicate:
+    namespace: bacm
     apiVersion: owl.chthonios.org/v1
     kind: AnnotationProperty
-    name: definition
-  object: "<b>Definition: </b><i>Activities </i>represent atomic (non-decomposable) activities"
+    name: uuid
+  object: "EAID_24BA748F_3687_40af_B113_669347E7361D"
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
@@ -389,7 +475,43 @@ spec:
     apiVersion: rdf.chthonios.org/v1
     kind: Property
     name: subClassOf
-  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-prc:aggregates","onClass":"bacm-prc:AbstractProcess","minQualifiedCardinality":0}}
+  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-prc:aggregates","onClass":"bacm-prc:AbstractProcess","minCardinality":0}}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Process-rdfs-label
+  namespace: bacm-prc
+spec:
+  subject:
+    namespace: bacm-prc
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Process
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "Process"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Process-bacm-uuid
+  namespace: bacm-prc
+spec:
+  subject:
+    namespace: bacm-prc
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Process
+  predicate:
+    namespace: bacm
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: uuid
+  object: "EAID_FE24B71A_CB28_4efc_A921_B34C93C79851"
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
@@ -448,28 +570,6 @@ spec:
 apiVersion: context.chthonios.org/v1
 kind: Statement
 metadata:
-  name: VSVSS-rdfs-subClassOf-owl-Thing
-  namespace: bacm-prc
-spec:
-  subject:
-    namespace: bacm-prc
-    apiVersion: owl.chthonios.org/v1
-    kind: Class
-    name: VSVSS
-  predicate:
-    namespace: rdfs
-    apiVersion: rdf.chthonios.org/v1
-    kind: Property
-    name: subClassOf
-  object:
-    namespace: owl
-    apiVersion: owl.chthonios.org/v1
-    kind: Class
-    name: Thing
----
-apiVersion: context.chthonios.org/v1
-kind: Statement
-metadata:
   name: VSVSS-rdfs-subClassOf
   namespace: bacm-prc
 spec:
@@ -483,7 +583,43 @@ spec:
     apiVersion: rdf.chthonios.org/v1
     kind: Property
     name: subClassOf
-  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-prc:to_implements_1"}},"onClass":"bacm-prc:implements_1","minQualifiedCardinality":0}}
+  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-prc:implements_1_to_implements_1"}},"onClass":"bacm-prc:implements_1","minCardinality":0}}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: VSVSS-rdfs-label
+  namespace: bacm-prc
+spec:
+  subject:
+    namespace: bacm-prc
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: VSVSS
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "VSVSS"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: VSVSS-bacm-uuid
+  namespace: bacm-prc
+spec:
+  subject:
+    namespace: bacm-prc
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: VSVSS
+  predicate:
+    namespace: bacm
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: uuid
+  object: "EAID_A19A1F09_22E2_4763_9915_49F18D386D5A"
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
@@ -520,6 +656,42 @@ spec:
     apiVersion: rdfs.chthonios.org/v1
     kind: Class
     name: ObjectProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: aggregates-rdfs-label
+  namespace: bacm-prc
+spec:
+  subject:
+    namespace: bacm-prc
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: aggregates
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "aggregates"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: aggregates-bacm-uuid
+  namespace: bacm-prc
+spec:
+  subject:
+    namespace: bacm-prc
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: aggregates
+  predicate:
+    namespace: bacm
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: uuid
+  object: "EAID_8014B72A_347B_419c_8C1A_DB4B03212C54"
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
@@ -568,14 +740,28 @@ spec:
 apiVersion: context.chthonios.org/v1
 kind: Statement
 metadata:
-  name: from_implements_1-a-owl-ObjectProperty
+  name: aggregates-cmns-av-usageNote
   namespace: bacm-prc
 spec:
   subject:
     namespace: bacm-prc
     apiVersion: owl.chthonios.org/v1
     kind: ObjectProperty
-    name: from_implements_1
+    name: aggregates
+  predicate: cmns-av:usageNote
+  object: "A Process aggregates other Processes and Activities."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: follows_1-a-owl-ObjectProperty
+  namespace: bacm-prc
+spec:
+  subject:
+    namespace: bacm-prc
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: follows_1
   predicate:
     namespace: rdf
     apiVersion: rdf.chthonios.org/v1
@@ -590,14 +776,50 @@ spec:
 apiVersion: context.chthonios.org/v1
 kind: Statement
 metadata:
-  name: from_implements_1-rdfs-range-bacm-prc-AbstractProcess
+  name: follows_1-rdfs-label
   namespace: bacm-prc
 spec:
   subject:
     namespace: bacm-prc
     apiVersion: owl.chthonios.org/v1
     kind: ObjectProperty
-    name: from_implements_1
+    name: follows_1
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "follows_1"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: follows_1-bacm-uuid
+  namespace: bacm-prc
+spec:
+  subject:
+    namespace: bacm-prc
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: follows_1
+  predicate:
+    namespace: bacm
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: uuid
+  object: "EAID_334B119D_3FBA_459d_8D00_B7A1C1750A39"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: follows_1-rdfs-range-bacm-prc-AbstractProcess
+  namespace: bacm-prc
+spec:
+  subject:
+    namespace: bacm-prc
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: follows_1
   predicate:
     namespace: rdfs
     apiVersion: rdf.chthonios.org/v1
@@ -612,14 +834,148 @@ spec:
 apiVersion: context.chthonios.org/v1
 kind: Statement
 metadata:
-  name: from_implements_1-rdfs-domain-bacm-prc-implements_1
+  name: follows_1-rdfs-domain-bacm-prc-AbstractProcess
   namespace: bacm-prc
 spec:
   subject:
     namespace: bacm-prc
     apiVersion: owl.chthonios.org/v1
     kind: ObjectProperty
-    name: from_implements_1
+    name: follows_1
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: bacm-prc
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: AbstractProcess
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: follows_1-skos-definition
+  namespace: bacm-prc
+spec:
+  subject:
+    namespace: bacm-prc
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: follows_1
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: definition
+  object: "<b>Definition:</b> The <i>follows_1 </i>relation indicates a temporal ordering relation between instances such that the target instance follows the source. The relation is many-many, but has no definition in terms of split/join\r\n"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: follows_1-cmns-av-usageNote
+  namespace: bacm-prc
+spec:
+  subject:
+    namespace: bacm-prc
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: follows_1
+  predicate: cmns-av:usageNote
+  object: "<b>Usage:</b> The abstract syntax does not restrict the use of this relation to meaningful connections in a model with decomposed processes. It is the responsibility of the modeler to provide an interpretation of the decomposition structure and to insure that the <i>follows_1 </i>relation is properly constructed"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: implements_1_from_implements_1-a-owl-ObjectProperty
+  namespace: bacm-prc
+spec:
+  subject:
+    namespace: bacm-prc
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: implements_1_from_implements_1
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: ObjectProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: implements_1_from_implements_1-rdfs-label
+  namespace: bacm-prc
+spec:
+  subject:
+    namespace: bacm-prc
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: implements_1_from_implements_1
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "implements_1.from_implements_1"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: implements_1_from_implements_1-bacm-uuid
+  namespace: bacm-prc
+spec:
+  subject:
+    namespace: bacm-prc
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: implements_1_from_implements_1
+  predicate:
+    namespace: bacm
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: uuid
+  object: "from_EAID_4F655A14_59F9_4d8b_ABA0_F2445C873D25"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: implements_1_from_implements_1-rdfs-range-bacm-prc-AbstractProcess
+  namespace: bacm-prc
+spec:
+  subject:
+    namespace: bacm-prc
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: implements_1_from_implements_1
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: bacm-prc
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: AbstractProcess
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: implements_1_from_implements_1-rdfs-domain-bacm-prc-implements_1
+  namespace: bacm-prc
+spec:
+  subject:
+    namespace: bacm-prc
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: implements_1_from_implements_1
   predicate:
     namespace: rdfs
     apiVersion: rdf.chthonios.org/v1
@@ -634,24 +990,104 @@ spec:
 apiVersion: context.chthonios.org/v1
 kind: Statement
 metadata:
-  name: from_implements_1-rdfs-subPropertyOf-bacm-BACMRelFromEntity
+  name: implements_1_to_implements_1-a-owl-ObjectProperty
   namespace: bacm-prc
 spec:
   subject:
     namespace: bacm-prc
     apiVersion: owl.chthonios.org/v1
     kind: ObjectProperty
-    name: from_implements_1
+    name: implements_1_to_implements_1
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: ObjectProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: implements_1_to_implements_1-rdfs-label
+  namespace: bacm-prc
+spec:
+  subject:
+    namespace: bacm-prc
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: implements_1_to_implements_1
   predicate:
     namespace: rdfs
     apiVersion: rdf.chthonios.org/v1
     kind: Property
-    name: subPropertyOf
-  object:
-    namespace: bacm
+    name: label
+  object: "implements_1.to_implements_1"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: implements_1_to_implements_1-bacm-uuid
+  namespace: bacm-prc
+spec:
+  subject:
+    namespace: bacm-prc
     apiVersion: owl.chthonios.org/v1
     kind: ObjectProperty
-    name: BACMRelFromEntity
+    name: implements_1_to_implements_1
+  predicate:
+    namespace: bacm
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: uuid
+  object: "to_EAID_4F655A14_59F9_4d8b_ABA0_F2445C873D25"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: implements_1_to_implements_1-rdfs-range-bacm-prc-VSVSS
+  namespace: bacm-prc
+spec:
+  subject:
+    namespace: bacm-prc
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: implements_1_to_implements_1
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: bacm-prc
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: VSVSS
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: implements_1_to_implements_1-rdfs-domain-bacm-prc-implements_1
+  namespace: bacm-prc
+spec:
+  subject:
+    namespace: bacm-prc
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: implements_1_to_implements_1
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: bacm-prc
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: implements_1
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
@@ -713,7 +1149,7 @@ spec:
     apiVersion: rdf.chthonios.org/v1
     kind: Property
     name: subClassOf
-  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-prc:to_implements_1","onClass":"bacm-prc:VSVSS","minQualifiedCardinality":0}}
+  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-prc:implements_1_to_implements_1","onClass":"bacm-prc:VSVSS","minCardinality":0}}
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
@@ -731,7 +1167,43 @@ spec:
     apiVersion: rdf.chthonios.org/v1
     kind: Property
     name: subClassOf
-  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-prc:from_implements_1","onClass":"bacm-prc:AbstractProcess","minQualifiedCardinality":0}}
+  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-prc:implements_1_from_implements_1","onClass":"bacm-prc:AbstractProcess","minCardinality":0}}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: implements_1-rdfs-label
+  namespace: bacm-prc
+spec:
+  subject:
+    namespace: bacm-prc
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: implements_1
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "implements_1"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: implements_1-bacm-uuid
+  namespace: bacm-prc
+spec:
+  subject:
+    namespace: bacm-prc
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: implements_1
+  predicate:
+    namespace: bacm
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: uuid
+  object: "EAID_4F655A14_59F9_4d8b_ABA0_F2445C873D25"
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
@@ -764,91 +1236,3 @@ spec:
     name: implements_1
   predicate: cmns-av:usageNote
   object: "<b>Usage:</b> It is not permitted for a <i>Process </i>or <i>Activity </i>to implement both a <i>ValueStream </i>and one or more <i>ValueStreamStages </i>of that <i>ValueStream</i>. A <i>Process </i>implementing a <i>ValueStream </i>may have aggregated <i>Processes </i>that implement <i>ValueStreamStages </i>of the <i>ValueStream</i>"
----
-apiVersion: context.chthonios.org/v1
-kind: Statement
-metadata:
-  name: to_implements_1-a-owl-ObjectProperty
-  namespace: bacm-prc
-spec:
-  subject:
-    namespace: bacm-prc
-    apiVersion: owl.chthonios.org/v1
-    kind: ObjectProperty
-    name: to_implements_1
-  predicate:
-    namespace: rdf
-    apiVersion: rdf.chthonios.org/v1
-    kind: Property
-    name: type
-  object:
-    namespace: owl
-    apiVersion: rdfs.chthonios.org/v1
-    kind: Class
-    name: ObjectProperty
----
-apiVersion: context.chthonios.org/v1
-kind: Statement
-metadata:
-  name: to_implements_1-rdfs-range-bacm-prc-VSVSS
-  namespace: bacm-prc
-spec:
-  subject:
-    namespace: bacm-prc
-    apiVersion: owl.chthonios.org/v1
-    kind: ObjectProperty
-    name: to_implements_1
-  predicate:
-    namespace: rdfs
-    apiVersion: rdf.chthonios.org/v1
-    kind: Property
-    name: range
-  object:
-    namespace: bacm-prc
-    apiVersion: owl.chthonios.org/v1
-    kind: Class
-    name: VSVSS
----
-apiVersion: context.chthonios.org/v1
-kind: Statement
-metadata:
-  name: to_implements_1-rdfs-domain-bacm-prc-implements_1
-  namespace: bacm-prc
-spec:
-  subject:
-    namespace: bacm-prc
-    apiVersion: owl.chthonios.org/v1
-    kind: ObjectProperty
-    name: to_implements_1
-  predicate:
-    namespace: rdfs
-    apiVersion: rdf.chthonios.org/v1
-    kind: Property
-    name: domain
-  object:
-    namespace: bacm-prc
-    apiVersion: owl.chthonios.org/v1
-    kind: Class
-    name: implements_1
----
-apiVersion: context.chthonios.org/v1
-kind: Statement
-metadata:
-  name: to_implements_1-rdfs-subPropertyOf-bacm-BACMRelToEntity
-  namespace: bacm-prc
-spec:
-  subject:
-    namespace: bacm-prc
-    apiVersion: owl.chthonios.org/v1
-    kind: ObjectProperty
-    name: to_implements_1
-  predicate:
-    namespace: rdfs
-    apiVersion: rdf.chthonios.org/v1
-    kind: Property
-    name: subPropertyOf
-  object:
-    namespace: bacm
-    apiVersion: owl.chthonios.org/v1
-    kind: ObjectProperty
-    name: BACMRelToEntity

@@ -8,29 +8,16 @@ metadata:
 spec:
   rdfs:
     subClassOf:
-      namespace: owl
+      namespace: bacm
       apiVersion: owl.chthonios.org/v1
       kind: Class
-      name: Thing
+      name: BACMPlainEntity
+    label: AbstractAction
+  bacm:
+    uuid: EAID_4E5002A9_1DDC_4217_8246_AA3CD387AF40
   cmns-av:
     usageNote: <i>AbstractAction </i>is used to classify entities that should be disjoint from <i>Capability</i>, <i>AbstractResult </i>and <i>AbstractThing</i>. It is not used for any other purpose in
       the metamodel.
----
-apiVersion: owl.chthonios.org/v1
-kind: Class
-metadata:
-  name: AbstractResult
-  namespace: bacm
-spec:
-  rdfs:
-    subClassOf:
-      namespace: owl
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: Thing
-  cmns-av:
-    usageNote: <i>AbstractResult </i>is used to classify entities that should be disjoint from <i>Capability</i>, <i>AbstractAction</i> <i> </i>and <i>AbstractThing</i>. It is not used for any other purpose
-      in the metamodel.
 ---
 apiVersion: owl.chthonios.org/v1
 kind: Class
@@ -39,11 +26,9 @@ metadata:
   namespace: bacm
 spec:
   rdfs:
-    subClassOf:
-      namespace: owl
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: Thing
+    label: AbstractThing
+  bacm:
+    uuid: EAID_A9B85439_B7F7_4c12_9E8F_786A2E0EB048
   cmns-av:
     usageNote: "<i>AbstractThing </i>is used to classify entities that should be disjoint from <i>Capability</i>, <i>AbstractResult </i>and <i>AbstractAction </i>. It is not used for any other purpose in\
       \ the metamodel.\r\n"
@@ -63,19 +48,18 @@ spec:
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm:BACMRelToEntity
+        onProperty: bacm:BACMBinDirRelation_BACMRelToEntity
         onClass: bacm:BACMEntity
-        minQualifiedCardinality: 1
+        minCardinality: 1
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm:BACMRelFromEntity
+        onProperty: bacm:BACMBinDirRelation_BACMRelFromEntity
         onClass: bacm:BACMEntity
-        minQualifiedCardinality: 1
-  skos:
-    definition: <b>Definition:</b> <i>BACMBinDirRelation </i>is an abstract class that generalizes the classes resulting from the transformation of model associations stereotyped as &lt;&lt;class&gt; or
-      &lt;&lt;shortcut&gt;&gt;. It specializes <i>BACMRelation </i>to represent binary directed relations and redefines the association between <i>BACMRelation </i>and <i>BACMEntity </i>to designate the
-      start (<i>from_bacm_entity</i>) and end (<i>to_bacm_entity</i>) of the relation directio
+        minCardinality: 1
+    label: BACMBinDirRelation
+  bacm:
+    uuid: EAID_32222FF2_00A3_457d_BC6A_AAF7E1CDD8F3
 ---
 apiVersion: owl.chthonios.org/v1
 kind: Class
@@ -85,10 +69,18 @@ metadata:
 spec:
   rdfs:
     subClassOf:
-    - namespace: owl
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: Thing
+    - rdf:
+        type: owl:Restriction
+      owl:
+        onProperty: bacm:BACMElement_description
+        onDataRange: xsd:string
+        cardinality: 1
+    - rdf:
+        type: owl:Restriction
+      owl:
+        onProperty: bacm:BACMElement_name
+        onDataRange: xsd:string
+        cardinality: 1
     - rdf:
         type: owl:Restriction
       owl:
@@ -96,19 +88,10 @@ spec:
           owl:
             inverseOf: bacm:bacm_element
         onClass: bacm:BACM_Model
-        qualifiedCardinality: 1
-    - rdf:
-        type: owl:Restriction
-      owl:
-        onProperty: bacm:description
-        onDataRange: xsd:string
-        qualifiedCardinality: 1
-    - rdf:
-        type: owl:Restriction
-      owl:
-        onProperty: bacm:name
-        onDataRange: xsd:string
-        qualifiedCardinality: 1
+        cardinality: 1
+    label: BACMElement
+  bacm:
+    uuid: EAID_D51C65CF_8463_431f_9D46_CE68A2E174F4
   skos:
     definition: <b>Definition:</b> The <i>BACMElement </i>represents the class of all elements in a BACM model.  It provides elements with a name and description and allows elements to be annotated.
   cmns-av:
@@ -131,25 +114,28 @@ spec:
       owl:
         onProperty:
           owl:
-            inverseOf: bacm:BACMRelToEntity
+            inverseOf: bacm:BACMBinDirRelation_BACMRelToEntity
         onClass: bacm:BACMBinDirRelation
-        minQualifiedCardinality: 0
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
         onProperty:
           owl:
-            inverseOf: bacm:BACMRelFromEntity
+            inverseOf: bacm:BACMBinDirRelation_BACMRelFromEntity
         onClass: bacm:BACMBinDirRelation
-        minQualifiedCardinality: 0
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
         onProperty:
           owl:
-            inverseOf: bacm:BACMRelEntity
+            inverseOf: bacm:BACMRelation_BACMRelEntity
         onClass: bacm:BACMRelation
-        minQualifiedCardinality: 0
+        minCardinality: 0
+    label: BACMEntity
+  bacm:
+    uuid: EAID_26760830_D77D_412c_B7D3_B8EE88EF1305
   skos:
     definition: '<b>Definition: </b><i>BACMEntity </i>is an abstract class that is characterized by participating in relationships defined by <i>BACMRelation </i>and <i>BACMBinDirRelation</i>. <i>BACMEntity
       </i>is also a generalization of all classes intended to represent concepts of the modeled business. See the normative XMI file for details.'
@@ -168,6 +154,9 @@ spec:
       apiVersion: owl.chthonios.org/v1
       kind: Class
       name: BACMEntity
+    label: BACMPlainEntity
+  bacm:
+    uuid: EAID_BD290F41_A873_4f82_A7D4_37BB6B91915E
   skos:
     definition: <b>Definition:</b> <i>BACMPlainEntity </i>is an abstract class disjoint from <i>BACMRelation </i>that classifies all BACM classes representing concepts of the modeled business that are not
       specializations of <i>BACMRelation</i>.
@@ -189,9 +178,12 @@ spec:
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm:BACMRelEntity
+        onProperty: bacm:BACMRelation_BACMRelEntity
         onClass: bacm:BACMEntity
-        minQualifiedCardinality: 1
+        minCardinality: 1
+    label: BACMRelation
+  bacm:
+    uuid: EAID_295C3C43_6279_41bc_B26B_527DE949436C
   skos:
     definition: <b>Definition:</b> <i>BACMRelation </i>is an abstract class that models n-ary relations with features and the ability to participate in other specializations and instances of this class
       as <i>bacm_entity </i>ends.
@@ -207,16 +199,15 @@ metadata:
 spec:
   rdfs:
     subClassOf:
-    - namespace: owl
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: Thing
-    - rdf:
+      rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm:constr
+        onProperty: bacm:BACMShortcut_constr
         onDataRange: xsd:string
-        minQualifiedCardinality: 1
+        minCardinality: 1
+    label: BACMShortcut
+  bacm:
+    uuid: EAID_F850C98C_179E_49f1_92F5_9F592B95B936
   skos:
     definition: <b>Definition:</b> <i>BACMShortcut </i>is an abstract class inherited by the transformation of all metamodel classes stereotyped as &lt;&lt;shortcut&gt; and all generated classes that result
       from the transformation of model classes stereotyped as &lt;&lt;shortcut&gt;&gt;. It declares a string (<i>constr</i>) that defines the shortcut constraint and a boolean valued function (<i>hasDetail</i>)
@@ -243,31 +234,34 @@ spec:
       owl:
         onProperty: bacm:smm_model
         onClass: bacm-smm:SmmModel
-        minQualifiedCardinality: 0
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
         onProperty: bacm:smm_model
         onClass: bacm-smm:SmmModel
-        maxQualifiedCardinality: 1
+        maxCardinality: 1
     - rdf:
         type: owl:Restriction
       owl:
         onProperty: bacm:strategy_choices
         onClass: bacm-sgy:StrategyChoices
-        minQualifiedCardinality: 0
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
         onProperty: bacm:measure_library
         onClass: bacm-smm:MeasureLibrary
-        minQualifiedCardinality: 0
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
         onProperty: bacm:bacm_element
         onClass: bacm:BACMElement
-        minQualifiedCardinality: 0
+        minCardinality: 0
+    label: BACM_Model
+  bacm:
+    uuid: EAID_EF5EF68B_42DA_4e76_BFEA_A2C3236A8F79
   skos:
     definition: <b>Definition:</b> The <i>BACMModel </i>represents the root element of a BACM model (i.e. the element from which a tool or person can navigate to every other element in the model)
   cmns-av:
@@ -288,11 +282,21 @@ spec:
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty:
-          owl:
-            inverseOf: bacm:owns_0
+        onProperty: bacm:BusinessElement_abstract
+        onDataRange: xsd:boolean
+        cardinality: 1
+    - rdf:
+        type: owl:Restriction
+      owl:
+        onProperty: bacm:owns_0
         onClass: bacm:BusinessElement
-        minQualifiedCardinality: 0
+        minCardinality: 0
+    - rdf:
+        type: owl:Restriction
+      owl:
+        onProperty: bacm:aggregates_0
+        onClass: bacm:BusinessElement
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
@@ -300,7 +304,15 @@ spec:
           owl:
             inverseOf: bacm:owns_0
         onClass: bacm:BusinessElement
-        maxQualifiedCardinality: 1
+        minCardinality: 0
+    - rdf:
+        type: owl:Restriction
+      owl:
+        onProperty:
+          owl:
+            inverseOf: bacm:owns_0
+        onClass: bacm:BusinessElement
+        maxCardinality: 1
     - rdf:
         type: owl:Restriction
       owl:
@@ -308,15 +320,7 @@ spec:
           owl:
             inverseOf: bacm:aggregates_0
         onClass: bacm:BusinessElement
-        minQualifiedCardinality: 0
-    - rdf:
-        type: owl:Restriction
-      owl:
-        onProperty:
-          owl:
-            inverseOf: bacm:generalizes_0
-        onClass: bacm:BusinessElement
-        minQualifiedCardinality: 0
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
@@ -324,7 +328,7 @@ spec:
           owl:
             inverseOf: bacm:element
         onClass: bacm-smm:Measurement
-        minQualifiedCardinality: 0
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
@@ -332,7 +336,7 @@ spec:
           owl:
             inverseOf: bacm:class
         onClass: bacm-smm:Scope
-        minQualifiedCardinality: 0
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
@@ -340,39 +344,18 @@ spec:
           owl:
             inverseOf: bacm:BusEleExtRel
         onClass: bacm:ExternalRelationship
-        minQualifiedCardinality: 1
+        minCardinality: 1
     - rdf:
         type: owl:Restriction
       owl:
         onProperty:
           owl:
-            inverseOf: bacm:nature
+            inverseOf: bacm:Responsible_nature
         onClass: bacm-org:Responsible
-        minQualifiedCardinality: 0
-    - rdf:
-        type: owl:Restriction
-      owl:
-        onProperty: bacm:owns_0
-        onClass: bacm:BusinessElement
-        minQualifiedCardinality: 0
-    - rdf:
-        type: owl:Restriction
-      owl:
-        onProperty: bacm:aggregates_0
-        onClass: bacm:BusinessElement
-        minQualifiedCardinality: 0
-    - rdf:
-        type: owl:Restriction
-      owl:
-        onProperty: bacm:generalizes_0
-        onClass: bacm:BusinessElement
-        minQualifiedCardinality: 0
-    - rdf:
-        type: owl:Restriction
-      owl:
-        onProperty: bacm:abstract
-        onDataRange: xsd:boolean
-        qualifiedCardinality: 1
+        minCardinality: 0
+    label: BusinessElement
+  bacm:
+    uuid: EAID_5D182327_09C4_4f8d_B2DD_FA7761D3B350
   skos:
     definition: <b>Definition:</b> <i>BusinessElement </i>represents a concept or entity that existing or is planned to exist in the business.
   cmns-av:
@@ -393,25 +376,26 @@ spec:
     - rdf:
         type: owl:Restriction
       owl:
+        onProperty: bacm:ExternalData_resourceIdentifier
+        onDataRange: xsd:anyURI
+        minCardinality: 0
+    - rdf:
+        type: owl:Restriction
+      owl:
+        onProperty: bacm:ExternalData_resourceIdentifier
+        onDataRange: xsd:anyURI
+        maxCardinality: 1
+    - rdf:
+        type: owl:Restriction
+      owl:
         onProperty:
           owl:
             inverseOf: bacm:externalRelData
         onClass: bacm:ExternalRelationship
-        minQualifiedCardinality: 1
-    - rdf:
-        type: owl:Restriction
-      owl:
-        onProperty: bacm:resourceIdentifier
-        onDataRange: xsd:anyURI
-        minQualifiedCardinality: 0
-    - rdf:
-        type: owl:Restriction
-      owl:
-        onProperty: bacm:resourceIdentifier
-        onDataRange: xsd:anyURI
-        maxQualifiedCardinality: 1
-  skos:
-    definition: '<b>Definition</b>: <i>ExternalData </i>is a class that wraps an IRI. An <i>ExternalRelationship </i>instance may be associated with multiple <i>ExternalData </i>instances'
+        minCardinality: 1
+    label: ExternalData
+  bacm:
+    uuid: EAID_D9B566E5_35AD_4367_910F_BC9DF2D7C393
 ---
 apiVersion: owl.chthonios.org/v1
 kind: Class
@@ -428,27 +412,30 @@ spec:
     - rdf:
         type: owl:Restriction
       owl:
+        onProperty: bacm:ExternalRelationship_language
+        onDataRange: xsd:string
+        cardinality: 1
+    - rdf:
+        type: owl:Restriction
+      owl:
+        onProperty: bacm:ExternalRelationship_specification
+        onDataRange: xsd:string
+        cardinality: 1
+    - rdf:
+        type: owl:Restriction
+      owl:
         onProperty: bacm:BusEleExtRel
         onClass: bacm:BusinessElement
-        minQualifiedCardinality: 1
+        minCardinality: 1
     - rdf:
         type: owl:Restriction
       owl:
         onProperty: bacm:externalRelData
         onClass: bacm:ExternalData
-        minQualifiedCardinality: 1
-    - rdf:
-        type: owl:Restriction
-      owl:
-        onProperty: bacm:language
-        onDataRange: xsd:string
-        qualifiedCardinality: 1
-    - rdf:
-        type: owl:Restriction
-      owl:
-        onProperty: bacm:specification
-        onDataRange: xsd:string
-        qualifiedCardinality: 1
+        minCardinality: 1
+    label: ExternalRelationship
+  bacm:
+    uuid: EAID_520289B2_1E9F_4678_ADF8_E223E9543928
   skos:
     definition: "<b>Definition:</b> <i>ExternalRealtionship </i>represents a relationship between a <i>BusinessElement </i>in a provider tool or repository to <i>ExternalData </i>in another tool or Repository.\
       \ The external data may be a <i>BusinessElement </i>(or a linked collection of <i>BusinessElements</i>) or some other element (or linked collection of elements) from a model that is not a BACM model.\

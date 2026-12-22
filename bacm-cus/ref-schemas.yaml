@@ -1,96 +1,4 @@
 ---
-# A reference whose target must be an instance of bacm-cus:Touchpoint: a CURIE or an absolute IRI (not type-checked), an embedded
-# blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
-# ResourceReference whose apiVersion (if given) and kind are bacm-cus:Touchpoint or one of its subclasses.
-# Generated; re-run when vocabularies are added.
-apiVersion: iac.chthonios.org/v1
-kind: ResourceSchema
-metadata:
-  name: bacm-cus-chthonios-org-v1-TouchpointRef
-spec:
-  type: 'https://json-schema.org/draft/2020-12/schema'
-  schema:
-    $id: 'https://iac.chthonios.org/json-schemas/bacm-cus-chthonios-org-v1-TouchpointRef'
-    $schema: 'https://json-schema.org/draft/2020-12/schema'
-    title: 'bacm-cus.chthonios.org/v1/ResourceSchema/TouchpointRef'
-    description: A reference to an instance of bacm-cus:Touchpoint
-    oneOf:
-      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
-      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
-      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
-      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
-      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context"
-        anyOf:
-          - properties:
-              apiVersion:
-                const: 'bacm-cus.chthonios.org/v1'
-              kind:
-                enum: [Touchpoint]
----
-apiVersion: iac.chthonios.org/v1
-kind: ResourceSchema
-metadata:
-  name: bacm-cus-chthonios-org-v1-TouchpointRefs
-spec:
-  type: 'https://json-schema.org/draft/2020-12/schema'
-  schema:
-    $id: 'https://iac.chthonios.org/json-schemas/bacm-cus-chthonios-org-v1-TouchpointRefs'
-    $schema: 'https://json-schema.org/draft/2020-12/schema'
-    title: 'bacm-cus.chthonios.org/v1/ResourceSchema/TouchpointRefs'
-    description: One or more references to instances of bacm-cus:Touchpoint
-    oneOf:
-      - $ref: "https://iac.chthonios.org/json-schemas/bacm-cus-chthonios-org-v1-TouchpointRef"
-      - type: array
-        minItems: 1
-        items:
-          $ref: "https://iac.chthonios.org/json-schemas/bacm-cus-chthonios-org-v1-TouchpointRef"
----
-# A reference whose target must be an instance of bacm-cus:ValueItem: a CURIE or an absolute IRI (not type-checked), an embedded
-# blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
-# ResourceReference whose apiVersion (if given) and kind are bacm-cus:ValueItem or one of its subclasses.
-# Generated; re-run when vocabularies are added.
-apiVersion: iac.chthonios.org/v1
-kind: ResourceSchema
-metadata:
-  name: bacm-cus-chthonios-org-v1-ValueItemRef
-spec:
-  type: 'https://json-schema.org/draft/2020-12/schema'
-  schema:
-    $id: 'https://iac.chthonios.org/json-schemas/bacm-cus-chthonios-org-v1-ValueItemRef'
-    $schema: 'https://json-schema.org/draft/2020-12/schema'
-    title: 'bacm-cus.chthonios.org/v1/ResourceSchema/ValueItemRef'
-    description: A reference to an instance of bacm-cus:ValueItem
-    oneOf:
-      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
-      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
-      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
-      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
-      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context"
-        anyOf:
-          - properties:
-              apiVersion:
-                const: 'bacm-cus.chthonios.org/v1'
-              kind:
-                enum: [ValueItem]
----
-apiVersion: iac.chthonios.org/v1
-kind: ResourceSchema
-metadata:
-  name: bacm-cus-chthonios-org-v1-ValueItemRefs
-spec:
-  type: 'https://json-schema.org/draft/2020-12/schema'
-  schema:
-    $id: 'https://iac.chthonios.org/json-schemas/bacm-cus-chthonios-org-v1-ValueItemRefs'
-    $schema: 'https://json-schema.org/draft/2020-12/schema'
-    title: 'bacm-cus.chthonios.org/v1/ResourceSchema/ValueItemRefs'
-    description: One or more references to instances of bacm-cus:ValueItem
-    oneOf:
-      - $ref: "https://iac.chthonios.org/json-schemas/bacm-cus-chthonios-org-v1-ValueItemRef"
-      - type: array
-        minItems: 1
-        items:
-          $ref: "https://iac.chthonios.org/json-schemas/bacm-cus-chthonios-org-v1-ValueItemRef"
----
 # A reference whose target must be an instance of bacm-cus:ValueStreamStage: a CURIE or an absolute IRI (not type-checked), an embedded
 # blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
 # ResourceReference whose apiVersion (if given) and kind are bacm-cus:ValueStreamStage or one of its subclasses.
@@ -136,6 +44,52 @@ spec:
         minItems: 1
         items:
           $ref: "https://iac.chthonios.org/json-schemas/bacm-cus-chthonios-org-v1-ValueStreamStageRef"
+---
+# A reference whose target must be an instance of bacm-cus:Touchpoint: a CURIE or an absolute IRI (not type-checked), an embedded
+# blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
+# ResourceReference whose apiVersion (if given) and kind are bacm-cus:Touchpoint or one of its subclasses.
+# Generated; re-run when vocabularies are added.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: bacm-cus-chthonios-org-v1-TouchpointRef
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/bacm-cus-chthonios-org-v1-TouchpointRef'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'bacm-cus.chthonios.org/v1/ResourceSchema/TouchpointRef'
+    description: A reference to an instance of bacm-cus:Touchpoint
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
+      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context"
+        anyOf:
+          - properties:
+              apiVersion:
+                const: 'bacm-cus.chthonios.org/v1'
+              kind:
+                enum: [Touchpoint]
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: bacm-cus-chthonios-org-v1-TouchpointRefs
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/bacm-cus-chthonios-org-v1-TouchpointRefs'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'bacm-cus.chthonios.org/v1/ResourceSchema/TouchpointRefs'
+    description: One or more references to instances of bacm-cus:Touchpoint
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/bacm-cus-chthonios-org-v1-TouchpointRef"
+      - type: array
+        minItems: 1
+        items:
+          $ref: "https://iac.chthonios.org/json-schemas/bacm-cus-chthonios-org-v1-TouchpointRef"
 ---
 # A reference whose target must be an instance of bacm-cus:Customer: a CURIE or an absolute IRI (not type-checked), an embedded
 # blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
@@ -183,21 +137,21 @@ spec:
         items:
           $ref: "https://iac.chthonios.org/json-schemas/bacm-cus-chthonios-org-v1-CustomerRef"
 ---
-# A reference whose target must be an instance of bacm-cus:CustomerSegment: a CURIE or an absolute IRI (not type-checked), an embedded
+# A reference whose target must be an instance of bacm-cus:CustomerJourneyStage: a CURIE or an absolute IRI (not type-checked), an embedded
 # blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
-# ResourceReference whose apiVersion (if given) and kind are bacm-cus:CustomerSegment or one of its subclasses.
+# ResourceReference whose apiVersion (if given) and kind are bacm-cus:CustomerJourneyStage or one of its subclasses.
 # Generated; re-run when vocabularies are added.
 apiVersion: iac.chthonios.org/v1
 kind: ResourceSchema
 metadata:
-  name: bacm-cus-chthonios-org-v1-CustomerSegmentRef
+  name: bacm-cus-chthonios-org-v1-CustomerJourneyStageRef
 spec:
   type: 'https://json-schema.org/draft/2020-12/schema'
   schema:
-    $id: 'https://iac.chthonios.org/json-schemas/bacm-cus-chthonios-org-v1-CustomerSegmentRef'
+    $id: 'https://iac.chthonios.org/json-schemas/bacm-cus-chthonios-org-v1-CustomerJourneyStageRef'
     $schema: 'https://json-schema.org/draft/2020-12/schema'
-    title: 'bacm-cus.chthonios.org/v1/ResourceSchema/CustomerSegmentRef'
-    description: A reference to an instance of bacm-cus:CustomerSegment
+    title: 'bacm-cus.chthonios.org/v1/ResourceSchema/CustomerJourneyStageRef'
+    description: A reference to an instance of bacm-cus:CustomerJourneyStage
     oneOf:
       - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
       - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
@@ -209,25 +163,117 @@ spec:
               apiVersion:
                 const: 'bacm-cus.chthonios.org/v1'
               kind:
-                enum: [CustomerSegment]
+                enum: [CustomerJourneyStage]
 ---
 apiVersion: iac.chthonios.org/v1
 kind: ResourceSchema
 metadata:
-  name: bacm-cus-chthonios-org-v1-CustomerSegmentRefs
+  name: bacm-cus-chthonios-org-v1-CustomerJourneyStageRefs
 spec:
   type: 'https://json-schema.org/draft/2020-12/schema'
   schema:
-    $id: 'https://iac.chthonios.org/json-schemas/bacm-cus-chthonios-org-v1-CustomerSegmentRefs'
+    $id: 'https://iac.chthonios.org/json-schemas/bacm-cus-chthonios-org-v1-CustomerJourneyStageRefs'
     $schema: 'https://json-schema.org/draft/2020-12/schema'
-    title: 'bacm-cus.chthonios.org/v1/ResourceSchema/CustomerSegmentRefs'
-    description: One or more references to instances of bacm-cus:CustomerSegment
+    title: 'bacm-cus.chthonios.org/v1/ResourceSchema/CustomerJourneyStageRefs'
+    description: One or more references to instances of bacm-cus:CustomerJourneyStage
     oneOf:
-      - $ref: "https://iac.chthonios.org/json-schemas/bacm-cus-chthonios-org-v1-CustomerSegmentRef"
+      - $ref: "https://iac.chthonios.org/json-schemas/bacm-cus-chthonios-org-v1-CustomerJourneyStageRef"
       - type: array
         minItems: 1
         items:
-          $ref: "https://iac.chthonios.org/json-schemas/bacm-cus-chthonios-org-v1-CustomerSegmentRef"
+          $ref: "https://iac.chthonios.org/json-schemas/bacm-cus-chthonios-org-v1-CustomerJourneyStageRef"
+---
+# A reference whose target must be an instance of bacm-cus:ValueItem: a CURIE or an absolute IRI (not type-checked), an embedded
+# blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
+# ResourceReference whose apiVersion (if given) and kind are bacm-cus:ValueItem or one of its subclasses.
+# Generated; re-run when vocabularies are added.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: bacm-cus-chthonios-org-v1-ValueItemRef
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/bacm-cus-chthonios-org-v1-ValueItemRef'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'bacm-cus.chthonios.org/v1/ResourceSchema/ValueItemRef'
+    description: A reference to an instance of bacm-cus:ValueItem
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
+      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context"
+        anyOf:
+          - properties:
+              apiVersion:
+                const: 'bacm-cus.chthonios.org/v1'
+              kind:
+                enum: [ValueItem]
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: bacm-cus-chthonios-org-v1-ValueItemRefs
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/bacm-cus-chthonios-org-v1-ValueItemRefs'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'bacm-cus.chthonios.org/v1/ResourceSchema/ValueItemRefs'
+    description: One or more references to instances of bacm-cus:ValueItem
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/bacm-cus-chthonios-org-v1-ValueItemRef"
+      - type: array
+        minItems: 1
+        items:
+          $ref: "https://iac.chthonios.org/json-schemas/bacm-cus-chthonios-org-v1-ValueItemRef"
+---
+# A reference whose target must be an instance of bacm-cus:ValueCharacteristic_1: a CURIE or an absolute IRI (not type-checked), an embedded
+# blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
+# ResourceReference whose apiVersion (if given) and kind are bacm-cus:ValueCharacteristic_1 or one of its subclasses.
+# Generated; re-run when vocabularies are added.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: bacm-cus-chthonios-org-v1-ValueCharacteristic_1Ref
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/bacm-cus-chthonios-org-v1-ValueCharacteristic_1Ref'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'bacm-cus.chthonios.org/v1/ResourceSchema/ValueCharacteristic_1Ref'
+    description: A reference to an instance of bacm-cus:ValueCharacteristic_1
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
+      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context"
+        anyOf:
+          - properties:
+              apiVersion:
+                const: 'bacm-cus.chthonios.org/v1'
+              kind:
+                enum: [ValueCharacteristic1]
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: bacm-cus-chthonios-org-v1-ValueCharacteristic_1Refs
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/bacm-cus-chthonios-org-v1-ValueCharacteristic_1Refs'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'bacm-cus.chthonios.org/v1/ResourceSchema/ValueCharacteristic_1Refs'
+    description: One or more references to instances of bacm-cus:ValueCharacteristic_1
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/bacm-cus-chthonios-org-v1-ValueCharacteristic_1Ref"
+      - type: array
+        minItems: 1
+        items:
+          $ref: "https://iac.chthonios.org/json-schemas/bacm-cus-chthonios-org-v1-ValueCharacteristic_1Ref"
 ---
 # A reference whose target must be an instance of bacm-cus:ValueProposition: a CURIE or an absolute IRI (not type-checked), an embedded
 # blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
@@ -274,6 +320,98 @@ spec:
         minItems: 1
         items:
           $ref: "https://iac.chthonios.org/json-schemas/bacm-cus-chthonios-org-v1-ValuePropositionRef"
+---
+# A reference whose target must be an instance of bacm-cus:CustomerSegment: a CURIE or an absolute IRI (not type-checked), an embedded
+# blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
+# ResourceReference whose apiVersion (if given) and kind are bacm-cus:CustomerSegment or one of its subclasses.
+# Generated; re-run when vocabularies are added.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: bacm-cus-chthonios-org-v1-CustomerSegmentRef
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/bacm-cus-chthonios-org-v1-CustomerSegmentRef'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'bacm-cus.chthonios.org/v1/ResourceSchema/CustomerSegmentRef'
+    description: A reference to an instance of bacm-cus:CustomerSegment
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
+      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context"
+        anyOf:
+          - properties:
+              apiVersion:
+                const: 'bacm-cus.chthonios.org/v1'
+              kind:
+                enum: [CustomerSegment]
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: bacm-cus-chthonios-org-v1-CustomerSegmentRefs
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/bacm-cus-chthonios-org-v1-CustomerSegmentRefs'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'bacm-cus.chthonios.org/v1/ResourceSchema/CustomerSegmentRefs'
+    description: One or more references to instances of bacm-cus:CustomerSegment
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/bacm-cus-chthonios-org-v1-CustomerSegmentRef"
+      - type: array
+        minItems: 1
+        items:
+          $ref: "https://iac.chthonios.org/json-schemas/bacm-cus-chthonios-org-v1-CustomerSegmentRef"
+---
+# A reference whose target must be an instance of bacm-cus:JSTP: a CURIE or an absolute IRI (not type-checked), an embedded
+# blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
+# ResourceReference whose apiVersion (if given) and kind are bacm-cus:JSTP or one of its subclasses.
+# Generated; re-run when vocabularies are added.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: bacm-cus-chthonios-org-v1-JSTPRef
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/bacm-cus-chthonios-org-v1-JSTPRef'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'bacm-cus.chthonios.org/v1/ResourceSchema/JSTPRef'
+    description: A reference to an instance of bacm-cus:JSTP
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
+      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context"
+        anyOf:
+          - properties:
+              apiVersion:
+                const: 'bacm-cus.chthonios.org/v1'
+              kind:
+                enum: [JSTP, CustomerJourneyStage, Touchpoint]
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: bacm-cus-chthonios-org-v1-JSTPRefs
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/bacm-cus-chthonios-org-v1-JSTPRefs'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'bacm-cus.chthonios.org/v1/ResourceSchema/JSTPRefs'
+    description: One or more references to instances of bacm-cus:JSTP
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/bacm-cus-chthonios-org-v1-JSTPRef"
+      - type: array
+        minItems: 1
+        items:
+          $ref: "https://iac.chthonios.org/json-schemas/bacm-cus-chthonios-org-v1-JSTPRef"
 ---
 # A reference whose target must be an instance of bacm-cus:ValueStream: a CURIE or an absolute IRI (not type-checked), an embedded
 # blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
@@ -366,49 +504,3 @@ spec:
         minItems: 1
         items:
           $ref: "https://iac.chthonios.org/json-schemas/bacm-cus-chthonios-org-v1-CustomerJourneyRef"
----
-# A reference whose target must be an instance of bacm-cus:JSTP: a CURIE or an absolute IRI (not type-checked), an embedded
-# blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
-# ResourceReference whose apiVersion (if given) and kind are bacm-cus:JSTP or one of its subclasses.
-# Generated; re-run when vocabularies are added.
-apiVersion: iac.chthonios.org/v1
-kind: ResourceSchema
-metadata:
-  name: bacm-cus-chthonios-org-v1-JSTPRef
-spec:
-  type: 'https://json-schema.org/draft/2020-12/schema'
-  schema:
-    $id: 'https://iac.chthonios.org/json-schemas/bacm-cus-chthonios-org-v1-JSTPRef'
-    $schema: 'https://json-schema.org/draft/2020-12/schema'
-    title: 'bacm-cus.chthonios.org/v1/ResourceSchema/JSTPRef'
-    description: A reference to an instance of bacm-cus:JSTP
-    oneOf:
-      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
-      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
-      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
-      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
-      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context"
-        anyOf:
-          - properties:
-              apiVersion:
-                const: 'bacm-cus.chthonios.org/v1'
-              kind:
-                enum: [JSTP, CustomerJourneyStage, Touchpoint]
----
-apiVersion: iac.chthonios.org/v1
-kind: ResourceSchema
-metadata:
-  name: bacm-cus-chthonios-org-v1-JSTPRefs
-spec:
-  type: 'https://json-schema.org/draft/2020-12/schema'
-  schema:
-    $id: 'https://iac.chthonios.org/json-schemas/bacm-cus-chthonios-org-v1-JSTPRefs'
-    $schema: 'https://json-schema.org/draft/2020-12/schema'
-    title: 'bacm-cus.chthonios.org/v1/ResourceSchema/JSTPRefs'
-    description: One or more references to instances of bacm-cus:JSTP
-    oneOf:
-      - $ref: "https://iac.chthonios.org/json-schemas/bacm-cus-chthonios-org-v1-JSTPRef"
-      - type: array
-        minItems: 1
-        items:
-          $ref: "https://iac.chthonios.org/json-schemas/bacm-cus-chthonios-org-v1-JSTPRef"

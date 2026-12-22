@@ -3,30 +3,11 @@
 apiVersion: owl.chthonios.org/v1
 kind: ObjectProperty
 metadata:
-  name: aggregates_3
+  name: ValueCharacteristic_customer
   namespace: bacm-cus
 spec:
   rdfs:
-    range:
-      namespace: bacm-cus
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: ValueItem
-    domain:
-      namespace: bacm-cus
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: ValueProposition
----
-apiVersion: owl.chthonios.org/v1
-kind: ObjectProperty
-metadata:
-  name: customer-2
-  namespace: bacm-cus
-  annotations:
-    rdf.chthonios.org/curie: bacm-cus:customer
-spec:
-  rdfs:
+    label: ValueCharacteristic.customer
     range:
       namespace: bacm-cus
       apiVersion: owl.chthonios.org/v1
@@ -37,19 +18,153 @@ spec:
       apiVersion: owl.chthonios.org/v1
       kind: Class
       name: ValueCharacteristic
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelEntity
+  bacm:
+    uuid: EAID_DD7CA595_A439_4b6e_A25F_31419A59F627
+  skos:
+    definition: <b>Definition:</b> The <i>customer </i>leg of the <i>ValueCharacteristic </i>association identifies the <i>Customer </i>participating in the value fit analysis represented by the <i>ValueCharacteristic</i>.
+  cmns-av:
+    usageNote: <b>Usage:</b> The <i>ValueCharacteristic </i>may define specific <i>CustomerSegments</i>, <i>JourneyStages </i>and <i>Touchpoints </i>as having weigts in the value fit analysis. The meta-model
+      does not provide direct support for asserting such facts, but they can be recorded in <i>Annotations </i>associated with the <i>ValueCharacteristic</i>
 ---
 apiVersion: owl.chthonios.org/v1
 kind: ObjectProperty
 metadata:
-  name: from_characterizes
+  name: ValueCharacteristic_owns_4
   namespace: bacm-cus
 spec:
   rdfs:
+    label: ValueCharacteristic.owns_4
+    range:
+      namespace: bacm-cus
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: ValueCharacteristic_1
+    domain:
+      namespace: bacm-cus
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: ValueCharacteristic
+  bacm:
+    uuid: EAID_90D7073C_BDB3_4d21_9DF9_3504C10DFE20
+  skos:
+    definition: "<b>Definition:</b> Owns_4 defines a composition relationship between a ValueCharacteristic and an owned ValueCharacteristic_1.\r\n"
+  cmns-av:
+    usageNote: <b>Usage:</b> The ValueCharacteristic_1 is owned a a ValueCharacteristic should have properties that aggregate to the properties that describe the fit between the ValueProposition and the
+      Customer. ValueCharacteristic_1 model elements may be further decomposed or aggregated
+---
+apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
+  name: ValueCharacteristic_proposition
+  namespace: bacm-cus
+spec:
+  rdfs:
+    label: ValueCharacteristic.proposition
+    range:
+      namespace: bacm-cus
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: ValueProposition
+    domain:
+      namespace: bacm-cus
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: ValueCharacteristic
+  bacm:
+    uuid: EAID_E35795A1_C229_468d_8371_384B8AB3827F
+---
+apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
+  name: ValueCharacteristic_1_item
+  namespace: bacm-cus
+spec:
+  rdfs:
+    label: ValueCharacteristic_1.item
+    range:
+      namespace: bacm-cus
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: ValueItem
+    domain:
+      namespace: bacm-cus
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: ValueCharacteristic_1
+  bacm:
+    uuid: EAID_FD86F309_3C6D_4a3a_A638_A7789AE123B1
+---
+apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
+  name: ValueCharacteristic_1_segment
+  namespace: bacm-cus
+spec:
+  rdfs:
+    label: ValueCharacteristic_1.segment
+    range:
+      namespace: bacm-cus
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: CustomerSegment
+    domain:
+      namespace: bacm-cus
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: ValueCharacteristic_1
+  bacm:
+    uuid: EAID_7051810D_6B72_46a8_8CF7_7ABAC556DE44
+---
+apiVersion: owl.chthonios.org/v1
+kind: DatatypeProperty
+metadata:
+  name: ValueStreamStage_presentation_order
+  namespace: bacm-cus
+spec:
+  rdfs:
+    label: ValueStreamStage.presentation_order
+    range:
+      namespace: xsd
+      apiVersion: rdfs.chthonios.org/v1
+      kind: Datatype
+      name: integer
+    domain:
+      namespace: bacm-cus
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: ValueStreamStage
+  bacm:
+    uuid: EAID_A4413C94_145F_4f2f_8790_3EFB4C132203
+---
+apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
+  name: aggregates_3
+  namespace: bacm-cus
+spec:
+  rdfs:
+    label: aggregates_3
+    range:
+      namespace: bacm-cus
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: ValueItem
+    domain:
+      namespace: bacm-cus
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: ValueProposition
+  bacm:
+    uuid: EAID_056776FE_C9E1_4862_A965_B395AA27D0F5
+---
+apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
+  name: characterizes_from_characterizes
+  namespace: bacm-cus
+spec:
+  rdfs:
+    label: characterizes.from_characterizes
     range:
       namespace: bacm-cus
       apiVersion: owl.chthonios.org/v1
@@ -60,303 +175,17 @@ spec:
       apiVersion: owl.chthonios.org/v1
       kind: Class
       name: characterizes
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelFromEntity
+  bacm:
+    uuid: from_EAID_5AB5C78A_A4B3_42a6_93C2_B32F3EAEF919
 ---
 apiVersion: owl.chthonios.org/v1
 kind: ObjectProperty
 metadata:
-  name: from_describes
+  name: characterizes_to_characterizes
   namespace: bacm-cus
 spec:
   rdfs:
-    range:
-      namespace: bacm-cus
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: CustomerSegment
-    domain:
-      namespace: bacm-cus
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: describes
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelFromEntity
----
-apiVersion: owl.chthonios.org/v1
-kind: ObjectProperty
-metadata:
-  name: from_of
-  namespace: bacm-cus
-spec:
-  rdfs:
-    range:
-      namespace: bacm-cus
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: ValueProposition
-    domain:
-      namespace: bacm-cus
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: of
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelFromEntity
----
-apiVersion: owl.chthonios.org/v1
-kind: ObjectProperty
-metadata:
-  name: from_participate
-  namespace: bacm-cus
-spec:
-  rdfs:
-    range:
-      namespace: bacm-org
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: Performer
-    domain:
-      namespace: bacm-cus
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: participate
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelFromEntity
----
-apiVersion: owl.chthonios.org/v1
-kind: ObjectProperty
-metadata:
-  name: from_produces_1
-  namespace: bacm-cus
-spec:
-  rdfs:
-    range:
-      namespace: bacm-cus
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: ValueStream
-    domain:
-      namespace: bacm-cus
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: produces_1
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelFromEntity
----
-apiVersion: owl.chthonios.org/v1
-kind: ObjectProperty
-metadata:
-  name: from_produces_2
-  namespace: bacm-cus
-spec:
-  rdfs:
-    range:
-      namespace: bacm-cus
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: ValueStreamStage
-    domain:
-      namespace: bacm-cus
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: produces_2
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelFromEntity
----
-apiVersion: owl.chthonios.org/v1
-kind: ObjectProperty
-metadata:
-  name: from_takes
-  namespace: bacm-cus
-spec:
-  rdfs:
-    range:
-      namespace: bacm-cus
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: Customer
-    domain:
-      namespace: bacm-cus
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: takes
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelFromEntity
----
-apiVersion: owl.chthonios.org/v1
-kind: ObjectProperty
-metadata:
-  name: from_target
-  namespace: bacm-cus
-spec:
-  rdfs:
-    range:
-      namespace: bacm-cus
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: ValueProposition
-    domain:
-      namespace: bacm-cus
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: target
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelFromEntity
----
-apiVersion: owl.chthonios.org/v1
-kind: ObjectProperty
-metadata:
-  name: item
-  namespace: bacm-cus
-spec:
-  rdfs:
-    range:
-      namespace: bacm-cus
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: ValueItem
-    domain:
-      namespace: bacm-cus
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: ValueCharacteristic
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelEntity
----
-apiVersion: owl.chthonios.org/v1
-kind: ObjectProperty
-metadata:
-  name: owns_1
-  namespace: bacm-cus
-spec:
-  rdfs:
-    range:
-      namespace: bacm-cus
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: ValueStreamStage
-    domain:
-      namespace: bacm-cus
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: ValueStream
----
-apiVersion: owl.chthonios.org/v1
-kind: ObjectProperty
-metadata:
-  name: owns_2
-  namespace: bacm-cus
-spec:
-  rdfs:
-    range:
-      namespace: bacm-cus
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: CustomerJourney
-    domain:
-      namespace: bacm-cus
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: CustomerJourneyStage
----
-apiVersion: owl.chthonios.org/v1
-kind: ObjectProperty
-metadata:
-  name: owns_3
-  namespace: bacm-cus
-spec:
-  rdfs:
-    range:
-      namespace: bacm-cus
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: Touchpoint
-    domain:
-      namespace: bacm-cus
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: CustomerJourneyStage
----
-apiVersion: owl.chthonios.org/v1
-kind: ObjectProperty
-metadata:
-  name: proposition
-  namespace: bacm-cus
-spec:
-  rdfs:
-    range:
-      namespace: bacm-cus
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: ValueProposition
-    domain:
-      namespace: bacm-cus
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: ValueCharacteristic
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelEntity
----
-apiVersion: owl.chthonios.org/v1
-kind: ObjectProperty
-metadata:
-  name: segment
-  namespace: bacm-cus
-spec:
-  rdfs:
-    range:
-      namespace: bacm-cus
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: CustomerSegment
-    domain:
-      namespace: bacm-cus
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: ValueCharacteristic
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelEntity
----
-apiVersion: owl.chthonios.org/v1
-kind: ObjectProperty
-metadata:
-  name: to_characterizes
-  namespace: bacm-cus
-spec:
-  rdfs:
+    label: characterizes.to_characterizes
     range:
       namespace: bacm-cus
       apiVersion: owl.chthonios.org/v1
@@ -367,19 +196,38 @@ spec:
       apiVersion: owl.chthonios.org/v1
       kind: Class
       name: characterizes
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelToEntity
+  bacm:
+    uuid: to_EAID_5AB5C78A_A4B3_42a6_93C2_B32F3EAEF919
 ---
 apiVersion: owl.chthonios.org/v1
 kind: ObjectProperty
 metadata:
-  name: to_describes
+  name: describes_from_describes
   namespace: bacm-cus
 spec:
   rdfs:
+    label: describes.from_describes
+    range:
+      namespace: bacm-cus
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: CustomerSegment
+    domain:
+      namespace: bacm-cus
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: describes
+  bacm:
+    uuid: from_EAID_B8F1969D_26BF_4635_A3BF_FFA03B0FAA28
+---
+apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
+  name: describes_to_describes
+  namespace: bacm-cus
+spec:
+  rdfs:
+    label: describes.to_describes
     range:
       namespace: bacm-cus
       apiVersion: owl.chthonios.org/v1
@@ -390,19 +238,80 @@ spec:
       apiVersion: owl.chthonios.org/v1
       kind: Class
       name: describes
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelToEntity
+  bacm:
+    uuid: to_EAID_B8F1969D_26BF_4635_A3BF_FFA03B0FAA28
 ---
 apiVersion: owl.chthonios.org/v1
 kind: ObjectProperty
 metadata:
-  name: to_of
+  name: follows_2
   namespace: bacm-cus
 spec:
   rdfs:
+    label: follows_2
+    range:
+      namespace: bacm-cus
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: CustomerJourneyStage
+    domain:
+      namespace: bacm-cus
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: CustomerJourneyStage
+  bacm:
+    uuid: EAID_949FE394_F5E5_4f6f_B274_E4B369277976
+---
+apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
+  name: follows_3
+  namespace: bacm-cus
+spec:
+  rdfs:
+    label: follows_3
+    range:
+      namespace: bacm-cus
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: Touchpoint
+    domain:
+      namespace: bacm-cus
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: Touchpoint
+  bacm:
+    uuid: EAID_941E3A1D_9438_4971_8624_7F4013121793
+---
+apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
+  name: of_from_of
+  namespace: bacm-cus
+spec:
+  rdfs:
+    label: of.from_of
+    range:
+      namespace: bacm-cus
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: ValueProposition
+    domain:
+      namespace: bacm-cus
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: of
+  bacm:
+    uuid: from_EAID_6A3E0DE6_6BC3_4a44_852C_734B4202153C
+---
+apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
+  name: of_to_of
+  namespace: bacm-cus
+spec:
+  rdfs:
+    label: of.to_of
     range:
       namespace: bacm-prd
       apiVersion: owl.chthonios.org/v1
@@ -413,19 +322,104 @@ spec:
       apiVersion: owl.chthonios.org/v1
       kind: Class
       name: of
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelToEntity
+  bacm:
+    uuid: to_EAID_6A3E0DE6_6BC3_4a44_852C_734B4202153C
 ---
 apiVersion: owl.chthonios.org/v1
 kind: ObjectProperty
 metadata:
-  name: to_participate
+  name: owns_1
   namespace: bacm-cus
 spec:
   rdfs:
+    label: owns_1
+    subPropertyOf: mof2rdf:hasPart
+    range:
+      namespace: bacm-cus
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: ValueStreamStage
+    domain:
+      namespace: bacm-cus
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: ValueStream
+  bacm:
+    uuid: EAID_D01DB5A4_D9D9_4ddf_8C4A_EEB837261185
+---
+apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
+  name: owns_2
+  namespace: bacm-cus
+spec:
+  rdfs:
+    label: owns_2
+    subPropertyOf: mof2rdf:hasPart
+    range:
+      namespace: bacm-cus
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: CustomerJourneyStage
+    domain:
+      namespace: bacm-cus
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: CustomerJourney
+  bacm:
+    uuid: EAID_5AD74EF0_2F57_4e42_99C2_B761FE25CE88
+---
+apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
+  name: owns_3
+  namespace: bacm-cus
+spec:
+  rdfs:
+    label: owns_3
+    subPropertyOf: mof2rdf:hasPart
+    range:
+      namespace: bacm-cus
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: Touchpoint
+    domain:
+      namespace: bacm-cus
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: CustomerJourneyStage
+  bacm:
+    uuid: EAID_F9E2333A_187B_41b3_B493_5553CAC12AB8
+---
+apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
+  name: participate_from_participate
+  namespace: bacm-cus
+spec:
+  rdfs:
+    label: participate.from_participate
+    range:
+      namespace: bacm-org
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: Performer
+    domain:
+      namespace: bacm-cus
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: participate
+  bacm:
+    uuid: from_EAID_E78B8CFC_6B4B_41e2_ADA3_8CACD2975E9F
+---
+apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
+  name: participate_to_participate
+  namespace: bacm-cus
+spec:
+  rdfs:
+    label: participate.to_participate
     range:
       namespace: bacm-cus
       apiVersion: owl.chthonios.org/v1
@@ -436,19 +430,38 @@ spec:
       apiVersion: owl.chthonios.org/v1
       kind: Class
       name: participate
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelToEntity
+  bacm:
+    uuid: to_EAID_E78B8CFC_6B4B_41e2_ADA3_8CACD2975E9F
 ---
 apiVersion: owl.chthonios.org/v1
 kind: ObjectProperty
 metadata:
-  name: to_produces_1
+  name: produces_1_from_produces_1
   namespace: bacm-cus
 spec:
   rdfs:
+    label: produces_1.from_produces_1
+    range:
+      namespace: bacm-cus
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: ValueStream
+    domain:
+      namespace: bacm-cus
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: produces_1
+  bacm:
+    uuid: from_EAID_0E430970_8C42_4d5d_AFD7_F2751ABCF409
+---
+apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
+  name: produces_1_to_produces_1
+  namespace: bacm-cus
+spec:
+  rdfs:
+    label: produces_1.to_produces_1
     range:
       namespace: bacm-cus
       apiVersion: owl.chthonios.org/v1
@@ -459,19 +472,38 @@ spec:
       apiVersion: owl.chthonios.org/v1
       kind: Class
       name: produces_1
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelToEntity
+  bacm:
+    uuid: to_EAID_0E430970_8C42_4d5d_AFD7_F2751ABCF409
 ---
 apiVersion: owl.chthonios.org/v1
 kind: ObjectProperty
 metadata:
-  name: to_produces_2
+  name: produces_2_from_produces_2
   namespace: bacm-cus
 spec:
   rdfs:
+    label: produces_2.from_produces_2
+    range:
+      namespace: bacm-cus
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: ValueStreamStage
+    domain:
+      namespace: bacm-cus
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: produces_2
+  bacm:
+    uuid: from_EAID_58C57BF3_3B4E_40ee_97AB_FAA837EAA2BB
+---
+apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
+  name: produces_2_to_produces_2
+  namespace: bacm-cus
+spec:
+  rdfs:
+    label: produces_2.to_produces_2
     range:
       namespace: bacm-cus
       apiVersion: owl.chthonios.org/v1
@@ -482,19 +514,38 @@ spec:
       apiVersion: owl.chthonios.org/v1
       kind: Class
       name: produces_2
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelToEntity
+  bacm:
+    uuid: to_EAID_58C57BF3_3B4E_40ee_97AB_FAA837EAA2BB
 ---
 apiVersion: owl.chthonios.org/v1
 kind: ObjectProperty
 metadata:
-  name: to_takes
+  name: takes_from_takes
   namespace: bacm-cus
 spec:
   rdfs:
+    label: takes.from_takes
+    range:
+      namespace: bacm-cus
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: Customer
+    domain:
+      namespace: bacm-cus
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: takes
+  bacm:
+    uuid: from_EAID_5B7C832B_DDE3_483a_95C0_9EBE82D36F29
+---
+apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
+  name: takes_to_takes
+  namespace: bacm-cus
+spec:
+  rdfs:
+    label: takes.to_takes
     range:
       namespace: bacm-cus
       apiVersion: owl.chthonios.org/v1
@@ -505,19 +556,38 @@ spec:
       apiVersion: owl.chthonios.org/v1
       kind: Class
       name: takes
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelToEntity
+  bacm:
+    uuid: to_EAID_5B7C832B_DDE3_483a_95C0_9EBE82D36F29
 ---
 apiVersion: owl.chthonios.org/v1
 kind: ObjectProperty
 metadata:
-  name: to_target
+  name: target_from_target
   namespace: bacm-cus
 spec:
   rdfs:
+    label: target.from_target
+    range:
+      namespace: bacm-cus
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: ValueProposition
+    domain:
+      namespace: bacm-cus
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: target
+  bacm:
+    uuid: from_EAID_6968B880_8643_4b1a_96FC_F1DA69E78F45
+---
+apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
+  name: target_to_target
+  namespace: bacm-cus
+spec:
+  rdfs:
+    label: target.to_target
     range:
       namespace: bacm-cus
       apiVersion: owl.chthonios.org/v1
@@ -528,8 +598,5 @@ spec:
       apiVersion: owl.chthonios.org/v1
       kind: Class
       name: target
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelToEntity
+  bacm:
+    uuid: to_EAID_6968B880_8643_4b1a_96FC_F1DA69E78F45

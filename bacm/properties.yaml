@@ -3,10 +3,95 @@
 apiVersion: owl.chthonios.org/v1
 kind: ObjectProperty
 metadata:
-  name: BACMRelEntity
+  name: BACMBinDirRelation_BACMRelFromEntity
   namespace: bacm
 spec:
   rdfs:
+    label: BACMBinDirRelation.BACMRelFromEntity
+    range:
+      namespace: bacm
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: BACMEntity
+    domain:
+      namespace: bacm
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: BACMBinDirRelation
+  bacm:
+    uuid: EAID_89257CBE_B027_4068_81D0_DE8E907E7BC5
+---
+apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
+  name: BACMBinDirRelation_BACMRelToEntity
+  namespace: bacm
+spec:
+  rdfs:
+    label: BACMBinDirRelation.BACMRelToEntity
+    range:
+      namespace: bacm
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: BACMEntity
+    domain:
+      namespace: bacm
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: BACMBinDirRelation
+  bacm:
+    uuid: EAID_05235A8A_978E_44bb_A552_93E330EBE906
+---
+apiVersion: owl.chthonios.org/v1
+kind: DatatypeProperty
+metadata:
+  name: BACMElement_description
+  namespace: bacm
+spec:
+  rdfs:
+    label: BACMElement.description
+    range:
+      namespace: xsd
+      apiVersion: rdfs.chthonios.org/v1
+      kind: Datatype
+      name: string
+    domain:
+      namespace: bacm
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: BACMElement
+  bacm:
+    uuid: EAID_841B3FFD_70A1_4af3_AC15_6D97D8CD816A
+---
+apiVersion: owl.chthonios.org/v1
+kind: DatatypeProperty
+metadata:
+  name: BACMElement_name
+  namespace: bacm
+spec:
+  rdfs:
+    label: BACMElement.name
+    range:
+      namespace: xsd
+      apiVersion: rdfs.chthonios.org/v1
+      kind: Datatype
+      name: string
+    domain:
+      namespace: bacm
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: BACMElement
+  bacm:
+    uuid: EAID_5FDB01EB_3AA2_4a21_9CE1_02E7C1DCFA13
+---
+apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
+  name: BACMRelation_BACMRelEntity
+  namespace: bacm
+spec:
+  rdfs:
+    label: BACMRelation.BACMRelEntity
     range:
       namespace: bacm
       apiVersion: owl.chthonios.org/v1
@@ -17,150 +102,17 @@ spec:
       apiVersion: owl.chthonios.org/v1
       kind: Class
       name: BACMRelation
----
-apiVersion: owl.chthonios.org/v1
-kind: ObjectProperty
-metadata:
-  name: BACMRelFromEntity
-  namespace: bacm
-spec:
-  rdfs:
-    range:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: BACMEntity
-    domain:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: BACMBinDirRelation
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelEntity
----
-apiVersion: owl.chthonios.org/v1
-kind: ObjectProperty
-metadata:
-  name: BACMRelToEntity
-  namespace: bacm
-spec:
-  rdfs:
-    range:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: BACMEntity
-    domain:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: BACMBinDirRelation
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelEntity
----
-apiVersion: owl.chthonios.org/v1
-kind: ObjectProperty
-metadata:
-  name: BusEleExtRel
-  namespace: bacm
-spec:
-  rdfs:
-    range:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: BusinessElement
-    domain:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: ExternalRelationship
+  bacm:
+    uuid: EAID_F1DB09A4_4C89_4808_A6A3_F2F9B2F86027
 ---
 apiVersion: owl.chthonios.org/v1
 kind: DatatypeProperty
 metadata:
-  name: abstract
+  name: BACMShortcut_constr
   namespace: bacm
 spec:
   rdfs:
-    range:
-      namespace: xsd
-      apiVersion: rdfs.chthonios.org/v1
-      kind: Datatype
-      name: boolean
-    domain:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: BusinessElement
----
-apiVersion: owl.chthonios.org/v1
-kind: ObjectProperty
-metadata:
-  name: aggregates_0
-  namespace: bacm
-spec:
-  rdfs:
-    range:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: BusinessElement
-    domain:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: BusinessElement
----
-apiVersion: owl.chthonios.org/v1
-kind: ObjectProperty
-metadata:
-  name: bacm_element
-  namespace: bacm
-spec:
-  rdfs:
-    range:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: BACMElement
-    domain:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: BACM_Model
----
-apiVersion: owl.chthonios.org/v1
-kind: ObjectProperty
-metadata:
-  name: class
-  namespace: bacm
-spec:
-  rdfs:
-    range:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: BusinessElement
-    domain:
-      namespace: bacm-smm
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: Scope
----
-apiVersion: owl.chthonios.org/v1
-kind: DatatypeProperty
-metadata:
-  name: constr
-  namespace: bacm
-spec:
-  rdfs:
+    label: BACMShortcut.constr
     range:
       namespace: xsd
       apiVersion: rdfs.chthonios.org/v1
@@ -171,181 +123,59 @@ spec:
       apiVersion: owl.chthonios.org/v1
       kind: Class
       name: BACMShortcut
----
-apiVersion: owl.chthonios.org/v1
-kind: DatatypeProperty
-metadata:
-  name: description
-  namespace: bacm
-spec:
-  rdfs:
-    range:
-      namespace: xsd
-      apiVersion: rdfs.chthonios.org/v1
-      kind: Datatype
-      name: string
-    domain:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: BACMElement
+  bacm:
+    uuid: EAID_9DCD4CAD_649C_44b7_9175_A4309A4019AE
 ---
 apiVersion: owl.chthonios.org/v1
 kind: ObjectProperty
 metadata:
-  name: element
+  name: BusEleExtRel
   namespace: bacm
 spec:
   rdfs:
+    label: BusEleExtRel
     range:
       namespace: bacm
       apiVersion: owl.chthonios.org/v1
       kind: Class
       name: BusinessElement
-    domain:
-      namespace: bacm-smm
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: Measurement
----
-apiVersion: owl.chthonios.org/v1
-kind: ObjectProperty
-metadata:
-  name: externalRelData
-  namespace: bacm
-spec:
-  rdfs:
-    range:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: ExternalData
     domain:
       namespace: bacm
       apiVersion: owl.chthonios.org/v1
       kind: Class
       name: ExternalRelationship
----
-apiVersion: owl.chthonios.org/v1
-kind: ObjectProperty
-metadata:
-  name: generalizes_0
-  namespace: bacm
-spec:
-  rdfs:
-    range:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: BusinessElement
-    domain:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: BusinessElement
+  bacm:
+    uuid: EAID_51324E2A_A2E8_4553_9FB5_F938FCA5C7BF
 ---
 apiVersion: owl.chthonios.org/v1
 kind: DatatypeProperty
 metadata:
-  name: language
+  name: BusinessElement_abstract
   namespace: bacm
 spec:
   rdfs:
+    label: BusinessElement.abstract
     range:
       namespace: xsd
       apiVersion: rdfs.chthonios.org/v1
       kind: Datatype
-      name: string
+      name: boolean
     domain:
       namespace: bacm
       apiVersion: owl.chthonios.org/v1
       kind: Class
-      name: ExternalRelationship
----
-apiVersion: owl.chthonios.org/v1
-kind: ObjectProperty
-metadata:
-  name: measure_library
-  namespace: bacm
-spec:
-  rdfs:
-    range:
-      namespace: bacm-smm
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: MeasureLibrary
-    domain:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: BACM_Model
+      name: BusinessElement
+  bacm:
+    uuid: EAID_1D7E9BB5_D307_4ec4_B060_AD82363693A1
 ---
 apiVersion: owl.chthonios.org/v1
 kind: DatatypeProperty
 metadata:
-  name: name
+  name: ExternalData_resourceIdentifier
   namespace: bacm
 spec:
   rdfs:
-    range:
-      namespace: xsd
-      apiVersion: rdfs.chthonios.org/v1
-      kind: Datatype
-      name: string
-    domain:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: BACMElement
----
-apiVersion: owl.chthonios.org/v1
-kind: ObjectProperty
-metadata:
-  name: nature
-  namespace: bacm
-spec:
-  rdfs:
-    range:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: BusinessElement
-    domain:
-      namespace: bacm-org
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: Responsible
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelEntity
----
-apiVersion: owl.chthonios.org/v1
-kind: ObjectProperty
-metadata:
-  name: owns_0
-  namespace: bacm
-spec:
-  rdfs:
-    range:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: BusinessElement
-    domain:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: BusinessElement
----
-apiVersion: owl.chthonios.org/v1
-kind: DatatypeProperty
-metadata:
-  name: resourceIdentifier
-  namespace: bacm
-spec:
-  rdfs:
+    label: ExternalData.resourceIdentifier
     range:
       namespace: xsd
       apiVersion: rdfs.chthonios.org/v1
@@ -356,32 +186,17 @@ spec:
       apiVersion: owl.chthonios.org/v1
       kind: Class
       name: ExternalData
----
-apiVersion: owl.chthonios.org/v1
-kind: ObjectProperty
-metadata:
-  name: smm_model
-  namespace: bacm
-spec:
-  rdfs:
-    range:
-      namespace: bacm-smm
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: SmmModel
-    domain:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: BACM_Model
+  bacm:
+    uuid: EAID_B08F9ECE_657B_4b2e_AB52_5E5C86C0F5EB
 ---
 apiVersion: owl.chthonios.org/v1
 kind: DatatypeProperty
 metadata:
-  name: specification
+  name: ExternalRelationship_language
   namespace: bacm
 spec:
   rdfs:
+    label: ExternalRelationship.language
     range:
       namespace: xsd
       apiVersion: rdfs.chthonios.org/v1
@@ -392,6 +207,254 @@ spec:
       apiVersion: owl.chthonios.org/v1
       kind: Class
       name: ExternalRelationship
+  bacm:
+    uuid: EAID_28DFCAC9_6725_42cf_BB1D_763D8F5C64C1
+---
+apiVersion: owl.chthonios.org/v1
+kind: DatatypeProperty
+metadata:
+  name: ExternalRelationship_specification
+  namespace: bacm
+spec:
+  rdfs:
+    label: ExternalRelationship.specification
+    range:
+      namespace: xsd
+      apiVersion: rdfs.chthonios.org/v1
+      kind: Datatype
+      name: string
+    domain:
+      namespace: bacm
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: ExternalRelationship
+  bacm:
+    uuid: EAID_A5EC45C7_8B21_4c3b_B56B_66EF7100DC10
+---
+apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
+  name: Responsible_nature
+  namespace: bacm
+spec:
+  rdfs:
+    label: Responsible.nature
+    range:
+      namespace: bacm
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: BusinessElement
+    domain:
+      namespace: bacm-org
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: Responsible
+  bacm:
+    uuid: EAID_77E73D84_1DE1_425e_B577_39C23CFF652D
+---
+apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
+  name: aggregates_0
+  namespace: bacm
+spec:
+  rdfs:
+    label: aggregates_0
+    range:
+      namespace: bacm
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: BusinessElement
+    domain:
+      namespace: bacm
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: BusinessElement
+  bacm:
+    uuid: EAID_AC2FBBD8_7706_4da4_B3EF_346822D5351A
+  skos:
+    definition: <b>Definition:</b> The <i>aggregates</i> association instance defines an undifferentiated and non-exclusive relationship between <i>BusinessElements</i> (in contrast with <i>owns</i> which
+      is an exclusive relationship).
+    example: <b>Constraint:</b> The <i>aggregates</i> association is restricted to <i>BusinessElement</i> concrete subtypes that are of the same type (see <i>BusinessElement</i>)
+  cmns-av:
+    usageNote: <b>Usage:</b> The <i>aggregates</i> association instance defines an undifferentiated and non-exclusive relationship between instances of <i>BusinessElement</i> allowing a <i>BusinessElement</i>
+      instance to be a collection of other <i>BusinessElement</i> instances.
+---
+apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
+  name: bacm_element
+  namespace: bacm
+spec:
+  rdfs:
+    label: bacm_element
+    range:
+      namespace: bacm
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: BACMElement
+    domain:
+      namespace: bacm
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: BACM_Model
+  bacm:
+    uuid: EAID_D93E6CA4_1A3D_4149_8FAB_F997A40A7013
+  skos:
+    definition: <b>Definition:</b> <i>bacm_element </i>links the <i>BACM_Model </i>to all of the <i>BACMElements </i>contained in a model.
+  cmns-av:
+    usageNote: "<b>Usage:</b> This association should be interpreted to include all n-ary associations, associations stereotyped &lt;class&gt;&gt; and classes stereotyped &lt;&lt;association&gt;&gt;. The\
+      \ translation of this model to MOF creates classes representing these types of associations that are not allowed in MOF and these classes specifically inherit from <i>BusinessElement</i>.\r\nThis\
+      \ association is exclusive; <i>BACMElements</i> are not allowed to be shared in different <i>BACM_Models</i>"
+---
+apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
+  name: class
+  namespace: bacm
+spec:
+  rdfs:
+    label: class
+    range:
+      namespace: bacm
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: BusinessElement
+    domain:
+      namespace: bacm-smm
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: Scope
+  bacm:
+    uuid: EAID_25DDF585_911A_417a_AD62_0B86A679C1F4
+---
+apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
+  name: element
+  namespace: bacm
+spec:
+  rdfs:
+    label: element
+    range:
+      namespace: bacm
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: BusinessElement
+    domain:
+      namespace: bacm-smm
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: Measurement
+  bacm:
+    uuid: EAID_1E68BF8F_BB82_4e30_9E07_B7E4AB872B86
+  cmns-av:
+    usageNote: "<b>Definieion:</b> The <i>measurand </i>association specializes the <i>SMM::measurand</i> association to associate a <i>SMM::Measurement</i> with a <i>BusinessElement</i>.\r\n<b>Usage:</b>\
+      \ Any n-ary association, class stereotyped as &lt;&lt;association&gt;&gt; or association stereotyped as &lt;&lt;class&gt;&gt; should be treated as a <i>BusinessElement </i>target of this association."
+---
+apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
+  name: externalRelData
+  namespace: bacm
+spec:
+  rdfs:
+    label: externalRelData
+    range:
+      namespace: bacm
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: ExternalData
+    domain:
+      namespace: bacm
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: ExternalRelationship
+  bacm:
+    uuid: EAID_6A772CEC_3894_4678_83F4_D459E2BF1724
+---
+apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
+  name: measure_library
+  namespace: bacm
+spec:
+  rdfs:
+    label: measure_library
+    range:
+      namespace: bacm-smm
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: MeasureLibrary
+    domain:
+      namespace: bacm
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: BACM_Model
+  bacm:
+    uuid: EAID_985FD00C_3413_4c92_BFAB_0E6F4E7DE5AD
+---
+apiVersion: owl.chthonios.org/v1
+kind: AnnotationProperty
+metadata:
+  name: owns
+  namespace: bacm
+spec:
+  rdfs:
+    label: owns
+  dcterms:
+    description: "The owns annotation property marks \r\n                  t-box composition; if the subject of an owns annotation \r\n                  property is removed from the ontology, then the\r\
+      \n                  transitive closure of the object elements should also \r\n                  be removed from the ontology"
+---
+apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
+  name: owns_0
+  namespace: bacm
+spec:
+  rdfs:
+    label: owns_0
+    subPropertyOf: mof2rdf:hasPart
+    range:
+      namespace: bacm
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: BusinessElement
+    domain:
+      namespace: bacm
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: BusinessElement
+  bacm:
+    uuid: EAID_07E933A2_D4E6_4c86_893C_31618A974B69
+  skos:
+    definition: <b>Definition:</b> The <i>owns </i>association instance defines an undifferentiated and exclusive relationship between <i>BusinessElements</i> (in contrast with <i>aggregates </i>which is
+      a non-exclusive relationship).
+    example: <b>Constraint:</b> The <i>owns </i>association is restricted to <i>BusinessElement</i> concrete subtypes that are of the same type (see <i>BusinessElement</i>).
+  cmns-av:
+    usageNote: <b>Usage:</b> The <i>owns </i>association instance defines an undifferentiated and exclusive relationship between instances of <i>BusinessElement</i> allowing a <i>BusinessElement</i> instance
+      to be a container of other <i>BusinessElement</i> instances.
+---
+apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
+  name: smm_model
+  namespace: bacm
+spec:
+  rdfs:
+    label: smm_model
+    range:
+      namespace: bacm-smm
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: SmmModel
+    domain:
+      namespace: bacm
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: BACM_Model
+  bacm:
+    uuid: EAID_1B38B335_F4D7_44bb_BCB3_837C3A03B105
 ---
 apiVersion: owl.chthonios.org/v1
 kind: ObjectProperty
@@ -400,6 +463,7 @@ metadata:
   namespace: bacm
 spec:
   rdfs:
+    label: strategy_choices
     range:
       namespace: bacm-sgy
       apiVersion: owl.chthonios.org/v1
@@ -410,3 +474,21 @@ spec:
       apiVersion: owl.chthonios.org/v1
       kind: Class
       name: BACM_Model
+  bacm:
+    uuid: EAID_97ABA972_072C_492f_82DA_F71D463E6395
+  skos:
+    definition: '<b>Definition:</b> <i>strategy_choices </i>links a set of <i>StrategyChoices </i>to a <i>BACMModel</i>.  '
+  cmns-av:
+    usageNote: <b>Usage:</b> To facilitate reuse of the BACM model in different strategy situations, multiple <i>StrategyChoices </i>may be associated with a <i>BACMModel</i>
+---
+apiVersion: owl.chthonios.org/v1
+kind: AnnotationProperty
+metadata:
+  name: uuid
+  namespace: bacm
+spec:
+  rdfs:
+    label: uuid
+  dcterms:
+    description: "The uuid annotation property\r\n                  object associates a UUID (type 4) with each entity and\r\n                  property in the ontology. Note that each such entity\r\n \
+      \                 also is equivalenced to a qname of the form bacm:{uuid}. "

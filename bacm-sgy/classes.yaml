@@ -8,42 +8,57 @@ metadata:
 spec:
   rdfs:
     subClassOf:
-    - namespace: owl
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: Thing
     - rdf:
         type: owl:Restriction
       owl:
         onProperty:
           owl:
-            inverseOf: bacm-sgy:to_baseline_2
+            inverseOf: bacm-sgy:baseline_2_to_baseline_2
         onClass: bacm-sgy:baseline_2
-        minQualifiedCardinality: 0
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
         onProperty:
           owl:
-            inverseOf: bacm-sgy:to_impacts_1
-        onClass: bacm-sgy:impacts_1
-        minQualifiedCardinality: 0
+            inverseOf: bacm-sgy:uses_1_to_uses_1
+        onClass: bacm-sgy:uses_1
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
         onProperty:
           owl:
-            inverseOf: bacm-sgy:to_baseline_0
+            inverseOf: bacm-sgy:baseline_0_to_baseline_0
         onClass: bacm-sgy:baseline_0
-        minQualifiedCardinality: 0
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
         onProperty:
           owl:
-            inverseOf: bacm-sgy:to_impacts_0
-        onClass: bacm-sgy:impacts_0
-        minQualifiedCardinality: 0
+            inverseOf: bacm-sgy:baseline_5_to_baseline_5
+        onClass: bacm-sgy:baseline_5
+        minCardinality: 0
+    - rdf:
+        type: owl:Restriction
+      owl:
+        onProperty:
+          owl:
+            inverseOf: bacm-sgy:baseline_4_to_baseline_4
+        onClass: bacm-sgy:baseline_4
+        minCardinality: 0
+    - rdf:
+        type: owl:Restriction
+      owl:
+        onProperty:
+          owl:
+            inverseOf: bacm-sgy:uses_0_to_uses_0
+        onClass: bacm-sgy:uses_0
+        minCardinality: 0
+    label: AbstractOperatingModel
+  bacm:
+    uuid: EAID_68E772F9_B4BF_4226_82C7_17F1AF72F739
   skos:
     definition: '<b>Definition: </b><i>AbstractOperatingModel </i>is an abstract metaclass whose concrete specializations are the model elements of the operating model (see the AbstractOperatingModel diagram).
       This metaclass groups together the concrete metaclasses that may be <i>impacted </i>by a <i>Means </i>or <i>Initiative </i>or <i>baselined </i>by <i>Ends </i>or <i>Changes</i>'
@@ -63,26 +78,25 @@ metadata:
 spec:
   rdfs:
     subClassOf:
-    - namespace: owl
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: Thing
     - rdf:
         type: owl:Restriction
       owl:
         onProperty:
           owl:
-            inverseOf: bacm-sgy:to_baseline_1
+            inverseOf: bacm-sgy:baseline_1_to_baseline_1
         onClass: bacm-sgy:baseline_1
-        minQualifiedCardinality: 0
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
         onProperty:
           owl:
-            inverseOf: bacm-sgy:to_baseline_3
+            inverseOf: bacm-sgy:baseline_3_to_baseline_3
         onClass: bacm-sgy:baseline_3
-        minQualifiedCardinality: 0
+        minCardinality: 0
+    label: AbstractValueModel
+  bacm:
+    uuid: EAID_6A5E896C_A3C5_4c60_9426_24A44182E3A3
   skos:
     definition: '<b>Definition: </b>The <i>AbstractValueModel </i>represents the value-related concepts that the <i>Means </i>and <i>Initiative </i>behaviors seek to achieve by changes made to the <i>AbstractOperatingModel</i>. '
   cmns-av:
@@ -99,54 +113,59 @@ metadata:
 spec:
   rdfs:
     subClassOf:
-    - namespace: bacm
+    - namespace: bacm-cap
       apiVersion: owl.chthonios.org/v1
       kind: Class
-      name: BACMPlainEntity
-    - namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: AbstractResult
+      name: InformationItem
+    - rdf:
+        type: owl:Restriction
+      owl:
+        onProperty: bacm-sgy:Change_resultStatement
+        onDataRange: xsd:string
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
         onProperty:
           owl:
-            inverseOf: bacm-sgy:from_baseline_2
+            inverseOf: bacm-sgy:baseline_2_from_baseline_2
         onClass: bacm-sgy:baseline_2
-        minQualifiedCardinality: 0
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
         onProperty:
           owl:
-            inverseOf: bacm-sgy:from_baseline_3
+            inverseOf: bacm-sgy:baseline_3_from_baseline_3
         onClass: bacm-sgy:baseline_3
-        minQualifiedCardinality: 0
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
         onProperty:
           owl:
-            inverseOf: bacm-sgy:from_implements_2
+            inverseOf: bacm-sgy:implements_2_from_implements_2
         onClass: bacm-sgy:implements_2
-        minQualifiedCardinality: 0
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
         onProperty:
           owl:
-            inverseOf: bacm-sgy:to_expects_1
+            inverseOf: bacm-sgy:expects_1_to_expects_1
         onClass: bacm-sgy:expects_1
-        minQualifiedCardinality: 0
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
         onProperty:
           owl:
-            inverseOf: bacm-sgy:to_needs_2
+            inverseOf: bacm-sgy:needs_2_to_needs_2
         onClass: bacm-sgy:needs_2
-        minQualifiedCardinality: 0
+        minCardinality: 0
+    label: Change
+  bacm:
+    uuid: EAID_77BF1617_4B0D_48ee_857A_766B572F2C44
   skos:
     definition: '<b>Definition: </b><i>Change </i>represents desired states of business value and results as represented by the <i>baselined </i>elements of the <i>AbstractOperatingModel </i>and the <i>AbstractValueModel</i>.
       These states are expected to result from the changes described by the Initiatives.'
@@ -156,19 +175,42 @@ spec:
 apiVersion: owl.chthonios.org/v1
 kind: Class
 metadata:
+  name: Directive
+  namespace: bacm-sgy
+spec:
+  rdfs:
+    subClassOf:
+      namespace: bacm-sgy
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: Means
+    label: Directive
+  bacm:
+    uuid: EAID_FB0B1A46_26DB_40ae_813C_D1A0E982C8E3
+  skos:
+    definition: "<b>Definition:</b> <i>Directive </i>represents constraints (<i>impacts_0</i>) on <i>AbstractOperatingModel </i>elements that require or prohibit actions or states.\r\n"
+  cmns-av:
+    usageNote: <b>Usage:</b> <i>Directive </i>is a kind of Means that represents policy or regulation that is incorporated in a <i>StrategyModel</i>. <i>Directive </i>is also intended to be linked with
+      the Directive class in the BMM metamodel
+---
+apiVersion: owl.chthonios.org/v1
+kind: Class
+metadata:
   name: Ends
   namespace: bacm-sgy
 spec:
   rdfs:
     subClassOf:
-    - namespace: bacm
+    - namespace: bacm-cap
       apiVersion: owl.chthonios.org/v1
       kind: Class
-      name: BACMPlainEntity
-    - namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: AbstractResult
+      name: InformationItem
+    - rdf:
+        type: owl:Restriction
+      owl:
+        onProperty: bacm-sgy:Ends_resultStatement
+        onDataRange: xsd:string
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
@@ -176,47 +218,50 @@ spec:
           owl:
             inverseOf: bacm-sgy:aggregates_5
         onClass: bacm-sgy:StrategyModel
-        minQualifiedCardinality: 0
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
         onProperty:
           owl:
-            inverseOf: bacm-sgy:from_baseline_0
+            inverseOf: bacm-sgy:baseline_0_from_baseline_0
         onClass: bacm-sgy:baseline_0
-        minQualifiedCardinality: 0
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
         onProperty:
           owl:
-            inverseOf: bacm-sgy:from_baseline_1
+            inverseOf: bacm-sgy:baseline_1_from_baseline_1
         onClass: bacm-sgy:baseline_1
-        minQualifiedCardinality: 0
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
         onProperty:
           owl:
-            inverseOf: bacm-sgy:to_implements_2
+            inverseOf: bacm-sgy:implements_2_to_implements_2
         onClass: bacm-sgy:implements_2
-        minQualifiedCardinality: 0
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
         onProperty:
           owl:
-            inverseOf: bacm-sgy:from_needs_1
+            inverseOf: bacm-sgy:needs_1_from_needs_1
         onClass: bacm-sgy:needs_1
-        minQualifiedCardinality: 0
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
         onProperty:
           owl:
-            inverseOf: bacm-sgy:to_expects_0
+            inverseOf: bacm-sgy:expects_0_to_expects_0
         onClass: bacm-sgy:expects_0
-        minQualifiedCardinality: 0
+        minCardinality: 0
+    label: Ends
+  bacm:
+    uuid: EAID_FCA870B1_77D8_46b6_979A_92A411EF96F8
   skos:
     definition: '<b>Definition: </b><i>Ends </i>represent changes to elements representing business values, such as <i>ValuePropositions</i>., <i>ValueItems </i>and <i>ValueCharacteristics</i>. <i>Ends
       </i>also represent changes to business results (i.e. <i>Outcomes</i>, <i>BusinessObjects</i>, <i>InformationItems </i>and <i>ProductOfferings</i>). These element types derive from <i>AbstractOperatingModel
@@ -233,62 +278,59 @@ metadata:
 spec:
   rdfs:
     subClassOf:
-    - namespace: bacm
+    - namespace: bacm-cap
       apiVersion: owl.chthonios.org/v1
       kind: Class
-      name: BACMPlainEntity
-    - namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: AbstractAction
+      name: InformationItem
+    - rdf:
+        type: owl:Restriction
+      owl:
+        onProperty: bacm-sgy:Initiative_actionStatement
+        onDataRange: xsd:string
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
         onProperty:
           owl:
-            inverseOf: bacm-cap:from_require_1
-        onClass: bacm-cap:require_1
-        minQualifiedCardinality: 0
+            inverseOf: bacm-sgy:uses_1_from_uses_1
+        onClass: bacm-sgy:uses_1
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
         onProperty:
           owl:
-            inverseOf: bacm-cap:to_implements_3
-        onClass: bacm-cap:implements_3
-        minQualifiedCardinality: 0
+            inverseOf: bacm-sgy:baseline_5_from_baseline_5
+        onClass: bacm-sgy:baseline_5
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
         onProperty:
           owl:
-            inverseOf: bacm-sgy:from_impacts_1
-        onClass: bacm-sgy:impacts_1
-        minQualifiedCardinality: 0
-    - rdf:
-        type: owl:Restriction
-      owl:
-        onProperty:
-          owl:
-            inverseOf: bacm-sgy:from_expects_1
+            inverseOf: bacm-sgy:expects_1_from_expects_1
         onClass: bacm-sgy:expects_1
-        minQualifiedCardinality: 0
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
         onProperty:
           owl:
-            inverseOf: bacm-sgy:from_needs_2
+            inverseOf: bacm-sgy:needs_2_from_needs_2
         onClass: bacm-sgy:needs_2
-        minQualifiedCardinality: 0
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
         onProperty:
           owl:
-            inverseOf: bacm-sgy:from_implements_4
+            inverseOf: bacm-sgy:implements_4_from_implements_4
         onClass: bacm-sgy:implements_4
-        minQualifiedCardinality: 0
+        minCardinality: 0
+    label: Initiative
+  bacm:
+    uuid: EAID_90A0133C_C5DA_48ff_B351_04DAAD24B672
   skos:
     definition: '<b>Definition: </b><i>Initiatives </i>represent plans to change business functions in order to achieve the business results described by <i>Changes</i>. <i>Initiatives </i>should be linked
       to the expected <i>Changes </i>with the expects association.'
@@ -303,22 +345,16 @@ metadata:
 spec:
   rdfs:
     subClassOf:
-    - namespace: bacm
+    - namespace: bacm-cap
       apiVersion: owl.chthonios.org/v1
       kind: Class
-      name: AbstractAction
-    - namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: BACMPlainEntity
+      name: InformationItem
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty:
-          owl:
-            inverseOf: bacm-cap:from_require_0
-        onClass: bacm-cap:require_0
-        minQualifiedCardinality: 0
+        onProperty: bacm-sgy:Means_actionStatement
+        onDataRange: xsd:string
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
@@ -326,39 +362,50 @@ spec:
           owl:
             inverseOf: bacm-sgy:aggregates_4
         onClass: bacm-sgy:StrategyModel
-        minQualifiedCardinality: 0
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
         onProperty:
           owl:
-            inverseOf: bacm-sgy:from_impacts_0
-        onClass: bacm-sgy:impacts_0
-        minQualifiedCardinality: 0
+            inverseOf: bacm-sgy:baseline_4_from_baseline_4
+        onClass: bacm-sgy:baseline_4
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
         onProperty:
           owl:
-            inverseOf: bacm-sgy:to_needs_1
+            inverseOf: bacm-sgy:uses_0_from_uses_0
+        onClass: bacm-sgy:uses_0
+        minCardinality: 0
+    - rdf:
+        type: owl:Restriction
+      owl:
+        onProperty:
+          owl:
+            inverseOf: bacm-sgy:needs_1_to_needs_1
         onClass: bacm-sgy:needs_1
-        minQualifiedCardinality: 0
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
         onProperty:
           owl:
-            inverseOf: bacm-sgy:from_expects_0
+            inverseOf: bacm-sgy:expects_0_from_expects_0
         onClass: bacm-sgy:expects_0
-        minQualifiedCardinality: 0
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
         onProperty:
           owl:
-            inverseOf: bacm-sgy:to_implements_4
+            inverseOf: bacm-sgy:implements_4_to_implements_4
         onClass: bacm-sgy:implements_4
-        minQualifiedCardinality: 0
+        minCardinality: 0
+    label: Means
+  bacm:
+    uuid: EAID_05C1FB19_64A0_4977_9393_575695376E52
   skos:
     definition: '<b>Definition: </b><i>Means </i>represent possible behaviors that will change functional elements of the business (represented by <i>Capabilities</i>, <i>CapabilityBehaviors</i>, <i>CapabilityImplementations</i>,
       <i>Processes</i>, <i>Activities</i>, <i>Roles</i>, <i>Performers </i>and <i>Resources</i>). These changes are expected to produce the changes represented by the <i>Ends</i>. Each <i>End </i>should
@@ -381,17 +428,20 @@ spec:
     - rdf:
         type: owl:Restriction
       owl:
+        onProperty: bacm-sgy:alternative
+        onClass: bacm-sgy:StrategyModel
+        minCardinality: 0
+    - rdf:
+        type: owl:Restriction
+      owl:
         onProperty:
           owl:
             inverseOf: bacm:strategy_choices
         onClass: bacm:BACM_Model
-        qualifiedCardinality: 1
-    - rdf:
-        type: owl:Restriction
-      owl:
-        onProperty: bacm-sgy:alternative
-        onClass: bacm-sgy:StrategyModel
-        minQualifiedCardinality: 0
+        cardinality: 1
+    label: StrategyChoices
+  bacm:
+    uuid: EAID_28224BFA_8C39_4470_BA8C_358BA77D7331
   skos:
     definition: '<b>Definition: </b>The <i>StrategyChoices </i>represents a suite of strategies that can be evaluated for selection. Each <i>StrategyModel </i>in a <i>StrategyChoices </i>element shall be
       considered as alternatives. Alternative <i>StrategyModels </i>may share <i>Means</i>, <i>Ends</i>, <i>Initiatives </i>and <i>Changes</i>.'
@@ -406,10 +456,22 @@ metadata:
 spec:
   rdfs:
     subClassOf:
-    - namespace: bacm
+    - namespace: bacm-cap
       apiVersion: owl.chthonios.org/v1
       kind: Class
-      name: BACMPlainEntity
+      name: InformationItem
+    - rdf:
+        type: owl:Restriction
+      owl:
+        onProperty: bacm-sgy:aggregates_5
+        onClass: bacm-sgy:Ends
+        minCardinality: 0
+    - rdf:
+        type: owl:Restriction
+      owl:
+        onProperty: bacm-sgy:aggregates_4
+        onClass: bacm-sgy:Means
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
@@ -417,19 +479,10 @@ spec:
           owl:
             inverseOf: bacm-sgy:alternative
         onClass: bacm-sgy:StrategyChoices
-        minQualifiedCardinality: 0
-    - rdf:
-        type: owl:Restriction
-      owl:
-        onProperty: bacm-sgy:aggregates_5
-        onClass: bacm-sgy:Ends
-        minQualifiedCardinality: 0
-    - rdf:
-        type: owl:Restriction
-      owl:
-        onProperty: bacm-sgy:aggregates_4
-        onClass: bacm-sgy:Means
-        minQualifiedCardinality: 0
+        minCardinality: 0
+    label: StrategyModel
+  bacm:
+    uuid: EAID_F3EDBF31_29F8_41c8_84CA_E5FA03F9C80E
   skos:
     definition: '<b>Definition: </b><i>StrategyModel </i>is a collection of <i>Means </i>and <i>Ends </i>and the <i>Initiatives </i>and <i>Changes </i>implementing the <i>Means </i>and <i>Ends</i>. It represents
       a single, coherent and complete strategy.'
@@ -452,17 +505,20 @@ spec:
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm-sgy:from_baseline_0
+        onProperty: bacm-sgy:baseline_0_from_baseline_0
         onClass: bacm-sgy:Ends
-        minQualifiedCardinality: 0
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm-sgy:to_baseline_0
+        onProperty: bacm-sgy:baseline_0_to_baseline_0
         onClass: bacm-sgy:AbstractOperatingModel
-        minQualifiedCardinality: 0
+        minCardinality: 0
+    label: baseline_0
+  bacm:
+    uuid: EAID_495C72C4_41B5_473e_8192_BC7E15AA4CD1
   skos:
-    definition: '<b>Definition:</b> The <i>baseline </i>association links one or more operating model elements representing business results to change objectives represented by the <i>Ends</i>. '
+    definition: '<b>Definition:</b> The <i>baseline_0 </i>association links one or more operating model elements representing business results to change objectives represented by the <i>Ends</i>. '
   cmns-av:
     usageNote: <b>Usage:</b> An operating model <i>Outcome </i>(e.g. cost of executing an activity) is the baseline for an <i>End </i>(e,g, a 10% reduction in the cost of executing the activity)
 ---
@@ -481,18 +537,18 @@ spec:
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm-sgy:from_baseline_1
+        onProperty: bacm-sgy:baseline_1_from_baseline_1
         onClass: bacm-sgy:Ends
-        minQualifiedCardinality: 0
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm-sgy:to_baseline_1
+        onProperty: bacm-sgy:baseline_1_to_baseline_1
         onClass: bacm-sgy:AbstractValueModel
-        minQualifiedCardinality: 0
-  skos:
-    definition: <b>Definition:</b> The <i>baseline </i>association links a value model element (e.g. a <i>ValueProposition </i>where the price of a product is equal to the competitive average price) to
-      an <i>End </i>(e.g. an <i>End </i>that reduces the price of a product to 5% below the competitive average)
+        minCardinality: 0
+    label: baseline_1
+  bacm:
+    uuid: EAID_13A0F8CF_B39C_439c_AE0A_40A28D8B9141
 ---
 apiVersion: owl.chthonios.org/v1
 kind: Class
@@ -509,17 +565,20 @@ spec:
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm-sgy:from_baseline_2
+        onProperty: bacm-sgy:baseline_2_from_baseline_2
         onClass: bacm-sgy:Change
-        minQualifiedCardinality: 0
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm-sgy:to_baseline_2
+        onProperty: bacm-sgy:baseline_2_to_baseline_2
         onClass: bacm-sgy:AbstractOperatingModel
-        minQualifiedCardinality: 0
+        minCardinality: 0
+    label: baseline_2
+  bacm:
+    uuid: EAID_1C3CE950_4CF1_45aa_9CE9_11A5F382CCC5
   skos:
-    definition: '<b>Definition:</b> The <i>baseline </i>association links one or more operating model elements representing business results to change objectives represented by the <i>Changes</i>. '
+    definition: '<b>Definition:</b> The <i>baseline_2 </i>association links one or more operating model elements representing business results to change objectives represented by the <i>Changes</i>. '
   cmns-av:
     usageNote: <b>Usage:</b> An operating model <i>Outcome </i>(e.g. cost of executing an activity) is the baseline for a <i>Change </i>(e,g, a 5% reduction in the cost of executing the activity as a result
       of purchasing a new robot)
@@ -539,18 +598,87 @@ spec:
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm-sgy:from_baseline_3
+        onProperty: bacm-sgy:baseline_3_from_baseline_3
         onClass: bacm-sgy:Change
-        minQualifiedCardinality: 0
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm-sgy:to_baseline_3
+        onProperty: bacm-sgy:baseline_3_to_baseline_3
         onClass: bacm-sgy:AbstractValueModel
-        minQualifiedCardinality: 0
+        minCardinality: 0
+    label: baseline_3
+  bacm:
+    uuid: EAID_B60092D2_24BF_4231_9A38_6A4232E37F21
+---
+apiVersion: owl.chthonios.org/v1
+kind: Class
+metadata:
+  name: baseline_4
+  namespace: bacm-sgy
+spec:
+  rdfs:
+    subClassOf:
+    - namespace: bacm
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: BACMBinDirRelation
+    - rdf:
+        type: owl:Restriction
+      owl:
+        onProperty: bacm-sgy:baseline_4_from_baseline_4
+        onClass: bacm-sgy:Means
+        minCardinality: 0
+    - rdf:
+        type: owl:Restriction
+      owl:
+        onProperty: bacm-sgy:baseline_4_to_baseline_4
+        onClass: bacm-sgy:AbstractOperatingModel
+        minCardinality: 0
+    label: baseline_4
+  bacm:
+    uuid: EAID_6AA681FD_B657_477b_A3E6_F75075D5C24F
   skos:
-    definition: <b>Definition:</b> The <i>baseline </i>association links a value model element (e.g. a <i>ValueProposition </i>where the price of a product is equal to the competitive average price) to
-      a change (e.g. a change that reduces the price of a product by 5% ).
+    definition: "<b>Definition:</b> The <i>baseline_4 </i>relationship represents the change impact that the <i>Means </i>is expected to have on the concepts of the <i>AbstractOperatingModel</i>.\r\n"
+  cmns-av:
+    usageNote: <b>Usage:</b> This <i>baseline_4 </i>relationship is typically used to record the change impact of a <i>Means </i>on selected concepts of the <i>AbstractOperatingModel</i>. A change impact
+      describes proposed changes to the selected <i>AbstractOperatingModel </i>concepts. Note that this may include <i>uses_0 </i>selected elements of the <i>AbstractOperatingModel </i>concepts when a concept
+      is both used and changed by the <i>Means</i>
+---
+apiVersion: owl.chthonios.org/v1
+kind: Class
+metadata:
+  name: baseline_5
+  namespace: bacm-sgy
+spec:
+  rdfs:
+    subClassOf:
+    - namespace: bacm
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: BACMBinDirRelation
+    - rdf:
+        type: owl:Restriction
+      owl:
+        onProperty: bacm-sgy:baseline_5_from_baseline_5
+        onClass: bacm-sgy:Initiative
+        minCardinality: 0
+    - rdf:
+        type: owl:Restriction
+      owl:
+        onProperty: bacm-sgy:baseline_5_to_baseline_5
+        onClass: bacm-sgy:AbstractOperatingModel
+        minCardinality: 0
+    label: baseline_5
+  bacm:
+    uuid: EAID_4E899D6A_5C03_422d_A6DA_6106E272A44B
+  skos:
+    definition: "<b>Definition:</b> The <i>baseline_5 </i>relationship represents the change impact that the <i>Initiative </i>is expected to have on the concepts of the <i>AbstractOperatingModel</i>.\r\
+      \n"
+  cmns-av:
+    usageNote: <b>Usage:</b> This <i>baseline_5 </i>relationship is typically used to record the change impact of an <i>Initiative </i>on selected concepts of the <i>AbstractOperatingModel</i>. A change
+      impact describes proposed changes to the selected <i>AbstractOperatingModel </i>concepts. Note that this may include <i>uses_0 </i>selected elements of the <i>AbstractOperatingModel </i>concepts when
+      a concept is both used and changed by the <i>Initiative</i>.
 ---
 apiVersion: owl.chthonios.org/v1
 kind: Class
@@ -567,17 +695,20 @@ spec:
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm-sgy:from_expects_0
+        onProperty: bacm-sgy:expects_0_from_expects_0
         onClass: bacm-sgy:Means
-        minQualifiedCardinality: 0
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm-sgy:to_expects_0
+        onProperty: bacm-sgy:expects_0_to_expects_0
         onClass: bacm-sgy:Ends
-        minQualifiedCardinality: 0
+        minCardinality: 0
+    label: expects_0
+  bacm:
+    uuid: EAID_6C695A89_1019_4e97_B70A_59A393A7AD5E
   skos:
-    definition: <b>Definition:</b> The <i>expects </i>association represents that one or more Ends are expected to result from the changes described in the Means.
+    definition: <b>Definition:</b> The <i>expects_0 </i>association represents that one or more Ends are expected to result from the changes described in the Means.
   cmns-av:
     usageNote: "<b>Usage:</b> This association must be instanced as an association classifier so that the modeler can express:\r\n<ul>\r\n <li>a rationale for the expectation;</li>\r\n <li>note the likely\
       \ influences of environmental factors, including competitive responses and regulatory actions</li>\r\n <li>risks and risk avoidance activities</li>\r\n</ul>\r\nExpressing these concerns may require\
@@ -598,71 +729,18 @@ spec:
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm-sgy:from_expects_1
+        onProperty: bacm-sgy:expects_1_from_expects_1
         onClass: bacm-sgy:Initiative
-        minQualifiedCardinality: 0
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm-sgy:to_expects_1
+        onProperty: bacm-sgy:expects_1_to_expects_1
         onClass: bacm-sgy:Change
-        minQualifiedCardinality: 0
-  skos:
-    definition: <b>Definition:</b> The <i>expects </i>association links one or more Changes that are expected to result from the Means described changes
----
-apiVersion: owl.chthonios.org/v1
-kind: Class
-metadata:
-  name: impacts_0
-  namespace: bacm-sgy
-spec:
-  rdfs:
-    subClassOf:
-    - namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: BACMBinDirRelation
-    - rdf:
-        type: owl:Restriction
-      owl:
-        onProperty: bacm-sgy:from_impacts_0
-        onClass: bacm-sgy:Means
-        minQualifiedCardinality: 0
-    - rdf:
-        type: owl:Restriction
-      owl:
-        onProperty: bacm-sgy:to_impacts_0
-        onClass: bacm-sgy:AbstractOperatingModel
-        minQualifiedCardinality: 0
-  skos:
-    definition: <b>Definition:</b> The <i>impacts </i>association links a <i>Means </i>(description of changes to be made to business operations) to the operating model elements that will be impacted (changed)
----
-apiVersion: owl.chthonios.org/v1
-kind: Class
-metadata:
-  name: impacts_1
-  namespace: bacm-sgy
-spec:
-  rdfs:
-    subClassOf:
-    - namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: BACMBinDirRelation
-    - rdf:
-        type: owl:Restriction
-      owl:
-        onProperty: bacm-sgy:from_impacts_1
-        onClass: bacm-sgy:Initiative
-        minQualifiedCardinality: 0
-    - rdf:
-        type: owl:Restriction
-      owl:
-        onProperty: bacm-sgy:to_impacts_1
-        onClass: bacm-sgy:AbstractOperatingModel
-        minQualifiedCardinality: 0
-  skos:
-    definition: <b>Definition:</b> The <i>impacts </i>association links <i>Initiatives </i>(planned changes to operating model elements) to the operating model elements impacted (changed) by the <i>Initiatives</i>
+        minCardinality: 0
+    label: expects_1
+  bacm:
+    uuid: EAID_4762ACBE_3B7E_4ce5_A2E3_8AB91CD9F694
 ---
 apiVersion: owl.chthonios.org/v1
 kind: Class
@@ -679,15 +757,18 @@ spec:
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm-sgy:to_implements_2
+        onProperty: bacm-sgy:implements_2_to_implements_2
         onClass: bacm-sgy:Ends
-        minQualifiedCardinality: 0
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm-sgy:from_implements_2
+        onProperty: bacm-sgy:implements_2_from_implements_2
         onClass: bacm-sgy:Change
-        minQualifiedCardinality: 0
+        minCardinality: 0
+    label: implements_2
+  bacm:
+    uuid: EAID_1E16DACA_9B7B_4754_B90D_53078FED9CA2
   cmns-av:
     usageNote: This "implements" meta-association links a desired end of a strategy to the specific changes that are expected to result in the achievement of the end.
 ---
@@ -706,17 +787,18 @@ spec:
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm-sgy:to_implements_4
+        onProperty: bacm-sgy:implements_4_to_implements_4
         onClass: bacm-sgy:Means
-        minQualifiedCardinality: 0
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm-sgy:from_implements_4
+        onProperty: bacm-sgy:implements_4_from_implements_4
         onClass: bacm-sgy:Initiative
-        minQualifiedCardinality: 0
-  skos:
-    definition: <b>Definition:</b> The <i>implements </i>association represents the assertion that an <i>initiative</i> implements a <i>Means</i>
+        minCardinality: 0
+    label: implements_4
+  bacm:
+    uuid: EAID_C7D9D714_EB57_411a_A114_15C4282C063D
 ---
 apiVersion: owl.chthonios.org/v1
 kind: Class
@@ -733,17 +815,20 @@ spec:
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm-sgy:to_needs_1
+        onProperty: bacm-sgy:needs_1_to_needs_1
         onClass: bacm-sgy:Means
-        minQualifiedCardinality: 0
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm-sgy:from_needs_1
+        onProperty: bacm-sgy:needs_1_from_needs_1
         onClass: bacm-sgy:Ends
-        minQualifiedCardinality: 0
+        minCardinality: 0
+    label: needs_1
+  bacm:
+    uuid: EAID_4E035E45_B8B8_4526_B9D9_A6D9B8AC735A
   skos:
-    definition: <b>Definition:</b> The <i>needs </i>association represents that one or more Ends are needed  to enable the performance of the Means
+    definition: <b>Definition:</b> The <i>needs_1 </i>association represents that one or more Ends are needed  to enable the performance of the Means
   cmns-av:
     usageNote: "<b>Usage:</b> This association must be instanced as an association classifier so that the modeler can express:\r\n<ul>\r\n <li>a rationale for the expectation;</li>\r\n <li>note the likely\
       \ influences of environmental factors, including competitive responses and regulatory actions</li>\r\n <li>risks and risk avoidance activities</li>\r\n</ul>\r\nExpressing these concerns may require\
@@ -764,18 +849,89 @@ spec:
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm-sgy:from_needs_2
+        onProperty: bacm-sgy:needs_2_from_needs_2
         onClass: bacm-sgy:Initiative
-        minQualifiedCardinality: 0
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm-sgy:to_needs_2
+        onProperty: bacm-sgy:needs_2_to_needs_2
         onClass: bacm-sgy:Change
-        minQualifiedCardinality: 0
+        minCardinality: 0
+    label: needs_2
+  bacm:
+    uuid: EAID_BFEA55C3_85A6_464a_AB08_23582F6CC2D4
   skos:
     definition: <b>Definition:</b> The <i>needs </i>association represents that one or more <i>Changes </i>are needed  to enable the performance of the Initiatives.
   cmns-av:
     usageNote: "<b>Usage:</b> This association must be instanced as an association classifier so that the modeler can express:\r\n<ul>\r\n <li>a rationale for the expectation;</li>\r\n <li>note the likely\
       \ influences of environmental factors, including competitive responses and regulatory actions</li>\r\n <li>risks and risk avoidance activities</li>\r\n</ul>\r\nExpressing these concerns may require\
       \ the modeler to define additional properties and association legs at the M1 model level"
+---
+apiVersion: owl.chthonios.org/v1
+kind: Class
+metadata:
+  name: uses_0
+  namespace: bacm-sgy
+spec:
+  rdfs:
+    subClassOf:
+    - namespace: bacm
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: BACMBinDirRelation
+    - rdf:
+        type: owl:Restriction
+      owl:
+        onProperty: bacm-sgy:uses_0_from_uses_0
+        onClass: bacm-sgy:Means
+        minCardinality: 0
+    - rdf:
+        type: owl:Restriction
+      owl:
+        onProperty: bacm-sgy:uses_0_to_uses_0
+        onClass: bacm-sgy:AbstractOperatingModel
+        minCardinality: 0
+    label: uses_0
+  bacm:
+    uuid: EAID_E2B9883C_5499_48a1_8EEE_D823F588EFA5
+  skos:
+    definition: "<b>Definition:</b> The <i>uses_0 </i>association represents a need that the <i>Means </i>has to make use of entities in the <i>AbstractOperatingModel </i>that may also be used by other\
+      \ business operations.\r\n"
+  cmns-av:
+    usageNote: <b>Usage:</b> This relationship would typically be used to identify resource conflicts occurring while executing the <i>Means </i>as the same time as executing steady state business operations
+      and other <i>Means </i>that are part of the <i>StrategyModel</i>
+---
+apiVersion: owl.chthonios.org/v1
+kind: Class
+metadata:
+  name: uses_1
+  namespace: bacm-sgy
+spec:
+  rdfs:
+    subClassOf:
+    - namespace: bacm
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: BACMBinDirRelation
+    - rdf:
+        type: owl:Restriction
+      owl:
+        onProperty: bacm-sgy:uses_1_from_uses_1
+        onClass: bacm-sgy:Initiative
+        minCardinality: 0
+    - rdf:
+        type: owl:Restriction
+      owl:
+        onProperty: bacm-sgy:uses_1_to_uses_1
+        onClass: bacm-sgy:AbstractOperatingModel
+        minCardinality: 0
+    label: uses_1
+  bacm:
+    uuid: EAID_2FA52777_0A41_4e05_8AD1_A4D093E3B5CC
+  skos:
+    definition: "<b>Definition:</b> The <i>uses_1</i> association represents a need that the <i>Initiative </i>has to make use of entities in the <i>AbstractOperatingModel </i>that may also be used by other\
+      \ business operations.\r\n"
+  cmns-av:
+    usageNote: <b>Usage:</b> This relationship would typically be used to identify resource conflicts occurring while executing the <i>Initiative </i>as the same time as executing steady state business
+      operations and other <i>Initiatives </i>that are part of the <i>StrategyModel</i>

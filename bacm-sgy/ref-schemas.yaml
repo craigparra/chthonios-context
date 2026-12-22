@@ -71,7 +71,7 @@ spec:
               apiVersion:
                 const: 'bacm-sgy.chthonios.org/v1'
               kind:
-                enum: [Means]
+                enum: [Means, Directive]
 ---
 apiVersion: iac.chthonios.org/v1
 kind: ResourceSchema
@@ -183,6 +183,128 @@ spec:
         items:
           $ref: "https://iac.chthonios.org/json-schemas/bacm-sgy-chthonios-org-v1-StrategyModelRef"
 ---
+# A reference whose target must be an instance of bacm-sgy:AbstractOperatingModel: a CURIE or an absolute IRI (not type-checked), an embedded
+# blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
+# ResourceReference whose apiVersion (if given) and kind are bacm-sgy:AbstractOperatingModel or one of its subclasses.
+# Generated; re-run when vocabularies are added.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: bacm-sgy-chthonios-org-v1-AbstractOperatingModelRef
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/bacm-sgy-chthonios-org-v1-AbstractOperatingModelRef'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'bacm-sgy.chthonios.org/v1/ResourceSchema/AbstractOperatingModelRef'
+    description: A reference to an instance of bacm-sgy:AbstractOperatingModel
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
+      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context"
+        anyOf:
+          - properties:
+              apiVersion:
+                const: 'bacm-sgy.chthonios.org/v1'
+              kind:
+                enum: [AbstractOperatingModel, Change, Directive, Ends, Initiative, Means, StrategyModel]
+          - properties:
+              apiVersion:
+                const: 'bacm-cap.chthonios.org/v1'
+              kind:
+                enum: [AbstractBusinessObject, AbstractCapability, BusinessObject, Capability, CapabilityBehavior, CapabilityImplementation, InformationItem, ObjectRelation, Outcome, OutcomeRelation, PerformerRole, ResourceRole, Role, IsAbout]
+          - properties:
+              apiVersion:
+                const: 'bacm-prd.chthonios.org/v1'
+              kind:
+                enum: [ContractRelation, MerchandiseOffering, MerchandiseOutcome, Offering, OutsourcedServiceOffering, OutsourcedServiceOutcome, ProcurementOffering, ProcurementOutcome, ProductOffering, ServiceOffering, ServiceOutcome]
+          - properties:
+              apiVersion:
+                const: 'bacm-prc.chthonios.org/v1'
+              kind:
+                enum: [AbstractProcess, Activity, Process]
+          - properties:
+              apiVersion:
+                const: 'bacm-cus.chthonios.org/v1'
+              kind:
+                enum: [Customer]
+          - properties:
+              apiVersion:
+                const: 'bacm-org.chthonios.org/v1'
+              kind:
+                enum: [Jurisdiction, LegalEntity, OrgUnit, Performer, Responsible, System]
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: bacm-sgy-chthonios-org-v1-AbstractOperatingModelRefs
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/bacm-sgy-chthonios-org-v1-AbstractOperatingModelRefs'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'bacm-sgy.chthonios.org/v1/ResourceSchema/AbstractOperatingModelRefs'
+    description: One or more references to instances of bacm-sgy:AbstractOperatingModel
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/bacm-sgy-chthonios-org-v1-AbstractOperatingModelRef"
+      - type: array
+        minItems: 1
+        items:
+          $ref: "https://iac.chthonios.org/json-schemas/bacm-sgy-chthonios-org-v1-AbstractOperatingModelRef"
+---
+# A reference whose target must be an instance of bacm-sgy:AbstractValueModel: a CURIE or an absolute IRI (not type-checked), an embedded
+# blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
+# ResourceReference whose apiVersion (if given) and kind are bacm-sgy:AbstractValueModel or one of its subclasses.
+# Generated; re-run when vocabularies are added.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: bacm-sgy-chthonios-org-v1-AbstractValueModelRef
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/bacm-sgy-chthonios-org-v1-AbstractValueModelRef'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'bacm-sgy.chthonios.org/v1/ResourceSchema/AbstractValueModelRef'
+    description: A reference to an instance of bacm-sgy:AbstractValueModel
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
+      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context"
+        anyOf:
+          - properties:
+              apiVersion:
+                const: 'bacm-sgy.chthonios.org/v1'
+              kind:
+                enum: [AbstractValueModel]
+          - properties:
+              apiVersion:
+                const: 'bacm-cus.chthonios.org/v1'
+              kind:
+                enum: [Customer, CustomerJourney, CustomerJourneyStage, CustomerSegment, Touchpoint, ValueCharacteristic, ValueCharacteristic1, ValueItem, ValueProposition, ValueStream, ValueStreamStage]
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: bacm-sgy-chthonios-org-v1-AbstractValueModelRefs
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/bacm-sgy-chthonios-org-v1-AbstractValueModelRefs'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'bacm-sgy.chthonios.org/v1/ResourceSchema/AbstractValueModelRefs'
+    description: One or more references to instances of bacm-sgy:AbstractValueModel
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/bacm-sgy-chthonios-org-v1-AbstractValueModelRef"
+      - type: array
+        minItems: 1
+        items:
+          $ref: "https://iac.chthonios.org/json-schemas/bacm-sgy-chthonios-org-v1-AbstractValueModelRef"
+---
 # A reference whose target must be an instance of bacm-sgy:Change: a CURIE or an absolute IRI (not type-checked), an embedded
 # blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
 # ResourceReference whose apiVersion (if given) and kind are bacm-sgy:Change or one of its subclasses.
@@ -274,125 +396,3 @@ spec:
         minItems: 1
         items:
           $ref: "https://iac.chthonios.org/json-schemas/bacm-sgy-chthonios-org-v1-InitiativeRef"
----
-# A reference whose target must be an instance of bacm-sgy:AbstractOperatingModel: a CURIE or an absolute IRI (not type-checked), an embedded
-# blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
-# ResourceReference whose apiVersion (if given) and kind are bacm-sgy:AbstractOperatingModel or one of its subclasses.
-# Generated; re-run when vocabularies are added.
-apiVersion: iac.chthonios.org/v1
-kind: ResourceSchema
-metadata:
-  name: bacm-sgy-chthonios-org-v1-AbstractOperatingModelRef
-spec:
-  type: 'https://json-schema.org/draft/2020-12/schema'
-  schema:
-    $id: 'https://iac.chthonios.org/json-schemas/bacm-sgy-chthonios-org-v1-AbstractOperatingModelRef'
-    $schema: 'https://json-schema.org/draft/2020-12/schema'
-    title: 'bacm-sgy.chthonios.org/v1/ResourceSchema/AbstractOperatingModelRef'
-    description: A reference to an instance of bacm-sgy:AbstractOperatingModel
-    oneOf:
-      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
-      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
-      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
-      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
-      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context"
-        anyOf:
-          - properties:
-              apiVersion:
-                const: 'bacm-sgy.chthonios.org/v1'
-              kind:
-                enum: [AbstractOperatingModel]
-          - properties:
-              apiVersion:
-                const: 'bacm-cap.chthonios.org/v1'
-              kind:
-                enum: [AbstractBusinessObject, AbstractCapability, BusinessObject, Capability, CapabilityBehavior, CapabilityImplementation, InformationItem, ObjectRelation, Outcome, OutcomeRelation, PerformerRole, ResourceRole, Role]
-          - properties:
-              apiVersion:
-                const: 'bacm-prd.chthonios.org/v1'
-              kind:
-                enum: [ContractRelation, MerchandiseOffering, MerchandiseOutcome, Offering, OutsourcedServiceOffering, OutsourcedServiceOutcome, ProcurementOffering, ProcurementOutcome, ProductOffering, ServiceOffering, ServiceOutcome]
-          - properties:
-              apiVersion:
-                const: 'bacm-prc.chthonios.org/v1'
-              kind:
-                enum: [AbstractProcess, Activity, Process]
-          - properties:
-              apiVersion:
-                const: 'bacm-cus.chthonios.org/v1'
-              kind:
-                enum: [Customer]
-          - properties:
-              apiVersion:
-                const: 'bacm-org.chthonios.org/v1'
-              kind:
-                enum: [Jurisdiction, LegalEntity, OrgUnit, Performer, Resource, Responsible, System, TheBusiness]
----
-apiVersion: iac.chthonios.org/v1
-kind: ResourceSchema
-metadata:
-  name: bacm-sgy-chthonios-org-v1-AbstractOperatingModelRefs
-spec:
-  type: 'https://json-schema.org/draft/2020-12/schema'
-  schema:
-    $id: 'https://iac.chthonios.org/json-schemas/bacm-sgy-chthonios-org-v1-AbstractOperatingModelRefs'
-    $schema: 'https://json-schema.org/draft/2020-12/schema'
-    title: 'bacm-sgy.chthonios.org/v1/ResourceSchema/AbstractOperatingModelRefs'
-    description: One or more references to instances of bacm-sgy:AbstractOperatingModel
-    oneOf:
-      - $ref: "https://iac.chthonios.org/json-schemas/bacm-sgy-chthonios-org-v1-AbstractOperatingModelRef"
-      - type: array
-        minItems: 1
-        items:
-          $ref: "https://iac.chthonios.org/json-schemas/bacm-sgy-chthonios-org-v1-AbstractOperatingModelRef"
----
-# A reference whose target must be an instance of bacm-sgy:AbstractValueModel: a CURIE or an absolute IRI (not type-checked), an embedded
-# blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
-# ResourceReference whose apiVersion (if given) and kind are bacm-sgy:AbstractValueModel or one of its subclasses.
-# Generated; re-run when vocabularies are added.
-apiVersion: iac.chthonios.org/v1
-kind: ResourceSchema
-metadata:
-  name: bacm-sgy-chthonios-org-v1-AbstractValueModelRef
-spec:
-  type: 'https://json-schema.org/draft/2020-12/schema'
-  schema:
-    $id: 'https://iac.chthonios.org/json-schemas/bacm-sgy-chthonios-org-v1-AbstractValueModelRef'
-    $schema: 'https://json-schema.org/draft/2020-12/schema'
-    title: 'bacm-sgy.chthonios.org/v1/ResourceSchema/AbstractValueModelRef'
-    description: A reference to an instance of bacm-sgy:AbstractValueModel
-    oneOf:
-      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
-      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
-      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
-      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
-      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context"
-        anyOf:
-          - properties:
-              apiVersion:
-                const: 'bacm-sgy.chthonios.org/v1'
-              kind:
-                enum: [AbstractValueModel]
-          - properties:
-              apiVersion:
-                const: 'bacm-cus.chthonios.org/v1'
-              kind:
-                enum: [Customer, CustomerJourney, CustomerJourneyStage, CustomerSegment, Touchpoint, ValueCharacteristic, ValueItem, ValueProposition, ValueStream, ValueStreamStage]
----
-apiVersion: iac.chthonios.org/v1
-kind: ResourceSchema
-metadata:
-  name: bacm-sgy-chthonios-org-v1-AbstractValueModelRefs
-spec:
-  type: 'https://json-schema.org/draft/2020-12/schema'
-  schema:
-    $id: 'https://iac.chthonios.org/json-schemas/bacm-sgy-chthonios-org-v1-AbstractValueModelRefs'
-    $schema: 'https://json-schema.org/draft/2020-12/schema'
-    title: 'bacm-sgy.chthonios.org/v1/ResourceSchema/AbstractValueModelRefs'
-    description: One or more references to instances of bacm-sgy:AbstractValueModel
-    oneOf:
-      - $ref: "https://iac.chthonios.org/json-schemas/bacm-sgy-chthonios-org-v1-AbstractValueModelRef"
-      - type: array
-        minItems: 1
-        items:
-          $ref: "https://iac.chthonios.org/json-schemas/bacm-sgy-chthonios-org-v1-AbstractValueModelRef"

@@ -24,28 +24,6 @@ spec:
 apiVersion: context.chthonios.org/v1
 kind: Statement
 metadata:
-  name: APCICB-rdfs-subClassOf-owl-Thing
-  namespace: bacm-prd
-spec:
-  subject:
-    namespace: bacm-prd
-    apiVersion: owl.chthonios.org/v1
-    kind: Class
-    name: APCICB
-  predicate:
-    namespace: rdfs
-    apiVersion: rdf.chthonios.org/v1
-    kind: Property
-    name: subClassOf
-  object:
-    namespace: owl
-    apiVersion: owl.chthonios.org/v1
-    kind: Class
-    name: Thing
----
-apiVersion: context.chthonios.org/v1
-kind: Statement
-metadata:
   name: APCICB-rdfs-subClassOf
   namespace: bacm-prd
 spec:
@@ -59,7 +37,43 @@ spec:
     apiVersion: rdf.chthonios.org/v1
     kind: Property
     name: subClassOf
-  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-prd:to_specifies"}},"onClass":"bacm-prd:specifies","minQualifiedCardinality":0}}
+  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-prd:specifies_to_specifies"}},"onClass":"bacm-prd:specifies","minCardinality":0}}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: APCICB-rdfs-label
+  namespace: bacm-prd
+spec:
+  subject:
+    namespace: bacm-prd
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: APCICB
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "APCICB"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: APCICB-bacm-uuid
+  namespace: bacm-prd
+spec:
+  subject:
+    namespace: bacm-prd
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: APCICB
+  predicate:
+    namespace: bacm
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: uuid
+  object: "EAID_E93DC973_57C3_43e0_B480_22B8A7CBE387"
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
@@ -74,6 +88,108 @@ spec:
     name: APCICB
   predicate: cmns-av:usageNote
   object: "<b>Usage:</b> This abstract element defines a union type for <i>AbstractProcess</i>, <i>CapabilityImplementation </i>and <i>CapabilityProvider,</i> allowing the <i>specifies </i>association to connect any instances of any concrete subclasses of these classes."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: ContractRelation_related_2-a-owl-ObjectProperty
+  namespace: bacm-prd
+spec:
+  subject:
+    namespace: bacm-prd
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: ContractRelation_related_2
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: ObjectProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: ContractRelation_related_2-rdfs-label
+  namespace: bacm-prd
+spec:
+  subject:
+    namespace: bacm-prd
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: ContractRelation_related_2
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "ContractRelation.related_2"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: ContractRelation_related_2-bacm-uuid
+  namespace: bacm-prd
+spec:
+  subject:
+    namespace: bacm-prd
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: ContractRelation_related_2
+  predicate:
+    namespace: bacm
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: uuid
+  object: "EAID_5A509A2C_7451_415c_A50B_7CF2340C748E"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: ContractRelation_related_2-rdfs-range-bacm-prd-Offering
+  namespace: bacm-prd
+spec:
+  subject:
+    namespace: bacm-prd
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: ContractRelation_related_2
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: bacm-prd
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Offering
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: ContractRelation_related_2-rdfs-domain-bacm-prd-ContractRelation
+  namespace: bacm-prd
+spec:
+  subject:
+    namespace: bacm-prd
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: ContractRelation_related_2
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: bacm-prd
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: ContractRelation
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
@@ -157,7 +273,43 @@ spec:
     apiVersion: rdf.chthonios.org/v1
     kind: Property
     name: subClassOf
-  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-prd:related_2","onClass":"bacm-prd:Offering","minQualifiedCardinality":0}}
+  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-prd:ContractRelation_related_2","onClass":"bacm-prd:Offering","minCardinality":0}}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: ContractRelation-rdfs-label
+  namespace: bacm-prd
+spec:
+  subject:
+    namespace: bacm-prd
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: ContractRelation
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "ContractRelation"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: ContractRelation-bacm-uuid
+  namespace: bacm-prd
+spec:
+  subject:
+    namespace: bacm-prd
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: ContractRelation
+  predicate:
+    namespace: bacm
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: uuid
+  object: "EAID_D5F0C808_023F_4490_B96F_4FF89EA23E84"
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
@@ -251,7 +403,7 @@ spec:
     apiVersion: rdf.chthonios.org/v1
     kind: Property
     name: subClassOf
-  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-cap:from_object_0"}},"onClass":"bacm-cap:object_0","minQualifiedCardinality":0}}
+  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-cap:object_0_from_object_0"}},"onClass":"bacm-cap:object_0","minCardinality":0}}
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
@@ -269,7 +421,43 @@ spec:
     apiVersion: rdf.chthonios.org/v1
     kind: Property
     name: subClassOf
-  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-prd:from_incorporates_2"}},"onClass":"bacm-prd:incorporates_2","minQualifiedCardinality":0}}
+  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-prd:incorporates_2_from_incorporates_2"}},"onClass":"bacm-prd:incorporates_2","minCardinality":0}}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: MerchandiseOffering-rdfs-label
+  namespace: bacm-prd
+spec:
+  subject:
+    namespace: bacm-prd
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: MerchandiseOffering
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "MerchandiseOffering"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: MerchandiseOffering-bacm-uuid
+  namespace: bacm-prd
+spec:
+  subject:
+    namespace: bacm-prd
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: MerchandiseOffering
+  predicate:
+    namespace: bacm
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: uuid
+  object: "EAID_BE29ED75_D2A4_46a1_AE71_A3CB58FA4FC7"
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
@@ -363,7 +551,7 @@ spec:
     apiVersion: rdf.chthonios.org/v1
     kind: Property
     name: subClassOf
-  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-org:from_buyer"}},"onClass":"bacm-org:buyer","minQualifiedCardinality":0}}
+  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-org:seller_from_seller"}},"onClass":"bacm-org:seller","minCardinality":0}}
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
@@ -381,7 +569,7 @@ spec:
     apiVersion: rdf.chthonios.org/v1
     kind: Property
     name: subClassOf
-  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-org:from_seller"}},"onClass":"bacm-org:seller","minQualifiedCardinality":0}}
+  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-org:buyer_from_buyer"}},"onClass":"bacm-org:buyer","minCardinality":0}}
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
@@ -399,12 +587,12 @@ spec:
     apiVersion: rdf.chthonios.org/v1
     kind: Property
     name: subClassOf
-  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-prd:to_incorporates_2"}},"onClass":"bacm-prd:incorporates_2","minQualifiedCardinality":0}}
+  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-prd:incorporates_2_to_incorporates_2"}},"onClass":"bacm-prd:incorporates_2","minCardinality":0}}
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
 metadata:
-  name: MerchandiseOutcome-skos-definition
+  name: MerchandiseOutcome-rdfs-label
   namespace: bacm-prd
 spec:
   subject:
@@ -413,11 +601,29 @@ spec:
     kind: Class
     name: MerchandiseOutcome
   predicate:
-    namespace: skos
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "MerchandiseOutcome"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: MerchandiseOutcome-bacm-uuid
+  namespace: bacm-prd
+spec:
+  subject:
+    namespace: bacm-prd
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: MerchandiseOutcome
+  predicate:
+    namespace: bacm
     apiVersion: owl.chthonios.org/v1
     kind: AnnotationProperty
-    name: definition
-  object: "<b>Definition:</b> <i>MerchandiseOutcome </i>represents the transfer of ownership and/or use between the business that is selling the merchandise via the <i>MerchandiseOffering </i>and the <i>LegalEntity </i>who receives the possession and/or use of the merchandise. The <i>LegalEntity</i> may also be a <i>Customer.</i"
+    name: uuid
+  object: "EAID_28EC1033_2832_4f9c_9A73_0110CCDEA048"
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
@@ -444,7 +650,7 @@ spec:
 apiVersion: context.chthonios.org/v1
 kind: Statement
 metadata:
-  name: Offering-rdfs-subClassOf-bacm-cap-AbstractBusinessObject
+  name: Offering-rdfs-subClassOf-bacm-cap-InformationItem
   namespace: bacm-prd
 spec:
   subject:
@@ -461,7 +667,7 @@ spec:
     namespace: bacm-cap
     apiVersion: owl.chthonios.org/v1
     kind: Class
-    name: AbstractBusinessObject
+    name: InformationItem
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
@@ -479,7 +685,7 @@ spec:
     apiVersion: rdf.chthonios.org/v1
     kind: Property
     name: subClassOf
-  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-org:to_provides"}},"onClass":"bacm-org:provides","minQualifiedCardinality":0}}
+  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-org:provides_to_provides"}},"onClass":"bacm-org:provides","minCardinality":0}}
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
@@ -497,7 +703,7 @@ spec:
     apiVersion: rdf.chthonios.org/v1
     kind: Property
     name: subClassOf
-  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-org:to_accepts"}},"onClass":"bacm-org:accepts","minQualifiedCardinality":0}}
+  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-org:accepts_to_accepts"}},"onClass":"bacm-org:accepts","minCardinality":0}}
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
@@ -515,7 +721,43 @@ spec:
     apiVersion: rdf.chthonios.org/v1
     kind: Property
     name: subClassOf
-  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-prd:related_2"}},"onClass":"bacm-prd:ContractRelation","minQualifiedCardinality":0}}
+  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-prd:ContractRelation_related_2"}},"onClass":"bacm-prd:ContractRelation","minCardinality":0}}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Offering-rdfs-label
+  namespace: bacm-prd
+spec:
+  subject:
+    namespace: bacm-prd
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Offering
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "Offering"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Offering-bacm-uuid
+  namespace: bacm-prd
+spec:
+  subject:
+    namespace: bacm-prd
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Offering
+  predicate:
+    namespace: bacm
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: uuid
+  object: "EAID_DA2E54CE_AA37_45a9_9F72_C1B55662E18D"
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
@@ -609,7 +851,7 @@ spec:
     apiVersion: rdf.chthonios.org/v1
     kind: Property
     name: subClassOf
-  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-prd:from_specifies"}},"onClass":"bacm-prd:specifies","minQualifiedCardinality":0}}
+  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-prd:specifies_from_specifies"}},"onClass":"bacm-prd:specifies","minCardinality":0}}
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
@@ -627,12 +869,12 @@ spec:
     apiVersion: rdf.chthonios.org/v1
     kind: Property
     name: subClassOf
-  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-prd:from_incorporates_4"}},"onClass":"bacm-prd:incorporates_4","minQualifiedCardinality":0}}
+  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-prd:incorporates_4_from_incorporates_4"}},"onClass":"bacm-prd:incorporates_4","minCardinality":0}}
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
 metadata:
-  name: OutsourcedServiceOffering-skos-definition
+  name: OutsourcedServiceOffering-rdfs-label
   namespace: bacm-prd
 spec:
   subject:
@@ -641,11 +883,29 @@ spec:
     kind: Class
     name: OutsourcedServiceOffering
   predicate:
-    namespace: skos
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "OutsourcedServiceOffering"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: OutsourcedServiceOffering-bacm-uuid
+  namespace: bacm-prd
+spec:
+  subject:
+    namespace: bacm-prd
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: OutsourcedServiceOffering
+  predicate:
+    namespace: bacm
     apiVersion: owl.chthonios.org/v1
     kind: AnnotationProperty
-    name: definition
-  object: "<b>Definition: </b><i>OutsourcedServiceOffering </i>represents an offering made by the business that solicits a service to be performed by another business"
+    name: uuid
+  object: "EAID_3B24D63A_27D7_4dda_9478_8A0AAD4C4F15"
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
@@ -707,7 +967,7 @@ spec:
     apiVersion: rdf.chthonios.org/v1
     kind: Property
     name: subClassOf
-  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-org:from_provider_0"}},"onClass":"bacm-org:provider_0","minQualifiedCardinality":0}}
+  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-org:provider_0_from_provider_0"}},"onClass":"bacm-org:provider_0","minCardinality":0}}
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
@@ -725,7 +985,7 @@ spec:
     apiVersion: rdf.chthonios.org/v1
     kind: Property
     name: subClassOf
-  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-org:from_recipient_0"}},"onClass":"bacm-org:recipient_0","minQualifiedCardinality":0}}
+  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-org:acceptor_0_from_acceptor_0"}},"onClass":"bacm-org:acceptor_0","minCardinality":0}}
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
@@ -743,12 +1003,12 @@ spec:
     apiVersion: rdf.chthonios.org/v1
     kind: Property
     name: subClassOf
-  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-prd:to_incorporates_4"}},"onClass":"bacm-prd:incorporates_4","minQualifiedCardinality":0}}
+  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-prd:incorporates_4_to_incorporates_4"}},"onClass":"bacm-prd:incorporates_4","minCardinality":0}}
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
 metadata:
-  name: OutsourcedServiceOutcome-skos-definition
+  name: OutsourcedServiceOutcome-rdfs-label
   namespace: bacm-prd
 spec:
   subject:
@@ -757,11 +1017,29 @@ spec:
     kind: Class
     name: OutsourcedServiceOutcome
   predicate:
-    namespace: skos
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "OutsourcedServiceOutcome"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: OutsourcedServiceOutcome-bacm-uuid
+  namespace: bacm-prd
+spec:
+  subject:
+    namespace: bacm-prd
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: OutsourcedServiceOutcome
+  predicate:
+    namespace: bacm
     apiVersion: owl.chthonios.org/v1
     kind: AnnotationProperty
-    name: definition
-  object: "<b>Definition:</b> <i>OutsourcedServiceOutcome </i>represents the expected <i>Outcome </i>of the performance of an outsourced service (i.e. a service performed for the business by another business)"
+    name: uuid
+  object: "EAID_60458A38_62C7_4715_8A6F_1853F7298C6E"
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
@@ -823,7 +1101,7 @@ spec:
     apiVersion: rdf.chthonios.org/v1
     kind: Property
     name: subClassOf
-  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-cap:from_object_1"}},"onClass":"bacm-cap:object_1","minQualifiedCardinality":0}}
+  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-cap:object_1_from_object_1"}},"onClass":"bacm-cap:object_1","minCardinality":0}}
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
@@ -841,12 +1119,12 @@ spec:
     apiVersion: rdf.chthonios.org/v1
     kind: Property
     name: subClassOf
-  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-prd:from_incorporates_1"}},"onClass":"bacm-prd:incorporates_1","minQualifiedCardinality":0}}
+  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-prd:incorporates_1_from_incorporates_1"}},"onClass":"bacm-prd:incorporates_1","minCardinality":0}}
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
 metadata:
-  name: ProcurementOffering-skos-definition
+  name: ProcurementOffering-rdfs-label
   namespace: bacm-prd
 spec:
   subject:
@@ -855,11 +1133,29 @@ spec:
     kind: Class
     name: ProcurementOffering
   predicate:
-    namespace: skos
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "ProcurementOffering"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: ProcurementOffering-bacm-uuid
+  namespace: bacm-prd
+spec:
+  subject:
+    namespace: bacm-prd
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: ProcurementOffering
+  predicate:
+    namespace: bacm
     apiVersion: owl.chthonios.org/v1
     kind: AnnotationProperty
-    name: definition
-  object: "<b>Definition: </b><i>ProcurementOffering </i>is an offering by <i>theBusiness </i>to purchase or lease a <i>BusinessObject </i>and/or <i>InformationItem </i>from a <i>LegalEntity</i>"
+    name: uuid
+  object: "EAID_BA8C4AD7_CA85_4778_93FB_E981036FBCE7"
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
@@ -921,7 +1217,7 @@ spec:
     apiVersion: rdf.chthonios.org/v1
     kind: Property
     name: subClassOf
-  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-org:from_supplier"}},"onClass":"bacm-org:supplier","minQualifiedCardinality":0}}
+  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-org:purchaser_to_purchaser"}},"onClass":"bacm-org:purchaser","minCardinality":0}}
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
@@ -939,7 +1235,7 @@ spec:
     apiVersion: rdf.chthonios.org/v1
     kind: Property
     name: subClassOf
-  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-org:from_procurer"}},"onClass":"bacm-org:procurer","minQualifiedCardinality":0}}
+  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-org:supplier_from_supplier"}},"onClass":"bacm-org:supplier","minCardinality":0}}
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
@@ -957,7 +1253,43 @@ spec:
     apiVersion: rdf.chthonios.org/v1
     kind: Property
     name: subClassOf
-  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-prd:to_incorporates_1"}},"onClass":"bacm-prd:incorporates_1","minQualifiedCardinality":0}}
+  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-prd:incorporates_1_to_incorporates_1"}},"onClass":"bacm-prd:incorporates_1","minCardinality":0}}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: ProcurementOutcome-rdfs-label
+  namespace: bacm-prd
+spec:
+  subject:
+    namespace: bacm-prd
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: ProcurementOutcome
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "ProcurementOutcome"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: ProcurementOutcome-bacm-uuid
+  namespace: bacm-prd
+spec:
+  subject:
+    namespace: bacm-prd
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: ProcurementOutcome
+  predicate:
+    namespace: bacm
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: uuid
+  object: "EAID_3B1D03BF_37C4_43da_9DC4_C6F436877BD9"
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
@@ -1051,7 +1383,7 @@ spec:
     apiVersion: rdf.chthonios.org/v1
     kind: Property
     name: subClassOf
-  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-cap:from_incorporates_0"}},"onClass":"bacm-cap:incorporates_0","minQualifiedCardinality":0}}
+  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-cap:incorporates_0_from_incorporates_0"}},"onClass":"bacm-cap:incorporates_0","minCardinality":0}}
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
@@ -1069,7 +1401,43 @@ spec:
     apiVersion: rdf.chthonios.org/v1
     kind: Property
     name: subClassOf
-  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-cus:to_of"}},"onClass":"bacm-cus:of","minQualifiedCardinality":0}}
+  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-cus:of_to_of"}},"onClass":"bacm-cus:of","minCardinality":0}}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: ProductOffering-rdfs-label
+  namespace: bacm-prd
+spec:
+  subject:
+    namespace: bacm-prd
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: ProductOffering
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "ProductOffering"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: ProductOffering-bacm-uuid
+  namespace: bacm-prd
+spec:
+  subject:
+    namespace: bacm-prd
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: ProductOffering
+  predicate:
+    namespace: bacm
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: uuid
+  object: "EAID_04D09892_E120_4782_B38D_ADB059CB6EE3"
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
@@ -1163,7 +1531,7 @@ spec:
     apiVersion: rdf.chthonios.org/v1
     kind: Property
     name: subClassOf
-  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-cap:from_object_2"}},"onClass":"bacm-cap:object_2","minQualifiedCardinality":0}}
+  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-cap:object_2_from_object_2"}},"onClass":"bacm-cap:object_2","minCardinality":0}}
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
@@ -1181,7 +1549,43 @@ spec:
     apiVersion: rdf.chthonios.org/v1
     kind: Property
     name: subClassOf
-  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-prd:from_incorporates_3"}},"onClass":"bacm-prd:incorporates_3","minQualifiedCardinality":0}}
+  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-prd:incorporates_3_from_incorporates_3"}},"onClass":"bacm-prd:incorporates_3","minCardinality":0}}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: ServiceOffering-rdfs-label
+  namespace: bacm-prd
+spec:
+  subject:
+    namespace: bacm-prd
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: ServiceOffering
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "ServiceOffering"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: ServiceOffering-bacm-uuid
+  namespace: bacm-prd
+spec:
+  subject:
+    namespace: bacm-prd
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: ServiceOffering
+  predicate:
+    namespace: bacm
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: uuid
+  object: "EAID_CE364940_27B9_4f0d_A5D4_4C5380752A53"
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
@@ -1275,7 +1679,7 @@ spec:
     apiVersion: rdf.chthonios.org/v1
     kind: Property
     name: subClassOf
-  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-org:from_recipient_1"}},"onClass":"bacm-org:recipient_1","minQualifiedCardinality":0}}
+  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-org:recipient_1_from_recipient_1"}},"onClass":"bacm-org:recipient_1","minCardinality":0}}
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
@@ -1293,7 +1697,7 @@ spec:
     apiVersion: rdf.chthonios.org/v1
     kind: Property
     name: subClassOf
-  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-org:from_provider_1"}},"onClass":"bacm-org:provider_1","minQualifiedCardinality":0}}
+  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-org:server_from_server"}},"onClass":"bacm-org:server","minCardinality":0}}
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
@@ -1311,12 +1715,12 @@ spec:
     apiVersion: rdf.chthonios.org/v1
     kind: Property
     name: subClassOf
-  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-prd:to_incorporates_3"}},"onClass":"bacm-prd:incorporates_3","minQualifiedCardinality":0}}
+  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-prd:incorporates_3_to_incorporates_3"}},"onClass":"bacm-prd:incorporates_3","minCardinality":0}}
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
 metadata:
-  name: ServiceOutcome-skos-definition
+  name: ServiceOutcome-rdfs-label
   namespace: bacm-prd
 spec:
   subject:
@@ -1325,23 +1729,41 @@ spec:
     kind: Class
     name: ServiceOutcome
   predicate:
-    namespace: skos
-    apiVersion: owl.chthonios.org/v1
-    kind: AnnotationProperty
-    name: definition
-  object: "<b>Definition:</b> <i>ServiceOutcome </i>represents the expected <i>Outcome</i> of the performance of a service for a <i>Customer</i>."
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "ServiceOutcome"
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
 metadata:
-  name: from_incorporates_1-a-owl-ObjectProperty
+  name: ServiceOutcome-bacm-uuid
+  namespace: bacm-prd
+spec:
+  subject:
+    namespace: bacm-prd
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: ServiceOutcome
+  predicate:
+    namespace: bacm
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: uuid
+  object: "EAID_A7E93900_729A_4179_BCB7_4BCC305B8EDD"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: incorporates_1_from_incorporates_1-a-owl-ObjectProperty
   namespace: bacm-prd
 spec:
   subject:
     namespace: bacm-prd
     apiVersion: owl.chthonios.org/v1
     kind: ObjectProperty
-    name: from_incorporates_1
+    name: incorporates_1_from_incorporates_1
   predicate:
     namespace: rdf
     apiVersion: rdf.chthonios.org/v1
@@ -1356,14 +1778,50 @@ spec:
 apiVersion: context.chthonios.org/v1
 kind: Statement
 metadata:
-  name: from_incorporates_1-rdfs-range-bacm-prd-ProcurementOffering
+  name: incorporates_1_from_incorporates_1-rdfs-label
   namespace: bacm-prd
 spec:
   subject:
     namespace: bacm-prd
     apiVersion: owl.chthonios.org/v1
     kind: ObjectProperty
-    name: from_incorporates_1
+    name: incorporates_1_from_incorporates_1
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "incorporates_1.from_incorporates_1"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: incorporates_1_from_incorporates_1-bacm-uuid
+  namespace: bacm-prd
+spec:
+  subject:
+    namespace: bacm-prd
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: incorporates_1_from_incorporates_1
+  predicate:
+    namespace: bacm
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: uuid
+  object: "from_EAID_D88A6E19_BFA6_4e90_98B4_5D249BB7BCFE"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: incorporates_1_from_incorporates_1-rdfs-range-bacm-prd-ProcurementOffering
+  namespace: bacm-prd
+spec:
+  subject:
+    namespace: bacm-prd
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: incorporates_1_from_incorporates_1
   predicate:
     namespace: rdfs
     apiVersion: rdf.chthonios.org/v1
@@ -1378,14 +1836,14 @@ spec:
 apiVersion: context.chthonios.org/v1
 kind: Statement
 metadata:
-  name: from_incorporates_1-rdfs-domain-bacm-prd-incorporates_1
+  name: incorporates_1_from_incorporates_1-rdfs-domain-bacm-prd-incorporates_1
   namespace: bacm-prd
 spec:
   subject:
     namespace: bacm-prd
     apiVersion: owl.chthonios.org/v1
     kind: ObjectProperty
-    name: from_incorporates_1
+    name: incorporates_1_from_incorporates_1
   predicate:
     namespace: rdfs
     apiVersion: rdf.chthonios.org/v1
@@ -1400,36 +1858,14 @@ spec:
 apiVersion: context.chthonios.org/v1
 kind: Statement
 metadata:
-  name: from_incorporates_1-rdfs-subPropertyOf-bacm-BACMRelFromEntity
+  name: incorporates_1_to_incorporates_1-a-owl-ObjectProperty
   namespace: bacm-prd
 spec:
   subject:
     namespace: bacm-prd
     apiVersion: owl.chthonios.org/v1
     kind: ObjectProperty
-    name: from_incorporates_1
-  predicate:
-    namespace: rdfs
-    apiVersion: rdf.chthonios.org/v1
-    kind: Property
-    name: subPropertyOf
-  object:
-    namespace: bacm
-    apiVersion: owl.chthonios.org/v1
-    kind: ObjectProperty
-    name: BACMRelFromEntity
----
-apiVersion: context.chthonios.org/v1
-kind: Statement
-metadata:
-  name: from_incorporates_2-a-owl-ObjectProperty
-  namespace: bacm-prd
-spec:
-  subject:
-    namespace: bacm-prd
-    apiVersion: owl.chthonios.org/v1
-    kind: ObjectProperty
-    name: from_incorporates_2
+    name: incorporates_1_to_incorporates_1
   predicate:
     namespace: rdf
     apiVersion: rdf.chthonios.org/v1
@@ -1444,14 +1880,50 @@ spec:
 apiVersion: context.chthonios.org/v1
 kind: Statement
 metadata:
-  name: from_incorporates_2-rdfs-range-bacm-prd-MerchandiseOffering
+  name: incorporates_1_to_incorporates_1-rdfs-label
   namespace: bacm-prd
 spec:
   subject:
     namespace: bacm-prd
     apiVersion: owl.chthonios.org/v1
     kind: ObjectProperty
-    name: from_incorporates_2
+    name: incorporates_1_to_incorporates_1
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "incorporates_1.to_incorporates_1"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: incorporates_1_to_incorporates_1-bacm-uuid
+  namespace: bacm-prd
+spec:
+  subject:
+    namespace: bacm-prd
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: incorporates_1_to_incorporates_1
+  predicate:
+    namespace: bacm
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: uuid
+  object: "to_EAID_D88A6E19_BFA6_4e90_98B4_5D249BB7BCFE"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: incorporates_1_to_incorporates_1-rdfs-range-bacm-prd-ProcurementOutcome
+  namespace: bacm-prd
+spec:
+  subject:
+    namespace: bacm-prd
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: incorporates_1_to_incorporates_1
   predicate:
     namespace: rdfs
     apiVersion: rdf.chthonios.org/v1
@@ -1461,19 +1933,19 @@ spec:
     namespace: bacm-prd
     apiVersion: owl.chthonios.org/v1
     kind: Class
-    name: MerchandiseOffering
+    name: ProcurementOutcome
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
 metadata:
-  name: from_incorporates_2-rdfs-domain-bacm-prd-incorporates_2
+  name: incorporates_1_to_incorporates_1-rdfs-domain-bacm-prd-incorporates_1
   namespace: bacm-prd
 spec:
   subject:
     namespace: bacm-prd
     apiVersion: owl.chthonios.org/v1
     kind: ObjectProperty
-    name: from_incorporates_2
+    name: incorporates_1_to_incorporates_1
   predicate:
     namespace: rdfs
     apiVersion: rdf.chthonios.org/v1
@@ -1483,293 +1955,7 @@ spec:
     namespace: bacm-prd
     apiVersion: owl.chthonios.org/v1
     kind: Class
-    name: incorporates_2
----
-apiVersion: context.chthonios.org/v1
-kind: Statement
-metadata:
-  name: from_incorporates_2-rdfs-subPropertyOf-bacm-BACMRelFromEntity
-  namespace: bacm-prd
-spec:
-  subject:
-    namespace: bacm-prd
-    apiVersion: owl.chthonios.org/v1
-    kind: ObjectProperty
-    name: from_incorporates_2
-  predicate:
-    namespace: rdfs
-    apiVersion: rdf.chthonios.org/v1
-    kind: Property
-    name: subPropertyOf
-  object:
-    namespace: bacm
-    apiVersion: owl.chthonios.org/v1
-    kind: ObjectProperty
-    name: BACMRelFromEntity
----
-apiVersion: context.chthonios.org/v1
-kind: Statement
-metadata:
-  name: from_incorporates_3-a-owl-ObjectProperty
-  namespace: bacm-prd
-spec:
-  subject:
-    namespace: bacm-prd
-    apiVersion: owl.chthonios.org/v1
-    kind: ObjectProperty
-    name: from_incorporates_3
-  predicate:
-    namespace: rdf
-    apiVersion: rdf.chthonios.org/v1
-    kind: Property
-    name: type
-  object:
-    namespace: owl
-    apiVersion: rdfs.chthonios.org/v1
-    kind: Class
-    name: ObjectProperty
----
-apiVersion: context.chthonios.org/v1
-kind: Statement
-metadata:
-  name: from_incorporates_3-rdfs-range-bacm-prd-ServiceOffering
-  namespace: bacm-prd
-spec:
-  subject:
-    namespace: bacm-prd
-    apiVersion: owl.chthonios.org/v1
-    kind: ObjectProperty
-    name: from_incorporates_3
-  predicate:
-    namespace: rdfs
-    apiVersion: rdf.chthonios.org/v1
-    kind: Property
-    name: range
-  object:
-    namespace: bacm-prd
-    apiVersion: owl.chthonios.org/v1
-    kind: Class
-    name: ServiceOffering
----
-apiVersion: context.chthonios.org/v1
-kind: Statement
-metadata:
-  name: from_incorporates_3-rdfs-domain-bacm-prd-incorporates_3
-  namespace: bacm-prd
-spec:
-  subject:
-    namespace: bacm-prd
-    apiVersion: owl.chthonios.org/v1
-    kind: ObjectProperty
-    name: from_incorporates_3
-  predicate:
-    namespace: rdfs
-    apiVersion: rdf.chthonios.org/v1
-    kind: Property
-    name: domain
-  object:
-    namespace: bacm-prd
-    apiVersion: owl.chthonios.org/v1
-    kind: Class
-    name: incorporates_3
----
-apiVersion: context.chthonios.org/v1
-kind: Statement
-metadata:
-  name: from_incorporates_3-rdfs-subPropertyOf-bacm-BACMRelFromEntity
-  namespace: bacm-prd
-spec:
-  subject:
-    namespace: bacm-prd
-    apiVersion: owl.chthonios.org/v1
-    kind: ObjectProperty
-    name: from_incorporates_3
-  predicate:
-    namespace: rdfs
-    apiVersion: rdf.chthonios.org/v1
-    kind: Property
-    name: subPropertyOf
-  object:
-    namespace: bacm
-    apiVersion: owl.chthonios.org/v1
-    kind: ObjectProperty
-    name: BACMRelFromEntity
----
-apiVersion: context.chthonios.org/v1
-kind: Statement
-metadata:
-  name: from_incorporates_4-a-owl-ObjectProperty
-  namespace: bacm-prd
-spec:
-  subject:
-    namespace: bacm-prd
-    apiVersion: owl.chthonios.org/v1
-    kind: ObjectProperty
-    name: from_incorporates_4
-  predicate:
-    namespace: rdf
-    apiVersion: rdf.chthonios.org/v1
-    kind: Property
-    name: type
-  object:
-    namespace: owl
-    apiVersion: rdfs.chthonios.org/v1
-    kind: Class
-    name: ObjectProperty
----
-apiVersion: context.chthonios.org/v1
-kind: Statement
-metadata:
-  name: from_incorporates_4-rdfs-range-bacm-prd-OutsourcedServiceOffering
-  namespace: bacm-prd
-spec:
-  subject:
-    namespace: bacm-prd
-    apiVersion: owl.chthonios.org/v1
-    kind: ObjectProperty
-    name: from_incorporates_4
-  predicate:
-    namespace: rdfs
-    apiVersion: rdf.chthonios.org/v1
-    kind: Property
-    name: range
-  object:
-    namespace: bacm-prd
-    apiVersion: owl.chthonios.org/v1
-    kind: Class
-    name: OutsourcedServiceOffering
----
-apiVersion: context.chthonios.org/v1
-kind: Statement
-metadata:
-  name: from_incorporates_4-rdfs-domain-bacm-prd-incorporates_4
-  namespace: bacm-prd
-spec:
-  subject:
-    namespace: bacm-prd
-    apiVersion: owl.chthonios.org/v1
-    kind: ObjectProperty
-    name: from_incorporates_4
-  predicate:
-    namespace: rdfs
-    apiVersion: rdf.chthonios.org/v1
-    kind: Property
-    name: domain
-  object:
-    namespace: bacm-prd
-    apiVersion: owl.chthonios.org/v1
-    kind: Class
-    name: incorporates_4
----
-apiVersion: context.chthonios.org/v1
-kind: Statement
-metadata:
-  name: from_incorporates_4-rdfs-subPropertyOf-bacm-BACMRelFromEntity
-  namespace: bacm-prd
-spec:
-  subject:
-    namespace: bacm-prd
-    apiVersion: owl.chthonios.org/v1
-    kind: ObjectProperty
-    name: from_incorporates_4
-  predicate:
-    namespace: rdfs
-    apiVersion: rdf.chthonios.org/v1
-    kind: Property
-    name: subPropertyOf
-  object:
-    namespace: bacm
-    apiVersion: owl.chthonios.org/v1
-    kind: ObjectProperty
-    name: BACMRelFromEntity
----
-apiVersion: context.chthonios.org/v1
-kind: Statement
-metadata:
-  name: from_specifies-a-owl-ObjectProperty
-  namespace: bacm-prd
-spec:
-  subject:
-    namespace: bacm-prd
-    apiVersion: owl.chthonios.org/v1
-    kind: ObjectProperty
-    name: from_specifies
-  predicate:
-    namespace: rdf
-    apiVersion: rdf.chthonios.org/v1
-    kind: Property
-    name: type
-  object:
-    namespace: owl
-    apiVersion: rdfs.chthonios.org/v1
-    kind: Class
-    name: ObjectProperty
----
-apiVersion: context.chthonios.org/v1
-kind: Statement
-metadata:
-  name: from_specifies-rdfs-range-bacm-prd-OutsourcedServiceOffering
-  namespace: bacm-prd
-spec:
-  subject:
-    namespace: bacm-prd
-    apiVersion: owl.chthonios.org/v1
-    kind: ObjectProperty
-    name: from_specifies
-  predicate:
-    namespace: rdfs
-    apiVersion: rdf.chthonios.org/v1
-    kind: Property
-    name: range
-  object:
-    namespace: bacm-prd
-    apiVersion: owl.chthonios.org/v1
-    kind: Class
-    name: OutsourcedServiceOffering
----
-apiVersion: context.chthonios.org/v1
-kind: Statement
-metadata:
-  name: from_specifies-rdfs-domain-bacm-prd-specifies
-  namespace: bacm-prd
-spec:
-  subject:
-    namespace: bacm-prd
-    apiVersion: owl.chthonios.org/v1
-    kind: ObjectProperty
-    name: from_specifies
-  predicate:
-    namespace: rdfs
-    apiVersion: rdf.chthonios.org/v1
-    kind: Property
-    name: domain
-  object:
-    namespace: bacm-prd
-    apiVersion: owl.chthonios.org/v1
-    kind: Class
-    name: specifies
----
-apiVersion: context.chthonios.org/v1
-kind: Statement
-metadata:
-  name: from_specifies-rdfs-subPropertyOf-bacm-BACMRelFromEntity
-  namespace: bacm-prd
-spec:
-  subject:
-    namespace: bacm-prd
-    apiVersion: owl.chthonios.org/v1
-    kind: ObjectProperty
-    name: from_specifies
-  predicate:
-    namespace: rdfs
-    apiVersion: rdf.chthonios.org/v1
-    kind: Property
-    name: subPropertyOf
-  object:
-    namespace: bacm
-    apiVersion: owl.chthonios.org/v1
-    kind: ObjectProperty
-    name: BACMRelFromEntity
+    name: incorporates_1
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
@@ -1796,7 +1982,7 @@ spec:
 apiVersion: context.chthonios.org/v1
 kind: Statement
 metadata:
-  name: incorporates_1-rdfs-subClassOf-bacm-BACMBinDirRelation
+  name: incorporates_1-rdfs-subClassOf-bacm-cap-incorporates_0
   namespace: bacm-prd
 spec:
   subject:
@@ -1810,10 +1996,10 @@ spec:
     kind: Property
     name: subClassOf
   object:
-    namespace: bacm
+    namespace: bacm-cap
     apiVersion: owl.chthonios.org/v1
     kind: Class
-    name: BACMBinDirRelation
+    name: incorporates_0
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
@@ -1831,7 +2017,7 @@ spec:
     apiVersion: rdf.chthonios.org/v1
     kind: Property
     name: subClassOf
-  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-prd:to_incorporates_1","onClass":"bacm-prd:ProcurementOutcome","minQualifiedCardinality":0}}
+  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-prd:incorporates_1_to_incorporates_1","onClass":"bacm-prd:ProcurementOutcome","minCardinality":0}}
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
@@ -1849,12 +2035,12 @@ spec:
     apiVersion: rdf.chthonios.org/v1
     kind: Property
     name: subClassOf
-  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-prd:from_incorporates_1","onClass":"bacm-prd:ProcurementOffering","minQualifiedCardinality":0}}
+  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-prd:incorporates_1_from_incorporates_1","onClass":"bacm-prd:ProcurementOffering","minCardinality":0}}
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
 metadata:
-  name: incorporates_1-skos-definition
+  name: incorporates_1-rdfs-label
   namespace: bacm-prd
 spec:
   subject:
@@ -1863,11 +2049,233 @@ spec:
     kind: Class
     name: incorporates_1
   predicate:
-    namespace: skos
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "incorporates_1"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: incorporates_1-bacm-uuid
+  namespace: bacm-prd
+spec:
+  subject:
+    namespace: bacm-prd
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: incorporates_1
+  predicate:
+    namespace: bacm
     apiVersion: owl.chthonios.org/v1
     kind: AnnotationProperty
-    name: definition
-  object: "<b>Definition:</b> The <i>incorporates </i>association refines the <i>incorporates </i>association between the generalizing meta-classes <i>ProductOffering </i>and <i>Outcome </i>and asserts that the <i>ProcurementOffering </i>incorporates the <i>ProcurementOutcomes</i>"
+    name: uuid
+  object: "EAID_D88A6E19_BFA6_4e90_98B4_5D249BB7BCFE"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: incorporates_2_from_incorporates_2-a-owl-ObjectProperty
+  namespace: bacm-prd
+spec:
+  subject:
+    namespace: bacm-prd
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: incorporates_2_from_incorporates_2
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: ObjectProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: incorporates_2_from_incorporates_2-rdfs-label
+  namespace: bacm-prd
+spec:
+  subject:
+    namespace: bacm-prd
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: incorporates_2_from_incorporates_2
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "incorporates_2.from_incorporates_2"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: incorporates_2_from_incorporates_2-bacm-uuid
+  namespace: bacm-prd
+spec:
+  subject:
+    namespace: bacm-prd
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: incorporates_2_from_incorporates_2
+  predicate:
+    namespace: bacm
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: uuid
+  object: "from_EAID_7B77E4E6_707F_4710_AC20_AAF21A28C9B2"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: incorporates_2_from_incorporates_2-rdfs-range-bacm-prd-MerchandiseOffering
+  namespace: bacm-prd
+spec:
+  subject:
+    namespace: bacm-prd
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: incorporates_2_from_incorporates_2
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: bacm-prd
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: MerchandiseOffering
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: incorporates_2_from_incorporates_2-rdfs-domain-bacm-prd-incorporates_2
+  namespace: bacm-prd
+spec:
+  subject:
+    namespace: bacm-prd
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: incorporates_2_from_incorporates_2
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: bacm-prd
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: incorporates_2
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: incorporates_2_to_incorporates_2-a-owl-ObjectProperty
+  namespace: bacm-prd
+spec:
+  subject:
+    namespace: bacm-prd
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: incorporates_2_to_incorporates_2
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: ObjectProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: incorporates_2_to_incorporates_2-rdfs-label
+  namespace: bacm-prd
+spec:
+  subject:
+    namespace: bacm-prd
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: incorporates_2_to_incorporates_2
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "incorporates_2.to_incorporates_2"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: incorporates_2_to_incorporates_2-bacm-uuid
+  namespace: bacm-prd
+spec:
+  subject:
+    namespace: bacm-prd
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: incorporates_2_to_incorporates_2
+  predicate:
+    namespace: bacm
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: uuid
+  object: "to_EAID_7B77E4E6_707F_4710_AC20_AAF21A28C9B2"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: incorporates_2_to_incorporates_2-rdfs-range-bacm-prd-MerchandiseOutcome
+  namespace: bacm-prd
+spec:
+  subject:
+    namespace: bacm-prd
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: incorporates_2_to_incorporates_2
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: bacm-prd
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: MerchandiseOutcome
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: incorporates_2_to_incorporates_2-rdfs-domain-bacm-prd-incorporates_2
+  namespace: bacm-prd
+spec:
+  subject:
+    namespace: bacm-prd
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: incorporates_2_to_incorporates_2
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: bacm-prd
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: incorporates_2
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
@@ -1894,7 +2302,7 @@ spec:
 apiVersion: context.chthonios.org/v1
 kind: Statement
 metadata:
-  name: incorporates_2-rdfs-subClassOf-bacm-BACMBinDirRelation
+  name: incorporates_2-rdfs-subClassOf-bacm-cap-incorporates_0
   namespace: bacm-prd
 spec:
   subject:
@@ -1908,10 +2316,10 @@ spec:
     kind: Property
     name: subClassOf
   object:
-    namespace: bacm
+    namespace: bacm-cap
     apiVersion: owl.chthonios.org/v1
     kind: Class
-    name: BACMBinDirRelation
+    name: incorporates_0
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
@@ -1929,7 +2337,7 @@ spec:
     apiVersion: rdf.chthonios.org/v1
     kind: Property
     name: subClassOf
-  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-prd:to_incorporates_2","onClass":"bacm-prd:MerchandiseOutcome","minQualifiedCardinality":0}}
+  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-prd:incorporates_2_to_incorporates_2","onClass":"bacm-prd:MerchandiseOutcome","minCardinality":0}}
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
@@ -1947,12 +2355,12 @@ spec:
     apiVersion: rdf.chthonios.org/v1
     kind: Property
     name: subClassOf
-  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-prd:from_incorporates_2","onClass":"bacm-prd:MerchandiseOffering","minQualifiedCardinality":0}}
+  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-prd:incorporates_2_from_incorporates_2","onClass":"bacm-prd:MerchandiseOffering","minCardinality":0}}
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
 metadata:
-  name: incorporates_2-skos-definition
+  name: incorporates_2-rdfs-label
   namespace: bacm-prd
 spec:
   subject:
@@ -1961,11 +2369,233 @@ spec:
     kind: Class
     name: incorporates_2
   predicate:
-    namespace: skos
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "incorporates_2"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: incorporates_2-bacm-uuid
+  namespace: bacm-prd
+spec:
+  subject:
+    namespace: bacm-prd
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: incorporates_2
+  predicate:
+    namespace: bacm
     apiVersion: owl.chthonios.org/v1
     kind: AnnotationProperty
-    name: definition
-  object: "<b>Definition:</b> This <i>incorporates</i> association refines the <i>incorporates</i> association between the generalizing meta-classes <i>ProductOffering </i>and <i>Outcome</i>. It asserts that a <i>MerchandiseOffering </i>incorporates a <i>MerchandiseOutcome</i>"
+    name: uuid
+  object: "EAID_7B77E4E6_707F_4710_AC20_AAF21A28C9B2"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: incorporates_3_from_incorporates_3-a-owl-ObjectProperty
+  namespace: bacm-prd
+spec:
+  subject:
+    namespace: bacm-prd
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: incorporates_3_from_incorporates_3
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: ObjectProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: incorporates_3_from_incorporates_3-rdfs-label
+  namespace: bacm-prd
+spec:
+  subject:
+    namespace: bacm-prd
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: incorporates_3_from_incorporates_3
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "incorporates_3.from_incorporates_3"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: incorporates_3_from_incorporates_3-bacm-uuid
+  namespace: bacm-prd
+spec:
+  subject:
+    namespace: bacm-prd
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: incorporates_3_from_incorporates_3
+  predicate:
+    namespace: bacm
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: uuid
+  object: "from_EAID_9987D148_57D4_4772_BCC6_365EFA470416"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: incorporates_3_from_incorporates_3-rdfs-range-bacm-prd-ServiceOffering
+  namespace: bacm-prd
+spec:
+  subject:
+    namespace: bacm-prd
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: incorporates_3_from_incorporates_3
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: bacm-prd
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: ServiceOffering
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: incorporates_3_from_incorporates_3-rdfs-domain-bacm-prd-incorporates_3
+  namespace: bacm-prd
+spec:
+  subject:
+    namespace: bacm-prd
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: incorporates_3_from_incorporates_3
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: bacm-prd
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: incorporates_3
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: incorporates_3_to_incorporates_3-a-owl-ObjectProperty
+  namespace: bacm-prd
+spec:
+  subject:
+    namespace: bacm-prd
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: incorporates_3_to_incorporates_3
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: ObjectProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: incorporates_3_to_incorporates_3-rdfs-label
+  namespace: bacm-prd
+spec:
+  subject:
+    namespace: bacm-prd
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: incorporates_3_to_incorporates_3
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "incorporates_3.to_incorporates_3"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: incorporates_3_to_incorporates_3-bacm-uuid
+  namespace: bacm-prd
+spec:
+  subject:
+    namespace: bacm-prd
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: incorporates_3_to_incorporates_3
+  predicate:
+    namespace: bacm
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: uuid
+  object: "to_EAID_9987D148_57D4_4772_BCC6_365EFA470416"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: incorporates_3_to_incorporates_3-rdfs-range-bacm-prd-ServiceOutcome
+  namespace: bacm-prd
+spec:
+  subject:
+    namespace: bacm-prd
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: incorporates_3_to_incorporates_3
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: bacm-prd
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: ServiceOutcome
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: incorporates_3_to_incorporates_3-rdfs-domain-bacm-prd-incorporates_3
+  namespace: bacm-prd
+spec:
+  subject:
+    namespace: bacm-prd
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: incorporates_3_to_incorporates_3
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: bacm-prd
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: incorporates_3
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
@@ -1992,7 +2622,7 @@ spec:
 apiVersion: context.chthonios.org/v1
 kind: Statement
 metadata:
-  name: incorporates_3-rdfs-subClassOf-bacm-BACMBinDirRelation
+  name: incorporates_3-rdfs-subClassOf-bacm-cap-incorporates_0
   namespace: bacm-prd
 spec:
   subject:
@@ -2006,10 +2636,10 @@ spec:
     kind: Property
     name: subClassOf
   object:
-    namespace: bacm
+    namespace: bacm-cap
     apiVersion: owl.chthonios.org/v1
     kind: Class
-    name: BACMBinDirRelation
+    name: incorporates_0
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
@@ -2027,7 +2657,7 @@ spec:
     apiVersion: rdf.chthonios.org/v1
     kind: Property
     name: subClassOf
-  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-prd:to_incorporates_3","onClass":"bacm-prd:ServiceOutcome","minQualifiedCardinality":0}}
+  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-prd:incorporates_3_to_incorporates_3","onClass":"bacm-prd:ServiceOutcome","minCardinality":0}}
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
@@ -2045,12 +2675,12 @@ spec:
     apiVersion: rdf.chthonios.org/v1
     kind: Property
     name: subClassOf
-  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-prd:from_incorporates_3","onClass":"bacm-prd:ServiceOffering","minQualifiedCardinality":0}}
+  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-prd:incorporates_3_from_incorporates_3","onClass":"bacm-prd:ServiceOffering","minCardinality":0}}
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
 metadata:
-  name: incorporates_3-skos-definition
+  name: incorporates_3-rdfs-label
   namespace: bacm-prd
 spec:
   subject:
@@ -2059,11 +2689,233 @@ spec:
     kind: Class
     name: incorporates_3
   predicate:
-    namespace: skos
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "incorporates_3"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: incorporates_3-bacm-uuid
+  namespace: bacm-prd
+spec:
+  subject:
+    namespace: bacm-prd
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: incorporates_3
+  predicate:
+    namespace: bacm
     apiVersion: owl.chthonios.org/v1
     kind: AnnotationProperty
-    name: definition
-  object: "<b>Definition:</b> The <i>incorporates </i>assocation refines the <i>incorporates </i>association between the generalizing meta-classes (<i>ProductOffering </i>and <i>Outcome</i>) and asserts that the <i>ServiceOffering </i>incorporates some <i>ServiceOutcomes</i>"
+    name: uuid
+  object: "EAID_9987D148_57D4_4772_BCC6_365EFA470416"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: incorporates_4_from_incorporates_4-a-owl-ObjectProperty
+  namespace: bacm-prd
+spec:
+  subject:
+    namespace: bacm-prd
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: incorporates_4_from_incorporates_4
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: ObjectProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: incorporates_4_from_incorporates_4-rdfs-label
+  namespace: bacm-prd
+spec:
+  subject:
+    namespace: bacm-prd
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: incorporates_4_from_incorporates_4
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "incorporates_4.from_incorporates_4"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: incorporates_4_from_incorporates_4-bacm-uuid
+  namespace: bacm-prd
+spec:
+  subject:
+    namespace: bacm-prd
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: incorporates_4_from_incorporates_4
+  predicate:
+    namespace: bacm
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: uuid
+  object: "from_EAID_25B694DC_3B0D_4a05_A3EB_8F379A33E6F5"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: incorporates_4_from_incorporates_4-rdfs-range-bacm-prd-OutsourcedServiceOffering
+  namespace: bacm-prd
+spec:
+  subject:
+    namespace: bacm-prd
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: incorporates_4_from_incorporates_4
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: bacm-prd
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: OutsourcedServiceOffering
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: incorporates_4_from_incorporates_4-rdfs-domain-bacm-prd-incorporates_4
+  namespace: bacm-prd
+spec:
+  subject:
+    namespace: bacm-prd
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: incorporates_4_from_incorporates_4
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: bacm-prd
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: incorporates_4
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: incorporates_4_to_incorporates_4-a-owl-ObjectProperty
+  namespace: bacm-prd
+spec:
+  subject:
+    namespace: bacm-prd
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: incorporates_4_to_incorporates_4
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: ObjectProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: incorporates_4_to_incorporates_4-rdfs-label
+  namespace: bacm-prd
+spec:
+  subject:
+    namespace: bacm-prd
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: incorporates_4_to_incorporates_4
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "incorporates_4.to_incorporates_4"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: incorporates_4_to_incorporates_4-bacm-uuid
+  namespace: bacm-prd
+spec:
+  subject:
+    namespace: bacm-prd
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: incorporates_4_to_incorporates_4
+  predicate:
+    namespace: bacm
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: uuid
+  object: "to_EAID_25B694DC_3B0D_4a05_A3EB_8F379A33E6F5"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: incorporates_4_to_incorporates_4-rdfs-range-bacm-prd-OutsourcedServiceOutcome
+  namespace: bacm-prd
+spec:
+  subject:
+    namespace: bacm-prd
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: incorporates_4_to_incorporates_4
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: bacm-prd
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: OutsourcedServiceOutcome
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: incorporates_4_to_incorporates_4-rdfs-domain-bacm-prd-incorporates_4
+  namespace: bacm-prd
+spec:
+  subject:
+    namespace: bacm-prd
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: incorporates_4_to_incorporates_4
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: bacm-prd
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: incorporates_4
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
@@ -2090,7 +2942,7 @@ spec:
 apiVersion: context.chthonios.org/v1
 kind: Statement
 metadata:
-  name: incorporates_4-rdfs-subClassOf-bacm-BACMBinDirRelation
+  name: incorporates_4-rdfs-subClassOf-bacm-cap-incorporates_0
   namespace: bacm-prd
 spec:
   subject:
@@ -2104,10 +2956,10 @@ spec:
     kind: Property
     name: subClassOf
   object:
-    namespace: bacm
+    namespace: bacm-cap
     apiVersion: owl.chthonios.org/v1
     kind: Class
-    name: BACMBinDirRelation
+    name: incorporates_0
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
@@ -2125,7 +2977,7 @@ spec:
     apiVersion: rdf.chthonios.org/v1
     kind: Property
     name: subClassOf
-  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-prd:to_incorporates_4","onClass":"bacm-prd:OutsourcedServiceOutcome","minQualifiedCardinality":0}}
+  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-prd:incorporates_4_to_incorporates_4","onClass":"bacm-prd:OutsourcedServiceOutcome","minCardinality":0}}
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
@@ -2143,7 +2995,43 @@ spec:
     apiVersion: rdf.chthonios.org/v1
     kind: Property
     name: subClassOf
-  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-prd:from_incorporates_4","onClass":"bacm-prd:OutsourcedServiceOffering","minQualifiedCardinality":0}}
+  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-prd:incorporates_4_from_incorporates_4","onClass":"bacm-prd:OutsourcedServiceOffering","minCardinality":0}}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: incorporates_4-rdfs-label
+  namespace: bacm-prd
+spec:
+  subject:
+    namespace: bacm-prd
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: incorporates_4
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "incorporates_4"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: incorporates_4-bacm-uuid
+  namespace: bacm-prd
+spec:
+  subject:
+    namespace: bacm-prd
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: incorporates_4
+  predicate:
+    namespace: bacm
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: uuid
+  object: "EAID_25B694DC_3B0D_4a05_A3EB_8F379A33E6F5"
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
@@ -2180,14 +3068,14 @@ spec:
 apiVersion: context.chthonios.org/v1
 kind: Statement
 metadata:
-  name: related_2-a-owl-ObjectProperty
+  name: specifies_from_specifies-a-owl-ObjectProperty
   namespace: bacm-prd
 spec:
   subject:
     namespace: bacm-prd
     apiVersion: owl.chthonios.org/v1
     kind: ObjectProperty
-    name: related_2
+    name: specifies_from_specifies
   predicate:
     namespace: rdf
     apiVersion: rdf.chthonios.org/v1
@@ -2202,14 +3090,50 @@ spec:
 apiVersion: context.chthonios.org/v1
 kind: Statement
 metadata:
-  name: related_2-rdfs-range-bacm-prd-Offering
+  name: specifies_from_specifies-rdfs-label
   namespace: bacm-prd
 spec:
   subject:
     namespace: bacm-prd
     apiVersion: owl.chthonios.org/v1
     kind: ObjectProperty
-    name: related_2
+    name: specifies_from_specifies
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "specifies.from_specifies"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: specifies_from_specifies-bacm-uuid
+  namespace: bacm-prd
+spec:
+  subject:
+    namespace: bacm-prd
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: specifies_from_specifies
+  predicate:
+    namespace: bacm
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: uuid
+  object: "from_EAID_3BBF65D2_D1EB_4c5c_96EE_3E0EC461D2DB"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: specifies_from_specifies-rdfs-range-bacm-prd-OutsourcedServiceOffering
+  namespace: bacm-prd
+spec:
+  subject:
+    namespace: bacm-prd
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: specifies_from_specifies
   predicate:
     namespace: rdfs
     apiVersion: rdf.chthonios.org/v1
@@ -2219,19 +3143,19 @@ spec:
     namespace: bacm-prd
     apiVersion: owl.chthonios.org/v1
     kind: Class
-    name: Offering
+    name: OutsourcedServiceOffering
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
 metadata:
-  name: related_2-rdfs-domain-bacm-prd-ContractRelation
+  name: specifies_from_specifies-rdfs-domain-bacm-prd-specifies
   namespace: bacm-prd
 spec:
   subject:
     namespace: bacm-prd
     apiVersion: owl.chthonios.org/v1
     kind: ObjectProperty
-    name: related_2
+    name: specifies_from_specifies
   predicate:
     namespace: rdfs
     apiVersion: rdf.chthonios.org/v1
@@ -2241,29 +3165,109 @@ spec:
     namespace: bacm-prd
     apiVersion: owl.chthonios.org/v1
     kind: Class
-    name: ContractRelation
+    name: specifies
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
 metadata:
-  name: related_2-rdfs-subPropertyOf-bacm-BACMRelEntity
+  name: specifies_to_specifies-a-owl-ObjectProperty
   namespace: bacm-prd
 spec:
   subject:
     namespace: bacm-prd
     apiVersion: owl.chthonios.org/v1
     kind: ObjectProperty
-    name: related_2
+    name: specifies_to_specifies
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: ObjectProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: specifies_to_specifies-rdfs-label
+  namespace: bacm-prd
+spec:
+  subject:
+    namespace: bacm-prd
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: specifies_to_specifies
   predicate:
     namespace: rdfs
     apiVersion: rdf.chthonios.org/v1
     kind: Property
-    name: subPropertyOf
-  object:
-    namespace: bacm
+    name: label
+  object: "specifies.to_specifies"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: specifies_to_specifies-bacm-uuid
+  namespace: bacm-prd
+spec:
+  subject:
+    namespace: bacm-prd
     apiVersion: owl.chthonios.org/v1
     kind: ObjectProperty
-    name: BACMRelEntity
+    name: specifies_to_specifies
+  predicate:
+    namespace: bacm
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: uuid
+  object: "to_EAID_3BBF65D2_D1EB_4c5c_96EE_3E0EC461D2DB"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: specifies_to_specifies-rdfs-range-bacm-prd-APCICB
+  namespace: bacm-prd
+spec:
+  subject:
+    namespace: bacm-prd
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: specifies_to_specifies
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: bacm-prd
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: APCICB
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: specifies_to_specifies-rdfs-domain-bacm-prd-specifies
+  namespace: bacm-prd
+spec:
+  subject:
+    namespace: bacm-prd
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: specifies_to_specifies
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: bacm-prd
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: specifies
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
@@ -2325,7 +3329,7 @@ spec:
     apiVersion: rdf.chthonios.org/v1
     kind: Property
     name: subClassOf
-  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-prd:from_specifies","onClass":"bacm-prd:OutsourcedServiceOffering","minQualifiedCardinality":0}}
+  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-prd:specifies_from_specifies","onClass":"bacm-prd:OutsourcedServiceOffering","minCardinality":0}}
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
@@ -2343,7 +3347,43 @@ spec:
     apiVersion: rdf.chthonios.org/v1
     kind: Property
     name: subClassOf
-  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-prd:to_specifies","onClass":"bacm-prd:APCICB","minQualifiedCardinality":0}}
+  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-prd:specifies_to_specifies","onClass":"bacm-prd:APCICB","minCardinality":0}}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: specifies-rdfs-label
+  namespace: bacm-prd
+spec:
+  subject:
+    namespace: bacm-prd
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: specifies
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "specifies"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: specifies-bacm-uuid
+  namespace: bacm-prd
+spec:
+  subject:
+    namespace: bacm-prd
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: specifies
+  predicate:
+    namespace: bacm
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: uuid
+  object: "EAID_3BBF65D2_D1EB_4c5c_96EE_3E0EC461D2DB"
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
@@ -2376,443 +3416,3 @@ spec:
     name: specifies
   predicate: cmns-av:usageNote
   object: "<b>Usage:</b> This association is effectively combined with the two other <i>specifies </i>relation whose source is <i>OutsourcingOffering </i>so that the range of the combined associations is the union of <i>AbstractProcess</i>, <i>CapabilityBehavior </i>and <i>CapabilityImplementation</i>."
----
-apiVersion: context.chthonios.org/v1
-kind: Statement
-metadata:
-  name: to_incorporates_1-a-owl-ObjectProperty
-  namespace: bacm-prd
-spec:
-  subject:
-    namespace: bacm-prd
-    apiVersion: owl.chthonios.org/v1
-    kind: ObjectProperty
-    name: to_incorporates_1
-  predicate:
-    namespace: rdf
-    apiVersion: rdf.chthonios.org/v1
-    kind: Property
-    name: type
-  object:
-    namespace: owl
-    apiVersion: rdfs.chthonios.org/v1
-    kind: Class
-    name: ObjectProperty
----
-apiVersion: context.chthonios.org/v1
-kind: Statement
-metadata:
-  name: to_incorporates_1-rdfs-range-bacm-prd-ProcurementOutcome
-  namespace: bacm-prd
-spec:
-  subject:
-    namespace: bacm-prd
-    apiVersion: owl.chthonios.org/v1
-    kind: ObjectProperty
-    name: to_incorporates_1
-  predicate:
-    namespace: rdfs
-    apiVersion: rdf.chthonios.org/v1
-    kind: Property
-    name: range
-  object:
-    namespace: bacm-prd
-    apiVersion: owl.chthonios.org/v1
-    kind: Class
-    name: ProcurementOutcome
----
-apiVersion: context.chthonios.org/v1
-kind: Statement
-metadata:
-  name: to_incorporates_1-rdfs-domain-bacm-prd-incorporates_1
-  namespace: bacm-prd
-spec:
-  subject:
-    namespace: bacm-prd
-    apiVersion: owl.chthonios.org/v1
-    kind: ObjectProperty
-    name: to_incorporates_1
-  predicate:
-    namespace: rdfs
-    apiVersion: rdf.chthonios.org/v1
-    kind: Property
-    name: domain
-  object:
-    namespace: bacm-prd
-    apiVersion: owl.chthonios.org/v1
-    kind: Class
-    name: incorporates_1
----
-apiVersion: context.chthonios.org/v1
-kind: Statement
-metadata:
-  name: to_incorporates_1-rdfs-subPropertyOf-bacm-BACMRelToEntity
-  namespace: bacm-prd
-spec:
-  subject:
-    namespace: bacm-prd
-    apiVersion: owl.chthonios.org/v1
-    kind: ObjectProperty
-    name: to_incorporates_1
-  predicate:
-    namespace: rdfs
-    apiVersion: rdf.chthonios.org/v1
-    kind: Property
-    name: subPropertyOf
-  object:
-    namespace: bacm
-    apiVersion: owl.chthonios.org/v1
-    kind: ObjectProperty
-    name: BACMRelToEntity
----
-apiVersion: context.chthonios.org/v1
-kind: Statement
-metadata:
-  name: to_incorporates_2-a-owl-ObjectProperty
-  namespace: bacm-prd
-spec:
-  subject:
-    namespace: bacm-prd
-    apiVersion: owl.chthonios.org/v1
-    kind: ObjectProperty
-    name: to_incorporates_2
-  predicate:
-    namespace: rdf
-    apiVersion: rdf.chthonios.org/v1
-    kind: Property
-    name: type
-  object:
-    namespace: owl
-    apiVersion: rdfs.chthonios.org/v1
-    kind: Class
-    name: ObjectProperty
----
-apiVersion: context.chthonios.org/v1
-kind: Statement
-metadata:
-  name: to_incorporates_2-rdfs-range-bacm-prd-MerchandiseOutcome
-  namespace: bacm-prd
-spec:
-  subject:
-    namespace: bacm-prd
-    apiVersion: owl.chthonios.org/v1
-    kind: ObjectProperty
-    name: to_incorporates_2
-  predicate:
-    namespace: rdfs
-    apiVersion: rdf.chthonios.org/v1
-    kind: Property
-    name: range
-  object:
-    namespace: bacm-prd
-    apiVersion: owl.chthonios.org/v1
-    kind: Class
-    name: MerchandiseOutcome
----
-apiVersion: context.chthonios.org/v1
-kind: Statement
-metadata:
-  name: to_incorporates_2-rdfs-domain-bacm-prd-incorporates_2
-  namespace: bacm-prd
-spec:
-  subject:
-    namespace: bacm-prd
-    apiVersion: owl.chthonios.org/v1
-    kind: ObjectProperty
-    name: to_incorporates_2
-  predicate:
-    namespace: rdfs
-    apiVersion: rdf.chthonios.org/v1
-    kind: Property
-    name: domain
-  object:
-    namespace: bacm-prd
-    apiVersion: owl.chthonios.org/v1
-    kind: Class
-    name: incorporates_2
----
-apiVersion: context.chthonios.org/v1
-kind: Statement
-metadata:
-  name: to_incorporates_2-rdfs-subPropertyOf-bacm-BACMRelToEntity
-  namespace: bacm-prd
-spec:
-  subject:
-    namespace: bacm-prd
-    apiVersion: owl.chthonios.org/v1
-    kind: ObjectProperty
-    name: to_incorporates_2
-  predicate:
-    namespace: rdfs
-    apiVersion: rdf.chthonios.org/v1
-    kind: Property
-    name: subPropertyOf
-  object:
-    namespace: bacm
-    apiVersion: owl.chthonios.org/v1
-    kind: ObjectProperty
-    name: BACMRelToEntity
----
-apiVersion: context.chthonios.org/v1
-kind: Statement
-metadata:
-  name: to_incorporates_3-a-owl-ObjectProperty
-  namespace: bacm-prd
-spec:
-  subject:
-    namespace: bacm-prd
-    apiVersion: owl.chthonios.org/v1
-    kind: ObjectProperty
-    name: to_incorporates_3
-  predicate:
-    namespace: rdf
-    apiVersion: rdf.chthonios.org/v1
-    kind: Property
-    name: type
-  object:
-    namespace: owl
-    apiVersion: rdfs.chthonios.org/v1
-    kind: Class
-    name: ObjectProperty
----
-apiVersion: context.chthonios.org/v1
-kind: Statement
-metadata:
-  name: to_incorporates_3-rdfs-range-bacm-prd-ServiceOutcome
-  namespace: bacm-prd
-spec:
-  subject:
-    namespace: bacm-prd
-    apiVersion: owl.chthonios.org/v1
-    kind: ObjectProperty
-    name: to_incorporates_3
-  predicate:
-    namespace: rdfs
-    apiVersion: rdf.chthonios.org/v1
-    kind: Property
-    name: range
-  object:
-    namespace: bacm-prd
-    apiVersion: owl.chthonios.org/v1
-    kind: Class
-    name: ServiceOutcome
----
-apiVersion: context.chthonios.org/v1
-kind: Statement
-metadata:
-  name: to_incorporates_3-rdfs-domain-bacm-prd-incorporates_3
-  namespace: bacm-prd
-spec:
-  subject:
-    namespace: bacm-prd
-    apiVersion: owl.chthonios.org/v1
-    kind: ObjectProperty
-    name: to_incorporates_3
-  predicate:
-    namespace: rdfs
-    apiVersion: rdf.chthonios.org/v1
-    kind: Property
-    name: domain
-  object:
-    namespace: bacm-prd
-    apiVersion: owl.chthonios.org/v1
-    kind: Class
-    name: incorporates_3
----
-apiVersion: context.chthonios.org/v1
-kind: Statement
-metadata:
-  name: to_incorporates_3-rdfs-subPropertyOf-bacm-BACMRelToEntity
-  namespace: bacm-prd
-spec:
-  subject:
-    namespace: bacm-prd
-    apiVersion: owl.chthonios.org/v1
-    kind: ObjectProperty
-    name: to_incorporates_3
-  predicate:
-    namespace: rdfs
-    apiVersion: rdf.chthonios.org/v1
-    kind: Property
-    name: subPropertyOf
-  object:
-    namespace: bacm
-    apiVersion: owl.chthonios.org/v1
-    kind: ObjectProperty
-    name: BACMRelToEntity
----
-apiVersion: context.chthonios.org/v1
-kind: Statement
-metadata:
-  name: to_incorporates_4-a-owl-ObjectProperty
-  namespace: bacm-prd
-spec:
-  subject:
-    namespace: bacm-prd
-    apiVersion: owl.chthonios.org/v1
-    kind: ObjectProperty
-    name: to_incorporates_4
-  predicate:
-    namespace: rdf
-    apiVersion: rdf.chthonios.org/v1
-    kind: Property
-    name: type
-  object:
-    namespace: owl
-    apiVersion: rdfs.chthonios.org/v1
-    kind: Class
-    name: ObjectProperty
----
-apiVersion: context.chthonios.org/v1
-kind: Statement
-metadata:
-  name: to_incorporates_4-rdfs-range-bacm-prd-OutsourcedServiceOutcome
-  namespace: bacm-prd
-spec:
-  subject:
-    namespace: bacm-prd
-    apiVersion: owl.chthonios.org/v1
-    kind: ObjectProperty
-    name: to_incorporates_4
-  predicate:
-    namespace: rdfs
-    apiVersion: rdf.chthonios.org/v1
-    kind: Property
-    name: range
-  object:
-    namespace: bacm-prd
-    apiVersion: owl.chthonios.org/v1
-    kind: Class
-    name: OutsourcedServiceOutcome
----
-apiVersion: context.chthonios.org/v1
-kind: Statement
-metadata:
-  name: to_incorporates_4-rdfs-domain-bacm-prd-incorporates_4
-  namespace: bacm-prd
-spec:
-  subject:
-    namespace: bacm-prd
-    apiVersion: owl.chthonios.org/v1
-    kind: ObjectProperty
-    name: to_incorporates_4
-  predicate:
-    namespace: rdfs
-    apiVersion: rdf.chthonios.org/v1
-    kind: Property
-    name: domain
-  object:
-    namespace: bacm-prd
-    apiVersion: owl.chthonios.org/v1
-    kind: Class
-    name: incorporates_4
----
-apiVersion: context.chthonios.org/v1
-kind: Statement
-metadata:
-  name: to_incorporates_4-rdfs-subPropertyOf-bacm-BACMRelToEntity
-  namespace: bacm-prd
-spec:
-  subject:
-    namespace: bacm-prd
-    apiVersion: owl.chthonios.org/v1
-    kind: ObjectProperty
-    name: to_incorporates_4
-  predicate:
-    namespace: rdfs
-    apiVersion: rdf.chthonios.org/v1
-    kind: Property
-    name: subPropertyOf
-  object:
-    namespace: bacm
-    apiVersion: owl.chthonios.org/v1
-    kind: ObjectProperty
-    name: BACMRelToEntity
----
-apiVersion: context.chthonios.org/v1
-kind: Statement
-metadata:
-  name: to_specifies-a-owl-ObjectProperty
-  namespace: bacm-prd
-spec:
-  subject:
-    namespace: bacm-prd
-    apiVersion: owl.chthonios.org/v1
-    kind: ObjectProperty
-    name: to_specifies
-  predicate:
-    namespace: rdf
-    apiVersion: rdf.chthonios.org/v1
-    kind: Property
-    name: type
-  object:
-    namespace: owl
-    apiVersion: rdfs.chthonios.org/v1
-    kind: Class
-    name: ObjectProperty
----
-apiVersion: context.chthonios.org/v1
-kind: Statement
-metadata:
-  name: to_specifies-rdfs-range-bacm-prd-APCICB
-  namespace: bacm-prd
-spec:
-  subject:
-    namespace: bacm-prd
-    apiVersion: owl.chthonios.org/v1
-    kind: ObjectProperty
-    name: to_specifies
-  predicate:
-    namespace: rdfs
-    apiVersion: rdf.chthonios.org/v1
-    kind: Property
-    name: range
-  object:
-    namespace: bacm-prd
-    apiVersion: owl.chthonios.org/v1
-    kind: Class
-    name: APCICB
----
-apiVersion: context.chthonios.org/v1
-kind: Statement
-metadata:
-  name: to_specifies-rdfs-domain-bacm-prd-specifies
-  namespace: bacm-prd
-spec:
-  subject:
-    namespace: bacm-prd
-    apiVersion: owl.chthonios.org/v1
-    kind: ObjectProperty
-    name: to_specifies
-  predicate:
-    namespace: rdfs
-    apiVersion: rdf.chthonios.org/v1
-    kind: Property
-    name: domain
-  object:
-    namespace: bacm-prd
-    apiVersion: owl.chthonios.org/v1
-    kind: Class
-    name: specifies
----
-apiVersion: context.chthonios.org/v1
-kind: Statement
-metadata:
-  name: to_specifies-rdfs-subPropertyOf-bacm-BACMRelToEntity
-  namespace: bacm-prd
-spec:
-  subject:
-    namespace: bacm-prd
-    apiVersion: owl.chthonios.org/v1
-    kind: ObjectProperty
-    name: to_specifies
-  predicate:
-    namespace: rdfs
-    apiVersion: rdf.chthonios.org/v1
-    kind: Property
-    name: subPropertyOf
-  object:
-    namespace: bacm
-    apiVersion: owl.chthonios.org/v1
-    kind: ObjectProperty
-    name: BACMRelToEntity

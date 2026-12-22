@@ -7,6 +7,7 @@ metadata:
   namespace: bacm-prc
 spec:
   rdfs:
+    label: aggregates
     range:
       namespace: bacm-prc
       apiVersion: owl.chthonios.org/v1
@@ -17,14 +18,46 @@ spec:
       apiVersion: owl.chthonios.org/v1
       kind: Class
       name: Process
+  bacm:
+    uuid: EAID_8014B72A_347B_419c_8C1A_DB4B03212C54
+  cmns-av:
+    usageNote: A Process aggregates other Processes and Activities.
 ---
 apiVersion: owl.chthonios.org/v1
 kind: ObjectProperty
 metadata:
-  name: from_implements_1
+  name: follows_1
   namespace: bacm-prc
 spec:
   rdfs:
+    label: follows_1
+    range:
+      namespace: bacm-prc
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: AbstractProcess
+    domain:
+      namespace: bacm-prc
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: AbstractProcess
+  bacm:
+    uuid: EAID_334B119D_3FBA_459d_8D00_B7A1C1750A39
+  skos:
+    definition: "<b>Definition:</b> The <i>follows_1 </i>relation indicates a temporal ordering relation between instances such that the target instance follows the source. The relation is many-many, but\
+      \ has no definition in terms of split/join\r\n"
+  cmns-av:
+    usageNote: <b>Usage:</b> The abstract syntax does not restrict the use of this relation to meaningful connections in a model with decomposed processes. It is the responsibility of the modeler to provide
+      an interpretation of the decomposition structure and to insure that the <i>follows_1 </i>relation is properly constructed
+---
+apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
+  name: implements_1_from_implements_1
+  namespace: bacm-prc
+spec:
+  rdfs:
+    label: implements_1.from_implements_1
     range:
       namespace: bacm-prc
       apiVersion: owl.chthonios.org/v1
@@ -35,19 +68,17 @@ spec:
       apiVersion: owl.chthonios.org/v1
       kind: Class
       name: implements_1
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelFromEntity
+  bacm:
+    uuid: from_EAID_4F655A14_59F9_4d8b_ABA0_F2445C873D25
 ---
 apiVersion: owl.chthonios.org/v1
 kind: ObjectProperty
 metadata:
-  name: to_implements_1
+  name: implements_1_to_implements_1
   namespace: bacm-prc
 spec:
   rdfs:
+    label: implements_1.to_implements_1
     range:
       namespace: bacm-prc
       apiVersion: owl.chthonios.org/v1
@@ -58,8 +89,5 @@ spec:
       apiVersion: owl.chthonios.org/v1
       kind: Class
       name: implements_1
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelToEntity
+  bacm:
+    uuid: to_EAID_4F655A14_59F9_4d8b_ABA0_F2445C873D25

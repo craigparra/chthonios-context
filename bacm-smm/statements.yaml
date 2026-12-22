@@ -24,28 +24,6 @@ spec:
 apiVersion: context.chthonios.org/v1
 kind: Statement
 metadata:
-  name: MeasureLibrary-rdfs-subClassOf-owl-Thing
-  namespace: bacm-smm
-spec:
-  subject:
-    namespace: bacm-smm
-    apiVersion: owl.chthonios.org/v1
-    kind: Class
-    name: MeasureLibrary
-  predicate:
-    namespace: rdfs
-    apiVersion: rdf.chthonios.org/v1
-    kind: Property
-    name: subClassOf
-  object:
-    namespace: owl
-    apiVersion: owl.chthonios.org/v1
-    kind: Class
-    name: Thing
----
-apiVersion: context.chthonios.org/v1
-kind: Statement
-metadata:
   name: MeasureLibrary-rdfs-subClassOf
   namespace: bacm-smm
 spec:
@@ -59,7 +37,7 @@ spec:
     apiVersion: rdf.chthonios.org/v1
     kind: Property
     name: subClassOf
-  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm:measure_library"}},"onClass":"bacm:BACM_Model","minQualifiedCardinality":0}}
+  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm:measure_library"}},"onClass":"bacm:BACM_Model","minCardinality":0}}
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
@@ -77,7 +55,43 @@ spec:
     apiVersion: rdf.chthonios.org/v1
     kind: Property
     name: subClassOf
-  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm:measure_library"}},"onClass":"bacm:BACM_Model","maxQualifiedCardinality":1}}
+  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm:measure_library"}},"onClass":"bacm:BACM_Model","maxCardinality":1}}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: MeasureLibrary-rdfs-label
+  namespace: bacm-smm
+spec:
+  subject:
+    namespace: bacm-smm
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: MeasureLibrary
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "MeasureLibrary"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: MeasureLibrary-bacm-uuid
+  namespace: bacm-smm
+spec:
+  subject:
+    namespace: bacm-smm
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: MeasureLibrary
+  predicate:
+    namespace: bacm
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: uuid
+  object: "EAID_4668A482_4494_4454_9D4E_738577F6A5F7"
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
@@ -136,28 +150,6 @@ spec:
 apiVersion: context.chthonios.org/v1
 kind: Statement
 metadata:
-  name: Measurement-rdfs-subClassOf-owl-Thing
-  namespace: bacm-smm
-spec:
-  subject:
-    namespace: bacm-smm
-    apiVersion: owl.chthonios.org/v1
-    kind: Class
-    name: Measurement
-  predicate:
-    namespace: rdfs
-    apiVersion: rdf.chthonios.org/v1
-    kind: Property
-    name: subClassOf
-  object:
-    namespace: owl
-    apiVersion: owl.chthonios.org/v1
-    kind: Class
-    name: Thing
----
-apiVersion: context.chthonios.org/v1
-kind: Statement
-metadata:
   name: Measurement-rdfs-subClassOf
   namespace: bacm-smm
 spec:
@@ -171,7 +163,43 @@ spec:
     apiVersion: rdf.chthonios.org/v1
     kind: Property
     name: subClassOf
-  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm:element","onClass":"bacm:BusinessElement","minQualifiedCardinality":1}}
+  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm:element","onClass":"bacm:BusinessElement","minCardinality":1}}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Measurement-rdfs-label
+  namespace: bacm-smm
+spec:
+  subject:
+    namespace: bacm-smm
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Measurement
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "Measurement"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Measurement-bacm-uuid
+  namespace: bacm-smm
+spec:
+  subject:
+    namespace: bacm-smm
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Measurement
+  predicate:
+    namespace: bacm
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: uuid
+  object: "EAID_9A340F77_7A5C_445a_958E_65FD11F3F125"
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
@@ -230,28 +258,6 @@ spec:
 apiVersion: context.chthonios.org/v1
 kind: Statement
 metadata:
-  name: Scope-rdfs-subClassOf-owl-Thing
-  namespace: bacm-smm
-spec:
-  subject:
-    namespace: bacm-smm
-    apiVersion: owl.chthonios.org/v1
-    kind: Class
-    name: Scope
-  predicate:
-    namespace: rdfs
-    apiVersion: rdf.chthonios.org/v1
-    kind: Property
-    name: subClassOf
-  object:
-    namespace: owl
-    apiVersion: owl.chthonios.org/v1
-    kind: Class
-    name: Thing
----
-apiVersion: context.chthonios.org/v1
-kind: Statement
-metadata:
   name: Scope-rdfs-subClassOf
   namespace: bacm-smm
 spec:
@@ -265,7 +271,7 @@ spec:
     apiVersion: rdf.chthonios.org/v1
     kind: Property
     name: subClassOf
-  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm:class","onClass":"bacm:BusinessElement","minQualifiedCardinality":0}}
+  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm:class","onClass":"bacm:BusinessElement","minCardinality":0}}
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
@@ -283,7 +289,43 @@ spec:
     apiVersion: rdf.chthonios.org/v1
     kind: Property
     name: subClassOf
-  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm:class","onClass":"bacm:BusinessElement","maxQualifiedCardinality":1}}
+  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm:class","onClass":"bacm:BusinessElement","maxCardinality":1}}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Scope-rdfs-label
+  namespace: bacm-smm
+spec:
+  subject:
+    namespace: bacm-smm
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Scope
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "Scope"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Scope-bacm-uuid
+  namespace: bacm-smm
+spec:
+  subject:
+    namespace: bacm-smm
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Scope
+  predicate:
+    namespace: bacm
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: uuid
+  object: "EAID_AF26B5EC_DF93_430e_AE93_DD20DFA4AD90"
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
@@ -342,28 +384,6 @@ spec:
 apiVersion: context.chthonios.org/v1
 kind: Statement
 metadata:
-  name: SmmModel-rdfs-subClassOf-owl-Thing
-  namespace: bacm-smm
-spec:
-  subject:
-    namespace: bacm-smm
-    apiVersion: owl.chthonios.org/v1
-    kind: Class
-    name: SmmModel
-  predicate:
-    namespace: rdfs
-    apiVersion: rdf.chthonios.org/v1
-    kind: Property
-    name: subClassOf
-  object:
-    namespace: owl
-    apiVersion: owl.chthonios.org/v1
-    kind: Class
-    name: Thing
----
-apiVersion: context.chthonios.org/v1
-kind: Statement
-metadata:
   name: SmmModel-rdfs-subClassOf
   namespace: bacm-smm
 spec:
@@ -377,7 +397,7 @@ spec:
     apiVersion: rdf.chthonios.org/v1
     kind: Property
     name: subClassOf
-  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm:smm_model"}},"onClass":"bacm:BACM_Model","minQualifiedCardinality":0}}
+  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm:smm_model"}},"onClass":"bacm:BACM_Model","minCardinality":0}}
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
@@ -395,7 +415,43 @@ spec:
     apiVersion: rdf.chthonios.org/v1
     kind: Property
     name: subClassOf
-  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm:smm_model"}},"onClass":"bacm:BACM_Model","maxQualifiedCardinality":1}}
+  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm:smm_model"}},"onClass":"bacm:BACM_Model","maxCardinality":1}}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: SmmModel-rdfs-label
+  namespace: bacm-smm
+spec:
+  subject:
+    namespace: bacm-smm
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: SmmModel
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "SmmModel"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: SmmModel-bacm-uuid
+  namespace: bacm-smm
+spec:
+  subject:
+    namespace: bacm-smm
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: SmmModel
+  predicate:
+    namespace: bacm
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: uuid
+  object: "EAID_7331E586_4115_45d3_8CD8_7AD847BF7F21"
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement

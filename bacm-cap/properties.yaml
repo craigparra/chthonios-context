@@ -3,782 +3,11 @@
 apiVersion: owl.chthonios.org/v1
 kind: ObjectProperty
 metadata:
-  name: aggregates_1
+  name: ObjectRelation_related_1
   namespace: bacm-cap
 spec:
   rdfs:
-    range:
-      namespace: bacm-org
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: Performer
-    domain:
-      namespace: bacm-cap
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: CapabilityImplementation
----
-apiVersion: owl.chthonios.org/v1
-kind: ObjectProperty
-metadata:
-  name: aggregates_2
-  namespace: bacm-cap
-spec:
-  rdfs:
-    range:
-      namespace: bacm-org
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: Resource
-    domain:
-      namespace: bacm-cap
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: CapabilityImplementation
----
-apiVersion: owl.chthonios.org/v1
-kind: ObjectProperty
-metadata:
-  name: assignTo_1
-  namespace: bacm-cap
-spec:
-  rdfs:
-    range:
-      namespace: bacm-org
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: Resource
-    domain:
-      namespace: bacm-cap
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: ResourceRole
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelEntity
----
-apiVersion: owl.chthonios.org/v1
-kind: ObjectProperty
-metadata:
-  name: assignTo_2
-  namespace: bacm-cap
-spec:
-  rdfs:
-    range:
-      namespace: bacm-org
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: Performer
-    domain:
-      namespace: bacm-cap
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: PerformerRole
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelEntity
----
-apiVersion: owl.chthonios.org/v1
-kind: ObjectProperty
-metadata:
-  name: from_assignTo_3
-  namespace: bacm-cap
-spec:
-  rdfs:
-    range:
-      namespace: bacm-cap
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: Role
-    domain:
-      namespace: bacm-cap
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: assignTo_3
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelFromEntity
----
-apiVersion: owl.chthonios.org/v1
-kind: ObjectProperty
-metadata:
-  name: from_contains
-  namespace: bacm-cap
-spec:
-  rdfs:
-    range:
-      namespace: bacm-cap
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: BusinessObject
-    domain:
-      namespace: bacm-cap
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: contains
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelFromEntity
----
-apiVersion: owl.chthonios.org/v1
-kind: ObjectProperty
-metadata:
-  name: from_delivers
-  namespace: bacm-cap
-spec:
-  rdfs:
-    range:
-      namespace: bacm-cap
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: CapabilityBehavior
-    domain:
-      namespace: bacm-cap
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: delivers
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelFromEntity
----
-apiVersion: owl.chthonios.org/v1
-kind: ObjectProperty
-metadata:
-  name: from_experiences
-  namespace: bacm-cap
-spec:
-  rdfs:
-    range:
-      namespace: bacm-cus
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: Touchpoint
-    domain:
-      namespace: bacm-cap
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: experiences
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelFromEntity
----
-apiVersion: owl.chthonios.org/v1
-kind: ObjectProperty
-metadata:
-  name: from_implements_0
-  namespace: bacm-cap
-spec:
-  rdfs:
-    range:
-      namespace: bacm-prc
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: AbstractProcess
-    domain:
-      namespace: bacm-cap
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: implements_0
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelFromEntity
----
-apiVersion: owl.chthonios.org/v1
-kind: ObjectProperty
-metadata:
-  name: from_implements_3
-  namespace: bacm-cap
-spec:
-  rdfs:
-    range:
-      namespace: bacm-cap
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: CapabilityImplementation
-    domain:
-      namespace: bacm-cap
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: implements_3
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelFromEntity
----
-apiVersion: owl.chthonios.org/v1
-kind: ObjectProperty
-metadata:
-  name: from_implements_5
-  namespace: bacm-cap
-spec:
-  rdfs:
-    range:
-      namespace: bacm-cap
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: CapabilityImplementation
-    domain:
-      namespace: bacm-cap
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: implements_5
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelFromEntity
----
-apiVersion: owl.chthonios.org/v1
-kind: ObjectProperty
-metadata:
-  name: from_incorporates_0
-  namespace: bacm-cap
-spec:
-  rdfs:
-    range:
-      namespace: bacm-prd
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: ProductOffering
-    domain:
-      namespace: bacm-cap
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: incorporates_0
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelFromEntity
----
-apiVersion: owl.chthonios.org/v1
-kind: ObjectProperty
-metadata:
-  name: from_informs_0
-  namespace: bacm-cap
-spec:
-  rdfs:
-    range:
-      namespace: bacm-cap
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: InformationItem
-    domain:
-      namespace: bacm-cap
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: informs_0
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelFromEntity
----
-apiVersion: owl.chthonios.org/v1
-kind: ObjectProperty
-metadata:
-  name: from_informs_1
-  namespace: bacm-cap
-spec:
-  rdfs:
-    range:
-      namespace: bacm-cap
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: InformationItem
-    domain:
-      namespace: bacm-cap
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: informs_1
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelFromEntity
----
-apiVersion: owl.chthonios.org/v1
-kind: ObjectProperty
-metadata:
-  name: from_input
-  namespace: bacm-cap
-spec:
-  rdfs:
-    range:
-      namespace: bacm-prc
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: AbstractProcess
-    domain:
-      namespace: bacm-cap
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: input
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelFromEntity
----
-apiVersion: owl.chthonios.org/v1
-kind: ObjectProperty
-metadata:
-  name: from_isAbout
-  namespace: bacm-cap
-spec:
-  rdfs:
-    range:
-      namespace: bacm-cap
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: InformationItem
-    domain:
-      namespace: bacm-cap
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: isAbout
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelFromEntity
----
-apiVersion: owl.chthonios.org/v1
-kind: ObjectProperty
-metadata:
-  name: from_needs_0
-  namespace: bacm-cap
-spec:
-  rdfs:
-    range:
-      namespace: bacm-cap
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: AbstractCapability
-    domain:
-      namespace: bacm-cap
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: needs_0
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelFromEntity
----
-apiVersion: owl.chthonios.org/v1
-kind: ObjectProperty
-metadata:
-  name: from_object_0
-  namespace: bacm-cap
-spec:
-  rdfs:
-    range:
-      namespace: bacm-prd
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: MerchandiseOffering
-    domain:
-      namespace: bacm-cap
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: object_0
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelFromEntity
----
-apiVersion: owl.chthonios.org/v1
-kind: ObjectProperty
-metadata:
-  name: from_object_1
-  namespace: bacm-cap
-spec:
-  rdfs:
-    range:
-      namespace: bacm-prd
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: ProcurementOffering
-    domain:
-      namespace: bacm-cap
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: object_1
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelFromEntity
----
-apiVersion: owl.chthonios.org/v1
-kind: ObjectProperty
-metadata:
-  name: from_object_2
-  namespace: bacm-cap
-spec:
-  rdfs:
-    range:
-      namespace: bacm-prd
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: ServiceOffering
-    domain:
-      namespace: bacm-cap
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: object_2
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelFromEntity
----
-apiVersion: owl.chthonios.org/v1
-kind: ObjectProperty
-metadata:
-  name: from_output
-  namespace: bacm-cap
-spec:
-  rdfs:
-    range:
-      namespace: bacm-prc
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: AbstractProcess
-    domain:
-      namespace: bacm-cap
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: output
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelFromEntity
----
-apiVersion: owl.chthonios.org/v1
-kind: ObjectProperty
-metadata:
-  name: from_produces_0
-  namespace: bacm-cap
-spec:
-  rdfs:
-    range:
-      namespace: bacm-cap
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: AbstractCapability
-    domain:
-      namespace: bacm-cap
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: produces_0
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelFromEntity
----
-apiVersion: owl.chthonios.org/v1
-kind: ObjectProperty
-metadata:
-  name: from_realize
-  namespace: bacm-cap
-spec:
-  rdfs:
-    range:
-      namespace: bacm-cap
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: BusinessObject
-    domain:
-      namespace: bacm-cap
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: realize
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelFromEntity
----
-apiVersion: owl.chthonios.org/v1
-kind: ObjectProperty
-metadata:
-  name: from_recordedAs
-  namespace: bacm-cap
-spec:
-  rdfs:
-    range:
-      namespace: bacm-cap
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: Outcome
-    domain:
-      namespace: bacm-cap
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: recordedAs
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelFromEntity
----
-apiVersion: owl.chthonios.org/v1
-kind: ObjectProperty
-metadata:
-  name: from_require_0
-  namespace: bacm-cap
-spec:
-  rdfs:
-    range:
-      namespace: bacm-sgy
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: Means
-    domain:
-      namespace: bacm-cap
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: require_0
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelFromEntity
----
-apiVersion: owl.chthonios.org/v1
-kind: ObjectProperty
-metadata:
-  name: from_require_1
-  namespace: bacm-cap
-spec:
-  rdfs:
-    range:
-      namespace: bacm-sgy
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: Initiative
-    domain:
-      namespace: bacm-cap
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: require_1
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelFromEntity
----
-apiVersion: owl.chthonios.org/v1
-kind: ObjectProperty
-metadata:
-  name: from_scopes
-  namespace: bacm-cap
-spec:
-  rdfs:
-    range:
-      namespace: bacm-cap
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: AbstractBusinessObject
-    domain:
-      namespace: bacm-cap
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: scopes
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelFromEntity
----
-apiVersion: owl.chthonios.org/v1
-kind: ObjectProperty
-metadata:
-  name: from_stateOf
-  namespace: bacm-cap
-spec:
-  rdfs:
-    range:
-      namespace: bacm-cap
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: Outcome
-    domain:
-      namespace: bacm-cap
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: stateOf
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelFromEntity
----
-apiVersion: owl.chthonios.org/v1
-kind: ObjectProperty
-metadata:
-  name: from_supports
-  namespace: bacm-cap
-spec:
-  rdfs:
-    range:
-      namespace: bacm-cap
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: Capability
-    domain:
-      namespace: bacm-cap
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: supports
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelFromEntity
----
-apiVersion: owl.chthonios.org/v1
-kind: ObjectProperty
-metadata:
-  name: from_triggers
-  namespace: bacm-cap
-spec:
-  rdfs:
-    range:
-      namespace: bacm-cap
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: Outcome
-    domain:
-      namespace: bacm-cap
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: triggers
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelFromEntity
----
-apiVersion: owl.chthonios.org/v1
-kind: ObjectProperty
-metadata:
-  name: from_values
-  namespace: bacm-cap
-spec:
-  rdfs:
-    range:
-      namespace: bacm-cus
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: ValueItem
-    domain:
-      namespace: bacm-cap
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: values
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelFromEntity
----
-apiVersion: owl.chthonios.org/v1
-kind: ObjectProperty
-metadata:
-  name: ofCapability
-  namespace: bacm-cap
-spec:
-  rdfs:
-    range:
-      namespace: bacm-cap
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: AbstractCapability
-    domain:
-      namespace: bacm-cap
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: Role
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelEntity
----
-apiVersion: owl.chthonios.org/v1
-kind: ObjectProperty
-metadata:
-  name: ofProcess
-  namespace: bacm-cap
-spec:
-  rdfs:
-    range:
-      namespace: bacm-prc
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: AbstractProcess
-    domain:
-      namespace: bacm-cap
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: Role
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelEntity
----
-apiVersion: owl.chthonios.org/v1
-kind: ObjectProperty
-metadata:
-  name: related_0
-  namespace: bacm-cap
-spec:
-  rdfs:
-    range:
-      namespace: bacm-cap
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: Outcome
-    domain:
-      namespace: bacm-cap
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: OutcomeRelation
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelEntity
----
-apiVersion: owl.chthonios.org/v1
-kind: ObjectProperty
-metadata:
-  name: related_1
-  namespace: bacm-cap
-spec:
-  rdfs:
+    label: ObjectRelation.related_1
     range:
       namespace: bacm-cap
       apiVersion: owl.chthonios.org/v1
@@ -789,42 +18,238 @@ spec:
       apiVersion: owl.chthonios.org/v1
       kind: Class
       name: ObjectRelation
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelEntity
+  bacm:
+    uuid: EAID_E3CC313E_F084_4d7c_8492_AB5D754AE680
+  skos:
+    definition: '<b>Definition:</b> The <i>related_1 </i>leg of the <i>ObjectRelation </i>association links an <i>StatefulThing </i>to another <i>StatefulThing</i>. '
+  cmns-av:
+    usageNote: "<b>Usage:</b> ObjectRelation is typically specialized by the modeler to define specific relationships between SatefulThings. For example, a relationship between a passenger and a conveyor\
+      \ may designate that the passenger is onboard the conveyor.\r\nNote that ObjectRelation can have state applied by Outcomes that define when the relationship began to exist and when it ceased to exist.\
+      \ \r\n\r\nNote that ObjectRelation may target other ObjectRelations"
 ---
 apiVersion: owl.chthonios.org/v1
 kind: ObjectProperty
 metadata:
-  name: to_assignTo_3
+  name: OutcomeRelation_related_0
   namespace: bacm-cap
 spec:
   rdfs:
+    label: OutcomeRelation.related_0
     range:
       namespace: bacm-cap
       apiVersion: owl.chthonios.org/v1
       kind: Class
-      name: CapabilityImplementation
+      name: Outcome
     domain:
       namespace: bacm-cap
       apiVersion: owl.chthonios.org/v1
       kind: Class
-      name: assignTo_3
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelToEntity
+      name: OutcomeRelation
+  bacm:
+    uuid: EAID_0FF8500B_BAB9_46c1_81DE_C7C7AFD2F8EF
+  skos:
+    definition: <b>Definition:</b>  The <i>relatedOutcome </i>leg of the <i>OutcomeRelation </i>association identifies an <i>Outcome </i>that is related to one or more other <i>Outcomes</i>.
+  cmns-av:
+    usageNote: <b>Usage:</b> The <i>OutcomeRelation </i>association does not have a fixed number of legs when instanced. The architect may define any number of instances of the <i>relatedOutcome </i>leg
+      wen instancing the <i>OutcomeRelation </i>as long as each leg is given a unique name
 ---
 apiVersion: owl.chthonios.org/v1
 kind: ObjectProperty
 metadata:
-  name: to_contains
+  name: PerformerRole_assignTo_2
   namespace: bacm-cap
 spec:
   rdfs:
+    label: PerformerRole.assignTo_2
+    range:
+      namespace: bacm-org
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: Performer
+    domain:
+      namespace: bacm-cap
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: PerformerRole
+  bacm:
+    uuid: EAID_E6024E8D_AA8D_4487_A754_FDC0E508FC60
+---
+apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
+  name: ResourceRole_assignTo_1
+  namespace: bacm-cap
+spec:
+  rdfs:
+    label: ResourceRole.assignTo_1
+    range:
+      namespace: bacm-cap
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: AbstractBusinessObject
+    domain:
+      namespace: bacm-cap
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: ResourceRole
+  bacm:
+    uuid: EAID_84F072D0_CE0E_477b_8F88_6D6A8A11BFE9
+---
+apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
+  name: Role_ofCapability
+  namespace: bacm-cap
+spec:
+  rdfs:
+    label: Role.ofCapability
+    range:
+      namespace: bacm-cap
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: AbstractCapability
+    domain:
+      namespace: bacm-cap
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: Role
+  bacm:
+    uuid: EAID_DD3BF666_FA4F_4dc4_B668_0366E4F5FE3A
+---
+apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
+  name: Role_ofProcess
+  namespace: bacm-cap
+spec:
+  rdfs:
+    label: Role.ofProcess
+    range:
+      namespace: bacm-prc
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: AbstractProcess
+    domain:
+      namespace: bacm-cap
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: Role
+  bacm:
+    uuid: EAID_5967FC8B_CFAA_4855_89FA_1D7C413DFEE9
+---
+apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
+  name: aggregates_1
+  namespace: bacm-cap
+spec:
+  rdfs:
+    label: aggregates_1
+    range:
+      namespace: bacm-org
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: Performer
+    domain:
+      namespace: bacm-cap
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: CapabilityImplementation
+  bacm:
+    uuid: EAID_66EF5AD4_3C9C_41c7_BC1F_0E2030C4484B
+---
+apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
+  name: aggregates_2
+  namespace: bacm-cap
+spec:
+  rdfs:
+    label: aggregates_2
+    range:
+      namespace: bacm-cap
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: AbstractBusinessObject
+    domain:
+      namespace: bacm-cap
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: CapabilityImplementation
+  bacm:
+    uuid: EAID_347DC3E2_96AC_4526_BF5D_EE5089261953
+---
+apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
+  name: belongsTo_2_from_belongsTo_2
+  namespace: bacm-cap
+spec:
+  rdfs:
+    label: belongsTo_2.from_belongsTo_2
+    range:
+      namespace: bacm-cap
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: AbstractBusinessObject
+    domain:
+      namespace: bacm-cap
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: belongsTo_2
+  bacm:
+    uuid: from_EAID_701B00AC_E9B5_468c_A13F_FBCF21C2889A
+---
+apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
+  name: belongsTo_2_to_belongsTo_2
+  namespace: bacm-cap
+spec:
+  rdfs:
+    label: belongsTo_2.to_belongsTo_2
+    range:
+      namespace: bacm-org
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: OrgUnit
+    domain:
+      namespace: bacm-cap
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: belongsTo_2
+  bacm:
+    uuid: to_EAID_701B00AC_E9B5_468c_A13F_FBCF21C2889A
+---
+apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
+  name: contains_from_contains
+  namespace: bacm-cap
+spec:
+  rdfs:
+    label: contains.from_contains
+    range:
+      namespace: bacm-cap
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: BusinessObject
+    domain:
+      namespace: bacm-cap
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: contains
+  bacm:
+    uuid: from_EAID_D525D7A3_633B_484b_A2FD_DBDBB730045D
+---
+apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
+  name: contains_to_contains
+  namespace: bacm-cap
+spec:
+  rdfs:
+    label: contains.to_contains
     range:
       namespace: bacm-org
       apiVersion: owl.chthonios.org/v1
@@ -835,19 +260,38 @@ spec:
       apiVersion: owl.chthonios.org/v1
       kind: Class
       name: contains
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelToEntity
+  bacm:
+    uuid: to_EAID_D525D7A3_633B_484b_A2FD_DBDBB730045D
 ---
 apiVersion: owl.chthonios.org/v1
 kind: ObjectProperty
 metadata:
-  name: to_delivers
+  name: delivers_from_delivers
   namespace: bacm-cap
 spec:
   rdfs:
+    label: delivers.from_delivers
+    range:
+      namespace: bacm-cap
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: CapabilityBehavior
+    domain:
+      namespace: bacm-cap
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: delivers
+  bacm:
+    uuid: from_EAID_8E1E1B6B_CB7E_4b98_8150_AEB651AB2187
+---
+apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
+  name: delivers_to_delivers
+  namespace: bacm-cap
+spec:
+  rdfs:
+    label: delivers.to_delivers
     range:
       namespace: bacm-cap
       apiVersion: owl.chthonios.org/v1
@@ -858,19 +302,164 @@ spec:
       apiVersion: owl.chthonios.org/v1
       kind: Class
       name: delivers
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelToEntity
+  bacm:
+    uuid: to_EAID_8E1E1B6B_CB7E_4b98_8150_AEB651AB2187
 ---
 apiVersion: owl.chthonios.org/v1
 kind: ObjectProperty
 metadata:
-  name: to_experiences
+  name: depends_0_from_depends_0
   namespace: bacm-cap
 spec:
   rdfs:
+    label: depends_0.from_depends_0
+    range:
+      namespace: bacm-cap
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: AbstractCapability
+    domain:
+      namespace: bacm-cap
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: depends_0
+  bacm:
+    uuid: from_EAID_F0002A06_DFA2_4c96_8878_E7C47EFB34A3
+---
+apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
+  name: depends_0_to_depends_0
+  namespace: bacm-cap
+spec:
+  rdfs:
+    label: depends_0.to_depends_0
+    range:
+      namespace: bacm-cap
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: AbstractCapability
+    domain:
+      namespace: bacm-cap
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: depends_0
+  bacm:
+    uuid: to_EAID_F0002A06_DFA2_4c96_8878_E7C47EFB34A3
+---
+apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
+  name: entryCriteria_from_entryCriteria
+  namespace: bacm-cap
+spec:
+  rdfs:
+    label: entryCriteria.from_entryCriteria
+    range:
+      namespace: bacm-cus
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: ValueStreamStage
+    domain:
+      namespace: bacm-cap
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: entryCriteria
+  bacm:
+    uuid: from_EAID_CFBF03E2_3019_4163_9F2B_BBAEC6D0331E
+---
+apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
+  name: entryCriteria_to_entryCriteria
+  namespace: bacm-cap
+spec:
+  rdfs:
+    label: entryCriteria.to_entryCriteria
+    range:
+      namespace: bacm-cap
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: Outcome
+    domain:
+      namespace: bacm-cap
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: entryCriteria
+  bacm:
+    uuid: to_EAID_CFBF03E2_3019_4163_9F2B_BBAEC6D0331E
+---
+apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
+  name: exitCriteria_from_exitCriteria
+  namespace: bacm-cap
+spec:
+  rdfs:
+    label: exitCriteria.from_exitCriteria
+    range:
+      namespace: bacm-cus
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: ValueStreamStage
+    domain:
+      namespace: bacm-cap
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: exitCriteria
+  bacm:
+    uuid: from_EAID_5FD29D35_1C20_4c0e_9C5D_6042E1C1C5BE
+---
+apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
+  name: exitCriteria_to_exitCriteria
+  namespace: bacm-cap
+spec:
+  rdfs:
+    label: exitCriteria.to_exitCriteria
+    range:
+      namespace: bacm-cap
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: Outcome
+    domain:
+      namespace: bacm-cap
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: exitCriteria
+  bacm:
+    uuid: to_EAID_5FD29D35_1C20_4c0e_9C5D_6042E1C1C5BE
+---
+apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
+  name: experiences_from_experiences
+  namespace: bacm-cap
+spec:
+  rdfs:
+    label: experiences.from_experiences
+    range:
+      namespace: bacm-cus
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: Touchpoint
+    domain:
+      namespace: bacm-cap
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: experiences
+  bacm:
+    uuid: from_EAID_0DEB9B82_736D_4c32_8194_A139E230AEB2
+---
+apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
+  name: experiences_to_experiences
+  namespace: bacm-cap
+spec:
+  rdfs:
+    label: experiences.to_experiences
     range:
       namespace: bacm-cap
       apiVersion: owl.chthonios.org/v1
@@ -881,19 +470,38 @@ spec:
       apiVersion: owl.chthonios.org/v1
       kind: Class
       name: experiences
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelToEntity
+  bacm:
+    uuid: to_EAID_0DEB9B82_736D_4c32_8194_A139E230AEB2
 ---
 apiVersion: owl.chthonios.org/v1
 kind: ObjectProperty
 metadata:
-  name: to_implements_0
+  name: implements_0_from_implements_0
   namespace: bacm-cap
 spec:
   rdfs:
+    label: implements_0.from_implements_0
+    range:
+      namespace: bacm-prc
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: AbstractProcess
+    domain:
+      namespace: bacm-cap
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: implements_0
+  bacm:
+    uuid: from_EAID_FB9C17E5_53FF_4d4e_B900_B7FAABD20BD2
+---
+apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
+  name: implements_0_to_implements_0
+  namespace: bacm-cap
+spec:
+  rdfs:
+    label: implements_0.to_implements_0
     range:
       namespace: bacm-cap
       apiVersion: owl.chthonios.org/v1
@@ -904,42 +512,38 @@ spec:
       apiVersion: owl.chthonios.org/v1
       kind: Class
       name: implements_0
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelToEntity
+  bacm:
+    uuid: to_EAID_FB9C17E5_53FF_4d4e_B900_B7FAABD20BD2
 ---
 apiVersion: owl.chthonios.org/v1
 kind: ObjectProperty
 metadata:
-  name: to_implements_3
+  name: implements_5_from_implements_5
   namespace: bacm-cap
 spec:
   rdfs:
+    label: implements_5.from_implements_5
     range:
-      namespace: bacm-sgy
+      namespace: bacm-cap
       apiVersion: owl.chthonios.org/v1
       kind: Class
-      name: Initiative
+      name: CapabilityImplementation
     domain:
       namespace: bacm-cap
       apiVersion: owl.chthonios.org/v1
       kind: Class
-      name: implements_3
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelToEntity
+      name: implements_5
+  bacm:
+    uuid: from_EAID_B0E6BD1E_A9EB_4ef7_9364_31D5650189ED
 ---
 apiVersion: owl.chthonios.org/v1
 kind: ObjectProperty
 metadata:
-  name: to_implements_5
+  name: implements_5_to_implements_5
   namespace: bacm-cap
 spec:
   rdfs:
+    label: implements_5.to_implements_5
     range:
       namespace: bacm-cap
       apiVersion: owl.chthonios.org/v1
@@ -950,19 +554,108 @@ spec:
       apiVersion: owl.chthonios.org/v1
       kind: Class
       name: implements_5
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelToEntity
+  bacm:
+    uuid: to_EAID_B0E6BD1E_A9EB_4ef7_9364_31D5650189ED
 ---
 apiVersion: owl.chthonios.org/v1
 kind: ObjectProperty
 metadata:
-  name: to_incorporates_0
+  name: implements_6_from_implements_6
   namespace: bacm-cap
 spec:
   rdfs:
+    label: implements_6.from_implements_6
+    range:
+      namespace: bacm-cap
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: CapabilityImplementation
+    domain:
+      namespace: bacm-cap
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: implements_6
+  bacm:
+    uuid: from_EAID_14FB3346_556A_41c3_84B2_0C1FABFEA577
+---
+apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
+  name: implements_6_to_implements_6
+  namespace: bacm-cap
+spec:
+  rdfs:
+    label: implements_6.to_implements_6
+    range:
+      namespace: bacm-prc
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: AbstractProcess
+    domain:
+      namespace: bacm-cap
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: implements_6
+  bacm:
+    uuid: to_EAID_14FB3346_556A_41c3_84B2_0C1FABFEA577
+---
+apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
+  name: implements_7
+  namespace: bacm-cap
+spec:
+  rdfs:
+    label: implements_7
+    range:
+      namespace: bacm-cap
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: Role
+    domain:
+      namespace: bacm-cap
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: CapabilityImplementation
+  bacm:
+    uuid: EAID_52E009CE_17A3_428f_9D0C_6B7AD900C810
+  skos:
+    definition: "<b>Definition:</b> The implements_7 relationship associates Roles with a CapabilityImplementation. This relationship is a form of ownership, so if the CapabilityImplementation is deleted\
+      \ from a model, the related Roles must be deleted also.\r\n"
+  cmns-av:
+    usageNote: <b>Usage:</b> When a <i>CapabilityImplementation implements_5</i> an <i>AbstractCapability </i>or <i>implements_6</i> an <i>AbstractProcess</i>, A set of "role clones" should be created from
+      the Roles of the <i>AbstractCapability </i>or <i>AbstractProcess </i>and should specialize those Roles. This allows multiple <i>CapabilityImplementation </i>to assign <i>AbstractBusinessObjects </i>and
+      <i>Performers </i>to <i>Roles </i>differently for each <i>CapabilityImplementation</i>
+---
+apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
+  name: incorporates_0_from_incorporates_0
+  namespace: bacm-cap
+spec:
+  rdfs:
+    label: incorporates_0.from_incorporates_0
+    range:
+      namespace: bacm-prd
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: ProductOffering
+    domain:
+      namespace: bacm-cap
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: incorporates_0
+  bacm:
+    uuid: from_EAID_0F0E2E15_E3E9_430d_879F_B47D4F9BB244
+---
+apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
+  name: incorporates_0_to_incorporates_0
+  namespace: bacm-cap
+spec:
+  rdfs:
+    label: incorporates_0.to_incorporates_0
     range:
       namespace: bacm-cap
       apiVersion: owl.chthonios.org/v1
@@ -973,19 +666,38 @@ spec:
       apiVersion: owl.chthonios.org/v1
       kind: Class
       name: incorporates_0
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelToEntity
+  bacm:
+    uuid: to_EAID_0F0E2E15_E3E9_430d_879F_B47D4F9BB244
 ---
 apiVersion: owl.chthonios.org/v1
 kind: ObjectProperty
 metadata:
-  name: to_informs_0
+  name: informs_0_from_informs_0
   namespace: bacm-cap
 spec:
   rdfs:
+    label: informs_0.from_informs_0
+    range:
+      namespace: bacm-cap
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: InformationItem
+    domain:
+      namespace: bacm-cap
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: informs_0
+  bacm:
+    uuid: from_EAID_80BD300A_C315_47ad_8CAE_069A152ACBC8
+---
+apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
+  name: informs_0_to_informs_0
+  namespace: bacm-cap
+spec:
+  rdfs:
+    label: informs_0.to_informs_0
     range:
       namespace: bacm-cap
       apiVersion: owl.chthonios.org/v1
@@ -996,19 +708,38 @@ spec:
       apiVersion: owl.chthonios.org/v1
       kind: Class
       name: informs_0
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelToEntity
+  bacm:
+    uuid: to_EAID_80BD300A_C315_47ad_8CAE_069A152ACBC8
 ---
 apiVersion: owl.chthonios.org/v1
 kind: ObjectProperty
 metadata:
-  name: to_informs_1
+  name: informs_1_from_informs_1
   namespace: bacm-cap
 spec:
   rdfs:
+    label: informs_1.from_informs_1
+    range:
+      namespace: bacm-cap
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: InformationItem
+    domain:
+      namespace: bacm-cap
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: informs_1
+  bacm:
+    uuid: from_EAID_17530E33_994D_4c6c_BF0A_A4432B95A41E
+---
+apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
+  name: informs_1_to_informs_1
+  namespace: bacm-cap
+spec:
+  rdfs:
+    label: informs_1.to_informs_1
     range:
       namespace: bacm-prc
       apiVersion: owl.chthonios.org/v1
@@ -1019,19 +750,80 @@ spec:
       apiVersion: owl.chthonios.org/v1
       kind: Class
       name: informs_1
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelToEntity
+  bacm:
+    uuid: to_EAID_17530E33_994D_4c6c_BF0A_A4432B95A41E
 ---
 apiVersion: owl.chthonios.org/v1
 kind: ObjectProperty
 metadata:
-  name: to_input
+  name: informs_2_from_informs_2
   namespace: bacm-cap
 spec:
   rdfs:
+    label: informs_2.from_informs_2
+    range:
+      namespace: bacm-cap
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: InformationItem
+    domain:
+      namespace: bacm-cap
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: informs_2
+  bacm:
+    uuid: from_EAID_025896D7_2AA0_474d_BD92_50092B7B37ED
+---
+apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
+  name: informs_2_to_informs_2
+  namespace: bacm-cap
+spec:
+  rdfs:
+    label: informs_2.to_informs_2
+    range:
+      namespace: bacm-org
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: Performer
+    domain:
+      namespace: bacm-cap
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: informs_2
+  bacm:
+    uuid: to_EAID_025896D7_2AA0_474d_BD92_50092B7B37ED
+---
+apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
+  name: input_from_input
+  namespace: bacm-cap
+spec:
+  rdfs:
+    label: input.from_input
+    range:
+      namespace: bacm-prc
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: AbstractProcess
+    domain:
+      namespace: bacm-cap
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: input
+  bacm:
+    uuid: from_EAID_5DFD49C6_8003_48bc_BC95_E62E70D9055E
+---
+apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
+  name: input_to_input
+  namespace: bacm-cap
+spec:
+  rdfs:
+    label: input.to_input
     range:
       namespace: bacm-cap
       apiVersion: owl.chthonios.org/v1
@@ -1042,42 +834,80 @@ spec:
       apiVersion: owl.chthonios.org/v1
       kind: Class
       name: input
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelToEntity
+  bacm:
+    uuid: to_EAID_5DFD49C6_8003_48bc_BC95_E62E70D9055E
 ---
 apiVersion: owl.chthonios.org/v1
 kind: ObjectProperty
 metadata:
-  name: to_isAbout
+  name: isAbout_bus_obj
   namespace: bacm-cap
 spec:
   rdfs:
+    label: isAbout.bus_obj
     range:
       namespace: bacm-cap
       apiVersion: owl.chthonios.org/v1
       kind: Class
-      name: BusinessObject
+      name: AbstractBusinessObject
     domain:
       namespace: bacm-cap
       apiVersion: owl.chthonios.org/v1
       kind: Class
       name: isAbout
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelToEntity
+  bacm:
+    uuid: EAID_26892D6F_305B_4d07_8503_A9B263059D31
 ---
 apiVersion: owl.chthonios.org/v1
 kind: ObjectProperty
 metadata:
-  name: to_needs_0
+  name: isAbout_info_item
   namespace: bacm-cap
 spec:
   rdfs:
+    label: isAbout.info_item
+    range:
+      namespace: bacm-cap
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: InformationItem
+    domain:
+      namespace: bacm-cap
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: isAbout
+  bacm:
+    uuid: EAID_C8B6F242_DFBF_45c2_A07C_5DB713135A8F
+---
+apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
+  name: needs_0_needs_0_src
+  namespace: bacm-cap
+spec:
+  rdfs:
+    label: needs_0.needs_0_src
+    range:
+      namespace: bacm-cap
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: AbstractCapability
+    domain:
+      namespace: bacm-cap
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: needs_0
+  bacm:
+    uuid: EAID_5A323A6C_BF05_4e7d_80B5_B8CF88576729
+---
+apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
+  name: needs_0_needs_0_tgt
+  namespace: bacm-cap
+spec:
+  rdfs:
+    label: needs_0.needs_0_tgt
     range:
       namespace: bacm-cap
       apiVersion: owl.chthonios.org/v1
@@ -1088,19 +918,59 @@ spec:
       apiVersion: owl.chthonios.org/v1
       kind: Class
       name: needs_0
-    subPropertyOf:
-      namespace: bacm
+  bacm:
+    uuid: EAID_38C37536_52FA_4e5b_9EAE_0F9874457366
+---
+apiVersion: owl.chthonios.org/v1
+kind: DatatypeProperty
+metadata:
+  name: needs_0_non_Initial
+  namespace: bacm-cap
+spec:
+  rdfs:
+    label: needs_0.non_Initial
+    range:
+      namespace: xsd
+      apiVersion: rdfs.chthonios.org/v1
+      kind: Datatype
+      name: boolean
+    domain:
+      namespace: bacm-cap
       apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelToEntity
+      kind: Class
+      name: needs_0
+  bacm:
+    uuid: EAID_5827121B_FFB7_4bcc_A9D9_A0F64178E74C
 ---
 apiVersion: owl.chthonios.org/v1
 kind: ObjectProperty
 metadata:
-  name: to_object_0
+  name: object_0_from_object_0
   namespace: bacm-cap
 spec:
   rdfs:
+    label: object_0.from_object_0
+    range:
+      namespace: bacm-prd
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: MerchandiseOffering
+    domain:
+      namespace: bacm-cap
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: object_0
+  bacm:
+    uuid: from_EAID_1471E98C_1ACC_47e9_8152_FF714FD629CF
+---
+apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
+  name: object_0_to_object_0
+  namespace: bacm-cap
+spec:
+  rdfs:
+    label: object_0.to_object_0
     range:
       namespace: bacm-cap
       apiVersion: owl.chthonios.org/v1
@@ -1111,19 +981,38 @@ spec:
       apiVersion: owl.chthonios.org/v1
       kind: Class
       name: object_0
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelToEntity
+  bacm:
+    uuid: to_EAID_1471E98C_1ACC_47e9_8152_FF714FD629CF
 ---
 apiVersion: owl.chthonios.org/v1
 kind: ObjectProperty
 metadata:
-  name: to_object_1
+  name: object_1_from_object_1
   namespace: bacm-cap
 spec:
   rdfs:
+    label: object_1.from_object_1
+    range:
+      namespace: bacm-prd
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: ProcurementOffering
+    domain:
+      namespace: bacm-cap
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: object_1
+  bacm:
+    uuid: from_EAID_12C5AC62_6EEC_43ff_A2EA_28B923A581BF
+---
+apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
+  name: object_1_to_object_1
+  namespace: bacm-cap
+spec:
+  rdfs:
+    label: object_1.to_object_1
     range:
       namespace: bacm-cap
       apiVersion: owl.chthonios.org/v1
@@ -1134,19 +1023,38 @@ spec:
       apiVersion: owl.chthonios.org/v1
       kind: Class
       name: object_1
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelToEntity
+  bacm:
+    uuid: to_EAID_12C5AC62_6EEC_43ff_A2EA_28B923A581BF
 ---
 apiVersion: owl.chthonios.org/v1
 kind: ObjectProperty
 metadata:
-  name: to_object_2
+  name: object_2_from_object_2
   namespace: bacm-cap
 spec:
   rdfs:
+    label: object_2.from_object_2
+    range:
+      namespace: bacm-prd
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: ServiceOffering
+    domain:
+      namespace: bacm-cap
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: object_2
+  bacm:
+    uuid: from_EAID_6D41421B_8783_419d_9D7A_BE5F5015B138
+---
+apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
+  name: object_2_to_object_2
+  namespace: bacm-cap
+spec:
+  rdfs:
+    label: object_2.to_object_2
     range:
       namespace: bacm-cap
       apiVersion: owl.chthonios.org/v1
@@ -1157,19 +1065,38 @@ spec:
       apiVersion: owl.chthonios.org/v1
       kind: Class
       name: object_2
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelToEntity
+  bacm:
+    uuid: to_EAID_6D41421B_8783_419d_9D7A_BE5F5015B138
 ---
 apiVersion: owl.chthonios.org/v1
 kind: ObjectProperty
 metadata:
-  name: to_output
+  name: output_from_output
   namespace: bacm-cap
 spec:
   rdfs:
+    label: output.from_output
+    range:
+      namespace: bacm-prc
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: AbstractProcess
+    domain:
+      namespace: bacm-cap
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: output
+  bacm:
+    uuid: from_EAID_90FEF912_8B8F_49eb_9811_59806FD8DC97
+---
+apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
+  name: output_to_output
+  namespace: bacm-cap
+spec:
+  rdfs:
+    label: output.to_output
     range:
       namespace: bacm-cap
       apiVersion: owl.chthonios.org/v1
@@ -1180,19 +1107,59 @@ spec:
       apiVersion: owl.chthonios.org/v1
       kind: Class
       name: output
-    subPropertyOf:
-      namespace: bacm
+  bacm:
+    uuid: to_EAID_90FEF912_8B8F_49eb_9811_59806FD8DC97
+---
+apiVersion: owl.chthonios.org/v1
+kind: DatatypeProperty
+metadata:
+  name: produces_0_non_final
+  namespace: bacm-cap
+spec:
+  rdfs:
+    label: produces_0.non_final
+    range:
+      namespace: xsd
+      apiVersion: rdfs.chthonios.org/v1
+      kind: Datatype
+      name: boolean
+    domain:
+      namespace: bacm-cap
       apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelToEntity
+      kind: Class
+      name: produces_0
+  bacm:
+    uuid: EAID_D14D58D7_67FC_4c72_96C0_C0308F1EBD71
 ---
 apiVersion: owl.chthonios.org/v1
 kind: ObjectProperty
 metadata:
-  name: to_produces_0
+  name: produces_0_prod_0_src
   namespace: bacm-cap
 spec:
   rdfs:
+    label: produces_0.prod_0_src
+    range:
+      namespace: bacm-cap
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: AbstractCapability
+    domain:
+      namespace: bacm-cap
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: produces_0
+  bacm:
+    uuid: EAID_B2FEDBE9_4076_4c14_9080_5F718A9D44CF
+---
+apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
+  name: produces_0_prod_0_tgt
+  namespace: bacm-cap
+spec:
+  rdfs:
+    label: produces_0.prod_0_tgt
     range:
       namespace: bacm-cap
       apiVersion: owl.chthonios.org/v1
@@ -1203,19 +1170,38 @@ spec:
       apiVersion: owl.chthonios.org/v1
       kind: Class
       name: produces_0
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelToEntity
+  bacm:
+    uuid: EAID_DB606B39_C458_49db_942D_4FA8A7247E2A
 ---
 apiVersion: owl.chthonios.org/v1
 kind: ObjectProperty
 metadata:
-  name: to_realize
+  name: realize_from_realize
   namespace: bacm-cap
 spec:
   rdfs:
+    label: realize.from_realize
+    range:
+      namespace: bacm-cap
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: BusinessObject
+    domain:
+      namespace: bacm-cap
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: realize
+  bacm:
+    uuid: from_EAID_2C2F3CB2_241B_402e_BF5C_B98D88C32F10
+---
+apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
+  name: realize_to_realize
+  namespace: bacm-cap
+spec:
+  rdfs:
+    label: realize.to_realize
     range:
       namespace: bacm-cap
       apiVersion: owl.chthonios.org/v1
@@ -1226,19 +1212,101 @@ spec:
       apiVersion: owl.chthonios.org/v1
       kind: Class
       name: realize
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelToEntity
+  bacm:
+    uuid: to_EAID_2C2F3CB2_241B_402e_BF5C_B98D88C32F10
 ---
 apiVersion: owl.chthonios.org/v1
 kind: ObjectProperty
 metadata:
-  name: to_recordedAs
+  name: realizedAs_from_realizedAs
   namespace: bacm-cap
 spec:
   rdfs:
+    label: realizedAs.from_realizedAs
+    range:
+      namespace: bacm-cap
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: Outcome
+    domain:
+      namespace: bacm-cap
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: realizedAs
+  bacm:
+    uuid: from_EAID_B3EF2FFF_974D_4400_9915_A8B3766BD34D
+---
+apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
+  name: realizedAs_to_realizedAs
+  namespace: bacm-cap
+spec:
+  rdfs:
+    label: realizedAs.to_realizedAs
+    range:
+      namespace: bacm-cap
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: BusinessObject
+    domain:
+      namespace: bacm-cap
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: realizedAs
+  bacm:
+    uuid: to_EAID_B3EF2FFF_974D_4400_9915_A8B3766BD34D
+---
+apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
+  name: recordedAs_from_recordedAs
+  namespace: bacm-cap
+spec:
+  rdfs:
+    label: recordedAs.from_recordedAs
+    range:
+      namespace: bacm-cap
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: Outcome
+    domain:
+      namespace: bacm-cap
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: recordedAs
+  bacm:
+    uuid: from_EAID_582FFCBB_B964_4b0f_9942_136D228E59F6
+---
+apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
+  name: recordedAs_to_recordedAs
+  namespace: bacm-cap
+spec:
+  rdfs:
+    label: recordedAs.to_recordedAs
+    range:
+      namespace: bacm-cap
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: InformationItem
+    domain:
+      namespace: bacm-cap
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: recordedAs
+  bacm:
+    uuid: to_EAID_582FFCBB_B964_4b0f_9942_136D228E59F6
+---
+apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
+  name: scopes_from_scopes
+  namespace: bacm-cap
+spec:
+  rdfs:
+    label: scopes.from_scopes
     range:
       namespace: bacm-cap
       apiVersion: owl.chthonios.org/v1
@@ -1248,66 +1316,18 @@ spec:
       namespace: bacm-cap
       apiVersion: owl.chthonios.org/v1
       kind: Class
-      name: recordedAs
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelToEntity
+      name: scopes
+  bacm:
+    uuid: from_EAID_9284D8C7_2F34_4362_8928_BA9318F6DB2D
 ---
 apiVersion: owl.chthonios.org/v1
 kind: ObjectProperty
 metadata:
-  name: to_require_0
+  name: scopes_to_scopes
   namespace: bacm-cap
 spec:
   rdfs:
-    range:
-      namespace: bacm-cap
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: AbstractCapability
-    domain:
-      namespace: bacm-cap
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: require_0
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelToEntity
----
-apiVersion: owl.chthonios.org/v1
-kind: ObjectProperty
-metadata:
-  name: to_require_1
-  namespace: bacm-cap
-spec:
-  rdfs:
-    range:
-      namespace: bacm-cap
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: AbstractCapability
-    domain:
-      namespace: bacm-cap
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: require_1
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelToEntity
----
-apiVersion: owl.chthonios.org/v1
-kind: ObjectProperty
-metadata:
-  name: to_scopes
-  namespace: bacm-cap
-spec:
-  rdfs:
+    label: scopes.to_scopes
     range:
       namespace: bacm-cap
       apiVersion: owl.chthonios.org/v1
@@ -1318,19 +1338,80 @@ spec:
       apiVersion: owl.chthonios.org/v1
       kind: Class
       name: scopes
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelToEntity
+  bacm:
+    uuid: to_EAID_9284D8C7_2F34_4362_8928_BA9318F6DB2D
 ---
 apiVersion: owl.chthonios.org/v1
 kind: ObjectProperty
 metadata:
-  name: to_stateOf
+  name: staffs_from_staffs
   namespace: bacm-cap
 spec:
   rdfs:
+    label: staffs.from_staffs
+    range:
+      namespace: bacm-org
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: OrgUnit
+    domain:
+      namespace: bacm-cap
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: staffs
+  bacm:
+    uuid: from_EAID_9277E287_F5E1_4bcf_998F_3B5E2A68CCDB
+---
+apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
+  name: staffs_to_staffs
+  namespace: bacm-cap
+spec:
+  rdfs:
+    label: staffs.to_staffs
+    range:
+      namespace: bacm-cap
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: CapabilityImplementation
+    domain:
+      namespace: bacm-cap
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: staffs
+  bacm:
+    uuid: to_EAID_9277E287_F5E1_4bcf_998F_3B5E2A68CCDB
+---
+apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
+  name: stateOf_from_stateOf
+  namespace: bacm-cap
+spec:
+  rdfs:
+    label: stateOf.from_stateOf
+    range:
+      namespace: bacm-cap
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: Outcome
+    domain:
+      namespace: bacm-cap
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: stateOf
+  bacm:
+    uuid: from_EAID_1A57BE12_38D5_456e_A9C0_4B47AC917834
+---
+apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
+  name: stateOf_to_stateOf
+  namespace: bacm-cap
+spec:
+  rdfs:
+    label: stateOf.to_stateOf
     range:
       namespace: bacm-cap
       apiVersion: owl.chthonios.org/v1
@@ -1341,19 +1422,38 @@ spec:
       apiVersion: owl.chthonios.org/v1
       kind: Class
       name: stateOf
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelToEntity
+  bacm:
+    uuid: to_EAID_1A57BE12_38D5_456e_A9C0_4B47AC917834
 ---
 apiVersion: owl.chthonios.org/v1
 kind: ObjectProperty
 metadata:
-  name: to_supports
+  name: supports_from_supports
   namespace: bacm-cap
 spec:
   rdfs:
+    label: supports.from_supports
+    range:
+      namespace: bacm-cap
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: Capability
+    domain:
+      namespace: bacm-cap
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: supports
+  bacm:
+    uuid: from_EAID_48E82C9D_61AC_47b8_9BE4_34C7C4D4052A
+---
+apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
+  name: supports_to_supports
+  namespace: bacm-cap
+spec:
+  rdfs:
+    label: supports.to_supports
     range:
       namespace: bacm-cus
       apiVersion: owl.chthonios.org/v1
@@ -1364,42 +1464,164 @@ spec:
       apiVersion: owl.chthonios.org/v1
       kind: Class
       name: supports
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelToEntity
+  bacm:
+    uuid: to_EAID_48E82C9D_61AC_47b8_9BE4_34C7C4D4052A
 ---
 apiVersion: owl.chthonios.org/v1
 kind: ObjectProperty
 metadata:
-  name: to_triggers
+  name: trigger_0_from_trigger_0
   namespace: bacm-cap
 spec:
   rdfs:
+    label: trigger_0.from_trigger_0
     range:
       namespace: bacm-cus
       apiVersion: owl.chthonios.org/v1
       kind: Class
-      name: ValueStreamStage
+      name: Customer
     domain:
       namespace: bacm-cap
       apiVersion: owl.chthonios.org/v1
       kind: Class
-      name: triggers
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelToEntity
+      name: trigger_0
+  bacm:
+    uuid: from_EAID_5BE27EF9_12C1_49ff_82BE_2128F8608035
 ---
 apiVersion: owl.chthonios.org/v1
 kind: ObjectProperty
 metadata:
-  name: to_values
+  name: trigger_0_to_trigger_0
   namespace: bacm-cap
 spec:
   rdfs:
+    label: trigger_0.to_trigger_0
+    range:
+      namespace: bacm-cap
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: Outcome
+    domain:
+      namespace: bacm-cap
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: trigger_0
+  bacm:
+    uuid: to_EAID_5BE27EF9_12C1_49ff_82BE_2128F8608035
+---
+apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
+  name: trigger_1_from_trigger_1
+  namespace: bacm-cap
+spec:
+  rdfs:
+    label: trigger_1.from_trigger_1
+    range:
+      namespace: bacm-cap
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: Outcome
+    domain:
+      namespace: bacm-cap
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: trigger_1
+  bacm:
+    uuid: from_EAID_D29F22AE_2A12_4b68_8C20_5F3DE09728AE
+---
+apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
+  name: trigger_1_to_trigger_1
+  namespace: bacm-cap
+spec:
+  rdfs:
+    label: trigger_1.to_trigger_1
+    range:
+      namespace: bacm-cus
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: CustomerJourneyStage
+    domain:
+      namespace: bacm-cap
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: trigger_1
+  bacm:
+    uuid: to_EAID_D29F22AE_2A12_4b68_8C20_5F3DE09728AE
+---
+apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
+  name: trigger_2_from_trigger_2
+  namespace: bacm-cap
+spec:
+  rdfs:
+    label: trigger_2.from_trigger_2
+    range:
+      namespace: bacm-cap
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: Outcome
+    domain:
+      namespace: bacm-cap
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: trigger_2
+  bacm:
+    uuid: from_EAID_410F0219_54B4_4401_B350_21F2A22092AB
+---
+apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
+  name: trigger_2_to_trigger_2
+  namespace: bacm-cap
+spec:
+  rdfs:
+    label: trigger_2.to_trigger_2
+    range:
+      namespace: bacm-cus
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: Touchpoint
+    domain:
+      namespace: bacm-cap
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: trigger_2
+  bacm:
+    uuid: to_EAID_410F0219_54B4_4401_B350_21F2A22092AB
+---
+apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
+  name: values_from_values
+  namespace: bacm-cap
+spec:
+  rdfs:
+    label: values.from_values
+    range:
+      namespace: bacm-cus
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: ValueItem
+    domain:
+      namespace: bacm-cap
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: values
+  bacm:
+    uuid: from_EAID_7A818CCE_656D_4141_BD53_440A472DAA69
+---
+apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
+  name: values_to_values
+  namespace: bacm-cap
+spec:
+  rdfs:
+    label: values.to_values
     range:
       namespace: bacm-cap
       apiVersion: owl.chthonios.org/v1
@@ -1410,8 +1632,5 @@ spec:
       apiVersion: owl.chthonios.org/v1
       kind: Class
       name: values
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelToEntity
+  bacm:
+    uuid: to_EAID_7A818CCE_656D_4141_BD53_440A472DAA69

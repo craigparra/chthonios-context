@@ -21,11 +21,12 @@ spec:
       owl:
         onProperty:
           owl:
-            inverseOf: bacm-org:to_legal_jurisdiction
+            inverseOf: bacm-org:legal_jurisdiction_to_legal_jurisdiction
         onClass: bacm-org:legal_jurisdiction
-        minQualifiedCardinality: 0
-  skos:
-    definition: <b>Definition:</b> The <i>Jurisdiction </i>represents a legal jurisdictions with powers to charter and/or regulate businesses
+        minCardinality: 0
+    label: Jurisdiction
+  bacm:
+    uuid: EAID_153530C3_448A_4b94_94EC_8AD50327ACA7
 ---
 apiVersion: owl.chthonios.org/v1
 kind: Class
@@ -44,59 +45,92 @@ spec:
       owl:
         onProperty:
           owl:
-            inverseOf: bacm-org:from_legal_jurisdiction
+            inverseOf: bacm-org:legal_jurisdiction_from_legal_jurisdiction
         onClass: bacm-org:legal_jurisdiction
-        minQualifiedCardinality: 0
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
         onProperty:
           owl:
-            inverseOf: bacm-org:from_provides
+            inverseOf: bacm-org:provides_from_provides
         onClass: bacm-org:provides
-        minQualifiedCardinality: 0
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
         onProperty:
           owl:
-            inverseOf: bacm-org:from_accepts
+            inverseOf: bacm-org:accepts_from_accepts
         onClass: bacm-org:accepts
-        minQualifiedCardinality: 0
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
         onProperty:
           owl:
-            inverseOf: bacm-org:to_supplier
+            inverseOf: bacm-org:purchaser_from_purchaser
+        onClass: bacm-org:purchaser
+        minCardinality: 0
+    - rdf:
+        type: owl:Restriction
+      owl:
+        onProperty:
+          owl:
+            inverseOf: bacm-org:supplier_to_supplier
         onClass: bacm-org:supplier
-        minQualifiedCardinality: 0
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
         onProperty:
           owl:
-            inverseOf: bacm-org:to_provider_0
+            inverseOf: bacm-org:seller_to_seller
+        onClass: bacm-org:seller
+        minCardinality: 0
+    - rdf:
+        type: owl:Restriction
+      owl:
+        onProperty:
+          owl:
+            inverseOf: bacm-org:provider_0_to_provider_0
         onClass: bacm-org:provider_0
-        minQualifiedCardinality: 0
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
         onProperty:
           owl:
-            inverseOf: bacm-org:to_recipient_1
+            inverseOf: bacm-org:recipient_1_to_recipient_1
         onClass: bacm-org:recipient_1
-        minQualifiedCardinality: 0
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
         onProperty:
           owl:
-            inverseOf: bacm-org:to_buyer
+            inverseOf: bacm-org:server_to_server
+        onClass: bacm-org:server
+        minCardinality: 0
+    - rdf:
+        type: owl:Restriction
+      owl:
+        onProperty:
+          owl:
+            inverseOf: bacm-org:buyer_to_buyer
         onClass: bacm-org:buyer
-        minQualifiedCardinality: 0
-  skos:
-    definition: <b>Definition:</b> <i>LegalEntity </i>represents a human organization that is subject to the laws and regulations of a <i>Jurisdiction</i>.
+        minCardinality: 0
+    - rdf:
+        type: owl:Restriction
+      owl:
+        onProperty:
+          owl:
+            inverseOf: bacm-org:acceptor_0_to_acceptor_0
+        onClass: bacm-org:acceptor_0
+        minCardinality: 0
+    label: LegalEntity
+  bacm:
+    uuid: EAID_8BD6BE64_8322_480a_8D98_C6E3D298B07A
 ---
 apiVersion: owl.chthonios.org/v1
 kind: Class
@@ -115,19 +149,44 @@ spec:
       owl:
         onProperty:
           owl:
-            inverseOf: bacm-org:target
-        onClass: bacm-org:Responsible
-        minQualifiedCardinality: 0
+            inverseOf: bacm-cap:belongsTo_2_to_belongsTo_2
+        onClass: bacm-cap:belongsTo_2
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
         onProperty:
           owl:
-            inverseOf: bacm-org:source
+            inverseOf: bacm-cap:staffs_from_staffs
+        onClass: bacm-cap:staffs
+        minCardinality: 0
+    - rdf:
+        type: owl:Restriction
+      owl:
+        onProperty:
+          owl:
+            inverseOf: bacm-org:Responsible_target
         onClass: bacm-org:Responsible
-        minQualifiedCardinality: 0
-  skos:
-    definition: <b>Definition:</b> The OrgUnit meta-class represents the various types of human organizations and individuals capable of acting as performers
+        minCardinality: 0
+    - rdf:
+        type: owl:Restriction
+      owl:
+        onProperty:
+          owl:
+            inverseOf: bacm-org:Responsible_source
+        onClass: bacm-org:Responsible
+        minCardinality: 0
+    - rdf:
+        type: owl:Restriction
+      owl:
+        onProperty:
+          owl:
+            inverseOf: bacm-org:belongsTo_1_to_belongsTo_1
+        onClass: bacm-org:belongsTo_1
+        minCardinality: 0
+    label: OrgUnit
+  bacm:
+    uuid: EAID_ED5BC5F4_CC73_4c01_AA2C_376FE0441BDE
 ---
 apiVersion: owl.chthonios.org/v1
 kind: Class
@@ -137,18 +196,10 @@ metadata:
 spec:
   rdfs:
     subClassOf:
-    - namespace: bacm
+    - namespace: bacm-cap
       apiVersion: owl.chthonios.org/v1
       kind: Class
-      name: BACMPlainEntity
-    - namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: AbstractThing
-    - namespace: bacm-sgy
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: AbstractOperatingModel
+      name: AbstractBusinessObject
     - rdf:
         type: owl:Restriction
       owl:
@@ -156,80 +207,49 @@ spec:
           owl:
             inverseOf: bacm-cap:aggregates_1
         onClass: bacm-cap:CapabilityImplementation
-        minQualifiedCardinality: 0
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
         onProperty:
           owl:
-            inverseOf: bacm-cap:assignTo_2
+            inverseOf: bacm-cap:PerformerRole_assignTo_2
         onClass: bacm-cap:PerformerRole
-        minQualifiedCardinality: 0
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
         onProperty:
           owl:
-            inverseOf: bacm-cus:from_participate
+            inverseOf: bacm-cap:informs_2_to_informs_2
+        onClass: bacm-cap:informs_2
+        minCardinality: 0
+    - rdf:
+        type: owl:Restriction
+      owl:
+        onProperty:
+          owl:
+            inverseOf: bacm-cus:participate_from_participate
         onClass: bacm-cus:participate
-        minQualifiedCardinality: 0
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
         onProperty:
           owl:
-            inverseOf: bacm-org:from_belongs_to
-        onClass: bacm-org:belongs_to
-        minQualifiedCardinality: 0
+            inverseOf: bacm-org:belongsTo_1_from_belongsTo_1
+        onClass: bacm-org:belongsTo_1
+        minCardinality: 0
+    label: Performer
+  bacm:
+    uuid: EAID_0A4A72E2_8F0F_435d_A8FC_A93E30A0830D
   skos:
     definition: '<b>Definition:</b> The <i>Performer </i>represents entities that are capable of performing <i>PerformerRoles</i>. <i>Performer </i>has two specializations: <i>OrgUnit </i>and <i>System</i>,
       representing a human components of the business or a system. '
   cmns-av:
     usageNote: "<b>Usage: </b>The <i>Performer</i> is concrete to allow modeling the need for a Performer without committing to a human assignment, a system assignment, or a combination of both. <i>Performers\
-      \ </i>are generally described by skills or abilities.\r\nThe <i>Performer </i>and Resource <i>classes </i>are not disjoint (i.e. an entity may be a <i>Resource </i>with respect to one <i>Capability\
-      \ </i>while being a <i>Performer </i>with respect to another <i>Capability</i>). An entity may not be both a <i>Performer </i>and a <i>Resource </i>of the same <i>Capability</i>"
----
-apiVersion: owl.chthonios.org/v1
-kind: Class
-metadata:
-  name: Resource
-  namespace: bacm-org
-spec:
-  rdfs:
-    subClassOf:
-    - namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: AbstractThing
-    - namespace: bacm-sgy
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: AbstractOperatingModel
-    - namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: BACMPlainEntity
-    - rdf:
-        type: owl:Restriction
-      owl:
-        onProperty:
-          owl:
-            inverseOf: bacm-cap:aggregates_2
-        onClass: bacm-cap:CapabilityImplementation
-        minQualifiedCardinality: 0
-    - rdf:
-        type: owl:Restriction
-      owl:
-        onProperty:
-          owl:
-            inverseOf: bacm-cap:assignTo_1
-        onClass: bacm-cap:ResourceRole
-        minQualifiedCardinality: 0
-  skos:
-    definition: <b>Definition:</b> <i>Resource </i>represents an entity that is required or needed by a <i>ResourceRole </i>but is not a <i>Performer </i>and does not become a part of a <i>BusinessObject
-      </i>or <i>InformationItem </i>associated with any <i>Outcome </i>produced by the <i>Capability </i>or <i>CapabilityBehavior</i>.
-  cmns-av:
-    usageNote: <b>Usage:</b> These relationships are represented by the assignment of structural components of the business to roles of <i>Capabilities/CapabilityBehaviors </i>and <i>Processes/Activities</i>
+      \ </i>are generally described by skills or abilities.\r\nPerformer is s specialization of <i>AbstractBusinessObject</i>, allowing <i>Performers </i>to be treated as <i>AbstractBusinessObjects </i>without\
+      \ conflict. For example, a <i>Performer </i>may fill a role in a manufaturing capability and be the <i>BusinessObject </i>of a Training Management capability responsible for employee training."
 ---
 apiVersion: owl.chthonios.org/v1
 kind: Class
@@ -250,33 +270,36 @@ spec:
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm:nature
+        onProperty: bacm:Responsible_nature
         onClass: bacm:BusinessElement
-        minQualifiedCardinality: 0
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm-org:target
+        onProperty: bacm-org:Responsible_target
         onClass: bacm-org:OrgUnit
-        minQualifiedCardinality: 0
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm-org:target
+        onProperty: bacm-org:Responsible_target
         onClass: bacm-org:OrgUnit
-        maxQualifiedCardinality: 1
+        maxCardinality: 1
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm-org:source
+        onProperty: bacm-org:Responsible_source
         onClass: bacm-org:OrgUnit
-        minQualifiedCardinality: 0
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm-org:source
+        onProperty: bacm-org:Responsible_source
         onClass: bacm-org:OrgUnit
-        maxQualifiedCardinality: 1
+        maxCardinality: 1
+    label: Responsible
+  bacm:
+    uuid: EAID_347FE8E0_6835_4879_96C4_9841B7C6AEDE
   skos:
     definition: <b>Definition:</b> <i>Responsible </i>represents an unspecified kind of responsibility relationship between a source <i>OrgUnit </i>and a target <i>OrgUnit</i>. This relationship may also
       include a <i>BusinessElement </i>that defines the nature of the association.
@@ -301,12 +324,45 @@ spec:
       owl:
         onProperty:
           owl:
-            inverseOf: bacm-cap:to_contains
+            inverseOf: bacm-cap:contains_to_contains
         onClass: bacm-cap:contains
-        minQualifiedCardinality: 0
+        minCardinality: 0
+    label: System
+  bacm:
+    uuid: EAID_66696CBC_E25A_4616_A3D7_247D7BF17FAD
+---
+apiVersion: owl.chthonios.org/v1
+kind: Class
+metadata:
+  name: acceptor_0
+  namespace: bacm-org
+spec:
+  rdfs:
+    subClassOf:
+    - namespace: bacm
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: BACMBinDirRelation
+    - rdf:
+        type: owl:Restriction
+      owl:
+        onProperty: bacm-org:acceptor_0_from_acceptor_0
+        onClass: bacm-prd:OutsourcedServiceOutcome
+        minCardinality: 0
+    - rdf:
+        type: owl:Restriction
+      owl:
+        onProperty: bacm-org:acceptor_0_to_acceptor_0
+        onClass: bacm-org:LegalEntity
+        minCardinality: 0
+    label: acceptor_0
+  bacm:
+    uuid: EAID_F65BA842_350B_4500_B793_94B7093D919D
   skos:
-    definition: <b>Definition:</b> The <i>System </i>represents the concept of a non-human performer, such as an IT system or a robot. Tools such as jigs and drills are not considered <i>Perfomers </i>for
-      the purpose of business architecture. They should be modeled as <i>Resources</i>
+    definition: <b>Definition:</b> The <i>acceptor_0 </i>association asserts that a <i>LegalEntity </i>is the receiver of the <i>OutsourcedServiceOutcome</i>.
+  cmns-av:
+    usageNote: <b>Usage:</b> The <i>accepts LegalEntity </i>is not necessarily the same <i>LegalEntity </i>as the <i>acceptor_0 </i>of the <i>OutsourcedServiceOffering,</i> as it may be  an agent acting
+      for the acceptor_0 <i>LegalEntity</i>.
 ---
 apiVersion: owl.chthonios.org/v1
 kind: Class
@@ -323,15 +379,18 @@ spec:
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm-org:to_accepts
+        onProperty: bacm-org:accepts_to_accepts
         onClass: bacm-prd:Offering
-        minQualifiedCardinality: 0
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm-org:from_accepts
+        onProperty: bacm-org:accepts_from_accepts
         onClass: bacm-org:LegalEntity
-        minQualifiedCardinality: 0
+        minCardinality: 0
+    label: accepts
+  bacm:
+    uuid: EAID_A529DD65_BA5A_4b4a_ADC9_60F478BCB0B5
   skos:
     definition: <b>Definition:</b> The acceptor relation represents a relationship between a party external to the business and an Offering intended to solicit business from the acceptor party represented
       by the Customer..
@@ -341,7 +400,7 @@ spec:
 apiVersion: owl.chthonios.org/v1
 kind: Class
 metadata:
-  name: belongs_to
+  name: belongsTo_1
   namespace: bacm-org
 spec:
   rdfs:
@@ -353,19 +412,22 @@ spec:
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm-org:to_belongs_to
-        onClass: bacm-org:theBusiness
-        minQualifiedCardinality: 0
+        onProperty: bacm-org:belongsTo_1_from_belongsTo_1
+        onClass: bacm-org:Performer
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm-org:from_belongs_to
-        onClass: bacm-org:Performer
-        minQualifiedCardinality: 0
+        onProperty: bacm-org:belongsTo_1_to_belongsTo_1
+        onClass: bacm-org:OrgUnit
+        minCardinality: 0
+    label: belongsTo_1
+  bacm:
+    uuid: EAID_40BD91ED_A0A3_42a0_8F35_AF629B79D24C
   skos:
-    definition: <b>Definition:</b> belongs_to represents that a Performer belongs to theBusiness.
+    definition: <b>Definition:</b> <i>belongsTo_1 </i>represents that a <i>Performer </i>belongs to <i>OrgUnit</i>. This association has the semantics of agggregation.
   cmns-av:
-    usageNote: <b>Usage:</b> In a model, there will typically be semantic overlap between belongs_to and Responsible. However, the metamodel syntax presently does not allow the specification of this overlap.
+    usageNote: <b>Usage:</b> In a model, there will typically be semantic overlap between belongsTo_1 and Responsible. However, the metamodel syntax presently does not allow the specification of this overlap.
       The business architect may choose to use belongs_to in lieu of Responsible or vice versa. It would not be recommended to use both where there is the potential of semantic overlap
 ---
 apiVersion: owl.chthonios.org/v1
@@ -383,15 +445,18 @@ spec:
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm-org:from_buyer
+        onProperty: bacm-org:buyer_from_buyer
         onClass: bacm-prd:MerchandiseOutcome
-        minQualifiedCardinality: 0
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm-org:to_buyer
+        onProperty: bacm-org:buyer_to_buyer
         onClass: bacm-org:LegalEntity
-        minQualifiedCardinality: 0
+        minCardinality: 0
+    label: buyer
+  bacm:
+    uuid: EAID_8530A9C8_4FDF_4846_8AA0_F4DCB7AE6AAE
   skos:
     definition: <b>Definition:</b> The <i>buyer </i>association is related to the <i>accepts </i>association and asserts that a <i>LegalEntity </i>(typically also a <i>Customer</i>) is the targeted buyer
       of the <i>MerchandiseOutcome</i>.
@@ -414,48 +479,22 @@ spec:
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm-org:from_legal_jurisdiction
+        onProperty: bacm-org:legal_jurisdiction_from_legal_jurisdiction
         onClass: bacm-org:LegalEntity
-        minQualifiedCardinality: 0
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm-org:to_legal_jurisdiction
+        onProperty: bacm-org:legal_jurisdiction_to_legal_jurisdiction
         onClass: bacm-org:Jurisdiction
-        minQualifiedCardinality: 0
+        minCardinality: 0
+    label: legal_jurisdiction
+  bacm:
+    uuid: EAID_7F9F9F27_F871_4146_9ACD_AED45C40AA45
   skos:
     definition: '<b>Definition:</b> The "legal_jurisdiction"association instances represent the jurisdiction to which an Enterprise belongs. '
   cmns-av:
     usageNote: <b>Usage:</b> The meta-model allows Enterprise instances to be in multiple jurisdictions (e.g. a business that is subject to local, provincial and stage laws, regulations and processes)
----
-apiVersion: owl.chthonios.org/v1
-kind: Class
-metadata:
-  name: procurer
-  namespace: bacm-org
-spec:
-  rdfs:
-    subClassOf:
-    - namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: BACMBinDirRelation
-    - rdf:
-        type: owl:Restriction
-      owl:
-        onProperty: bacm-org:from_procurer
-        onClass: bacm-prd:ProcurementOutcome
-        minQualifiedCardinality: 0
-    - rdf:
-        type: owl:Restriction
-      owl:
-        onProperty: bacm-org:to_procurer
-        onClass: bacm-org:theBusiness
-        qualifiedCardinality: 1
-  skos:
-    definition: <b>Definition:</b> The <i>procurer </i>association asserts that <i>theBusiness </i>is the procurer of the <i>ProcurementOutcome</i>
-  cmns-av:
-    usageNote: <b>Usage:</b> The procurer <i>LegalEntity </i>is not necessarily the acceptor <i>LegalEntity </i>of the <i>ProcurementOffering</i
 ---
 apiVersion: owl.chthonios.org/v1
 kind: Class
@@ -472,54 +511,23 @@ spec:
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm-org:from_provider_0
+        onProperty: bacm-org:provider_0_from_provider_0
         onClass: bacm-prd:OutsourcedServiceOutcome
-        minQualifiedCardinality: 0
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm-org:to_provider_0
+        onProperty: bacm-org:provider_0_to_provider_0
         onClass: bacm-org:LegalEntity
-        minQualifiedCardinality: 0
+        minCardinality: 0
+    label: provider_0
+  bacm:
+    uuid: EAID_45CE73AD_CFCA_4219_AEB8_F0E273F9650A
   skos:
-    definition: <b>Definition:</b> The <i>provider </i>association asserts that a <i>LegalEntity </i>is the provider of the <i>OutsourcedServiceOutcome</i>.
+    definition: <b>Definition:</b> The <i>provider_0 </i>association asserts that a <i>LegalEntity </i>is the provider of the <i>OutsourcedServiceOutcome</i>.
   cmns-av:
-    usageNote: <b>Usage:</b> The provider <i>LegalEntity </i>is not necessarily the same <i>LegalEntity </i>as the provider of the <i>OutsourcedServiceOffering</i>
----
-apiVersion: owl.chthonios.org/v1
-kind: Class
-metadata:
-  name: provider_1
-  namespace: bacm-org
-spec:
-  rdfs:
-    subClassOf:
-    - namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: BACMBinDirRelation
-    - rdf:
-        type: owl:Restriction
-      owl:
-        onProperty: bacm-org:from_provider_1
-        onClass: bacm-prd:ServiceOutcome
-        minQualifiedCardinality: 0
-    - rdf:
-        type: owl:Restriction
-      owl:
-        onProperty: bacm-org:to_provider_1
-        onClass: bacm-org:theBusiness
-        minQualifiedCardinality: 0
-    - rdf:
-        type: owl:Restriction
-      owl:
-        onProperty: bacm-org:to_provider_1
-        onClass: bacm-org:theBusiness
-        maxQualifiedCardinality: 1
-  skos:
-    definition: <b>Definition:</b> The <i>provider </i>association asserts that <i>theBusiness </i>is the provider of the <i>ServiceOutcome </i>incorporated into a <i>ServiceOffering</i>.
-  cmns-av:
-    usageNote: <b>Usage:</b> The provider <i>LegalEntity </i>is not necessarily the same as the <i>LegalEntity </i>that provides the <i>ServiceOffering </i>that incorporates the <i>ServiceOutcome</i>
+    usageNote: <b>Usage:</b> The <i>provides LegalEntity </i>is not necessarily the same <i>LegalEntity </i>as the <i>provider_0 </i>of the <i>OutsourcedServiceOffering</i> as it may be an agent acting
+      for the <i>provider_0 LegalEntity</i>
 ---
 apiVersion: owl.chthonios.org/v1
 kind: Class
@@ -536,23 +544,23 @@ spec:
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm-org:to_provides
+        onProperty: bacm-org:provides_to_provides
         onClass: bacm-prd:Offering
-        minQualifiedCardinality: 0
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm-org:from_provides
+        onProperty: bacm-org:provides_from_provides
         onClass: bacm-org:LegalEntity
-        minQualifiedCardinality: 0
-  skos:
-    definition: <b>Definition:</b> The provider relation represents a relationship between a LegalEntity and an Offering created by the LegalEntity that is intended to solicit the business of designated
-      parties identified by the consumer relation
+        minCardinality: 0
+    label: provides
+  bacm:
+    uuid: EAID_16A698D1_016C_4859_867E_634434DF46F0
 ---
 apiVersion: owl.chthonios.org/v1
 kind: Class
 metadata:
-  name: recipient_0
+  name: purchaser
   namespace: bacm-org
 spec:
   rdfs:
@@ -564,19 +572,18 @@ spec:
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm-org:from_recipient_0
-        onClass: bacm-prd:OutsourcedServiceOutcome
-        minQualifiedCardinality: 0
+        onProperty: bacm-org:purchaser_to_purchaser
+        onClass: bacm-prd:ProcurementOutcome
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm-org:to_recipient_0
-        onClass: bacm-org:theBusiness
-        qualifiedCardinality: 1
-  skos:
-    definition: <b>Definition:</b> The <i>recipient </i>association assserts that <i>theBusiness </i>is the intended recipient and beneficiary of the <i>OutsourcedServiceOutcome</i>.
-  cmns-av:
-    usageNote: <b>Usage:</b> The <i>recipient </i>is not necessarily the same <i>LegalEntity </i>that accepts the <i>OutsourcedServiceOffering</i>
+        onProperty: bacm-org:purchaser_from_purchaser
+        onClass: bacm-org:LegalEntity
+        minCardinality: 0
+    label: purchaser
+  bacm:
+    uuid: EAID_FB186664_3092_4b7a_981D_C73187F89B40
 ---
 apiVersion: owl.chthonios.org/v1
 kind: Class
@@ -593,19 +600,22 @@ spec:
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm-org:from_recipient_1
+        onProperty: bacm-org:recipient_1_from_recipient_1
         onClass: bacm-prd:ServiceOutcome
-        minQualifiedCardinality: 0
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm-org:to_recipient_1
+        onProperty: bacm-org:recipient_1_to_recipient_1
         onClass: bacm-org:LegalEntity
-        minQualifiedCardinality: 0
+        minCardinality: 0
+    label: recipient_1
+  bacm:
+    uuid: EAID_65DE11E8_F63D_4efd_BC4A_468C93D0FB5F
   skos:
-    definition: <b>Definition:</b> The <i>recipient </i>association asserts that the <i>LegalEntity </i>is the recipient of <i>ServiceOutcomes </i>incorporated into a <i>ServiceOffering</i>.
+    definition: <b>Definition:</b> The <i>recipient_1 </i>association asserts that the <i>LegalEntity </i>is the recipient of <i>ServiceOutcomes </i>incorporated into a <i>ServiceOffering</i>.
   cmns-av:
-    usageNote: <b>Usage:</b> It is not necessarily the case that the recipient <i>LegalEntity </i>is the same as the accepting <i>LegalEntity </i>of the incorporating <i>ServiceOffering</i>
+    usageNote: <b>Usage:</b> It is not necessarily the case that the <i>accepts LegalEntity </i>is the same as the <i>recipient_1 LegalEntity </i>of the <i>ServiceOutcome</i>
 ---
 apiVersion: owl.chthonios.org/v1
 kind: Class
@@ -622,19 +632,56 @@ spec:
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm-org:from_seller
+        onProperty: bacm-org:seller_from_seller
         onClass: bacm-prd:MerchandiseOutcome
-        minQualifiedCardinality: 0
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm-org:to_seller
-        onClass: bacm-org:theBusiness
-        qualifiedCardinality: 1
+        onProperty: bacm-org:seller_to_seller
+        onClass: bacm-org:LegalEntity
+        minCardinality: 0
+    label: seller
+  bacm:
+    uuid: EAID_1C209B3B_CBAB_49d2_9847_7154D51D3D83
   skos:
-    definition: <b>Definition:</b> The <i>seller </i>association asserts that <i>theBusiness </i>is the seller of the <i>MerchandiseOutcome </i>incorporated in the <i>MerchandiseOffering</i>.
+    definition: <b>Definition:</b> The <i>seller </i>association is related to the <i>accepts </i>association and asserts that a <i>LegalEntity </i>(typically also a business) is the targeted seller of
+      the <i>MerchandiseOutcome</i>.
   cmns-av:
-    usageNote: <b>Usage:</b> This association does not imply that the <i>LegalEntity </i>providing the <i>MerchandiseOffering </i>is the same as the seller of the <i>MerchandiseOutcome</i>
+    usageNote: <b>Usage:</b> The seller of the <i>MerchandiseOutcome </i>is not necessarily the <i>LegalEntity </i>that provides the <i>MerchandiseOffering </i>in the case when the provider is acting as
+      an agent for the seller.
+---
+apiVersion: owl.chthonios.org/v1
+kind: Class
+metadata:
+  name: server
+  namespace: bacm-org
+spec:
+  rdfs:
+    subClassOf:
+    - namespace: bacm
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: BACMBinDirRelation
+    - rdf:
+        type: owl:Restriction
+      owl:
+        onProperty: bacm-org:server_from_server
+        onClass: bacm-prd:ServiceOutcome
+        minCardinality: 0
+    - rdf:
+        type: owl:Restriction
+      owl:
+        onProperty: bacm-org:server_to_server
+        onClass: bacm-org:LegalEntity
+        minCardinality: 0
+    label: server
+  bacm:
+    uuid: EAID_6F9918BD_0B02_4fd6_BA89_BB233AE39F15
+  skos:
+    definition: <b>Definition:</b> The <i>server </i>association asserts that the <i>LegalEntity </i>is the provider of <i>ServiceOutcomes </i>incorporated into a <i>ServiceOffering</i>.
+  cmns-av:
+    usageNote: <b>Usage:</b> It is not necessarily the case that the <i>provides LegalEntity </i>is the same as the <i>server LegalEntity </i>of the <i>ServiceOutcome</i>.
 ---
 apiVersion: owl.chthonios.org/v1
 kind: Class
@@ -651,74 +698,19 @@ spec:
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm-org:from_supplier
+        onProperty: bacm-org:supplier_from_supplier
         onClass: bacm-prd:ProcurementOutcome
-        minQualifiedCardinality: 0
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm-org:to_supplier
+        onProperty: bacm-org:supplier_to_supplier
         onClass: bacm-org:LegalEntity
-        minQualifiedCardinality: 0
+        minCardinality: 0
+    label: supplier
+  bacm:
+    uuid: EAID_13BA66B6_CB0E_4d41_9569_060ADB546378
   skos:
     definition: <b>Definition:</b> The <i>supplier </i>association asserts that the <i>LegalEntity </i>is to be the supplier of the <i>ProcurementOutcome</i>.
   cmns-av:
     usageNote: <b>Usage:</b> The supplier <i>LegalEntity </i>is not necessarily the same as the provider <i>LegalEntity </i>for the <i>ProcurementOffering </i>incorporating the <i>ProcurementOutcome</i>
----
-apiVersion: owl.chthonios.org/v1
-kind: Class
-metadata:
-  name: theBusiness
-  namespace: bacm-org
-spec:
-  rdfs:
-    subClassOf:
-    - namespace: bacm-org
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: LegalEntity
-    - rdf:
-        type: owl:Restriction
-      owl:
-        onProperty:
-          owl:
-            inverseOf: bacm-org:to_belongs_to
-        onClass: bacm-org:belongs_to
-        minQualifiedCardinality: 0
-    - rdf:
-        type: owl:Restriction
-      owl:
-        onProperty:
-          owl:
-            inverseOf: bacm-org:to_recipient_0
-        onClass: bacm-org:recipient_0
-        minQualifiedCardinality: 0
-    - rdf:
-        type: owl:Restriction
-      owl:
-        onProperty:
-          owl:
-            inverseOf: bacm-org:to_provider_1
-        onClass: bacm-org:provider_1
-        minQualifiedCardinality: 0
-    - rdf:
-        type: owl:Restriction
-      owl:
-        onProperty:
-          owl:
-            inverseOf: bacm-org:to_procurer
-        onClass: bacm-org:procurer
-        minQualifiedCardinality: 0
-    - rdf:
-        type: owl:Restriction
-      owl:
-        onProperty:
-          owl:
-            inverseOf: bacm-org:to_seller
-        onClass: bacm-org:seller
-        minQualifiedCardinality: 0
-  skos:
-    definition: <b>Definition:</b> <i>theBusiness</i> represents the particular business that is the subject of the business architecture model.
-  cmns-av:
-    usageNote: <b>Usage:</b> Only one instance of this metaclass is allowed in a model. This instance should be the sole <i>provider</i> of the top level <i>ProductOffering</i>, representing that the business
-      is responsible for the entire product offering, parts of which may be provided by business partners represented as <i>LegalEntities</i>

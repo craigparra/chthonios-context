@@ -6,7 +6,7 @@ metadata:
   annotations:
     iac.chthonios.org/version: '1.0.0'
     bacm-smm.chthonios.org/class: 'bacm-smm:MeasureLibrary'
-    bacm-smm.chthonios.org/super-classes: 'owl:Thing, rdfs:Resource'
+    bacm-smm.chthonios.org/super-classes: 'rdfs:Resource'
     bacm-smm.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, bacm/resources.yaml, bacm-smm/resources.yaml, bacm-sgy/resources.yaml, bacm-cap/resources.yaml, bacm-prd/resources.yaml, bacm-prc/resources.yaml, bacm-cus/resources.yaml, bacm-org/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, agent/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml, lesson/resources.yaml'
 spec:
   apiVersion: 'bacm-smm.chthonios.org/v1'
@@ -19,7 +19,7 @@ spec:
       $id: 'https://iac.chthonios.org/json-schemas/bacm-smm-chthonios-org-v1-MeasureLibrary'
       $schema: 'https://json-schema.org/draft/2020-12/schema'
       title: 'bacm-smm.chthonios.org/v1/MeasureLibrary'
-      description: 'bacm-smm:MeasureLibrary (bacm-smm:MeasureLibrary)'
+      description: 'MeasureLibrary (bacm-smm:MeasureLibrary)'
       type: object
       additionalProperties: false
       properties:
@@ -63,7 +63,13 @@ spec:
               type: object
               description: 'bacm properties whose domain is bacm-smm:MeasureLibrary or one of its super-classes'
               additionalProperties: false
-              properties: {}
+              properties:
+                owns:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Values"
+                  description: 'owns (bacm:owns, domain rdfs:Resource, range none, no declared domain)'
+                uuid:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Values"
+                  description: 'uuid (bacm:uuid, domain rdfs:Resource, range none, no declared domain)'
             bacm-cap:
               type: object
               description: 'bacm-cap properties whose domain is bacm-smm:MeasureLibrary or one of its super-classes'
@@ -1234,7 +1240,7 @@ metadata:
   annotations:
     iac.chthonios.org/version: '1.0.0'
     bacm-smm.chthonios.org/class: 'bacm-smm:Measurement'
-    bacm-smm.chthonios.org/super-classes: 'owl:Thing, rdfs:Resource'
+    bacm-smm.chthonios.org/super-classes: 'rdfs:Resource'
     bacm-smm.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, bacm/resources.yaml, bacm-smm/resources.yaml, bacm-sgy/resources.yaml, bacm-cap/resources.yaml, bacm-prd/resources.yaml, bacm-prc/resources.yaml, bacm-cus/resources.yaml, bacm-org/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, agent/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml, lesson/resources.yaml'
 spec:
   apiVersion: 'bacm-smm.chthonios.org/v1'
@@ -1247,7 +1253,7 @@ spec:
       $id: 'https://iac.chthonios.org/json-schemas/bacm-smm-chthonios-org-v1-Measurement'
       $schema: 'https://json-schema.org/draft/2020-12/schema'
       title: 'bacm-smm.chthonios.org/v1/Measurement'
-      description: 'bacm-smm:Measurement (bacm-smm:Measurement)'
+      description: 'Measurement (bacm-smm:Measurement)'
       type: object
       additionalProperties: false
       properties:
@@ -1292,6 +1298,12 @@ spec:
               description: 'bacm properties whose domain is bacm-smm:Measurement or one of its super-classes'
               additionalProperties: false
               properties:
+                owns:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Values"
+                  description: 'owns (bacm:owns, domain rdfs:Resource, range none, no declared domain)'
+                uuid:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Values"
+                  description: 'uuid (bacm:uuid, domain rdfs:Resource, range none, no declared domain)'
                 element:
                   $ref: "https://iac.chthonios.org/json-schemas/bacm-chthonios-org-v1-BusinessElementRefs"
                   description: 'element (bacm:element, domain bacm-smm:Measurement, range bacm:BusinessElement)'
@@ -2465,7 +2477,7 @@ metadata:
   annotations:
     iac.chthonios.org/version: '1.0.0'
     bacm-smm.chthonios.org/class: 'bacm-smm:Scope'
-    bacm-smm.chthonios.org/super-classes: 'owl:Thing, rdfs:Resource'
+    bacm-smm.chthonios.org/super-classes: 'rdfs:Resource'
     bacm-smm.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, bacm/resources.yaml, bacm-smm/resources.yaml, bacm-sgy/resources.yaml, bacm-cap/resources.yaml, bacm-prd/resources.yaml, bacm-prc/resources.yaml, bacm-cus/resources.yaml, bacm-org/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, agent/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml, lesson/resources.yaml'
 spec:
   apiVersion: 'bacm-smm.chthonios.org/v1'
@@ -2478,7 +2490,7 @@ spec:
       $id: 'https://iac.chthonios.org/json-schemas/bacm-smm-chthonios-org-v1-Scope'
       $schema: 'https://json-schema.org/draft/2020-12/schema'
       title: 'bacm-smm.chthonios.org/v1/Scope'
-      description: 'bacm-smm:Scope (bacm-smm:Scope)'
+      description: 'Scope (bacm-smm:Scope)'
       type: object
       additionalProperties: false
       properties:
@@ -2523,6 +2535,12 @@ spec:
               description: 'bacm properties whose domain is bacm-smm:Scope or one of its super-classes'
               additionalProperties: false
               properties:
+                owns:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Values"
+                  description: 'owns (bacm:owns, domain rdfs:Resource, range none, no declared domain)'
+                uuid:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Values"
+                  description: 'uuid (bacm:uuid, domain rdfs:Resource, range none, no declared domain)'
                 class:
                   $ref: "https://iac.chthonios.org/json-schemas/bacm-chthonios-org-v1-BusinessElementRefs"
                   description: 'class (bacm:class, domain bacm-smm:Scope, range bacm:BusinessElement)'
@@ -3696,7 +3714,7 @@ metadata:
   annotations:
     iac.chthonios.org/version: '1.0.0'
     bacm-smm.chthonios.org/class: 'bacm-smm:SmmModel'
-    bacm-smm.chthonios.org/super-classes: 'owl:Thing, rdfs:Resource'
+    bacm-smm.chthonios.org/super-classes: 'rdfs:Resource'
     bacm-smm.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, bacm/resources.yaml, bacm-smm/resources.yaml, bacm-sgy/resources.yaml, bacm-cap/resources.yaml, bacm-prd/resources.yaml, bacm-prc/resources.yaml, bacm-cus/resources.yaml, bacm-org/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, agent/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml, lesson/resources.yaml'
 spec:
   apiVersion: 'bacm-smm.chthonios.org/v1'
@@ -3709,7 +3727,7 @@ spec:
       $id: 'https://iac.chthonios.org/json-schemas/bacm-smm-chthonios-org-v1-SmmModel'
       $schema: 'https://json-schema.org/draft/2020-12/schema'
       title: 'bacm-smm.chthonios.org/v1/SmmModel'
-      description: 'bacm-smm:SmmModel (bacm-smm:SmmModel)'
+      description: 'SmmModel (bacm-smm:SmmModel)'
       type: object
       additionalProperties: false
       properties:
@@ -3753,7 +3771,13 @@ spec:
               type: object
               description: 'bacm properties whose domain is bacm-smm:SmmModel or one of its super-classes'
               additionalProperties: false
-              properties: {}
+              properties:
+                owns:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Values"
+                  description: 'owns (bacm:owns, domain rdfs:Resource, range none, no declared domain)'
+                uuid:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Values"
+                  description: 'uuid (bacm:uuid, domain rdfs:Resource, range none, no declared domain)'
             bacm-cap:
               type: object
               description: 'bacm-cap properties whose domain is bacm-smm:SmmModel or one of its super-classes'

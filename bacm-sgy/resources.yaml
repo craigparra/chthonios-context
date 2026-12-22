@@ -9,11 +9,15 @@ spec:
     type: owl:Class
   rdfs:
     subClassOf:
-      - owl:Thing
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-sgy:to_baseline_2"}},"onClass":"bacm-sgy:baseline_2","minQualifiedCardinality":0}}
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-sgy:to_impacts_1"}},"onClass":"bacm-sgy:impacts_1","minQualifiedCardinality":0}}
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-sgy:to_baseline_0"}},"onClass":"bacm-sgy:baseline_0","minQualifiedCardinality":0}}
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-sgy:to_impacts_0"}},"onClass":"bacm-sgy:impacts_0","minQualifiedCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-sgy:baseline_2_to_baseline_2"}},"onClass":"bacm-sgy:baseline_2","minCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-sgy:uses_1_to_uses_1"}},"onClass":"bacm-sgy:uses_1","minCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-sgy:baseline_0_to_baseline_0"}},"onClass":"bacm-sgy:baseline_0","minCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-sgy:baseline_5_to_baseline_5"}},"onClass":"bacm-sgy:baseline_5","minCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-sgy:baseline_4_to_baseline_4"}},"onClass":"bacm-sgy:baseline_4","minCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-sgy:uses_0_to_uses_0"}},"onClass":"bacm-sgy:uses_0","minCardinality":0}}
+    label: "AbstractOperatingModel"
+  bacm:
+    uuid: "EAID_68E772F9_B4BF_4226_82C7_17F1AF72F739"
   skos:
     definition: "<b>Definition: </b><i>AbstractOperatingModel </i>is an abstract metaclass whose concrete specializations are the model elements of the operating model (see the AbstractOperatingModel diagram). This metaclass groups together the concrete metaclasses that may be <i>impacted </i>by a <i>Means </i>or <i>Initiative </i>or <i>baselined </i>by <i>Ends </i>or <i>Changes</i>"
   cmns-av:
@@ -29,13 +33,30 @@ spec:
     type: owl:Class
   rdfs:
     subClassOf:
-      - owl:Thing
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-sgy:to_baseline_1"}},"onClass":"bacm-sgy:baseline_1","minQualifiedCardinality":0}}
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-sgy:to_baseline_3"}},"onClass":"bacm-sgy:baseline_3","minQualifiedCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-sgy:baseline_1_to_baseline_1"}},"onClass":"bacm-sgy:baseline_1","minCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-sgy:baseline_3_to_baseline_3"}},"onClass":"bacm-sgy:baseline_3","minCardinality":0}}
+    label: "AbstractValueModel"
+  bacm:
+    uuid: "EAID_6A5E896C_A3C5_4c60_9426_24A44182E3A3"
   skos:
     definition: "<b>Definition: </b>The <i>AbstractValueModel </i>represents the value-related concepts that the <i>Means </i>and <i>Initiative </i>behaviors seek to achieve by changes made to the <i>AbstractOperatingModel</i>. "
   cmns-av:
     usageNote: "<b>Usage: </b><i>AbstractValueModel </i>model elements represent perceptions of value as seen by a <i>Customer </i>or imagined by <i>theBusiness </i>to be seen by the <i>Customer</i>. As such, they cannot be directly changed by the business, so <i>Means </i>and <i>Initiatives </i>do not directly <i>impact </i>them. For example, the <i>ValueProposition </i>and <i>ValueCharacteristic </i>of an <i>Offering </i>may be improved by lowering its price, but this result is not guaranteed as the price action may be viewed as a signal of inflated worth or diminished quality. The architect may express a conviction that this result will occur in the <i>expects </i>association that links the price <i>Means </i>to the new <i>Ends </i>baseline for the <i>ValueProposition </i>and <i>ValueCharacteristic</i>."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Change_resultStatement
+  namespace: bacm-sgy
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "Change.resultStatement"
+    range: xsd:string
+    domain: bacm-sgy:Change
+  bacm:
+    uuid: "EAID_5CBD845B_3EE3_46c8_8972_C3868D6D0108"
 ---
 apiVersion: iac.chthonios.org/v1
 kind: Resource
@@ -47,17 +68,53 @@ spec:
     type: owl:Class
   rdfs:
     subClassOf:
-      - bacm:BACMPlainEntity
-      - bacm:AbstractResult
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-sgy:from_baseline_2"}},"onClass":"bacm-sgy:baseline_2","minQualifiedCardinality":0}}
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-sgy:from_baseline_3"}},"onClass":"bacm-sgy:baseline_3","minQualifiedCardinality":0}}
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-sgy:from_implements_2"}},"onClass":"bacm-sgy:implements_2","minQualifiedCardinality":0}}
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-sgy:to_expects_1"}},"onClass":"bacm-sgy:expects_1","minQualifiedCardinality":0}}
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-sgy:to_needs_2"}},"onClass":"bacm-sgy:needs_2","minQualifiedCardinality":0}}
+      - bacm-cap:InformationItem
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-sgy:Change_resultStatement","onDataRange":"xsd:string","minCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-sgy:baseline_2_from_baseline_2"}},"onClass":"bacm-sgy:baseline_2","minCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-sgy:baseline_3_from_baseline_3"}},"onClass":"bacm-sgy:baseline_3","minCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-sgy:implements_2_from_implements_2"}},"onClass":"bacm-sgy:implements_2","minCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-sgy:expects_1_to_expects_1"}},"onClass":"bacm-sgy:expects_1","minCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-sgy:needs_2_to_needs_2"}},"onClass":"bacm-sgy:needs_2","minCardinality":0}}
+    label: "Change"
+  bacm:
+    uuid: "EAID_77BF1617_4B0D_48ee_857A_766B572F2C44"
   skos:
     definition: "<b>Definition: </b><i>Change </i>represents desired states of business value and results as represented by the <i>baselined </i>elements of the <i>AbstractOperatingModel </i>and the <i>AbstractValueModel</i>. These states are expected to result from the changes described by the Initiatives."
   cmns-av:
     usageNote: "<b>Usage: </b><i>Changes </i>can be decomposed and share sub-<i>Changes</i>"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Directive
+  namespace: bacm-sgy
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: bacm-sgy:Means
+    label: "Directive"
+  bacm:
+    uuid: "EAID_FB0B1A46_26DB_40ae_813C_D1A0E982C8E3"
+  skos:
+    definition: "<b>Definition:</b> <i>Directive </i>represents constraints (<i>impacts_0</i>) on <i>AbstractOperatingModel </i>elements that require or prohibit actions or states.\r\n"
+  cmns-av:
+    usageNote: "<b>Usage:</b> <i>Directive </i>is a kind of Means that represents policy or regulation that is incorporated in a <i>StrategyModel</i>. <i>Directive </i>is also intended to be linked with the Directive class in the BMM metamodel"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Ends_resultStatement
+  namespace: bacm-sgy
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "Ends.resultStatement"
+    range: xsd:string
+    domain: bacm-sgy:Ends
+  bacm:
+    uuid: "EAID_A650F39E_EEEE_4e77_A41C_F16B8675DD30"
 ---
 apiVersion: iac.chthonios.org/v1
 kind: Resource
@@ -69,18 +126,36 @@ spec:
     type: owl:Class
   rdfs:
     subClassOf:
-      - bacm:BACMPlainEntity
-      - bacm:AbstractResult
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-sgy:aggregates_5"}},"onClass":"bacm-sgy:StrategyModel","minQualifiedCardinality":0}}
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-sgy:from_baseline_0"}},"onClass":"bacm-sgy:baseline_0","minQualifiedCardinality":0}}
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-sgy:from_baseline_1"}},"onClass":"bacm-sgy:baseline_1","minQualifiedCardinality":0}}
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-sgy:to_implements_2"}},"onClass":"bacm-sgy:implements_2","minQualifiedCardinality":0}}
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-sgy:from_needs_1"}},"onClass":"bacm-sgy:needs_1","minQualifiedCardinality":0}}
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-sgy:to_expects_0"}},"onClass":"bacm-sgy:expects_0","minQualifiedCardinality":0}}
+      - bacm-cap:InformationItem
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-sgy:Ends_resultStatement","onDataRange":"xsd:string","minCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-sgy:aggregates_5"}},"onClass":"bacm-sgy:StrategyModel","minCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-sgy:baseline_0_from_baseline_0"}},"onClass":"bacm-sgy:baseline_0","minCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-sgy:baseline_1_from_baseline_1"}},"onClass":"bacm-sgy:baseline_1","minCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-sgy:implements_2_to_implements_2"}},"onClass":"bacm-sgy:implements_2","minCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-sgy:needs_1_from_needs_1"}},"onClass":"bacm-sgy:needs_1","minCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-sgy:expects_0_to_expects_0"}},"onClass":"bacm-sgy:expects_0","minCardinality":0}}
+    label: "Ends"
+  bacm:
+    uuid: "EAID_FCA870B1_77D8_46b6_979A_92A411EF96F8"
   skos:
     definition: "<b>Definition: </b><i>Ends </i>represent changes to elements representing business values, such as <i>ValuePropositions</i>., <i>ValueItems </i>and <i>ValueCharacteristics</i>. <i>Ends </i>also represent changes to business results (i.e. <i>Outcomes</i>, <i>BusinessObjects</i>, <i>InformationItems </i>and <i>ProductOfferings</i>). These element types derive from <i>AbstractOperatingModel </i>and <i>AbstractValueModel</i>. "
   cmns-av:
     usageNote: "<b>Usage: </b>A <i>Ends </i>element will typically state the desired result (e.g. improved customer satisfaction) relative to the currently achieved (<i>baselined</i>) result (customer satisfaction represented as an <i>Outcome</i>).\r\n<i>Ends </i>can be decomposed into subordinate <i>Ends</i>. Subordinate <i>Ends </i>may be shared by one or more aggregator <i>Ends</i>"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Initiative_actionStatement
+  namespace: bacm-sgy
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "Initiative.actionStatement"
+    range: xsd:string
+    domain: bacm-sgy:Initiative
+  bacm:
+    uuid: "EAID_1EBA60DF_E88D_4f83_A9FE_CED0BABCCF21"
 ---
 apiVersion: iac.chthonios.org/v1
 kind: Resource
@@ -92,18 +167,35 @@ spec:
     type: owl:Class
   rdfs:
     subClassOf:
-      - bacm:BACMPlainEntity
-      - bacm:AbstractAction
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-cap:from_require_1"}},"onClass":"bacm-cap:require_1","minQualifiedCardinality":0}}
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-cap:to_implements_3"}},"onClass":"bacm-cap:implements_3","minQualifiedCardinality":0}}
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-sgy:from_impacts_1"}},"onClass":"bacm-sgy:impacts_1","minQualifiedCardinality":0}}
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-sgy:from_expects_1"}},"onClass":"bacm-sgy:expects_1","minQualifiedCardinality":0}}
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-sgy:from_needs_2"}},"onClass":"bacm-sgy:needs_2","minQualifiedCardinality":0}}
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-sgy:from_implements_4"}},"onClass":"bacm-sgy:implements_4","minQualifiedCardinality":0}}
+      - bacm-cap:InformationItem
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-sgy:Initiative_actionStatement","onDataRange":"xsd:string","minCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-sgy:uses_1_from_uses_1"}},"onClass":"bacm-sgy:uses_1","minCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-sgy:baseline_5_from_baseline_5"}},"onClass":"bacm-sgy:baseline_5","minCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-sgy:expects_1_from_expects_1"}},"onClass":"bacm-sgy:expects_1","minCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-sgy:needs_2_from_needs_2"}},"onClass":"bacm-sgy:needs_2","minCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-sgy:implements_4_from_implements_4"}},"onClass":"bacm-sgy:implements_4","minCardinality":0}}
+    label: "Initiative"
+  bacm:
+    uuid: "EAID_90A0133C_C5DA_48ff_B351_04DAAD24B672"
   skos:
     definition: "<b>Definition: </b><i>Initiatives </i>represent plans to change business functions in order to achieve the business results described by <i>Changes</i>. <i>Initiatives </i>should be linked to the expected <i>Changes </i>with the expects association."
   cmns-av:
     usageNote: "<b>Usage: </b><i>Initiatives </i>may be decomposed and may share sub-<i>Initiatives</i>"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Means_actionStatement
+  namespace: bacm-sgy
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "Means.actionStatement"
+    range: xsd:string
+    domain: bacm-sgy:Means
+  bacm:
+    uuid: "EAID_093D8C51_2389_4b17_A363_FBCC822F6998"
 ---
 apiVersion: iac.chthonios.org/v1
 kind: Resource
@@ -115,14 +207,17 @@ spec:
     type: owl:Class
   rdfs:
     subClassOf:
-      - bacm:AbstractAction
-      - bacm:BACMPlainEntity
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-cap:from_require_0"}},"onClass":"bacm-cap:require_0","minQualifiedCardinality":0}}
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-sgy:aggregates_4"}},"onClass":"bacm-sgy:StrategyModel","minQualifiedCardinality":0}}
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-sgy:from_impacts_0"}},"onClass":"bacm-sgy:impacts_0","minQualifiedCardinality":0}}
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-sgy:to_needs_1"}},"onClass":"bacm-sgy:needs_1","minQualifiedCardinality":0}}
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-sgy:from_expects_0"}},"onClass":"bacm-sgy:expects_0","minQualifiedCardinality":0}}
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-sgy:to_implements_4"}},"onClass":"bacm-sgy:implements_4","minQualifiedCardinality":0}}
+      - bacm-cap:InformationItem
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-sgy:Means_actionStatement","onDataRange":"xsd:string","minCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-sgy:aggregates_4"}},"onClass":"bacm-sgy:StrategyModel","minCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-sgy:baseline_4_from_baseline_4"}},"onClass":"bacm-sgy:baseline_4","minCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-sgy:uses_0_from_uses_0"}},"onClass":"bacm-sgy:uses_0","minCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-sgy:needs_1_to_needs_1"}},"onClass":"bacm-sgy:needs_1","minCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-sgy:expects_0_from_expects_0"}},"onClass":"bacm-sgy:expects_0","minCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-sgy:implements_4_to_implements_4"}},"onClass":"bacm-sgy:implements_4","minCardinality":0}}
+    label: "Means"
+  bacm:
+    uuid: "EAID_05C1FB19_64A0_4977_9393_575695376E52"
   skos:
     definition: "<b>Definition: </b><i>Means </i>represent possible behaviors that will change functional elements of the business (represented by <i>Capabilities</i>, <i>CapabilityBehaviors</i>, <i>CapabilityImplementations</i>, <i>Processes</i>, <i>Activities</i>, <i>Roles</i>, <i>Performers </i>and <i>Resources</i>). These changes are expected to produce the changes represented by the <i>Ends</i>. Each <i>End </i>should be <i>expected </i>to result from the changes described by one or more <i>Means</i>."
   cmns-av:
@@ -139,8 +234,11 @@ spec:
   rdfs:
     subClassOf:
       - bacm:BACMPlainEntity
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm:strategy_choices"}},"onClass":"bacm:BACM_Model","qualifiedCardinality":1}}
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-sgy:alternative","onClass":"bacm-sgy:StrategyModel","minQualifiedCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-sgy:alternative","onClass":"bacm-sgy:StrategyModel","minCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm:strategy_choices"}},"onClass":"bacm:BACM_Model","cardinality":1}}
+    label: "StrategyChoices"
+  bacm:
+    uuid: "EAID_28224BFA_8C39_4470_BA8C_358BA77D7331"
   skos:
     definition: "<b>Definition: </b>The <i>StrategyChoices </i>represents a suite of strategies that can be evaluated for selection. Each <i>StrategyModel </i>in a <i>StrategyChoices </i>element shall be considered as alternatives. Alternative <i>StrategyModels </i>may share <i>Means</i>, <i>Ends</i>, <i>Initiatives </i>and <i>Changes</i>."
   cmns-av:
@@ -156,10 +254,13 @@ spec:
     type: owl:Class
   rdfs:
     subClassOf:
-      - bacm:BACMPlainEntity
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-sgy:alternative"}},"onClass":"bacm-sgy:StrategyChoices","minQualifiedCardinality":0}}
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-sgy:aggregates_5","onClass":"bacm-sgy:Ends","minQualifiedCardinality":0}}
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-sgy:aggregates_4","onClass":"bacm-sgy:Means","minQualifiedCardinality":0}}
+      - bacm-cap:InformationItem
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-sgy:aggregates_5","onClass":"bacm-sgy:Ends","minCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-sgy:aggregates_4","onClass":"bacm-sgy:Means","minCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-sgy:alternative"}},"onClass":"bacm-sgy:StrategyChoices","minCardinality":0}}
+    label: "StrategyModel"
+  bacm:
+    uuid: "EAID_F3EDBF31_29F8_41c8_84CA_E5FA03F9C80E"
   skos:
     definition: "<b>Definition: </b><i>StrategyModel </i>is a collection of <i>Means </i>and <i>Ends </i>and the <i>Initiatives </i>and <i>Changes </i>implementing the <i>Means </i>and <i>Ends</i>. It represents a single, coherent and complete strategy."
   cmns-av:
@@ -174,8 +275,13 @@ spec:
   rdf:
     type: owl:ObjectProperty
   rdfs:
+    label: "aggregates_4"
     range: bacm-sgy:Means
     domain: bacm-sgy:StrategyModel
+  bacm:
+    uuid: "EAID_7704CA56_7BF9_44fb_9C89_A1695D7171F9"
+  cmns-av:
+    usageNote: "The <i>aggregates_4</i> meta-association represents the inclusion of Means instances into a StrategyModel instance."
 ---
 apiVersion: iac.chthonios.org/v1
 kind: Resource
@@ -186,8 +292,13 @@ spec:
   rdf:
     type: owl:ObjectProperty
   rdfs:
+    label: "aggregates_5"
     range: bacm-sgy:Ends
     domain: bacm-sgy:StrategyModel
+  bacm:
+    uuid: "EAID_2BCA4968_1279_4b63_8F7C_B250376D32F8"
+  cmns-av:
+    usageNote: "This a<i>ggregates_5</i> association represents participation of End instances in a StrategyModel instance. This \"aggregates\" association and the \"aggregates\" association that summarizes End instancea to other End instances are not exclusive."
 ---
 apiVersion: iac.chthonios.org/v1
 kind: Resource
@@ -198,8 +309,43 @@ spec:
   rdf:
     type: owl:ObjectProperty
   rdfs:
+    label: "alternative"
     range: bacm-sgy:StrategyModel
     domain: bacm-sgy:StrategyChoices
+  bacm:
+    uuid: "EAID_A10D15CB_9A38_440d_9AF5_3B2C0EDA5DCA"
+  cmns-av:
+    usageNote: "The <i>alternatives </i>association connects two or more <i>StrategyModels </i>to a <i>StrategyChoices</i>. Each <i>StrategyModel </i>alternative contained in a <i>StratecyChoices </i>should be taken as alternative strategies for evaluation and comparison."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: baseline_0_from_baseline_0
+  namespace: bacm-sgy
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "baseline_0.from_baseline_0"
+    range: bacm-sgy:Ends
+    domain: bacm-sgy:baseline_0
+  bacm:
+    uuid: "from_EAID_495C72C4_41B5_473e_8192_BC7E15AA4CD1"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: baseline_0_to_baseline_0
+  namespace: bacm-sgy
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "baseline_0.to_baseline_0"
+    range: bacm-sgy:AbstractOperatingModel
+    domain: bacm-sgy:baseline_0
+  bacm:
+    uuid: "to_EAID_495C72C4_41B5_473e_8192_BC7E15AA4CD1"
 ---
 apiVersion: iac.chthonios.org/v1
 kind: Resource
@@ -212,12 +358,45 @@ spec:
   rdfs:
     subClassOf:
       - bacm:BACMBinDirRelation
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-sgy:from_baseline_0","onClass":"bacm-sgy:Ends","minQualifiedCardinality":0}}
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-sgy:to_baseline_0","onClass":"bacm-sgy:AbstractOperatingModel","minQualifiedCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-sgy:baseline_0_from_baseline_0","onClass":"bacm-sgy:Ends","minCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-sgy:baseline_0_to_baseline_0","onClass":"bacm-sgy:AbstractOperatingModel","minCardinality":0}}
+    label: "baseline_0"
+  bacm:
+    uuid: "EAID_495C72C4_41B5_473e_8192_BC7E15AA4CD1"
   skos:
-    definition: "<b>Definition:</b> The <i>baseline </i>association links one or more operating model elements representing business results to change objectives represented by the <i>Ends</i>. "
+    definition: "<b>Definition:</b> The <i>baseline_0 </i>association links one or more operating model elements representing business results to change objectives represented by the <i>Ends</i>. "
   cmns-av:
     usageNote: "<b>Usage:</b> An operating model <i>Outcome </i>(e.g. cost of executing an activity) is the baseline for an <i>End </i>(e,g, a 10% reduction in the cost of executing the activity)"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: baseline_1_from_baseline_1
+  namespace: bacm-sgy
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "baseline_1.from_baseline_1"
+    range: bacm-sgy:Ends
+    domain: bacm-sgy:baseline_1
+  bacm:
+    uuid: "from_EAID_13A0F8CF_B39C_439c_AE0A_40A28D8B9141"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: baseline_1_to_baseline_1
+  namespace: bacm-sgy
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "baseline_1.to_baseline_1"
+    range: bacm-sgy:AbstractValueModel
+    domain: bacm-sgy:baseline_1
+  bacm:
+    uuid: "to_EAID_13A0F8CF_B39C_439c_AE0A_40A28D8B9141"
 ---
 apiVersion: iac.chthonios.org/v1
 kind: Resource
@@ -230,10 +409,41 @@ spec:
   rdfs:
     subClassOf:
       - bacm:BACMBinDirRelation
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-sgy:from_baseline_1","onClass":"bacm-sgy:Ends","minQualifiedCardinality":0}}
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-sgy:to_baseline_1","onClass":"bacm-sgy:AbstractValueModel","minQualifiedCardinality":0}}
-  skos:
-    definition: "<b>Definition:</b> The <i>baseline </i>association links a value model element (e.g. a <i>ValueProposition </i>where the price of a product is equal to the competitive average price) to an <i>End </i>(e.g. an <i>End </i>that reduces the price of a product to 5% below the competitive average)"
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-sgy:baseline_1_from_baseline_1","onClass":"bacm-sgy:Ends","minCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-sgy:baseline_1_to_baseline_1","onClass":"bacm-sgy:AbstractValueModel","minCardinality":0}}
+    label: "baseline_1"
+  bacm:
+    uuid: "EAID_13A0F8CF_B39C_439c_AE0A_40A28D8B9141"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: baseline_2_from_baseline_2
+  namespace: bacm-sgy
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "baseline_2.from_baseline_2"
+    range: bacm-sgy:Change
+    domain: bacm-sgy:baseline_2
+  bacm:
+    uuid: "from_EAID_1C3CE950_4CF1_45aa_9CE9_11A5F382CCC5"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: baseline_2_to_baseline_2
+  namespace: bacm-sgy
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "baseline_2.to_baseline_2"
+    range: bacm-sgy:AbstractOperatingModel
+    domain: bacm-sgy:baseline_2
+  bacm:
+    uuid: "to_EAID_1C3CE950_4CF1_45aa_9CE9_11A5F382CCC5"
 ---
 apiVersion: iac.chthonios.org/v1
 kind: Resource
@@ -246,12 +456,45 @@ spec:
   rdfs:
     subClassOf:
       - bacm:BACMBinDirRelation
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-sgy:from_baseline_2","onClass":"bacm-sgy:Change","minQualifiedCardinality":0}}
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-sgy:to_baseline_2","onClass":"bacm-sgy:AbstractOperatingModel","minQualifiedCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-sgy:baseline_2_from_baseline_2","onClass":"bacm-sgy:Change","minCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-sgy:baseline_2_to_baseline_2","onClass":"bacm-sgy:AbstractOperatingModel","minCardinality":0}}
+    label: "baseline_2"
+  bacm:
+    uuid: "EAID_1C3CE950_4CF1_45aa_9CE9_11A5F382CCC5"
   skos:
-    definition: "<b>Definition:</b> The <i>baseline </i>association links one or more operating model elements representing business results to change objectives represented by the <i>Changes</i>. "
+    definition: "<b>Definition:</b> The <i>baseline_2 </i>association links one or more operating model elements representing business results to change objectives represented by the <i>Changes</i>. "
   cmns-av:
     usageNote: "<b>Usage:</b> An operating model <i>Outcome </i>(e.g. cost of executing an activity) is the baseline for a <i>Change </i>(e,g, a 5% reduction in the cost of executing the activity as a result of purchasing a new robot)"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: baseline_3_from_baseline_3
+  namespace: bacm-sgy
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "baseline_3.from_baseline_3"
+    range: bacm-sgy:Change
+    domain: bacm-sgy:baseline_3
+  bacm:
+    uuid: "from_EAID_B60092D2_24BF_4231_9A38_6A4232E37F21"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: baseline_3_to_baseline_3
+  namespace: bacm-sgy
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "baseline_3.to_baseline_3"
+    range: bacm-sgy:AbstractValueModel
+    domain: bacm-sgy:baseline_3
+  bacm:
+    uuid: "to_EAID_B60092D2_24BF_4231_9A38_6A4232E37F21"
 ---
 apiVersion: iac.chthonios.org/v1
 kind: Resource
@@ -264,10 +507,143 @@ spec:
   rdfs:
     subClassOf:
       - bacm:BACMBinDirRelation
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-sgy:from_baseline_3","onClass":"bacm-sgy:Change","minQualifiedCardinality":0}}
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-sgy:to_baseline_3","onClass":"bacm-sgy:AbstractValueModel","minQualifiedCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-sgy:baseline_3_from_baseline_3","onClass":"bacm-sgy:Change","minCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-sgy:baseline_3_to_baseline_3","onClass":"bacm-sgy:AbstractValueModel","minCardinality":0}}
+    label: "baseline_3"
+  bacm:
+    uuid: "EAID_B60092D2_24BF_4231_9A38_6A4232E37F21"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: baseline_4_from_baseline_4
+  namespace: bacm-sgy
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "baseline_4.from_baseline_4"
+    range: bacm-sgy:Means
+    domain: bacm-sgy:baseline_4
+  bacm:
+    uuid: "from_EAID_6AA681FD_B657_477b_A3E6_F75075D5C24F"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: baseline_4_to_baseline_4
+  namespace: bacm-sgy
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "baseline_4.to_baseline_4"
+    range: bacm-sgy:AbstractOperatingModel
+    domain: bacm-sgy:baseline_4
+  bacm:
+    uuid: "to_EAID_6AA681FD_B657_477b_A3E6_F75075D5C24F"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: baseline_4
+  namespace: bacm-sgy
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf:
+      - bacm:BACMBinDirRelation
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-sgy:baseline_4_from_baseline_4","onClass":"bacm-sgy:Means","minCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-sgy:baseline_4_to_baseline_4","onClass":"bacm-sgy:AbstractOperatingModel","minCardinality":0}}
+    label: "baseline_4"
+  bacm:
+    uuid: "EAID_6AA681FD_B657_477b_A3E6_F75075D5C24F"
   skos:
-    definition: "<b>Definition:</b> The <i>baseline </i>association links a value model element (e.g. a <i>ValueProposition </i>where the price of a product is equal to the competitive average price) to a change (e.g. a change that reduces the price of a product by 5% )."
+    definition: "<b>Definition:</b> The <i>baseline_4 </i>relationship represents the change impact that the <i>Means </i>is expected to have on the concepts of the <i>AbstractOperatingModel</i>.\r\n"
+  cmns-av:
+    usageNote: "<b>Usage:</b> This <i>baseline_4 </i>relationship is typically used to record the change impact of a <i>Means </i>on selected concepts of the <i>AbstractOperatingModel</i>. A change impact describes proposed changes to the selected <i>AbstractOperatingModel </i>concepts. Note that this may include <i>uses_0 </i>selected elements of the <i>AbstractOperatingModel </i>concepts when a concept is both used and changed by the <i>Means</i>"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: baseline_5_from_baseline_5
+  namespace: bacm-sgy
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "baseline_5.from_baseline_5"
+    range: bacm-sgy:Initiative
+    domain: bacm-sgy:baseline_5
+  bacm:
+    uuid: "from_EAID_4E899D6A_5C03_422d_A6DA_6106E272A44B"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: baseline_5_to_baseline_5
+  namespace: bacm-sgy
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "baseline_5.to_baseline_5"
+    range: bacm-sgy:AbstractOperatingModel
+    domain: bacm-sgy:baseline_5
+  bacm:
+    uuid: "to_EAID_4E899D6A_5C03_422d_A6DA_6106E272A44B"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: baseline_5
+  namespace: bacm-sgy
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf:
+      - bacm:BACMBinDirRelation
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-sgy:baseline_5_from_baseline_5","onClass":"bacm-sgy:Initiative","minCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-sgy:baseline_5_to_baseline_5","onClass":"bacm-sgy:AbstractOperatingModel","minCardinality":0}}
+    label: "baseline_5"
+  bacm:
+    uuid: "EAID_4E899D6A_5C03_422d_A6DA_6106E272A44B"
+  skos:
+    definition: "<b>Definition:</b> The <i>baseline_5 </i>relationship represents the change impact that the <i>Initiative </i>is expected to have on the concepts of the <i>AbstractOperatingModel</i>.\r\n"
+  cmns-av:
+    usageNote: "<b>Usage:</b> This <i>baseline_5 </i>relationship is typically used to record the change impact of an <i>Initiative </i>on selected concepts of the <i>AbstractOperatingModel</i>. A change impact describes proposed changes to the selected <i>AbstractOperatingModel </i>concepts. Note that this may include <i>uses_0 </i>selected elements of the <i>AbstractOperatingModel </i>concepts when a concept is both used and changed by the <i>Initiative</i>."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: expects_0_from_expects_0
+  namespace: bacm-sgy
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "expects_0.from_expects_0"
+    range: bacm-sgy:Means
+    domain: bacm-sgy:expects_0
+  bacm:
+    uuid: "from_EAID_6C695A89_1019_4e97_B70A_59A393A7AD5E"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: expects_0_to_expects_0
+  namespace: bacm-sgy
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "expects_0.to_expects_0"
+    range: bacm-sgy:Ends
+    domain: bacm-sgy:expects_0
+  bacm:
+    uuid: "to_EAID_6C695A89_1019_4e97_B70A_59A393A7AD5E"
 ---
 apiVersion: iac.chthonios.org/v1
 kind: Resource
@@ -280,12 +656,45 @@ spec:
   rdfs:
     subClassOf:
       - bacm:BACMBinDirRelation
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-sgy:from_expects_0","onClass":"bacm-sgy:Means","minQualifiedCardinality":0}}
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-sgy:to_expects_0","onClass":"bacm-sgy:Ends","minQualifiedCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-sgy:expects_0_from_expects_0","onClass":"bacm-sgy:Means","minCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-sgy:expects_0_to_expects_0","onClass":"bacm-sgy:Ends","minCardinality":0}}
+    label: "expects_0"
+  bacm:
+    uuid: "EAID_6C695A89_1019_4e97_B70A_59A393A7AD5E"
   skos:
-    definition: "<b>Definition:</b> The <i>expects </i>association represents that one or more Ends are expected to result from the changes described in the Means."
+    definition: "<b>Definition:</b> The <i>expects_0 </i>association represents that one or more Ends are expected to result from the changes described in the Means."
   cmns-av:
     usageNote: "<b>Usage:</b> This association must be instanced as an association classifier so that the modeler can express:\r\n<ul>\r\n <li>a rationale for the expectation;</li>\r\n <li>note the likely influences of environmental factors, including competitive responses and regulatory actions</li>\r\n <li>risks and risk avoidance activities</li>\r\n</ul>\r\nExpressing these concerns may require the modeler to define additional properties and association legs at the M1 model level"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: expects_1_from_expects_1
+  namespace: bacm-sgy
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "expects_1.from_expects_1"
+    range: bacm-sgy:Initiative
+    domain: bacm-sgy:expects_1
+  bacm:
+    uuid: "from_EAID_4762ACBE_3B7E_4ce5_A2E3_8AB91CD9F694"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: expects_1_to_expects_1
+  namespace: bacm-sgy
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "expects_1.to_expects_1"
+    range: bacm-sgy:Change
+    domain: bacm-sgy:expects_1
+  bacm:
+    uuid: "to_EAID_4762ACBE_3B7E_4ce5_A2E3_8AB91CD9F694"
 ---
 apiVersion: iac.chthonios.org/v1
 kind: Resource
@@ -298,198 +707,41 @@ spec:
   rdfs:
     subClassOf:
       - bacm:BACMBinDirRelation
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-sgy:from_expects_1","onClass":"bacm-sgy:Initiative","minQualifiedCardinality":0}}
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-sgy:to_expects_1","onClass":"bacm-sgy:Change","minQualifiedCardinality":0}}
-  skos:
-    definition: "<b>Definition:</b> The <i>expects </i>association links one or more Changes that are expected to result from the Means described changes"
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-sgy:expects_1_from_expects_1","onClass":"bacm-sgy:Initiative","minCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-sgy:expects_1_to_expects_1","onClass":"bacm-sgy:Change","minCardinality":0}}
+    label: "expects_1"
+  bacm:
+    uuid: "EAID_4762ACBE_3B7E_4ce5_A2E3_8AB91CD9F694"
 ---
 apiVersion: iac.chthonios.org/v1
 kind: Resource
 metadata:
-  name: from_baseline_0
+  name: implements_2_from_implements_2
   namespace: bacm-sgy
 spec:
   rdf:
     type: owl:ObjectProperty
   rdfs:
-    range: bacm-sgy:Ends
-    domain: bacm-sgy:baseline_0
-    subPropertyOf: bacm:BACMRelFromEntity
----
-apiVersion: iac.chthonios.org/v1
-kind: Resource
-metadata:
-  name: from_baseline_1
-  namespace: bacm-sgy
-spec:
-  rdf:
-    type: owl:ObjectProperty
-  rdfs:
-    range: bacm-sgy:Ends
-    domain: bacm-sgy:baseline_1
-    subPropertyOf: bacm:BACMRelFromEntity
----
-apiVersion: iac.chthonios.org/v1
-kind: Resource
-metadata:
-  name: from_baseline_2
-  namespace: bacm-sgy
-spec:
-  rdf:
-    type: owl:ObjectProperty
-  rdfs:
-    range: bacm-sgy:Change
-    domain: bacm-sgy:baseline_2
-    subPropertyOf: bacm:BACMRelFromEntity
----
-apiVersion: iac.chthonios.org/v1
-kind: Resource
-metadata:
-  name: from_baseline_3
-  namespace: bacm-sgy
-spec:
-  rdf:
-    type: owl:ObjectProperty
-  rdfs:
-    range: bacm-sgy:Change
-    domain: bacm-sgy:baseline_3
-    subPropertyOf: bacm:BACMRelFromEntity
----
-apiVersion: iac.chthonios.org/v1
-kind: Resource
-metadata:
-  name: from_expects_0
-  namespace: bacm-sgy
-spec:
-  rdf:
-    type: owl:ObjectProperty
-  rdfs:
-    range: bacm-sgy:Means
-    domain: bacm-sgy:expects_0
-    subPropertyOf: bacm:BACMRelFromEntity
----
-apiVersion: iac.chthonios.org/v1
-kind: Resource
-metadata:
-  name: from_expects_1
-  namespace: bacm-sgy
-spec:
-  rdf:
-    type: owl:ObjectProperty
-  rdfs:
-    range: bacm-sgy:Initiative
-    domain: bacm-sgy:expects_1
-    subPropertyOf: bacm:BACMRelFromEntity
----
-apiVersion: iac.chthonios.org/v1
-kind: Resource
-metadata:
-  name: from_impacts_0
-  namespace: bacm-sgy
-spec:
-  rdf:
-    type: owl:ObjectProperty
-  rdfs:
-    range: bacm-sgy:Means
-    domain: bacm-sgy:impacts_0
-    subPropertyOf: bacm:BACMRelFromEntity
----
-apiVersion: iac.chthonios.org/v1
-kind: Resource
-metadata:
-  name: from_impacts_1
-  namespace: bacm-sgy
-spec:
-  rdf:
-    type: owl:ObjectProperty
-  rdfs:
-    range: bacm-sgy:Initiative
-    domain: bacm-sgy:impacts_1
-    subPropertyOf: bacm:BACMRelFromEntity
----
-apiVersion: iac.chthonios.org/v1
-kind: Resource
-metadata:
-  name: from_implements_2
-  namespace: bacm-sgy
-spec:
-  rdf:
-    type: owl:ObjectProperty
-  rdfs:
+    label: "implements_2.from_implements_2"
     range: bacm-sgy:Change
     domain: bacm-sgy:implements_2
-    subPropertyOf: bacm:BACMRelFromEntity
+  bacm:
+    uuid: "from_EAID_1E16DACA_9B7B_4754_B90D_53078FED9CA2"
 ---
 apiVersion: iac.chthonios.org/v1
 kind: Resource
 metadata:
-  name: from_implements_4
+  name: implements_2_to_implements_2
   namespace: bacm-sgy
 spec:
   rdf:
     type: owl:ObjectProperty
   rdfs:
-    range: bacm-sgy:Initiative
-    domain: bacm-sgy:implements_4
-    subPropertyOf: bacm:BACMRelFromEntity
----
-apiVersion: iac.chthonios.org/v1
-kind: Resource
-metadata:
-  name: from_needs_1
-  namespace: bacm-sgy
-spec:
-  rdf:
-    type: owl:ObjectProperty
-  rdfs:
+    label: "implements_2.to_implements_2"
     range: bacm-sgy:Ends
-    domain: bacm-sgy:needs_1
-    subPropertyOf: bacm:BACMRelFromEntity
----
-apiVersion: iac.chthonios.org/v1
-kind: Resource
-metadata:
-  name: from_needs_2
-  namespace: bacm-sgy
-spec:
-  rdf:
-    type: owl:ObjectProperty
-  rdfs:
-    range: bacm-sgy:Initiative
-    domain: bacm-sgy:needs_2
-    subPropertyOf: bacm:BACMRelFromEntity
----
-apiVersion: iac.chthonios.org/v1
-kind: Resource
-metadata:
-  name: impacts_0
-  namespace: bacm-sgy
-spec:
-  rdf:
-    type: owl:Class
-  rdfs:
-    subClassOf:
-      - bacm:BACMBinDirRelation
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-sgy:from_impacts_0","onClass":"bacm-sgy:Means","minQualifiedCardinality":0}}
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-sgy:to_impacts_0","onClass":"bacm-sgy:AbstractOperatingModel","minQualifiedCardinality":0}}
-  skos:
-    definition: "<b>Definition:</b> The <i>impacts </i>association links a <i>Means </i>(description of changes to be made to business operations) to the operating model elements that will be impacted (changed)"
----
-apiVersion: iac.chthonios.org/v1
-kind: Resource
-metadata:
-  name: impacts_1
-  namespace: bacm-sgy
-spec:
-  rdf:
-    type: owl:Class
-  rdfs:
-    subClassOf:
-      - bacm:BACMBinDirRelation
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-sgy:from_impacts_1","onClass":"bacm-sgy:Initiative","minQualifiedCardinality":0}}
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-sgy:to_impacts_1","onClass":"bacm-sgy:AbstractOperatingModel","minQualifiedCardinality":0}}
-  skos:
-    definition: "<b>Definition:</b> The <i>impacts </i>association links <i>Initiatives </i>(planned changes to operating model elements) to the operating model elements impacted (changed) by the <i>Initiatives</i>"
+    domain: bacm-sgy:implements_2
+  bacm:
+    uuid: "to_EAID_1E16DACA_9B7B_4754_B90D_53078FED9CA2"
 ---
 apiVersion: iac.chthonios.org/v1
 kind: Resource
@@ -502,10 +754,43 @@ spec:
   rdfs:
     subClassOf:
       - bacm:BACMBinDirRelation
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-sgy:to_implements_2","onClass":"bacm-sgy:Ends","minQualifiedCardinality":0}}
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-sgy:from_implements_2","onClass":"bacm-sgy:Change","minQualifiedCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-sgy:implements_2_to_implements_2","onClass":"bacm-sgy:Ends","minCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-sgy:implements_2_from_implements_2","onClass":"bacm-sgy:Change","minCardinality":0}}
+    label: "implements_2"
+  bacm:
+    uuid: "EAID_1E16DACA_9B7B_4754_B90D_53078FED9CA2"
   cmns-av:
     usageNote: "This \"implements\" meta-association links a desired end of a strategy to the specific changes that are expected to result in the achievement of the end."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: implements_4_from_implements_4
+  namespace: bacm-sgy
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "implements_4.from_implements_4"
+    range: bacm-sgy:Initiative
+    domain: bacm-sgy:implements_4
+  bacm:
+    uuid: "from_EAID_C7D9D714_EB57_411a_A114_15C4282C063D"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: implements_4_to_implements_4
+  namespace: bacm-sgy
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "implements_4.to_implements_4"
+    range: bacm-sgy:Means
+    domain: bacm-sgy:implements_4
+  bacm:
+    uuid: "to_EAID_C7D9D714_EB57_411a_A114_15C4282C063D"
 ---
 apiVersion: iac.chthonios.org/v1
 kind: Resource
@@ -518,10 +803,41 @@ spec:
   rdfs:
     subClassOf:
       - bacm:BACMBinDirRelation
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-sgy:to_implements_4","onClass":"bacm-sgy:Means","minQualifiedCardinality":0}}
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-sgy:from_implements_4","onClass":"bacm-sgy:Initiative","minQualifiedCardinality":0}}
-  skos:
-    definition: "<b>Definition:</b> The <i>implements </i>association represents the assertion that an <i>initiative</i> implements a <i>Means</i>"
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-sgy:implements_4_to_implements_4","onClass":"bacm-sgy:Means","minCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-sgy:implements_4_from_implements_4","onClass":"bacm-sgy:Initiative","minCardinality":0}}
+    label: "implements_4"
+  bacm:
+    uuid: "EAID_C7D9D714_EB57_411a_A114_15C4282C063D"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: needs_1_from_needs_1
+  namespace: bacm-sgy
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "needs_1.from_needs_1"
+    range: bacm-sgy:Ends
+    domain: bacm-sgy:needs_1
+  bacm:
+    uuid: "from_EAID_4E035E45_B8B8_4526_B9D9_A6D9B8AC735A"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: needs_1_to_needs_1
+  namespace: bacm-sgy
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "needs_1.to_needs_1"
+    range: bacm-sgy:Means
+    domain: bacm-sgy:needs_1
+  bacm:
+    uuid: "to_EAID_4E035E45_B8B8_4526_B9D9_A6D9B8AC735A"
 ---
 apiVersion: iac.chthonios.org/v1
 kind: Resource
@@ -534,12 +850,45 @@ spec:
   rdfs:
     subClassOf:
       - bacm:BACMBinDirRelation
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-sgy:to_needs_1","onClass":"bacm-sgy:Means","minQualifiedCardinality":0}}
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-sgy:from_needs_1","onClass":"bacm-sgy:Ends","minQualifiedCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-sgy:needs_1_to_needs_1","onClass":"bacm-sgy:Means","minCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-sgy:needs_1_from_needs_1","onClass":"bacm-sgy:Ends","minCardinality":0}}
+    label: "needs_1"
+  bacm:
+    uuid: "EAID_4E035E45_B8B8_4526_B9D9_A6D9B8AC735A"
   skos:
-    definition: "<b>Definition:</b> The <i>needs </i>association represents that one or more Ends are needed  to enable the performance of the Means"
+    definition: "<b>Definition:</b> The <i>needs_1 </i>association represents that one or more Ends are needed  to enable the performance of the Means"
   cmns-av:
     usageNote: "<b>Usage:</b> This association must be instanced as an association classifier so that the modeler can express:\r\n<ul>\r\n <li>a rationale for the expectation;</li>\r\n <li>note the likely influences of environmental factors, including competitive responses and regulatory actions</li>\r\n <li>risks and risk avoidance activities</li>\r\n</ul>\r\nExpressing these concerns may require the modeler to define additional properties and association legs at the M1 model level."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: needs_2_from_needs_2
+  namespace: bacm-sgy
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "needs_2.from_needs_2"
+    range: bacm-sgy:Initiative
+    domain: bacm-sgy:needs_2
+  bacm:
+    uuid: "from_EAID_BFEA55C3_85A6_464a_AB08_23582F6CC2D4"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: needs_2_to_needs_2
+  namespace: bacm-sgy
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "needs_2.to_needs_2"
+    range: bacm-sgy:Change
+    domain: bacm-sgy:needs_2
+  bacm:
+    uuid: "to_EAID_BFEA55C3_85A6_464a_AB08_23582F6CC2D4"
 ---
 apiVersion: iac.chthonios.org/v1
 kind: Resource
@@ -552,8 +901,11 @@ spec:
   rdfs:
     subClassOf:
       - bacm:BACMBinDirRelation
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-sgy:from_needs_2","onClass":"bacm-sgy:Initiative","minQualifiedCardinality":0}}
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-sgy:to_needs_2","onClass":"bacm-sgy:Change","minQualifiedCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-sgy:needs_2_from_needs_2","onClass":"bacm-sgy:Initiative","minCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-sgy:needs_2_to_needs_2","onClass":"bacm-sgy:Change","minCardinality":0}}
+    label: "needs_2"
+  bacm:
+    uuid: "EAID_BFEA55C3_85A6_464a_AB08_23582F6CC2D4"
   skos:
     definition: "<b>Definition:</b> The <i>needs </i>association represents that one or more <i>Changes </i>are needed  to enable the performance of the Initiatives."
   cmns-av:
@@ -562,155 +914,101 @@ spec:
 apiVersion: iac.chthonios.org/v1
 kind: Resource
 metadata:
-  name: to_baseline_0
+  name: uses_0_from_uses_0
   namespace: bacm-sgy
 spec:
   rdf:
     type: owl:ObjectProperty
   rdfs:
-    range: bacm-sgy:AbstractOperatingModel
-    domain: bacm-sgy:baseline_0
-    subPropertyOf: bacm:BACMRelToEntity
----
-apiVersion: iac.chthonios.org/v1
-kind: Resource
-metadata:
-  name: to_baseline_1
-  namespace: bacm-sgy
-spec:
-  rdf:
-    type: owl:ObjectProperty
-  rdfs:
-    range: bacm-sgy:AbstractValueModel
-    domain: bacm-sgy:baseline_1
-    subPropertyOf: bacm:BACMRelToEntity
----
-apiVersion: iac.chthonios.org/v1
-kind: Resource
-metadata:
-  name: to_baseline_2
-  namespace: bacm-sgy
-spec:
-  rdf:
-    type: owl:ObjectProperty
-  rdfs:
-    range: bacm-sgy:AbstractOperatingModel
-    domain: bacm-sgy:baseline_2
-    subPropertyOf: bacm:BACMRelToEntity
----
-apiVersion: iac.chthonios.org/v1
-kind: Resource
-metadata:
-  name: to_baseline_3
-  namespace: bacm-sgy
-spec:
-  rdf:
-    type: owl:ObjectProperty
-  rdfs:
-    range: bacm-sgy:AbstractValueModel
-    domain: bacm-sgy:baseline_3
-    subPropertyOf: bacm:BACMRelToEntity
----
-apiVersion: iac.chthonios.org/v1
-kind: Resource
-metadata:
-  name: to_expects_0
-  namespace: bacm-sgy
-spec:
-  rdf:
-    type: owl:ObjectProperty
-  rdfs:
-    range: bacm-sgy:Ends
-    domain: bacm-sgy:expects_0
-    subPropertyOf: bacm:BACMRelToEntity
----
-apiVersion: iac.chthonios.org/v1
-kind: Resource
-metadata:
-  name: to_expects_1
-  namespace: bacm-sgy
-spec:
-  rdf:
-    type: owl:ObjectProperty
-  rdfs:
-    range: bacm-sgy:Change
-    domain: bacm-sgy:expects_1
-    subPropertyOf: bacm:BACMRelToEntity
----
-apiVersion: iac.chthonios.org/v1
-kind: Resource
-metadata:
-  name: to_impacts_0
-  namespace: bacm-sgy
-spec:
-  rdf:
-    type: owl:ObjectProperty
-  rdfs:
-    range: bacm-sgy:AbstractOperatingModel
-    domain: bacm-sgy:impacts_0
-    subPropertyOf: bacm:BACMRelToEntity
----
-apiVersion: iac.chthonios.org/v1
-kind: Resource
-metadata:
-  name: to_impacts_1
-  namespace: bacm-sgy
-spec:
-  rdf:
-    type: owl:ObjectProperty
-  rdfs:
-    range: bacm-sgy:AbstractOperatingModel
-    domain: bacm-sgy:impacts_1
-    subPropertyOf: bacm:BACMRelToEntity
----
-apiVersion: iac.chthonios.org/v1
-kind: Resource
-metadata:
-  name: to_implements_2
-  namespace: bacm-sgy
-spec:
-  rdf:
-    type: owl:ObjectProperty
-  rdfs:
-    range: bacm-sgy:Ends
-    domain: bacm-sgy:implements_2
-    subPropertyOf: bacm:BACMRelToEntity
----
-apiVersion: iac.chthonios.org/v1
-kind: Resource
-metadata:
-  name: to_implements_4
-  namespace: bacm-sgy
-spec:
-  rdf:
-    type: owl:ObjectProperty
-  rdfs:
+    label: "uses_0.from_uses_0"
     range: bacm-sgy:Means
-    domain: bacm-sgy:implements_4
-    subPropertyOf: bacm:BACMRelToEntity
+    domain: bacm-sgy:uses_0
+  bacm:
+    uuid: "from_EAID_E2B9883C_5499_48a1_8EEE_D823F588EFA5"
 ---
 apiVersion: iac.chthonios.org/v1
 kind: Resource
 metadata:
-  name: to_needs_1
+  name: uses_0_to_uses_0
   namespace: bacm-sgy
 spec:
   rdf:
     type: owl:ObjectProperty
   rdfs:
-    range: bacm-sgy:Means
-    domain: bacm-sgy:needs_1
-    subPropertyOf: bacm:BACMRelToEntity
+    label: "uses_0.to_uses_0"
+    range: bacm-sgy:AbstractOperatingModel
+    domain: bacm-sgy:uses_0
+  bacm:
+    uuid: "to_EAID_E2B9883C_5499_48a1_8EEE_D823F588EFA5"
 ---
 apiVersion: iac.chthonios.org/v1
 kind: Resource
 metadata:
-  name: to_needs_2
+  name: uses_0
+  namespace: bacm-sgy
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf:
+      - bacm:BACMBinDirRelation
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-sgy:uses_0_from_uses_0","onClass":"bacm-sgy:Means","minCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-sgy:uses_0_to_uses_0","onClass":"bacm-sgy:AbstractOperatingModel","minCardinality":0}}
+    label: "uses_0"
+  bacm:
+    uuid: "EAID_E2B9883C_5499_48a1_8EEE_D823F588EFA5"
+  skos:
+    definition: "<b>Definition:</b> The <i>uses_0 </i>association represents a need that the <i>Means </i>has to make use of entities in the <i>AbstractOperatingModel </i>that may also be used by other business operations.\r\n"
+  cmns-av:
+    usageNote: "<b>Usage:</b> This relationship would typically be used to identify resource conflicts occurring while executing the <i>Means </i>as the same time as executing steady state business operations and other <i>Means </i>that are part of the <i>StrategyModel</i>"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: uses_1_from_uses_1
   namespace: bacm-sgy
 spec:
   rdf:
     type: owl:ObjectProperty
   rdfs:
-    range: bacm-sgy:Change
-    domain: bacm-sgy:needs_2
-    subPropertyOf: bacm:BACMRelToEntity
+    label: "uses_1.from_uses_1"
+    range: bacm-sgy:Initiative
+    domain: bacm-sgy:uses_1
+  bacm:
+    uuid: "from_EAID_2FA52777_0A41_4e05_8AD1_A4D093E3B5CC"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: uses_1_to_uses_1
+  namespace: bacm-sgy
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "uses_1.to_uses_1"
+    range: bacm-sgy:AbstractOperatingModel
+    domain: bacm-sgy:uses_1
+  bacm:
+    uuid: "to_EAID_2FA52777_0A41_4e05_8AD1_A4D093E3B5CC"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: uses_1
+  namespace: bacm-sgy
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf:
+      - bacm:BACMBinDirRelation
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-sgy:uses_1_from_uses_1","onClass":"bacm-sgy:Initiative","minCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-sgy:uses_1_to_uses_1","onClass":"bacm-sgy:AbstractOperatingModel","minCardinality":0}}
+    label: "uses_1"
+  bacm:
+    uuid: "EAID_2FA52777_0A41_4e05_8AD1_A4D093E3B5CC"
+  skos:
+    definition: "<b>Definition:</b> The <i>uses_1</i> association represents a need that the <i>Initiative </i>has to make use of entities in the <i>AbstractOperatingModel </i>that may also be used by other business operations.\r\n"
+  cmns-av:
+    usageNote: "<b>Usage:</b> This relationship would typically be used to identify resource conflicts occurring while executing the <i>Initiative </i>as the same time as executing steady state business operations and other <i>Initiatives </i>that are part of the <i>StrategyModel</i>"

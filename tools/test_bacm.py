@@ -12,8 +12,8 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
-SOURCE = ROOT / "bacm" / "source" / "dtc-2023-05-06.ttl"
-KINDS = {"bacm": 13, "bacm-smm": 4, "bacm-sgy": 20, "bacm-cap": 40, "bacm-prd": 17, "bacm-prc": 5, "bacm-cus": 19, "bacm-org": 20}
+SOURCE = ROOT / "bacm" / "source" / "dtc-24-12-11.ttl"
+KINDS = {"bacm": 12, "bacm-smm": 4, "bacm-sgy": 23, "bacm-cap": 46, "bacm-prd": 17, "bacm-prc": 5, "bacm-cus": 20, "bacm-org": 18}
 
 
 def triples(path):
@@ -33,7 +33,7 @@ class BacmTest(unittest.TestCase):
 
     def test_source_is_unchanged(self):
         self.assertEqual(hashlib.sha256(SOURCE.read_bytes()).hexdigest(),
-                         "40383c7cb860fd6516767f8f2b356fd46a8ed42d01148ae4225579228e89d2fe")
+                         "a8bb7157f4570056924db03aa6be296c7273b6f46922084f91ff65d98bcc6ca9")
 
     def test_nothing_is_lost(self):
         # The two axioms gain names, so they have no blank subject in the split files. Their own triples are left out.
@@ -41,16 +41,19 @@ class BacmTest(unittest.TestCase):
         self.assertEqual(plain(self.source), plain(self.split))
 
     def test_triple_count(self):
-        self.assertEqual(len(self.source), 3271)
-        self.assertEqual(len(self.split), 3271)
+        self.assertEqual(len(self.source), 4182)
+        self.assertEqual(len(self.split), 4182)
 
     def test_kinds(self):
         self.assertEqual({v: len(docs(f"{v}/CustomResourceDefinitions.yaml")) for v in KINDS}, KINDS)
 
-    def test_target_keeps_both_meanings(self):
-        names = lambda path: {d["metadata"]["name"] for d in docs(path)}
-        self.assertIn("target", names("bacm-cus/classes.yaml"))
-        self.assertIn("target", names("bacm-org/properties.yaml"))
+    def test_dotted_properties_keep_omgs_name_as_their_label(self):
+        # OMG's scopes.from_scopes is the property scopes_from_scopes, and its label holds OMG's name.
+        dotted = {m[1] for t in self.source if (m := re.match(r"<\S+/([^/>]+\.[^/>]+)> ", t))}
+        labels = {d["metadata"]["name"]: d["spec"]["rdfs"]["label"] for v in KINDS if v != "bacm-smm"
+                  for d in docs(f"{v}/properties.yaml")}
+        self.assertEqual(len(dotted), 178)
+        self.assertEqual({n: labels.get(n.replace(".", "_")) for n in dotted}, {n: n for n in dotted})
 
     def test_axioms_are_loaded(self):
         axioms = {d["metadata"]["name"]: d for d in docs("bacm/instances.yaml") if d["kind"] == "AllDisjointClasses"}
@@ -74,13 +77,13 @@ class BacmTest(unittest.TestCase):
             for line in (ROOT / v / "index.ttl").read_text().splitlines():
                 m = re.match(r'<\S+/([^/>]+)> <\S*[#/](\w+)> (".*") \.$', line)
                 if m and m[2] in fields:
-                    want.add((m[1], m[2], json.loads(m[3])))
+                    want.add((m[1].replace(".", "_"), m[2], json.loads(m[3])))
             for d in docs(f"{v}/statements.yaml"):
                 s = d["spec"]
                 p = s["predicate"] if isinstance(s["predicate"], str) else s["predicate"]["name"]
                 if p.split(":")[-1] in fields:
                     got.add((s["subject"]["name"], p.split(":")[-1], s["object"]))
-        self.assertEqual(len(want), 249)
+        self.assertEqual(len(want), 267)
         self.assertEqual(len(want - got), 0)
 
 

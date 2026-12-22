@@ -1,19 +1,19 @@
 ---
-# A reference whose target must be an instance of bacm-cap:Role: a CURIE or an absolute IRI (not type-checked), an embedded
+# A reference whose target must be an instance of bacm-cap:AbstractBusinessObject: a CURIE or an absolute IRI (not type-checked), an embedded
 # blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
-# ResourceReference whose apiVersion (if given) and kind are bacm-cap:Role or one of its subclasses.
+# ResourceReference whose apiVersion (if given) and kind are bacm-cap:AbstractBusinessObject or one of its subclasses.
 # Generated; re-run when vocabularies are added.
 apiVersion: iac.chthonios.org/v1
 kind: ResourceSchema
 metadata:
-  name: bacm-cap-chthonios-org-v1-RoleRef
+  name: bacm-cap-chthonios-org-v1-AbstractBusinessObjectRef
 spec:
   type: 'https://json-schema.org/draft/2020-12/schema'
   schema:
-    $id: 'https://iac.chthonios.org/json-schemas/bacm-cap-chthonios-org-v1-RoleRef'
+    $id: 'https://iac.chthonios.org/json-schemas/bacm-cap-chthonios-org-v1-AbstractBusinessObjectRef'
     $schema: 'https://json-schema.org/draft/2020-12/schema'
-    title: 'bacm-cap.chthonios.org/v1/ResourceSchema/RoleRef'
-    description: A reference to an instance of bacm-cap:Role
+    title: 'bacm-cap.chthonios.org/v1/ResourceSchema/AbstractBusinessObjectRef'
+    description: A reference to an instance of bacm-cap:AbstractBusinessObject
     oneOf:
       - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
       - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
@@ -25,25 +25,142 @@ spec:
               apiVersion:
                 const: 'bacm-cap.chthonios.org/v1'
               kind:
-                enum: [Role, PerformerRole, ResourceRole]
+                enum: [AbstractBusinessObject, BusinessObject, InformationItem, ObjectRelation, IsAbout]
+          - properties:
+              apiVersion:
+                const: 'bacm-sgy.chthonios.org/v1'
+              kind:
+                enum: [Change, Directive, Ends, Initiative, Means, StrategyModel]
+          - properties:
+              apiVersion:
+                const: 'bacm-prd.chthonios.org/v1'
+              kind:
+                enum: [MerchandiseOffering, Offering, OutsourcedServiceOffering, ProcurementOffering, ProductOffering, ServiceOffering]
+          - properties:
+              apiVersion:
+                const: 'bacm-cus.chthonios.org/v1'
+              kind:
+                enum: [Customer]
+          - properties:
+              apiVersion:
+                const: 'bacm-org.chthonios.org/v1'
+              kind:
+                enum: [LegalEntity, OrgUnit, Performer, System]
 ---
 apiVersion: iac.chthonios.org/v1
 kind: ResourceSchema
 metadata:
-  name: bacm-cap-chthonios-org-v1-RoleRefs
+  name: bacm-cap-chthonios-org-v1-AbstractBusinessObjectRefs
 spec:
   type: 'https://json-schema.org/draft/2020-12/schema'
   schema:
-    $id: 'https://iac.chthonios.org/json-schemas/bacm-cap-chthonios-org-v1-RoleRefs'
+    $id: 'https://iac.chthonios.org/json-schemas/bacm-cap-chthonios-org-v1-AbstractBusinessObjectRefs'
     $schema: 'https://json-schema.org/draft/2020-12/schema'
-    title: 'bacm-cap.chthonios.org/v1/ResourceSchema/RoleRefs'
-    description: One or more references to instances of bacm-cap:Role
+    title: 'bacm-cap.chthonios.org/v1/ResourceSchema/AbstractBusinessObjectRefs'
+    description: One or more references to instances of bacm-cap:AbstractBusinessObject
     oneOf:
-      - $ref: "https://iac.chthonios.org/json-schemas/bacm-cap-chthonios-org-v1-RoleRef"
+      - $ref: "https://iac.chthonios.org/json-schemas/bacm-cap-chthonios-org-v1-AbstractBusinessObjectRef"
       - type: array
         minItems: 1
         items:
-          $ref: "https://iac.chthonios.org/json-schemas/bacm-cap-chthonios-org-v1-RoleRef"
+          $ref: "https://iac.chthonios.org/json-schemas/bacm-cap-chthonios-org-v1-AbstractBusinessObjectRef"
+---
+# A reference whose target must be an instance of bacm-cap:Outcome: a CURIE or an absolute IRI (not type-checked), an embedded
+# blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
+# ResourceReference whose apiVersion (if given) and kind are bacm-cap:Outcome or one of its subclasses.
+# Generated; re-run when vocabularies are added.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: bacm-cap-chthonios-org-v1-OutcomeRef
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/bacm-cap-chthonios-org-v1-OutcomeRef'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'bacm-cap.chthonios.org/v1/ResourceSchema/OutcomeRef'
+    description: A reference to an instance of bacm-cap:Outcome
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
+      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context"
+        anyOf:
+          - properties:
+              apiVersion:
+                const: 'bacm-cap.chthonios.org/v1'
+              kind:
+                enum: [Outcome]
+          - properties:
+              apiVersion:
+                const: 'bacm-prd.chthonios.org/v1'
+              kind:
+                enum: [MerchandiseOutcome, OutsourcedServiceOutcome, ProcurementOutcome, ServiceOutcome]
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: bacm-cap-chthonios-org-v1-OutcomeRefs
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/bacm-cap-chthonios-org-v1-OutcomeRefs'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'bacm-cap.chthonios.org/v1/ResourceSchema/OutcomeRefs'
+    description: One or more references to instances of bacm-cap:Outcome
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/bacm-cap-chthonios-org-v1-OutcomeRef"
+      - type: array
+        minItems: 1
+        items:
+          $ref: "https://iac.chthonios.org/json-schemas/bacm-cap-chthonios-org-v1-OutcomeRef"
+---
+# A reference whose target must be an instance of bacm-cap:AbstractCapability: a CURIE or an absolute IRI (not type-checked), an embedded
+# blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
+# ResourceReference whose apiVersion (if given) and kind are bacm-cap:AbstractCapability or one of its subclasses.
+# Generated; re-run when vocabularies are added.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: bacm-cap-chthonios-org-v1-AbstractCapabilityRef
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/bacm-cap-chthonios-org-v1-AbstractCapabilityRef'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'bacm-cap.chthonios.org/v1/ResourceSchema/AbstractCapabilityRef'
+    description: A reference to an instance of bacm-cap:AbstractCapability
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
+      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context"
+        anyOf:
+          - properties:
+              apiVersion:
+                const: 'bacm-cap.chthonios.org/v1'
+              kind:
+                enum: [AbstractCapability, Capability, CapabilityBehavior]
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: bacm-cap-chthonios-org-v1-AbstractCapabilityRefs
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/bacm-cap-chthonios-org-v1-AbstractCapabilityRefs'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'bacm-cap.chthonios.org/v1/ResourceSchema/AbstractCapabilityRefs'
+    description: One or more references to instances of bacm-cap:AbstractCapability
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/bacm-cap-chthonios-org-v1-AbstractCapabilityRef"
+      - type: array
+        minItems: 1
+        items:
+          $ref: "https://iac.chthonios.org/json-schemas/bacm-cap-chthonios-org-v1-AbstractCapabilityRef"
 ---
 # A reference whose target must be an instance of bacm-cap:BusinessObject: a CURIE or an absolute IRI (not type-checked), an embedded
 # blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
@@ -137,6 +254,52 @@ spec:
         items:
           $ref: "https://iac.chthonios.org/json-schemas/bacm-cap-chthonios-org-v1-CapabilityBehaviorRef"
 ---
+# A reference whose target must be an instance of bacm-cap:Capability: a CURIE or an absolute IRI (not type-checked), an embedded
+# blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
+# ResourceReference whose apiVersion (if given) and kind are bacm-cap:Capability or one of its subclasses.
+# Generated; re-run when vocabularies are added.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: bacm-cap-chthonios-org-v1-CapabilityRef
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/bacm-cap-chthonios-org-v1-CapabilityRef'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'bacm-cap.chthonios.org/v1/ResourceSchema/CapabilityRef'
+    description: A reference to an instance of bacm-cap:Capability
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
+      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context"
+        anyOf:
+          - properties:
+              apiVersion:
+                const: 'bacm-cap.chthonios.org/v1'
+              kind:
+                enum: [Capability]
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: bacm-cap-chthonios-org-v1-CapabilityRefs
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/bacm-cap-chthonios-org-v1-CapabilityRefs'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'bacm-cap.chthonios.org/v1/ResourceSchema/CapabilityRefs'
+    description: One or more references to instances of bacm-cap:Capability
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/bacm-cap-chthonios-org-v1-CapabilityRef"
+      - type: array
+        minItems: 1
+        items:
+          $ref: "https://iac.chthonios.org/json-schemas/bacm-cap-chthonios-org-v1-CapabilityRef"
+---
 # A reference whose target must be an instance of bacm-cap:CapabilityImplementation: a CURIE or an absolute IRI (not type-checked), an embedded
 # blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
 # ResourceReference whose apiVersion (if given) and kind are bacm-cap:CapabilityImplementation or one of its subclasses.
@@ -183,6 +346,52 @@ spec:
         items:
           $ref: "https://iac.chthonios.org/json-schemas/bacm-cap-chthonios-org-v1-CapabilityImplementationRef"
 ---
+# A reference whose target must be an instance of bacm-cap:Role: a CURIE or an absolute IRI (not type-checked), an embedded
+# blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
+# ResourceReference whose apiVersion (if given) and kind are bacm-cap:Role or one of its subclasses.
+# Generated; re-run when vocabularies are added.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: bacm-cap-chthonios-org-v1-RoleRef
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/bacm-cap-chthonios-org-v1-RoleRef'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'bacm-cap.chthonios.org/v1/ResourceSchema/RoleRef'
+    description: A reference to an instance of bacm-cap:Role
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
+      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context"
+        anyOf:
+          - properties:
+              apiVersion:
+                const: 'bacm-cap.chthonios.org/v1'
+              kind:
+                enum: [Role, PerformerRole, ResourceRole]
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: bacm-cap-chthonios-org-v1-RoleRefs
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/bacm-cap-chthonios-org-v1-RoleRefs'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'bacm-cap.chthonios.org/v1/ResourceSchema/RoleRefs'
+    description: One or more references to instances of bacm-cap:Role
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/bacm-cap-chthonios-org-v1-RoleRef"
+      - type: array
+        minItems: 1
+        items:
+          $ref: "https://iac.chthonios.org/json-schemas/bacm-cap-chthonios-org-v1-RoleRef"
+---
 # A reference whose target must be an instance of bacm-cap:InformationItem: a CURIE or an absolute IRI (not type-checked), an embedded
 # blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
 # ResourceReference whose apiVersion (if given) and kind are bacm-cap:InformationItem or one of its subclasses.
@@ -210,6 +419,16 @@ spec:
                 const: 'bacm-cap.chthonios.org/v1'
               kind:
                 enum: [InformationItem]
+          - properties:
+              apiVersion:
+                const: 'bacm-sgy.chthonios.org/v1'
+              kind:
+                enum: [Change, Directive, Ends, Initiative, Means, StrategyModel]
+          - properties:
+              apiVersion:
+                const: 'bacm-prd.chthonios.org/v1'
+              kind:
+                enum: [MerchandiseOffering, Offering, OutsourcedServiceOffering, ProcurementOffering, ProductOffering, ServiceOffering]
 ---
 apiVersion: iac.chthonios.org/v1
 kind: ResourceSchema
@@ -228,197 +447,3 @@ spec:
         minItems: 1
         items:
           $ref: "https://iac.chthonios.org/json-schemas/bacm-cap-chthonios-org-v1-InformationItemRef"
----
-# A reference whose target must be an instance of bacm-cap:AbstractCapability: a CURIE or an absolute IRI (not type-checked), an embedded
-# blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
-# ResourceReference whose apiVersion (if given) and kind are bacm-cap:AbstractCapability or one of its subclasses.
-# Generated; re-run when vocabularies are added.
-apiVersion: iac.chthonios.org/v1
-kind: ResourceSchema
-metadata:
-  name: bacm-cap-chthonios-org-v1-AbstractCapabilityRef
-spec:
-  type: 'https://json-schema.org/draft/2020-12/schema'
-  schema:
-    $id: 'https://iac.chthonios.org/json-schemas/bacm-cap-chthonios-org-v1-AbstractCapabilityRef'
-    $schema: 'https://json-schema.org/draft/2020-12/schema'
-    title: 'bacm-cap.chthonios.org/v1/ResourceSchema/AbstractCapabilityRef'
-    description: A reference to an instance of bacm-cap:AbstractCapability
-    oneOf:
-      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
-      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
-      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
-      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
-      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context"
-        anyOf:
-          - properties:
-              apiVersion:
-                const: 'bacm-cap.chthonios.org/v1'
-              kind:
-                enum: [AbstractCapability, Capability, CapabilityBehavior]
----
-apiVersion: iac.chthonios.org/v1
-kind: ResourceSchema
-metadata:
-  name: bacm-cap-chthonios-org-v1-AbstractCapabilityRefs
-spec:
-  type: 'https://json-schema.org/draft/2020-12/schema'
-  schema:
-    $id: 'https://iac.chthonios.org/json-schemas/bacm-cap-chthonios-org-v1-AbstractCapabilityRefs'
-    $schema: 'https://json-schema.org/draft/2020-12/schema'
-    title: 'bacm-cap.chthonios.org/v1/ResourceSchema/AbstractCapabilityRefs'
-    description: One or more references to instances of bacm-cap:AbstractCapability
-    oneOf:
-      - $ref: "https://iac.chthonios.org/json-schemas/bacm-cap-chthonios-org-v1-AbstractCapabilityRef"
-      - type: array
-        minItems: 1
-        items:
-          $ref: "https://iac.chthonios.org/json-schemas/bacm-cap-chthonios-org-v1-AbstractCapabilityRef"
----
-# A reference whose target must be an instance of bacm-cap:Outcome: a CURIE or an absolute IRI (not type-checked), an embedded
-# blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
-# ResourceReference whose apiVersion (if given) and kind are bacm-cap:Outcome or one of its subclasses.
-# Generated; re-run when vocabularies are added.
-apiVersion: iac.chthonios.org/v1
-kind: ResourceSchema
-metadata:
-  name: bacm-cap-chthonios-org-v1-OutcomeRef
-spec:
-  type: 'https://json-schema.org/draft/2020-12/schema'
-  schema:
-    $id: 'https://iac.chthonios.org/json-schemas/bacm-cap-chthonios-org-v1-OutcomeRef'
-    $schema: 'https://json-schema.org/draft/2020-12/schema'
-    title: 'bacm-cap.chthonios.org/v1/ResourceSchema/OutcomeRef'
-    description: A reference to an instance of bacm-cap:Outcome
-    oneOf:
-      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
-      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
-      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
-      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
-      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context"
-        anyOf:
-          - properties:
-              apiVersion:
-                const: 'bacm-cap.chthonios.org/v1'
-              kind:
-                enum: [Outcome]
-          - properties:
-              apiVersion:
-                const: 'bacm-prd.chthonios.org/v1'
-              kind:
-                enum: [MerchandiseOutcome, OutsourcedServiceOutcome, ProcurementOutcome, ServiceOutcome]
----
-apiVersion: iac.chthonios.org/v1
-kind: ResourceSchema
-metadata:
-  name: bacm-cap-chthonios-org-v1-OutcomeRefs
-spec:
-  type: 'https://json-schema.org/draft/2020-12/schema'
-  schema:
-    $id: 'https://iac.chthonios.org/json-schemas/bacm-cap-chthonios-org-v1-OutcomeRefs'
-    $schema: 'https://json-schema.org/draft/2020-12/schema'
-    title: 'bacm-cap.chthonios.org/v1/ResourceSchema/OutcomeRefs'
-    description: One or more references to instances of bacm-cap:Outcome
-    oneOf:
-      - $ref: "https://iac.chthonios.org/json-schemas/bacm-cap-chthonios-org-v1-OutcomeRef"
-      - type: array
-        minItems: 1
-        items:
-          $ref: "https://iac.chthonios.org/json-schemas/bacm-cap-chthonios-org-v1-OutcomeRef"
----
-# A reference whose target must be an instance of bacm-cap:AbstractBusinessObject: a CURIE or an absolute IRI (not type-checked), an embedded
-# blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
-# ResourceReference whose apiVersion (if given) and kind are bacm-cap:AbstractBusinessObject or one of its subclasses.
-# Generated; re-run when vocabularies are added.
-apiVersion: iac.chthonios.org/v1
-kind: ResourceSchema
-metadata:
-  name: bacm-cap-chthonios-org-v1-AbstractBusinessObjectRef
-spec:
-  type: 'https://json-schema.org/draft/2020-12/schema'
-  schema:
-    $id: 'https://iac.chthonios.org/json-schemas/bacm-cap-chthonios-org-v1-AbstractBusinessObjectRef'
-    $schema: 'https://json-schema.org/draft/2020-12/schema'
-    title: 'bacm-cap.chthonios.org/v1/ResourceSchema/AbstractBusinessObjectRef'
-    description: A reference to an instance of bacm-cap:AbstractBusinessObject
-    oneOf:
-      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
-      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
-      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
-      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
-      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context"
-        anyOf:
-          - properties:
-              apiVersion:
-                const: 'bacm-cap.chthonios.org/v1'
-              kind:
-                enum: [AbstractBusinessObject, BusinessObject, InformationItem]
-          - properties:
-              apiVersion:
-                const: 'bacm-prd.chthonios.org/v1'
-              kind:
-                enum: [MerchandiseOffering, Offering, OutsourcedServiceOffering, ProcurementOffering, ProductOffering, ServiceOffering]
----
-apiVersion: iac.chthonios.org/v1
-kind: ResourceSchema
-metadata:
-  name: bacm-cap-chthonios-org-v1-AbstractBusinessObjectRefs
-spec:
-  type: 'https://json-schema.org/draft/2020-12/schema'
-  schema:
-    $id: 'https://iac.chthonios.org/json-schemas/bacm-cap-chthonios-org-v1-AbstractBusinessObjectRefs'
-    $schema: 'https://json-schema.org/draft/2020-12/schema'
-    title: 'bacm-cap.chthonios.org/v1/ResourceSchema/AbstractBusinessObjectRefs'
-    description: One or more references to instances of bacm-cap:AbstractBusinessObject
-    oneOf:
-      - $ref: "https://iac.chthonios.org/json-schemas/bacm-cap-chthonios-org-v1-AbstractBusinessObjectRef"
-      - type: array
-        minItems: 1
-        items:
-          $ref: "https://iac.chthonios.org/json-schemas/bacm-cap-chthonios-org-v1-AbstractBusinessObjectRef"
----
-# A reference whose target must be an instance of bacm-cap:Capability: a CURIE or an absolute IRI (not type-checked), an embedded
-# blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
-# ResourceReference whose apiVersion (if given) and kind are bacm-cap:Capability or one of its subclasses.
-# Generated; re-run when vocabularies are added.
-apiVersion: iac.chthonios.org/v1
-kind: ResourceSchema
-metadata:
-  name: bacm-cap-chthonios-org-v1-CapabilityRef
-spec:
-  type: 'https://json-schema.org/draft/2020-12/schema'
-  schema:
-    $id: 'https://iac.chthonios.org/json-schemas/bacm-cap-chthonios-org-v1-CapabilityRef'
-    $schema: 'https://json-schema.org/draft/2020-12/schema'
-    title: 'bacm-cap.chthonios.org/v1/ResourceSchema/CapabilityRef'
-    description: A reference to an instance of bacm-cap:Capability
-    oneOf:
-      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
-      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
-      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
-      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
-      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context"
-        anyOf:
-          - properties:
-              apiVersion:
-                const: 'bacm-cap.chthonios.org/v1'
-              kind:
-                enum: [Capability]
----
-apiVersion: iac.chthonios.org/v1
-kind: ResourceSchema
-metadata:
-  name: bacm-cap-chthonios-org-v1-CapabilityRefs
-spec:
-  type: 'https://json-schema.org/draft/2020-12/schema'
-  schema:
-    $id: 'https://iac.chthonios.org/json-schemas/bacm-cap-chthonios-org-v1-CapabilityRefs'
-    $schema: 'https://json-schema.org/draft/2020-12/schema'
-    title: 'bacm-cap.chthonios.org/v1/ResourceSchema/CapabilityRefs'
-    description: One or more references to instances of bacm-cap:Capability
-    oneOf:
-      - $ref: "https://iac.chthonios.org/json-schemas/bacm-cap-chthonios-org-v1-CapabilityRef"
-      - type: array
-        minItems: 1
-        items:
-          $ref: "https://iac.chthonios.org/json-schemas/bacm-cap-chthonios-org-v1-CapabilityRef"

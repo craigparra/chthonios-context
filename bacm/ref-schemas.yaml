@@ -25,17 +25,17 @@ spec:
               apiVersion:
                 const: 'bacm.chthonios.org/v1'
               kind:
-                enum: [BACMEntity, BACMBinDirRelation, BACMPlainEntity, BACMRelation]
+                enum: [BACMEntity, AbstractAction, BACMBinDirRelation, BACMPlainEntity, BACMRelation]
           - properties:
               apiVersion:
                 const: 'bacm-sgy.chthonios.org/v1'
               kind:
-                enum: [Change, Ends, Initiative, Means, StrategyChoices, StrategyModel, Baseline0, Baseline1, Baseline2, Baseline3, Expects0, Expects1, Impacts0, Impacts1, Implements2, Implements4, Needs1, Needs2]
+                enum: [Change, Directive, Ends, Initiative, Means, StrategyChoices, StrategyModel, Baseline0, Baseline1, Baseline2, Baseline3, Baseline4, Baseline5, Expects0, Expects1, Implements2, Implements4, Needs1, Needs2, Uses0, Uses1]
           - properties:
               apiVersion:
                 const: 'bacm-cap.chthonios.org/v1'
               kind:
-                enum: [AbstractBusinessObject, AbstractCapability, BusinessObject, Capability, CapabilityBehavior, CapabilityImplementation, InformationItem, ObjectRelation, Outcome, OutcomeRelation, PerformerRole, ResourceRole, Role, AssignTo3, Contains, Delivers, Experiences, Implements0, Implements3, Implements5, Incorporates0, Informs0, Informs1, Input, IsAbout, Needs0, Object0, Object1, Object2, Output, Produces0, Realize, RecordedAs, Require0, Require1, Scopes, StateOf, Supports, Triggers, Values]
+                enum: [AbstractCapability, BusinessObject, Capability, CapabilityBehavior, CapabilityImplementation, InformationItem, ObjectRelation, Outcome, OutcomeRelation, PerformerRole, ResourceRole, Role, BelongsTo2, Contains, Delivers, Depends0, EntryCriteria, ExitCriteria, Experiences, Implements0, Implements5, Implements6, Incorporates0, Informs0, Informs1, Informs2, Input, IsAbout, Needs0, Object0, Object1, Object2, Output, Produces0, Realize, RealizedAs, RecordedAs, Scopes, Staffs, StateOf, Supports, Trigger0, Trigger1, Trigger2, Values]
           - properties:
               apiVersion:
                 const: 'bacm-prd.chthonios.org/v1'
@@ -50,12 +50,12 @@ spec:
               apiVersion:
                 const: 'bacm-cus.chthonios.org/v1'
               kind:
-                enum: [Customer, CustomerJourney, CustomerJourneyStage, CustomerSegment, Touchpoint, ValueCharacteristic, ValueItem, ValueProposition, ValueStream, ValueStreamStage, Characterizes, Describes, Of, Participate, Produces1, Produces2, Takes, Target]
+                enum: [CustomerJourney, CustomerJourneyStage, Touchpoint, ValueCharacteristic, ValueCharacteristic1, ValueStream, ValueStreamStage, Characterizes, Describes, Of, Participate, Produces1, Produces2, Takes, Target]
           - properties:
               apiVersion:
                 const: 'bacm-org.chthonios.org/v1'
               kind:
-                enum: [Jurisdiction, LegalEntity, OrgUnit, Performer, Resource, Responsible, System, Accepts, BelongsTo, Buyer, LegalJurisdiction, Procurer, Provider0, Provider1, Provides, Recipient0, Recipient1, Seller, Supplier, TheBusiness]
+                enum: [Jurisdiction, Responsible, Acceptor0, Accepts, BelongsTo1, Buyer, LegalJurisdiction, Provider0, Provides, Purchaser, Recipient1, Seller, Server, Supplier]
 ---
 apiVersion: iac.chthonios.org/v1
 kind: ResourceSchema
@@ -101,17 +101,17 @@ spec:
               apiVersion:
                 const: 'bacm.chthonios.org/v1'
               kind:
-                enum: [BusinessElement, BACMBinDirRelation, BACMEntity, BACMPlainEntity, BACMRelation]
+                enum: [BusinessElement, AbstractAction, BACMBinDirRelation, BACMEntity, BACMPlainEntity, BACMRelation]
           - properties:
               apiVersion:
                 const: 'bacm-sgy.chthonios.org/v1'
               kind:
-                enum: [Change, Ends, Initiative, Means, StrategyChoices, StrategyModel, Baseline0, Baseline1, Baseline2, Baseline3, Expects0, Expects1, Impacts0, Impacts1, Implements2, Implements4, Needs1, Needs2]
+                enum: [Change, Directive, Ends, Initiative, Means, StrategyChoices, StrategyModel, Baseline0, Baseline1, Baseline2, Baseline3, Baseline4, Baseline5, Expects0, Expects1, Implements2, Implements4, Needs1, Needs2, Uses0, Uses1]
           - properties:
               apiVersion:
                 const: 'bacm-cap.chthonios.org/v1'
               kind:
-                enum: [AbstractBusinessObject, AbstractCapability, BusinessObject, Capability, CapabilityBehavior, CapabilityImplementation, InformationItem, ObjectRelation, Outcome, OutcomeRelation, PerformerRole, ResourceRole, Role, AssignTo3, Contains, Delivers, Experiences, Implements0, Implements3, Implements5, Incorporates0, Informs0, Informs1, Input, IsAbout, Needs0, Object0, Object1, Object2, Output, Produces0, Realize, RecordedAs, Require0, Require1, Scopes, StateOf, Supports, Triggers, Values]
+                enum: [AbstractCapability, BusinessObject, Capability, CapabilityBehavior, CapabilityImplementation, InformationItem, ObjectRelation, Outcome, OutcomeRelation, PerformerRole, ResourceRole, Role, BelongsTo2, Contains, Delivers, Depends0, EntryCriteria, ExitCriteria, Experiences, Implements0, Implements5, Implements6, Incorporates0, Informs0, Informs1, Informs2, Input, IsAbout, Needs0, Object0, Object1, Object2, Output, Produces0, Realize, RealizedAs, RecordedAs, Scopes, Staffs, StateOf, Supports, Trigger0, Trigger1, Trigger2, Values]
           - properties:
               apiVersion:
                 const: 'bacm-prd.chthonios.org/v1'
@@ -126,12 +126,12 @@ spec:
               apiVersion:
                 const: 'bacm-cus.chthonios.org/v1'
               kind:
-                enum: [Customer, CustomerJourney, CustomerJourneyStage, CustomerSegment, Touchpoint, ValueCharacteristic, ValueItem, ValueProposition, ValueStream, ValueStreamStage, Characterizes, Describes, Of, Participate, Produces1, Produces2, Takes, Target]
+                enum: [CustomerJourney, CustomerJourneyStage, Touchpoint, ValueCharacteristic, ValueCharacteristic1, ValueStream, ValueStreamStage, Characterizes, Describes, Of, Participate, Produces1, Produces2, Takes, Target]
           - properties:
               apiVersion:
                 const: 'bacm-org.chthonios.org/v1'
               kind:
-                enum: [Jurisdiction, LegalEntity, OrgUnit, Performer, Resource, Responsible, System, Accepts, BelongsTo, Buyer, LegalJurisdiction, Procurer, Provider0, Provider1, Provides, Recipient0, Recipient1, Seller, Supplier, TheBusiness]
+                enum: [Jurisdiction, Responsible, Acceptor0, Accepts, BelongsTo1, Buyer, LegalJurisdiction, Provider0, Provides, Purchaser, Recipient1, Seller, Server, Supplier]
 ---
 apiVersion: iac.chthonios.org/v1
 kind: ResourceSchema
@@ -177,17 +177,17 @@ spec:
               apiVersion:
                 const: 'bacm.chthonios.org/v1'
               kind:
-                enum: [BACMElement, BACMBinDirRelation, BACMEntity, BACMPlainEntity, BACMRelation, BACMModel, BusinessElement, ExternalData, ExternalRelationship]
+                enum: [BACMElement, AbstractAction, BACMBinDirRelation, BACMEntity, BACMPlainEntity, BACMRelation, BACMModel, BusinessElement, ExternalData, ExternalRelationship]
           - properties:
               apiVersion:
                 const: 'bacm-sgy.chthonios.org/v1'
               kind:
-                enum: [Change, Ends, Initiative, Means, StrategyChoices, StrategyModel, Baseline0, Baseline1, Baseline2, Baseline3, Expects0, Expects1, Impacts0, Impacts1, Implements2, Implements4, Needs1, Needs2]
+                enum: [Change, Directive, Ends, Initiative, Means, StrategyChoices, StrategyModel, Baseline0, Baseline1, Baseline2, Baseline3, Baseline4, Baseline5, Expects0, Expects1, Implements2, Implements4, Needs1, Needs2, Uses0, Uses1]
           - properties:
               apiVersion:
                 const: 'bacm-cap.chthonios.org/v1'
               kind:
-                enum: [AbstractBusinessObject, AbstractCapability, BusinessObject, Capability, CapabilityBehavior, CapabilityImplementation, InformationItem, ObjectRelation, Outcome, OutcomeRelation, PerformerRole, ResourceRole, Role, AssignTo3, Contains, Delivers, Experiences, Implements0, Implements3, Implements5, Incorporates0, Informs0, Informs1, Input, IsAbout, Needs0, Object0, Object1, Object2, Output, Produces0, Realize, RecordedAs, Require0, Require1, Scopes, StateOf, Supports, Triggers, Values]
+                enum: [AbstractCapability, BusinessObject, Capability, CapabilityBehavior, CapabilityImplementation, InformationItem, ObjectRelation, Outcome, OutcomeRelation, PerformerRole, ResourceRole, Role, BelongsTo2, Contains, Delivers, Depends0, EntryCriteria, ExitCriteria, Experiences, Implements0, Implements5, Implements6, Incorporates0, Informs0, Informs1, Informs2, Input, IsAbout, Needs0, Object0, Object1, Object2, Output, Produces0, Realize, RealizedAs, RecordedAs, Scopes, Staffs, StateOf, Supports, Trigger0, Trigger1, Trigger2, Values]
           - properties:
               apiVersion:
                 const: 'bacm-prd.chthonios.org/v1'
@@ -202,12 +202,12 @@ spec:
               apiVersion:
                 const: 'bacm-cus.chthonios.org/v1'
               kind:
-                enum: [Customer, CustomerJourney, CustomerJourneyStage, CustomerSegment, Touchpoint, ValueCharacteristic, ValueItem, ValueProposition, ValueStream, ValueStreamStage, Characterizes, Describes, Of, Participate, Produces1, Produces2, Takes, Target]
+                enum: [CustomerJourney, CustomerJourneyStage, Touchpoint, ValueCharacteristic, ValueCharacteristic1, ValueStream, ValueStreamStage, Characterizes, Describes, Of, Participate, Produces1, Produces2, Takes, Target]
           - properties:
               apiVersion:
                 const: 'bacm-org.chthonios.org/v1'
               kind:
-                enum: [Jurisdiction, LegalEntity, OrgUnit, Performer, Resource, Responsible, System, Accepts, BelongsTo, Buyer, LegalJurisdiction, Procurer, Provider0, Provider1, Provides, Recipient0, Recipient1, Seller, Supplier, TheBusiness]
+                enum: [Jurisdiction, Responsible, Acceptor0, Accepts, BelongsTo1, Buyer, LegalJurisdiction, Provider0, Provides, Purchaser, Recipient1, Seller, Server, Supplier]
 ---
 apiVersion: iac.chthonios.org/v1
 kind: ResourceSchema

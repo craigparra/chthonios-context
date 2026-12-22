@@ -11,67 +11,90 @@ spec:
     - namespace: bacm
       apiVersion: owl.chthonios.org/v1
       kind: Class
-      name: BACMPlainEntity
+      name: AbstractThing
     - namespace: bacm-sgy
       apiVersion: owl.chthonios.org/v1
       kind: Class
       name: AbstractOperatingModel
-    - namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: AbstractThing
     - rdf:
         type: owl:Restriction
       owl:
         onProperty:
           owl:
-            inverseOf: bacm-cap:related_1
+            inverseOf: bacm-cap:isAbout_bus_obj
+        onClass: bacm-cap:isAbout
+        minCardinality: 0
+    - rdf:
+        type: owl:Restriction
+      owl:
+        onProperty:
+          owl:
+            inverseOf: bacm-cap:aggregates_2
+        onClass: bacm-cap:CapabilityImplementation
+        minCardinality: 0
+    - rdf:
+        type: owl:Restriction
+      owl:
+        onProperty:
+          owl:
+            inverseOf: bacm-cap:ResourceRole_assignTo_1
+        onClass: bacm-cap:ResourceRole
+        minCardinality: 0
+    - rdf:
+        type: owl:Restriction
+      owl:
+        onProperty:
+          owl:
+            inverseOf: bacm-cap:ObjectRelation_related_1
         onClass: bacm-cap:ObjectRelation
-        minQualifiedCardinality: 0
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
         onProperty:
           owl:
-            inverseOf: bacm-cap:from_scopes
+            inverseOf: bacm-cap:belongsTo_2_from_belongsTo_2
+        onClass: bacm-cap:belongsTo_2
+        minCardinality: 0
+    - rdf:
+        type: owl:Restriction
+      owl:
+        onProperty:
+          owl:
+            inverseOf: bacm-cap:scopes_from_scopes
         onClass: bacm-cap:scopes
-        minQualifiedCardinality: 0
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
         onProperty:
           owl:
-            inverseOf: bacm-cap:to_object_1
+            inverseOf: bacm-cap:object_1_to_object_1
         onClass: bacm-cap:object_1
-        minQualifiedCardinality: 0
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
         onProperty:
           owl:
-            inverseOf: bacm-cap:to_object_0
+            inverseOf: bacm-cap:object_0_to_object_0
         onClass: bacm-cap:object_0
-        minQualifiedCardinality: 0
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
         onProperty:
           owl:
-            inverseOf: bacm-cap:to_stateOf
+            inverseOf: bacm-cap:stateOf_to_stateOf
         onClass: bacm-cap:stateOf
-        minQualifiedCardinality: 0
-    - rdf:
-        type: owl:Restriction
-      owl:
-        onProperty:
-          owl:
-            inverseOf: bacm-cap:to_recordedAs
-        onClass: bacm-cap:recordedAs
-        minQualifiedCardinality: 0
+        minCardinality: 0
+    label: AbstractBusinessObject
+  bacm:
+    uuid: EAID_5B2FEB7A_4AE7_4694_8828_4C1987C6E637
   skos:
     definition: '<b>Definition: </b><i>AbstractBusinessObject </i>represents <i>BusinessObjects </i>or <i>InformationItems</i>. '
   cmns-av:
-    usageNote: "<b>Usage:</b> <i>AbstractBusinessObject </i>cannot be instanced or specialized in a business arcitecture model. The <i>AbstractBusinessObject </i>metaclass has two concrete subclasses:\r\
+    usageNote: "<b>Usage:</b> <i>AbstractBusinessObject </i>cannot be instanced or specialized in a business arcitecture model. The <i>AbstractBusinessObject </i>metaclass has two disjoint, concrete subclasses:\r\
       \n<ul>\r\n <li><i>BusinessObject</i> - instances represent tangible things of importance to the business.</li>\r\n <li><i>InformationItem</i> - instances represent intangible (mental) concepts important\
       \ to the business.</li>\r\n</ul>\r\nThe <i>AbstractBusinessObject </i>metaclass provides its concrete specializations with the <i>state_of</i> association to <i>Outcomes </i>and the <i>scopes</i>\
       \ association to <i>Capability</i> and <i>CapabilityBehavior</i>.\r\n<i>AbstractBusinessObject </i>also provides for <i>ObjectRelations </i>that may relate any collection of <i>BusinessObjects </i>and\
@@ -98,81 +121,84 @@ spec:
       owl:
         onProperty:
           owl:
-            inverseOf: bacm-cap:ofCapability
-        onClass: bacm-cap:Role
-        minQualifiedCardinality: 0
-    - rdf:
-        type: owl:Restriction
-      owl:
-        onProperty:
-          owl:
-            inverseOf: bacm-cap:to_scopes
-        onClass: bacm-cap:scopes
-        minQualifiedCardinality: 0
-    - rdf:
-        type: owl:Restriction
-      owl:
-        onProperty:
-          owl:
-            inverseOf: bacm-cap:from_needs_0
+            inverseOf: bacm-cap:needs_0_needs_0_src
         onClass: bacm-cap:needs_0
-        minQualifiedCardinality: 0
+        cardinality: 1
     - rdf:
         type: owl:Restriction
       owl:
         onProperty:
           owl:
-            inverseOf: bacm-cap:from_produces_0
+            inverseOf: bacm-cap:produces_0_prod_0_src
         onClass: bacm-cap:produces_0
-        minQualifiedCardinality: 0
+        cardinality: 1
     - rdf:
         type: owl:Restriction
       owl:
         onProperty:
           owl:
-            inverseOf: bacm-cap:to_require_1
-        onClass: bacm-cap:require_1
-        minQualifiedCardinality: 0
+            inverseOf: bacm-cap:Role_ofCapability
+        onClass: bacm-cap:Role
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
         onProperty:
           owl:
-            inverseOf: bacm-cap:to_require_0
-        onClass: bacm-cap:require_0
-        minQualifiedCardinality: 0
+            inverseOf: bacm-cap:scopes_to_scopes
+        onClass: bacm-cap:scopes
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
         onProperty:
           owl:
-            inverseOf: bacm-cap:to_object_2
+            inverseOf: bacm-cap:depends_0_to_depends_0
+        onClass: bacm-cap:depends_0
+        minCardinality: 0
+    - rdf:
+        type: owl:Restriction
+      owl:
+        onProperty:
+          owl:
+            inverseOf: bacm-cap:depends_0_from_depends_0
+        onClass: bacm-cap:depends_0
+        minCardinality: 0
+    - rdf:
+        type: owl:Restriction
+      owl:
+        onProperty:
+          owl:
+            inverseOf: bacm-cap:object_2_to_object_2
         onClass: bacm-cap:object_2
-        minQualifiedCardinality: 0
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
         onProperty:
           owl:
-            inverseOf: bacm-cap:to_informs_0
+            inverseOf: bacm-cap:informs_0_to_informs_0
         onClass: bacm-cap:informs_0
-        minQualifiedCardinality: 0
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
         onProperty:
           owl:
-            inverseOf: bacm-cap:to_implements_5
+            inverseOf: bacm-cap:implements_5_to_implements_5
         onClass: bacm-cap:implements_5
-        minQualifiedCardinality: 0
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
         onProperty:
           owl:
-            inverseOf: bacm-cap:to_implements_0
+            inverseOf: bacm-cap:implements_0_to_implements_0
         onClass: bacm-cap:implements_0
-        minQualifiedCardinality: 0
+        minCardinality: 0
+    label: AbstractCapability
+  bacm:
+    uuid: EAID_B387C9E3_81C3_4d83_A887_A6350B5EDC27
   skos:
     definition: <b>Definition:</b> <i>AbstractCapability </i>is not intended to represent a business concept. It is a metamodeling device to provide relationships to <i>Capability </i>and <i>CapabilityBehavior
       </i>that would otherwise be duplicated.
@@ -195,30 +221,37 @@ spec:
       apiVersion: owl.chthonios.org/v1
       kind: Class
       name: AbstractBusinessObject
+    - namespace: bacm
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: BACMPlainEntity
     - rdf:
         type: owl:Restriction
       owl:
         onProperty:
           owl:
-            inverseOf: bacm-cap:from_realize
+            inverseOf: bacm-cap:realize_from_realize
         onClass: bacm-cap:realize
-        minQualifiedCardinality: 0
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
         onProperty:
           owl:
-            inverseOf: bacm-cap:from_contains
+            inverseOf: bacm-cap:contains_from_contains
         onClass: bacm-cap:contains
-        minQualifiedCardinality: 0
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
         onProperty:
           owl:
-            inverseOf: bacm-cap:to_isAbout
-        onClass: bacm-cap:isAbout
-        minQualifiedCardinality: 0
+            inverseOf: bacm-cap:realizedAs_to_realizedAs
+        onClass: bacm-cap:realizedAs
+        minCardinality: 0
+    label: BusinessObject
+  bacm:
+    uuid: EAID_1AF10853_6EEF_4f39_8845_20DA6A69A4D2
   skos:
     definition: '<b>Definition:</b>  <i>BusinessObject </i>represents a tangible thing that is of significance to a business. '
   cmns-av:
@@ -243,17 +276,20 @@ spec:
       owl:
         onProperty:
           owl:
-            inverseOf: bacm-cap:from_supports
+            inverseOf: bacm-cap:supports_from_supports
         onClass: bacm-cap:supports
-        minQualifiedCardinality: 0
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
         onProperty:
           owl:
-            inverseOf: bacm-cap:to_delivers
+            inverseOf: bacm-cap:delivers_to_delivers
         onClass: bacm-cap:delivers
-        minQualifiedCardinality: 0
+        minCardinality: 0
+    label: Capability
+  bacm:
+    uuid: EAID_3AB6DB2A_16CF_4667_862B_7BCC19FD9623
   skos:
     definition: '<b>Definition: </b><i>Capability </i>represents generalization over variations in behavior and variations in structure applied to the behavior where the same general <i>Outcome </i>is produced
       by the behavior.. A <i>Capability </i>represents the ability a business has to produce an <i>Outcome </i>without specifying how that <i>Outcome </i>is produced.'
@@ -296,9 +332,12 @@ spec:
       owl:
         onProperty:
           owl:
-            inverseOf: bacm-cap:from_delivers
+            inverseOf: bacm-cap:delivers_from_delivers
         onClass: bacm-cap:delivers
-        minQualifiedCardinality: 0
+        minCardinality: 0
+    label: CapabilityBehavior
+  bacm:
+    uuid: EAID_A95A8B34_2CEF_4850_BBE0_B109CD2AF6BD
   skos:
     definition: '<b>Definition:</b> <i>CapabilityBehavior </i>represents a behavior description or specification, such as process diagrams, procedures manuals and other means of recording and publishing
       expected business practices. '
@@ -334,45 +373,58 @@ spec:
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty:
-          owl:
-            inverseOf: bacm-cap:from_implements_5
-        onClass: bacm-cap:implements_5
-        minQualifiedCardinality: 0
-    - rdf:
-        type: owl:Restriction
-      owl:
-        onProperty:
-          owl:
-            inverseOf: bacm-cap:from_implements_3
-        onClass: bacm-cap:implements_3
-        minQualifiedCardinality: 0
-    - rdf:
-        type: owl:Restriction
-      owl:
-        onProperty:
-          owl:
-            inverseOf: bacm-cap:to_assignTo_3
-        onClass: bacm-cap:assignTo_3
-        minQualifiedCardinality: 0
-    - rdf:
-        type: owl:Restriction
-      owl:
         onProperty: bacm-cap:aggregates_2
-        onClass: bacm-org:Resource
-        minQualifiedCardinality: 0
+        onClass: bacm-cap:AbstractBusinessObject
+        minCardinality: 0
+    - rdf:
+        type: owl:Restriction
+      owl:
+        onProperty: bacm-cap:implements_7
+        onClass: bacm-cap:Role
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
         onProperty: bacm-cap:aggregates_1
         onClass: bacm-org:Performer
-        minQualifiedCardinality: 0
+        minCardinality: 0
+    - rdf:
+        type: owl:Restriction
+      owl:
+        onProperty:
+          owl:
+            inverseOf: bacm-cap:implements_5_from_implements_5
+        onClass: bacm-cap:implements_5
+        minCardinality: 0
+    - rdf:
+        type: owl:Restriction
+      owl:
+        onProperty:
+          owl:
+            inverseOf: bacm-cap:implements_6_from_implements_6
+        onClass: bacm-cap:implements_6
+        minCardinality: 0
+    - rdf:
+        type: owl:Restriction
+      owl:
+        onProperty:
+          owl:
+            inverseOf: bacm-cap:staffs_to_staffs
+        onClass: bacm-cap:staffs
+        minCardinality: 0
+    label: CapabilityImplementation
+  bacm:
+    uuid: EAID_A0595FA0_C13F_4bb0_B898_FF86E66D7944
   skos:
-    definition: '<b>Definition: </b>The <i>CapabilityImplementation </i>represents a collection of <i>Resources </i>and <i>Performers </i>that may be used to implement a <i>Capability </i>or <i>CapabilityBehavior
-      </i>(see the Roles diagram). '
+    definition: '<b>Definition: </b>The <i>CapabilityImplementation </i>represents a collection of Roles, <i>AbstractBusinessObjects </i>and <i>Performers </i>that may be used to implement a <i>Capability
+      </i>or <i>CapabilityBehavior </i>or a<i> Process </i>or <i>Activity </i>(see the Roles diagram). '
   cmns-av:
-    usageNote: <b>Usage:</b> The <i>Resources </i>and <i>Performers </i>are optional; the modeler may create instances of <i>CapabilityImplementation</i> annotated with a description of proposed or planned
-      resources and performers and subsequently add the <i>Performers </i>and <i>Resources</i>.
+    usageNote: "<b>Usage:</b> The <i>AbstractBusinessObjects </i>and <i>Performers </i>are optional, as are the <i>Roles</i>. The modeler may create instances of <i>CapabilityImplementation</i> annotated\
+      \ with a description of proposed or planned roles, resources and performers and subsequently add the <i>Roles</i>, <i>Performers </i>and <i>Resources</i>.\r\nNote that <i>AbstractBusinessObjects </i>and\
+      \ <i>Performers </i>may be shared by <i>CapabilityImplementations </i>(representing that two or more <i>CapabilityImplementations </i>will select <i>AbstractBusinessObjects </i>and <i>Performers </i>from\
+      \ the same domain. However, <i>Roles </i>may not be shared (see i<i>mplements_7</i> description). Consequently, when a <i>CapabilityImplementation </i>is created or <i>implements_5</i> to an <i>AbstractCapability\
+      \ </i>or i<i>mplements_6</i> an <i>AbstractProcess</i>, a new set of <i>Role </i>elements should be created that specialize the <i>Roles </i>of the <i>AbstractCapability </i>or <i>AbstractProcess</i>.\
+      \ These \"role clones\" are effectively owned by the <i>CapabilityImplementation </i>via the<i> implements_7</i> relationship"
 ---
 apiVersion: owl.chthonios.org/v1
 kind: Class
@@ -382,6 +434,10 @@ metadata:
 spec:
   rdfs:
     subClassOf:
+    - namespace: bacm
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: BACMPlainEntity
     - namespace: bacm-cap
       apiVersion: owl.chthonios.org/v1
       kind: Class
@@ -391,33 +447,52 @@ spec:
       owl:
         onProperty:
           owl:
-            inverseOf: bacm-cap:from_informs_0
-        onClass: bacm-cap:informs_0
-        minQualifiedCardinality: 0
-    - rdf:
-        type: owl:Restriction
-      owl:
-        onProperty:
-          owl:
-            inverseOf: bacm-cap:to_realize
-        onClass: bacm-cap:realize
-        minQualifiedCardinality: 0
-    - rdf:
-        type: owl:Restriction
-      owl:
-        onProperty:
-          owl:
-            inverseOf: bacm-cap:from_isAbout
+            inverseOf: bacm-cap:isAbout_info_item
         onClass: bacm-cap:isAbout
-        minQualifiedCardinality: 0
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
         onProperty:
           owl:
-            inverseOf: bacm-cap:from_informs_1
+            inverseOf: bacm-cap:informs_0_from_informs_0
+        onClass: bacm-cap:informs_0
+        minCardinality: 0
+    - rdf:
+        type: owl:Restriction
+      owl:
+        onProperty:
+          owl:
+            inverseOf: bacm-cap:realize_to_realize
+        onClass: bacm-cap:realize
+        minCardinality: 0
+    - rdf:
+        type: owl:Restriction
+      owl:
+        onProperty:
+          owl:
+            inverseOf: bacm-cap:informs_2_from_informs_2
+        onClass: bacm-cap:informs_2
+        minCardinality: 0
+    - rdf:
+        type: owl:Restriction
+      owl:
+        onProperty:
+          owl:
+            inverseOf: bacm-cap:informs_1_from_informs_1
         onClass: bacm-cap:informs_1
-        minQualifiedCardinality: 0
+        minCardinality: 0
+    - rdf:
+        type: owl:Restriction
+      owl:
+        onProperty:
+          owl:
+            inverseOf: bacm-cap:recordedAs_to_recordedAs
+        onClass: bacm-cap:recordedAs
+        minCardinality: 0
+    label: InformationItem
+  bacm:
+    uuid: EAID_2EB111C6_B4A6_42e2_8001_466F2B0C48A4
   skos:
     definition: '<b>Definition:</b> The <i>InformationItem </i>represents a kind of information. '
   cmns-av:
@@ -431,10 +506,10 @@ metadata:
 spec:
   rdfs:
     subClassOf:
-    - namespace: bacm-sgy
+    - namespace: bacm-cap
       apiVersion: owl.chthonios.org/v1
       kind: Class
-      name: AbstractOperatingModel
+      name: AbstractBusinessObject
     - namespace: bacm
       apiVersion: owl.chthonios.org/v1
       kind: Class
@@ -442,13 +517,17 @@ spec:
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm-cap:related_1
+        onProperty: bacm-cap:ObjectRelation_related_1
         onClass: bacm-cap:AbstractBusinessObject
-        minQualifiedCardinality: 0
+        cardinality: 1
+    label: ObjectRelation
+  bacm:
+    uuid: EAID_51122DDC_3B90_4dbd_96B9_18E8C5DAD5E7
   skos:
-    definition: <b>Definition:</b> <i>ObjectRelation </i>represents any relationship of any arity among <i>BusinessObjects </i>and <i>InformationItems</i>.
+    definition: <b>Definition:</b> <i>ObjectRelation </i>represents any relationship of any arity among <i>StatefulThings </i>and <i>InformationItems</i>.
   cmns-av:
-    usageNote: <b>Usage:</b> The architect may use <i>ObjectRelation </i>to indicate that two <i>BusinessObjects </i>are joined together or that one <i>BusinessObject </i>is part of another
+    usageNote: <b>Usage:</b> The architect may use <i>ObjectRelation </i>to indicate that two <i>BusinessObjects </i>are joined together or that one <i>BusinessObject </i>is part of another. ObjectRelations
+      may also target other ObjectRelations
 ---
 apiVersion: owl.chthonios.org/v1
 kind: Class
@@ -465,102 +544,141 @@ spec:
     - namespace: bacm
       apiVersion: owl.chthonios.org/v1
       kind: Class
-      name: AbstractResult
-    - namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
       name: BACMPlainEntity
     - rdf:
         type: owl:Restriction
       owl:
         onProperty:
           owl:
-            inverseOf: bacm-cap:related_0
-        onClass: bacm-cap:OutcomeRelation
-        minQualifiedCardinality: 0
-    - rdf:
-        type: owl:Restriction
-      owl:
-        onProperty:
-          owl:
-            inverseOf: bacm-cap:from_stateOf
-        onClass: bacm-cap:stateOf
-        minQualifiedCardinality: 0
-    - rdf:
-        type: owl:Restriction
-      owl:
-        onProperty:
-          owl:
-            inverseOf: bacm-cap:from_recordedAs
-        onClass: bacm-cap:recordedAs
-        minQualifiedCardinality: 0
-    - rdf:
-        type: owl:Restriction
-      owl:
-        onProperty:
-          owl:
-            inverseOf: bacm-cap:to_needs_0
+            inverseOf: bacm-cap:needs_0_needs_0_tgt
         onClass: bacm-cap:needs_0
-        minQualifiedCardinality: 0
+        cardinality: 1
     - rdf:
         type: owl:Restriction
       owl:
         onProperty:
           owl:
-            inverseOf: bacm-cap:to_produces_0
+            inverseOf: bacm-cap:OutcomeRelation_related_0
+        onClass: bacm-cap:OutcomeRelation
+        minCardinality: 0
+    - rdf:
+        type: owl:Restriction
+      owl:
+        onProperty:
+          owl:
+            inverseOf: bacm-cap:produces_0_prod_0_tgt
         onClass: bacm-cap:produces_0
-        minQualifiedCardinality: 0
+        cardinality: 1
     - rdf:
         type: owl:Restriction
       owl:
         onProperty:
           owl:
-            inverseOf: bacm-cap:from_triggers
-        onClass: bacm-cap:triggers
-        minQualifiedCardinality: 0
+            inverseOf: bacm-cap:stateOf_from_stateOf
+        onClass: bacm-cap:stateOf
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
         onProperty:
           owl:
-            inverseOf: bacm-cap:to_experiences
+            inverseOf: bacm-cap:realizedAs_from_realizedAs
+        onClass: bacm-cap:realizedAs
+        minCardinality: 0
+    - rdf:
+        type: owl:Restriction
+      owl:
+        onProperty:
+          owl:
+            inverseOf: bacm-cap:recordedAs_from_recordedAs
+        onClass: bacm-cap:recordedAs
+        minCardinality: 0
+    - rdf:
+        type: owl:Restriction
+      owl:
+        onProperty:
+          owl:
+            inverseOf: bacm-cap:trigger_2_from_trigger_2
+        onClass: bacm-cap:trigger_2
+        minCardinality: 0
+    - rdf:
+        type: owl:Restriction
+      owl:
+        onProperty:
+          owl:
+            inverseOf: bacm-cap:trigger_1_from_trigger_1
+        onClass: bacm-cap:trigger_1
+        minCardinality: 0
+    - rdf:
+        type: owl:Restriction
+      owl:
+        onProperty:
+          owl:
+            inverseOf: bacm-cap:experiences_to_experiences
         onClass: bacm-cap:experiences
-        minQualifiedCardinality: 0
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
         onProperty:
           owl:
-            inverseOf: bacm-cap:to_incorporates_0
+            inverseOf: bacm-cap:incorporates_0_to_incorporates_0
         onClass: bacm-cap:incorporates_0
-        minQualifiedCardinality: 0
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
         onProperty:
           owl:
-            inverseOf: bacm-cap:to_input
+            inverseOf: bacm-cap:trigger_0_to_trigger_0
+        onClass: bacm-cap:trigger_0
+        minCardinality: 0
+    - rdf:
+        type: owl:Restriction
+      owl:
+        onProperty:
+          owl:
+            inverseOf: bacm-cap:input_to_input
         onClass: bacm-cap:input
-        minQualifiedCardinality: 0
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
         onProperty:
           owl:
-            inverseOf: bacm-cap:to_values
+            inverseOf: bacm-cap:exitCriteria_to_exitCriteria
+        onClass: bacm-cap:exitCriteria
+        minCardinality: 0
+    - rdf:
+        type: owl:Restriction
+      owl:
+        onProperty:
+          owl:
+            inverseOf: bacm-cap:values_to_values
         onClass: bacm-cap:values
-        minQualifiedCardinality: 0
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
         onProperty:
           owl:
-            inverseOf: bacm-cap:to_output
+            inverseOf: bacm-cap:output_to_output
         onClass: bacm-cap:output
-        minQualifiedCardinality: 0
+        minCardinality: 0
+    - rdf:
+        type: owl:Restriction
+      owl:
+        onProperty:
+          owl:
+            inverseOf: bacm-cap:entryCriteria_to_entryCriteria
+        onClass: bacm-cap:entryCriteria
+        minCardinality: 0
+    label: Outcome
+  bacm:
+    uuid: EAID_BDB4573C_24A6_48eb_8D1F_E99B4DE112CB
   skos:
     definition: '<b>Definition: </b>An <i>Outcome </i>represents a fact or collection of facts about an experienced state of affairs pertaining to one or more <i>BusinessObjects </i>and/or <i>InformationItems</i>.
-      <i>Outcomes</i> are produced/needed by Iand outputs/inputs of <i>AbstractProcesses</i>.'
+      <i>Outcomes</i> are produced/needed by and outputs/inputs of <i>AbstractProcesses</i>.'
   cmns-av:
     usageNote: "<b>Usage: </b>For example, a <i>Capability </i>to attach wheels to a vehicle being manufactured would require that a vehicle without wheels be available and that wheels be available. This\
       \ requirements would be modeled as two <i>Outcomes</i>:\r\n1. A vehicle without wheels is available to the <i>Capability</i>, and\r\n2. A set of wheels is available to the <i>Capability</i>.\r\nThe\
@@ -592,14 +710,17 @@ spec:
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm-cap:related_0
+        onProperty: bacm-cap:OutcomeRelation_related_0
         onClass: bacm-cap:Outcome
-        minQualifiedCardinality: 0
+        minCardinality: 0
+    label: OutcomeRelation
+  bacm:
+    uuid: EAID_3310AD49_BE1C_4077_A6EC_3DC7F795F1FE
   skos:
     definition: <b>Definition:</b> <i>OutcomeRelation </i>represents any kind of semantic relationship between <i>Outcomes</i>.
   cmns-av:
-    usageNote: <b>Usage:</b> The architect may create instances of any arity to define semantic relationships between <i>Outcomes</i>. For example, two <i>Outcomes </i>may be specified as alternative that
-      cannot both be produced by a <i>Capability </i>or <i>Process</i> in a single execution
+    usageNote: <b>Usage:</b> The architect may create instances of any arity to define semantic relationships between <i>Outcomes</i>. For example, two <i>Outcomes </i>may be specified as alternatives that
+      cannot both be produced by a <i>Capability </i>or <i>Process</i> in a single execution.
 ---
 apiVersion: owl.chthonios.org/v1
 kind: Class
@@ -620,19 +741,24 @@ spec:
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm-cap:assignTo_2
+        onProperty: bacm-cap:PerformerRole_assignTo_2
         onClass: bacm-org:Performer
-        minQualifiedCardinality: 0
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm-cap:assignTo_2
+        onProperty: bacm-cap:PerformerRole_assignTo_2
         onClass: bacm-org:Performer
-        maxQualifiedCardinality: 1
+        maxCardinality: 1
+    label: PerformerRole
+  bacm:
+    uuid: EAID_3AC5B9E4_19B0_468b_AC69_ACA12EB2F55C
   skos:
     definition: '<b>Definition:</b> <i>PerformerRole </i>represents skills, knowledge and willingness to use these in the production of the <i>Outcomes </i>of a <i>Capability</i>. '
   cmns-av:
-    usageNote: <b>Usage:</b> <i>PerformerRole </i>represents roles that must be fulfilled by human or automation actors.
+    usageNote: <b>Usage:</b> <i>PerformerRole </i>represents roles that must be fulfilled by human or automation actors. This role can also be used to define an executive or managerial authority for an
+      <i>AbstractCapability </i>or an <i>AbstractProcess. </i>When a<i>ssignTo_2</i> a <i>Performer</i>, it is interpreted to mean that the <i>Performer </i>acquires the authority and responsibility defined
+      by the <i>PerformerRole</i>
 ---
 apiVersion: owl.chthonios.org/v1
 kind: Class
@@ -653,22 +779,18 @@ spec:
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm-cap:assignTo_1
-        onClass: bacm-org:Resource
-        minQualifiedCardinality: 0
+        onProperty: bacm-cap:ResourceRole_assignTo_1
+        onClass: bacm-cap:AbstractBusinessObject
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm-cap:assignTo_1
-        onClass: bacm-org:Resource
-        maxQualifiedCardinality: 1
-  skos:
-    definition: <b>Definition:</b> <i>ResourceRole </i>represents the set of roles that must be fulfilled by business entities that are passive participants in the <i>Capability</i>, <i>CapabilityBehavior</i>,
-      <i>Process </i>or <i>Activity</i>. This includes tools, locations and materials that are used in the behavior but do not become incorporated into the <i>Outcome </i>of the behavior. Any materials
-      or entities that are incorporated into a <i>BusinessObject </i>or <i>InformationItem </i>whose <i>Outcomes </i>are produced by the <i>Capability </i>or <i>CapabilityBehavior </i>should be represented
-      as <i>BusinessObjects </i>or <i>InformationItems </i>associated with <i>Outcomes </i>needed by the <i>Capability </i>and not represented as <i>Resources</i> in this context.
-  cmns-av:
-    usageNote: <b>Usage:</b>
+        onProperty: bacm-cap:ResourceRole_assignTo_1
+        onClass: bacm-cap:AbstractBusinessObject
+        maxCardinality: 1
+    label: ResourceRole
+  bacm:
+    uuid: EAID_C27535C1_6B92_4951_9CB6_385F4913BA3A
 ---
 apiVersion: owl.chthonios.org/v1
 kind: Class
@@ -689,35 +811,38 @@ spec:
     - rdf:
         type: owl:Restriction
       owl:
+        onProperty: bacm-cap:Role_ofCapability
+        onClass: bacm-cap:AbstractCapability
+        minCardinality: 0
+    - rdf:
+        type: owl:Restriction
+      owl:
+        onProperty: bacm-cap:Role_ofCapability
+        onClass: bacm-cap:AbstractCapability
+        maxCardinality: 1
+    - rdf:
+        type: owl:Restriction
+      owl:
+        onProperty: bacm-cap:Role_ofProcess
+        onClass: bacm-prc:AbstractProcess
+        minCardinality: 0
+    - rdf:
+        type: owl:Restriction
+      owl:
+        onProperty: bacm-cap:Role_ofProcess
+        onClass: bacm-prc:AbstractProcess
+        maxCardinality: 1
+    - rdf:
+        type: owl:Restriction
+      owl:
         onProperty:
           owl:
-            inverseOf: bacm-cap:from_assignTo_3
-        onClass: bacm-cap:assignTo_3
-        minQualifiedCardinality: 0
-    - rdf:
-        type: owl:Restriction
-      owl:
-        onProperty: bacm-cap:ofCapability
-        onClass: bacm-cap:AbstractCapability
-        minQualifiedCardinality: 0
-    - rdf:
-        type: owl:Restriction
-      owl:
-        onProperty: bacm-cap:ofCapability
-        onClass: bacm-cap:AbstractCapability
-        maxQualifiedCardinality: 1
-    - rdf:
-        type: owl:Restriction
-      owl:
-        onProperty: bacm-cap:ofProcess
-        onClass: bacm-prc:AbstractProcess
-        minQualifiedCardinality: 0
-    - rdf:
-        type: owl:Restriction
-      owl:
-        onProperty: bacm-cap:ofProcess
-        onClass: bacm-prc:AbstractProcess
-        maxQualifiedCardinality: 1
+            inverseOf: bacm-cap:implements_7
+        onClass: bacm-cap:CapabilityImplementation
+        minCardinality: 0
+    label: Role
+  bacm:
+    uuid: EAID_EE3474E4_5F4D_4174_B5F6_437B4546400B
   skos:
     definition: <b>Definition:</b> <i>Role </i>represents a specified way for an entity to participate in producing the <i>Outcome </i>of a <i>Capability </i>or a <i>Process</i>. However, only the concrete
       subclasses of <i>Role </i>may be used in a model.
@@ -742,7 +867,7 @@ spec:
 apiVersion: owl.chthonios.org/v1
 kind: Class
 metadata:
-  name: assignTo_3
+  name: belongsTo_2
   namespace: bacm-cap
 spec:
   rdfs:
@@ -751,29 +876,21 @@ spec:
       apiVersion: owl.chthonios.org/v1
       kind: Class
       name: BACMBinDirRelation
-    - namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: BACMShortcut
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm-cap:from_assignTo_3
-        onClass: bacm-cap:Role
-        minQualifiedCardinality: 0
+        onProperty: bacm-cap:belongsTo_2_to_belongsTo_2
+        onClass: bacm-org:OrgUnit
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm-cap:to_assignTo_3
-        onClass: bacm-cap:CapabilityImplementation
-        minQualifiedCardinality: 0
-  skos:
-    definition: "<b>Definition:</b> The <i>assignment </i>shortcut association represents that a <i>CapabilityImplementation </i>provides <i>Performers </i>and <i>Resources </i>that can be assigned to <i>ResourceRoles\
-      \ </i>and <i>PerformerRoles </i>respectively of a <i>Capability</i>, <i>CapabilityBehavior</i>, <i>Process </i>or <i>Activity</i>.\r\n<b>Constraint: </b>Let CI1 be a CapabilityImplementation and PR1\
-      \ be a PerformerRole, then some subset of the Performers {pj} aggregated by CI1 are assignTo PR1. Let CI1 be a CapabilityImplementation and RR1 be a ResourceRole, then some subset of the Performers\
-      \ {pj} aggregated by CI1 are assignTo RR1"
-    example: '<b>Constraint: </b>Let CI1 be a CapabilityImplementation and PR1 be a PerformerRole, then some subset of the Performers {pj} aggregated by CI1 are assignTo PR1. Let CI1 be a CapabilityImplementation
-      and RR1 be a ResourceRole, then some subset of the Performers {pj} aggregated by CI1 are assignTo RR1'
+        onProperty: bacm-cap:belongsTo_2_from_belongsTo_2
+        onClass: bacm-cap:AbstractBusinessObject
+        minCardinality: 0
+    label: belongsTo_2
+  bacm:
+    uuid: EAID_701B00AC_E9B5_468c_A13F_FBCF21C2889A
 ---
 apiVersion: owl.chthonios.org/v1
 kind: Class
@@ -790,15 +907,18 @@ spec:
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm-cap:to_contains
+        onProperty: bacm-cap:contains_to_contains
         onClass: bacm-org:System
-        minQualifiedCardinality: 0
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm-cap:from_contains
+        onProperty: bacm-cap:contains_from_contains
         onClass: bacm-cap:BusinessObject
-        minQualifiedCardinality: 0
+        minCardinality: 0
+    label: contains
+  bacm:
+    uuid: EAID_D525D7A3_633B_484b_A2FD_DBDBB730045D
   skos:
     definition: <b>Definition:</b> The <i>contains</i> association represents that <i>BusinessObjects </i>may contain <i>System</i>.
   cmns-av:
@@ -823,26 +943,149 @@ spec:
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm-cap:from_delivers
+        onProperty: bacm-cap:delivers_from_delivers
         onClass: bacm-cap:CapabilityBehavior
-        minQualifiedCardinality: 0
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm-cap:to_delivers
+        onProperty: bacm-cap:delivers_to_delivers
         onClass: bacm-cap:Capability
-        minQualifiedCardinality: 0
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm-cap:to_delivers
+        onProperty: bacm-cap:delivers_to_delivers
         onClass: bacm-cap:Capability
-        maxQualifiedCardinality: 1
+        maxCardinality: 1
+    label: delivers
+  bacm:
+    uuid: EAID_8E1E1B6B_CB7E_4b98_8150_AEB651AB2187
   skos:
     definition: <b>Definition:</b> The <i>delivers </i>association represents a <i>CapabilityBehavior </i>that produces or is intended to produce <i>Outcomes </i>that satisfy the <i>Outcomes </i>produced
       by the <i>Capability</i>.
   cmns-av:
     usageNote: <b>Usage:</b> A <i>CapabilityBehavior </i>that delivers a <i>Capability </i>must provide at least the set of <i>Roles </i>provided by the <i>Capability</i>
+---
+apiVersion: owl.chthonios.org/v1
+kind: Class
+metadata:
+  name: depends_0
+  namespace: bacm-cap
+spec:
+  rdfs:
+    subClassOf:
+    - namespace: bacm
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: BACMBinDirRelation
+    - namespace: bacm
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: BACMShortcut
+    - rdf:
+        type: owl:Restriction
+      owl:
+        onProperty: bacm-cap:depends_0_to_depends_0
+        onClass: bacm-cap:AbstractCapability
+        minCardinality: 0
+    - rdf:
+        type: owl:Restriction
+      owl:
+        onProperty: bacm-cap:depends_0_from_depends_0
+        onClass: bacm-cap:AbstractCapability
+        minCardinality: 0
+    label: depends_0
+  bacm:
+    uuid: EAID_F0002A06_DFA2_4c96_8878_E7C47EFB34A3
+  skos:
+    definition: "<b>Definition:</b> The depends shortcut association represents the execution dependency of one AbstractCapability  on another AbstractCapability. This execution dependency is represented\
+      \ in detail by the first AbstractCapability produces_0 non-finally an Outcome OA that is need_0 by the second AbstractCapability, which produces_0 Outcome OB that is non-initially needs_0 by the first\
+      \ AbstractCapability.\r\n"
+    example: "<b>Constraint:</b> Let CA be a Capability that depends on Capability CB. Then CA should non-finally produces_0 an Outcome OA that is the state of AbstractBusinessObject ABO1 that is related\
+      \ via an ObjectRelation OR to AbstractBusinessObject ABO2 whose state is defined by Outcome OB that is produces_0 by Capability CB.\r\n\r\nIn effect, CA is scoped by ABO1 and CB is scoped by ABO2\
+      \ and ABO1 is related to ABO2"
+  cmns-av:
+    usageNote: "<b>Usage:</b> This shortcut association is used to represent a possible execution dependency that can be justified as described in the definition. It is useful when analyzing models for\
+      \ dependencies or issue root causes.\r\n"
+---
+apiVersion: owl.chthonios.org/v1
+kind: Class
+metadata:
+  name: entryCriteria
+  namespace: bacm-cap
+spec:
+  rdfs:
+    subClassOf:
+    - namespace: bacm
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: BACMBinDirRelation
+    - namespace: bacm
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: BACMShortcut
+    - rdf:
+        type: owl:Restriction
+      owl:
+        onProperty: bacm-cap:entryCriteria_from_entryCriteria
+        onClass: bacm-cus:ValueStreamStage
+        minCardinality: 0
+    - rdf:
+        type: owl:Restriction
+      owl:
+        onProperty: bacm-cap:entryCriteria_to_entryCriteria
+        onClass: bacm-cap:Outcome
+        minCardinality: 0
+    label: entryCriteria
+  bacm:
+    uuid: EAID_CFBF03E2_3019_4163_9F2B_BBAEC6D0331E
+  skos:
+    definition: '<b>Definition:</b> The <i>entryCriteria </i>association  represents that the Outcome may need to be satisfied in order to enter the <i>ValueStreamStage</i>. '
+    example: <b>Constraint:</b>  Let C1 be a Capability supporting the ValueStreamStage and C1 needs the Outcome
+  cmns-av:
+    usageNote: <b>Usage:</b> It is often useful in analysis to record the <i>Outcomes </i>that should be the case to enter a ValueStreamStage without commiting to defining Capabilities that support the
+      ValueStreamStage and need the Outcome. This association does not distinguish necessary from sufficient, nor does it permit logic expressions involving combinations of Outcomes. Such conditions may
+      be expressed as annotations on the participating associations.
+---
+apiVersion: owl.chthonios.org/v1
+kind: Class
+metadata:
+  name: exitCriteria
+  namespace: bacm-cap
+spec:
+  rdfs:
+    subClassOf:
+    - namespace: bacm
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: BACMBinDirRelation
+    - namespace: bacm
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: BACMShortcut
+    - rdf:
+        type: owl:Restriction
+      owl:
+        onProperty: bacm-cap:exitCriteria_from_exitCriteria
+        onClass: bacm-cus:ValueStreamStage
+        minCardinality: 0
+    - rdf:
+        type: owl:Restriction
+      owl:
+        onProperty: bacm-cap:exitCriteria_to_exitCriteria
+        onClass: bacm-cap:Outcome
+        minCardinality: 0
+    label: exitCriteria
+  bacm:
+    uuid: EAID_5FD29D35_1C20_4c0e_9C5D_6042E1C1C5BE
+  skos:
+    definition: '<b>Definition:</b> The <i>exitCriteria </i>association  represents that the Outcome may be produced by the completion of the <i>ValueStreamStage</i>. '
+    example: <b>Constraint:</b>  Let C1 be a Capability supporting the ValueStreamStage and C1 produces the Outcome
+  cmns-av:
+    usageNote: <b>Usage:</b> It is often useful in analysis to record the <i>Outcomes </i>that may be the case when a ValueStreamStage is complete, without commiting to defining Capabilities that support
+      the ValueStreamStage and produce the Outcome. This association does not distinguish necessary from sufficient, nor does it permit logic expressions involving combinations of Outcomes. Such conditions
+      may be expressed as annotations on the participating associations.
 ---
 apiVersion: owl.chthonios.org/v1
 kind: Class
@@ -859,15 +1102,18 @@ spec:
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm-cap:from_experiences
+        onProperty: bacm-cap:experiences_from_experiences
         onClass: bacm-cus:Touchpoint
-        minQualifiedCardinality: 0
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm-cap:to_experiences
+        onProperty: bacm-cap:experiences_to_experiences
         onClass: bacm-cap:Outcome
-        minQualifiedCardinality: 0
+        minCardinality: 0
+    label: experiences
+  bacm:
+    uuid: EAID_0DEB9B82_736D_4c32_8194_A139E230AEB2
   skos:
     definition: <b>Definition:</b> The <i>experiences </i>relation represents a relationship between an <i>Outcome </i>and a <i>Touchpoint </i>meaning that the <i>Customer </i>will experience the <i>Outcome
       </i>at the <i>Touchpoint</i>.
@@ -895,51 +1141,25 @@ spec:
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm-cap:from_implements_0
+        onProperty: bacm-cap:implements_0_from_implements_0
         onClass: bacm-prc:AbstractProcess
-        minQualifiedCardinality: 0
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm-cap:to_implements_0
+        onProperty: bacm-cap:implements_0_to_implements_0
         onClass: bacm-cap:AbstractCapability
-        minQualifiedCardinality: 0
+        minCardinality: 0
+    label: implements_0
+  bacm:
+    uuid: EAID_FB9C17E5_53FF_4d4e_B900_B7FAABD20BD2
   skos:
-    definition: <b>Definition:</b> The <i>implements </i>shortcut represents that a <i>CapabilityBehavior </i>and an <i>AbstractProcess </i>have related <i>Outcomes</i>
+    definition: <b>Definition:</b> The <i>implements_0 </i>shortcut represents that a <i>AbstractCapability </i>and an <i>AbstractProcess </i>have related <i>Outcomes</i>
     example: <b>Constraint:</b> Let P1 be a Process and C1 be a capability associated by an implements association. Then there should exist Outcomes O1 and O2 such that O1 is produced by (needed by) C1
       and O2 is output (input) by P1 and O1 and O2 are related such that they are the same Outcome or one is in the extended aggregation of the other or one is the extended specialization of the other or
       any chain of relationships connecting the two where the chain consists exclusively of being aggregated by or being a specialization of the predecessor Outcome
   cmns-av:
     usageNote: <b>Usage:</b> It could also be justified by a common <i>Performer </i>playing a role in the <i>CapabilityBehavior </i>and the <i>AbstractProcess</i>
----
-apiVersion: owl.chthonios.org/v1
-kind: Class
-metadata:
-  name: implements_3
-  namespace: bacm-cap
-spec:
-  rdfs:
-    subClassOf:
-    - namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: BACMBinDirRelation
-    - rdf:
-        type: owl:Restriction
-      owl:
-        onProperty: bacm-cap:to_implements_3
-        onClass: bacm-sgy:Initiative
-        minQualifiedCardinality: 0
-    - rdf:
-        type: owl:Restriction
-      owl:
-        onProperty: bacm-cap:from_implements_3
-        onClass: bacm-cap:CapabilityImplementation
-        minQualifiedCardinality: 0
-  skos:
-    definition: '<b>Definition:</b> The <i>implements </i>association represents an assertion that one or more <i>CapabilityImplementations </i>are required to perform the <i>initiative</i>. '
-  cmns-av:
-    usageNote: '<b>Usage: </b>Definition of this association in an M1 level model allows the business arcitect to record that specific <i>CapabilityImplementations </i>are needed to perform the Initiative'
 ---
 apiVersion: owl.chthonios.org/v1
 kind: Class
@@ -953,31 +1173,65 @@ spec:
       apiVersion: owl.chthonios.org/v1
       kind: Class
       name: BACMBinDirRelation
+    - rdf:
+        type: owl:Restriction
+      owl:
+        onProperty: bacm-cap:implements_5_from_implements_5
+        onClass: bacm-cap:CapabilityImplementation
+        minCardinality: 0
+    - rdf:
+        type: owl:Restriction
+      owl:
+        onProperty: bacm-cap:implements_5_to_implements_5
+        onClass: bacm-cap:AbstractCapability
+        minCardinality: 0
+    label: implements_5
+  bacm:
+    uuid: EAID_B0E6BD1E_A9EB_4ef7_9364_31D5650189ED
+  skos:
+    definition: <b>Definition:</b> The <i>implements_5 </i>association represents a relationship meaning that the <i>CapabilityImplementation </i>provides <i>PerformerRoles </i>and <i>ResourceRoles </i>to
+      implement a <i>Capability </i>or <i>CapabillityBehavior</i>.
+  cmns-av:
+    usageNote: "<b>Usage:</b> The <i>implements_5</i> association should be used to define a set of resource requirements needed to implement an <i>AbstractCapability</i>. The resource requirements are\
+      \ stated as a collection of <i>PerformerRoles </i>and <i>ResourceRoles</i>. These <i>Roles </i>should be the <i>Roles </i>of the <i>AbstractCapability</i>, but this is not enforced by the abstract\
+      \ syntax.\r\nAdditionally, the <i>CapabilityImplementation </i>may aggregate <i>Performers </i>and <i>AbstractBusinessObjects </i>that are <i>assignTo </i>the set of <i>Roles</i>. These <i>Performers\
+      \ </i>and <i>AbstractBusinessObjects </i>represent domains from which these <i>assignTo </i>assignments are/should be made. This is not enforced by the abstract syntax.\r\n"
+---
+apiVersion: owl.chthonios.org/v1
+kind: Class
+metadata:
+  name: implements_6
+  namespace: bacm-cap
+spec:
+  rdfs:
+    subClassOf:
     - namespace: bacm
       apiVersion: owl.chthonios.org/v1
       kind: Class
-      name: BACMShortcut
+      name: BACMBinDirRelation
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm-cap:from_implements_5
+        onProperty: bacm-cap:implements_6_to_implements_6
+        onClass: bacm-prc:AbstractProcess
+        minCardinality: 0
+    - rdf:
+        type: owl:Restriction
+      owl:
+        onProperty: bacm-cap:implements_6_from_implements_6
         onClass: bacm-cap:CapabilityImplementation
-        minQualifiedCardinality: 0
-    - rdf:
-        type: owl:Restriction
-      owl:
-        onProperty: bacm-cap:to_implements_5
-        onClass: bacm-cap:AbstractCapability
-        minQualifiedCardinality: 0
+        minCardinality: 0
+    label: implements_6
+  bacm:
+    uuid: EAID_14FB3346_556A_41c3_84B2_0C1FABFEA577
   skos:
-    definition: <b>Definition:</b> The <i>implements </i>association represents a relationship meaning that the <i>CapabilityImplementation </i>provides <i>Performers </i>and <i>Resources </i>to implement
-      a <i>Capability </i>or <i>CapabilityBehavior</i>.
-    example: <b>Constraint:</b> Given a CapabilityImplementation CI1 and a Capability C1, if an impliements association I1 exists between CI1 and C1, then paths should exist between CI1 and C1 such that
-      for some subset of the Performers {Pi} aggregated by CI1 and some subset of the Resources {Ri} aggregated by CI1, the Pi are assignTo PerformerRoles PRj and assignTo ResourceRoles RRj ofCapability
-      C
+    definition: <b>Definition:</b> The <i>implements_6 </i>association represents a relationship meaning that the <i>CapabilityImplementation </i>provides <i>PerformerRoles </i>and <i>ResourceRoles </i>to
+      implement a <i>Process </i>or <i>Activity</i>.
   cmns-av:
-    usageNote: <b>Usage:</b> The <i>implements </i>association is a shortcut linking a <i>CapabilityImplementation </i>to a <i>Capability </i>or <i>CapabilityBehavior</i>. It carries a constraints that
-      Performers and Resources in the <i>CapabilityImplementation </i>should be assigned to <i>Roles </i>of the <i>Capability </i>or <i>CapabilityBehavior</i>.
+    usageNote: "<b>Usage:</b> The <i>implements_6</i> association should be used to define a set of resource requirements needed to implement an <i>AbstractProcess</i>. The resource requirements are stated\
+      \ as a collection of <i>PerformerRoles </i>and <i>ResourceRoles</i>. These <i>Roles </i>should be the <i>Roles </i>of the <i>AbstractProcess</i>, but this is not enforced by the abstract syntax.\r\
+      \nAdditionally, the <i>CapabilityImplementation </i>may aggregate <i>Performers </i>and <i>AbstractBusinessObjects </i>that are <i>assignTo </i>the set of <i>Roles</i>. These <i>Performers </i>and\
+      \ <i>AbstractBusinessObjects </i>represent domains from which these <i>assignTo </i>assignments are/should be made. This is not enforced by the abstract syntax."
 ---
 apiVersion: owl.chthonios.org/v1
 kind: Class
@@ -994,15 +1248,18 @@ spec:
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm-cap:from_incorporates_0
+        onProperty: bacm-cap:incorporates_0_from_incorporates_0
         onClass: bacm-prd:ProductOffering
-        minQualifiedCardinality: 0
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm-cap:to_incorporates_0
+        onProperty: bacm-cap:incorporates_0_to_incorporates_0
         onClass: bacm-cap:Outcome
-        minQualifiedCardinality: 0
+        minCardinality: 0
+    label: incorporates_0
+  bacm:
+    uuid: EAID_0F0E2E15_E3E9_430d_879F_B47D4F9BB244
   skos:
     definition: '<b>Definition:</b> The <i>incorporates </i>association represents that an <i>Outcome </i>is included in a <i>ProductOffering</i>. '
   cmns-av:
@@ -1024,17 +1281,20 @@ spec:
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm-cap:from_informs_0
+        onProperty: bacm-cap:informs_0_from_informs_0
         onClass: bacm-cap:InformationItem
-        minQualifiedCardinality: 0
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm-cap:to_informs_0
+        onProperty: bacm-cap:informs_0_to_informs_0
         onClass: bacm-cap:AbstractCapability
-        minQualifiedCardinality: 0
+        minCardinality: 0
+    label: informs_0
+  bacm:
+    uuid: EAID_80BD300A_C315_47ad_8CAE_069A152ACBC8
   skos:
-    definition: '<b>Definition:</b> The <i>informs </i>association represents the influence of information (represented by <i>InformationItem</i>) on a <i>Capability </i>or a <i>CapabilityBehavior</i>. '
+    definition: '<b>Definition:</b> The <i>informs_0 </i>association represents the influence of information (represented by <i>InformationItem</i>) on a <i>Capability </i>or a <i>CapabilityBehavior</i>. '
   cmns-av:
     usageNote: <b>Usage:</b> Information, such as weather, production targets, and results of a business analysis project will change how a business behaves and how a Capability or CapabilityBehavior performs
 ---
@@ -1053,19 +1313,54 @@ spec:
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm-cap:to_informs_1
+        onProperty: bacm-cap:informs_1_to_informs_1
         onClass: bacm-prc:AbstractProcess
-        minQualifiedCardinality: 0
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm-cap:from_informs_1
+        onProperty: bacm-cap:informs_1_from_informs_1
         onClass: bacm-cap:InformationItem
-        minQualifiedCardinality: 0
+        minCardinality: 0
+    label: informs_1
+  bacm:
+    uuid: EAID_17530E33_994D_4c6c_BF0A_A4432B95A41E
   skos:
-    definition: '<b>Definition:</b> The <i>informs </i>association represents the influence of information (represented by <i>InformationItem</i>) on a <i>Process</i> or <i>Activity.</i> '
+    definition: '<b>Definition:</b> The <i>informs_1 </i>association represents the influence of information (represented by <i>InformationItem</i>) on a <i>Process</i> or <i>Activity.</i> '
   cmns-av:
     usageNote: <b>Usage:</b> Information, such as weather, production targets, and results of a business analysis project will change how a business behaves and how a <i>Process </i>or <i>Activity </i>performs.
+---
+apiVersion: owl.chthonios.org/v1
+kind: Class
+metadata:
+  name: informs_2
+  namespace: bacm-cap
+spec:
+  rdfs:
+    subClassOf:
+    - namespace: bacm
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: BACMBinDirRelation
+    - rdf:
+        type: owl:Restriction
+      owl:
+        onProperty: bacm-cap:informs_2_to_informs_2
+        onClass: bacm-org:Performer
+        minCardinality: 0
+    - rdf:
+        type: owl:Restriction
+      owl:
+        onProperty: bacm-cap:informs_2_from_informs_2
+        onClass: bacm-cap:InformationItem
+        minCardinality: 0
+    label: informs_2
+  bacm:
+    uuid: EAID_025896D7_2AA0_474d_BD92_50092B7B37ED
+  skos:
+    definition: '<b>Definition:</b> The <i>informs_2 </i>association represents the influence of information (represented by <i>InformationItem</i>) on a <i>Performer</i>. '
+  cmns-av:
+    usageNote: <b>Usage:</b> Information, such as weather, production targets, and results of a business analysis project will change how a business behaves and how a <i>Performer </i>performs.
 ---
 apiVersion: owl.chthonios.org/v1
 kind: Class
@@ -1082,15 +1377,18 @@ spec:
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm-cap:from_input
+        onProperty: bacm-cap:input_from_input
         onClass: bacm-prc:AbstractProcess
-        minQualifiedCardinality: 0
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm-cap:to_input
+        onProperty: bacm-cap:input_to_input
         onClass: bacm-cap:Outcome
-        minQualifiedCardinality: 0
+        minCardinality: 0
+    label: input
+  bacm:
+    uuid: EAID_5DFD49C6_8003_48bc_BC95_E62E70D9055E
   skos:
     definition: <b>Definition:</b> The <i>input</i> association represents that the <i>AbstractProcess inputs</i> (requires or can use) the <i>Outcome</i>.
   cmns-av:
@@ -1108,26 +1406,35 @@ metadata:
 spec:
   rdfs:
     subClassOf:
+    - namespace: bacm-cap
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: ObjectRelation
     - namespace: bacm
       apiVersion: owl.chthonios.org/v1
       kind: Class
-      name: BACMBinDirRelation
+      name: BACMRelation
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm-cap:from_isAbout
+        onProperty: bacm-cap:isAbout_bus_obj
+        onClass: bacm-cap:AbstractBusinessObject
+        cardinality: 1
+    - rdf:
+        type: owl:Restriction
+      owl:
+        onProperty: bacm-cap:isAbout_info_item
         onClass: bacm-cap:InformationItem
-        minQualifiedCardinality: 0
-    - rdf:
-        type: owl:Restriction
-      owl:
-        onProperty: bacm-cap:to_isAbout
-        onClass: bacm-cap:BusinessObject
-        minQualifiedCardinality: 0
+        cardinality: 1
+    label: isAbout
+  bacm:
+    uuid: EAID_E0755DD6_40C0_41db_BBEC_6B26C56D077F
+  skos:
+    definition: "<b>Definition:</b> <i>IsAbout </i>is a binary directed relationship between an <i>InformationItem </i>and an <i>StatefulThing</i>. It specializes <i>ObjectRelation</i>. It designates that\
+      \ the <i>InformationItem </i>is metadata about the <i>StatefulThing</i>.\r\n"
   cmns-av:
-    usageNote: "The is about association represents the coupling of information to a business object where the information represents some aspects or characterizations of the business object.\r\nFor example,\
-      \ a business object that is a car may have a \"digital twin\", i.e. a collection of information that describes the state of being of the car. Such a \"digital twin\" is more accessible for controlling\
-      \ and auditing the business than the actual catr.\r\n"
+    usageNote: <b>Usage:</b> <i>AbstractBusinessObjects </i>and <i>ObjectRelations  </i>have only identity and immutable properties (a.k.a. intrinsic properties). An <i>InformationItem </i>that <i>isAbout
+      </i>an <i>AbstractBusinessObject </i>can only hold metadata bout this identity and the intrinsic properties. To model the recording of state, modelers should use <i>recordedAs</i>
 ---
 apiVersion: owl.chthonios.org/v1
 kind: Class
@@ -1140,22 +1447,28 @@ spec:
     - namespace: bacm
       apiVersion: owl.chthonios.org/v1
       kind: Class
-      name: BACMBinDirRelation
+      name: BACMRelation
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm-cap:to_needs_0
-        onClass: bacm-cap:Outcome
-        minQualifiedCardinality: 0
+        onProperty: bacm-cap:needs_0_non_Initial
+        onDataRange: xsd:boolean
+        cardinality: 1
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm-cap:from_needs_0
+        onProperty: bacm-cap:needs_0_needs_0_src
         onClass: bacm-cap:AbstractCapability
-        minQualifiedCardinality: 0
-  skos:
-    definition: <b>Definition:</b> The <i>needs </i>association represents the assertion that a <i>Capability </i>and/or <i>CapabilityBehavior </i>needs, desires or requires a particular <i>Outcome </i>representing
-      a state of an <i>BusinessObject </i>or <i>InformationItem</i>.
+        cardinality: 1
+    - rdf:
+        type: owl:Restriction
+      owl:
+        onProperty: bacm-cap:needs_0_needs_0_tgt
+        onClass: bacm-cap:Outcome
+        cardinality: 1
+    label: needs_0
+  bacm:
+    uuid: EAID_2DBEFF03_632F_4c99_9CC2_EDEF13A89D8C
 ---
 apiVersion: owl.chthonios.org/v1
 kind: Class
@@ -1176,15 +1489,18 @@ spec:
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm-cap:from_object_0
+        onProperty: bacm-cap:object_0_from_object_0
         onClass: bacm-prd:MerchandiseOffering
-        minQualifiedCardinality: 0
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm-cap:to_object_0
+        onProperty: bacm-cap:object_0_to_object_0
         onClass: bacm-cap:AbstractBusinessObject
-        minQualifiedCardinality: 0
+        minCardinality: 0
+    label: object_0
+  bacm:
+    uuid: EAID_1471E98C_1ACC_47e9_8152_FF714FD629CF
   skos:
     definition: <b>Definition:</b> The <i>object </i>association represents a shortcut relationship between a <i>MerchandiseOffering </i>and a <i>BusinessObject </i>or <i>InformationItem </i>offered for
       sale or lease to the <i>Customer</i>.
@@ -1213,15 +1529,18 @@ spec:
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm-cap:from_object_1
+        onProperty: bacm-cap:object_1_from_object_1
         onClass: bacm-prd:ProcurementOffering
-        minQualifiedCardinality: 0
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm-cap:to_object_1
+        onProperty: bacm-cap:object_1_to_object_1
         onClass: bacm-cap:AbstractBusinessObject
-        minQualifiedCardinality: 0
+        minCardinality: 0
+    label: object_1
+  bacm:
+    uuid: EAID_12C5AC62_6EEC_43ff_A2EA_28B923A581BF
   skos:
     definition: <b>Definition:</b> The <i>object </i>shortcut association asserts that the <i>ProcurementOffering </i>incorporates unspecified <i>Outcomes </i>describing the states of <i>AbstractBusinessObjects</i>.
     example: <b>Constraint:</b> Let POf1 be a ProcurementOffering and BO1 be a BusinessObject associated by o1 an "object" association. Then POf1 should incorporate ProcurementOutcomes {POj} that represent
@@ -1249,19 +1568,19 @@ spec:
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm-cap:from_object_2
+        onProperty: bacm-cap:object_2_from_object_2
         onClass: bacm-prd:ServiceOffering
-        minQualifiedCardinality: 0
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm-cap:to_object_2
+        onProperty: bacm-cap:object_2_to_object_2
         onClass: bacm-cap:AbstractCapability
-        minQualifiedCardinality: 0
+        minCardinality: 0
+    label: object_2
+  bacm:
+    uuid: EAID_6D41421B_8783_419d_9D7A_BE5F5015B138
   skos:
-    definition: "<b>Definition:</b> the <i>object</i> shortcut association designates an <i>AbstractCapability </i>possessed by <i>theBusiness </i>that is intended to produce the <i>ServiceOutcome incorporated\
-      \ </i>into the<i> ServiceOffering</i>.\r\n<b>Constraint:</b> Let SOf1 be a ServiceOffering and C1 be a Capability that is associated by o1 an object association. Then there should exist a ServiceOutcome\
-      \ SO1 such that SO1 is incoporated in SOf1 and SO1 is produced by C1"
     example: <b>Constraint:</b> Let SOf1 be a ServiceOffering and C1 be a Capability that is associated by o1 an object association. Then there should exist a ServiceOutcome SO1 such that SO1 is incoporated
       in SOf1 and SO1 is produced by C1
 ---
@@ -1280,15 +1599,18 @@ spec:
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm-cap:from_output
+        onProperty: bacm-cap:output_from_output
         onClass: bacm-prc:AbstractProcess
-        minQualifiedCardinality: 0
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm-cap:to_output
+        onProperty: bacm-cap:output_to_output
         onClass: bacm-cap:Outcome
-        minQualifiedCardinality: 0
+        minCardinality: 0
+    label: output
+  bacm:
+    uuid: EAID_90FEF912_8B8F_49eb_9811_59806FD8DC97
   skos:
     definition: <b>Definition:</b> The <i>output</i> association represents that the <i>AbstractProcess outputs</i> the <i>Outcome</i>.
   cmns-av:
@@ -1309,21 +1631,28 @@ spec:
     - namespace: bacm
       apiVersion: owl.chthonios.org/v1
       kind: Class
-      name: BACMBinDirRelation
+      name: BACMRelation
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm-cap:to_produces_0
-        onClass: bacm-cap:Outcome
-        minQualifiedCardinality: 0
+        onProperty: bacm-cap:produces_0_non_final
+        onDataRange: xsd:boolean
+        cardinality: 1
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm-cap:from_produces_0
+        onProperty: bacm-cap:produces_0_prod_0_src
         onClass: bacm-cap:AbstractCapability
-        minQualifiedCardinality: 0
-  skos:
-    definition: <b>Definition:</b> The <i>produces </i>association represents that a <i>Capability </i>and/or <i>CapabilityBehavior </i>may produce the <i>Outcome</i>
+        cardinality: 1
+    - rdf:
+        type: owl:Restriction
+      owl:
+        onProperty: bacm-cap:produces_0_prod_0_tgt
+        onClass: bacm-cap:Outcome
+        cardinality: 1
+    label: produces_0
+  bacm:
+    uuid: EAID_E031C5ED_7410_42c2_AB00_3E4B6418EC95
 ---
 apiVersion: owl.chthonios.org/v1
 kind: Class
@@ -1340,15 +1669,59 @@ spec:
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm-cap:to_realize
+        onProperty: bacm-cap:realize_to_realize
         onClass: bacm-cap:InformationItem
-        minQualifiedCardinality: 0
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm-cap:from_realize
+        onProperty: bacm-cap:realize_from_realize
         onClass: bacm-cap:BusinessObject
-        minQualifiedCardinality: 0
+        minCardinality: 0
+    label: realize
+  bacm:
+    uuid: EAID_2C2F3CB2_241B_402e_BF5C_B98D88C32F10
+  cmns-av:
+    usageNote: "<b>Description:</b> The <i>realize </i>relation designates that a tangible <i>BusinessObject </i>realizes the information of an <i>InformationItem</i>.\r\n<b>Usage:</b> The <i>realize </i>relation\
+      \ would be used to model the fact that an <i>Outcome </i>such as the completion of a journey that is <i>recordedAs </i>an <i>InformationItem </i>is also realized in a document or data in a dataset.\r\
+      \n\r\n<b> </b>"
+---
+apiVersion: owl.chthonios.org/v1
+kind: Class
+metadata:
+  name: realizedAs
+  namespace: bacm-cap
+spec:
+  rdfs:
+    subClassOf:
+    - namespace: bacm
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: BACMBinDirRelation
+    - namespace: bacm
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: BACMShortcut
+    - rdf:
+        type: owl:Restriction
+      owl:
+        onProperty: bacm-cap:realizedAs_from_realizedAs
+        onClass: bacm-cap:Outcome
+        minCardinality: 0
+    - rdf:
+        type: owl:Restriction
+      owl:
+        onProperty: bacm-cap:realizedAs_to_realizedAs
+        onClass: bacm-cap:BusinessObject
+        minCardinality: 0
+    label: realizedAs
+  bacm:
+    uuid: EAID_B3EF2FFF_974D_4400_9915_A8B3766BD34D
+  skos:
+    definition: <b>Definition:</b> The <i>realizedAs </i>shortcut relation designates a <i>BusinessObject </i>that realizes an <i>Outcome</i>.
+    example: <b>Constraint:</b> Given an <i>Outcome realizedAs BusinessObject</i>, this <i>Outcome </i>would be <i>recordedAs </i>an <i>InformationObject </i>that is <i>realized</i> by a <i>BusinessObject</i>.
+  cmns-av:
+    usageNote: <b>Usage:</b> This shortcut relationship allows the modeler to omit modeling of the <i>InformationItem </i>that records the <i>Outcome </i>and is realized as the <i>BusinessObject</i>.
 ---
 apiVersion: owl.chthonios.org/v1
 kind: Class
@@ -1365,73 +1738,22 @@ spec:
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm-cap:from_recordedAs
+        onProperty: bacm-cap:recordedAs_from_recordedAs
         onClass: bacm-cap:Outcome
-        minQualifiedCardinality: 0
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm-cap:to_recordedAs
-        onClass: bacm-cap:AbstractBusinessObject
-        minQualifiedCardinality: 0
----
-apiVersion: owl.chthonios.org/v1
-kind: Class
-metadata:
-  name: require_0
-  namespace: bacm-cap
-spec:
-  rdfs:
-    subClassOf:
-    - namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: BACMBinDirRelation
-    - rdf:
-        type: owl:Restriction
-      owl:
-        onProperty: bacm-cap:from_require_0
-        onClass: bacm-sgy:Means
-        minQualifiedCardinality: 0
-    - rdf:
-        type: owl:Restriction
-      owl:
-        onProperty: bacm-cap:to_require_0
-        onClass: bacm-cap:AbstractCapability
-        minQualifiedCardinality: 0
+        onProperty: bacm-cap:recordedAs_to_recordedAs
+        onClass: bacm-cap:InformationItem
+        minCardinality: 0
+    label: recordedAs
+  bacm:
+    uuid: EAID_582FFCBB_B964_4b0f_9942_136D228E59F6
   skos:
-    definition: '<b>Definition:</b> The <i>require </i>association represents that a <i>Capability </i>and/or <i>CapabilityBehavior </i>is required for performance of the <i>Means</i>. '
+    definition: "<b>Definition:</b> The <i>recordedAs </i>meta-association between Outcome and AbstractBusinessObject indicates that the AbstractBusinessObject records an occurrence of an Outcome.\r\n"
   cmns-av:
-    usageNote: <b>Usage:</b>Definition of this association in an M1 level model allows the business architect to record and analyze such requirements
----
-apiVersion: owl.chthonios.org/v1
-kind: Class
-metadata:
-  name: require_1
-  namespace: bacm-cap
-spec:
-  rdfs:
-    subClassOf:
-    - namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: BACMBinDirRelation
-    - rdf:
-        type: owl:Restriction
-      owl:
-        onProperty: bacm-cap:from_require_1
-        onClass: bacm-sgy:Initiative
-        minQualifiedCardinality: 0
-    - rdf:
-        type: owl:Restriction
-      owl:
-        onProperty: bacm-cap:to_require_1
-        onClass: bacm-cap:AbstractCapability
-        minQualifiedCardinality: 0
-  skos:
-    definition: '<b>Definition:</b> The <i>require </i>association represents that a <i>Capability </i>and/or <i>CapabilityBehavior </i>is required for performance of the <i>Initiative</i>. '
-  cmns-av:
-    usageNote: <b>Usage:</b> Definition of this association in an M1 level model allows the business architect to record and analyze such requirements.
+    usageNote: <b>Usage:</b> In effect, this allows the architect to indicate that model instances of Outcome are or will be recorded to create a reviewable history
 ---
 apiVersion: owl.chthonios.org/v1
 kind: Class
@@ -1452,34 +1774,72 @@ spec:
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm-cap:to_scopes
+        onProperty: bacm-cap:scopes_to_scopes
         onClass: bacm-cap:AbstractCapability
-        minQualifiedCardinality: 0
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm-cap:to_scopes
+        onProperty: bacm-cap:scopes_to_scopes
         onClass: bacm-cap:AbstractCapability
-        maxQualifiedCardinality: 1
+        maxCardinality: 1
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm-cap:from_scopes
+        onProperty: bacm-cap:scopes_from_scopes
         onClass: bacm-cap:AbstractBusinessObject
-        minQualifiedCardinality: 0
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm-cap:from_scopes
+        onProperty: bacm-cap:scopes_from_scopes
         onClass: bacm-cap:AbstractBusinessObject
-        maxQualifiedCardinality: 1
+        maxCardinality: 1
+    label: scopes
+  bacm:
+    uuid: EAID_9284D8C7_2F34_4362_8928_BA9318F6DB2D
   skos:
-    definition: '<b>Definition: </b>The scopes shortcut association allows a Capability and/or CapabilityBehavior to be associated with some BusinessObjects and.or an InformationItems without defining Outcomes
-      produced or needed by the Capability and/or CapabilityBehavior.'
-    example: <b>Constraint:</b> Let BO1 be a BusinessObject and C1 be a Capability that are associated by scopes s1. Then there should existin the model an Outcome O1 such that C1 produces O1 and O1 is
-      a stateOf BO1.
+    definition: '<b>Definition: </b>The scopes shortcut association allows a <i>Capability</i> and/or <i>CapabilityBehavior</i> to be associated with some <i>BusinessObjects</i> and.or an <i>InformationItems
+      </i>without defining <i>Outcomes </i>produced or needed by the <i>Capability </i>and/or <i>CapabilityBehavior</i>.'
+    example: <b>Constraint:</b> Let BO1 be a <i>BusinessObject </i>and C1 be a <i>Capability </i>that are associated by <i>scopes </i>s1. Then there should exist in the model an <i>Outcome </i>O1 such that
+      C1 <i>produce_0s </i>O1 and O1 is a <i>stateOf </i>BO1.
   cmns-av:
     usageNote: '<b>Usage: </b>The modeler may elect to subsequently define such Outcomes, which must be consistent with the constraint specified by the scopes shortcut association.'
+---
+apiVersion: owl.chthonios.org/v1
+kind: Class
+metadata:
+  name: staffs
+  namespace: bacm-cap
+spec:
+  rdfs:
+    subClassOf:
+    - namespace: bacm
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: BACMBinDirRelation
+    - namespace: bacm
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: BACMShortcut
+    - rdf:
+        type: owl:Restriction
+      owl:
+        onProperty: bacm-cap:staffs_from_staffs
+        onClass: bacm-org:OrgUnit
+        minCardinality: 0
+    - rdf:
+        type: owl:Restriction
+      owl:
+        onProperty: bacm-cap:staffs_to_staffs
+        onClass: bacm-cap:CapabilityImplementation
+        minCardinality: 0
+    label: staffs
+  bacm:
+    uuid: EAID_9277E287_F5E1_4bcf_998F_3B5E2A68CCDB
+  skos:
+    example: <b>Constraint:</b> If OrgUnit OU1 staffs CapabilityImplementation CI1, then for some Performer P1, P1 belongsTo_1 OrgUnit OU1 and P1 is assignTo_1 PerformerRole PR1 and PR1 is aggregates_3
+      by CI1. Also, if OU1 staffs CI1, then for some AbstractBusinessObject ABO1, ABO1 belongsTo_2 OU1 and ABO1 is assignTo_1 ResourceRole RR1 and CI1 aggregates_3 RR1
 ---
 apiVersion: owl.chthonios.org/v1
 kind: Class
@@ -1496,18 +1856,23 @@ spec:
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm-cap:from_stateOf
+        onProperty: bacm-cap:stateOf_from_stateOf
         onClass: bacm-cap:Outcome
-        minQualifiedCardinality: 0
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm-cap:to_stateOf
+        onProperty: bacm-cap:stateOf_to_stateOf
         onClass: bacm-cap:AbstractBusinessObject
-        minQualifiedCardinality: 0
+        minCardinality: 0
+    label: stateOf
+  bacm:
+    uuid: EAID_1A57BE12_38D5_456e_A9C0_4B47AC917834
+  skos:
+    definition: "<b>Definition: </b>The \"state_of\" meta-association applies a state to an AbstractBusinessObject. \r\n"
   cmns-av:
-    usageNote: "The \"state_of\" meta-association applies a state to an AbstractBusinessObject instance. For example, a passenger may be transported from one location to another by a Capability, and the\
-      \ Outcome resulting from the Capability execution represents the fact that the passenger is now in the destinationlocation.\r\n"
+    usageNote: '<b>Usage: </b>For example, a passenger may be transported from one location to another by a Capability, and the Outcome resulting from the Capability execution represents the fact that the
+      passenger is now in the destination location.'
 ---
 apiVersion: owl.chthonios.org/v1
 kind: Class
@@ -1524,15 +1889,18 @@ spec:
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm-cap:to_supports
+        onProperty: bacm-cap:supports_to_supports
         onClass: bacm-cus:ValueStreamStage
-        minQualifiedCardinality: 0
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm-cap:from_supports
+        onProperty: bacm-cap:supports_from_supports
         onClass: bacm-cap:Capability
-        minQualifiedCardinality: 0
+        minCardinality: 0
+    label: supports
+  bacm:
+    uuid: EAID_48E82C9D_61AC_47b8_9BE4_34C7C4D4052A
   skos:
     definition: <b>Definition:</b> The <i>supports</i> association represents the relationship between a <i>Capability </i>and a <i>ValueStreamStage </i>that means that the <i>Capability </i>is needed in
       the <i>ValueStreamStage</i>.
@@ -1545,7 +1913,7 @@ spec:
 apiVersion: owl.chthonios.org/v1
 kind: Class
 metadata:
-  name: triggers
+  name: trigger_0
   namespace: bacm-cap
 spec:
   rdfs:
@@ -1561,22 +1929,90 @@ spec:
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm-cap:to_triggers
-        onClass: bacm-cus:ValueStreamStage
-        minQualifiedCardinality: 0
+        onProperty: bacm-cap:trigger_0_from_trigger_0
+        onClass: bacm-cus:Customer
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm-cap:from_triggers
+        onProperty: bacm-cap:trigger_0_to_trigger_0
         onClass: bacm-cap:Outcome
-        minQualifiedCardinality: 0
+        minCardinality: 0
+    label: trigger_0
+  bacm:
+    uuid: EAID_5BE27EF9_12C1_49ff_82BE_2128F8608035
   skos:
-    definition: <b>Definition:</b> The <i>triggers </i>association  represents that the Outcome allows or initiates the <i>ValueStreamStage</i>.
-    example: <b>Constraint:</b> Let O1 be an Outcome experienced at a Touchpoint T1 and VSS1 be a ValueStreamStage where O1 triggers VSS1, then there should exist a ValueItem VI1 that values O1 and is produced
-      by VSS1
+    definition: "<b>Definition:</b> The trigger_0 association relates a Customer to an Outcome and means that the Customer has directly or indirectly caused that Outcome to happen.\r\n"
+    example: <b>Constraint:</b> This shortcut is justified by an Outcome that trigger_1 a CustomerJourneyStage that is the initial stage owns_2-ed by a CustomerJourney taken by the Customer.
   cmns-av:
-    usageNote: <b>Usage:</b> It is often useful in analysis to record the <i>Outcomes </i>that constitute the important beginning events of a <i>ValueStreamStage </i>The <i>triggers </i>association allows
-      the architect to record these relationships.
+    usageNote: "<b>Usage: </b>The trigger_0 association is used to relate a Customer to an Outcome that is an entryCriteria for the initial ValueStreamStage of a ValueStream. It allows the implication that\
+      \ the Customer triggers the ValueStream.\r\n"
+---
+apiVersion: owl.chthonios.org/v1
+kind: Class
+metadata:
+  name: trigger_1
+  namespace: bacm-cap
+spec:
+  rdfs:
+    subClassOf:
+    - namespace: bacm
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: BACMBinDirRelation
+    - rdf:
+        type: owl:Restriction
+      owl:
+        onProperty: bacm-cap:trigger_1_to_trigger_1
+        onClass: bacm-cus:CustomerJourneyStage
+        minCardinality: 0
+    - rdf:
+        type: owl:Restriction
+      owl:
+        onProperty: bacm-cap:trigger_1_from_trigger_1
+        onClass: bacm-cap:Outcome
+        minCardinality: 0
+    label: trigger_1
+  bacm:
+    uuid: EAID_D29F22AE_2A12_4b68_8C20_5F3DE09728AE
+  skos:
+    definition: "<b>Definition:</b> The <i>trigger_1 </i>association relates an <i>Outcome </i>to a <i>CustomerJourneyStage </i>that directly or indirectly causes the <i>Outcome </i>to occur.\r\n"
+  cmns-av:
+    usageNote: <b>Usage:</b> The <i>trigger_1 </i>association is typically used with the initial stage of a <i>CustomerJourney </i>to define an <i>Outcome </i>that is an <i>entryCriteria </i>for the initial
+      stage of a <i>ValueSTream</i>. This means that the <i>CustomerJourneyStage </i>triggers the <i>ValueStream</i>. The association may be used for other purposes as well.
+---
+apiVersion: owl.chthonios.org/v1
+kind: Class
+metadata:
+  name: trigger_2
+  namespace: bacm-cap
+spec:
+  rdfs:
+    subClassOf:
+    - namespace: bacm
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: BACMBinDirRelation
+    - rdf:
+        type: owl:Restriction
+      owl:
+        onProperty: bacm-cap:trigger_2_to_trigger_2
+        onClass: bacm-cus:Touchpoint
+        minCardinality: 0
+    - rdf:
+        type: owl:Restriction
+      owl:
+        onProperty: bacm-cap:trigger_2_from_trigger_2
+        onClass: bacm-cap:Outcome
+        minCardinality: 0
+    label: trigger_2
+  bacm:
+    uuid: EAID_410F0219_54B4_4401_B350_21F2A22092AB
+  skos:
+    definition: "<b>Definition:</b> The trigger_2 association relates an Outcome to a Touchpoint, and means that the Outcome was produced in the Touchpoint.\r\n"
+  cmns-av:
+    usageNote: <b>Usage:</b> The trigger_2 association, along with trigger_1 is used in the initial Touchpoint of the initial CustomerJourneyStage to produce an Outcome that is an entryCriteria of the initial
+      ValueStreamStage of a ValueStream. It means that the Touchpoint triggers the ValueStream. This association may be used for other purposes
 ---
 apiVersion: owl.chthonios.org/v1
 kind: Class
@@ -1593,15 +2029,18 @@ spec:
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm-cap:from_values
+        onProperty: bacm-cap:values_from_values
         onClass: bacm-cus:ValueItem
-        minQualifiedCardinality: 0
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
-        onProperty: bacm-cap:to_values
+        onProperty: bacm-cap:values_to_values
         onClass: bacm-cap:Outcome
-        minQualifiedCardinality: 0
+        minCardinality: 0
+    label: values
+  bacm:
+    uuid: EAID_7A818CCE_656D_4141_BD53_440A472DAA69
   skos:
     definition: <b>Definition:</b> The <i>values </i>association links a <i>ValueItem </i>to an <i>Outcome</i> and provides a valuation of that <i>Outcome</i>. An <i>Outcome </i>may have several <i>ValueItems</i>,
       reflecting the ways in which different stakeholders perceive the <i>Outcome</i>. Likewise, a <i>ValueItem </i>may value multiple <i>Outcomes </i>that must be valued as a group.

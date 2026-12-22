@@ -3,10 +3,95 @@
 apiVersion: owl.chthonios.org/v1
 kind: ObjectProperty
 metadata:
-  name: from_accepts
+  name: Responsible_source
   namespace: bacm-org
 spec:
   rdfs:
+    label: Responsible.source
+    range:
+      namespace: bacm-org
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: OrgUnit
+    domain:
+      namespace: bacm-org
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: Responsible
+  bacm:
+    uuid: EAID_F65C9383_8425_4ed6_B448_CAD81E6CE6F9
+---
+apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
+  name: Responsible_target
+  namespace: bacm-org
+spec:
+  rdfs:
+    label: Responsible.target
+    range:
+      namespace: bacm-org
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: OrgUnit
+    domain:
+      namespace: bacm-org
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: Responsible
+  bacm:
+    uuid: EAID_9E266EDD_7E9E_459d_8DD1_63307EEC6788
+---
+apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
+  name: acceptor_0_from_acceptor_0
+  namespace: bacm-org
+spec:
+  rdfs:
+    label: acceptor_0.from_acceptor_0
+    range:
+      namespace: bacm-prd
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: OutsourcedServiceOutcome
+    domain:
+      namespace: bacm-org
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: acceptor_0
+  bacm:
+    uuid: from_EAID_F65BA842_350B_4500_B793_94B7093D919D
+---
+apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
+  name: acceptor_0_to_acceptor_0
+  namespace: bacm-org
+spec:
+  rdfs:
+    label: acceptor_0.to_acceptor_0
+    range:
+      namespace: bacm-org
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: LegalEntity
+    domain:
+      namespace: bacm-org
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: acceptor_0
+  bacm:
+    uuid: to_EAID_F65BA842_350B_4500_B793_94B7093D919D
+---
+apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
+  name: accepts_from_accepts
+  namespace: bacm-org
+spec:
+  rdfs:
+    label: accepts.from_accepts
     range:
       namespace: bacm-org
       apiVersion: owl.chthonios.org/v1
@@ -17,318 +102,17 @@ spec:
       apiVersion: owl.chthonios.org/v1
       kind: Class
       name: accepts
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelFromEntity
+  bacm:
+    uuid: from_EAID_A529DD65_BA5A_4b4a_ADC9_60F478BCB0B5
 ---
 apiVersion: owl.chthonios.org/v1
 kind: ObjectProperty
 metadata:
-  name: from_belongs_to
+  name: accepts_to_accepts
   namespace: bacm-org
 spec:
   rdfs:
-    range:
-      namespace: bacm-org
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: Performer
-    domain:
-      namespace: bacm-org
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: belongs_to
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelFromEntity
----
-apiVersion: owl.chthonios.org/v1
-kind: ObjectProperty
-metadata:
-  name: from_buyer
-  namespace: bacm-org
-spec:
-  rdfs:
-    range:
-      namespace: bacm-prd
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: MerchandiseOutcome
-    domain:
-      namespace: bacm-org
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: buyer
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelFromEntity
----
-apiVersion: owl.chthonios.org/v1
-kind: ObjectProperty
-metadata:
-  name: from_legal_jurisdiction
-  namespace: bacm-org
-spec:
-  rdfs:
-    range:
-      namespace: bacm-org
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: LegalEntity
-    domain:
-      namespace: bacm-org
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: legal_jurisdiction
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelFromEntity
----
-apiVersion: owl.chthonios.org/v1
-kind: ObjectProperty
-metadata:
-  name: from_procurer
-  namespace: bacm-org
-spec:
-  rdfs:
-    range:
-      namespace: bacm-prd
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: ProcurementOutcome
-    domain:
-      namespace: bacm-org
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: procurer
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelFromEntity
----
-apiVersion: owl.chthonios.org/v1
-kind: ObjectProperty
-metadata:
-  name: from_provider_0
-  namespace: bacm-org
-spec:
-  rdfs:
-    range:
-      namespace: bacm-prd
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: OutsourcedServiceOutcome
-    domain:
-      namespace: bacm-org
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: provider_0
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelFromEntity
----
-apiVersion: owl.chthonios.org/v1
-kind: ObjectProperty
-metadata:
-  name: from_provider_1
-  namespace: bacm-org
-spec:
-  rdfs:
-    range:
-      namespace: bacm-prd
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: ServiceOutcome
-    domain:
-      namespace: bacm-org
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: provider_1
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelFromEntity
----
-apiVersion: owl.chthonios.org/v1
-kind: ObjectProperty
-metadata:
-  name: from_provides
-  namespace: bacm-org
-spec:
-  rdfs:
-    range:
-      namespace: bacm-org
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: LegalEntity
-    domain:
-      namespace: bacm-org
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: provides
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelFromEntity
----
-apiVersion: owl.chthonios.org/v1
-kind: ObjectProperty
-metadata:
-  name: from_recipient_0
-  namespace: bacm-org
-spec:
-  rdfs:
-    range:
-      namespace: bacm-prd
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: OutsourcedServiceOutcome
-    domain:
-      namespace: bacm-org
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: recipient_0
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelFromEntity
----
-apiVersion: owl.chthonios.org/v1
-kind: ObjectProperty
-metadata:
-  name: from_recipient_1
-  namespace: bacm-org
-spec:
-  rdfs:
-    range:
-      namespace: bacm-prd
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: ServiceOutcome
-    domain:
-      namespace: bacm-org
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: recipient_1
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelFromEntity
----
-apiVersion: owl.chthonios.org/v1
-kind: ObjectProperty
-metadata:
-  name: from_seller
-  namespace: bacm-org
-spec:
-  rdfs:
-    range:
-      namespace: bacm-prd
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: MerchandiseOutcome
-    domain:
-      namespace: bacm-org
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: seller
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelFromEntity
----
-apiVersion: owl.chthonios.org/v1
-kind: ObjectProperty
-metadata:
-  name: from_supplier
-  namespace: bacm-org
-spec:
-  rdfs:
-    range:
-      namespace: bacm-prd
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: ProcurementOutcome
-    domain:
-      namespace: bacm-org
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: supplier
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelFromEntity
----
-apiVersion: owl.chthonios.org/v1
-kind: ObjectProperty
-metadata:
-  name: source
-  namespace: bacm-org
-spec:
-  rdfs:
-    range:
-      namespace: bacm-org
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: OrgUnit
-    domain:
-      namespace: bacm-org
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: Responsible
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelEntity
----
-apiVersion: owl.chthonios.org/v1
-kind: ObjectProperty
-metadata:
-  name: target
-  namespace: bacm-org
-spec:
-  rdfs:
-    range:
-      namespace: bacm-org
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: OrgUnit
-    domain:
-      namespace: bacm-org
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: Responsible
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelEntity
----
-apiVersion: owl.chthonios.org/v1
-kind: ObjectProperty
-metadata:
-  name: to_accepts
-  namespace: bacm-org
-spec:
-  rdfs:
+    label: accepts.to_accepts
     range:
       namespace: bacm-prd
       apiVersion: owl.chthonios.org/v1
@@ -339,42 +123,80 @@ spec:
       apiVersion: owl.chthonios.org/v1
       kind: Class
       name: accepts
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelToEntity
+  bacm:
+    uuid: to_EAID_A529DD65_BA5A_4b4a_ADC9_60F478BCB0B5
 ---
 apiVersion: owl.chthonios.org/v1
 kind: ObjectProperty
 metadata:
-  name: to_belongs_to
+  name: belongsTo_1_from_belongsTo_1
   namespace: bacm-org
 spec:
   rdfs:
+    label: belongsTo_1.from_belongsTo_1
     range:
       namespace: bacm-org
       apiVersion: owl.chthonios.org/v1
       kind: Class
-      name: theBusiness
+      name: Performer
     domain:
       namespace: bacm-org
       apiVersion: owl.chthonios.org/v1
       kind: Class
-      name: belongs_to
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelToEntity
+      name: belongsTo_1
+  bacm:
+    uuid: from_EAID_40BD91ED_A0A3_42a0_8F35_AF629B79D24C
 ---
 apiVersion: owl.chthonios.org/v1
 kind: ObjectProperty
 metadata:
-  name: to_buyer
+  name: belongsTo_1_to_belongsTo_1
   namespace: bacm-org
 spec:
   rdfs:
+    label: belongsTo_1.to_belongsTo_1
+    range:
+      namespace: bacm-org
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: OrgUnit
+    domain:
+      namespace: bacm-org
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: belongsTo_1
+  bacm:
+    uuid: to_EAID_40BD91ED_A0A3_42a0_8F35_AF629B79D24C
+---
+apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
+  name: buyer_from_buyer
+  namespace: bacm-org
+spec:
+  rdfs:
+    label: buyer.from_buyer
+    range:
+      namespace: bacm-prd
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: MerchandiseOutcome
+    domain:
+      namespace: bacm-org
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: buyer
+  bacm:
+    uuid: from_EAID_8530A9C8_4FDF_4846_8AA0_F4DCB7AE6AAE
+---
+apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
+  name: buyer_to_buyer
+  namespace: bacm-org
+spec:
+  rdfs:
+    label: buyer.to_buyer
     range:
       namespace: bacm-org
       apiVersion: owl.chthonios.org/v1
@@ -385,19 +207,38 @@ spec:
       apiVersion: owl.chthonios.org/v1
       kind: Class
       name: buyer
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelToEntity
+  bacm:
+    uuid: to_EAID_8530A9C8_4FDF_4846_8AA0_F4DCB7AE6AAE
 ---
 apiVersion: owl.chthonios.org/v1
 kind: ObjectProperty
 metadata:
-  name: to_legal_jurisdiction
+  name: legal_jurisdiction_from_legal_jurisdiction
   namespace: bacm-org
 spec:
   rdfs:
+    label: legal_jurisdiction.from_legal_jurisdiction
+    range:
+      namespace: bacm-org
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: LegalEntity
+    domain:
+      namespace: bacm-org
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: legal_jurisdiction
+  bacm:
+    uuid: from_EAID_7F9F9F27_F871_4146_9ACD_AED45C40AA45
+---
+apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
+  name: legal_jurisdiction_to_legal_jurisdiction
+  namespace: bacm-org
+spec:
+  rdfs:
+    label: legal_jurisdiction.to_legal_jurisdiction
     range:
       namespace: bacm-org
       apiVersion: owl.chthonios.org/v1
@@ -408,42 +249,38 @@ spec:
       apiVersion: owl.chthonios.org/v1
       kind: Class
       name: legal_jurisdiction
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelToEntity
+  bacm:
+    uuid: to_EAID_7F9F9F27_F871_4146_9ACD_AED45C40AA45
 ---
 apiVersion: owl.chthonios.org/v1
 kind: ObjectProperty
 metadata:
-  name: to_procurer
+  name: provider_0_from_provider_0
   namespace: bacm-org
 spec:
   rdfs:
+    label: provider_0.from_provider_0
     range:
-      namespace: bacm-org
+      namespace: bacm-prd
       apiVersion: owl.chthonios.org/v1
       kind: Class
-      name: theBusiness
+      name: OutsourcedServiceOutcome
     domain:
       namespace: bacm-org
       apiVersion: owl.chthonios.org/v1
       kind: Class
-      name: procurer
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelToEntity
+      name: provider_0
+  bacm:
+    uuid: from_EAID_45CE73AD_CFCA_4219_AEB8_F0E273F9650A
 ---
 apiVersion: owl.chthonios.org/v1
 kind: ObjectProperty
 metadata:
-  name: to_provider_0
+  name: provider_0_to_provider_0
   namespace: bacm-org
 spec:
   rdfs:
+    label: provider_0.to_provider_0
     range:
       namespace: bacm-org
       apiVersion: owl.chthonios.org/v1
@@ -454,42 +291,38 @@ spec:
       apiVersion: owl.chthonios.org/v1
       kind: Class
       name: provider_0
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelToEntity
+  bacm:
+    uuid: to_EAID_45CE73AD_CFCA_4219_AEB8_F0E273F9650A
 ---
 apiVersion: owl.chthonios.org/v1
 kind: ObjectProperty
 metadata:
-  name: to_provider_1
+  name: provides_from_provides
   namespace: bacm-org
 spec:
   rdfs:
+    label: provides.from_provides
     range:
       namespace: bacm-org
       apiVersion: owl.chthonios.org/v1
       kind: Class
-      name: theBusiness
+      name: LegalEntity
     domain:
       namespace: bacm-org
       apiVersion: owl.chthonios.org/v1
       kind: Class
-      name: provider_1
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelToEntity
+      name: provides
+  bacm:
+    uuid: from_EAID_16A698D1_016C_4859_867E_634434DF46F0
 ---
 apiVersion: owl.chthonios.org/v1
 kind: ObjectProperty
 metadata:
-  name: to_provides
+  name: provides_to_provides
   namespace: bacm-org
 spec:
   rdfs:
+    label: provides.to_provides
     range:
       namespace: bacm-prd
       apiVersion: owl.chthonios.org/v1
@@ -500,42 +333,80 @@ spec:
       apiVersion: owl.chthonios.org/v1
       kind: Class
       name: provides
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelToEntity
+  bacm:
+    uuid: to_EAID_16A698D1_016C_4859_867E_634434DF46F0
 ---
 apiVersion: owl.chthonios.org/v1
 kind: ObjectProperty
 metadata:
-  name: to_recipient_0
+  name: purchaser_from_purchaser
   namespace: bacm-org
 spec:
   rdfs:
+    label: purchaser.from_purchaser
     range:
       namespace: bacm-org
       apiVersion: owl.chthonios.org/v1
       kind: Class
-      name: theBusiness
+      name: LegalEntity
     domain:
       namespace: bacm-org
       apiVersion: owl.chthonios.org/v1
       kind: Class
-      name: recipient_0
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelToEntity
+      name: purchaser
+  bacm:
+    uuid: from_EAID_FB186664_3092_4b7a_981D_C73187F89B40
 ---
 apiVersion: owl.chthonios.org/v1
 kind: ObjectProperty
 metadata:
-  name: to_recipient_1
+  name: purchaser_to_purchaser
   namespace: bacm-org
 spec:
   rdfs:
+    label: purchaser.to_purchaser
+    range:
+      namespace: bacm-prd
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: ProcurementOutcome
+    domain:
+      namespace: bacm-org
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: purchaser
+  bacm:
+    uuid: to_EAID_FB186664_3092_4b7a_981D_C73187F89B40
+---
+apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
+  name: recipient_1_from_recipient_1
+  namespace: bacm-org
+spec:
+  rdfs:
+    label: recipient_1.from_recipient_1
+    range:
+      namespace: bacm-prd
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: ServiceOutcome
+    domain:
+      namespace: bacm-org
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: recipient_1
+  bacm:
+    uuid: from_EAID_65DE11E8_F63D_4efd_BC4A_468C93D0FB5F
+---
+apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
+  name: recipient_1_to_recipient_1
+  namespace: bacm-org
+spec:
+  rdfs:
+    label: recipient_1.to_recipient_1
     range:
       namespace: bacm-org
       apiVersion: owl.chthonios.org/v1
@@ -546,42 +417,122 @@ spec:
       apiVersion: owl.chthonios.org/v1
       kind: Class
       name: recipient_1
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelToEntity
+  bacm:
+    uuid: to_EAID_65DE11E8_F63D_4efd_BC4A_468C93D0FB5F
 ---
 apiVersion: owl.chthonios.org/v1
 kind: ObjectProperty
 metadata:
-  name: to_seller
+  name: seller_from_seller
   namespace: bacm-org
 spec:
   rdfs:
+    label: seller.from_seller
     range:
-      namespace: bacm-org
+      namespace: bacm-prd
       apiVersion: owl.chthonios.org/v1
       kind: Class
-      name: theBusiness
+      name: MerchandiseOutcome
     domain:
       namespace: bacm-org
       apiVersion: owl.chthonios.org/v1
       kind: Class
       name: seller
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelToEntity
+  bacm:
+    uuid: from_EAID_1C209B3B_CBAB_49d2_9847_7154D51D3D83
 ---
 apiVersion: owl.chthonios.org/v1
 kind: ObjectProperty
 metadata:
-  name: to_supplier
+  name: seller_to_seller
   namespace: bacm-org
 spec:
   rdfs:
+    label: seller.to_seller
+    range:
+      namespace: bacm-org
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: LegalEntity
+    domain:
+      namespace: bacm-org
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: seller
+  bacm:
+    uuid: to_EAID_1C209B3B_CBAB_49d2_9847_7154D51D3D83
+---
+apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
+  name: server_from_server
+  namespace: bacm-org
+spec:
+  rdfs:
+    label: server.from_server
+    range:
+      namespace: bacm-prd
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: ServiceOutcome
+    domain:
+      namespace: bacm-org
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: server
+  bacm:
+    uuid: from_EAID_6F9918BD_0B02_4fd6_BA89_BB233AE39F15
+---
+apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
+  name: server_to_server
+  namespace: bacm-org
+spec:
+  rdfs:
+    label: server.to_server
+    range:
+      namespace: bacm-org
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: LegalEntity
+    domain:
+      namespace: bacm-org
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: server
+  bacm:
+    uuid: to_EAID_6F9918BD_0B02_4fd6_BA89_BB233AE39F15
+---
+apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
+  name: supplier_from_supplier
+  namespace: bacm-org
+spec:
+  rdfs:
+    label: supplier.from_supplier
+    range:
+      namespace: bacm-prd
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: ProcurementOutcome
+    domain:
+      namespace: bacm-org
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: supplier
+  bacm:
+    uuid: from_EAID_13BA66B6_CB0E_4d41_9569_060ADB546378
+---
+apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
+  name: supplier_to_supplier
+  namespace: bacm-org
+spec:
+  rdfs:
+    label: supplier.to_supplier
     range:
       namespace: bacm-org
       apiVersion: owl.chthonios.org/v1
@@ -592,8 +543,5 @@ spec:
       apiVersion: owl.chthonios.org/v1
       kind: Class
       name: supplier
-    subPropertyOf:
-      namespace: bacm
-      apiVersion: owl.chthonios.org/v1
-      kind: ObjectProperty
-      name: BACMRelToEntity
+  bacm:
+    uuid: to_EAID_13BA66B6_CB0E_4d41_9569_060ADB546378

@@ -8,11 +8,27 @@ spec:
   rdf:
     type: owl:Class
   rdfs:
-    subClassOf:
-      - owl:Thing
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-prd:to_specifies"}},"onClass":"bacm-prd:specifies","minQualifiedCardinality":0}}
+    subClassOf: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-prd:specifies_to_specifies"}},"onClass":"bacm-prd:specifies","minCardinality":0}}
+    label: "APCICB"
+  bacm:
+    uuid: "EAID_E93DC973_57C3_43e0_B480_22B8A7CBE387"
   cmns-av:
     usageNote: "<b>Usage:</b> This abstract element defines a union type for <i>AbstractProcess</i>, <i>CapabilityImplementation </i>and <i>CapabilityProvider,</i> allowing the <i>specifies </i>association to connect any instances of any concrete subclasses of these classes."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: ContractRelation_related_2
+  namespace: bacm-prd
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "ContractRelation.related_2"
+    range: bacm-prd:Offering
+    domain: bacm-prd:ContractRelation
+  bacm:
+    uuid: "EAID_5A509A2C_7451_415c_A50B_7CF2340C748E"
 ---
 apiVersion: iac.chthonios.org/v1
 kind: Resource
@@ -26,7 +42,10 @@ spec:
     subClassOf:
       - bacm-sgy:AbstractOperatingModel
       - bacm:BACMRelation
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-prd:related_2","onClass":"bacm-prd:Offering","minQualifiedCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-prd:ContractRelation_related_2","onClass":"bacm-prd:Offering","minCardinality":0}}
+    label: "ContractRelation"
+  bacm:
+    uuid: "EAID_D5F0C808_023F_4490_B96F_4FF89EA23E84"
   skos:
     definition: "<b>Definition:</b> <i>ContractRelation </i>represents any kind of relationship between Offerings."
   cmns-av:
@@ -43,8 +62,11 @@ spec:
   rdfs:
     subClassOf:
       - bacm-prd:ProductOffering
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-cap:from_object_0"}},"onClass":"bacm-cap:object_0","minQualifiedCardinality":0}}
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-prd:from_incorporates_2"}},"onClass":"bacm-prd:incorporates_2","minQualifiedCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-cap:object_0_from_object_0"}},"onClass":"bacm-cap:object_0","minCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-prd:incorporates_2_from_incorporates_2"}},"onClass":"bacm-prd:incorporates_2","minCardinality":0}}
+    label: "MerchandiseOffering"
+  bacm:
+    uuid: "EAID_BE29ED75_D2A4_46a1_AE71_A3CB58FA4FC7"
   skos:
     definition: "<b>Definition:</b> A <i>MerchandiseOffering </i>irepresents an offering to sell or lease a good to a customer who may use the good to produce <i>Outcomes</i>."
   cmns-av:
@@ -61,11 +83,12 @@ spec:
   rdfs:
     subClassOf:
       - bacm-cap:Outcome
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-org:from_buyer"}},"onClass":"bacm-org:buyer","minQualifiedCardinality":0}}
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-org:from_seller"}},"onClass":"bacm-org:seller","minQualifiedCardinality":0}}
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-prd:to_incorporates_2"}},"onClass":"bacm-prd:incorporates_2","minQualifiedCardinality":0}}
-  skos:
-    definition: "<b>Definition:</b> <i>MerchandiseOutcome </i>represents the transfer of ownership and/or use between the business that is selling the merchandise via the <i>MerchandiseOffering </i>and the <i>LegalEntity </i>who receives the possession and/or use of the merchandise. The <i>LegalEntity</i> may also be a <i>Customer.</i"
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-org:seller_from_seller"}},"onClass":"bacm-org:seller","minCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-org:buyer_from_buyer"}},"onClass":"bacm-org:buyer","minCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-prd:incorporates_2_to_incorporates_2"}},"onClass":"bacm-prd:incorporates_2","minCardinality":0}}
+    label: "MerchandiseOutcome"
+  bacm:
+    uuid: "EAID_28EC1033_2832_4f9c_9A73_0110CCDEA048"
 ---
 apiVersion: iac.chthonios.org/v1
 kind: Resource
@@ -77,10 +100,13 @@ spec:
     type: owl:Class
   rdfs:
     subClassOf:
-      - bacm-cap:AbstractBusinessObject
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-org:to_provides"}},"onClass":"bacm-org:provides","minQualifiedCardinality":0}}
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-org:to_accepts"}},"onClass":"bacm-org:accepts","minQualifiedCardinality":0}}
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-prd:related_2"}},"onClass":"bacm-prd:ContractRelation","minQualifiedCardinality":0}}
+      - bacm-cap:InformationItem
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-org:provides_to_provides"}},"onClass":"bacm-org:provides","minCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-org:accepts_to_accepts"}},"onClass":"bacm-org:accepts","minCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-prd:ContractRelation_related_2"}},"onClass":"bacm-prd:ContractRelation","minCardinality":0}}
+    label: "Offering"
+  bacm:
+    uuid: "EAID_DA2E54CE_AA37_45a9_9F72_C1B55662E18D"
   skos:
     definition: "<b>Definition:</b> <i>Offering</i> represents the solicitation of business from a <i>Customer </i>by presenting <i>Outcomes </i>and <i>BusinessObjects </i>that the business is willing to provide in return for items of value received from the <i>Customer</i>. "
   cmns-av:
@@ -97,10 +123,11 @@ spec:
   rdfs:
     subClassOf:
       - bacm-prd:ProductOffering
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-prd:from_specifies"}},"onClass":"bacm-prd:specifies","minQualifiedCardinality":0}}
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-prd:from_incorporates_4"}},"onClass":"bacm-prd:incorporates_4","minQualifiedCardinality":0}}
-  skos:
-    definition: "<b>Definition: </b><i>OutsourcedServiceOffering </i>represents an offering made by the business that solicits a service to be performed by another business"
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-prd:specifies_from_specifies"}},"onClass":"bacm-prd:specifies","minCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-prd:incorporates_4_from_incorporates_4"}},"onClass":"bacm-prd:incorporates_4","minCardinality":0}}
+    label: "OutsourcedServiceOffering"
+  bacm:
+    uuid: "EAID_3B24D63A_27D7_4dda_9478_8A0AAD4C4F15"
 ---
 apiVersion: iac.chthonios.org/v1
 kind: Resource
@@ -113,11 +140,12 @@ spec:
   rdfs:
     subClassOf:
       - bacm-cap:Outcome
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-org:from_provider_0"}},"onClass":"bacm-org:provider_0","minQualifiedCardinality":0}}
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-org:from_recipient_0"}},"onClass":"bacm-org:recipient_0","minQualifiedCardinality":0}}
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-prd:to_incorporates_4"}},"onClass":"bacm-prd:incorporates_4","minQualifiedCardinality":0}}
-  skos:
-    definition: "<b>Definition:</b> <i>OutsourcedServiceOutcome </i>represents the expected <i>Outcome </i>of the performance of an outsourced service (i.e. a service performed for the business by another business)"
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-org:provider_0_from_provider_0"}},"onClass":"bacm-org:provider_0","minCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-org:acceptor_0_from_acceptor_0"}},"onClass":"bacm-org:acceptor_0","minCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-prd:incorporates_4_to_incorporates_4"}},"onClass":"bacm-prd:incorporates_4","minCardinality":0}}
+    label: "OutsourcedServiceOutcome"
+  bacm:
+    uuid: "EAID_60458A38_62C7_4715_8A6F_1853F7298C6E"
 ---
 apiVersion: iac.chthonios.org/v1
 kind: Resource
@@ -130,10 +158,11 @@ spec:
   rdfs:
     subClassOf:
       - bacm-prd:ProductOffering
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-cap:from_object_1"}},"onClass":"bacm-cap:object_1","minQualifiedCardinality":0}}
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-prd:from_incorporates_1"}},"onClass":"bacm-prd:incorporates_1","minQualifiedCardinality":0}}
-  skos:
-    definition: "<b>Definition: </b><i>ProcurementOffering </i>is an offering by <i>theBusiness </i>to purchase or lease a <i>BusinessObject </i>and/or <i>InformationItem </i>from a <i>LegalEntity</i>"
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-cap:object_1_from_object_1"}},"onClass":"bacm-cap:object_1","minCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-prd:incorporates_1_from_incorporates_1"}},"onClass":"bacm-prd:incorporates_1","minCardinality":0}}
+    label: "ProcurementOffering"
+  bacm:
+    uuid: "EAID_BA8C4AD7_CA85_4778_93FB_E981036FBCE7"
 ---
 apiVersion: iac.chthonios.org/v1
 kind: Resource
@@ -146,9 +175,12 @@ spec:
   rdfs:
     subClassOf:
       - bacm-cap:Outcome
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-org:from_supplier"}},"onClass":"bacm-org:supplier","minQualifiedCardinality":0}}
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-org:from_procurer"}},"onClass":"bacm-org:procurer","minQualifiedCardinality":0}}
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-prd:to_incorporates_1"}},"onClass":"bacm-prd:incorporates_1","minQualifiedCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-org:purchaser_to_purchaser"}},"onClass":"bacm-org:purchaser","minCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-org:supplier_from_supplier"}},"onClass":"bacm-org:supplier","minCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-prd:incorporates_1_to_incorporates_1"}},"onClass":"bacm-prd:incorporates_1","minCardinality":0}}
+    label: "ProcurementOutcome"
+  bacm:
+    uuid: "EAID_3B1D03BF_37C4_43da_9DC4_C6F436877BD9"
   skos:
     definition: "<b>Definition:</b> <i>ProcurementOutcome </i>represents the expected Outcome of the procurement. E.g. that the <i>BusinessObject/InformationItem </i>received has the characteristics needed by the procuring business. "
   cmns-av:
@@ -165,8 +197,11 @@ spec:
   rdfs:
     subClassOf:
       - bacm-prd:Offering
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-cap:from_incorporates_0"}},"onClass":"bacm-cap:incorporates_0","minQualifiedCardinality":0}}
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-cus:to_of"}},"onClass":"bacm-cus:of","minQualifiedCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-cap:incorporates_0_from_incorporates_0"}},"onClass":"bacm-cap:incorporates_0","minCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-cus:of_to_of"}},"onClass":"bacm-cus:of","minCardinality":0}}
+    label: "ProductOffering"
+  bacm:
+    uuid: "EAID_04D09892_E120_4782_B38D_ADB059CB6EE3"
   skos:
     definition: "<b>Definition:</b> <i>ProductOffering</i> represents the terms and conditions associated with the acquisition of a product or service by a customer. It would typically include price, delivery terms, warranty and other aspects of these terms. The <i>ProductOffering</i> incorporates <i>Outcomes</i> such as change of possession for a product (<i>BusinessObject</i> or <i>InformationItem</i>) that is sold."
   cmns-av:
@@ -183,8 +218,11 @@ spec:
   rdfs:
     subClassOf:
       - bacm-prd:ProductOffering
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-cap:from_object_2"}},"onClass":"bacm-cap:object_2","minQualifiedCardinality":0}}
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-prd:from_incorporates_3"}},"onClass":"bacm-prd:incorporates_3","minQualifiedCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-cap:object_2_from_object_2"}},"onClass":"bacm-cap:object_2","minCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-prd:incorporates_3_from_incorporates_3"}},"onClass":"bacm-prd:incorporates_3","minCardinality":0}}
+    label: "ServiceOffering"
+  bacm:
+    uuid: "EAID_CE364940_27B9_4f0d_A5D4_4C5380752A53"
   skos:
     definition: "<b>Definition:</b> <i>ServiceOffering </i>represents an offer to provide a service to a <i>Customer</i>. the busienss provides the <i>CapabilityImplementations </i>and <i>CapabilityBehaviors </i>needed to effect the <i>Outcome </i>promised to the <i>Customer </i>by the <i>ServiceOffering</i>."
   cmns-av:
@@ -201,76 +239,42 @@ spec:
   rdfs:
     subClassOf:
       - bacm-cap:Outcome
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-org:from_recipient_1"}},"onClass":"bacm-org:recipient_1","minQualifiedCardinality":0}}
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-org:from_provider_1"}},"onClass":"bacm-org:provider_1","minQualifiedCardinality":0}}
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-prd:to_incorporates_3"}},"onClass":"bacm-prd:incorporates_3","minQualifiedCardinality":0}}
-  skos:
-    definition: "<b>Definition:</b> <i>ServiceOutcome </i>represents the expected <i>Outcome</i> of the performance of a service for a <i>Customer</i>."
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-org:recipient_1_from_recipient_1"}},"onClass":"bacm-org:recipient_1","minCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-org:server_from_server"}},"onClass":"bacm-org:server","minCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-prd:incorporates_3_to_incorporates_3"}},"onClass":"bacm-prd:incorporates_3","minCardinality":0}}
+    label: "ServiceOutcome"
+  bacm:
+    uuid: "EAID_A7E93900_729A_4179_BCB7_4BCC305B8EDD"
 ---
 apiVersion: iac.chthonios.org/v1
 kind: Resource
 metadata:
-  name: from_incorporates_1
+  name: incorporates_1_from_incorporates_1
   namespace: bacm-prd
 spec:
   rdf:
     type: owl:ObjectProperty
   rdfs:
+    label: "incorporates_1.from_incorporates_1"
     range: bacm-prd:ProcurementOffering
     domain: bacm-prd:incorporates_1
-    subPropertyOf: bacm:BACMRelFromEntity
+  bacm:
+    uuid: "from_EAID_D88A6E19_BFA6_4e90_98B4_5D249BB7BCFE"
 ---
 apiVersion: iac.chthonios.org/v1
 kind: Resource
 metadata:
-  name: from_incorporates_2
+  name: incorporates_1_to_incorporates_1
   namespace: bacm-prd
 spec:
   rdf:
     type: owl:ObjectProperty
   rdfs:
-    range: bacm-prd:MerchandiseOffering
-    domain: bacm-prd:incorporates_2
-    subPropertyOf: bacm:BACMRelFromEntity
----
-apiVersion: iac.chthonios.org/v1
-kind: Resource
-metadata:
-  name: from_incorporates_3
-  namespace: bacm-prd
-spec:
-  rdf:
-    type: owl:ObjectProperty
-  rdfs:
-    range: bacm-prd:ServiceOffering
-    domain: bacm-prd:incorporates_3
-    subPropertyOf: bacm:BACMRelFromEntity
----
-apiVersion: iac.chthonios.org/v1
-kind: Resource
-metadata:
-  name: from_incorporates_4
-  namespace: bacm-prd
-spec:
-  rdf:
-    type: owl:ObjectProperty
-  rdfs:
-    range: bacm-prd:OutsourcedServiceOffering
-    domain: bacm-prd:incorporates_4
-    subPropertyOf: bacm:BACMRelFromEntity
----
-apiVersion: iac.chthonios.org/v1
-kind: Resource
-metadata:
-  name: from_specifies
-  namespace: bacm-prd
-spec:
-  rdf:
-    type: owl:ObjectProperty
-  rdfs:
-    range: bacm-prd:OutsourcedServiceOffering
-    domain: bacm-prd:specifies
-    subPropertyOf: bacm:BACMRelFromEntity
+    label: "incorporates_1.to_incorporates_1"
+    range: bacm-prd:ProcurementOutcome
+    domain: bacm-prd:incorporates_1
+  bacm:
+    uuid: "to_EAID_D88A6E19_BFA6_4e90_98B4_5D249BB7BCFE"
 ---
 apiVersion: iac.chthonios.org/v1
 kind: Resource
@@ -282,11 +286,42 @@ spec:
     type: owl:Class
   rdfs:
     subClassOf:
-      - bacm:BACMBinDirRelation
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-prd:to_incorporates_1","onClass":"bacm-prd:ProcurementOutcome","minQualifiedCardinality":0}}
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-prd:from_incorporates_1","onClass":"bacm-prd:ProcurementOffering","minQualifiedCardinality":0}}
-  skos:
-    definition: "<b>Definition:</b> The <i>incorporates </i>association refines the <i>incorporates </i>association between the generalizing meta-classes <i>ProductOffering </i>and <i>Outcome </i>and asserts that the <i>ProcurementOffering </i>incorporates the <i>ProcurementOutcomes</i>"
+      - bacm-cap:incorporates_0
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-prd:incorporates_1_to_incorporates_1","onClass":"bacm-prd:ProcurementOutcome","minCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-prd:incorporates_1_from_incorporates_1","onClass":"bacm-prd:ProcurementOffering","minCardinality":0}}
+    label: "incorporates_1"
+  bacm:
+    uuid: "EAID_D88A6E19_BFA6_4e90_98B4_5D249BB7BCFE"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: incorporates_2_from_incorporates_2
+  namespace: bacm-prd
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "incorporates_2.from_incorporates_2"
+    range: bacm-prd:MerchandiseOffering
+    domain: bacm-prd:incorporates_2
+  bacm:
+    uuid: "from_EAID_7B77E4E6_707F_4710_AC20_AAF21A28C9B2"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: incorporates_2_to_incorporates_2
+  namespace: bacm-prd
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "incorporates_2.to_incorporates_2"
+    range: bacm-prd:MerchandiseOutcome
+    domain: bacm-prd:incorporates_2
+  bacm:
+    uuid: "to_EAID_7B77E4E6_707F_4710_AC20_AAF21A28C9B2"
 ---
 apiVersion: iac.chthonios.org/v1
 kind: Resource
@@ -298,11 +333,42 @@ spec:
     type: owl:Class
   rdfs:
     subClassOf:
-      - bacm:BACMBinDirRelation
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-prd:to_incorporates_2","onClass":"bacm-prd:MerchandiseOutcome","minQualifiedCardinality":0}}
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-prd:from_incorporates_2","onClass":"bacm-prd:MerchandiseOffering","minQualifiedCardinality":0}}
-  skos:
-    definition: "<b>Definition:</b> This <i>incorporates</i> association refines the <i>incorporates</i> association between the generalizing meta-classes <i>ProductOffering </i>and <i>Outcome</i>. It asserts that a <i>MerchandiseOffering </i>incorporates a <i>MerchandiseOutcome</i>"
+      - bacm-cap:incorporates_0
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-prd:incorporates_2_to_incorporates_2","onClass":"bacm-prd:MerchandiseOutcome","minCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-prd:incorporates_2_from_incorporates_2","onClass":"bacm-prd:MerchandiseOffering","minCardinality":0}}
+    label: "incorporates_2"
+  bacm:
+    uuid: "EAID_7B77E4E6_707F_4710_AC20_AAF21A28C9B2"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: incorporates_3_from_incorporates_3
+  namespace: bacm-prd
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "incorporates_3.from_incorporates_3"
+    range: bacm-prd:ServiceOffering
+    domain: bacm-prd:incorporates_3
+  bacm:
+    uuid: "from_EAID_9987D148_57D4_4772_BCC6_365EFA470416"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: incorporates_3_to_incorporates_3
+  namespace: bacm-prd
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "incorporates_3.to_incorporates_3"
+    range: bacm-prd:ServiceOutcome
+    domain: bacm-prd:incorporates_3
+  bacm:
+    uuid: "to_EAID_9987D148_57D4_4772_BCC6_365EFA470416"
 ---
 apiVersion: iac.chthonios.org/v1
 kind: Resource
@@ -314,11 +380,42 @@ spec:
     type: owl:Class
   rdfs:
     subClassOf:
-      - bacm:BACMBinDirRelation
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-prd:to_incorporates_3","onClass":"bacm-prd:ServiceOutcome","minQualifiedCardinality":0}}
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-prd:from_incorporates_3","onClass":"bacm-prd:ServiceOffering","minQualifiedCardinality":0}}
-  skos:
-    definition: "<b>Definition:</b> The <i>incorporates </i>assocation refines the <i>incorporates </i>association between the generalizing meta-classes (<i>ProductOffering </i>and <i>Outcome</i>) and asserts that the <i>ServiceOffering </i>incorporates some <i>ServiceOutcomes</i>"
+      - bacm-cap:incorporates_0
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-prd:incorporates_3_to_incorporates_3","onClass":"bacm-prd:ServiceOutcome","minCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-prd:incorporates_3_from_incorporates_3","onClass":"bacm-prd:ServiceOffering","minCardinality":0}}
+    label: "incorporates_3"
+  bacm:
+    uuid: "EAID_9987D148_57D4_4772_BCC6_365EFA470416"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: incorporates_4_from_incorporates_4
+  namespace: bacm-prd
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "incorporates_4.from_incorporates_4"
+    range: bacm-prd:OutsourcedServiceOffering
+    domain: bacm-prd:incorporates_4
+  bacm:
+    uuid: "from_EAID_25B694DC_3B0D_4a05_A3EB_8F379A33E6F5"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: incorporates_4_to_incorporates_4
+  namespace: bacm-prd
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "incorporates_4.to_incorporates_4"
+    range: bacm-prd:OutsourcedServiceOutcome
+    domain: bacm-prd:incorporates_4
+  bacm:
+    uuid: "to_EAID_25B694DC_3B0D_4a05_A3EB_8F379A33E6F5"
 ---
 apiVersion: iac.chthonios.org/v1
 kind: Resource
@@ -330,9 +427,12 @@ spec:
     type: owl:Class
   rdfs:
     subClassOf:
-      - bacm:BACMBinDirRelation
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-prd:to_incorporates_4","onClass":"bacm-prd:OutsourcedServiceOutcome","minQualifiedCardinality":0}}
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-prd:from_incorporates_4","onClass":"bacm-prd:OutsourcedServiceOffering","minQualifiedCardinality":0}}
+      - bacm-cap:incorporates_0
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-prd:incorporates_4_to_incorporates_4","onClass":"bacm-prd:OutsourcedServiceOutcome","minCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-prd:incorporates_4_from_incorporates_4","onClass":"bacm-prd:OutsourcedServiceOffering","minCardinality":0}}
+    label: "incorporates_4"
+  bacm:
+    uuid: "EAID_25B694DC_3B0D_4a05_A3EB_8F379A33E6F5"
   skos:
     definition: "<b>Definition:</b> The <i>incorporates </i>association designates that an <i>OutsourcedServiceOffering </i>incorporates some <i>OutsourcedServiceOutcomes</i>."
   cmns-av:
@@ -341,15 +441,32 @@ spec:
 apiVersion: iac.chthonios.org/v1
 kind: Resource
 metadata:
-  name: related_2
+  name: specifies_from_specifies
   namespace: bacm-prd
 spec:
   rdf:
     type: owl:ObjectProperty
   rdfs:
-    range: bacm-prd:Offering
-    domain: bacm-prd:ContractRelation
-    subPropertyOf: bacm:BACMRelEntity
+    label: "specifies.from_specifies"
+    range: bacm-prd:OutsourcedServiceOffering
+    domain: bacm-prd:specifies
+  bacm:
+    uuid: "from_EAID_3BBF65D2_D1EB_4c5c_96EE_3E0EC461D2DB"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: specifies_to_specifies
+  namespace: bacm-prd
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "specifies.to_specifies"
+    range: bacm-prd:APCICB
+    domain: bacm-prd:specifies
+  bacm:
+    uuid: "to_EAID_3BBF65D2_D1EB_4c5c_96EE_3E0EC461D2DB"
 ---
 apiVersion: iac.chthonios.org/v1
 kind: Resource
@@ -362,74 +479,12 @@ spec:
   rdfs:
     subClassOf:
       - bacm:BACMBinDirRelation
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-prd:from_specifies","onClass":"bacm-prd:OutsourcedServiceOffering","minQualifiedCardinality":0}}
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-prd:to_specifies","onClass":"bacm-prd:APCICB","minQualifiedCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-prd:specifies_from_specifies","onClass":"bacm-prd:OutsourcedServiceOffering","minCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-prd:specifies_to_specifies","onClass":"bacm-prd:APCICB","minCardinality":0}}
+    label: "specifies"
+  bacm:
+    uuid: "EAID_3BBF65D2_D1EB_4c5c_96EE_3E0EC461D2DB"
   skos:
     definition: "<b>Definition:</b> The specifies association represents a relationship between an OutsourcingOffering and a CapabilityBehavior or Process or <i>CapabilityImplementation</i>, in which the <i>Customer </i>would be required or advised to perform the <i>CapabilityBehavior </i>or <i>Process </i>and/or provide <i>Performers </i>and <i>Resources </i>as specified by the <i>CapabilityImplementation </i>as an implementation of the <i>CapabilityBehavior </i>or <i>Process</i>.."
   cmns-av:
     usageNote: "<b>Usage:</b> This association is effectively combined with the two other <i>specifies </i>relation whose source is <i>OutsourcingOffering </i>so that the range of the combined associations is the union of <i>AbstractProcess</i>, <i>CapabilityBehavior </i>and <i>CapabilityImplementation</i>."
----
-apiVersion: iac.chthonios.org/v1
-kind: Resource
-metadata:
-  name: to_incorporates_1
-  namespace: bacm-prd
-spec:
-  rdf:
-    type: owl:ObjectProperty
-  rdfs:
-    range: bacm-prd:ProcurementOutcome
-    domain: bacm-prd:incorporates_1
-    subPropertyOf: bacm:BACMRelToEntity
----
-apiVersion: iac.chthonios.org/v1
-kind: Resource
-metadata:
-  name: to_incorporates_2
-  namespace: bacm-prd
-spec:
-  rdf:
-    type: owl:ObjectProperty
-  rdfs:
-    range: bacm-prd:MerchandiseOutcome
-    domain: bacm-prd:incorporates_2
-    subPropertyOf: bacm:BACMRelToEntity
----
-apiVersion: iac.chthonios.org/v1
-kind: Resource
-metadata:
-  name: to_incorporates_3
-  namespace: bacm-prd
-spec:
-  rdf:
-    type: owl:ObjectProperty
-  rdfs:
-    range: bacm-prd:ServiceOutcome
-    domain: bacm-prd:incorporates_3
-    subPropertyOf: bacm:BACMRelToEntity
----
-apiVersion: iac.chthonios.org/v1
-kind: Resource
-metadata:
-  name: to_incorporates_4
-  namespace: bacm-prd
-spec:
-  rdf:
-    type: owl:ObjectProperty
-  rdfs:
-    range: bacm-prd:OutsourcedServiceOutcome
-    domain: bacm-prd:incorporates_4
-    subPropertyOf: bacm:BACMRelToEntity
----
-apiVersion: iac.chthonios.org/v1
-kind: Resource
-metadata:
-  name: to_specifies
-  namespace: bacm-prd
-spec:
-  rdf:
-    type: owl:ObjectProperty
-  rdfs:
-    range: bacm-prd:APCICB
-    domain: bacm-prd:specifies
-    subPropertyOf: bacm:BACMRelToEntity

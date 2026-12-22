@@ -6,7 +6,7 @@ metadata:
   annotations:
     iac.chthonios.org/version: '1.0.0'
     bacm-prd.chthonios.org/class: 'bacm-prd:APCICB'
-    bacm-prd.chthonios.org/super-classes: 'owl:Thing, rdfs:Resource'
+    bacm-prd.chthonios.org/super-classes: 'rdfs:Resource'
     bacm-prd.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, bacm/resources.yaml, bacm-smm/resources.yaml, bacm-sgy/resources.yaml, bacm-cap/resources.yaml, bacm-prd/resources.yaml, bacm-prc/resources.yaml, bacm-cus/resources.yaml, bacm-org/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, agent/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml, lesson/resources.yaml'
 spec:
   apiVersion: 'bacm-prd.chthonios.org/v1'
@@ -19,7 +19,7 @@ spec:
       $id: 'https://iac.chthonios.org/json-schemas/bacm-prd-chthonios-org-v1-APCICB'
       $schema: 'https://json-schema.org/draft/2020-12/schema'
       title: 'bacm-prd.chthonios.org/v1/APCICB'
-      description: 'bacm-prd:APCICB (bacm-prd:APCICB)'
+      description: 'APCICB (bacm-prd:APCICB)'
       type: object
       additionalProperties: false
       properties:
@@ -63,7 +63,13 @@ spec:
               type: object
               description: 'bacm properties whose domain is bacm-prd:APCICB or one of its super-classes'
               additionalProperties: false
-              properties: {}
+              properties:
+                owns:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Values"
+                  description: 'owns (bacm:owns, domain rdfs:Resource, range none, no declared domain)'
+                uuid:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Values"
+                  description: 'uuid (bacm:uuid, domain rdfs:Resource, range none, no declared domain)'
             bacm-cap:
               type: object
               description: 'bacm-cap properties whose domain is bacm-prd:APCICB or one of its super-classes'
@@ -1234,7 +1240,7 @@ metadata:
   annotations:
     iac.chthonios.org/version: '1.0.0'
     bacm-prd.chthonios.org/class: 'bacm-prd:ContractRelation'
-    bacm-prd.chthonios.org/super-classes: 'bacm-sgy:AbstractOperatingModel, bacm:BACMRelation, owl:Thing, bacm:BACMEntity, bacm:BusinessElement, bacm:BACMElement, rdfs:Resource'
+    bacm-prd.chthonios.org/super-classes: 'bacm-sgy:AbstractOperatingModel, bacm:BACMRelation, bacm:BACMEntity, bacm:BusinessElement, bacm:BACMElement, rdfs:Resource'
     bacm-prd.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, bacm/resources.yaml, bacm-smm/resources.yaml, bacm-sgy/resources.yaml, bacm-cap/resources.yaml, bacm-prd/resources.yaml, bacm-prc/resources.yaml, bacm-cus/resources.yaml, bacm-org/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, agent/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml, lesson/resources.yaml'
 spec:
   apiVersion: 'bacm-prd.chthonios.org/v1'
@@ -1247,7 +1253,7 @@ spec:
       $id: 'https://iac.chthonios.org/json-schemas/bacm-prd-chthonios-org-v1-ContractRelation'
       $schema: 'https://json-schema.org/draft/2020-12/schema'
       title: 'bacm-prd.chthonios.org/v1/ContractRelation'
-      description: 'bacm-prd:ContractRelation (bacm-prd:ContractRelation)'
+      description: 'ContractRelation (bacm-prd:ContractRelation)'
       type: object
       additionalProperties: false
       properties:
@@ -1292,27 +1298,30 @@ spec:
               description: 'bacm properties whose domain is bacm-prd:ContractRelation or one of its super-classes'
               additionalProperties: false
               properties:
-                description:
+                owns:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Values"
+                  description: 'owns (bacm:owns, domain rdfs:Resource, range none, no declared domain)'
+                uuid:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Values"
+                  description: 'uuid (bacm:uuid, domain rdfs:Resource, range none, no declared domain)'
+                BACMElement_description:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
-                  description: 'description (bacm:description, domain bacm:BACMElement, range xsd:string)'
-                name:
+                  description: 'BACMElement_description (bacm:BACMElement_description, domain bacm:BACMElement, range xsd:string)'
+                BACMElement_name:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
-                  description: 'name (bacm:name, domain bacm:BACMElement, range xsd:string)'
-                abstract:
+                  description: 'BACMElement_name (bacm:BACMElement_name, domain bacm:BACMElement, range xsd:string)'
+                BusinessElement_abstract:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
-                  description: 'abstract (bacm:abstract, domain bacm:BusinessElement, range xsd:boolean)'
+                  description: 'BusinessElement_abstract (bacm:BusinessElement_abstract, domain bacm:BusinessElement, range xsd:boolean)'
                 aggregates_0:
                   $ref: "https://iac.chthonios.org/json-schemas/bacm-chthonios-org-v1-BusinessElementRefs"
                   description: 'aggregates_0 (bacm:aggregates_0, domain bacm:BusinessElement, range bacm:BusinessElement)'
-                generalizes_0:
-                  $ref: "https://iac.chthonios.org/json-schemas/bacm-chthonios-org-v1-BusinessElementRefs"
-                  description: 'generalizes_0 (bacm:generalizes_0, domain bacm:BusinessElement, range bacm:BusinessElement)'
                 owns_0:
                   $ref: "https://iac.chthonios.org/json-schemas/bacm-chthonios-org-v1-BusinessElementRefs"
                   description: 'owns_0 (bacm:owns_0, domain bacm:BusinessElement, range bacm:BusinessElement)'
-                BACMRelEntity:
+                BACMRelation_BACMRelEntity:
                   $ref: "https://iac.chthonios.org/json-schemas/bacm-chthonios-org-v1-BACMEntityRefs"
-                  description: 'BACMRelEntity (bacm:BACMRelEntity, domain bacm:BACMRelation, range bacm:BACMEntity)'
+                  description: 'BACMRelation_BACMRelEntity (bacm:BACMRelation_BACMRelEntity, domain bacm:BACMRelation, range bacm:BACMEntity)'
             bacm-cap:
               type: object
               description: 'bacm-cap properties whose domain is bacm-prd:ContractRelation or one of its super-classes'
@@ -1338,9 +1347,9 @@ spec:
               description: 'bacm-prd properties whose domain is bacm-prd:ContractRelation or one of its super-classes'
               additionalProperties: false
               properties:
-                related_2:
+                ContractRelation_related_2:
                   $ref: "https://iac.chthonios.org/json-schemas/bacm-prd-chthonios-org-v1-OfferingRefs"
-                  description: 'related_2 (bacm-prd:related_2, domain bacm-prd:ContractRelation, range bacm-prd:Offering)'
+                  description: 'ContractRelation_related_2 (bacm-prd:ContractRelation_related_2, domain bacm-prd:ContractRelation, range bacm-prd:Offering)'
             bacm-sgy:
               type: object
               description: 'bacm-sgy properties whose domain is bacm-prd:ContractRelation or one of its super-classes'
@@ -2486,7 +2495,7 @@ metadata:
   annotations:
     iac.chthonios.org/version: '1.0.0'
     bacm-prd.chthonios.org/class: 'bacm-prd:MerchandiseOffering'
-    bacm-prd.chthonios.org/super-classes: 'bacm-prd:ProductOffering, bacm-prd:Offering, bacm-cap:AbstractBusinessObject, bacm:BACMPlainEntity, bacm-sgy:AbstractOperatingModel, bacm:AbstractThing, bacm:BACMEntity, owl:Thing, bacm:BusinessElement, bacm:BACMElement, rdfs:Resource'
+    bacm-prd.chthonios.org/super-classes: 'bacm-prd:ProductOffering, bacm-prd:Offering, bacm-cap:InformationItem, bacm:BACMPlainEntity, bacm-cap:AbstractBusinessObject, bacm:BACMEntity, bacm:AbstractThing, bacm-sgy:AbstractOperatingModel, bacm:BusinessElement, bacm:BACMElement, rdfs:Resource'
     bacm-prd.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, bacm/resources.yaml, bacm-smm/resources.yaml, bacm-sgy/resources.yaml, bacm-cap/resources.yaml, bacm-prd/resources.yaml, bacm-prc/resources.yaml, bacm-cus/resources.yaml, bacm-org/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, agent/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml, lesson/resources.yaml'
 spec:
   apiVersion: 'bacm-prd.chthonios.org/v1'
@@ -2499,7 +2508,7 @@ spec:
       $id: 'https://iac.chthonios.org/json-schemas/bacm-prd-chthonios-org-v1-MerchandiseOffering'
       $schema: 'https://json-schema.org/draft/2020-12/schema'
       title: 'bacm-prd.chthonios.org/v1/MerchandiseOffering'
-      description: 'bacm-prd:MerchandiseOffering (bacm-prd:MerchandiseOffering)'
+      description: 'MerchandiseOffering (bacm-prd:MerchandiseOffering)'
       type: object
       additionalProperties: false
       properties:
@@ -2544,21 +2553,24 @@ spec:
               description: 'bacm properties whose domain is bacm-prd:MerchandiseOffering or one of its super-classes'
               additionalProperties: false
               properties:
-                description:
+                owns:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Values"
+                  description: 'owns (bacm:owns, domain rdfs:Resource, range none, no declared domain)'
+                uuid:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Values"
+                  description: 'uuid (bacm:uuid, domain rdfs:Resource, range none, no declared domain)'
+                BACMElement_description:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
-                  description: 'description (bacm:description, domain bacm:BACMElement, range xsd:string)'
-                name:
+                  description: 'BACMElement_description (bacm:BACMElement_description, domain bacm:BACMElement, range xsd:string)'
+                BACMElement_name:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
-                  description: 'name (bacm:name, domain bacm:BACMElement, range xsd:string)'
-                abstract:
+                  description: 'BACMElement_name (bacm:BACMElement_name, domain bacm:BACMElement, range xsd:string)'
+                BusinessElement_abstract:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
-                  description: 'abstract (bacm:abstract, domain bacm:BusinessElement, range xsd:boolean)'
+                  description: 'BusinessElement_abstract (bacm:BusinessElement_abstract, domain bacm:BusinessElement, range xsd:boolean)'
                 aggregates_0:
                   $ref: "https://iac.chthonios.org/json-schemas/bacm-chthonios-org-v1-BusinessElementRefs"
                   description: 'aggregates_0 (bacm:aggregates_0, domain bacm:BusinessElement, range bacm:BusinessElement)'
-                generalizes_0:
-                  $ref: "https://iac.chthonios.org/json-schemas/bacm-chthonios-org-v1-BusinessElementRefs"
-                  description: 'generalizes_0 (bacm:generalizes_0, domain bacm:BusinessElement, range bacm:BusinessElement)'
                 owns_0:
                   $ref: "https://iac.chthonios.org/json-schemas/bacm-chthonios-org-v1-BusinessElementRefs"
                   description: 'owns_0 (bacm:owns_0, domain bacm:BusinessElement, range bacm:BusinessElement)'
@@ -3732,7 +3744,7 @@ metadata:
   annotations:
     iac.chthonios.org/version: '1.0.0'
     bacm-prd.chthonios.org/class: 'bacm-prd:MerchandiseOutcome'
-    bacm-prd.chthonios.org/super-classes: 'bacm-cap:Outcome, bacm-sgy:AbstractOperatingModel, bacm:AbstractResult, bacm:BACMPlainEntity, owl:Thing, bacm:BACMEntity, bacm:BusinessElement, bacm:BACMElement, rdfs:Resource'
+    bacm-prd.chthonios.org/super-classes: 'bacm-cap:Outcome, bacm-sgy:AbstractOperatingModel, bacm:BACMPlainEntity, bacm:BACMEntity, bacm:BusinessElement, bacm:BACMElement, rdfs:Resource'
     bacm-prd.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, bacm/resources.yaml, bacm-smm/resources.yaml, bacm-sgy/resources.yaml, bacm-cap/resources.yaml, bacm-prd/resources.yaml, bacm-prc/resources.yaml, bacm-cus/resources.yaml, bacm-org/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, agent/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml, lesson/resources.yaml'
 spec:
   apiVersion: 'bacm-prd.chthonios.org/v1'
@@ -3745,7 +3757,7 @@ spec:
       $id: 'https://iac.chthonios.org/json-schemas/bacm-prd-chthonios-org-v1-MerchandiseOutcome'
       $schema: 'https://json-schema.org/draft/2020-12/schema'
       title: 'bacm-prd.chthonios.org/v1/MerchandiseOutcome'
-      description: 'bacm-prd:MerchandiseOutcome (bacm-prd:MerchandiseOutcome)'
+      description: 'MerchandiseOutcome (bacm-prd:MerchandiseOutcome)'
       type: object
       additionalProperties: false
       properties:
@@ -3790,21 +3802,24 @@ spec:
               description: 'bacm properties whose domain is bacm-prd:MerchandiseOutcome or one of its super-classes'
               additionalProperties: false
               properties:
-                description:
+                owns:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Values"
+                  description: 'owns (bacm:owns, domain rdfs:Resource, range none, no declared domain)'
+                uuid:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Values"
+                  description: 'uuid (bacm:uuid, domain rdfs:Resource, range none, no declared domain)'
+                BACMElement_description:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
-                  description: 'description (bacm:description, domain bacm:BACMElement, range xsd:string)'
-                name:
+                  description: 'BACMElement_description (bacm:BACMElement_description, domain bacm:BACMElement, range xsd:string)'
+                BACMElement_name:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
-                  description: 'name (bacm:name, domain bacm:BACMElement, range xsd:string)'
-                abstract:
+                  description: 'BACMElement_name (bacm:BACMElement_name, domain bacm:BACMElement, range xsd:string)'
+                BusinessElement_abstract:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
-                  description: 'abstract (bacm:abstract, domain bacm:BusinessElement, range xsd:boolean)'
+                  description: 'BusinessElement_abstract (bacm:BusinessElement_abstract, domain bacm:BusinessElement, range xsd:boolean)'
                 aggregates_0:
                   $ref: "https://iac.chthonios.org/json-schemas/bacm-chthonios-org-v1-BusinessElementRefs"
                   description: 'aggregates_0 (bacm:aggregates_0, domain bacm:BusinessElement, range bacm:BusinessElement)'
-                generalizes_0:
-                  $ref: "https://iac.chthonios.org/json-schemas/bacm-chthonios-org-v1-BusinessElementRefs"
-                  description: 'generalizes_0 (bacm:generalizes_0, domain bacm:BusinessElement, range bacm:BusinessElement)'
                 owns_0:
                   $ref: "https://iac.chthonios.org/json-schemas/bacm-chthonios-org-v1-BusinessElementRefs"
                   description: 'owns_0 (bacm:owns_0, domain bacm:BusinessElement, range bacm:BusinessElement)'
@@ -4978,7 +4993,7 @@ metadata:
   annotations:
     iac.chthonios.org/version: '1.0.0'
     bacm-prd.chthonios.org/class: 'bacm-prd:Offering'
-    bacm-prd.chthonios.org/super-classes: 'bacm-cap:AbstractBusinessObject, bacm:BACMPlainEntity, bacm-sgy:AbstractOperatingModel, bacm:AbstractThing, bacm:BACMEntity, owl:Thing, bacm:BusinessElement, bacm:BACMElement, rdfs:Resource'
+    bacm-prd.chthonios.org/super-classes: 'bacm-cap:InformationItem, bacm:BACMPlainEntity, bacm-cap:AbstractBusinessObject, bacm:BACMEntity, bacm:AbstractThing, bacm-sgy:AbstractOperatingModel, bacm:BusinessElement, bacm:BACMElement, rdfs:Resource'
     bacm-prd.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, bacm/resources.yaml, bacm-smm/resources.yaml, bacm-sgy/resources.yaml, bacm-cap/resources.yaml, bacm-prd/resources.yaml, bacm-prc/resources.yaml, bacm-cus/resources.yaml, bacm-org/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, agent/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml, lesson/resources.yaml'
 spec:
   apiVersion: 'bacm-prd.chthonios.org/v1'
@@ -4991,7 +5006,7 @@ spec:
       $id: 'https://iac.chthonios.org/json-schemas/bacm-prd-chthonios-org-v1-Offering'
       $schema: 'https://json-schema.org/draft/2020-12/schema'
       title: 'bacm-prd.chthonios.org/v1/Offering'
-      description: 'bacm-prd:Offering (bacm-prd:Offering)'
+      description: 'Offering (bacm-prd:Offering)'
       type: object
       additionalProperties: false
       properties:
@@ -5036,21 +5051,24 @@ spec:
               description: 'bacm properties whose domain is bacm-prd:Offering or one of its super-classes'
               additionalProperties: false
               properties:
-                description:
+                owns:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Values"
+                  description: 'owns (bacm:owns, domain rdfs:Resource, range none, no declared domain)'
+                uuid:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Values"
+                  description: 'uuid (bacm:uuid, domain rdfs:Resource, range none, no declared domain)'
+                BACMElement_description:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
-                  description: 'description (bacm:description, domain bacm:BACMElement, range xsd:string)'
-                name:
+                  description: 'BACMElement_description (bacm:BACMElement_description, domain bacm:BACMElement, range xsd:string)'
+                BACMElement_name:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
-                  description: 'name (bacm:name, domain bacm:BACMElement, range xsd:string)'
-                abstract:
+                  description: 'BACMElement_name (bacm:BACMElement_name, domain bacm:BACMElement, range xsd:string)'
+                BusinessElement_abstract:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
-                  description: 'abstract (bacm:abstract, domain bacm:BusinessElement, range xsd:boolean)'
+                  description: 'BusinessElement_abstract (bacm:BusinessElement_abstract, domain bacm:BusinessElement, range xsd:boolean)'
                 aggregates_0:
                   $ref: "https://iac.chthonios.org/json-schemas/bacm-chthonios-org-v1-BusinessElementRefs"
                   description: 'aggregates_0 (bacm:aggregates_0, domain bacm:BusinessElement, range bacm:BusinessElement)'
-                generalizes_0:
-                  $ref: "https://iac.chthonios.org/json-schemas/bacm-chthonios-org-v1-BusinessElementRefs"
-                  description: 'generalizes_0 (bacm:generalizes_0, domain bacm:BusinessElement, range bacm:BusinessElement)'
                 owns_0:
                   $ref: "https://iac.chthonios.org/json-schemas/bacm-chthonios-org-v1-BusinessElementRefs"
                   description: 'owns_0 (bacm:owns_0, domain bacm:BusinessElement, range bacm:BusinessElement)'
@@ -6224,7 +6242,7 @@ metadata:
   annotations:
     iac.chthonios.org/version: '1.0.0'
     bacm-prd.chthonios.org/class: 'bacm-prd:OutsourcedServiceOffering'
-    bacm-prd.chthonios.org/super-classes: 'bacm-prd:ProductOffering, bacm-prd:Offering, bacm-cap:AbstractBusinessObject, bacm:BACMPlainEntity, bacm-sgy:AbstractOperatingModel, bacm:AbstractThing, bacm:BACMEntity, owl:Thing, bacm:BusinessElement, bacm:BACMElement, rdfs:Resource'
+    bacm-prd.chthonios.org/super-classes: 'bacm-prd:ProductOffering, bacm-prd:Offering, bacm-cap:InformationItem, bacm:BACMPlainEntity, bacm-cap:AbstractBusinessObject, bacm:BACMEntity, bacm:AbstractThing, bacm-sgy:AbstractOperatingModel, bacm:BusinessElement, bacm:BACMElement, rdfs:Resource'
     bacm-prd.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, bacm/resources.yaml, bacm-smm/resources.yaml, bacm-sgy/resources.yaml, bacm-cap/resources.yaml, bacm-prd/resources.yaml, bacm-prc/resources.yaml, bacm-cus/resources.yaml, bacm-org/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, agent/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml, lesson/resources.yaml'
 spec:
   apiVersion: 'bacm-prd.chthonios.org/v1'
@@ -6237,7 +6255,7 @@ spec:
       $id: 'https://iac.chthonios.org/json-schemas/bacm-prd-chthonios-org-v1-OutsourcedServiceOffering'
       $schema: 'https://json-schema.org/draft/2020-12/schema'
       title: 'bacm-prd.chthonios.org/v1/OutsourcedServiceOffering'
-      description: 'bacm-prd:OutsourcedServiceOffering (bacm-prd:OutsourcedServiceOffering)'
+      description: 'OutsourcedServiceOffering (bacm-prd:OutsourcedServiceOffering)'
       type: object
       additionalProperties: false
       properties:
@@ -6282,21 +6300,24 @@ spec:
               description: 'bacm properties whose domain is bacm-prd:OutsourcedServiceOffering or one of its super-classes'
               additionalProperties: false
               properties:
-                description:
+                owns:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Values"
+                  description: 'owns (bacm:owns, domain rdfs:Resource, range none, no declared domain)'
+                uuid:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Values"
+                  description: 'uuid (bacm:uuid, domain rdfs:Resource, range none, no declared domain)'
+                BACMElement_description:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
-                  description: 'description (bacm:description, domain bacm:BACMElement, range xsd:string)'
-                name:
+                  description: 'BACMElement_description (bacm:BACMElement_description, domain bacm:BACMElement, range xsd:string)'
+                BACMElement_name:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
-                  description: 'name (bacm:name, domain bacm:BACMElement, range xsd:string)'
-                abstract:
+                  description: 'BACMElement_name (bacm:BACMElement_name, domain bacm:BACMElement, range xsd:string)'
+                BusinessElement_abstract:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
-                  description: 'abstract (bacm:abstract, domain bacm:BusinessElement, range xsd:boolean)'
+                  description: 'BusinessElement_abstract (bacm:BusinessElement_abstract, domain bacm:BusinessElement, range xsd:boolean)'
                 aggregates_0:
                   $ref: "https://iac.chthonios.org/json-schemas/bacm-chthonios-org-v1-BusinessElementRefs"
                   description: 'aggregates_0 (bacm:aggregates_0, domain bacm:BusinessElement, range bacm:BusinessElement)'
-                generalizes_0:
-                  $ref: "https://iac.chthonios.org/json-schemas/bacm-chthonios-org-v1-BusinessElementRefs"
-                  description: 'generalizes_0 (bacm:generalizes_0, domain bacm:BusinessElement, range bacm:BusinessElement)'
                 owns_0:
                   $ref: "https://iac.chthonios.org/json-schemas/bacm-chthonios-org-v1-BusinessElementRefs"
                   description: 'owns_0 (bacm:owns_0, domain bacm:BusinessElement, range bacm:BusinessElement)'
@@ -7470,7 +7491,7 @@ metadata:
   annotations:
     iac.chthonios.org/version: '1.0.0'
     bacm-prd.chthonios.org/class: 'bacm-prd:OutsourcedServiceOutcome'
-    bacm-prd.chthonios.org/super-classes: 'bacm-cap:Outcome, bacm-sgy:AbstractOperatingModel, bacm:AbstractResult, bacm:BACMPlainEntity, owl:Thing, bacm:BACMEntity, bacm:BusinessElement, bacm:BACMElement, rdfs:Resource'
+    bacm-prd.chthonios.org/super-classes: 'bacm-cap:Outcome, bacm-sgy:AbstractOperatingModel, bacm:BACMPlainEntity, bacm:BACMEntity, bacm:BusinessElement, bacm:BACMElement, rdfs:Resource'
     bacm-prd.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, bacm/resources.yaml, bacm-smm/resources.yaml, bacm-sgy/resources.yaml, bacm-cap/resources.yaml, bacm-prd/resources.yaml, bacm-prc/resources.yaml, bacm-cus/resources.yaml, bacm-org/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, agent/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml, lesson/resources.yaml'
 spec:
   apiVersion: 'bacm-prd.chthonios.org/v1'
@@ -7483,7 +7504,7 @@ spec:
       $id: 'https://iac.chthonios.org/json-schemas/bacm-prd-chthonios-org-v1-OutsourcedServiceOutcome'
       $schema: 'https://json-schema.org/draft/2020-12/schema'
       title: 'bacm-prd.chthonios.org/v1/OutsourcedServiceOutcome'
-      description: 'bacm-prd:OutsourcedServiceOutcome (bacm-prd:OutsourcedServiceOutcome)'
+      description: 'OutsourcedServiceOutcome (bacm-prd:OutsourcedServiceOutcome)'
       type: object
       additionalProperties: false
       properties:
@@ -7528,21 +7549,24 @@ spec:
               description: 'bacm properties whose domain is bacm-prd:OutsourcedServiceOutcome or one of its super-classes'
               additionalProperties: false
               properties:
-                description:
+                owns:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Values"
+                  description: 'owns (bacm:owns, domain rdfs:Resource, range none, no declared domain)'
+                uuid:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Values"
+                  description: 'uuid (bacm:uuid, domain rdfs:Resource, range none, no declared domain)'
+                BACMElement_description:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
-                  description: 'description (bacm:description, domain bacm:BACMElement, range xsd:string)'
-                name:
+                  description: 'BACMElement_description (bacm:BACMElement_description, domain bacm:BACMElement, range xsd:string)'
+                BACMElement_name:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
-                  description: 'name (bacm:name, domain bacm:BACMElement, range xsd:string)'
-                abstract:
+                  description: 'BACMElement_name (bacm:BACMElement_name, domain bacm:BACMElement, range xsd:string)'
+                BusinessElement_abstract:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
-                  description: 'abstract (bacm:abstract, domain bacm:BusinessElement, range xsd:boolean)'
+                  description: 'BusinessElement_abstract (bacm:BusinessElement_abstract, domain bacm:BusinessElement, range xsd:boolean)'
                 aggregates_0:
                   $ref: "https://iac.chthonios.org/json-schemas/bacm-chthonios-org-v1-BusinessElementRefs"
                   description: 'aggregates_0 (bacm:aggregates_0, domain bacm:BusinessElement, range bacm:BusinessElement)'
-                generalizes_0:
-                  $ref: "https://iac.chthonios.org/json-schemas/bacm-chthonios-org-v1-BusinessElementRefs"
-                  description: 'generalizes_0 (bacm:generalizes_0, domain bacm:BusinessElement, range bacm:BusinessElement)'
                 owns_0:
                   $ref: "https://iac.chthonios.org/json-schemas/bacm-chthonios-org-v1-BusinessElementRefs"
                   description: 'owns_0 (bacm:owns_0, domain bacm:BusinessElement, range bacm:BusinessElement)'
@@ -8716,7 +8740,7 @@ metadata:
   annotations:
     iac.chthonios.org/version: '1.0.0'
     bacm-prd.chthonios.org/class: 'bacm-prd:ProcurementOffering'
-    bacm-prd.chthonios.org/super-classes: 'bacm-prd:ProductOffering, bacm-prd:Offering, bacm-cap:AbstractBusinessObject, bacm:BACMPlainEntity, bacm-sgy:AbstractOperatingModel, bacm:AbstractThing, bacm:BACMEntity, owl:Thing, bacm:BusinessElement, bacm:BACMElement, rdfs:Resource'
+    bacm-prd.chthonios.org/super-classes: 'bacm-prd:ProductOffering, bacm-prd:Offering, bacm-cap:InformationItem, bacm:BACMPlainEntity, bacm-cap:AbstractBusinessObject, bacm:BACMEntity, bacm:AbstractThing, bacm-sgy:AbstractOperatingModel, bacm:BusinessElement, bacm:BACMElement, rdfs:Resource'
     bacm-prd.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, bacm/resources.yaml, bacm-smm/resources.yaml, bacm-sgy/resources.yaml, bacm-cap/resources.yaml, bacm-prd/resources.yaml, bacm-prc/resources.yaml, bacm-cus/resources.yaml, bacm-org/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, agent/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml, lesson/resources.yaml'
 spec:
   apiVersion: 'bacm-prd.chthonios.org/v1'
@@ -8729,7 +8753,7 @@ spec:
       $id: 'https://iac.chthonios.org/json-schemas/bacm-prd-chthonios-org-v1-ProcurementOffering'
       $schema: 'https://json-schema.org/draft/2020-12/schema'
       title: 'bacm-prd.chthonios.org/v1/ProcurementOffering'
-      description: 'bacm-prd:ProcurementOffering (bacm-prd:ProcurementOffering)'
+      description: 'ProcurementOffering (bacm-prd:ProcurementOffering)'
       type: object
       additionalProperties: false
       properties:
@@ -8774,21 +8798,24 @@ spec:
               description: 'bacm properties whose domain is bacm-prd:ProcurementOffering or one of its super-classes'
               additionalProperties: false
               properties:
-                description:
+                owns:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Values"
+                  description: 'owns (bacm:owns, domain rdfs:Resource, range none, no declared domain)'
+                uuid:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Values"
+                  description: 'uuid (bacm:uuid, domain rdfs:Resource, range none, no declared domain)'
+                BACMElement_description:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
-                  description: 'description (bacm:description, domain bacm:BACMElement, range xsd:string)'
-                name:
+                  description: 'BACMElement_description (bacm:BACMElement_description, domain bacm:BACMElement, range xsd:string)'
+                BACMElement_name:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
-                  description: 'name (bacm:name, domain bacm:BACMElement, range xsd:string)'
-                abstract:
+                  description: 'BACMElement_name (bacm:BACMElement_name, domain bacm:BACMElement, range xsd:string)'
+                BusinessElement_abstract:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
-                  description: 'abstract (bacm:abstract, domain bacm:BusinessElement, range xsd:boolean)'
+                  description: 'BusinessElement_abstract (bacm:BusinessElement_abstract, domain bacm:BusinessElement, range xsd:boolean)'
                 aggregates_0:
                   $ref: "https://iac.chthonios.org/json-schemas/bacm-chthonios-org-v1-BusinessElementRefs"
                   description: 'aggregates_0 (bacm:aggregates_0, domain bacm:BusinessElement, range bacm:BusinessElement)'
-                generalizes_0:
-                  $ref: "https://iac.chthonios.org/json-schemas/bacm-chthonios-org-v1-BusinessElementRefs"
-                  description: 'generalizes_0 (bacm:generalizes_0, domain bacm:BusinessElement, range bacm:BusinessElement)'
                 owns_0:
                   $ref: "https://iac.chthonios.org/json-schemas/bacm-chthonios-org-v1-BusinessElementRefs"
                   description: 'owns_0 (bacm:owns_0, domain bacm:BusinessElement, range bacm:BusinessElement)'
@@ -9962,7 +9989,7 @@ metadata:
   annotations:
     iac.chthonios.org/version: '1.0.0'
     bacm-prd.chthonios.org/class: 'bacm-prd:ProcurementOutcome'
-    bacm-prd.chthonios.org/super-classes: 'bacm-cap:Outcome, bacm-sgy:AbstractOperatingModel, bacm:AbstractResult, bacm:BACMPlainEntity, owl:Thing, bacm:BACMEntity, bacm:BusinessElement, bacm:BACMElement, rdfs:Resource'
+    bacm-prd.chthonios.org/super-classes: 'bacm-cap:Outcome, bacm-sgy:AbstractOperatingModel, bacm:BACMPlainEntity, bacm:BACMEntity, bacm:BusinessElement, bacm:BACMElement, rdfs:Resource'
     bacm-prd.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, bacm/resources.yaml, bacm-smm/resources.yaml, bacm-sgy/resources.yaml, bacm-cap/resources.yaml, bacm-prd/resources.yaml, bacm-prc/resources.yaml, bacm-cus/resources.yaml, bacm-org/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, agent/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml, lesson/resources.yaml'
 spec:
   apiVersion: 'bacm-prd.chthonios.org/v1'
@@ -9975,7 +10002,7 @@ spec:
       $id: 'https://iac.chthonios.org/json-schemas/bacm-prd-chthonios-org-v1-ProcurementOutcome'
       $schema: 'https://json-schema.org/draft/2020-12/schema'
       title: 'bacm-prd.chthonios.org/v1/ProcurementOutcome'
-      description: 'bacm-prd:ProcurementOutcome (bacm-prd:ProcurementOutcome)'
+      description: 'ProcurementOutcome (bacm-prd:ProcurementOutcome)'
       type: object
       additionalProperties: false
       properties:
@@ -10020,21 +10047,24 @@ spec:
               description: 'bacm properties whose domain is bacm-prd:ProcurementOutcome or one of its super-classes'
               additionalProperties: false
               properties:
-                description:
+                owns:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Values"
+                  description: 'owns (bacm:owns, domain rdfs:Resource, range none, no declared domain)'
+                uuid:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Values"
+                  description: 'uuid (bacm:uuid, domain rdfs:Resource, range none, no declared domain)'
+                BACMElement_description:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
-                  description: 'description (bacm:description, domain bacm:BACMElement, range xsd:string)'
-                name:
+                  description: 'BACMElement_description (bacm:BACMElement_description, domain bacm:BACMElement, range xsd:string)'
+                BACMElement_name:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
-                  description: 'name (bacm:name, domain bacm:BACMElement, range xsd:string)'
-                abstract:
+                  description: 'BACMElement_name (bacm:BACMElement_name, domain bacm:BACMElement, range xsd:string)'
+                BusinessElement_abstract:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
-                  description: 'abstract (bacm:abstract, domain bacm:BusinessElement, range xsd:boolean)'
+                  description: 'BusinessElement_abstract (bacm:BusinessElement_abstract, domain bacm:BusinessElement, range xsd:boolean)'
                 aggregates_0:
                   $ref: "https://iac.chthonios.org/json-schemas/bacm-chthonios-org-v1-BusinessElementRefs"
                   description: 'aggregates_0 (bacm:aggregates_0, domain bacm:BusinessElement, range bacm:BusinessElement)'
-                generalizes_0:
-                  $ref: "https://iac.chthonios.org/json-schemas/bacm-chthonios-org-v1-BusinessElementRefs"
-                  description: 'generalizes_0 (bacm:generalizes_0, domain bacm:BusinessElement, range bacm:BusinessElement)'
                 owns_0:
                   $ref: "https://iac.chthonios.org/json-schemas/bacm-chthonios-org-v1-BusinessElementRefs"
                   description: 'owns_0 (bacm:owns_0, domain bacm:BusinessElement, range bacm:BusinessElement)'
@@ -11208,7 +11238,7 @@ metadata:
   annotations:
     iac.chthonios.org/version: '1.0.0'
     bacm-prd.chthonios.org/class: 'bacm-prd:ProductOffering'
-    bacm-prd.chthonios.org/super-classes: 'bacm-prd:Offering, bacm-cap:AbstractBusinessObject, bacm:BACMPlainEntity, bacm-sgy:AbstractOperatingModel, bacm:AbstractThing, bacm:BACMEntity, owl:Thing, bacm:BusinessElement, bacm:BACMElement, rdfs:Resource'
+    bacm-prd.chthonios.org/super-classes: 'bacm-prd:Offering, bacm-cap:InformationItem, bacm:BACMPlainEntity, bacm-cap:AbstractBusinessObject, bacm:BACMEntity, bacm:AbstractThing, bacm-sgy:AbstractOperatingModel, bacm:BusinessElement, bacm:BACMElement, rdfs:Resource'
     bacm-prd.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, bacm/resources.yaml, bacm-smm/resources.yaml, bacm-sgy/resources.yaml, bacm-cap/resources.yaml, bacm-prd/resources.yaml, bacm-prc/resources.yaml, bacm-cus/resources.yaml, bacm-org/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, agent/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml, lesson/resources.yaml'
 spec:
   apiVersion: 'bacm-prd.chthonios.org/v1'
@@ -11221,7 +11251,7 @@ spec:
       $id: 'https://iac.chthonios.org/json-schemas/bacm-prd-chthonios-org-v1-ProductOffering'
       $schema: 'https://json-schema.org/draft/2020-12/schema'
       title: 'bacm-prd.chthonios.org/v1/ProductOffering'
-      description: 'bacm-prd:ProductOffering (bacm-prd:ProductOffering)'
+      description: 'ProductOffering (bacm-prd:ProductOffering)'
       type: object
       additionalProperties: false
       properties:
@@ -11266,21 +11296,24 @@ spec:
               description: 'bacm properties whose domain is bacm-prd:ProductOffering or one of its super-classes'
               additionalProperties: false
               properties:
-                description:
+                owns:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Values"
+                  description: 'owns (bacm:owns, domain rdfs:Resource, range none, no declared domain)'
+                uuid:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Values"
+                  description: 'uuid (bacm:uuid, domain rdfs:Resource, range none, no declared domain)'
+                BACMElement_description:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
-                  description: 'description (bacm:description, domain bacm:BACMElement, range xsd:string)'
-                name:
+                  description: 'BACMElement_description (bacm:BACMElement_description, domain bacm:BACMElement, range xsd:string)'
+                BACMElement_name:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
-                  description: 'name (bacm:name, domain bacm:BACMElement, range xsd:string)'
-                abstract:
+                  description: 'BACMElement_name (bacm:BACMElement_name, domain bacm:BACMElement, range xsd:string)'
+                BusinessElement_abstract:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
-                  description: 'abstract (bacm:abstract, domain bacm:BusinessElement, range xsd:boolean)'
+                  description: 'BusinessElement_abstract (bacm:BusinessElement_abstract, domain bacm:BusinessElement, range xsd:boolean)'
                 aggregates_0:
                   $ref: "https://iac.chthonios.org/json-schemas/bacm-chthonios-org-v1-BusinessElementRefs"
                   description: 'aggregates_0 (bacm:aggregates_0, domain bacm:BusinessElement, range bacm:BusinessElement)'
-                generalizes_0:
-                  $ref: "https://iac.chthonios.org/json-schemas/bacm-chthonios-org-v1-BusinessElementRefs"
-                  description: 'generalizes_0 (bacm:generalizes_0, domain bacm:BusinessElement, range bacm:BusinessElement)'
                 owns_0:
                   $ref: "https://iac.chthonios.org/json-schemas/bacm-chthonios-org-v1-BusinessElementRefs"
                   description: 'owns_0 (bacm:owns_0, domain bacm:BusinessElement, range bacm:BusinessElement)'
@@ -12454,7 +12487,7 @@ metadata:
   annotations:
     iac.chthonios.org/version: '1.0.0'
     bacm-prd.chthonios.org/class: 'bacm-prd:ServiceOffering'
-    bacm-prd.chthonios.org/super-classes: 'bacm-prd:ProductOffering, bacm-prd:Offering, bacm-cap:AbstractBusinessObject, bacm:BACMPlainEntity, bacm-sgy:AbstractOperatingModel, bacm:AbstractThing, bacm:BACMEntity, owl:Thing, bacm:BusinessElement, bacm:BACMElement, rdfs:Resource'
+    bacm-prd.chthonios.org/super-classes: 'bacm-prd:ProductOffering, bacm-prd:Offering, bacm-cap:InformationItem, bacm:BACMPlainEntity, bacm-cap:AbstractBusinessObject, bacm:BACMEntity, bacm:AbstractThing, bacm-sgy:AbstractOperatingModel, bacm:BusinessElement, bacm:BACMElement, rdfs:Resource'
     bacm-prd.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, bacm/resources.yaml, bacm-smm/resources.yaml, bacm-sgy/resources.yaml, bacm-cap/resources.yaml, bacm-prd/resources.yaml, bacm-prc/resources.yaml, bacm-cus/resources.yaml, bacm-org/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, agent/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml, lesson/resources.yaml'
 spec:
   apiVersion: 'bacm-prd.chthonios.org/v1'
@@ -12467,7 +12500,7 @@ spec:
       $id: 'https://iac.chthonios.org/json-schemas/bacm-prd-chthonios-org-v1-ServiceOffering'
       $schema: 'https://json-schema.org/draft/2020-12/schema'
       title: 'bacm-prd.chthonios.org/v1/ServiceOffering'
-      description: 'bacm-prd:ServiceOffering (bacm-prd:ServiceOffering)'
+      description: 'ServiceOffering (bacm-prd:ServiceOffering)'
       type: object
       additionalProperties: false
       properties:
@@ -12512,21 +12545,24 @@ spec:
               description: 'bacm properties whose domain is bacm-prd:ServiceOffering or one of its super-classes'
               additionalProperties: false
               properties:
-                description:
+                owns:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Values"
+                  description: 'owns (bacm:owns, domain rdfs:Resource, range none, no declared domain)'
+                uuid:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Values"
+                  description: 'uuid (bacm:uuid, domain rdfs:Resource, range none, no declared domain)'
+                BACMElement_description:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
-                  description: 'description (bacm:description, domain bacm:BACMElement, range xsd:string)'
-                name:
+                  description: 'BACMElement_description (bacm:BACMElement_description, domain bacm:BACMElement, range xsd:string)'
+                BACMElement_name:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
-                  description: 'name (bacm:name, domain bacm:BACMElement, range xsd:string)'
-                abstract:
+                  description: 'BACMElement_name (bacm:BACMElement_name, domain bacm:BACMElement, range xsd:string)'
+                BusinessElement_abstract:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
-                  description: 'abstract (bacm:abstract, domain bacm:BusinessElement, range xsd:boolean)'
+                  description: 'BusinessElement_abstract (bacm:BusinessElement_abstract, domain bacm:BusinessElement, range xsd:boolean)'
                 aggregates_0:
                   $ref: "https://iac.chthonios.org/json-schemas/bacm-chthonios-org-v1-BusinessElementRefs"
                   description: 'aggregates_0 (bacm:aggregates_0, domain bacm:BusinessElement, range bacm:BusinessElement)'
-                generalizes_0:
-                  $ref: "https://iac.chthonios.org/json-schemas/bacm-chthonios-org-v1-BusinessElementRefs"
-                  description: 'generalizes_0 (bacm:generalizes_0, domain bacm:BusinessElement, range bacm:BusinessElement)'
                 owns_0:
                   $ref: "https://iac.chthonios.org/json-schemas/bacm-chthonios-org-v1-BusinessElementRefs"
                   description: 'owns_0 (bacm:owns_0, domain bacm:BusinessElement, range bacm:BusinessElement)'
@@ -13700,7 +13736,7 @@ metadata:
   annotations:
     iac.chthonios.org/version: '1.0.0'
     bacm-prd.chthonios.org/class: 'bacm-prd:ServiceOutcome'
-    bacm-prd.chthonios.org/super-classes: 'bacm-cap:Outcome, bacm-sgy:AbstractOperatingModel, bacm:AbstractResult, bacm:BACMPlainEntity, owl:Thing, bacm:BACMEntity, bacm:BusinessElement, bacm:BACMElement, rdfs:Resource'
+    bacm-prd.chthonios.org/super-classes: 'bacm-cap:Outcome, bacm-sgy:AbstractOperatingModel, bacm:BACMPlainEntity, bacm:BACMEntity, bacm:BusinessElement, bacm:BACMElement, rdfs:Resource'
     bacm-prd.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, bacm/resources.yaml, bacm-smm/resources.yaml, bacm-sgy/resources.yaml, bacm-cap/resources.yaml, bacm-prd/resources.yaml, bacm-prc/resources.yaml, bacm-cus/resources.yaml, bacm-org/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, agent/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml, lesson/resources.yaml'
 spec:
   apiVersion: 'bacm-prd.chthonios.org/v1'
@@ -13713,7 +13749,7 @@ spec:
       $id: 'https://iac.chthonios.org/json-schemas/bacm-prd-chthonios-org-v1-ServiceOutcome'
       $schema: 'https://json-schema.org/draft/2020-12/schema'
       title: 'bacm-prd.chthonios.org/v1/ServiceOutcome'
-      description: 'bacm-prd:ServiceOutcome (bacm-prd:ServiceOutcome)'
+      description: 'ServiceOutcome (bacm-prd:ServiceOutcome)'
       type: object
       additionalProperties: false
       properties:
@@ -13758,21 +13794,24 @@ spec:
               description: 'bacm properties whose domain is bacm-prd:ServiceOutcome or one of its super-classes'
               additionalProperties: false
               properties:
-                description:
+                owns:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Values"
+                  description: 'owns (bacm:owns, domain rdfs:Resource, range none, no declared domain)'
+                uuid:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Values"
+                  description: 'uuid (bacm:uuid, domain rdfs:Resource, range none, no declared domain)'
+                BACMElement_description:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
-                  description: 'description (bacm:description, domain bacm:BACMElement, range xsd:string)'
-                name:
+                  description: 'BACMElement_description (bacm:BACMElement_description, domain bacm:BACMElement, range xsd:string)'
+                BACMElement_name:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
-                  description: 'name (bacm:name, domain bacm:BACMElement, range xsd:string)'
-                abstract:
+                  description: 'BACMElement_name (bacm:BACMElement_name, domain bacm:BACMElement, range xsd:string)'
+                BusinessElement_abstract:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
-                  description: 'abstract (bacm:abstract, domain bacm:BusinessElement, range xsd:boolean)'
+                  description: 'BusinessElement_abstract (bacm:BusinessElement_abstract, domain bacm:BusinessElement, range xsd:boolean)'
                 aggregates_0:
                   $ref: "https://iac.chthonios.org/json-schemas/bacm-chthonios-org-v1-BusinessElementRefs"
                   description: 'aggregates_0 (bacm:aggregates_0, domain bacm:BusinessElement, range bacm:BusinessElement)'
-                generalizes_0:
-                  $ref: "https://iac.chthonios.org/json-schemas/bacm-chthonios-org-v1-BusinessElementRefs"
-                  description: 'generalizes_0 (bacm:generalizes_0, domain bacm:BusinessElement, range bacm:BusinessElement)'
                 owns_0:
                   $ref: "https://iac.chthonios.org/json-schemas/bacm-chthonios-org-v1-BusinessElementRefs"
                   description: 'owns_0 (bacm:owns_0, domain bacm:BusinessElement, range bacm:BusinessElement)'
@@ -14946,7 +14985,7 @@ metadata:
   annotations:
     iac.chthonios.org/version: '1.0.0'
     bacm-prd.chthonios.org/class: 'bacm-prd:incorporates_1'
-    bacm-prd.chthonios.org/super-classes: 'bacm:BACMBinDirRelation, bacm:BACMRelation, bacm:BACMEntity, bacm:BusinessElement, bacm:BACMElement, owl:Thing, rdfs:Resource'
+    bacm-prd.chthonios.org/super-classes: 'bacm-cap:incorporates_0, bacm:BACMBinDirRelation, bacm:BACMRelation, bacm:BACMEntity, bacm:BusinessElement, bacm:BACMElement, rdfs:Resource'
     bacm-prd.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, bacm/resources.yaml, bacm-smm/resources.yaml, bacm-sgy/resources.yaml, bacm-cap/resources.yaml, bacm-prd/resources.yaml, bacm-prc/resources.yaml, bacm-cus/resources.yaml, bacm-org/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, agent/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml, lesson/resources.yaml'
 spec:
   apiVersion: 'bacm-prd.chthonios.org/v1'
@@ -14959,7 +14998,7 @@ spec:
       $id: 'https://iac.chthonios.org/json-schemas/bacm-prd-chthonios-org-v1-Incorporates1'
       $schema: 'https://json-schema.org/draft/2020-12/schema'
       title: 'bacm-prd.chthonios.org/v1/Incorporates1'
-      description: 'bacm-prd:incorporates_1 (bacm-prd:incorporates_1)'
+      description: 'incorporates_1 (bacm-prd:incorporates_1)'
       type: object
       additionalProperties: false
       properties:
@@ -15004,38 +15043,47 @@ spec:
               description: 'bacm properties whose domain is bacm-prd:incorporates_1 or one of its super-classes'
               additionalProperties: false
               properties:
-                description:
+                owns:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Values"
+                  description: 'owns (bacm:owns, domain rdfs:Resource, range none, no declared domain)'
+                uuid:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Values"
+                  description: 'uuid (bacm:uuid, domain rdfs:Resource, range none, no declared domain)'
+                BACMElement_description:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
-                  description: 'description (bacm:description, domain bacm:BACMElement, range xsd:string)'
-                name:
+                  description: 'BACMElement_description (bacm:BACMElement_description, domain bacm:BACMElement, range xsd:string)'
+                BACMElement_name:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
-                  description: 'name (bacm:name, domain bacm:BACMElement, range xsd:string)'
-                abstract:
+                  description: 'BACMElement_name (bacm:BACMElement_name, domain bacm:BACMElement, range xsd:string)'
+                BusinessElement_abstract:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
-                  description: 'abstract (bacm:abstract, domain bacm:BusinessElement, range xsd:boolean)'
+                  description: 'BusinessElement_abstract (bacm:BusinessElement_abstract, domain bacm:BusinessElement, range xsd:boolean)'
                 aggregates_0:
                   $ref: "https://iac.chthonios.org/json-schemas/bacm-chthonios-org-v1-BusinessElementRefs"
                   description: 'aggregates_0 (bacm:aggregates_0, domain bacm:BusinessElement, range bacm:BusinessElement)'
-                generalizes_0:
-                  $ref: "https://iac.chthonios.org/json-schemas/bacm-chthonios-org-v1-BusinessElementRefs"
-                  description: 'generalizes_0 (bacm:generalizes_0, domain bacm:BusinessElement, range bacm:BusinessElement)'
                 owns_0:
                   $ref: "https://iac.chthonios.org/json-schemas/bacm-chthonios-org-v1-BusinessElementRefs"
                   description: 'owns_0 (bacm:owns_0, domain bacm:BusinessElement, range bacm:BusinessElement)'
-                BACMRelEntity:
+                BACMRelation_BACMRelEntity:
                   $ref: "https://iac.chthonios.org/json-schemas/bacm-chthonios-org-v1-BACMEntityRefs"
-                  description: 'BACMRelEntity (bacm:BACMRelEntity, domain bacm:BACMRelation, range bacm:BACMEntity)'
-                BACMRelFromEntity:
+                  description: 'BACMRelation_BACMRelEntity (bacm:BACMRelation_BACMRelEntity, domain bacm:BACMRelation, range bacm:BACMEntity)'
+                BACMBinDirRelation_BACMRelFromEntity:
                   $ref: "https://iac.chthonios.org/json-schemas/bacm-chthonios-org-v1-BACMEntityRefs"
-                  description: 'BACMRelFromEntity (bacm:BACMRelFromEntity, domain bacm:BACMBinDirRelation, range bacm:BACMEntity)'
-                BACMRelToEntity:
+                  description: 'BACMBinDirRelation_BACMRelFromEntity (bacm:BACMBinDirRelation_BACMRelFromEntity, domain bacm:BACMBinDirRelation, range bacm:BACMEntity)'
+                BACMBinDirRelation_BACMRelToEntity:
                   $ref: "https://iac.chthonios.org/json-schemas/bacm-chthonios-org-v1-BACMEntityRefs"
-                  description: 'BACMRelToEntity (bacm:BACMRelToEntity, domain bacm:BACMBinDirRelation, range bacm:BACMEntity)'
+                  description: 'BACMBinDirRelation_BACMRelToEntity (bacm:BACMBinDirRelation_BACMRelToEntity, domain bacm:BACMBinDirRelation, range bacm:BACMEntity)'
             bacm-cap:
               type: object
               description: 'bacm-cap properties whose domain is bacm-prd:incorporates_1 or one of its super-classes'
               additionalProperties: false
-              properties: {}
+              properties:
+                incorporates_0_from_incorporates_0:
+                  $ref: "https://iac.chthonios.org/json-schemas/bacm-prd-chthonios-org-v1-ProductOfferingRefs"
+                  description: 'incorporates_0_from_incorporates_0 (bacm-cap:incorporates_0_from_incorporates_0, domain bacm-cap:incorporates_0, range bacm-prd:ProductOffering)'
+                incorporates_0_to_incorporates_0:
+                  $ref: "https://iac.chthonios.org/json-schemas/bacm-cap-chthonios-org-v1-OutcomeRefs"
+                  description: 'incorporates_0_to_incorporates_0 (bacm-cap:incorporates_0_to_incorporates_0, domain bacm-cap:incorporates_0, range bacm-cap:Outcome)'
             bacm-cus:
               type: object
               description: 'bacm-cus properties whose domain is bacm-prd:incorporates_1 or one of its super-classes'
@@ -15056,12 +15104,12 @@ spec:
               description: 'bacm-prd properties whose domain is bacm-prd:incorporates_1 or one of its super-classes'
               additionalProperties: false
               properties:
-                from_incorporates_1:
+                incorporates_1_from_incorporates_1:
                   $ref: "https://iac.chthonios.org/json-schemas/bacm-prd-chthonios-org-v1-ProcurementOfferingRefs"
-                  description: 'from_incorporates_1 (bacm-prd:from_incorporates_1, domain bacm-prd:incorporates_1, range bacm-prd:ProcurementOffering)'
-                to_incorporates_1:
+                  description: 'incorporates_1_from_incorporates_1 (bacm-prd:incorporates_1_from_incorporates_1, domain bacm-prd:incorporates_1, range bacm-prd:ProcurementOffering)'
+                incorporates_1_to_incorporates_1:
                   $ref: "https://iac.chthonios.org/json-schemas/bacm-prd-chthonios-org-v1-ProcurementOutcomeRefs"
-                  description: 'to_incorporates_1 (bacm-prd:to_incorporates_1, domain bacm-prd:incorporates_1, range bacm-prd:ProcurementOutcome)'
+                  description: 'incorporates_1_to_incorporates_1 (bacm-prd:incorporates_1_to_incorporates_1, domain bacm-prd:incorporates_1, range bacm-prd:ProcurementOutcome)'
             bacm-sgy:
               type: object
               description: 'bacm-sgy properties whose domain is bacm-prd:incorporates_1 or one of its super-classes'
@@ -16207,7 +16255,7 @@ metadata:
   annotations:
     iac.chthonios.org/version: '1.0.0'
     bacm-prd.chthonios.org/class: 'bacm-prd:incorporates_2'
-    bacm-prd.chthonios.org/super-classes: 'bacm:BACMBinDirRelation, bacm:BACMRelation, bacm:BACMEntity, bacm:BusinessElement, bacm:BACMElement, owl:Thing, rdfs:Resource'
+    bacm-prd.chthonios.org/super-classes: 'bacm-cap:incorporates_0, bacm:BACMBinDirRelation, bacm:BACMRelation, bacm:BACMEntity, bacm:BusinessElement, bacm:BACMElement, rdfs:Resource'
     bacm-prd.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, bacm/resources.yaml, bacm-smm/resources.yaml, bacm-sgy/resources.yaml, bacm-cap/resources.yaml, bacm-prd/resources.yaml, bacm-prc/resources.yaml, bacm-cus/resources.yaml, bacm-org/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, agent/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml, lesson/resources.yaml'
 spec:
   apiVersion: 'bacm-prd.chthonios.org/v1'
@@ -16220,7 +16268,7 @@ spec:
       $id: 'https://iac.chthonios.org/json-schemas/bacm-prd-chthonios-org-v1-Incorporates2'
       $schema: 'https://json-schema.org/draft/2020-12/schema'
       title: 'bacm-prd.chthonios.org/v1/Incorporates2'
-      description: 'bacm-prd:incorporates_2 (bacm-prd:incorporates_2)'
+      description: 'incorporates_2 (bacm-prd:incorporates_2)'
       type: object
       additionalProperties: false
       properties:
@@ -16265,38 +16313,47 @@ spec:
               description: 'bacm properties whose domain is bacm-prd:incorporates_2 or one of its super-classes'
               additionalProperties: false
               properties:
-                description:
+                owns:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Values"
+                  description: 'owns (bacm:owns, domain rdfs:Resource, range none, no declared domain)'
+                uuid:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Values"
+                  description: 'uuid (bacm:uuid, domain rdfs:Resource, range none, no declared domain)'
+                BACMElement_description:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
-                  description: 'description (bacm:description, domain bacm:BACMElement, range xsd:string)'
-                name:
+                  description: 'BACMElement_description (bacm:BACMElement_description, domain bacm:BACMElement, range xsd:string)'
+                BACMElement_name:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
-                  description: 'name (bacm:name, domain bacm:BACMElement, range xsd:string)'
-                abstract:
+                  description: 'BACMElement_name (bacm:BACMElement_name, domain bacm:BACMElement, range xsd:string)'
+                BusinessElement_abstract:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
-                  description: 'abstract (bacm:abstract, domain bacm:BusinessElement, range xsd:boolean)'
+                  description: 'BusinessElement_abstract (bacm:BusinessElement_abstract, domain bacm:BusinessElement, range xsd:boolean)'
                 aggregates_0:
                   $ref: "https://iac.chthonios.org/json-schemas/bacm-chthonios-org-v1-BusinessElementRefs"
                   description: 'aggregates_0 (bacm:aggregates_0, domain bacm:BusinessElement, range bacm:BusinessElement)'
-                generalizes_0:
-                  $ref: "https://iac.chthonios.org/json-schemas/bacm-chthonios-org-v1-BusinessElementRefs"
-                  description: 'generalizes_0 (bacm:generalizes_0, domain bacm:BusinessElement, range bacm:BusinessElement)'
                 owns_0:
                   $ref: "https://iac.chthonios.org/json-schemas/bacm-chthonios-org-v1-BusinessElementRefs"
                   description: 'owns_0 (bacm:owns_0, domain bacm:BusinessElement, range bacm:BusinessElement)'
-                BACMRelEntity:
+                BACMRelation_BACMRelEntity:
                   $ref: "https://iac.chthonios.org/json-schemas/bacm-chthonios-org-v1-BACMEntityRefs"
-                  description: 'BACMRelEntity (bacm:BACMRelEntity, domain bacm:BACMRelation, range bacm:BACMEntity)'
-                BACMRelFromEntity:
+                  description: 'BACMRelation_BACMRelEntity (bacm:BACMRelation_BACMRelEntity, domain bacm:BACMRelation, range bacm:BACMEntity)'
+                BACMBinDirRelation_BACMRelFromEntity:
                   $ref: "https://iac.chthonios.org/json-schemas/bacm-chthonios-org-v1-BACMEntityRefs"
-                  description: 'BACMRelFromEntity (bacm:BACMRelFromEntity, domain bacm:BACMBinDirRelation, range bacm:BACMEntity)'
-                BACMRelToEntity:
+                  description: 'BACMBinDirRelation_BACMRelFromEntity (bacm:BACMBinDirRelation_BACMRelFromEntity, domain bacm:BACMBinDirRelation, range bacm:BACMEntity)'
+                BACMBinDirRelation_BACMRelToEntity:
                   $ref: "https://iac.chthonios.org/json-schemas/bacm-chthonios-org-v1-BACMEntityRefs"
-                  description: 'BACMRelToEntity (bacm:BACMRelToEntity, domain bacm:BACMBinDirRelation, range bacm:BACMEntity)'
+                  description: 'BACMBinDirRelation_BACMRelToEntity (bacm:BACMBinDirRelation_BACMRelToEntity, domain bacm:BACMBinDirRelation, range bacm:BACMEntity)'
             bacm-cap:
               type: object
               description: 'bacm-cap properties whose domain is bacm-prd:incorporates_2 or one of its super-classes'
               additionalProperties: false
-              properties: {}
+              properties:
+                incorporates_0_from_incorporates_0:
+                  $ref: "https://iac.chthonios.org/json-schemas/bacm-prd-chthonios-org-v1-ProductOfferingRefs"
+                  description: 'incorporates_0_from_incorporates_0 (bacm-cap:incorporates_0_from_incorporates_0, domain bacm-cap:incorporates_0, range bacm-prd:ProductOffering)'
+                incorporates_0_to_incorporates_0:
+                  $ref: "https://iac.chthonios.org/json-schemas/bacm-cap-chthonios-org-v1-OutcomeRefs"
+                  description: 'incorporates_0_to_incorporates_0 (bacm-cap:incorporates_0_to_incorporates_0, domain bacm-cap:incorporates_0, range bacm-cap:Outcome)'
             bacm-cus:
               type: object
               description: 'bacm-cus properties whose domain is bacm-prd:incorporates_2 or one of its super-classes'
@@ -16317,12 +16374,12 @@ spec:
               description: 'bacm-prd properties whose domain is bacm-prd:incorporates_2 or one of its super-classes'
               additionalProperties: false
               properties:
-                from_incorporates_2:
+                incorporates_2_from_incorporates_2:
                   $ref: "https://iac.chthonios.org/json-schemas/bacm-prd-chthonios-org-v1-MerchandiseOfferingRefs"
-                  description: 'from_incorporates_2 (bacm-prd:from_incorporates_2, domain bacm-prd:incorporates_2, range bacm-prd:MerchandiseOffering)'
-                to_incorporates_2:
+                  description: 'incorporates_2_from_incorporates_2 (bacm-prd:incorporates_2_from_incorporates_2, domain bacm-prd:incorporates_2, range bacm-prd:MerchandiseOffering)'
+                incorporates_2_to_incorporates_2:
                   $ref: "https://iac.chthonios.org/json-schemas/bacm-prd-chthonios-org-v1-MerchandiseOutcomeRefs"
-                  description: 'to_incorporates_2 (bacm-prd:to_incorporates_2, domain bacm-prd:incorporates_2, range bacm-prd:MerchandiseOutcome)'
+                  description: 'incorporates_2_to_incorporates_2 (bacm-prd:incorporates_2_to_incorporates_2, domain bacm-prd:incorporates_2, range bacm-prd:MerchandiseOutcome)'
             bacm-sgy:
               type: object
               description: 'bacm-sgy properties whose domain is bacm-prd:incorporates_2 or one of its super-classes'
@@ -17468,7 +17525,7 @@ metadata:
   annotations:
     iac.chthonios.org/version: '1.0.0'
     bacm-prd.chthonios.org/class: 'bacm-prd:incorporates_3'
-    bacm-prd.chthonios.org/super-classes: 'bacm:BACMBinDirRelation, bacm:BACMRelation, bacm:BACMEntity, bacm:BusinessElement, bacm:BACMElement, owl:Thing, rdfs:Resource'
+    bacm-prd.chthonios.org/super-classes: 'bacm-cap:incorporates_0, bacm:BACMBinDirRelation, bacm:BACMRelation, bacm:BACMEntity, bacm:BusinessElement, bacm:BACMElement, rdfs:Resource'
     bacm-prd.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, bacm/resources.yaml, bacm-smm/resources.yaml, bacm-sgy/resources.yaml, bacm-cap/resources.yaml, bacm-prd/resources.yaml, bacm-prc/resources.yaml, bacm-cus/resources.yaml, bacm-org/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, agent/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml, lesson/resources.yaml'
 spec:
   apiVersion: 'bacm-prd.chthonios.org/v1'
@@ -17481,7 +17538,7 @@ spec:
       $id: 'https://iac.chthonios.org/json-schemas/bacm-prd-chthonios-org-v1-Incorporates3'
       $schema: 'https://json-schema.org/draft/2020-12/schema'
       title: 'bacm-prd.chthonios.org/v1/Incorporates3'
-      description: 'bacm-prd:incorporates_3 (bacm-prd:incorporates_3)'
+      description: 'incorporates_3 (bacm-prd:incorporates_3)'
       type: object
       additionalProperties: false
       properties:
@@ -17526,38 +17583,47 @@ spec:
               description: 'bacm properties whose domain is bacm-prd:incorporates_3 or one of its super-classes'
               additionalProperties: false
               properties:
-                description:
+                owns:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Values"
+                  description: 'owns (bacm:owns, domain rdfs:Resource, range none, no declared domain)'
+                uuid:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Values"
+                  description: 'uuid (bacm:uuid, domain rdfs:Resource, range none, no declared domain)'
+                BACMElement_description:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
-                  description: 'description (bacm:description, domain bacm:BACMElement, range xsd:string)'
-                name:
+                  description: 'BACMElement_description (bacm:BACMElement_description, domain bacm:BACMElement, range xsd:string)'
+                BACMElement_name:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
-                  description: 'name (bacm:name, domain bacm:BACMElement, range xsd:string)'
-                abstract:
+                  description: 'BACMElement_name (bacm:BACMElement_name, domain bacm:BACMElement, range xsd:string)'
+                BusinessElement_abstract:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
-                  description: 'abstract (bacm:abstract, domain bacm:BusinessElement, range xsd:boolean)'
+                  description: 'BusinessElement_abstract (bacm:BusinessElement_abstract, domain bacm:BusinessElement, range xsd:boolean)'
                 aggregates_0:
                   $ref: "https://iac.chthonios.org/json-schemas/bacm-chthonios-org-v1-BusinessElementRefs"
                   description: 'aggregates_0 (bacm:aggregates_0, domain bacm:BusinessElement, range bacm:BusinessElement)'
-                generalizes_0:
-                  $ref: "https://iac.chthonios.org/json-schemas/bacm-chthonios-org-v1-BusinessElementRefs"
-                  description: 'generalizes_0 (bacm:generalizes_0, domain bacm:BusinessElement, range bacm:BusinessElement)'
                 owns_0:
                   $ref: "https://iac.chthonios.org/json-schemas/bacm-chthonios-org-v1-BusinessElementRefs"
                   description: 'owns_0 (bacm:owns_0, domain bacm:BusinessElement, range bacm:BusinessElement)'
-                BACMRelEntity:
+                BACMRelation_BACMRelEntity:
                   $ref: "https://iac.chthonios.org/json-schemas/bacm-chthonios-org-v1-BACMEntityRefs"
-                  description: 'BACMRelEntity (bacm:BACMRelEntity, domain bacm:BACMRelation, range bacm:BACMEntity)'
-                BACMRelFromEntity:
+                  description: 'BACMRelation_BACMRelEntity (bacm:BACMRelation_BACMRelEntity, domain bacm:BACMRelation, range bacm:BACMEntity)'
+                BACMBinDirRelation_BACMRelFromEntity:
                   $ref: "https://iac.chthonios.org/json-schemas/bacm-chthonios-org-v1-BACMEntityRefs"
-                  description: 'BACMRelFromEntity (bacm:BACMRelFromEntity, domain bacm:BACMBinDirRelation, range bacm:BACMEntity)'
-                BACMRelToEntity:
+                  description: 'BACMBinDirRelation_BACMRelFromEntity (bacm:BACMBinDirRelation_BACMRelFromEntity, domain bacm:BACMBinDirRelation, range bacm:BACMEntity)'
+                BACMBinDirRelation_BACMRelToEntity:
                   $ref: "https://iac.chthonios.org/json-schemas/bacm-chthonios-org-v1-BACMEntityRefs"
-                  description: 'BACMRelToEntity (bacm:BACMRelToEntity, domain bacm:BACMBinDirRelation, range bacm:BACMEntity)'
+                  description: 'BACMBinDirRelation_BACMRelToEntity (bacm:BACMBinDirRelation_BACMRelToEntity, domain bacm:BACMBinDirRelation, range bacm:BACMEntity)'
             bacm-cap:
               type: object
               description: 'bacm-cap properties whose domain is bacm-prd:incorporates_3 or one of its super-classes'
               additionalProperties: false
-              properties: {}
+              properties:
+                incorporates_0_from_incorporates_0:
+                  $ref: "https://iac.chthonios.org/json-schemas/bacm-prd-chthonios-org-v1-ProductOfferingRefs"
+                  description: 'incorporates_0_from_incorporates_0 (bacm-cap:incorporates_0_from_incorporates_0, domain bacm-cap:incorporates_0, range bacm-prd:ProductOffering)'
+                incorporates_0_to_incorporates_0:
+                  $ref: "https://iac.chthonios.org/json-schemas/bacm-cap-chthonios-org-v1-OutcomeRefs"
+                  description: 'incorporates_0_to_incorporates_0 (bacm-cap:incorporates_0_to_incorporates_0, domain bacm-cap:incorporates_0, range bacm-cap:Outcome)'
             bacm-cus:
               type: object
               description: 'bacm-cus properties whose domain is bacm-prd:incorporates_3 or one of its super-classes'
@@ -17578,12 +17644,12 @@ spec:
               description: 'bacm-prd properties whose domain is bacm-prd:incorporates_3 or one of its super-classes'
               additionalProperties: false
               properties:
-                from_incorporates_3:
+                incorporates_3_from_incorporates_3:
                   $ref: "https://iac.chthonios.org/json-schemas/bacm-prd-chthonios-org-v1-ServiceOfferingRefs"
-                  description: 'from_incorporates_3 (bacm-prd:from_incorporates_3, domain bacm-prd:incorporates_3, range bacm-prd:ServiceOffering)'
-                to_incorporates_3:
+                  description: 'incorporates_3_from_incorporates_3 (bacm-prd:incorporates_3_from_incorporates_3, domain bacm-prd:incorporates_3, range bacm-prd:ServiceOffering)'
+                incorporates_3_to_incorporates_3:
                   $ref: "https://iac.chthonios.org/json-schemas/bacm-prd-chthonios-org-v1-ServiceOutcomeRefs"
-                  description: 'to_incorporates_3 (bacm-prd:to_incorporates_3, domain bacm-prd:incorporates_3, range bacm-prd:ServiceOutcome)'
+                  description: 'incorporates_3_to_incorporates_3 (bacm-prd:incorporates_3_to_incorporates_3, domain bacm-prd:incorporates_3, range bacm-prd:ServiceOutcome)'
             bacm-sgy:
               type: object
               description: 'bacm-sgy properties whose domain is bacm-prd:incorporates_3 or one of its super-classes'
@@ -18729,7 +18795,7 @@ metadata:
   annotations:
     iac.chthonios.org/version: '1.0.0'
     bacm-prd.chthonios.org/class: 'bacm-prd:incorporates_4'
-    bacm-prd.chthonios.org/super-classes: 'bacm:BACMBinDirRelation, bacm:BACMRelation, bacm:BACMEntity, bacm:BusinessElement, bacm:BACMElement, owl:Thing, rdfs:Resource'
+    bacm-prd.chthonios.org/super-classes: 'bacm-cap:incorporates_0, bacm:BACMBinDirRelation, bacm:BACMRelation, bacm:BACMEntity, bacm:BusinessElement, bacm:BACMElement, rdfs:Resource'
     bacm-prd.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, bacm/resources.yaml, bacm-smm/resources.yaml, bacm-sgy/resources.yaml, bacm-cap/resources.yaml, bacm-prd/resources.yaml, bacm-prc/resources.yaml, bacm-cus/resources.yaml, bacm-org/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, agent/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml, lesson/resources.yaml'
 spec:
   apiVersion: 'bacm-prd.chthonios.org/v1'
@@ -18742,7 +18808,7 @@ spec:
       $id: 'https://iac.chthonios.org/json-schemas/bacm-prd-chthonios-org-v1-Incorporates4'
       $schema: 'https://json-schema.org/draft/2020-12/schema'
       title: 'bacm-prd.chthonios.org/v1/Incorporates4'
-      description: 'bacm-prd:incorporates_4 (bacm-prd:incorporates_4)'
+      description: 'incorporates_4 (bacm-prd:incorporates_4)'
       type: object
       additionalProperties: false
       properties:
@@ -18787,38 +18853,47 @@ spec:
               description: 'bacm properties whose domain is bacm-prd:incorporates_4 or one of its super-classes'
               additionalProperties: false
               properties:
-                description:
+                owns:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Values"
+                  description: 'owns (bacm:owns, domain rdfs:Resource, range none, no declared domain)'
+                uuid:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Values"
+                  description: 'uuid (bacm:uuid, domain rdfs:Resource, range none, no declared domain)'
+                BACMElement_description:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
-                  description: 'description (bacm:description, domain bacm:BACMElement, range xsd:string)'
-                name:
+                  description: 'BACMElement_description (bacm:BACMElement_description, domain bacm:BACMElement, range xsd:string)'
+                BACMElement_name:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
-                  description: 'name (bacm:name, domain bacm:BACMElement, range xsd:string)'
-                abstract:
+                  description: 'BACMElement_name (bacm:BACMElement_name, domain bacm:BACMElement, range xsd:string)'
+                BusinessElement_abstract:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
-                  description: 'abstract (bacm:abstract, domain bacm:BusinessElement, range xsd:boolean)'
+                  description: 'BusinessElement_abstract (bacm:BusinessElement_abstract, domain bacm:BusinessElement, range xsd:boolean)'
                 aggregates_0:
                   $ref: "https://iac.chthonios.org/json-schemas/bacm-chthonios-org-v1-BusinessElementRefs"
                   description: 'aggregates_0 (bacm:aggregates_0, domain bacm:BusinessElement, range bacm:BusinessElement)'
-                generalizes_0:
-                  $ref: "https://iac.chthonios.org/json-schemas/bacm-chthonios-org-v1-BusinessElementRefs"
-                  description: 'generalizes_0 (bacm:generalizes_0, domain bacm:BusinessElement, range bacm:BusinessElement)'
                 owns_0:
                   $ref: "https://iac.chthonios.org/json-schemas/bacm-chthonios-org-v1-BusinessElementRefs"
                   description: 'owns_0 (bacm:owns_0, domain bacm:BusinessElement, range bacm:BusinessElement)'
-                BACMRelEntity:
+                BACMRelation_BACMRelEntity:
                   $ref: "https://iac.chthonios.org/json-schemas/bacm-chthonios-org-v1-BACMEntityRefs"
-                  description: 'BACMRelEntity (bacm:BACMRelEntity, domain bacm:BACMRelation, range bacm:BACMEntity)'
-                BACMRelFromEntity:
+                  description: 'BACMRelation_BACMRelEntity (bacm:BACMRelation_BACMRelEntity, domain bacm:BACMRelation, range bacm:BACMEntity)'
+                BACMBinDirRelation_BACMRelFromEntity:
                   $ref: "https://iac.chthonios.org/json-schemas/bacm-chthonios-org-v1-BACMEntityRefs"
-                  description: 'BACMRelFromEntity (bacm:BACMRelFromEntity, domain bacm:BACMBinDirRelation, range bacm:BACMEntity)'
-                BACMRelToEntity:
+                  description: 'BACMBinDirRelation_BACMRelFromEntity (bacm:BACMBinDirRelation_BACMRelFromEntity, domain bacm:BACMBinDirRelation, range bacm:BACMEntity)'
+                BACMBinDirRelation_BACMRelToEntity:
                   $ref: "https://iac.chthonios.org/json-schemas/bacm-chthonios-org-v1-BACMEntityRefs"
-                  description: 'BACMRelToEntity (bacm:BACMRelToEntity, domain bacm:BACMBinDirRelation, range bacm:BACMEntity)'
+                  description: 'BACMBinDirRelation_BACMRelToEntity (bacm:BACMBinDirRelation_BACMRelToEntity, domain bacm:BACMBinDirRelation, range bacm:BACMEntity)'
             bacm-cap:
               type: object
               description: 'bacm-cap properties whose domain is bacm-prd:incorporates_4 or one of its super-classes'
               additionalProperties: false
-              properties: {}
+              properties:
+                incorporates_0_from_incorporates_0:
+                  $ref: "https://iac.chthonios.org/json-schemas/bacm-prd-chthonios-org-v1-ProductOfferingRefs"
+                  description: 'incorporates_0_from_incorporates_0 (bacm-cap:incorporates_0_from_incorporates_0, domain bacm-cap:incorporates_0, range bacm-prd:ProductOffering)'
+                incorporates_0_to_incorporates_0:
+                  $ref: "https://iac.chthonios.org/json-schemas/bacm-cap-chthonios-org-v1-OutcomeRefs"
+                  description: 'incorporates_0_to_incorporates_0 (bacm-cap:incorporates_0_to_incorporates_0, domain bacm-cap:incorporates_0, range bacm-cap:Outcome)'
             bacm-cus:
               type: object
               description: 'bacm-cus properties whose domain is bacm-prd:incorporates_4 or one of its super-classes'
@@ -18839,12 +18914,12 @@ spec:
               description: 'bacm-prd properties whose domain is bacm-prd:incorporates_4 or one of its super-classes'
               additionalProperties: false
               properties:
-                from_incorporates_4:
+                incorporates_4_from_incorporates_4:
                   $ref: "https://iac.chthonios.org/json-schemas/bacm-prd-chthonios-org-v1-OutsourcedServiceOfferingRefs"
-                  description: 'from_incorporates_4 (bacm-prd:from_incorporates_4, domain bacm-prd:incorporates_4, range bacm-prd:OutsourcedServiceOffering)'
-                to_incorporates_4:
+                  description: 'incorporates_4_from_incorporates_4 (bacm-prd:incorporates_4_from_incorporates_4, domain bacm-prd:incorporates_4, range bacm-prd:OutsourcedServiceOffering)'
+                incorporates_4_to_incorporates_4:
                   $ref: "https://iac.chthonios.org/json-schemas/bacm-prd-chthonios-org-v1-OutsourcedServiceOutcomeRefs"
-                  description: 'to_incorporates_4 (bacm-prd:to_incorporates_4, domain bacm-prd:incorporates_4, range bacm-prd:OutsourcedServiceOutcome)'
+                  description: 'incorporates_4_to_incorporates_4 (bacm-prd:incorporates_4_to_incorporates_4, domain bacm-prd:incorporates_4, range bacm-prd:OutsourcedServiceOutcome)'
             bacm-sgy:
               type: object
               description: 'bacm-sgy properties whose domain is bacm-prd:incorporates_4 or one of its super-classes'
@@ -19990,7 +20065,7 @@ metadata:
   annotations:
     iac.chthonios.org/version: '1.0.0'
     bacm-prd.chthonios.org/class: 'bacm-prd:specifies'
-    bacm-prd.chthonios.org/super-classes: 'bacm:BACMBinDirRelation, bacm:BACMRelation, bacm:BACMEntity, bacm:BusinessElement, bacm:BACMElement, owl:Thing, rdfs:Resource'
+    bacm-prd.chthonios.org/super-classes: 'bacm:BACMBinDirRelation, bacm:BACMRelation, bacm:BACMEntity, bacm:BusinessElement, bacm:BACMElement, rdfs:Resource'
     bacm-prd.chthonios.org/generated-from: 'rdfs/resources.yaml, rdf/resources.yaml, dcam/resources.yaml, dc/resources.yaml, dcterms/resources.yaml, dcmitype/resources.yaml, xsd/resources.yaml, owl/resources.yaml, skos/resources.yaml, skosxl/resources.yaml, foaf/resources.yaml, vann/resources.yaml, prov/resources.yaml, time/resources.yaml, vcard/resources.yaml, org/resources.yaml, dcat/resources.yaml, rfc/resources.yaml, bcp14/resources.yaml, bibo/resources.yaml, eval/resources.yaml, oslc/resources.yaml, oslc-rm/resources.yaml, oslc-qm/resources.yaml, oslc-cm/resources.yaml, oslc-config/resources.yaml, sdlc/resources.yaml, eai/resources.yaml, bacm/resources.yaml, bacm-smm/resources.yaml, bacm-sgy/resources.yaml, bacm-cap/resources.yaml, bacm-prd/resources.yaml, bacm-prc/resources.yaml, bacm-cus/resources.yaml, bacm-org/resources.yaml, togaf/resources.yaml, babok/resources.yaml, pmbok/resources.yaml, kit/resources.yaml, agent/resources.yaml, memory/resources.yaml, commitment/resources.yaml, claim/resources.yaml, lesson/resources.yaml'
 spec:
   apiVersion: 'bacm-prd.chthonios.org/v1'
@@ -20003,7 +20078,7 @@ spec:
       $id: 'https://iac.chthonios.org/json-schemas/bacm-prd-chthonios-org-v1-Specifies'
       $schema: 'https://json-schema.org/draft/2020-12/schema'
       title: 'bacm-prd.chthonios.org/v1/Specifies'
-      description: 'bacm-prd:specifies (bacm-prd:specifies)'
+      description: 'specifies (bacm-prd:specifies)'
       type: object
       additionalProperties: false
       properties:
@@ -20048,33 +20123,36 @@ spec:
               description: 'bacm properties whose domain is bacm-prd:specifies or one of its super-classes'
               additionalProperties: false
               properties:
-                description:
+                owns:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Values"
+                  description: 'owns (bacm:owns, domain rdfs:Resource, range none, no declared domain)'
+                uuid:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Values"
+                  description: 'uuid (bacm:uuid, domain rdfs:Resource, range none, no declared domain)'
+                BACMElement_description:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
-                  description: 'description (bacm:description, domain bacm:BACMElement, range xsd:string)'
-                name:
+                  description: 'BACMElement_description (bacm:BACMElement_description, domain bacm:BACMElement, range xsd:string)'
+                BACMElement_name:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
-                  description: 'name (bacm:name, domain bacm:BACMElement, range xsd:string)'
-                abstract:
+                  description: 'BACMElement_name (bacm:BACMElement_name, domain bacm:BACMElement, range xsd:string)'
+                BusinessElement_abstract:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
-                  description: 'abstract (bacm:abstract, domain bacm:BusinessElement, range xsd:boolean)'
+                  description: 'BusinessElement_abstract (bacm:BusinessElement_abstract, domain bacm:BusinessElement, range xsd:boolean)'
                 aggregates_0:
                   $ref: "https://iac.chthonios.org/json-schemas/bacm-chthonios-org-v1-BusinessElementRefs"
                   description: 'aggregates_0 (bacm:aggregates_0, domain bacm:BusinessElement, range bacm:BusinessElement)'
-                generalizes_0:
-                  $ref: "https://iac.chthonios.org/json-schemas/bacm-chthonios-org-v1-BusinessElementRefs"
-                  description: 'generalizes_0 (bacm:generalizes_0, domain bacm:BusinessElement, range bacm:BusinessElement)'
                 owns_0:
                   $ref: "https://iac.chthonios.org/json-schemas/bacm-chthonios-org-v1-BusinessElementRefs"
                   description: 'owns_0 (bacm:owns_0, domain bacm:BusinessElement, range bacm:BusinessElement)'
-                BACMRelEntity:
+                BACMRelation_BACMRelEntity:
                   $ref: "https://iac.chthonios.org/json-schemas/bacm-chthonios-org-v1-BACMEntityRefs"
-                  description: 'BACMRelEntity (bacm:BACMRelEntity, domain bacm:BACMRelation, range bacm:BACMEntity)'
-                BACMRelFromEntity:
+                  description: 'BACMRelation_BACMRelEntity (bacm:BACMRelation_BACMRelEntity, domain bacm:BACMRelation, range bacm:BACMEntity)'
+                BACMBinDirRelation_BACMRelFromEntity:
                   $ref: "https://iac.chthonios.org/json-schemas/bacm-chthonios-org-v1-BACMEntityRefs"
-                  description: 'BACMRelFromEntity (bacm:BACMRelFromEntity, domain bacm:BACMBinDirRelation, range bacm:BACMEntity)'
-                BACMRelToEntity:
+                  description: 'BACMBinDirRelation_BACMRelFromEntity (bacm:BACMBinDirRelation_BACMRelFromEntity, domain bacm:BACMBinDirRelation, range bacm:BACMEntity)'
+                BACMBinDirRelation_BACMRelToEntity:
                   $ref: "https://iac.chthonios.org/json-schemas/bacm-chthonios-org-v1-BACMEntityRefs"
-                  description: 'BACMRelToEntity (bacm:BACMRelToEntity, domain bacm:BACMBinDirRelation, range bacm:BACMEntity)'
+                  description: 'BACMBinDirRelation_BACMRelToEntity (bacm:BACMBinDirRelation_BACMRelToEntity, domain bacm:BACMBinDirRelation, range bacm:BACMEntity)'
             bacm-cap:
               type: object
               description: 'bacm-cap properties whose domain is bacm-prd:specifies or one of its super-classes'
@@ -20100,12 +20178,12 @@ spec:
               description: 'bacm-prd properties whose domain is bacm-prd:specifies or one of its super-classes'
               additionalProperties: false
               properties:
-                from_specifies:
+                specifies_from_specifies:
                   $ref: "https://iac.chthonios.org/json-schemas/bacm-prd-chthonios-org-v1-OutsourcedServiceOfferingRefs"
-                  description: 'from_specifies (bacm-prd:from_specifies, domain bacm-prd:specifies, range bacm-prd:OutsourcedServiceOffering)'
-                to_specifies:
+                  description: 'specifies_from_specifies (bacm-prd:specifies_from_specifies, domain bacm-prd:specifies, range bacm-prd:OutsourcedServiceOffering)'
+                specifies_to_specifies:
                   $ref: "https://iac.chthonios.org/json-schemas/bacm-prd-chthonios-org-v1-APCICBRefs"
-                  description: 'to_specifies (bacm-prd:to_specifies, domain bacm-prd:specifies, range bacm-prd:APCICB)'
+                  description: 'specifies_to_specifies (bacm-prd:specifies_to_specifies, domain bacm-prd:specifies, range bacm-prd:APCICB)'
             bacm-sgy:
               type: object
               description: 'bacm-sgy properties whose domain is bacm-prd:specifies or one of its super-classes'

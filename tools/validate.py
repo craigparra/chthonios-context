@@ -329,11 +329,15 @@ for kind in ("AccountOfUse", "Adoption", "Contribution", "Lesson", "LessonRevisi
 check_file("bacm/examples/capability.yaml", strict=True)
 _scopes = next(d for d in docs("bacm/examples/capability.yaml") if d["kind"] == "Scopes")
 _wrong = copy.deepcopy(_scopes)
-_wrong["spec"]["bacm-cap"]["to_scopes"] = r9("bacm-cus", "Customer", "borrower")
+_wrong["spec"]["bacm-cap"]["scopes_to_scopes"] = r9("bacm-cus", "Customer", "borrower")
 check("negative: a Customer as the capability that scopes points at", _wrong, False)
 _wrong = copy.deepcopy(_scopes)
-_wrong["spec"]["bacm-cap"]["to_scope"] = _wrong["spec"]["bacm-cap"].pop("to_scopes")
-check("negative: misspelt bacm-cap:to_scopes", _wrong, False)
+_wrong["spec"]["bacm-cap"]["scopes_to_scope"] = _wrong["spec"]["bacm-cap"].pop("scopes_to_scopes")
+check("negative: misspelt bacm-cap:scopes_to_scopes", _wrong, False)
+
+# OMG's 1.1 file gives a Customer no BACMElement_name, so the page says to use a label.
+_customer = mk("bacm-cus.chthonios.org/v1", "Customer", "borrower", "context", {"rdfs": {"label": "Borrower"}, "dcterms": {"description": "Borrows items."}})
+check("a bacm-cus Customer named by rdfs:label", _customer)
 
 # The sdlc example pins every trace to versions, and its result has a status.
 exs = docs("sdlc/examples/example.yaml")

@@ -8,10 +8,6 @@ metadata:
 spec:
   rdfs:
     subClassOf:
-    - namespace: owl
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: Thing
     - rdf:
         type: owl:Restriction
       owl:
@@ -19,7 +15,7 @@ spec:
           owl:
             inverseOf: bacm:measure_library
         onClass: bacm:BACM_Model
-        minQualifiedCardinality: 0
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
@@ -27,7 +23,10 @@ spec:
           owl:
             inverseOf: bacm:measure_library
         onClass: bacm:BACM_Model
-        maxQualifiedCardinality: 1
+        maxCardinality: 1
+    label: MeasureLibrary
+  bacm:
+    uuid: EAID_4668A482_4494_4454_9D4E_738577F6A5F7
   skos:
     definition: <b>Definition:</b> The <i>MeasureLibrary </i>represents a collection of measures (measurement types) that define measurements associated with BACM model elements.
   cmns-av:
@@ -41,16 +40,15 @@ metadata:
 spec:
   rdfs:
     subClassOf:
-    - namespace: owl
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: Thing
-    - rdf:
+      rdf:
         type: owl:Restriction
       owl:
         onProperty: bacm:element
         onClass: bacm:BusinessElement
-        minQualifiedCardinality: 1
+        minCardinality: 1
+    label: Measurement
+  bacm:
+    uuid: EAID_9A340F77_7A5C_445a_958E_65FD11F3F125
   skos:
     definition: <b>Definition:</b> <i>Measurement </i>represents an actual measurement, which includes the time and other attributes of the measurement and the measure (measurement type).
   cmns-av:
@@ -64,22 +62,21 @@ metadata:
 spec:
   rdfs:
     subClassOf:
-    - namespace: owl
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: Thing
     - rdf:
         type: owl:Restriction
       owl:
         onProperty: bacm:class
         onClass: bacm:BusinessElement
-        minQualifiedCardinality: 0
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
         onProperty: bacm:class
         onClass: bacm:BusinessElement
-        maxQualifiedCardinality: 1
+        maxCardinality: 1
+    label: Scope
+  bacm:
+    uuid: EAID_AF26B5EC_DF93_430e_AE93_DD20DFA4AD90
   skos:
     definition: <b>Definition:</b> The <i>Scope </i>class represents a collection of BACM <i>BusinessElements </i>that define the scope of a <i>Measurement</i>.
   cmns-av:
@@ -93,10 +90,6 @@ metadata:
 spec:
   rdfs:
     subClassOf:
-    - namespace: owl
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: Thing
     - rdf:
         type: owl:Restriction
       owl:
@@ -104,7 +97,7 @@ spec:
           owl:
             inverseOf: bacm:smm_model
         onClass: bacm:BACM_Model
-        minQualifiedCardinality: 0
+        minCardinality: 0
     - rdf:
         type: owl:Restriction
       owl:
@@ -112,7 +105,10 @@ spec:
           owl:
             inverseOf: bacm:smm_model
         onClass: bacm:BACM_Model
-        maxQualifiedCardinality: 1
+        maxCardinality: 1
+    label: SmmModel
+  bacm:
+    uuid: EAID_7331E586_4115_45d3_8CD8_7AD847BF7F21
   skos:
     definition: <b>Definition:</b> An <i>SmmModel </i>represents the collection of <i>MeasureLibraries </i>and other entities needed to implement a set of measures appropriate to a business architecture
       model based on the BACM specification.

@@ -12,14 +12,19 @@ spec:
       - bacm-prd:APCICB
       - bacm:AbstractAction
       - bacm-sgy:AbstractOperatingModel
-      - bacm:BACMPlainEntity
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-cap:ofProcess"}},"onClass":"bacm-cap:Role","minQualifiedCardinality":0}}
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-cap:from_implements_0"}},"onClass":"bacm-cap:implements_0","minQualifiedCardinality":0}}
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-cap:to_informs_1"}},"onClass":"bacm-cap:informs_1","minQualifiedCardinality":0}}
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-cap:from_input"}},"onClass":"bacm-cap:input","minQualifiedCardinality":0}}
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-cap:from_output"}},"onClass":"bacm-cap:output","minQualifiedCardinality":0}}
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-prc:aggregates"}},"onClass":"bacm-prc:Process","minQualifiedCardinality":0}}
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-prc:from_implements_1"}},"onClass":"bacm-prc:implements_1","minQualifiedCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-prc:follows_1","onClass":"bacm-prc:AbstractProcess","minCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-cap:Role_ofProcess"}},"onClass":"bacm-cap:Role","minCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-cap:implements_0_from_implements_0"}},"onClass":"bacm-cap:implements_0","minCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-cap:implements_6_to_implements_6"}},"onClass":"bacm-cap:implements_6","minCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-cap:informs_1_to_informs_1"}},"onClass":"bacm-cap:informs_1","minCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-cap:input_from_input"}},"onClass":"bacm-cap:input","minCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-cap:output_from_output"}},"onClass":"bacm-cap:output","minCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-prc:follows_1"}},"onClass":"bacm-prc:AbstractProcess","minCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-prc:aggregates"}},"onClass":"bacm-prc:Process","minCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-prc:implements_1_from_implements_1"}},"onClass":"bacm-prc:implements_1","minCardinality":0}}
+    label: "AbstractProcess"
+  bacm:
+    uuid: "EAID_03F45483_3423_491a_84DD_79D096255109"
   skos:
     definition: "<b>Definition:</b> <i>AbstractProcess </i>is not intended to represent a busines concept. It is a metamodeling technical device to share relationships with <i>Process </i>and <i>Activity </i>that would otherwise need to be duplicated."
   cmns-av:
@@ -35,8 +40,9 @@ spec:
     type: owl:Class
   rdfs:
     subClassOf: bacm-prc:AbstractProcess
-  skos:
-    definition: "<b>Definition: </b><i>Activities </i>represent atomic (non-decomposable) activities"
+    label: "Activity"
+  bacm:
+    uuid: "EAID_24BA748F_3687_40af_B113_669347E7361D"
 ---
 apiVersion: iac.chthonios.org/v1
 kind: Resource
@@ -49,7 +55,10 @@ spec:
   rdfs:
     subClassOf:
       - bacm-prc:AbstractProcess
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-prc:aggregates","onClass":"bacm-prc:AbstractProcess","minQualifiedCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-prc:aggregates","onClass":"bacm-prc:AbstractProcess","minCardinality":0}}
+    label: "Process"
+  bacm:
+    uuid: "EAID_FE24B71A_CB28_4efc_A921_B34C93C79851"
   skos:
     definition: "<b>Definition: </b><i>Process </i>represents an aggregation of <i>Activities </i>and other <i>Processes</i>. "
   cmns-av:
@@ -64,9 +73,10 @@ spec:
   rdf:
     type: owl:Class
   rdfs:
-    subClassOf:
-      - owl:Thing
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-prc:to_implements_1"}},"onClass":"bacm-prc:implements_1","minQualifiedCardinality":0}}
+    subClassOf: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-prc:implements_1_to_implements_1"}},"onClass":"bacm-prc:implements_1","minCardinality":0}}
+    label: "VSVSS"
+  bacm:
+    uuid: "EAID_A19A1F09_22E2_4763_9915_49F18D386D5A"
   cmns-av:
     usageNote: "<b>Usage:</b> This abstract class provides a union type for <i>ValueStream </i>and <i>ValueStreamStage</i>, allowing instances of the <i>implements_1 </i>association to link to instances of any concrete subclass of either of these classes."
 ---
@@ -79,21 +89,62 @@ spec:
   rdf:
     type: owl:ObjectProperty
   rdfs:
+    label: "aggregates"
     range: bacm-prc:AbstractProcess
     domain: bacm-prc:Process
+  bacm:
+    uuid: "EAID_8014B72A_347B_419c_8C1A_DB4B03212C54"
+  cmns-av:
+    usageNote: "A Process aggregates other Processes and Activities."
 ---
 apiVersion: iac.chthonios.org/v1
 kind: Resource
 metadata:
-  name: from_implements_1
+  name: follows_1
   namespace: bacm-prc
 spec:
   rdf:
     type: owl:ObjectProperty
   rdfs:
+    label: "follows_1"
+    range: bacm-prc:AbstractProcess
+    domain: bacm-prc:AbstractProcess
+  bacm:
+    uuid: "EAID_334B119D_3FBA_459d_8D00_B7A1C1750A39"
+  skos:
+    definition: "<b>Definition:</b> The <i>follows_1 </i>relation indicates a temporal ordering relation between instances such that the target instance follows the source. The relation is many-many, but has no definition in terms of split/join\r\n"
+  cmns-av:
+    usageNote: "<b>Usage:</b> The abstract syntax does not restrict the use of this relation to meaningful connections in a model with decomposed processes. It is the responsibility of the modeler to provide an interpretation of the decomposition structure and to insure that the <i>follows_1 </i>relation is properly constructed"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: implements_1_from_implements_1
+  namespace: bacm-prc
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "implements_1.from_implements_1"
     range: bacm-prc:AbstractProcess
     domain: bacm-prc:implements_1
-    subPropertyOf: bacm:BACMRelFromEntity
+  bacm:
+    uuid: "from_EAID_4F655A14_59F9_4d8b_ABA0_F2445C873D25"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: implements_1_to_implements_1
+  namespace: bacm-prc
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "implements_1.to_implements_1"
+    range: bacm-prc:VSVSS
+    domain: bacm-prc:implements_1
+  bacm:
+    uuid: "to_EAID_4F655A14_59F9_4d8b_ABA0_F2445C873D25"
 ---
 apiVersion: iac.chthonios.org/v1
 kind: Resource
@@ -106,22 +157,12 @@ spec:
   rdfs:
     subClassOf:
       - bacm:BACMBinDirRelation
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-prc:to_implements_1","onClass":"bacm-prc:VSVSS","minQualifiedCardinality":0}}
-      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-prc:from_implements_1","onClass":"bacm-prc:AbstractProcess","minQualifiedCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-prc:implements_1_to_implements_1","onClass":"bacm-prc:VSVSS","minCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-prc:implements_1_from_implements_1","onClass":"bacm-prc:AbstractProcess","minCardinality":0}}
+    label: "implements_1"
+  bacm:
+    uuid: "EAID_4F655A14_59F9_4d8b_ABA0_F2445C873D25"
   skos:
     definition: "<b>Definition:</b> The <i>implements </i>association asserts that a <i>Process </i>or <i>Activity </i>implements a <i>ValueStream </i>and implies that <i>Outcomes </i>of the <i>Process </i>are valued as <i>ValueItems </i>incorporated into the <i>ValueProposition </i>delivered by the <i>ValueStream</i>."
   cmns-av:
     usageNote: "<b>Usage:</b> It is not permitted for a <i>Process </i>or <i>Activity </i>to implement both a <i>ValueStream </i>and one or more <i>ValueStreamStages </i>of that <i>ValueStream</i>. A <i>Process </i>implementing a <i>ValueStream </i>may have aggregated <i>Processes </i>that implement <i>ValueStreamStages </i>of the <i>ValueStream</i>"
----
-apiVersion: iac.chthonios.org/v1
-kind: Resource
-metadata:
-  name: to_implements_1
-  namespace: bacm-prc
-spec:
-  rdf:
-    type: owl:ObjectProperty
-  rdfs:
-    range: bacm-prc:VSVSS
-    domain: bacm-prc:implements_1
-    subPropertyOf: bacm:BACMRelToEntity

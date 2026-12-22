@@ -6,8 +6,8 @@ metadata:
   namespace: context
 spec:
   bacm:
-    name: Lending
-    description: Lets members borrow items and return them.
+    BACMElement_name: Lending
+    BACMElement_description: Lets members borrow items and return them.
 ---
 apiVersion: bacm-cap.chthonios.org/v1
 kind: BusinessObject
@@ -16,8 +16,8 @@ metadata:
   namespace: context
 spec:
   bacm:
-    name: Loan
-    description: One item held by one member until a due date.
+    BACMElement_name: Loan
+    BACMElement_description: One item held by one member until a due date.
 ---
 apiVersion: bacm-cap.chthonios.org/v1
 kind: Scopes
@@ -26,8 +26,8 @@ metadata:
   namespace: context
 spec:
   bacm:
-    name: Loan scopes lending
-    description: Lending deals with loans.
+    BACMElement_name: Loan scopes lending
+    BACMElement_description: Lending deals with loans.
   bacm-cap:
-    from_scopes: { namespace: context, apiVersion: bacm-cap.chthonios.org/v1, kind: BusinessObject, name: loan }
-    to_scopes: { namespace: context, apiVersion: bacm-cap.chthonios.org/v1, kind: Capability, name: lending }
+    scopes_from_scopes: { namespace: context, apiVersion: bacm-cap.chthonios.org/v1, kind: BusinessObject, name: loan }
+    scopes_to_scopes: { namespace: context, apiVersion: bacm-cap.chthonios.org/v1, kind: Capability, name: lending }
