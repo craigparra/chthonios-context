@@ -25,10 +25,10 @@ A praxis is one area of agent work, such as marking a set of answers and reviewi
 | Property | Holds |
 |---|---|
 | `agent.task` | The task name a request gives in `spec.context.task` |
-| `agent.takes` | The inputs a request may carry: `text` or `refs`, with `?` when optional, such as `[refs, text?]`. One value or a list |
+| `agent.takes` | The inputs a request may carry: `text` or `refs`, with `?` when optional, such as `[refs, "text?"]`. One value or a list |
 | `agent.refKinds` | The kinds a ref may be, as `<apiVersion>/<kind>`, such as `iac.chthonios.org/v1/Event`. Without it, any kind |
 | `agent.tool` | The kit's MCP tool that prepares the input |
-| `agent.args` | The tool's arguments as JSON. Each value is a dotted path into the request Event's `spec`, such as `context.refs.0.namespace`. A path that leads nowhere leaves the argument out |
+| `agent.args` | The tool's arguments as JSON. Each value is a dotted path into the request Event's `spec`, such as `context.refs.0.namespace`. A path that leads nowhere leaves the argument out. A request may carry only the refs and parts these paths read |
 | `agent.skill` | The released skill for one model call |
 | `agent.persona` | The persona for that call. Without one, the persona profile the skill requires |
 | `agent.profile` | The name of a model profile in the agent server's settings |
@@ -114,7 +114,7 @@ spec:
       language: en
   agent:
     task: review-marking
-    takes: [refs, text?]
+    takes: [refs, "text?"]
     refKinds: iac.chthonios.org/v1/Event
     skill: { namespace: context-kit, apiVersion: kit.chthonios.org/v1, kind: Skill, name: task-review-marking }
     profile: routine
