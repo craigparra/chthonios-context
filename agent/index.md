@@ -13,7 +13,7 @@ A person or an agent asks for work by creating a request: an `Event` whose `spec
 
 The routes are also the catalogue of tasks. A route with a `dcterms.description` is offered to people. A route without one is an internal step.
 
-A praxis is one area of agent work, such as poetry or the checks of a corpus. It is a manifest: the kit items it uses, and the routes and rules it owns.
+A praxis is one area of agent work, such as drafting and reviewing text, or the checks of a corpus. It is a manifest: the kit items it uses, and the routes and rules it owns.
 
 # The model
 
@@ -55,7 +55,7 @@ A request's `spec.context` names its task, and carries the inputs its route take
 
 ```yaml
 context:
-  task: poetry-review
+  task: review
   text: Is the last line earned?
   refs:
     - { apiVersion: iac.chthonios.org/v1, kind: Event, namespace: context-requests, name: result-request-1f0c… }
