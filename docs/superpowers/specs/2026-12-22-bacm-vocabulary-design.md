@@ -62,6 +62,16 @@ They load in this order, before `togaf`. The modules refer to each other, so the
 A scratch run without the two axioms gave 138 kinds and 1,626 Statements, with no `UNEXPECTED` line. All kind files grow
 from 35 MB to 56 MB, or 3.0 MB to 4.1 MB compressed.
 
+## What the build found
+
+- **Kind names.** The server allows no `_` in a kind name. The generator now drops it, so `implements_0` is the kind
+  `Implements0`. Classes and property keys keep OMG's names.
+- **Line endings.** The converter didn't escape carriage returns, which altered 36 of OMG's 249 texts. It does now.
+- **It needs a core server fix before release.** With BACM, a fresh server holds about 1,006 `ResourceSchema`s. The server
+  pages internal lists by 1,000, and `ResourceList.add(ResourceList)` in `chthonios` never clears the `continue` flag, so
+  the load never ends. With the page size raised to 5,000, all 10 integration tests pass. The setting is
+  `CHTHONIOS_SERVICE_DBSCHEMAS_DB_FLYWAY_PLACEHOLDERS_QUERY_LIMIT_DEFAULT`.
+
 ## Licence
 
 This repository is public, and the npm package is MIT. The [specification](https://www.omg.org/spec/BACM/1.0/PDF), page
