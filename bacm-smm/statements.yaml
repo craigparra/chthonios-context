@@ -1,0 +1,430 @@
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: MeasureLibrary-a-owl-Class
+  namespace: bacm-smm
+spec:
+  subject:
+    namespace: bacm-smm
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: MeasureLibrary
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Class
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: MeasureLibrary-rdfs-subClassOf-owl-Thing
+  namespace: bacm-smm
+spec:
+  subject:
+    namespace: bacm-smm
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: MeasureLibrary
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subClassOf
+  object:
+    namespace: owl
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Thing
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: MeasureLibrary-rdfs-subClassOf
+  namespace: bacm-smm
+spec:
+  subject:
+    namespace: bacm-smm
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: MeasureLibrary
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subClassOf
+  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm:measure_library"}},"onClass":"bacm:BACM_Model","minQualifiedCardinality":0}}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: MeasureLibrary-rdfs-subClassOf-2
+  namespace: bacm-smm
+spec:
+  subject:
+    namespace: bacm-smm
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: MeasureLibrary
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subClassOf
+  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm:measure_library"}},"onClass":"bacm:BACM_Model","maxQualifiedCardinality":1}}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: MeasureLibrary-skos-definition
+  namespace: bacm-smm
+spec:
+  subject:
+    namespace: bacm-smm
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: MeasureLibrary
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: definition
+  object: "<b>Definition:</b> The <i>MeasureLibrary </i>represents a collection of measures (measurement types) that define measurements associated with BACM model elements."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: MeasureLibrary-cmns-av-usageNote
+  namespace: bacm-smm
+spec:
+  subject:
+    namespace: bacm-smm
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: MeasureLibrary
+  predicate: cmns-av:usageNote
+  object: "<b>Usage:</b> The <i>MeasureLibrary </i>specializes the corresponding concept from he SMM 1.2 specification. The BACM metamodel effectively imports the entire SMM metamodel."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Measurement-a-owl-Class
+  namespace: bacm-smm
+spec:
+  subject:
+    namespace: bacm-smm
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Measurement
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Class
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Measurement-rdfs-subClassOf-owl-Thing
+  namespace: bacm-smm
+spec:
+  subject:
+    namespace: bacm-smm
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Measurement
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subClassOf
+  object:
+    namespace: owl
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Thing
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Measurement-rdfs-subClassOf
+  namespace: bacm-smm
+spec:
+  subject:
+    namespace: bacm-smm
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Measurement
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subClassOf
+  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm:element","onClass":"bacm:BusinessElement","minQualifiedCardinality":1}}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Measurement-skos-definition
+  namespace: bacm-smm
+spec:
+  subject:
+    namespace: bacm-smm
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Measurement
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: definition
+  object: "<b>Definition:</b> <i>Measurement </i>represents an actual measurement, which includes the time and other attributes of the measurement and the measure (measurement type)."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Measurement-cmns-av-usageNote
+  namespace: bacm-smm
+spec:
+  subject:
+    namespace: bacm-smm
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Measurement
+  predicate: cmns-av:usageNote
+  object: "<b>Usage:</b> <i>Measurement </i>specializes the corresponding class in the SMM 2.1 specification to define the measurand as a BACM <i>BusinessElement</i>."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Scope-a-owl-Class
+  namespace: bacm-smm
+spec:
+  subject:
+    namespace: bacm-smm
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Scope
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Class
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Scope-rdfs-subClassOf-owl-Thing
+  namespace: bacm-smm
+spec:
+  subject:
+    namespace: bacm-smm
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Scope
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subClassOf
+  object:
+    namespace: owl
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Thing
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Scope-rdfs-subClassOf
+  namespace: bacm-smm
+spec:
+  subject:
+    namespace: bacm-smm
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Scope
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subClassOf
+  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm:class","onClass":"bacm:BusinessElement","minQualifiedCardinality":0}}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Scope-rdfs-subClassOf-2
+  namespace: bacm-smm
+spec:
+  subject:
+    namespace: bacm-smm
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Scope
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subClassOf
+  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm:class","onClass":"bacm:BusinessElement","maxQualifiedCardinality":1}}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Scope-skos-definition
+  namespace: bacm-smm
+spec:
+  subject:
+    namespace: bacm-smm
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Scope
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: definition
+  object: "<b>Definition:</b> The <i>Scope </i>class represents a collection of BACM <i>BusinessElements </i>that define the scope of a <i>Measurement</i>."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Scope-cmns-av-usageNote
+  namespace: bacm-smm
+spec:
+  subject:
+    namespace: bacm-smm
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Scope
+  predicate: cmns-av:usageNote
+  object: "<b>Usage:</b> See the SMM 1.2 specification. The <i>Scope </i>class specializes the corresponding class in the SMM metamodel to allow scope selection by BACM <i>Category</i>"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: SmmModel-a-owl-Class
+  namespace: bacm-smm
+spec:
+  subject:
+    namespace: bacm-smm
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: SmmModel
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Class
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: SmmModel-rdfs-subClassOf-owl-Thing
+  namespace: bacm-smm
+spec:
+  subject:
+    namespace: bacm-smm
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: SmmModel
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subClassOf
+  object:
+    namespace: owl
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Thing
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: SmmModel-rdfs-subClassOf
+  namespace: bacm-smm
+spec:
+  subject:
+    namespace: bacm-smm
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: SmmModel
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subClassOf
+  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm:smm_model"}},"onClass":"bacm:BACM_Model","minQualifiedCardinality":0}}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: SmmModel-rdfs-subClassOf-2
+  namespace: bacm-smm
+spec:
+  subject:
+    namespace: bacm-smm
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: SmmModel
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subClassOf
+  object: {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm:smm_model"}},"onClass":"bacm:BACM_Model","maxQualifiedCardinality":1}}
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: SmmModel-skos-definition
+  namespace: bacm-smm
+spec:
+  subject:
+    namespace: bacm-smm
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: SmmModel
+  predicate:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: AnnotationProperty
+    name: definition
+  object: "<b>Definition:</b> An <i>SmmModel </i>represents the collection of <i>MeasureLibraries </i>and other entities needed to implement a set of measures appropriate to a business architecture model based on the BACM specification."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: SmmModel-cmns-av-usageNote
+  namespace: bacm-smm
+spec:
+  subject:
+    namespace: bacm-smm
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: SmmModel
+  predicate: cmns-av:usageNote
+  object: "<b>Usage:</b> <i>SmmModel</i>  specializes the corresponding concept from the SMM 1.2 specification. The BACM effectively imports the whole of the SMM specification metamodel"

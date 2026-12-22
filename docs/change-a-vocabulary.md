@@ -26,7 +26,7 @@ Run every command on this page from the repository root, in zsh. The file lists 
 | To change | Edit |
 |-----------|------|
 | A vocabulary's terms | `<ns>/index.ttl` |
-| Which BIBO or OSLC terms are kept | `<ns>/subset.yaml` |
+| Which BIBO, OSLC or BACM terms are kept | `<ns>/subset.yaml` |
 | A prefix | `tools/prefixes.yaml` |
 | The name of an IRI outside the vocabulary | `<ns>/iris.yaml` |
 | The page that describes it | `<ns>/index.md` |
@@ -58,7 +58,7 @@ ALL=(); for ns in $VOCABS; do ALL+=($ns/resources.yaml); done
 TYPED=(); for ns in $VOCABS; do TYPED+=($ns/classes.yaml $ns/properties.yaml $ns/instances.yaml); done
 
 # 1. The subsets: index.ttl from source/ and subset.yaml
-for ns in bibo oslc oslc-rm oslc-qm oslc-cm oslc-config; do .venv/bin/python -I tools/subset.py $ns; done
+for ns in bibo oslc oslc-rm oslc-qm oslc-cm oslc-config bacm bacm-{smm,sgy,cap,prd,prc,cus,org}; do .venv/bin/python -I tools/subset.py $ns; done
 # 2. resources.yaml
 for ns in $VOCABS; do groovy tools/ttl-to-yaml.groovy $ns $ns $ns/*.ttl; done
 # 3. Kinds, reference schemas and terms

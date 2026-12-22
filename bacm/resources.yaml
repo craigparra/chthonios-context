@@ -1,0 +1,532 @@
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: BACM
+  namespace: bacm
+spec:
+  rdf:
+    type: owl:Ontology
+  owl:
+    imports: cmns-av:AnnotationVocabulary
+  rdfs:
+    label: "BACM ontology"
+  dcterms:
+    title: "Business Architecture Core Metamodel - BACM"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: AbstractAction
+  namespace: bacm
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: owl:Thing
+  cmns-av:
+    usageNote: "<i>AbstractAction </i>is used to classify entities that should be disjoint from <i>Capability</i>, <i>AbstractResult </i>and <i>AbstractThing</i>. It is not used for any other purpose in the metamodel."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: AbstractResult
+  namespace: bacm
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: owl:Thing
+  cmns-av:
+    usageNote: "<i>AbstractResult </i>is used to classify entities that should be disjoint from <i>Capability</i>, <i>AbstractAction</i> <i> </i>and <i>AbstractThing</i>. It is not used for any other purpose in the metamodel."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: AbstractThing
+  namespace: bacm
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: owl:Thing
+  cmns-av:
+    usageNote: "<i>AbstractThing </i>is used to classify entities that should be disjoint from <i>Capability</i>, <i>AbstractResult </i>and <i>AbstractAction </i>. It is not used for any other purpose in the metamodel.\n"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: BACMBinDirRelation
+  namespace: bacm
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf:
+      - bacm:BACMRelation
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm:BACMRelToEntity","onClass":"bacm:BACMEntity","minQualifiedCardinality":1}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm:BACMRelFromEntity","onClass":"bacm:BACMEntity","minQualifiedCardinality":1}}
+  skos:
+    definition: "<b>Definition:</b> <i>BACMBinDirRelation </i>is an abstract class that generalizes the classes resulting from the transformation of model associations stereotyped as &lt;&lt;class&gt; or &lt;&lt;shortcut&gt;&gt;. It specializes <i>BACMRelation </i>to represent binary directed relations and redefines the association between <i>BACMRelation </i>and <i>BACMEntity </i>to designate the start (<i>from_bacm_entity</i>) and end (<i>to_bacm_entity</i>) of the relation directio"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: BACMElement
+  namespace: bacm
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf:
+      - owl:Thing
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm:bacm_element"}},"onClass":"bacm:BACM_Model","qualifiedCardinality":1}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm:description","onDataRange":"xsd:string","qualifiedCardinality":1}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm:name","onDataRange":"xsd:string","qualifiedCardinality":1}}
+  skos:
+    definition: "<b>Definition:</b> The <i>BACMElement </i>represents the class of all elements in a BACM model.  It provides elements with a name and description and allows elements to be annotated."
+  cmns-av:
+    usageNote: "<b>Usage: </b><i>BACMElement </i>is an abstract class and cannnot be instantiated in a model."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: BACMEntity
+  namespace: bacm
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf:
+      - bacm:BusinessElement
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm:BACMRelToEntity"}},"onClass":"bacm:BACMBinDirRelation","minQualifiedCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm:BACMRelFromEntity"}},"onClass":"bacm:BACMBinDirRelation","minQualifiedCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm:BACMRelEntity"}},"onClass":"bacm:BACMRelation","minQualifiedCardinality":0}}
+  skos:
+    definition: "<b>Definition: </b><i>BACMEntity </i>is an abstract class that is characterized by participating in relationships defined by <i>BACMRelation </i>and <i>BACMBinDirRelation</i>. <i>BACMEntity </i>is also a generalization of all classes intended to represent concepts of the modeled business. See the normative XMI file for details."
+  cmns-av:
+    usageNote: "<b>Usage:</b> Both <i>BACMRelation </i>and <i>BACMBinDirRelation </i>are specializations of <i>BACMEntity </i>allowing these relationships to participate in other relationship"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: BACMPlainEntity
+  namespace: bacm
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: bacm:BACMEntity
+  skos:
+    definition: "<b>Definition:</b> <i>BACMPlainEntity </i>is an abstract class disjoint from <i>BACMRelation </i>that classifies all BACM classes representing concepts of the modeled business that are not specializations of <i>BACMRelation</i>."
+  cmns-av:
+    usageNote: "<b>Usage:</b> <i>BACMPlainEntity </i>and <i>BACMRelation </i>distinguish classes intended to represent entities from those intended to represent associations"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: BACMRelEntity
+  namespace: bacm
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    range: bacm:BACMEntity
+    domain: bacm:BACMRelation
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: BACMRelFromEntity
+  namespace: bacm
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    range: bacm:BACMEntity
+    domain: bacm:BACMBinDirRelation
+    subPropertyOf: bacm:BACMRelEntity
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: BACMRelToEntity
+  namespace: bacm
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    range: bacm:BACMEntity
+    domain: bacm:BACMBinDirRelation
+    subPropertyOf: bacm:BACMRelEntity
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: BACMRelation
+  namespace: bacm
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf:
+      - bacm:BACMEntity
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm:BACMRelEntity","onClass":"bacm:BACMEntity","minQualifiedCardinality":1}}
+  skos:
+    definition: "<b>Definition:</b> <i>BACMRelation </i>is an abstract class that models n-ary relations with features and the ability to participate in other specializations and instances of this class as <i>bacm_entity </i>ends."
+  cmns-av:
+    usageNote: "<b>Usage:</b> <i>BACMRelation </i>is the generalization of all classes resulting from the transformation of &lt;&lt;association&gt;&gt; stereotyped classes. The model associations determined to be legs of the &lt;&lt;association&gt;&gt; stereotyped classes are transformed to specialize the association with ends <i>bacm_entity </i>and <i>bacm_relation</i>"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: BACMShortcut
+  namespace: bacm
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf:
+      - owl:Thing
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm:constr","onDataRange":"xsd:string","minQualifiedCardinality":1}}
+  skos:
+    definition: "<b>Definition:</b> <i>BACMShortcut </i>is an abstract class inherited by the transformation of all metamodel classes stereotyped as &lt;&lt;shortcut&gt; and all generated classes that result from the transformation of model classes stereotyped as &lt;&lt;shortcut&gt;&gt;. It declares a string (<i>constr</i>) that defines the shortcut constraint and a boolean valued function (<i>hasDetail</i>) that evaluates the constraint string and determines whether it is true or false."
+  cmns-av:
+    usageNote: "<b>Usage:</b> In the normative XMI, the constraint string defined in the model is represented as an OCL function that determines if there is a specified path between the instances at the ends of the association. The modeler is allowed to use the constraint mechanism to define shortcut associations within the instance model. In this case, the <i>constr </i>attribute will contain the constraint string and the modeler must provide an implementation of the <i>hasDetail </i>function that evaluates the string and returns a boolean result"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: BACM_Model
+  namespace: bacm
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf:
+      - bacm:BACMElement
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm:smm_model","onClass":"bacm-smm:SmmModel","minQualifiedCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm:smm_model","onClass":"bacm-smm:SmmModel","maxQualifiedCardinality":1}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm:strategy_choices","onClass":"bacm-sgy:StrategyChoices","minQualifiedCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm:measure_library","onClass":"bacm-smm:MeasureLibrary","minQualifiedCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm:bacm_element","onClass":"bacm:BACMElement","minQualifiedCardinality":0}}
+  skos:
+    definition: "<b>Definition:</b> The <i>BACMModel </i>represents the root element of a BACM model (i.e. the element from which a tool or person can navigate to every other element in the model)"
+  cmns-av:
+    usageNote: "<b>Usage:</b> A single instance of this class must exist in an instance model"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: BusEleExtRel
+  namespace: bacm
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    range: bacm:BusinessElement
+    domain: bacm:ExternalRelationship
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: BusinessElement
+  namespace: bacm
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf:
+      - bacm:BACMElement
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm:owns_0"}},"onClass":"bacm:BusinessElement","minQualifiedCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm:owns_0"}},"onClass":"bacm:BusinessElement","maxQualifiedCardinality":1}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm:aggregates_0"}},"onClass":"bacm:BusinessElement","minQualifiedCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm:generalizes_0"}},"onClass":"bacm:BusinessElement","minQualifiedCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm:element"}},"onClass":"bacm-smm:Measurement","minQualifiedCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm:class"}},"onClass":"bacm-smm:Scope","minQualifiedCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm:BusEleExtRel"}},"onClass":"bacm:ExternalRelationship","minQualifiedCardinality":1}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm:nature"}},"onClass":"bacm-org:Responsible","minQualifiedCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm:owns_0","onClass":"bacm:BusinessElement","minQualifiedCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm:aggregates_0","onClass":"bacm:BusinessElement","minQualifiedCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm:generalizes_0","onClass":"bacm:BusinessElement","minQualifiedCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm:abstract","onDataRange":"xsd:boolean","qualifiedCardinality":1}}
+  skos:
+    definition: "<b>Definition:</b> <i>BusinessElement </i>represents a concept or entity that existing or is planned to exist in the business."
+  cmns-av:
+    usageNote: "<b>Usage: </b><i>BusinessElement </i>is an abstract base class for all classes whose instances represent business entities."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: ExternalData
+  namespace: bacm
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf:
+      - bacm:BACMElement
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm:externalRelData"}},"onClass":"bacm:ExternalRelationship","minQualifiedCardinality":1}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm:resourceIdentifier","onDataRange":"xsd:anyURI","minQualifiedCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm:resourceIdentifier","onDataRange":"xsd:anyURI","maxQualifiedCardinality":1}}
+  skos:
+    definition: "<b>Definition</b>: <i>ExternalData </i>is a class that wraps an IRI. An <i>ExternalRelationship </i>instance may be associated with multiple <i>ExternalData </i>instances"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: ExternalRelationship
+  namespace: bacm
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf:
+      - bacm:BACMElement
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm:BusEleExtRel","onClass":"bacm:BusinessElement","minQualifiedCardinality":1}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm:externalRelData","onClass":"bacm:ExternalData","minQualifiedCardinality":1}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm:language","onDataRange":"xsd:string","qualifiedCardinality":1}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm:specification","onDataRange":"xsd:string","qualifiedCardinality":1}}
+  skos:
+    definition: "<b>Definition:</b> <i>ExternalRealtionship </i>represents a relationship between a <i>BusinessElement </i>in a provider tool or repository to <i>ExternalData </i>in another tool or Repository. The external data may be a <i>BusinessElement </i>(or a linked collection of <i>BusinessElements</i>) or some other element (or linked collection of elements) from a model that is not a BACM model. The IRI must identify a resource to which the specification String can be applied to identify the element (or linked set of elements) in that resource. The language attribute of the <i>ExternalRelationship </i>identifies the language of the specification String.\nNote that <i>BusinessElement </i>classifies all BACM classes and associations that are intended to represent business concepts (as opposed to model concepts or analysis concepts)."
+  cmns-av:
+    usageNote: "<b>Usage:</b> The tool provider may elect to provide services to dereference the <i>ExternalData </i>and apply the specification to allow the architect to view and interact with the results. However, a compliant implementation may just implement, import and export the <i>ExternalRelationship</i>, the <i>ExternalData </i>and the links connecting them and connecting the <i>ExternalRelationship </i>to the <i>BusienssElement</i>.\nIf the <i>language </i>string is the string \"Natural\" or a string that identifies a natural language. then the <i>specification</i> Strong will be a natural language description of the alignment mappin"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: abstract
+  namespace: bacm
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    range: xsd:boolean
+    domain: bacm:BusinessElement
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: aggregates_0
+  namespace: bacm
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    range: bacm:BusinessElement
+    domain: bacm:BusinessElement
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: bacm_element
+  namespace: bacm
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    range: bacm:BACMElement
+    domain: bacm:BACM_Model
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: class
+  namespace: bacm
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    range: bacm:BusinessElement
+    domain: bacm-smm:Scope
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: constr
+  namespace: bacm
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    range: xsd:string
+    domain: bacm:BACMShortcut
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: description
+  namespace: bacm
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    range: xsd:string
+    domain: bacm:BACMElement
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: disjoint-abstracts
+  namespace: bacm
+spec:
+  rdf:
+    type: owl:AllDisjointClasses
+  owl:
+    members: {"@list":["bacm:AbstractThing","bacm:AbstractResult","bacm:AbstractAction","bacm-cap:Capability"]}
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: disjoint-elements
+  namespace: bacm
+spec:
+  rdf:
+    type: owl:AllDisjointClasses
+  owl:
+    members: {"@list":["bacm:ExternalRelationship","bacm-smm:Measurement","bacm:BACMPlainEntity","bacm-smm:MeasureLibrary","bacm:BACM_Model","bacm-smm:Scope","bacm:ExternalData","bacm-smm:SmmModel","bacm:BACMRelation"]}
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: element
+  namespace: bacm
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    range: bacm:BusinessElement
+    domain: bacm-smm:Measurement
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: externalRelData
+  namespace: bacm
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    range: bacm:ExternalData
+    domain: bacm:ExternalRelationship
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: generalizes_0
+  namespace: bacm
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    range: bacm:BusinessElement
+    domain: bacm:BusinessElement
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: language
+  namespace: bacm
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    range: xsd:string
+    domain: bacm:ExternalRelationship
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: measure_library
+  namespace: bacm
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    range: bacm-smm:MeasureLibrary
+    domain: bacm:BACM_Model
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: name
+  namespace: bacm
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    range: xsd:string
+    domain: bacm:BACMElement
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: nature
+  namespace: bacm
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    range: bacm:BusinessElement
+    domain: bacm-org:Responsible
+    subPropertyOf: bacm:BACMRelEntity
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: owns_0
+  namespace: bacm
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    range: bacm:BusinessElement
+    domain: bacm:BusinessElement
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: resourceIdentifier
+  namespace: bacm
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    range: xsd:anyURI
+    domain: bacm:ExternalData
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: smm_model
+  namespace: bacm
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    range: bacm-smm:SmmModel
+    domain: bacm:BACM_Model
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: specification
+  namespace: bacm
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    range: xsd:string
+    domain: bacm:ExternalRelationship
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: strategy_choices
+  namespace: bacm
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    range: bacm-sgy:StrategyChoices
+    domain: bacm:BACM_Model

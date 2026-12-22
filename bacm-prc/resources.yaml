@@ -1,0 +1,127 @@
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: AbstractProcess
+  namespace: bacm-prc
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf:
+      - bacm-prd:APCICB
+      - bacm:AbstractAction
+      - bacm-sgy:AbstractOperatingModel
+      - bacm:BACMPlainEntity
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-cap:ofProcess"}},"onClass":"bacm-cap:Role","minQualifiedCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-cap:from_implements_0"}},"onClass":"bacm-cap:implements_0","minQualifiedCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-cap:to_informs_1"}},"onClass":"bacm-cap:informs_1","minQualifiedCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-cap:from_input"}},"onClass":"bacm-cap:input","minQualifiedCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-cap:from_output"}},"onClass":"bacm-cap:output","minQualifiedCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-prc:aggregates"}},"onClass":"bacm-prc:Process","minQualifiedCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-prc:from_implements_1"}},"onClass":"bacm-prc:implements_1","minQualifiedCardinality":0}}
+  skos:
+    definition: "<b>Definition:</b> <i>AbstractProcess </i>is not intended to represent a busines concept. It is a metamodeling technical device to share relationships with <i>Process </i>and <i>Activity </i>that would otherwise need to be duplicated."
+  cmns-av:
+    usageNote: "<b>Usage:</b> <i>AbstractProcess</i> is an abstract meta-class that provides input and output <i>Outcome </i>connection abilities to both <i>Process </i>and <i>Activity</i>. It also provides the <i>role </i>link to <i>PerformerRoles </i>and <i>ResourceRoled</i>. It also provides the <i>implements </i>link to a ValueStream or some <i>ValueStreamStages</i>. Since <i>implements </i>aligns the scope of the <i>Process </i>with either a <i>ValueStreamStage </i>or a <i>ValueStream</i>, it should not link both a <i>ValueStreamStage </i>and the <i>ValueStream </i>the <i>ValueStreamStage </i>belongs to"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Activity
+  namespace: bacm-prc
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: bacm-prc:AbstractProcess
+  skos:
+    definition: "<b>Definition: </b><i>Activities </i>represent atomic (non-decomposable) activities"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Process
+  namespace: bacm-prc
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf:
+      - bacm-prc:AbstractProcess
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-prc:aggregates","onClass":"bacm-prc:AbstractProcess","minQualifiedCardinality":0}}
+  skos:
+    definition: "<b>Definition: </b><i>Process </i>represents an aggregation of <i>Activities </i>and other <i>Processes</i>. "
+  cmns-av:
+    usageNote: "<b>Usage: </b>A <i>Process </i>aggregated into another <i>Process </i>means that the aggregated <i>Process </i>may be executed as a part of executing the aggregator <i>Process</i>. The abstract syntax does not specify a starting or ending <i>Process/Activity</i>; consequently starting and ending <i>Activities/Processes </i>aggregated by another <i>Process </i>must be determined by analysis of the <i>Outcome </i>connections"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: VSVSS
+  namespace: bacm-prc
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf:
+      - owl:Thing
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm-prc:to_implements_1"}},"onClass":"bacm-prc:implements_1","minQualifiedCardinality":0}}
+  cmns-av:
+    usageNote: "<b>Usage:</b> This abstract class provides a union type for <i>ValueStream </i>and <i>ValueStreamStage</i>, allowing instances of the <i>implements_1 </i>association to link to instances of any concrete subclass of either of these classes."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: aggregates
+  namespace: bacm-prc
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    range: bacm-prc:AbstractProcess
+    domain: bacm-prc:Process
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: from_implements_1
+  namespace: bacm-prc
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    range: bacm-prc:AbstractProcess
+    domain: bacm-prc:implements_1
+    subPropertyOf: bacm:BACMRelFromEntity
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: implements_1
+  namespace: bacm-prc
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf:
+      - bacm:BACMBinDirRelation
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-prc:to_implements_1","onClass":"bacm-prc:VSVSS","minQualifiedCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-prc:from_implements_1","onClass":"bacm-prc:AbstractProcess","minQualifiedCardinality":0}}
+  skos:
+    definition: "<b>Definition:</b> The <i>implements </i>association asserts that a <i>Process </i>or <i>Activity </i>implements a <i>ValueStream </i>and implies that <i>Outcomes </i>of the <i>Process </i>are valued as <i>ValueItems </i>incorporated into the <i>ValueProposition </i>delivered by the <i>ValueStream</i>."
+  cmns-av:
+    usageNote: "<b>Usage:</b> It is not permitted for a <i>Process </i>or <i>Activity </i>to implement both a <i>ValueStream </i>and one or more <i>ValueStreamStages </i>of that <i>ValueStream</i>. A <i>Process </i>implementing a <i>ValueStream </i>may have aggregated <i>Processes </i>that implement <i>ValueStreamStages </i>of the <i>ValueStream</i>"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: to_implements_1
+  namespace: bacm-prc
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    range: bacm-prc:VSVSS
+    domain: bacm-prc:implements_1
+    subPropertyOf: bacm:BACMRelToEntity

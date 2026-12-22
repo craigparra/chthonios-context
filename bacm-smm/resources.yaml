@@ -1,0 +1,71 @@
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: MeasureLibrary
+  namespace: bacm-smm
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf:
+      - owl:Thing
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm:measure_library"}},"onClass":"bacm:BACM_Model","minQualifiedCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm:measure_library"}},"onClass":"bacm:BACM_Model","maxQualifiedCardinality":1}}
+  skos:
+    definition: "<b>Definition:</b> The <i>MeasureLibrary </i>represents a collection of measures (measurement types) that define measurements associated with BACM model elements."
+  cmns-av:
+    usageNote: "<b>Usage:</b> The <i>MeasureLibrary </i>specializes the corresponding concept from he SMM 1.2 specification. The BACM metamodel effectively imports the entire SMM metamodel."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Measurement
+  namespace: bacm-smm
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf:
+      - owl:Thing
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm:element","onClass":"bacm:BusinessElement","minQualifiedCardinality":1}}
+  skos:
+    definition: "<b>Definition:</b> <i>Measurement </i>represents an actual measurement, which includes the time and other attributes of the measurement and the measure (measurement type)."
+  cmns-av:
+    usageNote: "<b>Usage:</b> <i>Measurement </i>specializes the corresponding class in the SMM 2.1 specification to define the measurand as a BACM <i>BusinessElement</i>."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Scope
+  namespace: bacm-smm
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf:
+      - owl:Thing
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm:class","onClass":"bacm:BusinessElement","minQualifiedCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm:class","onClass":"bacm:BusinessElement","maxQualifiedCardinality":1}}
+  skos:
+    definition: "<b>Definition:</b> The <i>Scope </i>class represents a collection of BACM <i>BusinessElements </i>that define the scope of a <i>Measurement</i>."
+  cmns-av:
+    usageNote: "<b>Usage:</b> See the SMM 1.2 specification. The <i>Scope </i>class specializes the corresponding class in the SMM metamodel to allow scope selection by BACM <i>Category</i>"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: SmmModel
+  namespace: bacm-smm
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf:
+      - owl:Thing
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm:smm_model"}},"onClass":"bacm:BACM_Model","minQualifiedCardinality":0}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":{"owl":{"inverseOf":"bacm:smm_model"}},"onClass":"bacm:BACM_Model","maxQualifiedCardinality":1}}
+  skos:
+    definition: "<b>Definition:</b> An <i>SmmModel </i>represents the collection of <i>MeasureLibraries </i>and other entities needed to implement a set of measures appropriate to a business architecture model based on the BACM specification."
+  cmns-av:
+    usageNote: "<b>Usage:</b> <i>SmmModel</i>  specializes the corresponding concept from the SMM 1.2 specification. The BACM effectively imports the whole of the SMM specification metamodel"
