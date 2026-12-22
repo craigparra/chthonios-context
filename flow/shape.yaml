@@ -55,7 +55,7 @@ Node:
       else: { properties: { runs: false } }
     # A handoff takes only its input.
     - if: { properties: { kind: { const: handoff } } }
-      then: { properties: { out: false, ends: false, ensures: false } }
+      then: { properties: { out: false, ends: { maxItems: 0 }, ensures: false } }
 
 Edge:
   required: [case, bind]
