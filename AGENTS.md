@@ -1,6 +1,6 @@
 # chthonios-context: agent guide
 
-This repository builds the context pack: 37 vocabularies as Chthonios kinds, terms and `Statement`s, with a page that
+This repository builds the context pack: 45 vocabularies as Chthonios kinds, terms and `Statement`s, with a page that
 describes each. It also holds the installer and the eval service.
 
 | Repository | Holds |
@@ -35,7 +35,7 @@ Do not do corpus work here. An agent that turns a corpus into Statements works i
 - **Ask before you change a service** beyond the task. Uploads and applies are visible to everyone who uses it.
 - **Never edit generated files.** They are `CustomResourceDefinitions.yaml`, `ref-schemas.yaml`, `classes.yaml`,
   `properties.yaml`, `instances.yaml`, `statements.yaml`, `resources.yaml`, `.bruno/`, `installer/bundle/`, and
-  `index.ttl` in `bibo/` and `oslc*/`. Change their sources and regenerate.
+  `index.ttl` in `bibo/`, `oslc*/` and `bacm*/`. Change their sources and regenerate.
 - **`default/ResourceSchema/index.yaml`** is a copy of the server's own schemas, for offline validation. Never apply it.
   Edit it only to copy the server's schemas again.
 - **Always give `apiVersion`**, in references and on every list, get and delete by kind. Kind names repeat across API

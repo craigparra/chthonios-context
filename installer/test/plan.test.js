@@ -172,3 +172,11 @@ test('the rules are applied after the statements', () => {
   assert.deepEqual(step('rules').files, ['agent/rules.yaml']);
   assert.ok(plan.steps.indexOf(step('statements')) < plan.steps.indexOf(step('rules')));
 });
+
+test('each BACM vocabulary uploads its page and its Turtle', () => {
+  const files = step('documents').documents.map((d) => d.file);
+  for (const v of ['bacm', 'bacm-smm', 'bacm-sgy', 'bacm-cap', 'bacm-prd', 'bacm-prc', 'bacm-cus', 'bacm-org']) {
+    assert.ok(files.includes(`${v}/index.md`), `${v}/index.md`);
+    assert.ok(files.includes(`${v}/index.ttl`), `${v}/index.ttl`);
+  }
+});

@@ -309,6 +309,16 @@ check("a release Entity with a Decision", mk(PROVG, "Entity", "release", "contex
 for kind in ("AccountOfUse", "Adoption", "Contribution", "Lesson", "LessonRevision"):
     check(f"a prov Activity using a {kind}", mk(PROVG, "Activity", "review", "context", {"prov": {"used": r9("lesson", kind, "record")}}))
 
+# BACM: a relationship is a resource of its own, and each end takes only the kinds the metamodel allows.
+check_file("bacm/examples/capability.yaml", strict=True)
+_scopes = next(d for d in docs("bacm/examples/capability.yaml") if d["kind"] == "Scopes")
+_wrong = copy.deepcopy(_scopes)
+_wrong["spec"]["bacm-cap"]["to_scopes"] = r9("bacm-cus", "Customer", "borrower")
+check("negative: a Customer as the capability that scopes points at", _wrong, False)
+_wrong = copy.deepcopy(_scopes)
+_wrong["spec"]["bacm-cap"]["to_scope"] = _wrong["spec"]["bacm-cap"].pop("to_scopes")
+check("negative: misspelt bacm-cap:to_scopes", _wrong, False)
+
 # The sdlc example pins every trace to versions, and its result has a status.
 exs = docs("sdlc/examples/example.yaml")
 stm = [d["spec"] for d in exs if d["kind"] == "Statement"]

@@ -1,0 +1,33 @@
+# A library's lending capability, the loan it deals with, and the relationship that joins them.
+apiVersion: bacm-cap.chthonios.org/v1
+kind: Capability
+metadata:
+  name: lending
+  namespace: context
+spec:
+  bacm:
+    name: Lending
+    description: Lets members borrow items and return them.
+---
+apiVersion: bacm-cap.chthonios.org/v1
+kind: BusinessObject
+metadata:
+  name: loan
+  namespace: context
+spec:
+  bacm:
+    name: Loan
+    description: One item held by one member until a due date.
+---
+apiVersion: bacm-cap.chthonios.org/v1
+kind: Scopes
+metadata:
+  name: loan-scopes-lending
+  namespace: context
+spec:
+  bacm:
+    name: Loan scopes lending
+    description: Lending deals with loans.
+  bacm-cap:
+    from_scopes: { namespace: context, apiVersion: bacm-cap.chthonios.org/v1, kind: BusinessObject, name: loan }
+    to_scopes: { namespace: context, apiVersion: bacm-cap.chthonios.org/v1, kind: Capability, name: lending }

@@ -55,6 +55,16 @@ class BacmTest(unittest.TestCase):
         self.assertEqual({n: len(d["spec"]["owl"]["members"]["@list"]) for n, d in axioms.items()},
                          {"disjoint-abstracts": 4, "disjoint-elements": 9})
 
+    def test_pages_name_real_kinds(self):
+        import re
+        for v in KINDS:
+            page = (ROOT / v / "index.md").read_text()
+            kinds = {d["spec"]["kind"] for d in docs(f"{v}/CustomResourceDefinitions.yaml")}
+            row = next(l for l in page.splitlines() if l.startswith("| **Kinds**"))
+            listed = set(re.findall(r"`([^`]+)`", row.split("|")[2]))
+            relations = {l.split("`")[1] for l in page.splitlines() if re.match(r"\| `[^`]+` \| `", l) and v != "bacm"}
+            self.assertEqual(listed | relations, kinds, v)
+
 
 if __name__ == "__main__":
     unittest.main()
