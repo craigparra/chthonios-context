@@ -90,3 +90,49 @@ spec:
         minItems: 1
         items:
           $ref: "https://iac.chthonios.org/json-schemas/bacm-smm-chthonios-org-v1-SmmModelRef"
+---
+# A reference whose target must be an instance of bacm-smm:Measurement: a CURIE or an absolute IRI (not type-checked), an embedded
+# blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
+# ResourceReference whose apiVersion (if given) and kind are bacm-smm:Measurement or one of its subclasses.
+# Generated; re-run when vocabularies are added.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: bacm-smm-chthonios-org-v1-MeasurementRef
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/bacm-smm-chthonios-org-v1-MeasurementRef'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'bacm-smm.chthonios.org/v1/ResourceSchema/MeasurementRef'
+    description: A reference to an instance of bacm-smm:Measurement
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
+      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context"
+        anyOf:
+          - properties:
+              apiVersion:
+                const: 'bacm-smm.chthonios.org/v1'
+              kind:
+                enum: [Measurement]
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: bacm-smm-chthonios-org-v1-MeasurementRefs
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/bacm-smm-chthonios-org-v1-MeasurementRefs'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'bacm-smm.chthonios.org/v1/ResourceSchema/MeasurementRefs'
+    description: One or more references to instances of bacm-smm:Measurement
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/bacm-smm-chthonios-org-v1-MeasurementRef"
+      - type: array
+        minItems: 1
+        items:
+          $ref: "https://iac.chthonios.org/json-schemas/bacm-smm-chthonios-org-v1-MeasurementRef"

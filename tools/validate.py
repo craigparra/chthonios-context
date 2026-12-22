@@ -339,6 +339,20 @@ check("negative: misspelt bacm-cap:scopes_to_scopes", _wrong, False)
 _customer = mk("bacm-cus.chthonios.org/v1", "Customer", "borrower", "context", {"rdfs": {"label": "Borrower"}, "dcterms": {"description": "Borrows items."}})
 check("a bacm-cus Customer named by rdfs:label", _customer)
 
+# VDML: its Activity is a BACM Activity, so BACM's relationships take it. Its Role is not a BACM Performer.
+check_file("bacm-vdml/examples/loan-value.yaml", strict=True)
+_vdml = docs("bacm-vdml/examples/loan-value.yaml")
+_wrong = copy.deepcopy(next(d for d in _vdml if d["kind"] == "Implements1"))
+_wrong["spec"]["bacm-prc"]["implements_1_from_implements_1"] = r9("bacm-vdml", "ValueAdd", "decision-time")
+check("negative: a VDML ValueAdd implementing a value stream stage", _wrong, False)
+_role = lambda ref: mk("bacm-cap.chthonios.org/v1", "PerformerRole", "approver", "context", {"bacm-cap": {"PerformerRole_assignTo_2": ref}})
+check("a VDML Actor filling a BACM PerformerRole", _role(r9("bacm-vdml", "Actor", "clerk")))
+check("negative: a VDML Role filling a BACM PerformerRole", _role(r9("bacm-vdml", "Role", "approver")), False)
+check("negative: a VDML Performer filling a BACM PerformerRole", _role(r9("bacm-vdml", "Performer", "approver")), False)
+_activity = lambda ref: mk("bacm-vdml.chthonios.org/v1", "Activity", "approve", "context", {"bacm-vdml": {"executedBy": ref}})
+check("a VDML Activity executed by a Service", _activity(r9("eai", "Service", "loan-approval")))
+check("negative: executedBy on a ValueAdd", mk("bacm-vdml.chthonios.org/v1", "ValueAdd", "v", "context", {"bacm-vdml": {"executedBy": r9("eai", "Service", "loan-approval")}}), False)
+
 # The sdlc example pins every trace to versions, and its result has a status.
 exs = docs("sdlc/examples/example.yaml")
 stm = [d["spec"] for d in exs if d["kind"] == "Statement"]

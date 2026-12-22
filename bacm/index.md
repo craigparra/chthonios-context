@@ -28,6 +28,8 @@ OMG publishes it as one model with eight namespaces. Each is a namespace here:
 | [`bacm-sgy`](../bacm-sgy/index.md) | Means, ends, initiatives and changes |
 | [`bacm-smm`](../bacm-smm/index.md) | Measures and measurements |
 
+A ninth, [`bacm-vdml`](../bacm-vdml/index.md), extends BACM with OMG's VDML. It shows how work delivers value, and what a piece of software is worth to the business.
+
 # Where it fits
 
 Use BACM to model a business architecture. To label a passage with an architecture term, use [`togaf`](../togaf/index.md). For services, operations and messages, use [`eai`](../eai/index.md). For the membership and posts of real organisations, use the W3C [`org`](../org/index.md).

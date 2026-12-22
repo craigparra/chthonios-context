@@ -2,7 +2,10 @@
 
     .venv/bin/python -I -m unittest discover -s tools -p 'test_vdml.py' -v
 """
+import copy
 import importlib.util
+import subprocess
+import sys
 import unittest
 from pathlib import Path
 
@@ -19,6 +22,7 @@ def load(name):
 
 
 vdml = load("vdml")
+tracer = load("trace-value")
 
 XMI = """<xmi:XMI xmlns:uml="http://www.omg.org/spec/UML/20131001" xmlns:xmi="http://www.omg.org/spec/XMI/20131001">
 <uml:Package xmi:type="uml:Package" xmi:id="p" name="VDML">
@@ -121,7 +125,7 @@ def docs(path):
 
 def names(refs):
     refs = refs if isinstance(refs, list) else [refs] if refs else []
-    return {f"{r['namespace']}:{r['name']}" for r in refs if isinstance(r, dict) and "name" in r}
+    return {r if isinstance(r, str) else f"{r['namespace']}:{r['name']}" for r in refs if isinstance(r, str) or "name" in r}
 
 
 class VocabularyTest(unittest.TestCase):
@@ -169,6 +173,80 @@ class VocabularyTest(unittest.TestCase):
             if term.startswith("bacm-vdml:"):
                 for s in sets:
                     self.assertLess(len(self.ancestors(term) & s), 2, term)
+
+    def test_page_lists_the_real_kinds_and_properties(self):
+        page = (ROOT / "bacm-vdml/index.md").read_text()
+        kinds, properties = page.split("| Group | Kinds |")[1].split("| Class | Its properties |")
+        listed = {k for row in kinds.splitlines() if row.count("|") == 3 for k in row.split("|")[2].replace("`", "").replace(",", " ").split()}
+        self.assertEqual(listed - {"---"}, {d["spec"]["kind"] for d in docs("bacm-vdml/CustomResourceDefinitions.yaml")})
+        names = {f"{c}_{p}" for row in properties.split("Notes:")[0].splitlines() if row.startswith("| `")
+                 for c, ps in [row.replace("`", "").split("|")[1:3]] for c, ps in [(c.strip(), ps)] for p in ps.replace(",", " ").split()}
+        self.assertEqual(names | {"executedBy"}, {d["metadata"]["name"] for d in self.properties})
+
+
+EXAMPLE = "bacm-vdml/examples/loan-value.yaml"
+
+
+class TraceTest(unittest.TestCase):
+    def setUp(self):
+        self.records = copy.deepcopy(docs(EXAMPLE))
+
+    def record(self, kind, name):
+        return next(r for r in self.records if r["kind"] == kind and r["metadata"]["name"] == name)
+
+    def line(self, out, start):
+        return next(l for l in out.splitlines() if l.strip().startswith(start))
+
+    def test_every_line_reaches_the_top(self):
+        out = tracer.trace(self.records, "loan-approval")
+        for part in ("Approve a loan", "Lend an item"):
+            self.assertIn(part, out)
+        self.assertIn("Loan approval > Lending > Agree the loan > Borrow an item", out)
+        self.assertIn("Approve a loan > Agree the loan > Borrow an item", self.line(out, "Approve a loan >"))
+        self.assertIn("Time to decide (2 minutes) > A quick answer (weight 60 percent, satisfaction 8 out of 10) > "
+                      "Borrow what you need in minutes > Borrow an item", out)
+        self.assertIn("Approve loans by software > More people borrow", out)
+        self.assertIn("The easy library", out)
+        self.assertNotIn("A wide choice", out)
+
+    def test_values_recorded_from_the_other_side(self):
+        add, part = self.record("ValueAdd", "decision-time"), self.record("ValuePropositionComponent", "quick-answer")
+        del add["spec"]["bacm-vdml"]["ValueElement_aggregatedTo"]
+        part["spec"]["bacm-vdml"]["ValueElement_aggregatedFrom"] = {
+            "namespace": "context", "apiVersion": "bacm-vdml.chthonios.org/v1", "kind": "ValueAdd", "name": "decision-time"}
+        self.assertIn("Time to decide (2 minutes) > A quick answer", tracer.trace(self.records, "loan-approval"))
+
+    def test_a_loop_ends(self):
+        part = self.record("ValuePropositionComponent", "quick-answer")
+        part["spec"]["bacm-vdml"]["ValueElement_aggregatedTo"] = {
+            "namespace": "context", "apiVersion": "bacm-vdml.chthonios.org/v1", "kind": "ValueAdd", "name": "decision-time"}
+        self.assertIn("Borrow what you need in minutes", tracer.trace(self.records, "loan-approval"))
+
+    def test_a_missing_link_leaves_the_rest(self):
+        self.records = [r for r in self.records if r["kind"] not in ("CapabilityDefinition", "Supports")]
+        out = tracer.trace(self.records, "loan-approval")
+        self.assertIn("loan-approval (not in this file)", out)
+        self.assertIn("A quick answer", out)
+
+    def test_no_strategy_says_so(self):
+        self.records = [r for r in self.records if not r["apiVersion"].startswith("bacm-sgy.")]
+        self.assertIn("nothing recorded", tracer.trace(self.records, "loan-approval").split("Strategy")[1])
+
+    def test_method_that_another_activity_delegates_to(self):
+        ref = lambda kind, name: {"namespace": "context", "apiVersion": "bacm-vdml.chthonios.org/v1", "kind": kind, "name": name}
+        new = lambda kind, name, spec: {"apiVersion": "bacm-vdml.chthonios.org/v1", "kind": kind,
+                                        "metadata": {"name": name, "namespace": "context"}, "spec": {"bacm-vdml": spec}}
+        self.records += [
+            new("CapabilityMethod", "score", {"executedBy": ref("Flow", "score-flow")}),
+            new("DelegationContext", "d", {"DelegationContext_contextCollaboration": ref("CapabilityMethod", "score"),
+                                           "DelegationContext_delegatedActivity": ref("Activity", "approve-loan")})]
+        self.assertIn("A quick answer", tracer.trace(self.records, "score-flow"))
+
+    def test_unknown_name_is_named(self):
+        r = subprocess.run([sys.executable, "-I", str(ROOT / "tools/trace-value.py"), str(ROOT / EXAMPLE), "nobody"],
+                           capture_output=True, text=True)
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("nobody", r.stderr)
 
 
 if __name__ == "__main__":

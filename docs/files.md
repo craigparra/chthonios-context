@@ -10,9 +10,10 @@ Each vocabulary in [`vocabularies.yaml`](../vocabularies.yaml) has a directory n
 | File | Contents | Generated | Loaded |
 |------|----------|-----------|--------|
 | `index.md` | The page that describes the vocabulary | No | Yes |
-| `index.ttl` | The vocabulary in Turtle | Only for BIBO, OSLC and BACM | Yes |
+| `index.ttl` | The vocabulary in Turtle | Only for BIBO, OSLC, BACM and VDML | Yes |
 | `iris.yaml` | Names for IRIs outside the vocabulary's own namespace | No | No |
 | `subset.yaml`, `source/` | What to keep, and the full original (BIBO, OSLC and BACM). The BACM folders share `bacm/source/` | No | No |
+| `definitions.yaml` | The definitions, constraints and links to BACM (`bacm-vdml`) | No | No |
 | `resources.yaml` | One untyped `Resource` per subject, the generators' input | Yes | No |
 | `CustomResourceDefinitions.yaml` | The kinds | Yes | Yes |
 | `ref-schemas.yaml` | The value schemas for references to those kinds | Yes | Yes |
@@ -66,6 +67,8 @@ Run them from the repository root.
 | Tool | Does |
 |------|------|
 | `tools/subset.py <dir>` | Writes `index.ttl` from `source/` and `subset.yaml` |
+| `tools/vdml.py <xmi>` | Writes `bacm-vdml/index.ttl` from OMG's VDML file, which isn't in the repository, and `definitions.yaml` |
+| `tools/trace-value.py <file> <name>` | Prints what a service or flow is worth, and the strategy it serves |
 | `tools/ttl-to-yaml.groovy` | Writes `resources.yaml` and `statements.yaml` |
 | `tools/generate-crds.groovy` | Writes the kinds, reference schemas and terms |
 | `tools/prefixes.yaml` | Gives the one prefix used for each namespace IRI |

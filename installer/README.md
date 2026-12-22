@@ -1,6 +1,6 @@
 # @chthonios/context
 
-Installs the Chthonios context pack on a [Chthonios](https://github.com/craigparra/chthonios) server. The pack holds 45
+Installs the Chthonios context pack on a [Chthonios](https://github.com/craigparra/chthonios) server. The pack holds 46
 vocabularies, including RDF, OWL, Dublin Core, SKOS, FOAF and PROV, as kinds, terms and `Statement`s, with a page that
 describes each one.
 

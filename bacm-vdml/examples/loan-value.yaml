@@ -1,0 +1,352 @@
+# An invented library. One service approves loans. The records trace it up to the library's strategy.
+# To print the trace: .venv/bin/python -I tools/trace-value.py bacm-vdml/examples/loan-value.yaml loan-approval
+# The software. Once the flow vocabulary exists, a Flow can stand here instead.
+apiVersion: eai.chthonios.org/v1
+kind: Service
+metadata:
+  name: loan-approval
+  namespace: context
+spec:
+  rdfs:
+    label: Loan approval service
+---
+# The work that it does, inside the method for lending.
+apiVersion: bacm-vdml.chthonios.org/v1
+kind: Activity
+metadata:
+  name: approve-loan
+  namespace: context
+spec:
+  bacm:
+    BACMElement_name: Approve a loan
+    BACMElement_description: Decides whether a member may borrow an item.
+  bacm-vdml:
+    executedBy: { namespace: context, apiVersion: eai.chthonios.org/v1, kind: Service, name: loan-approval }
+    Activity_capabilityRequirement: { namespace: context, apiVersion: bacm-vdml.chthonios.org/v1, kind: CapabilityDefinition, name: loan-approval }
+    Activity_duration: { namespace: context, apiVersion: bacm-vdml.chthonios.org/v1, kind: MeasuredCharacteristic, name: approve-loan-duration }
+    PortContainer_containedPort: { namespace: context, apiVersion: bacm-vdml.chthonios.org/v1, kind: OutputPort, name: loan-decision }
+---
+apiVersion: bacm-vdml.chthonios.org/v1
+kind: MeasuredCharacteristic
+metadata:
+  name: approve-loan-duration
+  namespace: context
+spec:
+  bacm:
+    BACMElement_name: Duration
+  bacm-vdml:
+    MeasuredCharacteristic_measurement: { namespace: context, apiVersion: bacm-smm.chthonios.org/v1, kind: Measurement, name: approve-loan-duration-1 }
+---
+apiVersion: bacm-smm.chthonios.org/v1
+kind: Measurement
+metadata:
+  name: approve-loan-duration-1
+  namespace: context
+spec:
+  rdfs:
+    label: 2 minutes
+  rdf:
+    value: 2
+---
+apiVersion: bacm-vdml.chthonios.org/v1
+kind: CapabilityMethod
+metadata:
+  name: lend-item
+  namespace: context
+spec:
+  bacm:
+    BACMElement_name: Lend an item
+    BACMElement_description: How the desk lends an item.
+  bacm-vdml:
+    Collaboration_activity:
+      - { namespace: context, apiVersion: bacm-vdml.chthonios.org/v1, kind: Activity, name: approve-loan }
+    CapabilityMethod_capability: { namespace: context, apiVersion: bacm-vdml.chthonios.org/v1, kind: CapabilityDefinition, name: lending }
+    CapabilityMethod_methodOwner: { namespace: context, apiVersion: bacm-vdml.chthonios.org/v1, kind: OrgUnit, name: lending-desk }
+---
+apiVersion: bacm-vdml.chthonios.org/v1
+kind: OrgUnit
+metadata:
+  name: lending-desk
+  namespace: context
+spec:
+  bacm:
+    BACMElement_name: Lending desk
+---
+# Capabilities, and the value stream stage that needs them
+apiVersion: bacm-vdml.chthonios.org/v1
+kind: CapabilityDefinition
+metadata:
+  name: lending
+  namespace: context
+spec:
+  bacm:
+    BACMElement_name: Lending
+---
+apiVersion: bacm-vdml.chthonios.org/v1
+kind: CapabilityDefinition
+metadata:
+  name: loan-approval
+  namespace: context
+spec:
+  bacm:
+    BACMElement_name: Loan approval
+  bacm-vdml:
+    Capability_parentCapability: { namespace: context, apiVersion: bacm-vdml.chthonios.org/v1, kind: CapabilityDefinition, name: lending }
+---
+apiVersion: bacm-cus.chthonios.org/v1
+kind: ValueStream
+metadata:
+  name: borrow-an-item
+  namespace: context
+spec:
+  bacm:
+    BACMElement_name: Borrow an item
+  bacm-cus:
+    owns_1:
+      - { namespace: context, apiVersion: bacm-cus.chthonios.org/v1, kind: ValueStreamStage, name: agree-loan }
+---
+apiVersion: bacm-cus.chthonios.org/v1
+kind: ValueStreamStage
+metadata:
+  name: agree-loan
+  namespace: context
+spec:
+  bacm:
+    BACMElement_name: Agree the loan
+  bacm-cus:
+    ValueStreamStage_presentation_order: 1
+---
+apiVersion: bacm-cap.chthonios.org/v1
+kind: Supports
+metadata:
+  name: lending-supports-agree-loan
+  namespace: context
+spec:
+  bacm:
+    BACMElement_name: Lending supports agreeing the loan
+  bacm-cap:
+    supports_from_supports: { namespace: context, apiVersion: bacm-vdml.chthonios.org/v1, kind: CapabilityDefinition, name: lending }
+    supports_to_supports: { namespace: context, apiVersion: bacm-cus.chthonios.org/v1, kind: ValueStreamStage, name: agree-loan }
+---
+apiVersion: bacm-prc.chthonios.org/v1
+kind: Implements1
+metadata:
+  name: approve-loan-implements-agree-loan
+  namespace: context
+spec:
+  bacm:
+    BACMElement_name: Approving a loan implements agreeing it
+  bacm-prc:
+    implements_1_from_implements_1: { namespace: context, apiVersion: bacm-vdml.chthonios.org/v1, kind: Activity, name: approve-loan }
+    implements_1_to_implements_1: { namespace: context, apiVersion: bacm-cus.chthonios.org/v1, kind: ValueStreamStage, name: agree-loan }
+---
+# The value: what the work adds, and what the member makes of it
+apiVersion: bacm-vdml.chthonios.org/v1
+kind: OutputPort
+metadata:
+  name: loan-decision
+  namespace: context
+spec:
+  bacm:
+    BACMElement_name: Loan decision
+  bacm-vdml:
+    OutputPort_valueAdd:
+      - { namespace: context, apiVersion: bacm-vdml.chthonios.org/v1, kind: ValueAdd, name: decision-time }
+---
+apiVersion: bacm-vdml.chthonios.org/v1
+kind: ValueAdd
+metadata:
+  name: decision-time
+  namespace: context
+spec:
+  bacm:
+    BACMElement_name: Time to decide
+  bacm-vdml:
+    ValueElement_valueMeasurement: { namespace: context, apiVersion: bacm-vdml.chthonios.org/v1, kind: MeasuredCharacteristic, name: decision-time }
+    ValueElement_aggregatedTo:
+      - { namespace: context, apiVersion: bacm-vdml.chthonios.org/v1, kind: ValuePropositionComponent, name: quick-answer }
+---
+apiVersion: bacm-vdml.chthonios.org/v1
+kind: MeasuredCharacteristic
+metadata:
+  name: decision-time
+  namespace: context
+spec:
+  bacm:
+    BACMElement_name: Time to decide
+  bacm-vdml:
+    MeasuredCharacteristic_measurement: { namespace: context, apiVersion: bacm-smm.chthonios.org/v1, kind: Measurement, name: decision-time-1 }
+---
+apiVersion: bacm-smm.chthonios.org/v1
+kind: Measurement
+metadata:
+  name: decision-time-1
+  namespace: context
+spec:
+  rdfs:
+    label: 2 minutes
+  rdf:
+    value: 2
+---
+apiVersion: bacm-vdml.chthonios.org/v1
+kind: ValuePropositionComponent
+metadata:
+  name: quick-answer
+  namespace: context
+spec:
+  bacm:
+    BACMElement_name: A quick answer
+  bacm-vdml:
+    ValuePropositionComponent_percentageWeight: { namespace: context, apiVersion: bacm-vdml.chthonios.org/v1, kind: MeasuredCharacteristic, name: quick-answer-weight }
+    ValuePropositionComponent_satisfactionLevel: { namespace: context, apiVersion: bacm-vdml.chthonios.org/v1, kind: MeasuredCharacteristic, name: quick-answer-satisfaction }
+---
+apiVersion: bacm-vdml.chthonios.org/v1
+kind: MeasuredCharacteristic
+metadata:
+  name: quick-answer-weight
+  namespace: context
+spec:
+  bacm:
+    BACMElement_name: Weight
+  bacm-vdml:
+    MeasuredCharacteristic_measurement: { namespace: context, apiVersion: bacm-smm.chthonios.org/v1, kind: Measurement, name: quick-answer-weight-1 }
+---
+apiVersion: bacm-smm.chthonios.org/v1
+kind: Measurement
+metadata:
+  name: quick-answer-weight-1
+  namespace: context
+spec:
+  rdfs:
+    label: 60 percent
+  rdf:
+    value: 60
+---
+apiVersion: bacm-vdml.chthonios.org/v1
+kind: MeasuredCharacteristic
+metadata:
+  name: quick-answer-satisfaction
+  namespace: context
+spec:
+  bacm:
+    BACMElement_name: Satisfaction
+  bacm-vdml:
+    MeasuredCharacteristic_measurement: { namespace: context, apiVersion: bacm-smm.chthonios.org/v1, kind: Measurement, name: quick-answer-satisfaction-1 }
+---
+apiVersion: bacm-smm.chthonios.org/v1
+kind: Measurement
+metadata:
+  name: quick-answer-satisfaction-1
+  namespace: context
+spec:
+  rdfs:
+    label: 8 out of 10
+  rdf:
+    value: 8
+---
+apiVersion: bacm-vdml.chthonios.org/v1
+kind: ValuePropositionComponent
+metadata:
+  name: wide-choice
+  namespace: context
+spec:
+  bacm:
+    BACMElement_name: A wide choice of items
+---
+apiVersion: bacm-vdml.chthonios.org/v1
+kind: ValueProposition
+metadata:
+  name: borrow-in-minutes
+  namespace: context
+spec:
+  bacm:
+    BACMElement_name: Borrow what you need in minutes
+  bacm-vdml:
+    ValueProposition_component:
+      - { namespace: context, apiVersion: bacm-vdml.chthonios.org/v1, kind: ValuePropositionComponent, name: quick-answer }
+      - { namespace: context, apiVersion: bacm-vdml.chthonios.org/v1, kind: ValuePropositionComponent, name: wide-choice }
+---
+apiVersion: bacm-cus.chthonios.org/v1
+kind: Produces1
+metadata:
+  name: borrowing-produces-proposition
+  namespace: context
+spec:
+  bacm:
+    BACMElement_name: Borrowing delivers the proposition
+  bacm-cus:
+    produces_1_from_produces_1: { namespace: context, apiVersion: bacm-cus.chthonios.org/v1, kind: ValueStream, name: borrow-an-item }
+    produces_1_to_produces_1: { namespace: context, apiVersion: bacm-vdml.chthonios.org/v1, kind: ValueProposition, name: borrow-in-minutes }
+---
+# The strategy
+apiVersion: bacm-sgy.chthonios.org/v1
+kind: StrategyModel
+metadata:
+  name: easy-library
+  namespace: context
+spec:
+  bacm:
+    BACMElement_name: The easy library
+  bacm-sgy:
+    aggregates_4:
+      - { namespace: context, apiVersion: bacm-sgy.chthonios.org/v1, kind: Means, name: approve-by-software }
+    aggregates_5:
+      - { namespace: context, apiVersion: bacm-sgy.chthonios.org/v1, kind: Ends, name: more-borrowing }
+---
+apiVersion: bacm-sgy.chthonios.org/v1
+kind: Means
+metadata:
+  name: approve-by-software
+  namespace: context
+spec:
+  bacm:
+    BACMElement_name: Approve loans by software
+  bacm-sgy:
+    Means_actionStatement: Let software decide every ordinary loan.
+---
+apiVersion: bacm-sgy.chthonios.org/v1
+kind: Ends
+metadata:
+  name: more-borrowing
+  namespace: context
+spec:
+  bacm:
+    BACMElement_name: More people borrow
+  bacm-sgy:
+    Ends_resultStatement: A tenth more members borrow each month.
+---
+apiVersion: bacm-sgy.chthonios.org/v1
+kind: Expects0
+metadata:
+  name: software-expects-borrowing
+  namespace: context
+spec:
+  bacm:
+    BACMElement_name: Software approval should bring more borrowing
+  bacm-sgy:
+    expects_0_from_expects_0: { namespace: context, apiVersion: bacm-sgy.chthonios.org/v1, kind: Means, name: approve-by-software }
+    expects_0_to_expects_0: { namespace: context, apiVersion: bacm-sgy.chthonios.org/v1, kind: Ends, name: more-borrowing }
+---
+apiVersion: bacm-sgy.chthonios.org/v1
+kind: Baseline4
+metadata:
+  name: software-changes-approval
+  namespace: context
+spec:
+  bacm:
+    BACMElement_name: Software changes how loans are approved
+  bacm-sgy:
+    baseline_4_from_baseline_4: { namespace: context, apiVersion: bacm-sgy.chthonios.org/v1, kind: Means, name: approve-by-software }
+    baseline_4_to_baseline_4: { namespace: context, apiVersion: bacm-vdml.chthonios.org/v1, kind: Activity, name: approve-loan }
+---
+apiVersion: bacm-sgy.chthonios.org/v1
+kind: Baseline1
+metadata:
+  name: borrowing-from-proposition
+  namespace: context
+spec:
+  bacm:
+    BACMElement_name: More borrowing starts from the proposition
+  bacm-sgy:
+    baseline_1_from_baseline_1: { namespace: context, apiVersion: bacm-sgy.chthonios.org/v1, kind: Ends, name: more-borrowing }
+    baseline_1_to_baseline_1: { namespace: context, apiVersion: bacm-vdml.chthonios.org/v1, kind: ValueProposition, name: borrow-in-minutes }

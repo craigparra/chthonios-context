@@ -1,11 +1,11 @@
 # VDML as an extension of BACM
 
-23 December 2026 · Asked for by Craig · Awaiting approval
+23 December 2026 · Asked for by Craig · Approved by Craig, 23 December · [Implementation plan](../plans/2026-12-23-bacm-vdml.md)
 
 Add OMG's Value Delivery Modeling Language (VDML) 1.1 to the pack as one vocabulary, `bacm-vdml`, joined to
 [BACM 1.1](2026-12-22-bacm-1.1-design.md).
 
-Calls marked *(Claude)* are Claude's, and Craig hasn't decided them.
+Calls marked *(Claude)* were Claude's. Craig approved the design with them in it.
 
 ## Why
 
@@ -119,6 +119,9 @@ plain BACM one. The page says: if a thing needs VDML detail, create it as the VD
 
 That makes 65 kinds.
 
+**Found while building:** BACM's `Measurement` has no field for the number, because SMM holds it and SMM isn't loaded. The
+number goes in `rdf.value`, which every kind has, and the number with its unit in `rdfs.label`. No term was added.
+
 ## The link to flows
 
 One term is ours, and is marked so: **`executedBy`**. It goes from an `Activity` or a `CapabilityMethod` to whatever
@@ -154,7 +157,7 @@ are. BACM's joins (`supports`, `implements_1`, `expects_0`, `baseline_1`, `basel
 | `tools/vdml.py` | Reads the XMI and that file, and writes `bacm-vdml/index.ttl`. It stops if any term lacks a definition, or a definition has no term |
 | `bacm-vdml/` | The Turtle, the generated files and the page `index.md`. It loads after `bacm-org` |
 | `bacm-vdml/examples/loan-value.yaml` | An invented library: from the service that approves a loan up to the library's strategy, with values and weights |
-| `tools/trace-value.py` | Reads such a file and prints the trace from one flow or service |
+| `tools/trace-value.py` | Reads such a file and prints the trace from one flow or service. It covers means and ends, not BACM's initiatives and changes |
 
 The example uses an `eai` `Service`, because the `Flow` kind doesn't exist yet. A `Flow` is added when Proved Flows step 2
 is done.

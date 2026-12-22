@@ -1,6 +1,6 @@
 # chthonios-context
 
-This repository builds the context pack for [Chthonios](https://github.com/craigparra/chthonios). The pack loads 45
+This repository builds the context pack for [Chthonios](https://github.com/craigparra/chthonios). The pack loads 46
 vocabularies into a Chthonios server, including RDF, OWL, Dublin Core, SKOS, FOAF, PROV and several written here for
 software delivery, evidence and memory.
 
@@ -44,7 +44,7 @@ The packages are pre-release. Use the `next` tag, because `latest` is an older v
 | Provenance, time and data | [`prov`](prov/index.md), [`time`](time/index.md), [`dcat`](dcat/index.md) |
 | Documents and standards | [`bibo`](bibo/index.md), [`rfc`](rfc/index.md), [`bcp14`](bcp14/index.md) |
 | Software delivery | [`oslc`](oslc/index.md), [`oslc-rm`](oslc-rm/index.md), [`oslc-qm`](oslc-qm/index.md), [`oslc-cm`](oslc-cm/index.md), [`oslc-config`](oslc-config/index.md), [`sdlc`](sdlc/index.md), [`eai`](eai/index.md) |
-| Business architecture | [`bacm`](bacm/index.md), [`bacm-smm`](bacm-smm/index.md), [`bacm-sgy`](bacm-sgy/index.md), [`bacm-cap`](bacm-cap/index.md), [`bacm-prd`](bacm-prd/index.md), [`bacm-prc`](bacm-prc/index.md), [`bacm-cus`](bacm-cus/index.md), [`bacm-org`](bacm-org/index.md) |
+| Business architecture | [`bacm`](bacm/index.md), [`bacm-smm`](bacm-smm/index.md), [`bacm-sgy`](bacm-sgy/index.md), [`bacm-cap`](bacm-cap/index.md), [`bacm-prd`](bacm-prd/index.md), [`bacm-prc`](bacm-prc/index.md), [`bacm-cus`](bacm-cus/index.md), [`bacm-org`](bacm-org/index.md), [`bacm-vdml`](bacm-vdml/index.md) |
 | Professional terms | [`togaf`](togaf/index.md), [`babok`](babok/index.md), [`pmbok`](pmbok/index.md) |
 | Evidence and agents | [`eval`](eval/index.md), [`kit`](kit/index.md), [`agent`](agent/index.md), [`memory`](memory/index.md), [`commitment`](commitment/index.md), [`claim`](claim/index.md), [`lesson`](lesson/index.md) |
 
@@ -82,4 +82,4 @@ Four vocabularies have a guided example: [memory](memory/examples/README.md),
 
 ## License
 
-[MIT](LICENSE). The BACM terms and definitions are OMG's, under [their own terms](bacm/index.md#source-and-copyright).
+[MIT](LICENSE). The BACM terms and definitions are OMG's, under [their own terms](bacm/index.md#source-and-copyright). The VDML terms are [based on OMG's specification](bacm-vdml/index.md#source-and-copyright).

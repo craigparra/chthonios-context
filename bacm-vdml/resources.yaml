@@ -1,0 +1,5192 @@
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: bacm-vdml
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:Ontology
+  dcterms:
+    title: "VDML 1.1 as an extension of BACM 1.1"
+    description: "OMG's Value Delivery Modeling Language 1.1, with its classes made kinds of BACM's where they match. The structure is OMG's. The RDF form, the definitions and the matches are the context pack's."
+    source: "OMG formal/18-09-03 and OMG dtc/18-03-04"
+  vann:
+    preferredNamespacePrefix: "bacm-vdml"
+    preferredNamespaceUri: "https://chthonios.org/ns/bacm-vdml#"
+  owl:
+    versionInfo: "1.0.0"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: ValueDeliveryModel
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf:
+      - bacm-vdml:VdmlElement
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-vdml:ValueDeliveryModel_scenario","minCardinality":1}}
+    label: "ValueDeliveryModel"
+  skos:
+    definition: "The top container for one VDML model. It describes how an enterprise, or part of one, delivers value."
+    scopeNote: "At most one of the model's scenarios is the common one."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.3.1.1"
+    identifier: "_17_0_1_6140209_1327666371228_984622_2182"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: ValueDeliveryModel_metricsModel
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "ValueDeliveryModel.metricsModel"
+    domain: bacm-vdml:ValueDeliveryModel
+    range: bacm-smm:SmmModel
+  skos:
+    definition: "A set of measures that belongs to this model."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.3.1.1"
+    identifier: "_17_0_1_6140209_1328190066269_335552_2387"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: ValueDeliveryModel_valueLibrary
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "ValueDeliveryModel.valueLibrary"
+    domain: bacm-vdml:ValueDeliveryModel
+    range: bacm-vdml:ValueLibrary
+  skos:
+    definition: "A library of value definitions in this model."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.3.1.1"
+    identifier: "_17_0_1_6140209_1328190154729_558049_2420"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: ValueDeliveryModel_capabilityLibrary
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "ValueDeliveryModel.capabilityLibrary"
+    domain: bacm-vdml:ValueDeliveryModel
+    range: bacm-vdml:CapabilityLibrary
+  skos:
+    definition: "A library of capabilities in this model."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.3.1.1"
+    identifier: "_17_0_1_6140209_1328190159192_984060_2441"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: ValueDeliveryModel_businessItemLibrary
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "ValueDeliveryModel.businessItemLibrary"
+    domain: bacm-vdml:ValueDeliveryModel
+    range: bacm-vdml:BusinessItemLibrary
+  skos:
+    definition: "A library of business item definitions in this model."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.3.1.1"
+    identifier: "_17_0_1_6140209_1328190165129_716889_2462"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: ValueDeliveryModel_actor
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "ValueDeliveryModel.actor"
+    domain: bacm-vdml:ValueDeliveryModel
+    range: bacm-vdml:Actor
+  skos:
+    definition: "A person or machine in this model."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.3.1.1"
+    identifier: "_17_0_1_6140209_1328190180289_35529_2546"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: ValueDeliveryModel_practiceLibrary
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "ValueDeliveryModel.practiceLibrary"
+    domain: bacm-vdml:ValueDeliveryModel
+    range: bacm-vdml:PracticeLibrary
+  skos:
+    definition: "A library of practices in this model."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.3.1.1"
+    identifier: "_17_0_1_6140209_1328190202257_362327_2588"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: ValueDeliveryModel_scenario
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "ValueDeliveryModel.scenario"
+    domain: bacm-vdml:ValueDeliveryModel
+    range: bacm-vdml:Scenario
+  skos:
+    definition: "A scenario in this model. There is at least one."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.3.1.1"
+    identifier: "_17_0_1_6140209_1335950160509_632030_2066"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: ValueDeliveryModel_collaboration
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "ValueDeliveryModel.collaboration"
+    domain: bacm-vdml:ValueDeliveryModel
+    range: bacm-vdml:Collaboration
+  skos:
+    definition: "A collaboration in this model."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.3.1.1"
+    identifier: "_17_0_1_6140209_1339143836017_788332_2032"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: ValueDeliveryModel_roleLibrary
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "ValueDeliveryModel.roleLibrary"
+    domain: bacm-vdml:ValueDeliveryModel
+    range: bacm-vdml:RoleLibrary
+  skos:
+    definition: "A library of role definitions in this model."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.3.1.1"
+    identifier: "_17_0_2_1_6140209_1381772540592_313861_5669"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: ValueAdd
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: bacm-vdml:ValueElement
+    label: "ValueAdd"
+  skos:
+    definition: "The value that an activity, store or collaboration contributes through one of its outputs. It can be negative, as cost is."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.1.3.3"
+    identifier: "_17_0_1_6140209_1327936382332_983317_4374"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: ValueProposition
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf:
+      - bacm-vdml:MeasurableElement
+      - bacm-cus:ValueProposition
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-vdml:ValueProposition_provider","maxCardinality":1}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-vdml:ValueProposition_recipient","maxCardinality":1}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-vdml:ValueProposition_overallSatisfaction","maxCardinality":1}}
+    label: "ValueProposition"
+  skos:
+    definition: "What one party offers another, judged by how well it satisfies whoever receives it."
+    scopeNote:
+      - "The overall satisfaction is one of the proposition's own components."
+      - "The overall satisfaction has no weight."
+      - "The provider isn't also the recipient."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.1.3.1"
+    identifier: "_17_0_1_6140209_1327941655402_715391_5846"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: ValueProposition_component
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "ValueProposition.component"
+    domain: bacm-vdml:ValueProposition
+    range: bacm-vdml:ValuePropositionComponent
+  skos:
+    definition: "One of the values on offer."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.1.3.1"
+    identifier: "_17_0_1_6140209_1327941776790_530182_5923"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: ValueProposition_provider
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "ValueProposition.provider"
+    domain: bacm-vdml:ValueProposition
+    range: bacm-vdml:Role
+  skos:
+    definition: "The role that makes the offer."
+  owl:
+    inverseOf: bacm-vdml:Role_providedProposition
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.1.3.1"
+    identifier: "_17_0_1_6140209_1328104673796_447018_1982"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: ValueProposition_recipient
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "ValueProposition.recipient"
+    domain: bacm-vdml:ValueProposition
+    range: bacm-vdml:Role
+  skos:
+    definition: "The role that the offer is made to."
+  owl:
+    inverseOf: bacm-vdml:Role_receivedProposition
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.1.3.1"
+    identifier: "_17_0_1_6140209_1328620013704_75014_2093"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: ValueProposition_overallSatisfaction
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "ValueProposition.overallSatisfaction"
+    domain: bacm-vdml:ValueProposition
+    range: bacm-vdml:ValuePropositionComponent
+  skos:
+    definition: "The component that sums up all the others, usually as a weighted average."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.1.3.1"
+    identifier: "_18_0_1_39a0187_1416313076808_286140_4495"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: ValuePropositionComponent
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf:
+      - bacm-vdml:ValueElement
+      - bacm-cus:ValueItem
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-vdml:ValuePropositionComponent_percentageWeight","maxCardinality":1}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-vdml:ValuePropositionComponent_satisfactionLevel","maxCardinality":1}}
+    label: "ValuePropositionComponent"
+  skos:
+    definition: "One value in a proposition, as the recipient sees it. It says how much that value matters to them and how satisfied they are."
+    scopeNote: "Its weight is measured in percent."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.1.3.2"
+    identifier: "_17_0_1_6140209_1327941767927_514070_5897"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: ValuePropositionComponent_percentageWeight
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "ValuePropositionComponent.percentageWeight"
+    domain: bacm-vdml:ValuePropositionComponent
+    range: bacm-vdml:MeasuredCharacteristic
+  skos:
+    definition: "How much this value matters to the recipient, as a percentage."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.1.3.2"
+    identifier: "_17_0_1_6140209_1334826803388_968920_2086"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: ValuePropositionComponent_satisfactionLevel
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "ValuePropositionComponent.satisfactionLevel"
+    domain: bacm-vdml:ValuePropositionComponent
+    range: bacm-vdml:MeasuredCharacteristic
+  skos:
+    definition: "How satisfied the recipient is with this value."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.1.3.2"
+    identifier: "_17_0_1_6140209_1343839001975_180385_2369"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: AnalysisContext
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: bacm-vdml:VdmlElement
+    label: "AnalysisContext"
+  skos:
+    definition: "One particular use of some collaborations or stores, with the measurements and role assignments that hold for that use alone."
+    scopeNote:
+      - "Abstract. Create one of its subclasses instead."
+      - "A delegation context sits inside the context where the delegating activity's own collaboration is used, or inside the scenario when that collaboration is one of the scenario's own."
+      - "An activity that delegates in several delegation contexts has each of them in a different parent context."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.3.2.1"
+    identifier: "_17_0_1_6140209_1329840165213_378667_1988"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: AnalysisContext_delegationContext
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "AnalysisContext.delegationContext"
+    domain: bacm-vdml:AnalysisContext
+    range: bacm-vdml:DelegationContext
+  skos:
+    definition: "A delegation that happens inside this context."
+  owl:
+    inverseOf: bacm-vdml:DelegationContext_parentContext
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.3.2.1"
+    identifier: "_17_0_1_6140209_1333550432224_43337_3086"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: AnalysisContext_contextObservation
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "AnalysisContext.contextObservation"
+    domain: bacm-vdml:AnalysisContext
+    range: bacm-vdml:Observation
+  skos:
+    definition: "A set of measurements taken for this context. One is enough for modelling. More can record results over time."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.3.2.1"
+    identifier: "_17_0_1_6140209_1333551183285_74900_3233"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: AnalysisContext_contextStore
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "AnalysisContext.contextStore"
+    domain: bacm-vdml:AnalysisContext
+    range: bacm-vdml:Store
+  skos:
+    definition: "A store analysed in this context. In a scenario it is a buffer between collaborations."
+  owl:
+    inverseOf: bacm-vdml:Store_storeContext
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.3.2.1"
+    identifier: "_17_0_1_6140209_1334070607268_539614_4339"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: AnalysisContext_contextBasedAssignment
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "AnalysisContext.contextBasedAssignment"
+    domain: bacm-vdml:AnalysisContext
+    range: bacm-vdml:Assignment
+  skos:
+    definition: "A role assignment that holds only in this context."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.3.2.1"
+    identifier: "_17_0_1_6140209_1334048509456_863240_2488"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Activity
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf:
+      - bacm-vdml:PortContainer
+      - bacm-prc:Activity
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-vdml:Activity_capabilityRequirement","maxCardinality":1}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-vdml:Activity_performingRole","maxCardinality":1}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-vdml:Activity_duration","cardinality":1}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-vdml:Activity_recurrenceInterval","maxCardinality":1}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-vdml:Activity_appliedCapabilityOffer","maxCardinality":1}}
+    label: "Activity"
+  skos:
+    definition: "Work that one role does in a collaboration. It takes inputs, produces outputs and may add value. It can hand the work to another collaboration."
+    scopeNote:
+      - "The role that performs it belongs to the same collaboration."
+      - "None of its resource uses lasts longer than the activity."
+      - "No port's offset is longer than the activity."
+      - "For each port, the offset and the longest resource use together fit within the activity."
+      - "It has a recurrence interval only when all its inputs come from stores."
+      - "Its resource uses refer to its own ports."
+      - "When several inputs could each supply who performs it, a resource use lists them as alternatives, or each delegation context picks one."
+      - "When it hands work to a capability method, the method supports the capability offer that the activity applies."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.1.2.1"
+    identifier: "_17_0_1_6140209_1327672611063_741094_3300"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Activity_capabilityRequirement
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "Activity.capabilityRequirement"
+    domain: bacm-vdml:Activity
+    range: bacm-vdml:Capability
+  skos:
+    definition: "The capability needed to do the work."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.1.2.1"
+    identifier: "_17_0_1_6140209_1327679868844_19861_5310"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Activity_performingRole
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "Activity.performingRole"
+    domain: bacm-vdml:Activity
+    range: bacm-vdml:Role
+  skos:
+    definition: "The role that does the work."
+  owl:
+    inverseOf: bacm-vdml:Role_performedWork
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.1.2.1"
+    identifier: "_17_0_1_6140209_1327681053391_493208_5359"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Activity_resourceUse
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "Activity.resourceUse"
+    domain: bacm-vdml:Activity
+    range: bacm-vdml:ResourceUse
+  skos:
+    definition: "How the activity uses one of its resources."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.1.2.1"
+    identifier: "_17_0_1_6140209_1327681207284_919824_5488"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Activity_duration
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "Activity.duration"
+    domain: bacm-vdml:Activity
+    range: bacm-vdml:MeasuredCharacteristic
+  skos:
+    definition: "How long the activity takes on average."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.1.2.1"
+    identifier: "_17_0_1_6140209_1327938989134_505632_5240"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Activity_implementedPractice
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "Activity.implementedPractice"
+    domain: bacm-vdml:Activity
+    range: bacm-vdml:PracticeDefinition
+  skos:
+    definition: "A known practice that the activity helps to follow."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.1.2.1"
+    identifier: "_17_0_1_6140209_1332945112606_666794_2653"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Activity_delegationContext
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "Activity.delegationContext"
+    domain: bacm-vdml:Activity
+    range: bacm-vdml:DelegationContext
+  skos:
+    definition: "A delegation in which the activity hands its work to a collaboration."
+  owl:
+    inverseOf: bacm-vdml:DelegationContext_delegatedActivity
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.1.2.1"
+    identifier: "_17_0_1_6140209_1334141792679_220632_2222"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Activity_recurrenceInterval
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "Activity.recurrenceInterval"
+    domain: bacm-vdml:Activity
+    range: bacm-vdml:MeasuredCharacteristic
+  skos:
+    definition: "The time between one run of the activity and the next."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.1.2.1"
+    identifier: "_17_0_1_6140209_1336384101745_204430_1879"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Activity_appliedCapabilityOffer
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "Activity.appliedCapabilityOffer"
+    domain: bacm-vdml:Activity
+    range: bacm-vdml:CapabilityOffer
+  skos:
+    definition: "The offer chosen to supply the capability that is needed."
+  owl:
+    inverseOf: bacm-vdml:CapabilityOffer_applyingActivity
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.1.2.1"
+    identifier: "_17_0_1_6140209_1336492930707_769383_2729"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Actor
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf:
+      - bacm-vdml:Participant
+      - bacm-org:Performer
+    label: "Actor"
+  skos:
+    definition: "A single participant that can't be divided, such as a person, a machine or a software agent."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.1.1.1"
+    identifier: "_17_0_1_6140209_1327671761632_140045_2925"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Actor_scenario
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "Actor.scenario"
+    domain: bacm-vdml:Actor
+    range: bacm-vdml:Scenario
+  skos:
+    definition: "A scenario that has measurements for this actor."
+  owl:
+    inverseOf: bacm-vdml:Scenario_contextActor
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.1.1.1"
+    identifier: "_17_0_2_1_6140209_1382523384445_509546_3289"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Assignment
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf:
+      - bacm-vdml:VdmlElement
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-vdml:Assignment_participant","maxCardinality":1}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-vdml:Assignment_assignedRole","cardinality":1}}
+    label: "Assignment"
+  skos:
+    definition: "Says who fills a role, either by naming a participant or by drawing one from a pool as the work happens."
+    scopeNote:
+      - "It gives a participant or a role resource, never both."
+      - "Outside any context, a role other than a position has at most one participant. Each context may add one more."
+      - "Several people may share a position, but each is an actor, or a position or membership that no collaboration fills."
+      - "The same holds when a position is shared inside one context."
+      - "A role never fills itself, directly or through other roles."
+      - "A role is never filled by the collaboration that contains it."
+      - "Business networks and capability methods don't fill positions or memberships."
+      - "Business networks don't fill the performer roles of a capability method."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.1.2.3"
+    identifier: "_17_0_1_6140209_1327914275697_912815_1951"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Assignment_participant
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "Assignment.participant"
+    domain: bacm-vdml:Assignment
+    range: bacm-vdml:Participant
+  skos:
+    definition: "Who or what fills the role."
+  owl:
+    inverseOf: bacm-vdml:Participant_assignment
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.1.2.3"
+    identifier: "_17_0_1_6140209_1327914314176_919112_1977"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Assignment_assignedRole
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "Assignment.assignedRole"
+    domain: bacm-vdml:Assignment
+    range: bacm-vdml:Role
+  skos:
+    definition: "The role that is filled."
+  owl:
+    inverseOf: bacm-vdml:Role_roleAssignment
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.1.2.3"
+    identifier: "_17_0_1_6140209_1327914319844_260026_1994"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Assignment_roleResource
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "Assignment.roleResource"
+    domain: bacm-vdml:Assignment
+    range: bacm-vdml:InputPort
+  skos:
+    definition: "An input that delivers whoever will fill the role, usually from a pool."
+  owl:
+    inverseOf: bacm-vdml:InputPort_assignment
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.1.2.3"
+    identifier: "_17_0_2_1_6140209_1381762812597_189221_3786"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: BusinessItem
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf:
+      - bacm-vdml:MeasurableElement
+      - bacm-cap:AbstractBusinessObject
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-vdml:BusinessItem_definition","maxCardinality":1}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-vdml:BusinessItem_isFungible","cardinality":1}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-vdml:BusinessItem_isShareable","cardinality":1}}
+    label: "BusinessItem"
+  skos:
+    definition: "Anything of use that can be made or obtained and passed on, such as a part, an order, a message, a contract or money."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.1.2.5"
+    identifier: "_17_0_1_6140209_1330433271824_774153_2654"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: BusinessItem_flow
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "BusinessItem.flow"
+    domain: bacm-vdml:BusinessItem
+    range: bacm-vdml:DeliverableFlow
+  skos:
+    definition: "A flow that carries the item."
+  owl:
+    inverseOf: bacm-vdml:DeliverableFlow_deliverable
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.1.2.5"
+    identifier: "_17_0_1_6140209_1330433332247_646157_2681"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: BusinessItem_definition
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "BusinessItem.definition"
+    domain: bacm-vdml:BusinessItem
+    range: bacm-vdml:BusinessItemDefinition
+  skos:
+    definition: "The shared definition that the item follows."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.1.2.5"
+    identifier: "_17_0_1_6140209_1330433657765_699387_2775"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: BusinessItem_isFungible
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "BusinessItem.isFungible"
+    domain: bacm-vdml:BusinessItem
+    range: xsd:boolean
+  skos:
+    definition: "Whether one instance is as good as another. The default is true."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.1.2.5"
+    identifier: "_17_0_1_6140209_1332753424125_190481_2279"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: BusinessItem_store
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "BusinessItem.store"
+    domain: bacm-vdml:BusinessItem
+    range: bacm-vdml:Store
+  skos:
+    definition: "A store that holds the item."
+  owl:
+    inverseOf: bacm-vdml:Store_resource
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.1.2.5"
+    identifier: "_17_0_1_6140209_1336573959515_678519_1915"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: BusinessItem_method
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "BusinessItem.method"
+    domain: bacm-vdml:BusinessItem
+    range: bacm-vdml:CapabilityMethod
+  skos:
+    definition: "A capability method that relies on the item."
+  owl:
+    inverseOf: bacm-vdml:CapabilityMethod_methodResource
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.1.2.5"
+    identifier: "_17_0_1_6140209_1336754402402_865097_2397"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: BusinessItem_isShareable
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "BusinessItem.isShareable"
+    domain: bacm-vdml:BusinessItem
+    range: xsd:boolean
+  skos:
+    definition: "Whether one instance can be used in several places at once. The default is false."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.1.2.5"
+    identifier: "_17_0_1_6140209_1339144043652_512281_2115"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: BusinessNetwork
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: bacm-vdml:Collaboration
+    label: "BusinessNetwork"
+  skos:
+    definition: "Independent businesses, agencies or people exchanging things of value. Every role in it is a party."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.2.1.1"
+    identifier: "_17_0_1_6140209_1327915721317_849712_2106"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: BusinessNetwork_party
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "BusinessNetwork.party"
+    domain: bacm-vdml:BusinessNetwork
+    range: bacm-vdml:Party
+  skos:
+    definition: "A party to the exchange."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.2.1.1"
+    identifier: "_17_0_1_6140209_1327915756023_240091_2191"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: CalendarService
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: bacm-vdml:VdmlElement
+    label: "CalendarService"
+  skos:
+    definition: "Tells when a resource is available. VDML leaves the calendar's own form open."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.1.1.6"
+    identifier: "_17_0_1_6140209_1333028194531_43892_3574"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: CapabilityMethod
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf:
+      - bacm-vdml:Collaboration
+      - bacm-cap:CapabilityBehavior
+      - bacm-prc:Process
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-vdml:CapabilityMethod_methodOwner","cardinality":1}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-vdml:CapabilityMethod_capability","maxCardinality":1}}
+    label: "CapabilityMethod"
+  skos:
+    definition: "A repeatable way to carry out a capability, as a network of activities, roles and flows. Many activities can hand work to it. It owns no resources."
+    scopeNote:
+      - "All the capability offers that a method supports are for the same capability."
+      - "A method and an offer it supports name the same capability, when both name one."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.2.4.1"
+    identifier: "_17_0_1_6140209_1327677831779_607596_4718"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: CapabilityMethod_performer
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "CapabilityMethod.performer"
+    domain: bacm-vdml:CapabilityMethod
+    range: bacm-vdml:Performer
+  skos:
+    definition: "A role in this method."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.2.4.1"
+    identifier: "_17_0_1_6140209_1327677864489_779372_4788"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: CapabilityMethod_supportedCapability
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "CapabilityMethod.supportedCapability"
+    domain: bacm-vdml:CapabilityMethod
+    range: bacm-vdml:CapabilityOffer
+  skos:
+    definition: "A capability offer that uses this method."
+  owl:
+    inverseOf: bacm-vdml:CapabilityOffer_method
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.2.4.1"
+    identifier: "_17_0_1_6140209_1327679636709_248054_5187"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: CapabilityMethod_methodOwner
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "CapabilityMethod.methodOwner"
+    domain: bacm-vdml:CapabilityMethod
+    range: bacm-vdml:OrgUnit
+  skos:
+    definition: "The unit answerable for the method's design."
+  owl:
+    inverseOf: bacm-vdml:OrgUnit_ownedMethod
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.2.4.1"
+    identifier: "_17_0_1_6140209_1327679675262_376654_5208"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: CapabilityMethod_implementedPractice
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "CapabilityMethod.implementedPractice"
+    domain: bacm-vdml:CapabilityMethod
+    range: bacm-vdml:PracticeDefinition
+  skos:
+    definition: "A known practice that the method follows."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.2.4.1"
+    identifier: "_17_0_1_6140209_1335489358375_481181_3628"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: CapabilityMethod_methodResource
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "CapabilityMethod.methodResource"
+    domain: bacm-vdml:CapabilityMethod
+    range: bacm-vdml:BusinessItem
+  skos:
+    definition: "Something the whole method relies on but doesn't count or use up, such as a patent, a licence or a workflow engine."
+  owl:
+    inverseOf: bacm-vdml:BusinessItem_method
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.2.4.1"
+    identifier: "_17_0_1_6140209_1336754402402_39163_2396"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: CapabilityMethod_capability
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "CapabilityMethod.capability"
+    domain: bacm-vdml:CapabilityMethod
+    range: bacm-vdml:Capability
+  skos:
+    definition: "The capability that the method carries out."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.2.4.1"
+    identifier: "_17_0_2_1_6140209_1381762262864_324605_3646"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: CapabilityOffer
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf:
+      - bacm-vdml:MeasurableElement
+      - bacm-cap:CapabilityImplementation
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-vdml:CapabilityOffer_capabilityProvider","cardinality":1}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-vdml:CapabilityOffer_capability","maxCardinality":1}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-vdml:CapabilityOffer_heatIndex","maxCardinality":1}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-vdml:CapabilityOffer_location","maxCardinality":1}}
+    label: "CapabilityOffer"
+  skos:
+    definition: "One organisation unit's ability to do a kind of work, with the resources and methods it uses."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.2.3.3"
+    identifier: "_17_0_1_6140209_1327676583619_180520_4150"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: CapabilityOffer_capabilityProvider
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "CapabilityOffer.capabilityProvider"
+    domain: bacm-vdml:CapabilityOffer
+    range: bacm-vdml:OrgUnit
+  skos:
+    definition: "The unit that provides the capability."
+  owl:
+    inverseOf: bacm-vdml:OrgUnit_capabilityOffer
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.2.3.3"
+    identifier: "_17_0_1_6140209_1327676788430_92904_4398"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: CapabilityOffer_capability
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "CapabilityOffer.capability"
+    domain: bacm-vdml:CapabilityOffer
+    range: bacm-vdml:Capability
+  skos:
+    definition: "The capability that is provided."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.2.3.3"
+    identifier: "_17_0_1_6140209_1327677520183_573676_4654"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: CapabilityOffer_capabilityResource
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "CapabilityOffer.capabilityResource"
+    domain: bacm-vdml:CapabilityOffer
+    range: bacm-vdml:Store
+  skos:
+    definition: "A store of resources behind the offer."
+  owl:
+    inverseOf: bacm-vdml:Store_supportedCapability
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.2.3.3"
+    identifier: "_17_0_1_6140209_1327678949851_458223_4945"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: CapabilityOffer_method
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "CapabilityOffer.method"
+    domain: bacm-vdml:CapabilityOffer
+    range: bacm-vdml:CapabilityMethod
+  skos:
+    definition: "A method for carrying out the capability."
+  owl:
+    inverseOf: bacm-vdml:CapabilityMethod_supportedCapability
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.2.3.3"
+    identifier: "_17_0_1_6140209_1327679636708_676007_5186"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: CapabilityOffer_releaseControl
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "CapabilityOffer.releaseControl"
+    domain: bacm-vdml:CapabilityOffer
+    range: bacm-vdml:ReleaseControl
+  skos:
+    definition: "A rule for which waiting work starts next."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.2.3.3"
+    identifier: "_17_0_1_6140209_1336490647516_998016_2111"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: CapabilityOffer_applyingActivity
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "CapabilityOffer.applyingActivity"
+    domain: bacm-vdml:CapabilityOffer
+    range: bacm-vdml:Activity
+  skos:
+    definition: "An activity that uses this offer."
+  owl:
+    inverseOf: bacm-vdml:Activity_appliedCapabilityOffer
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.2.3.3"
+    identifier: "_17_0_1_6140209_1336492930707_32464_2730"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: CapabilityOffer_heatIndex
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "CapabilityOffer.heatIndex"
+    domain: bacm-vdml:CapabilityOffer
+    range: bacm-vdml:MeasuredCharacteristic
+  skos:
+    definition: "A score that shows whether the offer needs attention. It is compared with the scenario's threshold."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.2.3.3"
+    identifier: "_17_0_1_6140209_1347400530657_342117_2548"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: CapabilityOffer_location
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "CapabilityOffer.location"
+    domain: bacm-vdml:CapabilityOffer
+    range: xsd:string
+  skos:
+    definition: "Where the offer is available. It can help to choose between offers."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.2.3.3"
+    identifier: "_17_0_1_6140209_1347551873446_445522_2555"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Collaboration
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf:
+      - bacm-vdml:Participant
+      - bacm-vdml:PortContainer
+    label: "Collaboration"
+  skos:
+    definition: "Participants working together for a shared purpose, each in a role. It may contain a network of activities."
+    scopeNote: "A port delegation that the collaboration owns joins one of its own ports to a port of an activity inside it."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.1.1.3"
+    identifier: "_17_0_1_6140209_1327671688134_614938_2825"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Collaboration_collaborationRole
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "Collaboration.collaborationRole"
+    domain: bacm-vdml:Collaboration
+    range: bacm-vdml:Role
+  skos:
+    definition: "A role in this collaboration."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.1.1.3"
+    identifier: "_17_0_1_6140209_1327671784593_819878_2954"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Collaboration_activity
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "Collaboration.activity"
+    domain: bacm-vdml:Collaboration
+    range: bacm-vdml:Activity
+  skos:
+    definition: "An activity done in this collaboration."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.1.1.3"
+    identifier: "_17_0_1_6140209_1327676663710_502965_4212"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Collaboration_flow
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "Collaboration.flow"
+    domain: bacm-vdml:Collaboration
+    range: bacm-vdml:DeliverableFlow
+  skos:
+    definition: "A transfer of a deliverable inside this collaboration."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.1.1.3"
+    identifier: "_17_0_1_6140209_1327676708579_915523_4233"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Collaboration_businessItem
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "Collaboration.businessItem"
+    domain: bacm-vdml:Collaboration
+    range: bacm-vdml:BusinessItem
+  skos:
+    definition: "A business item used or made in this collaboration."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.1.1.3"
+    identifier: "_17_0_1_6140209_1330436718223_646663_3162"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Collaboration_internalPortDelegation
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "Collaboration.internalPortDelegation"
+    domain: bacm-vdml:Collaboration
+    range: bacm-vdml:PortDelegation
+  skos:
+    definition: "A link from one of the collaboration's ports to a port of something inside it. It lets callers ignore how the work is organised."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.1.1.3"
+    identifier: "_17_0_1_6140209_1333029070381_336727_3985"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Collaboration_delegationContext
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "Collaboration.delegationContext"
+    domain: bacm-vdml:Collaboration
+    range: bacm-vdml:DelegationContext
+  skos:
+    definition: "A delegation that hands work to this collaboration."
+  owl:
+    inverseOf: bacm-vdml:DelegationContext_contextCollaboration
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.1.1.3"
+    identifier: "_17_0_1_6140209_1333553287614_485969_3375"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Collaboration_scenario
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "Collaboration.scenario"
+    domain: bacm-vdml:Collaboration
+    range: bacm-vdml:Scenario
+  skos:
+    definition: "A scenario that analyses this collaboration at its top level."
+  owl:
+    inverseOf: bacm-vdml:Scenario_contextCollaboration
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.1.1.3"
+    identifier: "_17_0_1_6140209_1333553925601_517402_3441"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Collaboration_ownedAssignment
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "Collaboration.ownedAssignment"
+    domain: bacm-vdml:Collaboration
+    range: bacm-vdml:Assignment
+  skos:
+    definition: "A role assignment that holds in every context."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.1.1.3"
+    identifier: "_17_0_1_6140209_1334412030884_372204_1883"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Community
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: bacm-vdml:Collaboration
+    label: "Community"
+  skos:
+    definition: "A loose group with something in common, such as a market segment or a professional body. Every role in it is a member."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.2.2.1"
+    identifier: "_17_0_1_6140209_1327915817962_334409_2246"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Community_member
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "Community.member"
+    domain: bacm-vdml:Community
+    range: bacm-vdml:Member
+  skos:
+    definition: "A membership in this community."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.2.2.1"
+    identifier: "_17_0_1_6140209_1327915849474_219257_2353"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: PortDelegation
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: bacm-vdml:VdmlElement
+    label: "PortDelegation"
+  skos:
+    definition: "Joins one port to another so that what reaches the first is passed to the second. One is on a collaboration. The other is on an activity that hands it work, or on one of its own activities."
+    scopeNote: "Abstract. Create one of its subclasses instead."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.4.4.1"
+    identifier: "_17_0_1_6140209_1327672671169_604591_3402"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: DeliverableFlow
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf:
+      - bacm-vdml:MeasurableElement
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-vdml:DeliverableFlow_recipient","cardinality":1}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-vdml:DeliverableFlow_provider","cardinality":1}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-vdml:DeliverableFlow_isTangible","cardinality":1}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-vdml:DeliverableFlow_deliverable","cardinality":1}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-vdml:DeliverableFlow_duration","maxCardinality":1}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-vdml:DeliverableFlow_channel","maxCardinality":1}}
+    label: "DeliverableFlow"
+  skos:
+    definition: "Something passing from whoever provides it to whoever receives it."
+    scopeNote:
+      - "It joins two activities, or an activity and a store."
+      - "It has no duration when either end is a store."
+      - "It never joins activities in different collaborations."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.1.2.4"
+    identifier: "_17_0_1_6140209_1327672665640_188615_3379"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: DeliverableFlow_recipient
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "DeliverableFlow.recipient"
+    domain: bacm-vdml:DeliverableFlow
+    range: bacm-vdml:InputPort
+  skos:
+    definition: "The input where the item arrives."
+  owl:
+    inverseOf: bacm-vdml:InputPort_input
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.1.2.4"
+    identifier: "_17_0_1_6140209_1327673863507_748611_3569"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: DeliverableFlow_provider
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "DeliverableFlow.provider"
+    domain: bacm-vdml:DeliverableFlow
+    range: bacm-vdml:OutputPort
+  skos:
+    definition: "The output that the item leaves from."
+  owl:
+    inverseOf: bacm-vdml:OutputPort_output
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.1.2.4"
+    identifier: "_17_0_1_6140209_1327673896596_897991_3590"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: DeliverableFlow_isTangible
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "DeliverableFlow.isTangible"
+    domain: bacm-vdml:DeliverableFlow
+    range: xsd:boolean
+  skos:
+    definition: "Whether the item is owed, expected or paid for. If not, it is a favour or courtesy that helps things along. The default is true."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.1.2.4"
+    identifier: "_17_0_1_6140209_1327674788958_166694_3797"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: DeliverableFlow_deliverable
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "DeliverableFlow.deliverable"
+    domain: bacm-vdml:DeliverableFlow
+    range: bacm-vdml:BusinessItem
+  skos:
+    definition: "What passes."
+  owl:
+    inverseOf: bacm-vdml:BusinessItem_flow
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.1.2.4"
+    identifier: "_17_0_1_6140209_1330433332247_300163_2680"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: DeliverableFlow_duration
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "DeliverableFlow.duration"
+    domain: bacm-vdml:DeliverableFlow
+    range: bacm-vdml:MeasuredCharacteristic
+  skos:
+    definition: "The average delay between leaving and arriving."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.1.2.4"
+    identifier: "_17_0_1_6140209_1336492532478_266943_2598"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: DeliverableFlow_channel
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "DeliverableFlow.channel"
+    domain: bacm-vdml:DeliverableFlow
+    range: xsd:string
+  skos:
+    definition: "How it travels, such as post, email, telephone or a REST call."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.1.2.4"
+    identifier: "_17_0_1_6140209_1347485147413_137524_2668"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: InputDelegation
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf:
+      - bacm-vdml:PortDelegation
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-vdml:InputDelegation_target","cardinality":1}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-vdml:InputDelegation_source","cardinality":1}}
+    label: "InputDelegation"
+  skos:
+    definition: "Passes an input from one port to another."
+    scopeNote:
+      - "It runs from an activity to a collaboration, or from a collaboration to an activity inside it."
+      - "An input of an activity inside a collaboration is fed by at most one of the collaboration's inputs."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.4.4.2"
+    identifier: "_17_0_1_6140209_1327673756647_621_3513"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: InputDelegation_target
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "InputDelegation.target"
+    domain: bacm-vdml:InputDelegation
+    range: bacm-vdml:InputPort
+  skos:
+    definition: "The port that receives the input."
+  owl:
+    inverseOf: bacm-vdml:InputPort_delegatedInput
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.4.4.2"
+    identifier: "_17_0_1_6140209_1327674004672_47739_3653"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: InputDelegation_source
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "InputDelegation.source"
+    domain: bacm-vdml:InputDelegation
+    range: bacm-vdml:InputPort
+  skos:
+    definition: "The port that hands the input on."
+  owl:
+    inverseOf: bacm-vdml:InputPort_inputDelegation
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.4.4.2"
+    identifier: "_17_0_1_6140209_1327674008473_946054_3674"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: InputPort
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf:
+      - bacm-vdml:Port
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-vdml:InputPort_input","maxCardinality":1}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-vdml:InputPort_inputDefinition","maxCardinality":1}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-vdml:InputPort_correlationExpression","maxCardinality":1}}
+    label: "InputPort"
+  skos:
+    definition: "A port that takes something in."
+    scopeNote: "Only an activity's input that receives a particular item from a store, not an interchangeable one, has a correlation expression."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.4.3.3"
+    identifier: "_17_0_1_6140209_1327673714533_901363_3460"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: InputPort_input
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "InputPort.input"
+    domain: bacm-vdml:InputPort
+    range: bacm-vdml:DeliverableFlow
+  skos:
+    definition: "The flow that arrives here."
+  owl:
+    inverseOf: bacm-vdml:DeliverableFlow_recipient
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.4.3.3"
+    identifier: "_17_0_1_6140209_1327673863507_269657_3570"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: InputPort_resourceUse
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "InputPort.resourceUse"
+    domain: bacm-vdml:InputPort
+    range: bacm-vdml:ResourceUse
+  skos:
+    definition: "A use of what arrives here."
+  owl:
+    inverseOf: bacm-vdml:ResourceUse_resource
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.4.3.3"
+    identifier: "_17_0_1_6140209_1327673988776_929022_3633"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: InputPort_delegatedInput
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "InputPort.delegatedInput"
+    domain: bacm-vdml:InputPort
+    range: bacm-vdml:InputDelegation
+  skos:
+    definition: "A delegation that passes an input to this port."
+  owl:
+    inverseOf: bacm-vdml:InputDelegation_target
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.4.3.3"
+    identifier: "_17_0_1_6140209_1327674004672_801234_3654"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: InputPort_inputDelegation
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "InputPort.inputDelegation"
+    domain: bacm-vdml:InputPort
+    range: bacm-vdml:InputDelegation
+  skos:
+    definition: "A delegation that passes this port's input on."
+  owl:
+    inverseOf: bacm-vdml:InputDelegation_source
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.4.3.3"
+    identifier: "_17_0_1_6140209_1327674008473_52304_3675"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: InputPort_inputDefinition
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "InputPort.inputDefinition"
+    domain: bacm-vdml:InputPort
+    range: bacm-vdml:BusinessItemLibraryElement
+  skos:
+    definition: "The kind of item that this port takes."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.4.3.3"
+    identifier: "_17_0_1_6140209_1333540045408_979433_2274"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: InputPort_correlationExpression
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "InputPort.correlationExpression"
+    domain: bacm-vdml:InputPort
+    range: bacm-vdml:Expression
+  skos:
+    definition: "Picks out the particular item wanted, when one can't stand for another."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.4.3.3"
+    identifier: "_17_0_1_6140209_1336492137209_67997_2429"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: InputPort_assignment
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "InputPort.assignment"
+    domain: bacm-vdml:InputPort
+    range: bacm-vdml:Assignment
+  skos:
+    definition: "An assignment whose role is filled by what arrives here."
+  owl:
+    inverseOf: bacm-vdml:Assignment_roleResource
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.4.3.3"
+    identifier: "_17_0_2_1_6140209_1381762812597_159644_3787"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Member
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: bacm-vdml:Role
+    label: "Member"
+  skos:
+    definition: "A role in a community."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.2.2.2"
+    identifier: "_17_0_1_6140209_1327915822617_536964_2266"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: OrgUnit
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf:
+      - bacm-vdml:Collaboration
+      - bacm-org:OrgUnit
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-vdml:OrgUnit_location","maxCardinality":1}}
+    label: "OrgUnit"
+  skos:
+    definition: "A lasting part of an organisation that is answerable for resources, from a whole company down to a team or committee."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.2.3.1"
+    identifier: "_17_0_1_6140209_1327676756480_287247_4332"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: OrgUnit_capabilityOffer
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "OrgUnit.capabilityOffer"
+    domain: bacm-vdml:OrgUnit
+    range: bacm-vdml:CapabilityOffer
+  skos:
+    definition: "A capability that this unit provides and manages."
+  owl:
+    inverseOf: bacm-vdml:CapabilityOffer_capabilityProvider
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.2.3.1"
+    identifier: "_17_0_1_6140209_1327676788430_847435_4397"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: OrgUnit_ownedStore
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "OrgUnit.ownedStore"
+    domain: bacm-vdml:OrgUnit
+    range: bacm-vdml:Store
+  skos:
+    definition: "A store of resources that this unit owns."
+  owl:
+    inverseOf: bacm-vdml:Store_storeOwner
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.2.3.1"
+    identifier: "_17_0_1_6140209_1327676838963_622943_4454"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: OrgUnit_position
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "OrgUnit.position"
+    domain: bacm-vdml:OrgUnit
+    range: bacm-vdml:Position
+  skos:
+    definition: "A position in this unit."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.2.3.1"
+    identifier: "_17_0_1_6140209_1327676951468_117954_4548"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: OrgUnit_ownedMethod
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "OrgUnit.ownedMethod"
+    domain: bacm-vdml:OrgUnit
+    range: bacm-vdml:CapabilityMethod
+  skos:
+    definition: "A capability method that this unit designs and maintains. Another unit may be the one that uses it."
+  owl:
+    inverseOf: bacm-vdml:CapabilityMethod_methodOwner
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.2.3.1"
+    identifier: "_17_0_1_6140209_1327679675262_273863_5207"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: OrgUnit_location
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "OrgUnit.location"
+    domain: bacm-vdml:OrgUnit
+    range: xsd:string
+  skos:
+    definition: "Where the unit is, in whatever form suits the modeller."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.2.3.1"
+    identifier: "_17_0_1_6140209_1347551799547_691014_2543"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: OutputPort
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf:
+      - bacm-vdml:Port
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-vdml:OutputPort_output","maxCardinality":1}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-vdml:OutputPort_outputDefinition","maxCardinality":1}}
+    label: "OutputPort"
+  skos:
+    definition: "A port that gives something out. It carries the value added on the way."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.4.3.2"
+    identifier: "_17_0_1_6140209_1327673718374_30219_3483"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: OutputPort_output
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "OutputPort.output"
+    domain: bacm-vdml:OutputPort
+    range: bacm-vdml:DeliverableFlow
+  skos:
+    definition: "The flow that leaves from here."
+  owl:
+    inverseOf: bacm-vdml:DeliverableFlow_provider
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.4.3.2"
+    identifier: "_17_0_1_6140209_1327673896596_100124_3591"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: OutputPort_resourceUse
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "OutputPort.resourceUse"
+    domain: bacm-vdml:OutputPort
+    range: bacm-vdml:ResourceUse
+  skos:
+    definition: "A use of resources that depends on this output."
+  owl:
+    inverseOf: bacm-vdml:ResourceUse_deliverable
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.4.3.2"
+    identifier: "_17_0_1_6140209_1327673981784_779217_3612"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: OutputPort_outputDefinition
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "OutputPort.outputDefinition"
+    domain: bacm-vdml:OutputPort
+    range: bacm-vdml:BusinessItemLibraryElement
+  skos:
+    definition: "The kind of item that this port gives out."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.4.3.2"
+    identifier: "_17_0_1_6140209_1333540138152_943875_2328"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: OutputPort_valueAdd
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "OutputPort.valueAdd"
+    domain: bacm-vdml:OutputPort
+    range: bacm-vdml:ValueAdd
+  skos:
+    definition: "A value that comes with this output."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.4.3.2"
+    identifier: "_17_0_1_6140209_1335022821837_815707_1891"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: OutputPort_delegatedOutput
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "OutputPort.delegatedOutput"
+    domain: bacm-vdml:OutputPort
+    range: bacm-vdml:OutputDelegation
+  skos:
+    definition: "A delegation that passes an output to this port."
+  owl:
+    inverseOf: bacm-vdml:OutputDelegation_target
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.4.3.2"
+    identifier: "_17_0_1_6140209_1335454792469_753016_1901"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: OutputPort_outputDelegation
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "OutputPort.outputDelegation"
+    domain: bacm-vdml:OutputPort
+    range: bacm-vdml:OutputDelegation
+  skos:
+    definition: "A delegation that passes this port's output on."
+  owl:
+    inverseOf: bacm-vdml:OutputDelegation_source
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.4.3.2"
+    identifier: "_17_0_1_6140209_1335455030590_79866_2103"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Participant
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf:
+      - bacm-vdml:MeasurableElement
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-vdml:Participant_participantCalendar","maxCardinality":1}}
+    label: "Participant"
+  skos:
+    definition: "Whoever or whatever can fill a role. It is a person, a machine, a collaboration, or another role."
+    scopeNote: "Abstract. Create one of its subclasses instead."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.1.1.4"
+    identifier: "_17_0_1_6140209_1327671725366_19376_2869"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Participant_assignment
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "Participant.assignment"
+    domain: bacm-vdml:Participant
+    range: bacm-vdml:Assignment
+  skos:
+    definition: "An assignment that gives this participant a role."
+  owl:
+    inverseOf: bacm-vdml:Assignment_participant
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.1.1.4"
+    identifier: "_17_0_1_6140209_1327914314176_489817_1976"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Participant_participantCalendar
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "Participant.participantCalendar"
+    domain: bacm-vdml:Participant
+    range: bacm-vdml:CalendarService
+  skos:
+    definition: "When this participant is available. It takes precedence over the calendar of the role it fills."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.1.1.4"
+    identifier: "_17_0_1_6140209_1333028205778_427430_3597"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Party
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: bacm-vdml:Role
+    label: "Party"
+  skos:
+    definition: "A role in a business network, such as customer, supplier or partner."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.2.1.2"
+    identifier: "_17_0_1_6140209_1327915742054_467748_2162"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Performer
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: bacm-vdml:Role
+    label: "Performer"
+  skos:
+    definition: "A role in a capability method. BACM's Performer is whoever fills such a role, so it isn't this class's parent."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.2.4.2"
+    identifier: "_17_0_1_6140209_1327677857609_128046_4762"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Person
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: bacm-vdml:Actor
+    label: "Person"
+  skos:
+    definition: "An actor who is human."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.1.1.2"
+    identifier: "_17_0_1_6140209_1327672176086_556639_3102"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Pool
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf:
+      - bacm-vdml:Store
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-vdml:Pool_poolCalendar","maxCardinality":1}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-vdml:Pool_poolSize","maxCardinality":1}}
+    label: "Pool"
+  skos:
+    definition: "A store of things that come back after use, such as staff or vehicles."
+    scopeNote:
+      - "There are never more in the pool than the pool's size."
+      - "The positions linked to it aren't filled by collaborations."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.1.2.7"
+    identifier: "_17_0_1_6140209_1332749283843_355673_2112"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Pool_position
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "Pool.position"
+    domain: bacm-vdml:Pool
+    range: bacm-vdml:Position
+  skos:
+    definition: "A position whose holders belong to the pool."
+  owl:
+    inverseOf: bacm-vdml:Position_actorPool
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.1.2.7"
+    identifier: "_17_0_1_6140209_1332750019946_291640_2135"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Pool_poolCalendar
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "Pool.poolCalendar"
+    domain: bacm-vdml:Pool
+    range: bacm-vdml:CalendarService
+  skos:
+    definition: "When what is in the pool is available. A position's own calendar comes first."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.1.2.7"
+    identifier: "_17_0_1_6140209_1335863094703_945913_2541"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Pool_poolSize
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "Pool.poolSize"
+    domain: bacm-vdml:Pool
+    range: bacm-vdml:MeasuredCharacteristic
+  skos:
+    definition: "How many there are on average, both waiting and in use."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.1.2.7"
+    identifier: "_17_0_1_6140209_1336417279952_831244_2101"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Port
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf:
+      - bacm-vdml:MeasurableElement
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-vdml:Port_isIntermediate","cardinality":1}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-vdml:Port_planningPercentage","maxCardinality":1}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-vdml:Port_batchSize","maxCardinality":1}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-vdml:Port_offset","maxCardinality":1}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-vdml:Port_condition","maxCardinality":1}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-vdml:Port_handler","maxCardinality":1}}
+    label: "Port"
+  skos:
+    definition: "A point where an activity, store or collaboration takes something in or gives something out."
+    scopeNote:
+      - "Abstract. Create one of its subclasses instead."
+      - "Only ports of activities and capability methods can be other than intermediate."
+      - "A collaboration's port has no planning percentage."
+      - "A collaboration's port has no condition."
+      - "A collaboration's port has no batch size."
+      - "A port of a collaboration or a store has no offset."
+      - "A port with an offset is intermediate."
+      - "An intermediate port of an activity has an offset."
+      - "Its planning percentage is measured in percent."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.4.3.1"
+    identifier: "_17_0_1_6140209_1327672532483_689848_3156"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Port_isIntermediate
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "Port.isIntermediate"
+    domain: bacm-vdml:Port
+    range: xsd:boolean
+  skos:
+    definition: "Whether things can pass while the work is under way, and not only at its start or end. The default is false."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.4.3.1"
+    identifier: "_17_0_1_6140209_1327673643715_94819_3457"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Port_planningPercentage
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "Port.planningPercentage"
+    domain: bacm-vdml:Port
+    range: bacm-vdml:MeasuredCharacteristic
+  skos:
+    definition: "How likely the port is to be used."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.4.3.1"
+    identifier: "_17_0_1_6140209_1333016297700_982303_2873"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Port_batchSize
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "Port.batchSize"
+    domain: bacm-vdml:Port
+    range: bacm-vdml:MeasuredCharacteristic
+  skos:
+    definition: "How many units pass at a time."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.4.3.1"
+    identifier: "_17_0_1_6140209_1334062362862_464976_3853"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Port_offset
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "Port.offset"
+    domain: bacm-vdml:Port
+    range: bacm-vdml:MeasuredCharacteristic
+  skos:
+    definition: "For an input, the time from the start of the activity until it arrives. For an output, the time from its delivery until the activity ends."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.4.3.1"
+    identifier: "_17_0_1_6140209_1334065090127_519717_4186"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Port_condition
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "Port.condition"
+    domain: bacm-vdml:Port
+    range: bacm-vdml:Expression
+  skos:
+    definition: "When the port is used."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.4.3.1"
+    identifier: "_17_0_1_6140209_1334741352358_859275_2185"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Port_handler
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "Port.handler"
+    domain: bacm-vdml:Port
+    range: bacm-vdml:Role
+  skos:
+    definition: "The role that deals with what passes through."
+  owl:
+    inverseOf: bacm-vdml:Role_port
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.4.3.1"
+    identifier: "_17_0_2_1_6140209_1351603768538_47231_3289"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: PortContainer
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: bacm-vdml:MeasurableElement
+    label: "PortContainer"
+  skos:
+    definition: "Anything with inputs and outputs. It is an activity, a store or a collaboration."
+    scopeNote: "Abstract. Create one of its subclasses instead."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.4.3.4"
+    identifier: "_17_0_1_6140209_1327672536907_657999_3179"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: PortContainer_containedPort
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "PortContainer.containedPort"
+    domain: bacm-vdml:PortContainer
+    range: bacm-vdml:Port
+  skos:
+    definition: "An input or output of this element."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.4.3.4"
+    identifier: "_17_0_1_6140209_1327672562397_988940_3228"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Position
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: bacm-vdml:Role
+    label: "Position"
+  skos:
+    definition: "A role in an organisation unit, such as a job. It may be vacant."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.2.3.2"
+    identifier: "_17_0_1_6140209_1327676928509_723072_4500"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Position_actorPool
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "Position.actorPool"
+    domain: bacm-vdml:Position
+    range: bacm-vdml:Pool
+  skos:
+    definition: "A pool that whoever holds this position belongs to."
+  owl:
+    inverseOf: bacm-vdml:Pool_position
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.2.3.2"
+    identifier: "_17_0_1_6140209_1332750019947_954122_2136"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: ResourceUse
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf:
+      - bacm-vdml:MeasurableElement
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-vdml:ResourceUse_deliverable","maxCardinality":1}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-vdml:ResourceUse_quantity","cardinality":1}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-vdml:ResourceUse_duration","maxCardinality":1}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-vdml:ResourceUse_planningPercentage","maxCardinality":1}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-vdml:ResourceUse_inputDriven","cardinality":1}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-vdml:ResourceUse_condition","maxCardinality":1}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-vdml:ResourceUse_isExclusive","cardinality":1}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-vdml:ResourceUse_resourceIsConsumed","cardinality":1}}
+    label: "ResourceUse"
+  skos:
+    definition: "How an activity uses or uses up one of its inputs, how much, and for how long."
+    scopeNote:
+      - "When the resource is used up, it has a duration only if a deliverable is given too."
+      - "Its planning percentage is measured in percent."
+      - "It only covers resources that come from stores."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.1.2.2"
+    identifier: "_17_0_1_6140209_1327672679489_880427_3425"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: ResourceUse_deliverable
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "ResourceUse.deliverable"
+    domain: bacm-vdml:ResourceUse
+    range: bacm-vdml:OutputPort
+  skos:
+    definition: "The output that the quantity is counted against, such as four wheels for each car."
+  owl:
+    inverseOf: bacm-vdml:OutputPort_resourceUse
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.1.2.2"
+    identifier: "_17_0_1_6140209_1327673981784_83151_3611"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: ResourceUse_resource
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "ResourceUse.resource"
+    domain: bacm-vdml:ResourceUse
+    range: bacm-vdml:InputPort
+  skos:
+    definition: "An input that can supply the resource. When several can, they are in order of preference."
+  owl:
+    inverseOf: bacm-vdml:InputPort_resourceUse
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.1.2.2"
+    identifier: "_17_0_1_6140209_1327673988776_515848_3632"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: ResourceUse_quantity
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "ResourceUse.quantity"
+    domain: bacm-vdml:ResourceUse
+    range: bacm-vdml:MeasuredCharacteristic
+  skos:
+    definition: "How much is needed."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.1.2.2"
+    identifier: "_17_0_1_6140209_1327682839975_279513_5694"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: ResourceUse_duration
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "ResourceUse.duration"
+    domain: bacm-vdml:ResourceUse
+    range: bacm-vdml:MeasuredCharacteristic
+  skos:
+    definition: "How long a reusable resource is held, or how long it takes to turn one that is used up into the output."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.1.2.2"
+    identifier: "_17_0_1_6140209_1327938892338_567139_5160"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: ResourceUse_planningPercentage
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "ResourceUse.planningPercentage"
+    domain: bacm-vdml:ResourceUse
+    range: bacm-vdml:MeasuredCharacteristic
+  skos:
+    definition: "How likely the resource is to be used."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.1.2.2"
+    identifier: "_17_0_1_6140209_1329926093052_652365_1810"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: ResourceUse_inputDriven
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "ResourceUse.inputDriven"
+    domain: bacm-vdml:ResourceUse
+    range: xsd:boolean
+  skos:
+    definition: "Whether the arrival of the resource starts the work. If not, the work asks for the resource when needed. The default is false."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.1.2.2"
+    identifier: "_17_0_1_6140209_1334420537048_590493_2292"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: ResourceUse_condition
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "ResourceUse.condition"
+    domain: bacm-vdml:ResourceUse
+    range: bacm-vdml:Expression
+  skos:
+    definition: "When the resource is used."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.1.2.2"
+    identifier: "_17_0_1_6140209_1334741016794_891695_2129"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: ResourceUse_isExclusive
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "ResourceUse.isExclusive"
+    domain: bacm-vdml:ResourceUse
+    range: xsd:boolean
+  skos:
+    definition: "Whether only one of the alternative resources may be used. The default is false."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.1.2.2"
+    identifier: "_17_0_1_6140209_1337328516908_216626_2010"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: ResourceUse_resourceIsConsumed
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "ResourceUse.resourceIsConsumed"
+    domain: bacm-vdml:ResourceUse
+    range: xsd:boolean
+  skos:
+    definition: "Whether the resource is gone afterwards. The default is true."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.1.2.2"
+    identifier: "_17_0_1_6140209_1337342808421_855777_2538"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Role
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf:
+      - bacm-vdml:Participant
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-vdml:Role_isLead","cardinality":1}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-vdml:Role_roleDefinition","maxCardinality":1}}
+    label: "Role"
+  skos:
+    definition: "What is expected of whoever takes a certain part in a collaboration. It is a thing of its own, so BACM's Role, which is a relationship, isn't its parent."
+    scopeNote:
+      - "An assignment kept in a collaboration only fills roles of that collaboration."
+      - "An input port that supplies whoever fills the role belongs to an activity that the role performs."
+      - "The ports that a role looks after are ports of stores."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.1.1.5"
+    identifier: "_17_0_1_6140209_1327671750680_893290_2898"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Role_performedWork
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "Role.performedWork"
+    domain: bacm-vdml:Role
+    range: bacm-vdml:Activity
+  skos:
+    definition: "An activity that this role performs."
+  owl:
+    inverseOf: bacm-vdml:Activity_performingRole
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.1.1.5"
+    identifier: "_17_0_1_6140209_1327681053391_711235_5358"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Role_roleAssignment
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "Role.roleAssignment"
+    domain: bacm-vdml:Role
+    range: bacm-vdml:Assignment
+  skos:
+    definition: "An assignment that fills this role."
+  owl:
+    inverseOf: bacm-vdml:Assignment_assignedRole
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.1.1.5"
+    identifier: "_17_0_1_6140209_1327914319845_671607_1995"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Role_providedProposition
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "Role.providedProposition"
+    domain: bacm-vdml:Role
+    range: bacm-vdml:ValueProposition
+  skos:
+    definition: "A value proposition that this role offers."
+  owl:
+    inverseOf: bacm-vdml:ValueProposition_provider
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.1.1.5"
+    identifier: "_17_0_1_6140209_1328104673795_168351_1981"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Role_isLead
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "Role.isLead"
+    domain: bacm-vdml:Role
+    range: xsd:boolean
+  skos:
+    definition: "Whether this role leads the collaboration. The default is false."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.1.1.5"
+    identifier: "_17_0_1_6140209_1328607137069_645451_1932"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Role_receivedProposition
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "Role.receivedProposition"
+    domain: bacm-vdml:Role
+    range: bacm-vdml:ValueProposition
+  skos:
+    definition: "A value proposition that is offered to this role."
+  owl:
+    inverseOf: bacm-vdml:ValueProposition_recipient
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.1.1.5"
+    identifier: "_17_0_1_6140209_1328620013704_537500_2092"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Role_port
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "Role.port"
+    domain: bacm-vdml:Role
+    range: bacm-vdml:Port
+  skos:
+    definition: "A port of a store that this role looks after."
+  owl:
+    inverseOf: bacm-vdml:Port_handler
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.1.1.5"
+    identifier: "_17_0_2_1_6140209_1351603768537_710702_3288"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Role_roleDefinition
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "Role.roleDefinition"
+    domain: bacm-vdml:Role
+    range: bacm-vdml:RoleDefinition
+  skos:
+    definition: "The shared definition that this role follows."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.1.1.5"
+    identifier: "_17_0_2_1_6140209_1381772947197_761165_5822"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Store
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf:
+      - bacm-vdml:PortContainer
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-vdml:Store_storeOwner","cardinality":1}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-vdml:Store_duration","cardinality":1}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-vdml:Store_inventoryLevel","maxCardinality":1}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-vdml:Store_resource","cardinality":1}}
+    label: "Store"
+  skos:
+    definition: "Holds a stock of one resource until it is needed."
+    scopeNote: "What flows in and out is the same item that the store holds."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.1.2.6"
+    identifier: "_17_0_1_6140209_1327672620591_656459_3323"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Store_storeOwner
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "Store.storeOwner"
+    domain: bacm-vdml:Store
+    range: bacm-vdml:OrgUnit
+  skos:
+    definition: "The unit that owns the store."
+  owl:
+    inverseOf: bacm-vdml:OrgUnit_ownedStore
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.1.2.6"
+    identifier: "_17_0_1_6140209_1327676838963_634586_4455"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Store_supportedCapability
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "Store.supportedCapability"
+    domain: bacm-vdml:Store
+    range: bacm-vdml:CapabilityOffer
+  skos:
+    definition: "A capability offer that draws on the store."
+  owl:
+    inverseOf: bacm-vdml:CapabilityOffer_capabilityResource
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.1.2.6"
+    identifier: "_17_0_1_6140209_1327678949851_979101_4946"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Store_duration
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "Store.duration"
+    domain: bacm-vdml:Store
+    range: bacm-vdml:MeasuredCharacteristic
+  skos:
+    definition: "How long a resource stays on average."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.1.2.6"
+    identifier: "_17_0_1_6140209_1333539760595_852465_2085"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Store_inventoryLevel
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "Store.inventoryLevel"
+    domain: bacm-vdml:Store
+    range: bacm-vdml:MeasuredCharacteristic
+  skos:
+    definition: "How many are in the store on average."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.1.2.6"
+    identifier: "_17_0_1_6140209_1334061832797_535716_3762"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Store_storeContext
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "Store.storeContext"
+    domain: bacm-vdml:Store
+    range: bacm-vdml:AnalysisContext
+  skos:
+    definition: "A context that analyses the store."
+  owl:
+    inverseOf: bacm-vdml:AnalysisContext_contextStore
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.1.2.6"
+    identifier: "_17_0_1_6140209_1334070607267_350851_4338"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Store_resource
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "Store.resource"
+    domain: bacm-vdml:Store
+    range: bacm-vdml:BusinessItem
+  skos:
+    definition: "What the store holds."
+  owl:
+    inverseOf: bacm-vdml:BusinessItem_store
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.1.2.6"
+    identifier: "_17_0_1_6140209_1336573959514_778096_1914"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Attribute
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf:
+      - bacm-vdml:VdmlElement
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-vdml:Attribute_tag","cardinality":1}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-vdml:Attribute_value","cardinality":1}}
+    label: "Attribute"
+  skos:
+    definition: "A name and value added to an element by a user."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.4.1.2"
+    identifier: "_17_0_1_6140209_1327666202094_756716_2120"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Attribute_tag
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "Attribute.tag"
+    domain: bacm-vdml:Attribute
+    range: xsd:string
+  skos:
+    definition: "The attribute's name."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.4.1.2"
+    identifier: "_17_0_1_6140209_1327671110289_375130_2711"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Attribute_value
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "Attribute.value"
+    domain: bacm-vdml:Attribute
+    range: xsd:string
+  skos:
+    definition: "The attribute's value."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.4.1.2"
+    identifier: "_17_0_1_6140209_1327671113737_254506_2713"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: MeasurableElement
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf:
+      - bacm-vdml:VdmlElement
+      - bacm:BusinessElement
+    label: "MeasurableElement"
+  skos:
+    definition: "Anything in a model that can carry measurements chosen by the modeller."
+    scopeNote: "Abstract. Create one of its subclasses instead."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.4.1.4"
+    identifier: "_17_0_1_6140209_1327671163210_966450_2718"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: MeasurableElement_measuredCharacteristic
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "MeasurableElement.measuredCharacteristic"
+    domain: bacm-vdml:MeasurableElement
+    range: bacm-vdml:MeasuredCharacteristic
+  skos:
+    definition: "A quality of this element that the modeller chose to measure."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.4.1.4"
+    identifier: "_17_0_1_6140209_1327671262718_841132_2771"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: MeasuredCharacteristic
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf:
+      - bacm-vdml:VdmlElement
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-vdml:MeasuredCharacteristic_characteristicDefinition","maxCardinality":1}}
+    label: "MeasuredCharacteristic"
+  skos:
+    definition: "One measurable quality of one element, such as an activity's cost. It holds the measurements themselves."
+    scopeNote: "When it has several measurements, each belongs to a different observation, and each observation to a different context."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.4.1.5"
+    identifier: "_17_0_1_6140209_1327671243901_150334_2745"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: MeasuredCharacteristic_measurement
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "MeasuredCharacteristic.measurement"
+    domain: bacm-vdml:MeasuredCharacteristic
+    range: bacm-smm:Measurement
+  skos:
+    definition: "A result of measuring this quality."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.4.1.5"
+    identifier: "_17_0_1_6140209_1327937358605_24484_4925"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: MeasuredCharacteristic_characteristicDefinition
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "MeasuredCharacteristic.characteristicDefinition"
+    domain: bacm-vdml:MeasuredCharacteristic
+    range: bacm-vdml:Characteristic
+  skos:
+    definition: "The shared definition of the quality, from a library of measures."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.4.1.5"
+    identifier: "_17_0_1_6140209_1328198554021_657831_1859"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: VdmlElement
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf:
+      - bacm:BACMElement
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-vdml:VdmlElement_represents","maxCardinality":1}}
+    label: "VdmlElement"
+  skos:
+    definition: "The base of every class in VDML."
+    scopeNote: "Abstract. Create one of its subclasses instead."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.4.1.1"
+    identifier: "_17_0_1_6140209_1327665859304_891288_2095"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: VdmlElement_attribute
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "VdmlElement.attribute"
+    domain: bacm-vdml:VdmlElement
+    range: bacm-vdml:Attribute
+  skos:
+    definition: "A name and value that a user adds."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.4.1.1"
+    identifier: "_17_0_1_6140209_1327666252344_345193_2146"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: VdmlElement_represents
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "VdmlElement.represents"
+    domain: bacm-vdml:VdmlElement
+    range: xsd:string
+  skos:
+    definition: "The address of what this element stands for elsewhere, such as an element of another model or a database record."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.4.1.1"
+    identifier: "_17_0_1_6140209_1327916177478_746378_2396"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: VdmlElement_annotation
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "VdmlElement.annotation"
+    domain: bacm-vdml:VdmlElement
+    range: bacm-vdml:Annotation
+  skos:
+    definition: "A note that a user adds."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.4.1.1"
+    identifier: "_17_0_1_6140209_1348827254044_925946_3107"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: BusinessItemCategory
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: bacm-vdml:BusinessItemLibraryElement
+    label: "BusinessItemCategory"
+  skos:
+    definition: "A group of similar business item definitions."
+    scopeNote: "Its parent and child categories are in the same library as itself."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.5.1.3"
+    identifier: "_17_0_1_6140209_1327932423551_318333_3334"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: BusinessItemCategory_categoryItem
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "BusinessItemCategory.categoryItem"
+    domain: bacm-vdml:BusinessItemCategory
+    range: bacm-vdml:BusinessItemDefinition
+  skos:
+    definition: "A definition in this category."
+  owl:
+    inverseOf: bacm-vdml:BusinessItemDefinition_category
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.5.1.3"
+    identifier: "_17_0_1_6140209_1327932533451_600682_3380"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: BusinessItemCategory_parentCategory
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "BusinessItemCategory.parentCategory"
+    domain: bacm-vdml:BusinessItemCategory
+    range: bacm-vdml:BusinessItemCategory
+  skos:
+    definition: "A wider category."
+  owl:
+    inverseOf: bacm-vdml:BusinessItemCategory_childCategory
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.5.1.3"
+    identifier: "_17_0_1_6140209_1327932571797_198232_3424"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: BusinessItemCategory_childCategory
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "BusinessItemCategory.childCategory"
+    domain: bacm-vdml:BusinessItemCategory
+    range: bacm-vdml:BusinessItemCategory
+  skos:
+    definition: "A narrower category."
+  owl:
+    inverseOf: bacm-vdml:BusinessItemCategory_parentCategory
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.5.1.3"
+    identifier: "_17_0_1_6140209_1327932571797_193617_3425"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: BusinessItemDefinition
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf:
+      - bacm-vdml:BusinessItemLibraryElement
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-vdml:BusinessItemDefinition_isFungible","cardinality":1}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-vdml:BusinessItemDefinition_isShareable","cardinality":1}}
+    label: "BusinessItemDefinition"
+  skos:
+    definition: "A shared definition that business items can follow."
+    scopeNote: "Its categories are in the same library as itself."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.5.1.2"
+    identifier: "_17_0_1_6140209_1327676012440_605207_3914"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: BusinessItemDefinition_practiceDefinition
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "BusinessItemDefinition.practiceDefinition"
+    domain: bacm-vdml:BusinessItemDefinition
+    range: bacm-vdml:PracticeDefinition
+  skos:
+    definition: "A practice that uses items of this kind."
+  owl:
+    inverseOf: bacm-vdml:PracticeDefinition_resourceDefinition
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.5.1.2"
+    identifier: "_17_0_1_6140209_1327679170291_689781_5034"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: BusinessItemDefinition_capabilityDependency
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "BusinessItemDefinition.capabilityDependency"
+    domain: bacm-vdml:BusinessItemDefinition
+    range: bacm-vdml:CapabilityDependency
+  skos:
+    definition: "A dependency in which one capability supplies this kind of item to another."
+  owl:
+    inverseOf: bacm-vdml:CapabilityDependency_deliverableDefinition
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.5.1.2"
+    identifier: "_17_0_1_6140209_1327930812315_850617_2696"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: BusinessItemDefinition_isFungible
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "BusinessItemDefinition.isFungible"
+    domain: bacm-vdml:BusinessItemDefinition
+    range: xsd:boolean
+  skos:
+    definition: "Whether one instance of this kind is as good as another. The default is true."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.5.1.2"
+    identifier: "_17_0_1_6140209_1332753647427_982139_2364"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: BusinessItemDefinition_category
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "BusinessItemDefinition.category"
+    domain: bacm-vdml:BusinessItemDefinition
+    range: bacm-vdml:BusinessItemCategory
+  skos:
+    definition: "A category that it belongs to."
+  owl:
+    inverseOf: bacm-vdml:BusinessItemCategory_categoryItem
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.5.1.2"
+    identifier: "_17_0_1_6140209_1327932533451_702099_3379"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: BusinessItemDefinition_supportedCapability
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "BusinessItemDefinition.supportedCapability"
+    domain: bacm-vdml:BusinessItemDefinition
+    range: bacm-vdml:CapabilityDefinition
+  skos:
+    definition: "A capability that needs items of this kind."
+  owl:
+    inverseOf: bacm-vdml:CapabilityDefinition_capabilityResourceDefinition
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.5.1.2"
+    identifier: "_17_0_1_6140209_1335491683013_50154_1872"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: BusinessItemDefinition_isShareable
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "BusinessItemDefinition.isShareable"
+    domain: bacm-vdml:BusinessItemDefinition
+    range: xsd:boolean
+  skos:
+    definition: "Whether one instance of this kind can be used in several places at once. The default is false."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.5.1.2"
+    identifier: "_17_0_1_6140209_1339144075444_934486_2148"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: BusinessItemLibrary
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: bacm-vdml:VdmlElement
+    label: "BusinessItemLibrary"
+  skos:
+    definition: "Shared definitions of business items, so that a model describes the same thing in the same way each time."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.5.1.1"
+    identifier: "_17_0_1_6140209_1327933141617_843615_3963"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: BusinessItemLibrary_businessItemLibraryElement
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "BusinessItemLibrary.businessItemLibraryElement"
+    domain: bacm-vdml:BusinessItemLibrary
+    range: bacm-vdml:BusinessItemLibraryElement
+  skos:
+    definition: "A definition or category in this library."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.5.1.1"
+    identifier: "_17_0_2_1_6140209_1381151945504_5453_3284"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: CapabilityCategory
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: bacm-vdml:Capability
+    label: "CapabilityCategory"
+  skos:
+    definition: "A group of similar capabilities. Early in a design, an activity can refer to it until the exact capability is known."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.5.3.3"
+    identifier: "_17_0_1_6140209_1327668931888_231342_2569"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: CapabilityDefinition
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: bacm-vdml:Capability
+    label: "CapabilityDefinition"
+  skos:
+    definition: "A precise capability that offers, methods and activities can refer to."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.5.3.2"
+    identifier: "_17_0_1_6140209_1327677393047_291091_4580"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: CapabilityDefinition_output
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "CapabilityDefinition.output"
+    domain: bacm-vdml:CapabilityDefinition
+    range: bacm-vdml:CapabilityDependency
+  skos:
+    definition: "A dependency in which another capability needs something from this one."
+  owl:
+    inverseOf: bacm-vdml:CapabilityDependency_source
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.5.3.2"
+    identifier: "_17_0_1_6140209_1327930832897_712485_2734"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: CapabilityDefinition_input
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "CapabilityDefinition.input"
+    domain: bacm-vdml:CapabilityDefinition
+    range: bacm-vdml:CapabilityDependency
+  skos:
+    definition: "A dependency in which this capability needs something from another one."
+  owl:
+    inverseOf: bacm-vdml:CapabilityDependency_target
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.5.3.2"
+    identifier: "_17_0_1_6140209_1327930835169_372192_2755"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: CapabilityDefinition_practiceDefinition
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "CapabilityDefinition.practiceDefinition"
+    domain: bacm-vdml:CapabilityDefinition
+    range: bacm-vdml:PracticeDefinition
+  skos:
+    definition: "A practice that carrying out the capability may follow."
+  owl:
+    inverseOf: bacm-vdml:PracticeDefinition_capability
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.5.3.2"
+    identifier: "_17_0_1_6140209_1332945817638_975434_2728"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: CapabilityDefinition_capabilityResourceDefinition
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "CapabilityDefinition.capabilityResourceDefinition"
+    domain: bacm-vdml:CapabilityDefinition
+    range: bacm-vdml:BusinessItemDefinition
+  skos:
+    definition: "A kind of resource that the capability needs."
+  owl:
+    inverseOf: bacm-vdml:BusinessItemDefinition_supportedCapability
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.5.3.2"
+    identifier: "_17_0_1_6140209_1335491683013_351883_1871"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: CapabilityDependency
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf:
+      - bacm-vdml:VdmlElement
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-vdml:CapabilityDependency_isTangible","cardinality":1}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-vdml:CapabilityDependency_deliverableDefinition","cardinality":1}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-vdml:CapabilityDependency_source","maxCardinality":1}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-vdml:CapabilityDependency_target","maxCardinality":1}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-vdml:CapabilityDependency_isFromExternalSource","cardinality":1}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-vdml:CapabilityDependency_isForExternalTarget","cardinality":1}}
+    label: "CapabilityDependency"
+  skos:
+    definition: "One capability needing something that another provides. It hints at a flow between activities that use the two."
+    scopeNote:
+      - "When its source is external, it names no source capability."
+      - "When its target is external, it names no target capability."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.5.3.5"
+    identifier: "_17_0_1_6140209_1327930677670_27823_2648"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: CapabilityDependency_isTangible
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "CapabilityDependency.isTangible"
+    domain: bacm-vdml:CapabilityDependency
+    range: xsd:boolean
+  skos:
+    definition: "Whether what passes is owed, expected or paid for. The default is true."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.5.3.5"
+    identifier: "_17_0_1_6140209_1327930699890_149911_2667"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: CapabilityDependency_deliverableDefinition
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "CapabilityDependency.deliverableDefinition"
+    domain: bacm-vdml:CapabilityDependency
+    range: bacm-vdml:BusinessItemDefinition
+  skos:
+    definition: "What passes between the capabilities."
+  owl:
+    inverseOf: bacm-vdml:BusinessItemDefinition_capabilityDependency
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.5.3.5"
+    identifier: "_17_0_1_6140209_1327930812315_679753_2695"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: CapabilityDependency_source
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "CapabilityDependency.source"
+    domain: bacm-vdml:CapabilityDependency
+    range: bacm-vdml:CapabilityDefinition
+  skos:
+    definition: "The capability that provides it."
+  owl:
+    inverseOf: bacm-vdml:CapabilityDefinition_output
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.5.3.5"
+    identifier: "_17_0_1_6140209_1327930832898_798835_2735"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: CapabilityDependency_target
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "CapabilityDependency.target"
+    domain: bacm-vdml:CapabilityDependency
+    range: bacm-vdml:CapabilityDefinition
+  skos:
+    definition: "The capability that needs it."
+  owl:
+    inverseOf: bacm-vdml:CapabilityDefinition_input
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.5.3.5"
+    identifier: "_17_0_1_6140209_1327930835170_341721_2756"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: CapabilityDependency_isFromExternalSource
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "CapabilityDependency.isFromExternalSource"
+    domain: bacm-vdml:CapabilityDependency
+    range: xsd:boolean
+  skos:
+    definition: "Whether it comes from outside the library's capabilities. The default is true."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.5.3.5"
+    identifier: "_17_0_1_6140209_1332832453749_895222_2161"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: CapabilityDependency_isForExternalTarget
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "CapabilityDependency.isForExternalTarget"
+    domain: bacm-vdml:CapabilityDependency
+    range: xsd:boolean
+  skos:
+    definition: "Whether it goes outside the library's capabilities. The default is true."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.5.3.5"
+    identifier: "_17_0_1_6140209_1332832507398_997109_2163"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: CapabilityLibrary
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: bacm-vdml:VdmlElement
+    label: "CapabilityLibrary"
+  skos:
+    definition: "Shared definitions of capabilities, arranged from broad to narrow. It is the basis for a capability map."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.5.3.1"
+    identifier: "_17_0_1_6140209_1327919492493_570480_2628"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: CapabilityLibrary_capability
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "CapabilityLibrary.capability"
+    domain: bacm-vdml:CapabilityLibrary
+    range: bacm-vdml:Capability
+  skos:
+    definition: "A capability or category in this library."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.5.3.1"
+    identifier: "_17_0_1_6140209_1327931906334_498114_3128"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: CapabilityLibrary_capabilityDependency
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "CapabilityLibrary.capabilityDependency"
+    domain: bacm-vdml:CapabilityLibrary
+    range: bacm-vdml:CapabilityDependency
+  skos:
+    definition: "A dependency between capabilities in this library."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.5.3.1"
+    identifier: "_17_0_1_6140209_1327931910829_636096_3149"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Capability
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf:
+      - bacm-vdml:VdmlElement
+      - bacm-cap:Capability
+    label: "Capability"
+  skos:
+    definition: "The ability to do a certain kind of work and deliver value by it, whoever has that ability. It is either a precise definition or a category."
+    scopeNote: "Abstract. Create one of its subclasses instead."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.5.3.4"
+    identifier: "_17_0_1_6140209_1327677413134_663350_4603"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Capability_parentCapability
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "Capability.parentCapability"
+    domain: bacm-vdml:Capability
+    range: bacm-vdml:Capability
+  skos:
+    definition: "A wider capability."
+  owl:
+    inverseOf: bacm-vdml:Capability_childCapability
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.5.3.4"
+    identifier: "_17_0_1_6140209_1327931616547_863301_3079"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Capability_childCapability
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "Capability.childCapability"
+    domain: bacm-vdml:Capability
+    range: bacm-vdml:Capability
+  skos:
+    definition: "A narrower capability."
+  owl:
+    inverseOf: bacm-vdml:Capability_parentCapability
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.5.3.4"
+    identifier: "_17_0_1_6140209_1327931616547_722810_3080"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Capability_characteristicDefinition
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "Capability.characteristicDefinition"
+    domain: bacm-vdml:Capability
+    range: bacm-vdml:Characteristic
+  skos:
+    definition: "A quality worth measuring on activities that need the capability, or on offers of it."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.5.3.4"
+    identifier: "_17_0_1_6140209_1333012256463_111921_2163"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: PracticeCategory
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: bacm-vdml:VdmlElement
+    label: "PracticeCategory"
+  skos:
+    definition: "A group of similar practices."
+    scopeNote: "Its parent and child categories are in the same library as itself."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.5.4.3"
+    identifier: "_17_0_1_6140209_1327932862687_212709_3589"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: PracticeCategory_categoryPractice
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "PracticeCategory.categoryPractice"
+    domain: bacm-vdml:PracticeCategory
+    range: bacm-vdml:PracticeDefinition
+  skos:
+    definition: "A practice in this category."
+  owl:
+    inverseOf: bacm-vdml:PracticeDefinition_category
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.5.4.3"
+    identifier: "_17_0_1_6140209_1327932879560_335467_3613"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: PracticeCategory_parentCategory
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "PracticeCategory.parentCategory"
+    domain: bacm-vdml:PracticeCategory
+    range: bacm-vdml:PracticeCategory
+  skos:
+    definition: "A wider category."
+  owl:
+    inverseOf: bacm-vdml:PracticeCategory_childCategory
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.5.4.3"
+    identifier: "_17_0_1_6140209_1327932911777_666482_3657"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: PracticeCategory_childCategory
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "PracticeCategory.childCategory"
+    domain: bacm-vdml:PracticeCategory
+    range: bacm-vdml:PracticeCategory
+  skos:
+    definition: "A narrower category."
+  owl:
+    inverseOf: bacm-vdml:PracticeCategory_parentCategory
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.5.4.3"
+    identifier: "_17_0_1_6140209_1327932911777_852359_3658"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: PracticeDefinition
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: bacm-vdml:VdmlElement
+    label: "PracticeDefinition"
+  skos:
+    definition: "A proven way of working that activities and capability methods can follow."
+    scopeNote: "Its categories are in the same library as itself."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.5.4.2"
+    identifier: "_17_0_1_6140209_1327679142770_742098_4989"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: PracticeDefinition_resourceDefinition
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "PracticeDefinition.resourceDefinition"
+    domain: bacm-vdml:PracticeDefinition
+    range: bacm-vdml:BusinessItemDefinition
+  skos:
+    definition: "A kind of resource needed to follow the practice."
+  owl:
+    inverseOf: bacm-vdml:BusinessItemDefinition_practiceDefinition
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.5.4.2"
+    identifier: "_17_0_1_6140209_1327679170291_271182_5033"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: PracticeDefinition_category
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "PracticeDefinition.category"
+    domain: bacm-vdml:PracticeDefinition
+    range: bacm-vdml:PracticeCategory
+  skos:
+    definition: "A category that it belongs to."
+  owl:
+    inverseOf: bacm-vdml:PracticeCategory_categoryPractice
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.5.4.2"
+    identifier: "_17_0_1_6140209_1327932879560_851857_3612"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: PracticeDefinition_capability
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "PracticeDefinition.capability"
+    domain: bacm-vdml:PracticeDefinition
+    range: bacm-vdml:CapabilityDefinition
+  skos:
+    definition: "A capability that uses the practice."
+  owl:
+    inverseOf: bacm-vdml:CapabilityDefinition_practiceDefinition
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.5.4.2"
+    identifier: "_17_0_1_6140209_1332945817638_98534_2729"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: PracticeLibrary
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: bacm-vdml:VdmlElement
+    label: "PracticeLibrary"
+  skos:
+    definition: "Shared definitions of practices."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.5.4.1"
+    identifier: "_17_0_1_6140209_1327933217908_987221_4052"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: PracticeLibrary_practiceDefinition
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "PracticeLibrary.practiceDefinition"
+    domain: bacm-vdml:PracticeLibrary
+    range: bacm-vdml:PracticeDefinition
+  skos:
+    definition: "A practice in this library."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.5.4.1"
+    identifier: "_17_0_1_6140209_1327933236677_815249_4078"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: PracticeLibrary_practiceCategory
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "PracticeLibrary.practiceCategory"
+    domain: bacm-vdml:PracticeLibrary
+    range: bacm-vdml:PracticeCategory
+  skos:
+    definition: "A category in this library."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.5.4.1"
+    identifier: "_17_0_1_6140209_1327933239405_136084_4099"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: ValueCategory
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: bacm-vdml:VdmlElement
+    label: "ValueCategory"
+  skos:
+    definition: "A group of similar kinds of value."
+    scopeNote: "Its parent and child categories are in the same library as itself."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.5.2.3"
+    identifier: "_17_0_1_6140209_1327933001476_402071_3849"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: ValueCategory_categoryValue
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "ValueCategory.categoryValue"
+    domain: bacm-vdml:ValueCategory
+    range: bacm-vdml:ValueDefinition
+  skos:
+    definition: "A kind of value in this category."
+  owl:
+    inverseOf: bacm-vdml:ValueDefinition_category
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.5.2.3"
+    identifier: "_17_0_1_6140209_1327933016023_464013_3877"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: ValueCategory_parentCategory
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "ValueCategory.parentCategory"
+    domain: bacm-vdml:ValueCategory
+    range: bacm-vdml:ValueCategory
+  skos:
+    definition: "A wider category."
+  owl:
+    inverseOf: bacm-vdml:ValueCategory_childCategory
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.5.2.3"
+    identifier: "_17_0_1_6140209_1327933040278_251909_3921"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: ValueCategory_childCategory
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "ValueCategory.childCategory"
+    domain: bacm-vdml:ValueCategory
+    range: bacm-vdml:ValueCategory
+  skos:
+    definition: "A narrower category."
+  owl:
+    inverseOf: bacm-vdml:ValueCategory_parentCategory
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.5.2.3"
+    identifier: "_17_0_1_6140209_1327933040278_842794_3922"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: ValueDefinition
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: bacm-vdml:VdmlElement
+    label: "ValueDefinition"
+  skos:
+    definition: "A shared definition of one kind of value, so that amounts of it can be compared and added up."
+    scopeNote: "Its categories are in the same library as itself."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.5.2.2"
+    identifier: "_17_0_1_6140209_1327919327543_769911_2596"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: ValueDefinition_category
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "ValueDefinition.category"
+    domain: bacm-vdml:ValueDefinition
+    range: bacm-vdml:ValueCategory
+  skos:
+    definition: "A category that it belongs to."
+  owl:
+    inverseOf: bacm-vdml:ValueCategory_categoryValue
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.5.2.2"
+    identifier: "_17_0_1_6140209_1327933016023_730195_3876"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: ValueDefinition_characteristicDefinition
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "ValueDefinition.characteristicDefinition"
+    domain: bacm-vdml:ValueDefinition
+    range: bacm-vdml:Characteristic
+  skos:
+    definition: "A quality worth measuring on values of this kind."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.5.2.2"
+    identifier: "_17_0_1_6140209_1333012801908_242927_2649"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: ValueLibrary
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: bacm-vdml:VdmlElement
+    label: "ValueLibrary"
+  skos:
+    definition: "Shared definitions of kinds of value."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.5.2.1"
+    identifier: "_17_0_1_6140209_1327933266150_851096_4141"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: ValueLibrary_valueDefinition
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "ValueLibrary.valueDefinition"
+    domain: bacm-vdml:ValueLibrary
+    range: bacm-vdml:ValueDefinition
+  skos:
+    definition: "A kind of value in this library."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.5.2.1"
+    identifier: "_17_0_1_6140209_1327933287199_277989_4167"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: ValueLibrary_valueCategory
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "ValueLibrary.valueCategory"
+    domain: bacm-vdml:ValueLibrary
+    range: bacm-vdml:ValueCategory
+  skos:
+    definition: "A category in this library."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.5.2.1"
+    identifier: "_17_0_1_6140209_1327933290503_543361_4188"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Scenario
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf:
+      - bacm-vdml:AnalysisContext
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-vdml:Scenario_horizon","maxCardinality":1}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-vdml:Scenario_type","cardinality":1}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-vdml:Scenario_isCommon","cardinality":1}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-vdml:Scenario_heatThreshold","maxCardinality":1}}
+    label: "Scenario"
+  skos:
+    definition: "One consistent version of the business to analyse, such as how it works today or how it should work next year. It is the root of a tree of contexts."
+    scopeNote:
+      - "The common scenario has no delegation contexts, stores, collaborations or release controls."
+      - "A scenario has at most one release control for each capability offer."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.3.2.2"
+    identifier: "_17_0_1_6140209_1333550270936_434887_3013"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Scenario_contextCollaboration
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "Scenario.contextCollaboration"
+    domain: bacm-vdml:Scenario
+    range: bacm-vdml:Collaboration
+  skos:
+    definition: "A top-level collaboration that this scenario analyses."
+  owl:
+    inverseOf: bacm-vdml:Collaboration_scenario
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.3.2.2"
+    identifier: "_17_0_1_6140209_1333553925602_581267_3442"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Scenario_horizon
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "Scenario.horizon"
+    domain: bacm-vdml:Scenario
+    range: bacm-vdml:MeasuredCharacteristic
+  skos:
+    definition: "How far into the future the scenario looks."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.3.2.2"
+    identifier: "_17_0_1_6140209_1335950086093_641749_2013"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Scenario_type
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "Scenario.type"
+    domain: bacm-vdml:Scenario
+    range: xsd:string
+  skos:
+    definition: "What sort of scenario it is, such as as-is or to-be, and whether its numbers are observed, estimated or simulated."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.3.2.2"
+    identifier: "_17_0_1_6140209_1337597320794_609544_1886"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Scenario_releaseControl
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "Scenario.releaseControl"
+    domain: bacm-vdml:Scenario
+    range: bacm-vdml:ReleaseControl
+  skos:
+    definition: "A rule for ordering work that applies in this scenario."
+  owl:
+    inverseOf: bacm-vdml:ReleaseControl_scenario
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.3.2.2"
+    identifier: "_17_0_1_6140209_1336559158295_968230_2141"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Scenario_isCommon
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "Scenario.isCommon"
+    domain: bacm-vdml:Scenario
+    range: xsd:boolean
+  skos:
+    definition: "Whether this scenario supplies the starting measurements for all the others. The default is false."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.3.2.2"
+    identifier: "_17_0_1_6140209_1335950324743_221176_2252"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Scenario_heatThreshold
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "Scenario.heatThreshold"
+    domain: bacm-vdml:Scenario
+    range: bacm-vdml:MeasuredCharacteristic
+  skos:
+    definition: "The level past which a capability offer's heat index means that it needs attention."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.3.2.2"
+    identifier: "_17_0_1_6140209_1347400768005_773369_2611"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Scenario_contextActor
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "Scenario.contextActor"
+    domain: bacm-vdml:Scenario
+    range: bacm-vdml:Actor
+  skos:
+    definition: "A person or machine that this scenario has measurements for."
+  owl:
+    inverseOf: bacm-vdml:Actor_scenario
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.3.2.2"
+    identifier: "_17_0_2_1_6140209_1382523384445_856993_3288"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: DelegationContext
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf:
+      - bacm-vdml:AnalysisContext
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-vdml:DelegationContext_parentContext","cardinality":1}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-vdml:DelegationContext_contextCollaboration","cardinality":1}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-vdml:DelegationContext_delegatedActivity","cardinality":1}}
+    label: "DelegationContext"
+  skos:
+    definition: "One activity handing its work to a collaboration, with the links between their inputs and outputs and the measurements for that use."
+    scopeNote: "Its port delegations join ports of the activity that delegates to ports of the collaboration that does the work."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.3.2.3"
+    identifier: "_17_0_1_6140209_1333550290184_523871_3056"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: DelegationContext_parentContext
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "DelegationContext.parentContext"
+    domain: bacm-vdml:DelegationContext
+    range: bacm-vdml:AnalysisContext
+  skos:
+    definition: "The scenario or delegation that this one is inside."
+  owl:
+    inverseOf: bacm-vdml:AnalysisContext_delegationContext
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.3.2.3"
+    identifier: "_17_0_1_6140209_1333550432224_143850_3087"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: DelegationContext_contextCollaboration
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "DelegationContext.contextCollaboration"
+    domain: bacm-vdml:DelegationContext
+    range: bacm-vdml:Collaboration
+  skos:
+    definition: "The collaboration that does the work."
+  owl:
+    inverseOf: bacm-vdml:Collaboration_delegationContext
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.3.2.3"
+    identifier: "_17_0_1_6140209_1333553287614_980245_3374"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: DelegationContext_contextBasedPortDelegation
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "DelegationContext.contextBasedPortDelegation"
+    domain: bacm-vdml:DelegationContext
+    range: bacm-vdml:PortDelegation
+  skos:
+    definition: "A link between a port of the activity and a port of the collaboration, for this use."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.3.2.3"
+    identifier: "_17_0_1_6140209_1334046301347_849646_2427"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: DelegationContext_delegatedActivity
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "DelegationContext.delegatedActivity"
+    domain: bacm-vdml:DelegationContext
+    range: bacm-vdml:Activity
+  skos:
+    definition: "The activity that hands over its work."
+  owl:
+    inverseOf: bacm-vdml:Activity_delegationContext
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.3.2.3"
+    identifier: "_17_0_1_6140209_1334141792680_742785_2223"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: ReleaseControl
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf:
+      - bacm-vdml:VdmlElement
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-vdml:ReleaseControl_strategy","cardinality":1}}
+    label: "ReleaseControl"
+  skos:
+    definition: "The rule that decides which waiting piece of work a capability offer takes next, such as first come, first served."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.2.3.4"
+    identifier: "_17_0_1_6140209_1334165633647_104649_3056"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: ReleaseControl_strategy
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "ReleaseControl.strategy"
+    domain: bacm-vdml:ReleaseControl
+    range: xsd:string
+  skos:
+    definition: "The rule in words, or the address of an operation that applies it."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.2.3.4"
+    identifier: "_17_0_1_6140209_1336490895105_290761_2195"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: ReleaseControl_scenario
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "ReleaseControl.scenario"
+    domain: bacm-vdml:ReleaseControl
+    range: bacm-vdml:Scenario
+  skos:
+    definition: "A scenario in which the rule applies."
+  owl:
+    inverseOf: bacm-vdml:Scenario_releaseControl
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.2.3.4"
+    identifier: "_17_0_1_6140209_1336559158295_106451_2142"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Expression
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf:
+      - bacm-vdml:VdmlElement
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-vdml:Expression_body","maxCardinality":1}}
+    label: "Expression"
+  skos:
+    definition: "A statement evaluated over parts of the model, for example to say when a port is used. Evaluating it changes nothing."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.4.2.1"
+    identifier: "_17_0_1_6140209_1334741004977_996356_2106"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Expression_body
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "Expression.body"
+    domain: bacm-vdml:Expression
+    range: xsd:string
+  skos:
+    definition: "The statement itself."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.4.2.1"
+    identifier: "_17_0_1_6140209_1334741041983_170161_2158"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Expression_operand
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "Expression.operand"
+    domain: bacm-vdml:Expression
+    range: bacm-vdml:Operand
+  skos:
+    definition: "A value that the statement uses."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.4.2.1"
+    identifier: "_17_0_1_6140209_1334741884650_159502_2357"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Operand
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf:
+      - bacm-vdml:VdmlElement
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-vdml:Operand_alias","maxCardinality":1}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-vdml:Operand_measuredCharacteristic","cardinality":1}}
+    label: "Operand"
+  skos:
+    definition: "One value that an expression uses."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.4.2.2"
+    identifier: "_17_0_1_6140209_1334741857762_969835_2332"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Operand_alias
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "Operand.alias"
+    domain: bacm-vdml:Operand
+    range: xsd:string
+  skos:
+    definition: "A short name for the value inside the expression."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.4.2.2"
+    identifier: "_17_0_1_6140209_1334741869354_185592_2351"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Operand_measuredCharacteristic
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "Operand.measuredCharacteristic"
+    domain: bacm-vdml:Operand
+    range: bacm-vdml:MeasuredCharacteristic
+  skos:
+    definition: "The measured quality that supplies the value."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.4.2.2"
+    identifier: "_17_0_1_6140209_1334741890226_610195_2378"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: OutputDelegation
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf:
+      - bacm-vdml:PortDelegation
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-vdml:OutputDelegation_target","cardinality":1}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-vdml:OutputDelegation_source","cardinality":1}}
+    label: "OutputDelegation"
+  skos:
+    definition: "Passes an output from one port to another."
+    scopeNote:
+      - "It joins an activity to a collaboration that does its work, or a collaboration to an activity inside it."
+      - "An output of an activity inside a collaboration is linked to at most one of the collaboration's outputs."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.4.4.3"
+    identifier: "_17_0_1_6140209_1327673763263_379083_3536"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: OutputDelegation_target
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "OutputDelegation.target"
+    domain: bacm-vdml:OutputDelegation
+    range: bacm-vdml:OutputPort
+  skos:
+    definition: "The port that receives the output."
+  owl:
+    inverseOf: bacm-vdml:OutputPort_delegatedOutput
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.4.4.3"
+    identifier: "_17_0_1_6140209_1335454792469_484778_1900"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: OutputDelegation_source
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "OutputDelegation.source"
+    domain: bacm-vdml:OutputDelegation
+    range: bacm-vdml:OutputPort
+  skos:
+    definition: "The port that hands the output on."
+  owl:
+    inverseOf: bacm-vdml:OutputPort_outputDelegation
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.4.4.3"
+    identifier: "_17_0_1_6140209_1335455030590_19506_2102"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Annotation
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf:
+      - bacm-vdml:VdmlElement
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-vdml:Annotation_text","cardinality":1}}
+    label: "Annotation"
+  skos:
+    definition: "A note added to an element by a user."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.4.1.3"
+    identifier: "_17_0_1_6140209_1348827118500_899195_3079"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Annotation_text
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "Annotation.text"
+    domain: bacm-vdml:Annotation
+    range: xsd:string
+  skos:
+    definition: "The words of the note."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.4.1.3"
+    identifier: "_17_0_1_6140209_1348827177457_28105_3101"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: BusinessItemLibraryElement
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: bacm-vdml:VdmlElement
+    label: "BusinessItemLibraryElement"
+  skos:
+    definition: "A definition of a business item, or a category of such definitions."
+    scopeNote: "Abstract. Create one of its subclasses instead."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.5.1.4"
+    identifier: "_17_0_2_1_6140209_1381151787741_197200_3241"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: BusinessItemLibraryElement_characteristicDefinition
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "BusinessItemLibraryElement.characteristicDefinition"
+    domain: bacm-vdml:BusinessItemLibraryElement
+    range: bacm-vdml:Characteristic
+  skos:
+    definition: "A quality worth measuring on items of this kind."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.5.1.4"
+    identifier: "_17_0_1_6140209_1333012559268_371912_2490"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: ValueElement
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf:
+      - bacm-vdml:MeasurableElement
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-vdml:ValueElement_valueDefinition","maxCardinality":1}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-vdml:ValueElement_valueMeasurement","maxCardinality":1}}
+      - {"rdf":{"type":"owl:Restriction"},"owl":{"onProperty":"bacm-vdml:ValueElement_isAtomic","maxCardinality":1}}
+    label: "ValueElement"
+  skos:
+    definition: "An amount of one kind of value. Such amounts add up into others, so any total can be traced back to the work behind it."
+    scopeNote:
+      - "Abstract. Create one of its subclasses instead."
+      - "Without a value definition, it doesn't say whether it is atomic."
+      - "An atomic one isn't built from values of its own kind."
+      - "One that isn't atomic is built from at least one value of its own kind."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.1.3.4"
+    identifier: "_17_0_2_1_6140209_1381764512805_684016_4536"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: ValueElement_valueDefinition
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "ValueElement.valueDefinition"
+    domain: bacm-vdml:ValueElement
+    range: bacm-vdml:ValueDefinition
+  skos:
+    definition: "The kind of value, such as cost, speed or quality."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.1.3.4"
+    identifier: "_17_0_1_6140209_1329842344514_750182_2806"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: ValueElement_valueMeasurement
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "ValueElement.valueMeasurement"
+    domain: bacm-vdml:ValueElement
+    range: bacm-vdml:MeasuredCharacteristic
+  skos:
+    definition: "How much of the value there is."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.1.3.4"
+    identifier: "_17_0_1_6140209_1328543040325_306042_1802"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: ValueElement_benchmark
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "ValueElement.benchmark"
+    domain: bacm-vdml:ValueElement
+    range: bacm-vdml:MeasuredCharacteristic
+  skos:
+    definition: "A level to compare the value with."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.1.3.4"
+    identifier: "_17_0_1_6140209_1343839006959_425303_2394"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: ValueElement_aggregatedFrom
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "ValueElement.aggregatedFrom"
+    domain: bacm-vdml:ValueElement
+    range: bacm-vdml:ValueElement
+  skos:
+    definition: "A value that this one is built from."
+  owl:
+    inverseOf: bacm-vdml:ValueElement_aggregatedTo
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.1.3.4"
+    identifier: "_17_0_1_6140209_1344008117157_124373_2345"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: ValueElement_aggregatedTo
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "ValueElement.aggregatedTo"
+    domain: bacm-vdml:ValueElement
+    range: bacm-vdml:ValueElement
+  skos:
+    definition: "A value that this one helps to build."
+  owl:
+    inverseOf: bacm-vdml:ValueElement_aggregatedFrom
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.1.3.4"
+    identifier: "_17_0_1_6140209_1344008117158_983344_2346"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: ValueElement_isAtomic
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "ValueElement.isAtomic"
+    domain: bacm-vdml:ValueElement
+    range: xsd:boolean
+  skos:
+    definition: "Whether this is the lowest level of its own kind of value. It may still be built from other kinds, as profit is from cost and revenue. The default is true."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.1.3.4"
+    identifier: "_18_0_1_39a0187_1416392854428_734489_4579"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: RoleLibrary
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: bacm-vdml:VdmlElement
+    label: "RoleLibrary"
+  skos:
+    definition: "Shared definitions of roles."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.5.5.1"
+    identifier: "_17_0_2_1_6140209_1381766886384_949001_5254"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: RoleLibrary_roleDefinition
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "RoleLibrary.roleDefinition"
+    domain: bacm-vdml:RoleLibrary
+    range: bacm-vdml:RoleDefinition
+  skos:
+    definition: "A role definition in this library."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.5.5.1"
+    identifier: "_17_0_2_1_6140209_1381766956176_394_5345"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: RoleLibrary_roleCategory
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "RoleLibrary.roleCategory"
+    domain: bacm-vdml:RoleLibrary
+    range: bacm-vdml:RoleCategory
+  skos:
+    definition: "A category in this library."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.5.5.1"
+    identifier: "_17_0_2_1_6140209_1381766959832_390966_5366"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: RoleDefinition
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: bacm-vdml:VdmlElement
+    label: "RoleDefinition"
+  skos:
+    definition: "A shared definition that roles can follow."
+    scopeNote: "Its categories are in the same library as itself."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.5.5.2"
+    identifier: "_17_0_2_1_6140209_1381766919383_808966_5295"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: RoleDefinition_category
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "RoleDefinition.category"
+    domain: bacm-vdml:RoleDefinition
+    range: bacm-vdml:RoleCategory
+  skos:
+    definition: "A category that it belongs to."
+  owl:
+    inverseOf: bacm-vdml:RoleCategory_categoryRole
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.5.5.2"
+    identifier: "_17_0_2_1_6140209_1381767079735_154634_5431"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: RoleDefinition_characteristicDefinition
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "RoleDefinition.characteristicDefinition"
+    domain: bacm-vdml:RoleDefinition
+    range: bacm-vdml:Characteristic
+  skos:
+    definition: "A quality worth measuring on roles of this kind."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.5.5.2"
+    identifier: "_17_0_2_1_6140209_1381767174462_287150_5470"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: RoleCategory
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: bacm-vdml:VdmlElement
+    label: "RoleCategory"
+  skos:
+    definition: "A group of similar role definitions."
+    scopeNote: "Its parent and child categories are in the same library as itself."
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.5.5.3"
+    identifier: "_17_0_2_1_6140209_1381766925191_326401_5315"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: RoleCategory_categoryRole
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "RoleCategory.categoryRole"
+    domain: bacm-vdml:RoleCategory
+    range: bacm-vdml:RoleDefinition
+  skos:
+    definition: "A role definition in this category."
+  owl:
+    inverseOf: bacm-vdml:RoleDefinition_category
+  dcterms:
+    source: "OMG formal/18-09-03, 7.2.5.5.3"
+    identifier: "_17_0_2_1_6140209_1381767079735_267281_5432"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Characteristic
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    label: "Characteristic"
+  skos:
+    definition: "A quality that can be measured, such as cost, duration or satisfaction. A minimal stand-in for the class of that name in OMG's Structured Metrics Metamodel."
+  dcterms:
+    source: "The context pack, for OMG SMM 1.2"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Observation
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    label: "Observation"
+  skos:
+    definition: "One occasion of measuring, which groups the measurements taken then. A minimal stand-in for the class of that name in OMG's Structured Metrics Metamodel."
+  dcterms:
+    source: "The context pack, for OMG SMM 1.2"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: executedBy
+  namespace: bacm-vdml
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "executed by"
+    range: rdfs:Resource
+  skos:
+    definition: "What carries out the activity or method, such as a flow, a service or a system. Follow it backwards to see what a piece of software is for."
+  schema:
+    domainIncludes:
+      - bacm-vdml:Activity
+      - bacm-vdml:CapabilityMethod
+  dcterms:
+    source: "The context pack"
