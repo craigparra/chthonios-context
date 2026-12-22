@@ -14,10 +14,11 @@ Each vocabulary in [`vocabularies.yaml`](../vocabularies.yaml) has a directory n
 | `iris.yaml` | Names for IRIs outside the vocabulary's own namespace | No | No |
 | `subset.yaml`, `source/` | What to keep, and the full original (BIBO, OSLC and BACM). The BACM folders share `bacm/source/` | No | No |
 | `shape.yaml` | What the schema of the vocabulary's kinds holds beyond the Turtle: required fields, tighter values and rules between fields (`flow`) | No | No |
+| `verbs.yaml` | Extra verbs of the vocabulary's kinds, where their advice sends them, and the schema of each verb's body (`flow`) | No | No |
 | `definitions.yaml` | The definitions, constraints and links to BACM (`bacm-vdml`) | No | No |
 | `resources.yaml` | One untyped `Resource` per subject, the generators' input | Yes | No |
 | `CustomResourceDefinitions.yaml` | The kinds | Yes | Yes |
-| `ref-schemas.yaml` | The value schemas for references to those kinds | Yes | Yes |
+| `ref-schemas.yaml` | The value schemas for references to those kinds, and for the bodies of the verbs in `verbs.yaml` | Yes | Yes |
 | `classes.yaml`, `properties.yaml`, `instances.yaml` | The terms | Yes | Yes |
 | `statements.yaml` | One `Statement` per triple | Yes | Yes |
 | `examples/` | Sample records, where a vocabulary has them | No | No |

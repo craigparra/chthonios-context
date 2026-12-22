@@ -42,6 +42,8 @@ Do not do corpus work here. An agent that turns a corpus into Statements works i
   `flow`, the reader is the flow service in `chthonios-context-flow-server`: every rule in `flow/shape.yaml` is one
   that service also reports as a fault, and where the two differ the service is right. `tools/test_shape.py` holds
   documents that must pass and that must be refused.
+- **`flow/verbs.yaml` gives the `Flow` kind its verbs** and the schema of each verb's body. Change it together with the
+  flow service's `/verbs`, then regenerate. `tools/test_verbs.py` holds bodies that must pass and that must be refused.
 - **Never name a kind as another kind's alias.** The server refuses the kind when it is applied.
   `tools/test_kind_names.py` checks it.
 - **`default/ResourceSchema/index.yaml`** is a copy of the server's own schemas, for offline validation. Never apply it.

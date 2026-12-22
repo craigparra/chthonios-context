@@ -31,6 +31,7 @@ Run every command on this page from the repository root, in zsh. The file lists 
 | A prefix | `tools/prefixes.yaml` |
 | The name of an IRI outside the vocabulary | `<ns>/iris.yaml` |
 | What the server refuses in a resource of its kinds | `<ns>/shape.yaml` |
+| The extra verbs of its kinds, and what the server refuses in their bodies | `<ns>/verbs.yaml` |
 | The page that describes it | `<ns>/index.md` |
 | A value schema that vocabularies share | `rdfs/schemas.yaml` |
 

@@ -1,0 +1,29 @@
+# The verbs that the flow service adds to the vocabulary's kinds, which the Turtle can't say. tools/generate-crds.groovy
+# writes each kind's verbs, and the advice that sends them to `uri`, into the kind. It writes the schema of each verb's
+# body into ref-schemas.yaml as <kind's schema>-<verb>, and the server refuses a body that doesn't fit. A body holds
+# values of the flow language's types, which only the flow service can check.
+Flow:
+  uri: 'direct:flow-verbs?block=false'
+  verbs:
+    check: { type: object, additionalProperties: false }
+    step:
+      type: object
+      additionalProperties: false
+      required: [node, input]
+      properties: { node: { type: string, minLength: 1 }, input: {} }
+    run:
+      type: object
+      additionalProperties: false
+      required: [input]
+      properties:
+        input: {}
+        answers:
+          type: object
+          additionalProperties:
+            type: array
+            items: { type: object, required: [in, out], additionalProperties: false, properties: { in: {}, out: {} } }
+    judge:
+      type: object
+      additionalProperties: false
+      required: [node, input, output]
+      properties: { node: { type: string, minLength: 1 }, input: {}, output: {} }

@@ -12,7 +12,16 @@ spec:
   apiVersion: 'flow.chthonios.org/v1'
   kind: Flow
   aliases: ['flow-flow', 'flow-flows', 'flowflow', 'flowflows']
-  verbs: ['create', 'update', 'delete', 'delete-collection', 'get', 'list']
+  verbs: ['create', 'update', 'delete', 'delete-collection', 'get', 'list', 'check', 'step', 'run', 'judge']
+  advice:
+    - advice: before
+      verbs:
+      - check
+      - step
+      - run
+      - judge
+      actions:
+      - uri: direct:flow-verbs?block=false
   schema:
     type: 'https://json-schema.org/draft/2020-12/schema'
     schema:

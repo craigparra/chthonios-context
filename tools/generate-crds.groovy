@@ -28,7 +28,8 @@
  *
  * Writes, in <out-dir>:
  *   CustomResourceDefinitions.yaml  one CRD per class in <namespace>
- *   ref-schemas.yaml                <Local>Ref(s) ResourceSchemas for each range class in <namespace>
+ *   ref-schemas.yaml                <Local>Ref(s) ResourceSchemas for each range class in <namespace>, and one for
+ *                                   the body of each verb in verbs.yaml
  *   classes.yaml                    instances that are classes (kind Class, Datatype, ...)
  *   properties.yaml                 instances that are properties (kind Property, ContainerMembershipProperty, ...)
  *   instances.yaml                  every other instance (the ontology, rdf:nil, ...)
@@ -57,6 +58,10 @@ File shapeFile = new File(outDir, 'shape.yaml')
 Map<String, Map> shape = shapeFile.exists() ? (new Yaml().load(shapeFile.text) ?: [:]) as Map<String, Map> : [:]
 // Keys that start with x- hold YAML anchors for the file's own use, and name no kind.
 shape = shape.findAll { k, v -> !k.startsWith('x-') }
+// <namespace>/verbs.yaml gives a kind extra verbs, the endpoint its advice sends them to, and the schema of each verb's
+// body. Without the file, a kind has the standard verbs only.
+File verbsFile = new File(outDir, 'verbs.yaml')
+Map<String, Map> extraVerbs = verbsFile.exists() ? (new Yaml().load(verbsFile.text) ?: [:]) as Map<String, Map> : [:]
 DumperOptions blockStyle = new DumperOptions()
 blockStyle.defaultFlowStyle = DumperOptions.FlowStyle.BLOCK
 blockStyle.width = 4096
@@ -225,6 +230,11 @@ Closure<String> valueSchema = { String range, String p = null ->
 classes.findAll { prefixOf(it) == target }.groupBy { kindOf(it).toLowerCase() }.findAll { k, cs -> cs.size() > 1 }.each { k, cs ->
     throw new IllegalArgumentException("Classes ${cs.join(', ')} would share the kind ${kindOf(cs[0])}")
 }
+final List<String> STANDARD_VERBS = ['create', 'update', 'delete', 'delete-collection', 'get', 'list']
+extraVerbs.each { kind, entry ->
+    if (!classes.any { prefixOf(it) == target && kindOf(it) == kind && !isLiteral(it) }) throw new IllegalArgumentException("${verbsFile}: ${target} has no kind ${kind}")
+    if (!entry.uri || !entry.verbs) throw new IllegalArgumentException("${verbsFile}: ${kind} needs a uri and verbs")
+}
 StringBuilder crds = new StringBuilder()
 List<String> skipped = []
 classes.findAll { prefixOf(it) == target }.each { c ->
@@ -246,6 +256,7 @@ classes.findAll { prefixOf(it) == target }.each { c ->
     // What the vocabulary's shape file adds to this kind's own group. A kind with required fields needs its group.
     Map rules = (shape[kind] ?: [:]) as Map
     boolean needsGroup = rules.required as boolean
+    List<String> added = ((extraVerbs[kind]?.verbs ?: [:]) as Map).keySet() as List
 
     crds << """---
 apiVersion: iac.chthonios.org/v1
@@ -264,8 +275,8 @@ spec:
   apiVersion: '${group}'
   kind: ${kind}
   aliases: ['${low}', '${plural(low)}', '${target}${localOf(c).toLowerCase()}', '${plural(target + localOf(c).toLowerCase())}']
-  verbs: ['create', 'update', 'delete', 'delete-collection', 'get', 'list']
-  schema:
+  verbs: [${(STANDARD_VERBS + added).collect { "'${it}'" }.join(', ')}]
+${added ? "  advice:\n" + block([[advice: 'before', verbs: added, actions: [[uri: extraVerbs[kind].uri]]]], 4) : ''}  schema:
     type: 'https://json-schema.org/draft/2020-12/schema'
     schema:
       \$id: '${SCHEMAS}${target}-chthonios-org-v1-${kind}'
@@ -447,6 +458,28 @@ spec:
         items:
           \$ref: "${SCHEMAS}${base}"
 """
+}
+
+// The body of each extra verb. The server checks a verb's body against <the kind's schema>-<verb>, and against the kind's
+// whole schema when there is none.
+extraVerbs.each { kind, entry ->
+    (entry.verbs as Map).each { verb, body ->
+        String name = "${target}-chthonios-org-v1-${kind}-${verb}"
+        refs << """---
+# The body of the verb ${verb} on ${target}:${kind}. Generated from verbs.yaml.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: ${name}
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    \$id: '${SCHEMAS}${name}'
+    \$schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: '${target}.chthonios.org/v1/ResourceSchema/${kind}-${verb}'
+    description: The body of the verb ${verb} on a ${kind}
+""" << block(body, 4)
+    }
 }
 
 // ---- instances ----------------------------------------------------------------------------------

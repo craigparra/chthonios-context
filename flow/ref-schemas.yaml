@@ -136,3 +136,98 @@ spec:
         minItems: 1
         items:
           $ref: "https://iac.chthonios.org/json-schemas/flow-chthonios-org-v1-FlowRef"
+---
+# The body of the verb check on flow:Flow. Generated from verbs.yaml.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: flow-chthonios-org-v1-Flow-check
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/flow-chthonios-org-v1-Flow-check'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'flow.chthonios.org/v1/ResourceSchema/Flow-check'
+    description: The body of the verb check on a Flow
+    type: object
+    additionalProperties: false
+---
+# The body of the verb step on flow:Flow. Generated from verbs.yaml.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: flow-chthonios-org-v1-Flow-step
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/flow-chthonios-org-v1-Flow-step'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'flow.chthonios.org/v1/ResourceSchema/Flow-step'
+    description: The body of the verb step on a Flow
+    type: object
+    additionalProperties: false
+    required:
+    - node
+    - input
+    properties:
+      node:
+        type: string
+        minLength: 1
+      input: {}
+---
+# The body of the verb run on flow:Flow. Generated from verbs.yaml.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: flow-chthonios-org-v1-Flow-run
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/flow-chthonios-org-v1-Flow-run'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'flow.chthonios.org/v1/ResourceSchema/Flow-run'
+    description: The body of the verb run on a Flow
+    type: object
+    additionalProperties: false
+    required:
+    - input
+    properties:
+      input: {}
+      answers:
+        type: object
+        additionalProperties:
+          type: array
+          items:
+            type: object
+            required:
+            - in
+            - out
+            additionalProperties: false
+            properties:
+              in: {}
+              out: {}
+---
+# The body of the verb judge on flow:Flow. Generated from verbs.yaml.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: flow-chthonios-org-v1-Flow-judge
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/flow-chthonios-org-v1-Flow-judge'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'flow.chthonios.org/v1/ResourceSchema/Flow-judge'
+    description: The body of the verb judge on a Flow
+    type: object
+    additionalProperties: false
+    required:
+    - node
+    - input
+    - output
+    properties:
+      node:
+        type: string
+        minLength: 1
+      input: {}
+      output: {}

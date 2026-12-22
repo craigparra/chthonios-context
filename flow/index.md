@@ -117,3 +117,20 @@ A FlowCheck has one of three values in `status`.
 | `sound` | The structure is right and every obligation is proved |
 | `open` | The structure is right. Some obligation is neither proved nor refuted |
 | `unsound` | The structure has a fault, or an obligation has a counterexample |
+
+The FlowCheck of the flow `corpus-check` is named `corpus-check-check`. The flow service writes it again whenever a part of the flow changes and the result differs.
+
+## Four verbs on a Flow
+
+`POST /iac/namespaces/<namespace>/Flow/<name>/<verb>?apiVersion=flow.chthonios.org/v1` asks the flow service about a stored flow. The body is JSON, and the server refuses one that has other fields.
+
+| Verb | Body | Returns |
+| --- | --- | --- |
+| `check` | `{}` | The FlowCheck, checked now |
+| `step` | `node`, `input` | What a `function` node gives for the input: the `output`, the `edge` taken, where the run rests, and each node that starts `next` |
+| `run` | `input`, and optionally `answers` | The trace of a whole run. An `effect` node answers with its first example whose input matches, or from `answers`. Nothing is stored |
+| `judge` | `node`, `input`, `output` | `ok`, and the `reason` when the output isn't of the node's type or breaks its `ensures` |
+
+`step`, `run` and `judge` refuse a flow that has a fault, with a 400 that names it.
+
+The verbs need the flow service and its Routes. Without them, each of the four fails with a 500, and every other verb works.

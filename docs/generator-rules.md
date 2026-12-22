@@ -95,6 +95,23 @@ kind's group for the vocabulary, `spec.<prefix>`. Without the file, the kinds ar
 - A property the shape names must be one the Turtle gives that kind. `tools/test_shape.py` checks it.
 - A kind in another vocabulary that inherits the property keeps the schema its range gives.
 
+## Verbs files
+
+A vocabulary may have a `verbs.yaml`. It maps a kind to `uri` and `verbs`. Without the file, a kind has the standard
+verbs only.
+
+| In a kind's entry | Does |
+|-------------------|------|
+| `uri` | Is where the kind's advice sends the extra verbs, such as `direct:flow-verbs?block=false` |
+| `verbs.<name>: {…}` | Adds the verb to the kind. Its value is the JSON Schema of the verb's body |
+
+- The generator writes each body's schema into `ref-schemas.yaml`, as a `ResourceSchema` named
+  `<prefix>-chthonios-org-v1-<Kind>-<verb>`. The server checks the verb's body against it. A verb with no such schema
+  has its body checked as a whole resource of the kind.
+- Close each schema with `additionalProperties: false`, so that the server refuses a misspelt field.
+- A Route must consume the `uri`. Without one, the verb fails with a 500 and every other verb works.
+- The generator stops when the file names a kind the vocabulary doesn't have.
+
 ## Index policies
 
 `default/ResourceIndexPolicy/` cuts each indexed string to 512 characters, the width of the index column.
