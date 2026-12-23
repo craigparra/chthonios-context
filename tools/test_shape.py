@@ -59,7 +59,7 @@ class ShapeTest(unittest.TestCase):
 
     def test_good_documents_pass(self):
         good = docs(DATA / "good.yaml")
-        self.assertEqual(len(good), 13)
+        self.assertEqual(len(good), 14)
         for doc in good:
             with self.subTest(doc["kind"] + "/" + doc["metadata"]["name"]):
                 self.assertEqual(self.errors(doc), [])

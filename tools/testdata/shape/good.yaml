@@ -176,3 +176,23 @@ spec:
     kind: handoff
     in: '{ n: Int }'
     ends: []
+---
+apiVersion: flow.chthonios.org/v1
+kind: Node
+metadata:
+  name: priced
+spec:
+  flow:
+    kind: function
+    in: '{ id: Uuid, placed: Instant, lines: List { sku: Text, price: Decimal, quantity: UInt16 }, terms: UInt8, note: Json }'
+    out: '| Priced { total: Decimal, due: Date, units: Map Text Int, skus: Set Text } | Empty'
+    transform: |-
+      if length(in.lines) == 0 then Empty else
+      Priced({
+        total: round(fold(in.lines, Decimal "0", acc, l => acc + l.price * to_decimal(to_int(l.quantity))), 2, HalfEven),
+        due: default(add_days(date_of(in.placed), to_int(in.terms)), date_of(in.placed)),
+        units: fold(in.lines, to_map([]), acc, l => put(acc, l.sku, default(lookup(acc, l.sku), 0) + to_int(l.quantity))),
+        skus: to_set(map(in.lines, l => l.sku)) })
+    ends:
+    - Priced
+    ensures: 'match out { Priced p => date_of(in.placed) <= p.due and size(p.units) <= length(in.lines) Empty => length(in.lines) == 0 }'
