@@ -6,24 +6,33 @@ Flow:
   uri: 'direct:flow-verbs?block=false'
   verbs:
     check: { type: object, additionalProperties: false }
+    # `answers` is the same in step, run and judge: what each effect node and each provided interface answers, from its
+    # name to a list of `in` and `out`.
     step:
       type: object
       additionalProperties: false
       required: [node, input]
-      properties: { node: { type: string, minLength: 1 }, input: {} }
+      properties:
+        node: { type: string, minLength: 1 }
+        input: {}
+        answers: &answers
+          type: object
+          additionalProperties:
+            type: array
+            items: { type: object, required: [in, out], additionalProperties: false, properties: { in: {}, out: {} } }
     run:
       type: object
       additionalProperties: false
       required: [input]
       properties:
         input: {}
-        answers:
-          type: object
-          additionalProperties:
-            type: array
-            items: { type: object, required: [in, out], additionalProperties: false, properties: { in: {}, out: {} } }
+        answers: *answers
     judge:
       type: object
       additionalProperties: false
       required: [node, input, output]
-      properties: { node: { type: string, minLength: 1 }, input: {}, output: {} }
+      properties:
+        node: { type: string, minLength: 1 }
+        input: {}
+        output: {}
+        answers: *answers

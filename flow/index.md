@@ -127,9 +127,11 @@ The FlowCheck of the flow `corpus-check` is named `corpus-check-check`. The flow
 | Verb | Body | Returns |
 | --- | --- | --- |
 | `check` | `{}` | The FlowCheck, checked now |
-| `step` | `node`, `input` | What a `function` node gives for the input: the `output`, the `edge` taken, where the run rests, and each node that starts `next` |
+| `step` | `node`, `input`, and optionally `answers` | What a `function` node gives for the input: the `output`, the `edge` taken, where the run rests, and each node that starts `next` |
 | `run` | `input`, and optionally `answers` | The trace of a whole run. An `effect` node answers with its first example whose input matches, or from `answers`. Nothing is stored |
-| `judge` | `node`, `input`, `output` | `ok`, and the `reason` when the output isn't of the node's type or breaks its `ensures` |
+| `judge` | `node`, `input`, `output`, and optionally `answers` | `ok`, and the `reason` when the output isn't of the node's type or breaks its `ensures` |
+
+`answers` is an object from a name to a list of `{"in", "out"}`. The name is an `effect` node's, or a provided interface's, whose `in` holds each parameter by name. A run or a step that needs an answer it wasn't given rests `unanswered` and names the call. `judge` then refuses, with a 400 that names it.
 
 `step`, `run` and `judge` refuse a flow that has a fault, with a 400 that names it.
 
