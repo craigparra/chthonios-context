@@ -82,6 +82,17 @@ class ShapeTest(unittest.TestCase):
                 self.assertEqual(self.errors(base), [])
                 self.assertNotEqual(doc, base)
 
+    def test_no_generated_kind_holds_a_yaml_anchor(self):
+        """The server stores an alias as text, such as "id001", and that part of the schema then refuses nothing. A shape
+        file may use anchors; the generated files must write each use out in full."""
+        import re
+        for v in VOCABS:
+            for name in ("CustomResourceDefinitions.yaml", "ref-schemas.yaml"):
+                p = ROOT / v / name
+                if p.exists():
+                    with self.subTest(f"{v}/{name}"):
+                        self.assertEqual(re.findall(r"(?m)(?:^|[\s\[,])[&*]id\d+\b", p.read_text())[:3], [])
+
     def test_the_shape_names_only_properties_the_turtle_gives_that_kind(self):
         for v in SHAPED:
             shape = yaml.safe_load((ROOT / v / "shape.yaml").read_text())

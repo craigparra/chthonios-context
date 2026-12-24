@@ -65,8 +65,17 @@ Map<String, Map> extraVerbs = verbsFile.exists() ? (new Yaml().load(verbsFile.te
 DumperOptions blockStyle = new DumperOptions()
 blockStyle.defaultFlowStyle = DumperOptions.FlowStyle.BLOCK
 blockStyle.width = 4096
+// A copy that shares no part with another. A shape file uses YAML anchors, so one object may stand in several places,
+// and the dumper would write the second as an alias. The server stores an alias as text, and that part of the schema
+// then refuses nothing.
+Closure<Object> unshared
+unshared = { Object value ->
+    if (value instanceof Map) return (value as Map).collectEntries(new LinkedHashMap()) { k, v -> [(k): unshared(v)] }
+    if (value instanceof List) return (value as List).collect { unshared(it) }
+    value
+}
 Closure<String> block = { Object value, int indent ->
-    new Yaml(blockStyle).dump(value).readLines().collect { (' ' * indent) + it }.join('\n') + '\n'
+    new Yaml(blockStyle).dump(unshared(value)).readLines().collect { (' ' * indent) + it }.join('\n') + '\n'
 }
 
 Map<String, Map> terms = [:]          // CURIE -> Resource document, in file order
