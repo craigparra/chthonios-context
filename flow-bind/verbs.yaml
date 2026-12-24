@@ -1,0 +1,11 @@
+# The verb that the flow service adds to a Binding, which the Turtle can't say. tools/generate-crds.groovy writes it
+# into the kind, with the advice that sends it to `uri`, and writes the schema of its body into ref-schemas.yaml.
+Binding:
+  uri: 'direct:flow-verbs?block=false'
+  verbs:
+    # Whether the binding can be emitted as it stands, and whether its FlowEmit is current. Nothing is stored.
+    check:
+      type: object
+      additionalProperties: false
+      properties:
+        allowOpen: { type: boolean }

@@ -89,17 +89,16 @@ FlowCheck:
     computedBy: { type: string }
 
 FlowEmit:
-  required: [emits, binding, graph, output, generator, verdict]
+  required: [emits, binding, bindingDigest, package, graph, output, generator, verdict]
   properties:
     emits: *flow
+    # The record is named as its binding, which is in the flow's namespace.
     binding:
-      type: object
-      additionalProperties: false
-      required: [language, component, package]
-      properties:
-        language: { type: string, minLength: 1 }
-        component: { type: string, minLength: 1 }
-        package: { type: string, pattern: '^[a-z][a-z0-9_]{0,62}$' }
+      $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context"
+      required: [apiVersion, kind, name]
+      properties: { apiVersion: { const: flow-bind.chthonios.org/v1 }, kind: { const: Binding } }
+    bindingDigest: { type: string, pattern: '^[0-9a-f]{64}$' }
+    package: { type: string, pattern: '^[a-z][a-z0-9_]{0,62}$' }
     graph: { type: string, pattern: '^[0-9a-f]{64}$' }
     output: { type: string, pattern: '^[0-9a-f]{64}$' }
     generator: { type: string, minLength: 1 }

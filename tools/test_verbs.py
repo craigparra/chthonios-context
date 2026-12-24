@@ -15,6 +15,9 @@ VOCABS = yaml.safe_load((ROOT / "vocabularies.yaml").read_text())["vocabularies"
 STANDARD = ["create", "update", "delete", "delete-collection", "get", "list"]
 ADDED = ["check", "step", "run", "judge", "emit"]
 PREFIX = "flow-chthonios-org-v1-Flow-"
+# A binding's one verb, which the flow service answers too.
+BOUND = ["check"]
+BOUND_PREFIX = "flow-bind-chthonios-org-v1-Binding-"
 
 
 def docs(path):
@@ -25,7 +28,7 @@ class VerbsTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.kinds = {(v, d["spec"]["kind"]): d["spec"] for v in VOCABS for d in docs(ROOT / v / "CustomResourceDefinitions.yaml")}
-        cls.schemas = {d["metadata"]["name"]: d["spec"]["schema"] for d in docs(ROOT / "flow" / "ref-schemas.yaml")}
+        cls.schemas = {d["metadata"]["name"]: d["spec"]["schema"] for v in ("flow", "flow-bind") for d in docs(ROOT / v / "ref-schemas.yaml")}
 
     def test_flow_has_the_five_verbs_after_the_standard_ones(self):
         self.assertEqual(self.kinds["flow", "Flow"]["verbs"], STANDARD + ADDED)
@@ -36,7 +39,24 @@ class VerbsTest(unittest.TestCase):
 
     def test_no_other_generated_kind_has_extra_verbs_or_advice(self):
         extra = [k for k, spec in self.kinds.items() if spec["verbs"] != STANDARD or "advice" in spec]
-        self.assertEqual(extra, [("flow", "Flow")])
+        self.assertEqual(extra, [("flow", "Flow"), ("flow-bind", "Binding")])
+
+    def test_a_binding_has_check_and_the_flow_service_answers_it(self):
+        self.assertEqual(self.kinds["flow-bind", "Binding"]["verbs"], STANDARD + BOUND)
+        self.assertEqual(self.kinds["flow-bind", "Binding"].get("advice"),
+                         [{"advice": "before", "verbs": BOUND, "actions": [{"uri": "direct:flow-verbs?block=false"}]}])
+        schema = self.schemas[BOUND_PREFIX + "check"]
+        Draft202012Validator.check_schema(schema)
+        self.assertIs(schema["additionalProperties"], False)
+
+    def test_bodies_of_a_binding_s_check(self):
+        for folder, refused in (("good", 0), ("refused", 1)):
+            files = sorted((DATA / "binding" / folder).glob("*.json"))
+            self.assertGreaterEqual(len(files), 2)
+            for f in files:
+                with self.subTest(f.stem):
+                    errors = list(Draft202012Validator(self.schemas[BOUND_PREFIX + "check"]).iter_errors(json.loads(f.read_text())))
+                    self.assertEqual(len(errors), refused, [e.message for e in errors])
 
     def test_each_verb_has_a_schema(self):
         self.assertEqual(sorted(n for n in self.schemas if n.startswith(PREFIX)), sorted(PREFIX + v for v in ADDED))

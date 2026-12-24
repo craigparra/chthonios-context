@@ -67,7 +67,7 @@ class ShapeTest(unittest.TestCase):
 
     def test_refused_documents_are_refused(self):
         files = sorted((DATA / "refused").glob("*.yaml"))
-        self.assertEqual(len(files), 76)
+        self.assertEqual(len(files), 82)
         for f in files:
             with self.subTest(f.stem):
                 self.assertNotEqual(self.errors(docs(f)[0]), [], f"{f.stem} must be refused")

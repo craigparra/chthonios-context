@@ -57,7 +57,7 @@ A binding is in its flow's namespace.
 | `profile` | A Profile of one language's vocabulary, written out in full with its `apiVersion`. Required |
 | `package` | The package's name: at most 63 small letters, digits and `_`, starting with a letter. Required |
 | `exports` | Names the package exports. Each has a `name` and the `flows` it stands for |
-| `bodies` | For a node the generator can't write, by the node's name: a list of `body` directions, which apply after the profile's |
+| `bodies` | For a node the generator can't write, by the node's name, or `<flow>/<node>` for a node of a flow that the bound one runs: a list of `body` directions, which apply after the profile's |
 
 An export with several flows is one name that takes the input of any of them.
 
@@ -80,3 +80,24 @@ spec:
 ```
 
 The server refuses a binding with a field it doesn't know, a `bodies` entry that is text, or a `profile` that isn't a language's Profile.
+
+## Checking a binding
+
+A Binding has one verb beyond the standard ones, which the flow service answers:
+
+```
+POST /iac/namespaces/<ns>/Binding/<name>/check?apiVersion=flow-bind.chthonios.org/v1
+```
+
+The body is `{}`, or `{"allowOpen": true}` for a flow that is open. The reply says whether the flow can be emitted with the binding as it stands:
+
+| Field | Holds |
+| --- | --- |
+| `emits` | Whether it can |
+| `reasons` | Why not, when it can't: a direction the generator doesn't have, a name it refuses, a flow that is open or unsound |
+| `flow` | The flow the binding is of |
+| `bindingDigest`, `graph`, `output` | The digests an emit would record now |
+| `record` | The name of the binding's [FlowEmit](../flow/index.md) |
+| `current` | Whether that record is stored and holds these digests |
+
+Nothing is stored. To emit, use the Flow's `emit` verb with the binding's name. Without the flow service and its Routes the verb fails with a 500, and every other verb works.

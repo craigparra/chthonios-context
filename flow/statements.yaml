@@ -3387,7 +3387,7 @@ spec:
     apiVersion: rdf.chthonios.org/v1
     kind: Property
     name: comment
-  object: "A record that the flow service emitted one flow as one package. It holds digests and no files. Only the service writes it."
+  object: "A record that the flow service emitted one flow with one binding. It holds digests and no files. Only the service writes it."
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
@@ -3547,7 +3547,7 @@ spec:
     apiVersion: rdf.chthonios.org/v1
     kind: Property
     name: comment
-  object: "What the flow was emitted as: the language, the component and the package."
+  object: "The Binding the flow was emitted with. The record has the binding's name."
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
@@ -3582,6 +3582,210 @@ spec:
     apiVersion: owl.chthonios.org/v1
     kind: DatatypeProperty
     name: binding
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: xsd
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Datatype
+    name: string
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: bindingDigest-a-owl-DatatypeProperty
+  namespace: flow
+spec:
+  subject:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: bindingDigest
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: DatatypeProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: bindingDigest-rdfs-label
+  namespace: flow
+spec:
+  subject:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: bindingDigest
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "binding digest"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: bindingDigest-rdfs-comment
+  namespace: flow
+spec:
+  subject:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: bindingDigest
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: "The digest of what the binding said when the flow was emitted. The emit is current while this and the graph's digest are what the service computes now."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: bindingDigest-rdfs-domain-flow-FlowEmit
+  namespace: flow
+spec:
+  subject:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: bindingDigest
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: FlowEmit
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: bindingDigest-rdfs-range-xsd-string
+  namespace: flow
+spec:
+  subject:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: bindingDigest
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: xsd
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Datatype
+    name: string
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: package-a-owl-DatatypeProperty
+  namespace: flow
+spec:
+  subject:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: package
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: DatatypeProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: package-rdfs-label
+  namespace: flow
+spec:
+  subject:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: package
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "package"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: package-rdfs-comment
+  namespace: flow
+spec:
+  subject:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: package
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: "The name of the package the binding gave."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: package-rdfs-domain-flow-FlowEmit
+  namespace: flow
+spec:
+  subject:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: package
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: FlowEmit
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: package-rdfs-range-xsd-string
+  namespace: flow
+spec:
+  subject:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: package
   predicate:
     namespace: rdfs
     apiVersion: rdf.chthonios.org/v1

@@ -276,19 +276,8 @@ spec:
     - binding
     properties:
       binding:
-        type: object
-        additionalProperties: false
-        required:
-        - package
-        properties:
-          language:
-            type: string
-            minLength: 1
-          component:
-            type: string
-            minLength: 1
-          package:
-            type: string
-            pattern: ^[a-z][a-z0-9_]{0,62}$
+        type: string
+        maxLength: 253
+        pattern: ^[A-Za-z0-9]([A-Za-z0-9._-]*[A-Za-z0-9])?$
       allowOpen:
         type: boolean

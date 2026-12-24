@@ -592,7 +592,47 @@ metadata:
 spec:
   rdfs:
     label: binding
-    comment: 'What the flow was emitted as: the language, the component and the package.'
+    comment: The Binding the flow was emitted with. The record has the binding's name.
+    domain:
+      namespace: flow
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: FlowEmit
+    range:
+      namespace: xsd
+      apiVersion: rdfs.chthonios.org/v1
+      kind: Datatype
+      name: string
+---
+apiVersion: owl.chthonios.org/v1
+kind: DatatypeProperty
+metadata:
+  name: bindingDigest
+  namespace: flow
+spec:
+  rdfs:
+    label: binding digest
+    comment: The digest of what the binding said when the flow was emitted. The emit is current while this and the graph's digest are what the service computes now.
+    domain:
+      namespace: flow
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: FlowEmit
+    range:
+      namespace: xsd
+      apiVersion: rdfs.chthonios.org/v1
+      kind: Datatype
+      name: string
+---
+apiVersion: owl.chthonios.org/v1
+kind: DatatypeProperty
+metadata:
+  name: package
+  namespace: flow
+spec:
+  rdfs:
+    label: package
+    comment: The name of the package the binding gave.
     domain:
       namespace: flow
       apiVersion: owl.chthonios.org/v1

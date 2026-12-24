@@ -131,7 +131,7 @@ The FlowCheck of the flow `corpus-check` is named `corpus-check-check`. The flow
 | `step` | `node`, `input`, and optionally `answers` | What a `function` node gives for the input: the `output`, the `edge` taken, where the run rests, and each node that starts `next` |
 | `run` | `input`, and optionally `answers` | The trace of a whole run. An `effect` node answers with its first example whose input matches, or from `answers`. Nothing is stored |
 | `judge` | `node`, `input`, `output`, and optionally `answers` | `ok`, and the `reason` when the output isn't of the node's type or breaks its `ensures` |
-| `emit` | `binding`, and optionally `allowOpen` | The flow as a package: `files`, each with its `path` and `content`, and the `digest`, `output`, `verdict` and `generator`. The service keeps a FlowEmit |
+| `emit` | `binding`, the name of a [Binding](../flow-bind/index.md) in the flow's namespace, and optionally `allowOpen` | The flow as a package: `files`, each with its `path` and `content`, and the `digest`, `output`, `verdict` and `generator`. The service keeps a FlowEmit |
 
 `answers` is an object from a name to a list of `{"in", "out"}`. The name is an `effect` node's, or a provided interface's, whose `in` holds each parameter by name. A run or a step that needs an answer it wasn't given rests `unanswered` and names the call. `judge` then refuses, with a 400 that names it.
 
@@ -139,19 +139,21 @@ The FlowCheck of the flow `corpus-check` is named `corpus-check-check`. The flow
 
 `emit` writes a stored flow, and every flow it runs, as a package of software. `binding` says what kind: its `package` is required, of at most 63 small letters, digits and `_`, starting with a letter, and `language` and `component` are `python` and `library` unless given. An `unsound` flow is refused. An `open` one is refused unless `allowOpen` is `true`.
 
-The reply holds the files. A file marked `once` is one a person writes in: write it when it isn't there, and never again. The server keeps no files. It keeps a FlowEmit, named after the flow and the package, such as `echo-text-fading_echo`:
+The reply holds the files. A file marked `once` is one a person writes in: write it when it isn't there, and never again. The server keeps no files. It keeps a FlowEmit, named as the binding, such as `echo-python`:
 
 | Field | Holds |
 | --- | --- |
 | `emits` | The flow |
-| `binding` | The `language`, the `component` and the `package` |
+| `binding` | A reference to the Binding |
+| `bindingDigest` | The digest of what the binding said. It changes when the binding, its profile or a direction would change the package |
+| `package` | The package's name, which the binding gave |
 | `graph` | The digest of the graph that was emitted. The flow's FlowCheck has the same `graph` while the flow hasn't changed since |
 | `output` | The digest of the package: the SHA-256 of its `flow-manifest.json`, which lists the SHA-256 of every file |
 | `generator` | The generator's version. The same graph, binding and generator give the same `output` |
 | `verdict` | `sound`, or `open` when an open flow was allowed |
 | `computedBy` | The flow service's version, and when |
 
-A later emit of the same flow and package replaces the record. The flow service deletes the record when its flow is gone.
+A later emit with the same binding replaces the record. An emit is current while its `graph`, `bindingDigest`, `output` and `generator` are what the flow service computes now: the Binding's `check` verb says so. The flow service deletes the record when its flow or its binding is gone, at the next check of the namespace.
 
 `step`, `run` and `judge` refuse a flow that has a fault, with a 400 that names it.
 

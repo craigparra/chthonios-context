@@ -187,7 +187,7 @@ flow:computedBy a owl:DatatypeProperty ;
 flow:FlowEmit a owl:Class ;
     rdfs:subClassOf prov:Entity ;
     rdfs:label "flow emit" ;
-    rdfs:comment "A record that the flow service emitted one flow as one package. It holds digests and no files. Only the service writes it." .
+    rdfs:comment "A record that the flow service emitted one flow with one binding. It holds digests and no files. Only the service writes it." .
 
 flow:emits a owl:ObjectProperty ;
     rdfs:label "emits" ;
@@ -196,7 +196,17 @@ flow:emits a owl:ObjectProperty ;
 
 flow:binding a owl:DatatypeProperty ;
     rdfs:label "binding" ;
-    rdfs:comment "What the flow was emitted as: the language, the component and the package." ;
+    rdfs:comment "The Binding the flow was emitted with. The record has the binding's name." ;
+    rdfs:domain flow:FlowEmit ; rdfs:range xsd:string .
+
+flow:bindingDigest a owl:DatatypeProperty ;
+    rdfs:label "binding digest" ;
+    rdfs:comment "The digest of what the binding said when the flow was emitted. The emit is current while this and the graph's digest are what the service computes now." ;
+    rdfs:domain flow:FlowEmit ; rdfs:range xsd:string .
+
+flow:package a owl:DatatypeProperty ;
+    rdfs:label "package" ;
+    rdfs:comment "The name of the package the binding gave." ;
     rdfs:domain flow:FlowEmit ; rdfs:range xsd:string .
 
 flow:output a owl:DatatypeProperty ;

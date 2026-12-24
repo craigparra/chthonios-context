@@ -476,7 +476,7 @@ spec:
   rdfs:
     subClassOf: prov:Entity
     label: "flow emit"
-    comment: "A record that the flow service emitted one flow as one package. It holds digests and no files. Only the service writes it."
+    comment: "A record that the flow service emitted one flow with one binding. It holds digests and no files. Only the service writes it."
 ---
 apiVersion: iac.chthonios.org/v1
 kind: Resource
@@ -502,7 +502,35 @@ spec:
     type: owl:DatatypeProperty
   rdfs:
     label: "binding"
-    comment: "What the flow was emitted as: the language, the component and the package."
+    comment: "The Binding the flow was emitted with. The record has the binding's name."
+    domain: flow:FlowEmit
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: bindingDigest
+  namespace: flow
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "binding digest"
+    comment: "The digest of what the binding said when the flow was emitted. The emit is current while this and the graph's digest are what the service computes now."
+    domain: flow:FlowEmit
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: package
+  namespace: flow
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "package"
+    comment: "The name of the package the binding gave."
     domain: flow:FlowEmit
     range: xsd:string
 ---

@@ -5570,7 +5570,7 @@ spec:
       $id: 'https://iac.chthonios.org/json-schemas/flow-chthonios-org-v1-FlowEmit'
       $schema: 'https://json-schema.org/draft/2020-12/schema'
       title: 'flow.chthonios.org/v1/FlowEmit'
-      description: 'A record that the flow service emitted one flow as one package. It holds digests and no files. Only the service writes it. (flow:FlowEmit)'
+      description: 'A record that the flow service emitted one flow with one binding. It holds digests and no files. Only the service writes it. (flow:FlowEmit)'
       type: object
       additionalProperties: false
       required: ['spec']
@@ -6066,23 +6066,25 @@ spec:
                       const: Flow
                   description: The flow that was emitted. (flow:emits, domain flow:FlowEmit, range flow:Flow)
                 binding:
-                  type: object
-                  additionalProperties: false
+                  $ref: https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context
                   required:
-                  - language
-                  - component
-                  - package
+                  - apiVersion
+                  - kind
+                  - name
                   properties:
-                    language:
-                      type: string
-                      minLength: 1
-                    component:
-                      type: string
-                      minLength: 1
-                    package:
-                      type: string
-                      pattern: ^[a-z][a-z0-9_]{0,62}$
-                  description: 'What the flow was emitted as: the language, the component and the package. (flow:binding, domain flow:FlowEmit, range xsd:string)'
+                    apiVersion:
+                      const: flow-bind.chthonios.org/v1
+                    kind:
+                      const: Binding
+                  description: The Binding the flow was emitted with. The record has the binding's name. (flow:binding, domain flow:FlowEmit, range xsd:string)
+                bindingDigest:
+                  type: string
+                  pattern: ^[0-9a-f]{64}$
+                  description: The digest of what the binding said when the flow was emitted. The emit is current while this and the graph's digest are what the service computes now. (flow:bindingDigest, domain flow:FlowEmit, range xsd:string)
+                package:
+                  type: string
+                  pattern: ^[a-z][a-z0-9_]{0,62}$
+                  description: The name of the package the binding gave. (flow:package, domain flow:FlowEmit, range xsd:string)
                 output:
                   type: string
                   pattern: ^[0-9a-f]{64}$
@@ -6099,6 +6101,8 @@ spec:
               required:
               - emits
               - binding
+              - bindingDigest
+              - package
               - graph
               - output
               - generator

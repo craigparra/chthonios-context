@@ -47,6 +47,8 @@ Do not do corpus work here. An agent that turns a corpus into Statements works i
   language's `shape.yaml` lists its directions by slot, and the generator in `chthonios-context-flow-server` has a row
   for each determined one. Change the Turtle, the shape and the rows together. `tools/test_directions.py` checks the
   first two.
+- **`flow-bind/verbs.yaml` gives a `Binding` its `check` verb,** which the flow service answers too. Change it together with
+  that service's `/verbs`.
 - **`flow/verbs.yaml` gives the `Flow` kind its verbs** and the schema of each verb's body. Change it together with the
   flow service's `/verbs`, then regenerate. `tools/test_verbs.py` holds bodies that must pass and that must be refused.
 - **Never name a kind as another kind's alias.** The server refuses the kind when it is applied.

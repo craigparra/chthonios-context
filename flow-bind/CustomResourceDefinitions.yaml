@@ -12,7 +12,13 @@ spec:
   apiVersion: 'flow-bind.chthonios.org/v1'
   kind: Binding
   aliases: ['flow-bind-binding', 'flow-bind-bindings', 'flow-bindbinding', 'flow-bindbindings']
-  verbs: ['create', 'update', 'delete', 'delete-collection', 'get', 'list']
+  verbs: ['create', 'update', 'delete', 'delete-collection', 'get', 'list', 'check']
+  advice:
+    - advice: before
+      verbs:
+      - check
+      actions:
+      - uri: direct:flow-verbs?block=false
   schema:
     type: 'https://json-schema.org/draft/2020-12/schema'
     schema:
