@@ -12,6 +12,8 @@ you ──> Chthonios :8080 ──> eval:8000
 These files build eval from this repository. To run published images instead, use the
 [installer's `compose` command](../installer/README.md#if-you-have-no-server).
 
+To run a public canary of Chthonios alone, see [the canary on Cloudflare](cloudflare/README.md).
+
 > **Development only.** The `standalone` profile has public passwords, no roles and in-memory topics.
 
 ## Docker Compose
