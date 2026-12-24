@@ -99,7 +99,7 @@ FlowEmit:
       properties:
         language: { type: string, minLength: 1 }
         component: { type: string, minLength: 1 }
-        package: { type: string, minLength: 1 }
+        package: { type: string, pattern: '^[a-z][a-z0-9_]{0,62}$' }
     graph: { type: string, pattern: '^[0-9a-f]{64}$' }
     output: { type: string, pattern: '^[0-9a-f]{64}$' }
     generator: { type: string, minLength: 1 }

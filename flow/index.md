@@ -13,9 +13,9 @@ Part of the [chthonios context reference](../context/index.md). The [Turtle voca
 
 A flow is a program written as a graph. Each node is a function with a strict input and output. Each edge is a rule that says when to go on to the next node. The flow service checks that the graph holds together, and records what it proved.
 
-## Five kinds
+## Six kinds
 
-All five are under `flow.chthonios.org/v1`.
+All six are under `flow.chthonios.org/v1`.
 
 | Kind | What it is |
 | --- | --- |
@@ -137,7 +137,7 @@ The FlowCheck of the flow `corpus-check` is named `corpus-check-check`. The flow
 
 ## An emit
 
-`emit` writes a stored flow, and every flow it runs, as a package of software. `binding` says what kind: its `package` is required, and `language` and `component` are `python` and `library` unless given. An `unsound` flow is refused. An `open` one is refused unless `allowOpen` is `true`.
+`emit` writes a stored flow, and every flow it runs, as a package of software. `binding` says what kind: its `package` is required, of at most 63 small letters, digits and `_`, starting with a letter, and `language` and `component` are `python` and `library` unless given. An `unsound` flow is refused. An `open` one is refused unless `allowOpen` is `true`.
 
 The reply holds the files. A file marked `once` is one a person writes in: write it when it isn't there, and never again. The server keeps no files. It keeps a FlowEmit, named after the flow and the package, such as `echo-text-fading_echo`:
 
@@ -155,4 +155,4 @@ A later emit of the same flow and package replaces the record. The flow service 
 
 `step`, `run` and `judge` refuse a flow that has a fault, with a 400 that names it.
 
-The verbs need the flow service and its Routes. Without them, each of the four fails with a 500, and every other verb works.
+The verbs need the flow service and its Routes. Without them, each of the five fails with a 500, and every other verb works.
