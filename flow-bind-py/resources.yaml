@@ -102,6 +102,20 @@ spec:
 apiVersion: iac.chthonios.org/v1
 kind: Resource
 metadata:
+  name: command
+  namespace: flow-bind-py
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "command"
+    comment: "How a command line is built, for a binding that has one. Without it, a binding can have no command."
+    domain: flow-bind-py:Profile
+    range: flow-bind:Direction
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
   name: provides
   namespace: flow-bind-py
 spec:
@@ -232,6 +246,21 @@ spec:
     comment: "The tests are written for the standard library's unittest and are found by its discovery. Nothing is installed to run them."
   flow-bind:
     slot: "tests"
+    mode: "determined"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: argparse
+  namespace: flow-bind-py
+spec:
+  rdf:
+    type: flow-bind:Direction
+  rdfs:
+    label: "argparse"
+    comment: "A command line is built with the standard library's argparse and is installed as a script of the package. Each field of the flow's input is a switch, plain text follows the switches or arrives on standard input, and the exit code says how the run rested. Nothing is installed to run it."
+  flow-bind:
+    slot: "command"
     mode: "determined"
 ---
 apiVersion: iac.chthonios.org/v1

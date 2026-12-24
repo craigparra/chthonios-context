@@ -47,6 +47,11 @@ flow-bind-py:tests a owl:ObjectProperty ;
     rdfs:comment "What the generated tests are written for. Without it, the language's standard direction applies." ;
     rdfs:domain flow-bind-py:Profile ; rdfs:range flow-bind:Direction .
 
+flow-bind-py:command a owl:ObjectProperty ;
+    rdfs:label "command" ;
+    rdfs:comment "How a command line is built, for a binding that has one. Without it, a binding can have no command." ;
+    rdfs:domain flow-bind-py:Profile ; rdfs:range flow-bind:Direction .
+
 flow-bind-py:provides a owl:DatatypeProperty ;
     rdfs:label "provides" ;
     rdfs:comment "For a provided interface, by its name: how the package answers it. An interface that isn't listed takes the language's standard direction, or is supplied where the language has none." ;
@@ -93,6 +98,11 @@ flow-bind-py:unittest a flow-bind:Direction ;
     rdfs:label "unittest" ;
     rdfs:comment "The tests are written for the standard library's unittest and are found by its discovery. Nothing is installed to run them." ;
     flow-bind:slot "tests" ; flow-bind:mode "determined" .
+
+flow-bind-py:argparse a flow-bind:Direction ;
+    rdfs:label "argparse" ;
+    rdfs:comment "A command line is built with the standard library's argparse and is installed as a script of the package. Each field of the flow's input is a switch, plain text follows the switches or arrives on standard input, and the exit code says how the run rested. Nothing is installed to run it." ;
+    flow-bind:slot "command" ; flow-bind:mode "determined" .
 
 flow-bind-py:standard-library-only a flow-bind:Direction ;
     rdfs:label "standard library only" ;

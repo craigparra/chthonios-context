@@ -47,6 +47,11 @@ flow-bind:bodies a owl:DatatypeProperty ;
     rdfs:comment "For a node that the generator can't write, by the node's name: the directions its author is to follow, after the profile's." ;
     rdfs:domain flow-bind:Binding ; rdfs:range xsd:string .
 
+flow-bind:interfaces a owl:DatatypeProperty ;
+    rdfs:label "interfaces" ;
+    rdfs:comment "The interfaces the package has over its library: a command line, or an API. Each names the flows it fronts and, for each, the input field that plain text fills, the field of an ending that is given as plain text, the endings that mean failure, and the handoffs that are a quiet success. The library itself knows of no content type." ;
+    rdfs:domain flow-bind:Binding ; rdfs:range xsd:string .
+
 # Directions
 
 flow-bind:Direction a owl:Class ;
@@ -56,7 +61,7 @@ flow-bind:Direction a owl:Class ;
 
 flow-bind:slot a owl:DatatypeProperty ;
     rdfs:label "slot" ;
-    rdfs:comment "What the direction directs: language, component, provides (how a provided interface is answered), body (how a node's body is written), naming, layout or tests." ;
+    rdfs:comment "What the direction directs: language, component, provides (how a provided interface is answered), body (how a node's body is written), naming, layout, tests, command (how a command line is built) or api (how an API is built)." ;
     rdfs:domain flow-bind:Direction ; rdfs:range xsd:string .
 
 flow-bind:mode a owl:DatatypeProperty ;
@@ -73,7 +78,7 @@ flow-bind:interface a owl:DatatypeProperty ;
 
 flow-bind:library a flow-bind:Direction ;
     rdfs:label "library" ;
-    rdfs:comment "The flow is emitted as a library: a package that other code imports and calls. It has no entry point of its own." ;
+    rdfs:comment "The flow is emitted as a library: a package that other code imports and calls. An interface, where the binding has one, is a thin layer over it." ;
     flow-bind:slot "component" ; flow-bind:mode "determined" .
 
 flow-bind:supplied a flow-bind:Direction ;

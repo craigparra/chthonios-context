@@ -30,19 +30,19 @@ A direction is a term of a vocabulary, in that vocabulary's namespace. It has a 
 
 | Field | Holds |
 | --- | --- |
-| `slot` | What it directs: `language`, `component`, `provides`, `body`, `naming`, `layout` or `tests` |
+| `slot` | What it directs: `language`, `component`, `provides`, `body`, `naming`, `layout`, `tests`, `command` or `api` |
 | `mode` | Who follows it: `determined` or `instructed` |
 | `interface` | For the `provides` slot, the one provided interface it answers. Without it, the direction fits any |
 
 A `determined` direction is one a generator follows: it writes the code. An `instructed` direction is one the author of what a generator can't write is told. The generated tests judge what that author writes.
 
-A `provides` direction says how a provided interface is answered. A `body` direction says how the body of a node with no `transform` is written.
+A `provides` direction says how a provided interface is answered. A `body` direction says how the body of a node with no `transform` is written. A `command` direction says how a command line is built, and an `api` direction how an API is.
 
 The core has two directions, which every language shares:
 
 | Direction | Slot | Mode | Says |
 | --- | --- | --- | --- |
-| `library` | `component` | `determined` | The flow is emitted as a library, with no entry point of its own |
+| `library` | `component` | `determined` | The flow is emitted as a library. An interface is a thin layer over it |
 | `supplied` | `provides` | `instructed` | The package gives no answer for the interface. Whoever uses or completes it supplies one |
 
 List them all with `GET namespaces/flow-bind/Direction?apiVersion=flow-bind.chthonios.org/v1`.
@@ -58,6 +58,7 @@ A binding is in its flow's namespace.
 | `package` | The package's name: at most 63 small letters, digits and `_`, starting with a letter. Required |
 | `exports` | Names the package exports. Each has a `name` and the `flows` it stands for |
 | `bodies` | For a node the generator can't write, by the node's name, or `<flow>/<node>` for a node of a flow that the bound one runs: a list of `body` directions, which apply after the profile's |
+| `interfaces` | The interfaces the package has over its library. See [An interface](#an-interface) |
 
 An export with several flows is one name that takes the input of any of them.
 
@@ -80,6 +81,41 @@ spec:
 ```
 
 The server refuses a binding with a field it doesn't know, a `bodies` entry that is text, or a `profile` that isn't a language's Profile.
+
+## An interface
+
+The package is a library: it works with the language's types and knows no content type. An interface is a layer over it that turns what arrives into a flow's input, runs the flow, and turns the result back. A command line leans to plain text. An API leans to JSON. Both always take JSON.
+
+| Field | Holds |
+| --- | --- |
+| `kind` | `command` or `api` |
+| `name` | A command's name, of at most 63 small letters, digits and `-`, starting with a letter. An API's title, of at most 80 characters |
+| `operations` | The flows it fronts. A command has exactly one. An API has one or more |
+
+Each operation has:
+
+| Field | Holds |
+| --- | --- |
+| `flow` | The Flow: the bound one, or a flow it runs. Required |
+| `content` | The field of the flow's input that plain text fills. It must be `Text`. Without it, the operation takes JSON only |
+| `plain` | By the case of an ending: the field of its value that is given as plain text. An ending that isn't here is given as JSON |
+| `fails` | The endings, by case, that mean failure |
+| `quiet` | The handoffs, by node, that are a quiet success. A node of a flow that the operation's flow runs is `<flow>/<node>` |
+
+A quiet handoff is an acknowledgement: the flow took its input and passed it on, and there is nothing to say. A command prints nothing and exits with 0.
+
+```yaml
+    interfaces:
+    - kind: command
+      name: fading-echo
+      operations:
+      - flow: { apiVersion: flow.chthonios.org/v1, kind: Flow, name: echo-text }
+        content: text
+        plain: { Spoken: text }
+        quiet: [echo-words/silent]
+```
+
+A binding has a command only when its profile has a `command` direction. The server refuses an interface with a field it doesn't know, a command with two operations, and a name that isn't one. The flow service says whether the flow, the fields, the cases and the nodes it names are there and fit, when the binding is [checked](#checking-a-binding) or emitted.
 
 ## Checking a binding
 

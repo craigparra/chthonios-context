@@ -43,6 +43,10 @@ Profile:
       $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context"
       required: [apiVersion, kind, namespace, name]
       properties: { apiVersion: { const: flow-bind.chthonios.org/v1 }, kind: { const: Direction }, namespace: { const: flow-bind-py }, name: { enum: [unittest] } }
+    command:
+      $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context"
+      required: [apiVersion, kind, namespace, name]
+      properties: { apiVersion: { const: flow-bind.chthonios.org/v1 }, kind: { const: Direction }, namespace: { const: flow-bind-py }, name: { enum: [argparse] } }
     # By the interface's name. One that Python's library can't answer, and a flow's own, can only be supplied.
     provides:
       type: object

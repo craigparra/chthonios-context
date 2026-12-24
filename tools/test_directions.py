@@ -11,7 +11,9 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 VOCABS = yaml.safe_load((ROOT / "vocabularies.yaml").read_text())["vocabularies"]
 BINDS = [v for v in VOCABS if v == "flow-bind" or v.startswith("flow-bind-")]
-SLOTS = {"language", "component", "provides", "body", "naming", "layout", "tests"}
+SLOTS = {"language", "component", "provides", "body", "naming", "layout", "tests", "command", "api"}
+# What every language supplies. An interface's slot is supplied only where the generator can follow it.
+NEEDED = {"language", "provides", "body", "naming", "layout", "tests"}
 # What a line of a target language looks like. A direction's text is prose.
 CODE = re.compile(r"^\s*(def |class |import |from \w+ import |function |const |let |return |#include|\{|\}|```)|;\s*$|=>|\(\)\s*[:{]", re.M)
 
@@ -43,7 +45,7 @@ class DirectionsTest(unittest.TestCase):
                     self.assertGreater(len(d["spec"]["rdfs"]["comment"].split()), 7, "the comment is the instruction")
                     if "interface" in group:
                         self.assertEqual(group["slot"], "provides", "only a provides direction answers an interface")
-        self.assertGreaterEqual(seen, 12)
+        self.assertGreaterEqual(seen, 13)
 
     def test_no_direction_holds_a_target_languages_source(self):
         for v in BINDS:
@@ -61,7 +63,8 @@ class DirectionsTest(unittest.TestCase):
 
     def test_a_languages_profile_lists_exactly_its_terms(self):
         """The shape file names each term in its slot's field. A term it lacks can't be used, and one it names exists."""
-        fields = {"language": "language", "naming": "naming", "layout": "layout", "tests": "tests", "bodies": "body", "provides": "provides"}
+        fields = {"language": "language", "naming": "naming", "layout": "layout", "tests": "tests", "bodies": "body", "provides": "provides",
+                  "command": "command"}
 
         def names(schema, vocab):
             found = set()
@@ -89,7 +92,8 @@ class DirectionsTest(unittest.TestCase):
         for v in BINDS[1:]:
             slots = {d["spec"]["flow-bind"]["slot"] for d in directions(v)}
             with self.subTest(v):
-                self.assertEqual(slots, SLOTS - {"component"})
+                self.assertLessEqual(NEEDED, slots)
+                self.assertLessEqual(slots, SLOTS - {"component"})
 
 
 if __name__ == "__main__":

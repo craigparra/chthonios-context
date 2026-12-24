@@ -112,6 +112,20 @@ spec:
 apiVersion: flow-bind.chthonios.org/v1
 kind: Direction
 metadata:
+  name: argparse
+  namespace: flow-bind-py
+spec:
+  rdfs:
+    label: argparse
+    comment: A command line is built with the standard library's argparse and is installed as a script of the package. Each field of the flow's input is a switch, plain text follows the switches or arrives
+      on standard input, and the exit code says how the run rested. Nothing is installed to run it.
+  flow-bind:
+    slot: command
+    mode: determined
+---
+apiVersion: flow-bind.chthonios.org/v1
+kind: Direction
+metadata:
   name: standard-library-only
   namespace: flow-bind-py
 spec:

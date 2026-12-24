@@ -98,12 +98,34 @@ spec:
 apiVersion: owl.chthonios.org/v1
 kind: DatatypeProperty
 metadata:
+  name: interfaces
+  namespace: flow-bind
+spec:
+  rdfs:
+    label: interfaces
+    comment: 'The interfaces the package has over its library: a command line, or an API. Each names the flows it fronts and, for each, the input field that plain text fills, the field of an ending that
+      is given as plain text, the endings that mean failure, and the handoffs that are a quiet success. The library itself knows of no content type.'
+    domain:
+      namespace: flow-bind
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: Binding
+    range:
+      namespace: xsd
+      apiVersion: rdfs.chthonios.org/v1
+      kind: Datatype
+      name: string
+---
+apiVersion: owl.chthonios.org/v1
+kind: DatatypeProperty
+metadata:
   name: slot
   namespace: flow-bind
 spec:
   rdfs:
     label: slot
-    comment: 'What the direction directs: language, component, provides (how a provided interface is answered), body (how a node''s body is written), naming, layout or tests.'
+    comment: 'What the direction directs: language, component, provides (how a provided interface is answered), body (how a node''s body is written), naming, layout, tests, command (how a command line is
+      built) or api (how an API is built).'
     domain:
       namespace: flow-bind
       apiVersion: owl.chthonios.org/v1

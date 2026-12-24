@@ -101,6 +101,20 @@ spec:
 apiVersion: iac.chthonios.org/v1
 kind: Resource
 metadata:
+  name: interfaces
+  namespace: flow-bind
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "interfaces"
+    comment: "The interfaces the package has over its library: a command line, or an API. Each names the flows it fronts and, for each, the input field that plain text fills, the field of an ending that is given as plain text, the endings that mean failure, and the handoffs that are a quiet success. The library itself knows of no content type."
+    domain: flow-bind:Binding
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
   name: Direction
   namespace: flow-bind
 spec:
@@ -121,7 +135,7 @@ spec:
     type: owl:DatatypeProperty
   rdfs:
     label: "slot"
-    comment: "What the direction directs: language, component, provides (how a provided interface is answered), body (how a node's body is written), naming, layout or tests."
+    comment: "What the direction directs: language, component, provides (how a provided interface is answered), body (how a node's body is written), naming, layout, tests, command (how a command line is built) or api (how an API is built)."
     domain: flow-bind:Direction
     range: xsd:string
 ---
@@ -163,7 +177,7 @@ spec:
     type: flow-bind:Direction
   rdfs:
     label: "library"
-    comment: "The flow is emitted as a library: a package that other code imports and calls. It has no entry point of its own."
+    comment: "The flow is emitted as a library: a package that other code imports and calls. An interface, where the binding has one, is a thin layer over it."
   flow-bind:
     slot: "component"
     mode: "determined"

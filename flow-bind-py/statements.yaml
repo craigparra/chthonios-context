@@ -704,6 +704,108 @@ spec:
 apiVersion: context.chthonios.org/v1
 kind: Statement
 metadata:
+  name: command-a-owl-ObjectProperty
+  namespace: flow-bind-py
+spec:
+  subject:
+    namespace: flow-bind-py
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: command
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: ObjectProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: command-rdfs-label
+  namespace: flow-bind-py
+spec:
+  subject:
+    namespace: flow-bind-py
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: command
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "command"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: command-rdfs-comment
+  namespace: flow-bind-py
+spec:
+  subject:
+    namespace: flow-bind-py
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: command
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: "How a command line is built, for a binding that has one. Without it, a binding can have no command."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: command-rdfs-domain-flow-bind-py-Profile
+  namespace: flow-bind-py
+spec:
+  subject:
+    namespace: flow-bind-py
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: command
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: flow-bind-py
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Profile
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: command-rdfs-range-flow-bind-Direction
+  namespace: flow-bind-py
+spec:
+  subject:
+    namespace: flow-bind-py
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: command
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: flow-bind
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Direction
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
   name: provides-a-owl-DatatypeProperty
   namespace: flow-bind-py
 spec:
@@ -1592,6 +1694,100 @@ spec:
     apiVersion: flow-bind.chthonios.org/v1
     kind: Direction
     name: unittest
+  predicate:
+    namespace: flow-bind
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: mode
+  object: "determined"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: argparse-a-flow-bind-Direction
+  namespace: flow-bind-py
+spec:
+  subject:
+    namespace: flow-bind-py
+    apiVersion: flow-bind.chthonios.org/v1
+    kind: Direction
+    name: argparse
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: flow-bind
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Direction
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: argparse-rdfs-label
+  namespace: flow-bind-py
+spec:
+  subject:
+    namespace: flow-bind-py
+    apiVersion: flow-bind.chthonios.org/v1
+    kind: Direction
+    name: argparse
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "argparse"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: argparse-rdfs-comment
+  namespace: flow-bind-py
+spec:
+  subject:
+    namespace: flow-bind-py
+    apiVersion: flow-bind.chthonios.org/v1
+    kind: Direction
+    name: argparse
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: "A command line is built with the standard library's argparse and is installed as a script of the package. Each field of the flow's input is a switch, plain text follows the switches or arrives on standard input, and the exit code says how the run rested. Nothing is installed to run it."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: argparse-flow-bind-slot
+  namespace: flow-bind-py
+spec:
+  subject:
+    namespace: flow-bind-py
+    apiVersion: flow-bind.chthonios.org/v1
+    kind: Direction
+    name: argparse
+  predicate:
+    namespace: flow-bind
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: slot
+  object: "command"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: argparse-flow-bind-mode
+  namespace: flow-bind-py
+spec:
+  subject:
+    namespace: flow-bind-py
+    apiVersion: flow-bind.chthonios.org/v1
+    kind: Direction
+    name: argparse
   predicate:
     namespace: flow-bind
     apiVersion: owl.chthonios.org/v1

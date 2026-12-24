@@ -101,6 +101,26 @@ spec:
       name: Direction
 ---
 apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
+  name: command
+  namespace: flow-bind-py
+spec:
+  rdfs:
+    label: command
+    comment: How a command line is built, for a binding that has one. Without it, a binding can have no command.
+    domain:
+      namespace: flow-bind-py
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: Profile
+    range:
+      namespace: flow-bind
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: Direction
+---
+apiVersion: owl.chthonios.org/v1
 kind: DatatypeProperty
 metadata:
   name: provides

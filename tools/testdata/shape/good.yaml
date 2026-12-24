@@ -379,3 +379,186 @@ spec:
       "kind": "Direction"
       "namespace": "flow-bind"
       "name": "library"
+---
+apiVersion: flow-bind.chthonios.org/v1
+kind: Binding
+metadata:
+  name: echo-command
+spec:
+  flow-bind:
+    binds:
+      apiVersion: flow.chthonios.org/v1
+      kind: Flow
+      name: f
+    profile:
+      apiVersion: flow-bind-py.chthonios.org/v1
+      kind: Profile
+      namespace: profiles
+      name: python-library
+    package: fading_echo
+    exports:
+    - name: echo
+      flows:
+      - apiVersion: flow.chthonios.org/v1
+        kind: Flow
+        name: f
+      - apiVersion: flow.chthonios.org/v1
+        kind: Flow
+        name: g
+    bodies:
+      fetch:
+      - apiVersion: flow-bind.chthonios.org/v1
+        kind: Direction
+        namespace: flow-bind-py
+        name: no-network
+      - apiVersion: flow-bind.chthonios.org/v1
+        kind: Direction
+        namespace: flow-bind-py
+        name: idempotent
+    interfaces:
+    - kind: command
+      name: fading-echo
+      operations:
+      - flow:
+          apiVersion: flow.chthonios.org/v1
+          kind: Flow
+          name: echo-text
+        content: text
+        plain:
+          Spoken: text
+        quiet:
+        - echo-words/silent
+---
+apiVersion: flow-bind.chthonios.org/v1
+kind: Binding
+metadata:
+  name: echo-api
+spec:
+  flow-bind:
+    binds:
+      apiVersion: flow.chthonios.org/v1
+      kind: Flow
+      name: f
+    profile:
+      apiVersion: flow-bind-py.chthonios.org/v1
+      kind: Profile
+      namespace: profiles
+      name: python-library
+    package: fading_echo
+    exports:
+    - name: echo
+      flows:
+      - apiVersion: flow.chthonios.org/v1
+        kind: Flow
+        name: f
+      - apiVersion: flow.chthonios.org/v1
+        kind: Flow
+        name: g
+    bodies:
+      fetch:
+      - apiVersion: flow-bind.chthonios.org/v1
+        kind: Direction
+        namespace: flow-bind-py
+        name: no-network
+      - apiVersion: flow-bind.chthonios.org/v1
+        kind: Direction
+        namespace: flow-bind-py
+        name: idempotent
+    interfaces:
+    - kind: api
+      name: Fading echo
+      operations:
+      - flow:
+          apiVersion: flow.chthonios.org/v1
+          kind: Flow
+          name: echo-text
+        content: text
+        plain:
+          Spoken: text
+        quiet:
+        - echo-words/silent
+      - flow:
+          apiVersion: flow.chthonios.org/v1
+          kind: Flow
+          name: echo-words
+        fails:
+        - Spoken
+---
+apiVersion: flow-bind-py.chthonios.org/v1
+kind: Profile
+metadata:
+  name: python-command
+spec:
+  flow-bind-py:
+    language:
+      apiVersion: flow-bind.chthonios.org/v1
+      kind: Direction
+      namespace: flow-bind-py
+      name: python-3-12
+    component:
+      apiVersion: flow-bind.chthonios.org/v1
+      kind: Direction
+      namespace: flow-bind
+      name: library
+    naming:
+      apiVersion: flow-bind.chthonios.org/v1
+      kind: Direction
+      namespace: flow-bind-py
+      name: pep-8
+    layout:
+      apiVersion: flow-bind.chthonios.org/v1
+      kind: Direction
+      namespace: flow-bind-py
+      name: src-layout
+    tests:
+      apiVersion: flow-bind.chthonios.org/v1
+      kind: Direction
+      namespace: flow-bind-py
+      name: unittest
+    provides:
+      zone.to_instant:
+        apiVersion: flow-bind.chthonios.org/v1
+        kind: Direction
+        namespace: flow-bind-py
+        name: later-instant
+      regex.matches:
+        apiVersion: flow-bind.chthonios.org/v1
+        kind: Direction
+        namespace: flow-bind-py
+        name: standard-library
+      hash.sha256:
+        apiVersion: flow-bind.chthonios.org/v1
+        kind: Direction
+        namespace: flow-bind
+        name: supplied
+      my.thing:
+        apiVersion: flow-bind.chthonios.org/v1
+        kind: Direction
+        namespace: flow-bind
+        name: supplied
+    bodies:
+    - apiVersion: flow-bind.chthonios.org/v1
+      kind: Direction
+      namespace: flow-bind-py
+      name: standard-library-only
+    - apiVersion: flow-bind.chthonios.org/v1
+      kind: Direction
+      namespace: flow-bind-py
+      name: no-network
+    command:
+      apiVersion: flow-bind.chthonios.org/v1
+      kind: Direction
+      namespace: flow-bind-py
+      name: argparse
+---
+apiVersion: flow-bind.chthonios.org/v1
+kind: Direction
+metadata:
+  name: a-command
+spec:
+  rdfs:
+    label: a direction
+    comment: Do it this way.
+  flow-bind:
+    slot: command
+    mode: determined
