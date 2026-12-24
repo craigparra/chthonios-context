@@ -1,6 +1,6 @@
 # chthonios-context: agent guide
 
-This repository builds the context pack: 47 vocabularies as Chthonios kinds, terms and `Statement`s, with a page that
+This repository builds the context pack: 49 vocabularies as Chthonios kinds, terms and `Statement`s, with a page that
 describes each. It also holds the installer and the eval service.
 
 | Repository | Holds |
@@ -42,6 +42,11 @@ Do not do corpus work here. An agent that turns a corpus into Statements works i
   `flow`, the reader is the flow service in `chthonios-context-flow-server`: every rule in `flow/shape.yaml` is one
   that service also reports as a fault, and where the two differ the service is right. `tools/test_shape.py` holds
   documents that must pass and that must be refused.
+- **A binding vocabulary holds no source.** `flow-bind` is the core, and `flow-bind-<language>` is one language's, such as
+  `flow-bind-py`. A `Direction`'s comment is prose, and a `Binding` and a `Profile` hold only references and names. A
+  language's `shape.yaml` lists its directions by slot, and the generator in `chthonios-context-flow-server` has a row
+  for each determined one. Change the Turtle, the shape and the rows together. `tools/test_directions.py` checks the
+  first two.
 - **`flow/verbs.yaml` gives the `Flow` kind its verbs** and the schema of each verb's body. Change it together with the
   flow service's `/verbs`, then regenerate. `tools/test_verbs.py` holds bodies that must pass and that must be refused.
 - **Never name a kind as another kind's alias.** The server refuses the kind when it is applied.

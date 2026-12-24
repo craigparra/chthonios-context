@@ -296,3 +296,82 @@ spec:
     "slot": "provides"
     "mode": "determined"
     "interface": "zone.to_instant"
+---
+"apiVersion": "flow-bind-py.chthonios.org/v1"
+"kind": "Profile"
+"metadata":
+  "name": "python-library"
+"spec":
+  "flow-bind-py":
+    "language":
+      "apiVersion": "flow-bind.chthonios.org/v1"
+      "kind": "Direction"
+      "namespace": "flow-bind-py"
+      "name": "python-3-12"
+    "component":
+      "apiVersion": "flow-bind.chthonios.org/v1"
+      "kind": "Direction"
+      "namespace": "flow-bind"
+      "name": "library"
+    "naming":
+      "apiVersion": "flow-bind.chthonios.org/v1"
+      "kind": "Direction"
+      "namespace": "flow-bind-py"
+      "name": "pep-8"
+    "layout":
+      "apiVersion": "flow-bind.chthonios.org/v1"
+      "kind": "Direction"
+      "namespace": "flow-bind-py"
+      "name": "src-layout"
+    "tests":
+      "apiVersion": "flow-bind.chthonios.org/v1"
+      "kind": "Direction"
+      "namespace": "flow-bind-py"
+      "name": "unittest"
+    "provides":
+      "zone.to_instant":
+        "apiVersion": "flow-bind.chthonios.org/v1"
+        "kind": "Direction"
+        "namespace": "flow-bind-py"
+        "name": "later-instant"
+      "regex.matches":
+        "apiVersion": "flow-bind.chthonios.org/v1"
+        "kind": "Direction"
+        "namespace": "flow-bind-py"
+        "name": "standard-library"
+      "hash.sha256":
+        "apiVersion": "flow-bind.chthonios.org/v1"
+        "kind": "Direction"
+        "namespace": "flow-bind"
+        "name": "supplied"
+      "my.thing":
+        "apiVersion": "flow-bind.chthonios.org/v1"
+        "kind": "Direction"
+        "namespace": "flow-bind"
+        "name": "supplied"
+    "bodies":
+    - "apiVersion": "flow-bind.chthonios.org/v1"
+      "kind": "Direction"
+      "namespace": "flow-bind-py"
+      "name": "standard-library-only"
+    - "apiVersion": "flow-bind.chthonios.org/v1"
+      "kind": "Direction"
+      "namespace": "flow-bind-py"
+      "name": "no-network"
+---
+"apiVersion": "flow-bind-py.chthonios.org/v1"
+"kind": "Profile"
+"metadata":
+  "name": "least"
+"spec":
+  "flow-bind-py":
+    "language":
+      "apiVersion": "flow-bind.chthonios.org/v1"
+      "kind": "Direction"
+      "namespace": "flow-bind-py"
+      "name": "python-3-12"
+    "component":
+      "apiVersion": "flow-bind.chthonios.org/v1"
+      "kind": "Direction"
+      "namespace": "flow-bind"
+      "name": "library"

@@ -1,0 +1,280 @@
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: flow-bind-py
+  namespace: flow-bind-py
+spec:
+  rdf:
+    type: owl:Ontology
+  dcterms:
+    title: "Flow binding vocabulary for Python"
+    description: "The directions a flow can be given when it is emitted as Python, and the profiles that gather them."
+  vann:
+    preferredNamespacePrefix: "flow-bind-py"
+    preferredNamespaceUri: "https://chthonios.org/ns/flow-bind-py#"
+  owl:
+    versionInfo: "0.1.0"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Profile
+  namespace: flow-bind-py
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: prov:Plan
+    label: "profile"
+    comment: "A set of directions for emitting flows as Python, which many bindings share. It refers to directions and holds no text of its own."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: language
+  namespace: flow-bind-py
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "language"
+    comment: "The version of Python the package is written for."
+    domain: flow-bind-py:Profile
+    range: flow-bind:Direction
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: component
+  namespace: flow-bind-py
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "component"
+    comment: "What the flow is emitted as. A library, until a surface is bound."
+    domain: flow-bind-py:Profile
+    range: flow-bind:Direction
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: naming
+  namespace: flow-bind-py
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "naming"
+    comment: "How names in the package are written. Without it, the language's standard direction applies."
+    domain: flow-bind-py:Profile
+    range: flow-bind:Direction
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: layout
+  namespace: flow-bind-py
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "layout"
+    comment: "How the package's files are laid out. Without it, the language's standard direction applies."
+    domain: flow-bind-py:Profile
+    range: flow-bind:Direction
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: tests
+  namespace: flow-bind-py
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "tests"
+    comment: "What the generated tests are written for. Without it, the language's standard direction applies."
+    domain: flow-bind-py:Profile
+    range: flow-bind:Direction
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: provides
+  namespace: flow-bind-py
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "provides"
+    comment: "For a provided interface, by its name: how the package answers it. An interface that isn't listed takes the language's standard direction, or is supplied where the language has none."
+    domain: flow-bind-py:Profile
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: bodies
+  namespace: flow-bind-py
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "bodies"
+    comment: "Directions for the author of every node that the generator can't write, in a flow bound with this profile."
+    domain: flow-bind-py:Profile
+    range: flow-bind:Direction
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: python-3-12
+  namespace: flow-bind-py
+spec:
+  rdf:
+    type: flow-bind:Direction
+  rdfs:
+    label: "Python 3.12"
+    comment: "The package is written for Python 3.12 or later. It uses nothing that an earlier version lacks and nothing that a later one removes."
+  flow-bind:
+    slot: "language"
+    mode: "determined"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: standard-library
+  namespace: flow-bind-py
+spec:
+  rdf:
+    type: flow-bind:Direction
+  rdfs:
+    label: "standard library"
+    comment: "The interface is answered by Python's standard library alone, with nothing to install. Where the library can't answer for some arguments, the package gives no answer for them rather than a wrong one."
+  flow-bind:
+    slot: "provides"
+    mode: "determined"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: earlier-instant
+  namespace: flow-bind-py
+spec:
+  rdf:
+    type: flow-bind:Direction
+  rdfs:
+    label: "earlier instant"
+    comment: "Where a zone's clocks go back and a local time comes twice, the answer is the earlier of the two instants. A local time that the clocks skip has no answer."
+  flow-bind:
+    slot: "provides"
+    mode: "determined"
+    interface: "zone.to_instant"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: later-instant
+  namespace: flow-bind-py
+spec:
+  rdf:
+    type: flow-bind:Direction
+  rdfs:
+    label: "later instant"
+    comment: "Where a zone's clocks go back and a local time comes twice, the answer is the later of the two instants. A local time that the clocks skip has no answer."
+  flow-bind:
+    slot: "provides"
+    mode: "determined"
+    interface: "zone.to_instant"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: pep-8
+  namespace: flow-bind-py
+spec:
+  rdf:
+    type: flow-bind:Direction
+  rdfs:
+    label: "PEP 8"
+    comment: "Names follow PEP 8: modules, functions and fields are in lower case with underscores, and classes are in capitalised words. A name that Python reserves gains a trailing underscore."
+  flow-bind:
+    slot: "naming"
+    mode: "determined"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: src-layout
+  namespace: flow-bind-py
+spec:
+  rdf:
+    type: flow-bind:Direction
+  rdfs:
+    label: "src layout"
+    comment: "The package's modules are in a folder named src and its tests are in a folder named tests beside it, so that the tests run against the package as it is installed."
+  flow-bind:
+    slot: "layout"
+    mode: "determined"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: unittest
+  namespace: flow-bind-py
+spec:
+  rdf:
+    type: flow-bind:Direction
+  rdfs:
+    label: "unittest"
+    comment: "The tests are written for the standard library's unittest and are found by its discovery. Nothing is installed to run them."
+  flow-bind:
+    slot: "tests"
+    mode: "determined"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: standard-library-only
+  namespace: flow-bind-py
+spec:
+  rdf:
+    type: flow-bind:Direction
+  rdfs:
+    label: "standard library only"
+    comment: "Write the body with Python's standard library alone. Use nothing that has to be installed."
+  flow-bind:
+    slot: "body"
+    mode: "instructed"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: no-network
+  namespace: flow-bind-py
+spec:
+  rdf:
+    type: flow-bind:Direction
+  rdfs:
+    label: "no network"
+    comment: "The body opens no network connection of any kind and looks up no host name. Whatever it needs from outside arrives in its input."
+  flow-bind:
+    slot: "body"
+    mode: "instructed"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: idempotent
+  namespace: flow-bind-py
+spec:
+  rdf:
+    type: flow-bind:Direction
+  rdfs:
+    label: "idempotent"
+    comment: "Running the body twice with one input leaves the world as running it once does, and gives the same output both times."
+  flow-bind:
+    slot: "body"
+    mode: "instructed"

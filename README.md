@@ -1,6 +1,6 @@
 # chthonios-context
 
-This repository builds the context pack for [Chthonios](https://github.com/craigparra/chthonios). The pack loads 47
+This repository builds the context pack for [Chthonios](https://github.com/craigparra/chthonios). The pack loads 49
 vocabularies into a Chthonios server, including RDF, OWL, Dublin Core, SKOS, FOAF, PROV and several written here for
 software delivery, evidence and memory.
 

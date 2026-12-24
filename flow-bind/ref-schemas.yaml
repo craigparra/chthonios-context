@@ -1,0 +1,46 @@
+---
+# A reference whose target must be an instance of flow-bind:Direction: a CURIE or an absolute IRI (not type-checked), an embedded
+# blank node or RDF list (an anonymous class, a restriction; not type-checked), or a
+# ResourceReference whose apiVersion (if given) and kind are flow-bind:Direction or one of its subclasses.
+# Generated; re-run when vocabularies are added.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: flow-bind-chthonios-org-v1-DirectionRef
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/flow-bind-chthonios-org-v1-DirectionRef'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'flow-bind.chthonios.org/v1/ResourceSchema/DirectionRef'
+    description: A reference to an instance of flow-bind:Direction
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Curie"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Iri"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Node"
+      - $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-List"
+      - $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context"
+        anyOf:
+          - properties:
+              apiVersion:
+                const: 'flow-bind.chthonios.org/v1'
+              kind:
+                enum: [Direction]
+---
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: flow-bind-chthonios-org-v1-DirectionRefs
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/flow-bind-chthonios-org-v1-DirectionRefs'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'flow-bind.chthonios.org/v1/ResourceSchema/DirectionRefs'
+    description: One or more references to instances of flow-bind:Direction
+    oneOf:
+      - $ref: "https://iac.chthonios.org/json-schemas/flow-bind-chthonios-org-v1-DirectionRef"
+      - type: array
+        minItems: 1
+        items:
+          $ref: "https://iac.chthonios.org/json-schemas/flow-bind-chthonios-org-v1-DirectionRef"

@@ -1,0 +1,71 @@
+# What the schema of a Python profile holds beyond what the Turtle says. tools/generate-crds.groovy merges it into the
+# kind's flow-bind-py group. Each field takes only the directions of its own slot, by name, so a profile that names
+# another is refused when it is written. Keep it in step with index.ttl and with the generator's rows in
+# chthonios-context-flow-server: tools/test_directions.py here and there fail when they differ.
+x-refs:
+  library: &library
+    $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context"
+    required: [apiVersion, kind, namespace, name]
+    properties: { apiVersion: { const: flow-bind.chthonios.org/v1 }, kind: { const: Direction }, namespace: { const: flow-bind }, name: { const: library } }
+  supplied: &supplied
+    $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context"
+    required: [apiVersion, kind, namespace, name]
+    properties: { apiVersion: { const: flow-bind.chthonios.org/v1 }, kind: { const: Direction }, namespace: { const: flow-bind }, name: { const: supplied } }
+  standard: &standard
+    $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context"
+    required: [apiVersion, kind, namespace, name]
+    properties: { apiVersion: { const: flow-bind.chthonios.org/v1 }, kind: { const: Direction }, namespace: { const: flow-bind-py }, name: { const: standard-library } }
+  instant: &instant
+    $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context"
+    required: [apiVersion, kind, namespace, name]
+    properties: { apiVersion: { const: flow-bind.chthonios.org/v1 }, kind: { const: Direction }, namespace: { const: flow-bind-py }, name: { enum: [earlier-instant, later-instant] } }
+  # An interface Python's library answers: by the library, or not by the package at all.
+  answered: &answered
+    oneOf: [*standard, *supplied]
+
+Profile:
+  required: [language, component]
+  properties:
+    language:
+      $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context"
+      required: [apiVersion, kind, namespace, name]
+      properties: { apiVersion: { const: flow-bind.chthonios.org/v1 }, kind: { const: Direction }, namespace: { const: flow-bind-py }, name: { enum: [python-3-12] } }
+    component: *library
+    naming:
+      $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context"
+      required: [apiVersion, kind, namespace, name]
+      properties: { apiVersion: { const: flow-bind.chthonios.org/v1 }, kind: { const: Direction }, namespace: { const: flow-bind-py }, name: { enum: [pep-8] } }
+    layout:
+      $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context"
+      required: [apiVersion, kind, namespace, name]
+      properties: { apiVersion: { const: flow-bind.chthonios.org/v1 }, kind: { const: Direction }, namespace: { const: flow-bind-py }, name: { enum: [src-layout] } }
+    tests:
+      $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context"
+      required: [apiVersion, kind, namespace, name]
+      properties: { apiVersion: { const: flow-bind.chthonios.org/v1 }, kind: { const: Direction }, namespace: { const: flow-bind-py }, name: { enum: [unittest] } }
+    # By the interface's name. One that Python's library can't answer, and a flow's own, can only be supplied.
+    provides:
+      type: object
+      propertyNames: { pattern: '^[a-z][a-z0-9_]*\.[a-z][a-z0-9_]*$' }
+      properties:
+        regex.matches: *answered
+        regex.replace: *answered
+        float.add: *answered
+        float.sub: *answered
+        float.mul: *answered
+        float.div: *answered
+        float.sqrt: *answered
+        float.of_decimal: *answered
+        float.to_decimal: *answered
+        hash.sha256: *answered
+        compress.deflate: *answered
+        compress.inflate: *answered
+        zone.to_local: *answered
+        zone.to_instant: { oneOf: [*instant, *supplied] }
+      additionalProperties: *supplied
+    bodies:
+      type: array
+      items:
+        $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context"
+        required: [apiVersion, kind, namespace, name]
+        properties: { apiVersion: { const: flow-bind.chthonios.org/v1 }, kind: { const: Direction }, namespace: { const: flow-bind-py }, name: { enum: [standard-library-only, no-network, idempotent] } }
