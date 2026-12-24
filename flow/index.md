@@ -137,7 +137,7 @@ The FlowCheck of the flow `corpus-check` is named `corpus-check-check`. The flow
 
 ## An emit
 
-`emit` writes a stored flow, and every flow it runs, as a package of software. `binding` says what kind: its `package` is required, of at most 63 small letters, digits and `_`, starting with a letter, and `language` and `component` are `python` and `library` unless given. An `unsound` flow is refused. An `open` one is refused unless `allowOpen` is `true`.
+`emit` writes a stored flow, and every flow it runs, as a package of software. `binding` says what kind: it is the name of a stored [Binding](../flow-bind/index.md) of that flow, in the flow's namespace, and the binding names its profile, its package and what it exports. An `unsound` flow is refused. An `open` one is refused unless `allowOpen` is `true`.
 
 The reply holds the files. A file marked `once` is one a person writes in: write it when it isn't there, and never again. The server keeps no files. It keeps a FlowEmit, named as the binding, such as `echo-python`:
 
