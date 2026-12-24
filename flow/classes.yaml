@@ -63,6 +63,21 @@ spec:
 apiVersion: owl.chthonios.org/v1
 kind: Class
 metadata:
+  name: FlowEmit
+  namespace: flow
+spec:
+  rdfs:
+    subClassOf:
+      namespace: prov
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: Entity
+    label: flow emit
+    comment: A record that the flow service emitted one flow as one package. It holds digests and no files. Only the service writes it.
+---
+apiVersion: owl.chthonios.org/v1
+kind: Class
+metadata:
   name: Proof
   namespace: flow
 spec:

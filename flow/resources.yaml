@@ -401,8 +401,10 @@ spec:
     type: owl:DatatypeProperty
   rdfs:
     label: "graph"
-    comment: "A digest of the nodes, edges and Statements that were checked."
-    domain: flow:FlowCheck
+    comment: "The digest of the graph that was checked or emitted, as the flow service's Lean program computes it. A check and an emit of the same graph give the same one."
+    domain:
+      - flow:FlowCheck
+      - flow:FlowEmit
     range: xsd:string
 ---
 apiVersion: iac.chthonios.org/v1
@@ -457,8 +459,93 @@ spec:
     type: owl:DatatypeProperty
   rdfs:
     label: "computed by"
-    comment: "The version of the flow service that made the check."
-    domain: flow:FlowCheck
+    comment: "The version of the flow service that made the check or the emit, and when."
+    domain:
+      - flow:FlowCheck
+      - flow:FlowEmit
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: FlowEmit
+  namespace: flow
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: prov:Entity
+    label: "flow emit"
+    comment: "A record that the flow service emitted one flow as one package. It holds digests and no files. Only the service writes it."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: emits
+  namespace: flow
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "emits"
+    comment: "The flow that was emitted."
+    domain: flow:FlowEmit
+    range: flow:Flow
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: binding
+  namespace: flow
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "binding"
+    comment: "What the flow was emitted as: the language, the component and the package."
+    domain: flow:FlowEmit
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: output
+  namespace: flow
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "output"
+    comment: "The digest of the package: the SHA-256 of its manifest, which lists the SHA-256 of every file."
+    domain: flow:FlowEmit
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: generator
+  namespace: flow
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "generator"
+    comment: "The version of the generator. The same graph, binding and generator give the same output."
+    domain: flow:FlowEmit
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: verdict
+  namespace: flow
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "verdict"
+    comment: "What the check found when the flow was emitted: sound, or open when an open flow was allowed. An unsound flow is never emitted."
+    domain: flow:FlowEmit
     range: xsd:string
 ---
 apiVersion: iac.chthonios.org/v1

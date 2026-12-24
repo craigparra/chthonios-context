@@ -257,3 +257,38 @@ spec:
             properties:
               in: {}
               out: {}
+---
+# The body of the verb emit on flow:Flow. Generated from verbs.yaml.
+apiVersion: iac.chthonios.org/v1
+kind: ResourceSchema
+metadata:
+  name: flow-chthonios-org-v1-Flow-emit
+spec:
+  type: 'https://json-schema.org/draft/2020-12/schema'
+  schema:
+    $id: 'https://iac.chthonios.org/json-schemas/flow-chthonios-org-v1-Flow-emit'
+    $schema: 'https://json-schema.org/draft/2020-12/schema'
+    title: 'flow.chthonios.org/v1/ResourceSchema/Flow-emit'
+    description: The body of the verb emit on a Flow
+    type: object
+    additionalProperties: false
+    required:
+    - binding
+    properties:
+      binding:
+        type: object
+        additionalProperties: false
+        required:
+        - package
+        properties:
+          language:
+            type: string
+            minLength: 1
+          component:
+            type: string
+            minLength: 1
+          package:
+            type: string
+            pattern: ^[a-z][a-z0-9_]*$
+      allowOpen:
+        type: boolean

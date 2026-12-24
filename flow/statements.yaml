@@ -2811,7 +2811,7 @@ spec:
     apiVersion: rdf.chthonios.org/v1
     kind: Property
     name: comment
-  object: "A digest of the nodes, edges and Statements that were checked."
+  object: "The digest of the graph that was checked or emitted, as the flow service's Lean program computes it. A check and an emit of the same graph give the same one."
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
@@ -2834,6 +2834,28 @@ spec:
     apiVersion: owl.chthonios.org/v1
     kind: Class
     name: FlowCheck
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: graph-rdfs-domain-flow-FlowEmit
+  namespace: flow
+spec:
+  subject:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: graph
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: FlowEmit
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
@@ -3219,7 +3241,7 @@ spec:
     apiVersion: rdf.chthonios.org/v1
     kind: Property
     name: comment
-  object: "The version of the flow service that made the check."
+  object: "The version of the flow service that made the check or the emit, and when."
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
@@ -3246,6 +3268,28 @@ spec:
 apiVersion: context.chthonios.org/v1
 kind: Statement
 metadata:
+  name: computedBy-rdfs-domain-flow-FlowEmit
+  namespace: flow
+spec:
+  subject:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: computedBy
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: FlowEmit
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
   name: computedBy-rdfs-range-xsd-string
   namespace: flow
 spec:
@@ -3254,6 +3298,596 @@ spec:
     apiVersion: owl.chthonios.org/v1
     kind: DatatypeProperty
     name: computedBy
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: xsd
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Datatype
+    name: string
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: FlowEmit-a-owl-Class
+  namespace: flow
+spec:
+  subject:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: FlowEmit
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Class
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: FlowEmit-rdfs-subClassOf-prov-Entity
+  namespace: flow
+spec:
+  subject:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: FlowEmit
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subClassOf
+  object:
+    namespace: prov
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Entity
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: FlowEmit-rdfs-label
+  namespace: flow
+spec:
+  subject:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: FlowEmit
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "flow emit"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: FlowEmit-rdfs-comment
+  namespace: flow
+spec:
+  subject:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: FlowEmit
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: "A record that the flow service emitted one flow as one package. It holds digests and no files. Only the service writes it."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: emits-a-owl-ObjectProperty
+  namespace: flow
+spec:
+  subject:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: emits
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: ObjectProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: emits-rdfs-label
+  namespace: flow
+spec:
+  subject:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: emits
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "emits"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: emits-rdfs-comment
+  namespace: flow
+spec:
+  subject:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: emits
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: "The flow that was emitted."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: emits-rdfs-domain-flow-FlowEmit
+  namespace: flow
+spec:
+  subject:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: emits
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: FlowEmit
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: emits-rdfs-range-flow-Flow
+  namespace: flow
+spec:
+  subject:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: emits
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Flow
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: binding-a-owl-DatatypeProperty
+  namespace: flow
+spec:
+  subject:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: binding
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: DatatypeProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: binding-rdfs-label
+  namespace: flow
+spec:
+  subject:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: binding
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "binding"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: binding-rdfs-comment
+  namespace: flow
+spec:
+  subject:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: binding
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: "What the flow was emitted as: the language, the component and the package."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: binding-rdfs-domain-flow-FlowEmit
+  namespace: flow
+spec:
+  subject:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: binding
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: FlowEmit
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: binding-rdfs-range-xsd-string
+  namespace: flow
+spec:
+  subject:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: binding
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: xsd
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Datatype
+    name: string
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: output-a-owl-DatatypeProperty
+  namespace: flow
+spec:
+  subject:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: output
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: DatatypeProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: output-rdfs-label
+  namespace: flow
+spec:
+  subject:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: output
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "output"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: output-rdfs-comment
+  namespace: flow
+spec:
+  subject:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: output
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: "The digest of the package: the SHA-256 of its manifest, which lists the SHA-256 of every file."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: output-rdfs-domain-flow-FlowEmit
+  namespace: flow
+spec:
+  subject:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: output
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: FlowEmit
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: output-rdfs-range-xsd-string
+  namespace: flow
+spec:
+  subject:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: output
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: xsd
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Datatype
+    name: string
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: generator-a-owl-DatatypeProperty
+  namespace: flow
+spec:
+  subject:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: generator
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: DatatypeProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: generator-rdfs-label
+  namespace: flow
+spec:
+  subject:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: generator
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "generator"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: generator-rdfs-comment
+  namespace: flow
+spec:
+  subject:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: generator
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: "The version of the generator. The same graph, binding and generator give the same output."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: generator-rdfs-domain-flow-FlowEmit
+  namespace: flow
+spec:
+  subject:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: generator
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: FlowEmit
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: generator-rdfs-range-xsd-string
+  namespace: flow
+spec:
+  subject:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: generator
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: xsd
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Datatype
+    name: string
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: verdict-a-owl-DatatypeProperty
+  namespace: flow
+spec:
+  subject:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: verdict
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: DatatypeProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: verdict-rdfs-label
+  namespace: flow
+spec:
+  subject:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: verdict
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "verdict"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: verdict-rdfs-comment
+  namespace: flow
+spec:
+  subject:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: verdict
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: "What the check found when the flow was emitted: sound, or open when an open flow was allowed. An unsound flow is never emitted."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: verdict-rdfs-domain-flow-FlowEmit
+  namespace: flow
+spec:
+  subject:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: verdict
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: FlowEmit
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: verdict-rdfs-range-xsd-string
+  namespace: flow
+spec:
+  subject:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: verdict
   predicate:
     namespace: rdfs
     apiVersion: rdf.chthonios.org/v1

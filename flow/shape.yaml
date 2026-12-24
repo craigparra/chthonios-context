@@ -88,6 +88,24 @@ FlowCheck:
     unreached: { type: array, items: { type: string } }
     computedBy: { type: string }
 
+FlowEmit:
+  required: [emits, binding, graph, output, generator, verdict]
+  properties:
+    emits: *flow
+    binding:
+      type: object
+      additionalProperties: false
+      required: [language, component, package]
+      properties:
+        language: { type: string, minLength: 1 }
+        component: { type: string, minLength: 1 }
+        package: { type: string, minLength: 1 }
+    graph: { type: string, pattern: '^[0-9a-f]{64}$' }
+    output: { type: string, pattern: '^[0-9a-f]{64}$' }
+    generator: { type: string, minLength: 1 }
+    verdict: { enum: [sound, open] }
+    computedBy: { type: string }
+
 Proof:
   required: [proves, obligation, lean]
   properties:

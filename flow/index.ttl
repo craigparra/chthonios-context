@@ -159,8 +159,8 @@ flow:status a owl:DatatypeProperty ;
 
 flow:graph a owl:DatatypeProperty ;
     rdfs:label "graph" ;
-    rdfs:comment "A digest of the nodes, edges and Statements that were checked." ;
-    rdfs:domain flow:FlowCheck ; rdfs:range xsd:string .
+    rdfs:comment "The digest of the graph that was checked or emitted, as the flow service's Lean program computes it. A check and an emit of the same graph give the same one." ;
+    rdfs:domain flow:FlowCheck, flow:FlowEmit ; rdfs:range xsd:string .
 
 flow:faults a owl:DatatypeProperty ;
     rdfs:label "faults" ;
@@ -179,8 +179,40 @@ flow:unreached a owl:DatatypeProperty ;
 
 flow:computedBy a owl:DatatypeProperty ;
     rdfs:label "computed by" ;
-    rdfs:comment "The version of the flow service that made the check." ;
-    rdfs:domain flow:FlowCheck ; rdfs:range xsd:string .
+    rdfs:comment "The version of the flow service that made the check or the emit, and when." ;
+    rdfs:domain flow:FlowCheck, flow:FlowEmit ; rdfs:range xsd:string .
+
+# Emits
+
+flow:FlowEmit a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:label "flow emit" ;
+    rdfs:comment "A record that the flow service emitted one flow as one package. It holds digests and no files. Only the service writes it." .
+
+flow:emits a owl:ObjectProperty ;
+    rdfs:label "emits" ;
+    rdfs:comment "The flow that was emitted." ;
+    rdfs:domain flow:FlowEmit ; rdfs:range flow:Flow .
+
+flow:binding a owl:DatatypeProperty ;
+    rdfs:label "binding" ;
+    rdfs:comment "What the flow was emitted as: the language, the component and the package." ;
+    rdfs:domain flow:FlowEmit ; rdfs:range xsd:string .
+
+flow:output a owl:DatatypeProperty ;
+    rdfs:label "output" ;
+    rdfs:comment "The digest of the package: the SHA-256 of its manifest, which lists the SHA-256 of every file." ;
+    rdfs:domain flow:FlowEmit ; rdfs:range xsd:string .
+
+flow:generator a owl:DatatypeProperty ;
+    rdfs:label "generator" ;
+    rdfs:comment "The version of the generator. The same graph, binding and generator give the same output." ;
+    rdfs:domain flow:FlowEmit ; rdfs:range xsd:string .
+
+flow:verdict a owl:DatatypeProperty ;
+    rdfs:label "verdict" ;
+    rdfs:comment "What the check found when the flow was emitted: sound, or open when an open flow was allowed. An unsound flow is never emitted." ;
+    rdfs:domain flow:FlowEmit ; rdfs:range xsd:string .
 
 # Proofs
 
