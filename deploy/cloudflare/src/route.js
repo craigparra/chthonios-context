@@ -14,11 +14,28 @@ export function route(request) {
   return under(path, '/iac') || under(path, '/iam') ? 'container' : 'assets';
 }
 
-/** Which limit covers a request. One that could be guessing a credential has the stricter one. */
+/**
+ * Which limit covers a request. One that could be guessing a credential has the stricter one, and so has one with a body,
+ * which holds one of the server's threads for as long as the caller takes to send it.
+ */
 export function limitFor(request) {
-  const guess = CREDENTIALS.some(name => request.headers.has(name)) ||
-    request.method === 'POST' && under(new URL(request.url).pathname, '/iam');
-  return guess ? 'SIGN_IN' : 'READS';
+  const strict = CREDENTIALS.some(name => request.headers.has(name)) ||
+    request.body || !['GET', 'HEAD', 'OPTIONS'].includes(request.method);
+  return strict ? 'SIGN_IN' : 'READS';
+}
+
+/** Who a limit counts. A visitor with IPv6 has a whole network of addresses, which its first four groups name. */
+export function visitor(request) {
+  const ip = request.headers.get('CF-Connecting-IP') ?? 'unknown';
+  if (!ip.includes(':')) return ip;
+  const [head, tail] = ip.toLowerCase().split('::');
+  const groups = head ? head.split(':') : [];
+  if (tail !== undefined) {
+    const last = tail ? tail.split(':') : [];
+    while (groups.length + last.length < 8) groups.push('0');
+    groups.push(...last);
+  }
+  return groups.slice(0, 4).map(group => parseInt(group, 16).toString(16)).join(':');
 }
 
 /**
@@ -31,12 +48,25 @@ export function tooLong(request) {
 
 /**
  * The request as the container gets it. A client such as curl asks before it sends a long body, and Cloudflare's container
- * class takes the "100 Continue" for the reply.
+ * class takes the "100 Continue" for the reply. That class would also let a caller choose the port.
  */
 export function forwarded(request) {
   const headers = new Headers(request.headers);
   headers.delete('Expect');
+  headers.delete('cf-container-target-port');
   return new Request(request, { headers });
+}
+
+/** Whether Cloudflare's container class failed to reach the server, rather than the server answering with a fault. */
+export async function unavailable(response) {
+  return response.status === 500 && /^(Error proxying request to|Failed to start) container|^Container suddenly disconnected/
+    .test(await response.clone().text());
+}
+
+/** A digest of the container's environment, which tells whether a running server has the current secrets. */
+export async function digest(values) {
+  const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(JSON.stringify(values)));
+  return Array.from(new Uint8Array(bytes), byte => byte.toString(16).padStart(2, '0')).join('');
 }
 
 /** The container's environment. It throws when a value is missing, so that a canary never starts half configured. */

@@ -21,5 +21,6 @@
     { "name": "READS", "namespace_id": "2402", "simple": { "limit": 300, "period": 60 } }
   ],
   "vars": { "CHTHONIOS_BASE_URL": "https://chth-canary.chthonios.org" },
-  "observability": { "enabled": true }
+  // The log of each request would hold its headers, and so the passphrase. What the Worker and the server print is kept.
+  "observability": { "enabled": true, "logs": { "enabled": true, "invocation_logs": false } }
 }

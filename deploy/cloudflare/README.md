@@ -43,7 +43,7 @@ deployment-chth-canary/smoke.sh https://chth-canary.chthonios.org
 | To | Run |
 |---|---|
 | Update it | Build the image and the reader again, then deploy again |
-| Replace the secrets | `./secrets.sh --replace`, then deploy again |
+| Replace the secrets | `./secrets.sh --replace`, then deploy again. The next request replaces the running server, and what was written to it is lost |
 | Read its log | `npx wrangler tail`, or the Worker's page in Cloudflare's dashboard for the container's own log |
 | Take it down | `npx wrangler delete` |
 
@@ -54,9 +54,13 @@ jq -r '"header = \"x-chth-iam-passphrase: \(.CHTHONIOS_PASSPHRASE)\""' ~/.local/
   curl -K - -H 'Content-Type: application/yaml' --data-binary @resource.yaml https://chth-canary.chthonios.org/iac/resources
 ```
 
+> **Don't use `wrangler tail --format json`.** It prints each request's headers, and so the passphrase. For the same reason,
+> leave `invocation_logs` off in `wrangler.jsonc`.
+
 ## Limits
 
-Each visitor may make 300 requests a minute, and 10 that offer a credential. Cloudflare counts them approximately, and
+Each visitor may make 300 requests a minute, and 10 that offer a credential or could write. An IPv6 visitor is counted by
+network. A request ends after 60 seconds. Cloudflare counts them approximately, and
 separately in each of its locations. A body may be 2 MB and an upload 20 MB.
 
 ## Test
