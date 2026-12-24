@@ -177,7 +177,12 @@ spec:
               apiVersion:
                 const: 'flow.chthonios.org/v1'
               kind:
-                enum: [Flow, Node, Edge, FlowCheck, Proof]
+                enum: [Flow, Node, Edge, FlowCheck, FlowEmit, Proof]
+          - properties:
+              apiVersion:
+                const: 'flow-bind.chthonios.org/v1'
+              kind:
+                enum: [Binding, Direction]
 ---
 apiVersion: iac.chthonios.org/v1
 kind: ResourceSchema
@@ -336,6 +341,11 @@ spec:
                 const: 'flow.chthonios.org/v1'
               kind:
                 enum: [Flow, Node, Edge]
+          - properties:
+              apiVersion:
+                const: 'flow-bind.chthonios.org/v1'
+              kind:
+                enum: [Binding, Direction]
 ---
 apiVersion: iac.chthonios.org/v1
 kind: ResourceSchema

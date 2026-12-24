@@ -1,0 +1,32 @@
+"apiVersion": "flow-bind.chthonios.org/v1"
+"kind": "Binding"
+"metadata":
+  "name": "echo-python"
+"spec":
+  "flow-bind":
+    "binds":
+      "apiVersion": "flow.chthonios.org/v1"
+      "kind": "Flow"
+      "name": "f"
+    "profile":
+      "apiVersion": "flow-bind-py.chthonios.org/v1"
+      "kind": "Profile"
+      "namespace": "profiles"
+      "name": "python-library"
+    "package": "fading_echo"
+    "exports":
+    - "name": "echo(x)"
+      "flows":
+      - "apiVersion": "flow.chthonios.org/v1"
+        "kind": "Flow"
+        "name": "f"
+    "bodies":
+      "fetch":
+      - "apiVersion": "flow-bind.chthonios.org/v1"
+        "kind": "Direction"
+        "namespace": "flow-bind-py"
+        "name": "no-network"
+      - "apiVersion": "flow-bind.chthonios.org/v1"
+        "kind": "Direction"
+        "namespace": "flow-bind-py"
+        "name": "idempotent"

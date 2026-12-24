@@ -1,0 +1,51 @@
+# What the schema of each binding kind holds beyond what the Turtle says. tools/generate-crds.groovy merges each entry
+# into the kind's flow-bind group. Keep it in step with index.ttl and with the flow service's reader of bindings: where
+# the two differ, the flow service is right. Nothing here may hold text in a target language: a binding names and
+# refers, and a direction's instruction is its rdfs:comment.
+x-refs:
+  flow: &flow
+    $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context"
+    required: [kind, name]
+    properties: { apiVersion: { const: flow.chthonios.org/v1 }, kind: { const: Flow } }
+  # A direction is in its vocabulary's own namespace, so a reference says which.
+  direction: &direction
+    $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context"
+    required: [apiVersion, kind, namespace, name]
+    properties:
+      apiVersion: { const: flow-bind.chthonios.org/v1 }
+      kind: { const: Direction }
+      namespace: { type: string, pattern: '^flow-bind(-[a-z0-9]+)?$' }
+  # A profile is of one language's vocabulary, never of this one.
+  profile: &profile
+    $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context"
+    required: [apiVersion, kind, name]
+    properties:
+      apiVersion: { type: string, pattern: '^flow-bind-[a-z0-9]+\.chthonios\.org/v1$' }
+      kind: { const: Profile }
+
+Binding:
+  required: [binds, profile, package]
+  properties:
+    binds: *flow
+    profile: *profile
+    # A record of an emit is named after the binding, and the server limits a name's length.
+    package: { type: string, pattern: '^[a-z][a-z0-9_]{0,62}$' }
+    exports:
+      type: array
+      items:
+        type: object
+        additionalProperties: false
+        required: [name, flows]
+        properties:
+          name: { type: string, pattern: '^[A-Za-z_][A-Za-z0-9_]{0,62}$' }
+          flows: { type: array, minItems: 1, items: *flow }
+    bodies:
+      type: object
+      additionalProperties: { type: array, minItems: 1, items: *direction }
+
+Direction:
+  required: [slot, mode]
+  properties:
+    slot: { enum: [language, component, provides, body, naming, layout, tests] }
+    mode: { enum: [determined, instructed] }
+    interface: { type: string, pattern: '^[a-z][a-z0-9_]*\.[a-z][a-z0-9_]*$' }

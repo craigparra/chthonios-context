@@ -235,3 +235,64 @@ spec:
     output: "9320f52c864f2d9afaa099e9d5021d5c6b24252b74d0d3bb52aadc2a057a9110"
     generator: "0.2.0"
     verdict: "open"
+---
+"apiVersion": "flow-bind.chthonios.org/v1"
+"kind": "Binding"
+"metadata":
+  "name": "echo-python"
+"spec":
+  "flow-bind":
+    "binds":
+      "apiVersion": "flow.chthonios.org/v1"
+      "kind": "Flow"
+      "name": "f"
+    "profile":
+      "apiVersion": "flow-bind-py.chthonios.org/v1"
+      "kind": "Profile"
+      "namespace": "profiles"
+      "name": "python-library"
+    "package": "fading_echo"
+    "exports":
+    - "name": "echo"
+      "flows":
+      - "apiVersion": "flow.chthonios.org/v1"
+        "kind": "Flow"
+        "name": "f"
+      - "apiVersion": "flow.chthonios.org/v1"
+        "kind": "Flow"
+        "name": "g"
+    "bodies":
+      "fetch":
+      - "apiVersion": "flow-bind.chthonios.org/v1"
+        "kind": "Direction"
+        "namespace": "flow-bind-py"
+        "name": "no-network"
+      - "apiVersion": "flow-bind.chthonios.org/v1"
+        "kind": "Direction"
+        "namespace": "flow-bind-py"
+        "name": "idempotent"
+---
+"apiVersion": "flow-bind.chthonios.org/v1"
+"kind": "Direction"
+"metadata":
+  "name": "a-direction"
+"spec":
+  "rdfs":
+    "label": "a direction"
+    "comment": "Do it this way."
+  "flow-bind":
+    "slot": "body"
+    "mode": "instructed"
+---
+"apiVersion": "flow-bind.chthonios.org/v1"
+"kind": "Direction"
+"metadata":
+  "name": "an-answer"
+"spec":
+  "rdfs":
+    "label": "an answer"
+    "comment": "Answer it this way."
+  "flow-bind":
+    "slot": "provides"
+    "mode": "determined"
+    "interface": "zone.to_instant"

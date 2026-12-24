@@ -1,0 +1,184 @@
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: flow-bind
+  namespace: flow-bind
+spec:
+  rdf:
+    type: owl:Ontology
+  dcterms:
+    title: "Flow binding vocabulary"
+    description: "What a flow is emitted as: the directions a generator follows and an author is told, in no language's own source."
+  vann:
+    preferredNamespacePrefix: "flow-bind"
+    preferredNamespaceUri: "https://chthonios.org/ns/flow-bind#"
+  owl:
+    versionInfo: "0.1.0"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Binding
+  namespace: flow-bind
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: prov:Plan
+    label: "binding"
+    comment: "Ties one flow to one profile and gives the names: the package, and what it exports. It holds references and names, and no text in any language."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: binds
+  namespace: flow-bind
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "binds"
+    comment: "The flow that is emitted."
+    domain: flow-bind:Binding
+    range: flow:Flow
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: profile
+  namespace: flow-bind
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "profile"
+    comment: "The profile whose directions the emit follows. It is a Profile of one language's vocabulary."
+    domain: flow-bind:Binding
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: package
+  namespace: flow-bind
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "package"
+    comment: "The name of the package the flow is emitted as."
+    domain: flow-bind:Binding
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: exports
+  namespace: flow-bind
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "exports"
+    comment: "A name the package exports, with the flows it stands for. One name for several flows is one entry that takes the input of any of them."
+    domain: flow-bind:Binding
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: bodies
+  namespace: flow-bind
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "bodies"
+    comment: "For a node that the generator can't write, by the node's name: the directions its author is to follow, after the profile's."
+    domain: flow-bind:Binding
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Direction
+  namespace: flow-bind
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: prov:Plan
+    label: "direction"
+    comment: "One thing a profile or a binding may direct. Its comment is the instruction, in plain prose. Each language's vocabulary supplies its own."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: slot
+  namespace: flow-bind
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "slot"
+    comment: "What the direction directs: language, component, provides (how a provided interface is answered), body (how a node's body is written), naming, layout or tests."
+    domain: flow-bind:Direction
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: mode
+  namespace: flow-bind
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "mode"
+    comment: "Who follows the direction: determined (the generator follows it and writes the code) or instructed (the author of what the generator can't write is told it, and the generated tests judge the result)."
+    domain: flow-bind:Direction
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: interface
+  namespace: flow-bind
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "interface"
+    comment: "For the provides slot, the one provided interface the direction answers. Without it, the direction fits any."
+    domain: flow-bind:Direction
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: library
+  namespace: flow-bind
+spec:
+  rdf:
+    type: flow-bind:Direction
+  rdfs:
+    label: "library"
+    comment: "The flow is emitted as a library: a package that other code imports and calls. It has no entry point of its own."
+  flow-bind:
+    slot: "component"
+    mode: "determined"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: supplied
+  namespace: flow-bind
+spec:
+  rdf:
+    type: flow-bind:Direction
+  rdfs:
+    label: "supplied"
+    comment: "The package gives no answer of its own for this interface. Whoever uses or completes the package supplies one, and the package's tests hold it to the interface's contract."
+  flow-bind:
+    slot: "provides"
+    mode: "instructed"
