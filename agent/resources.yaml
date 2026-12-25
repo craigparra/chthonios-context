@@ -172,6 +172,20 @@ spec:
 apiVersion: iac.chthonios.org/v1
 kind: Resource
 metadata:
+  name: timeout
+  namespace: agent
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "timeout"
+    comment: "How long the route's tool may run, in seconds, from 1 to 600. Without it, 60."
+    domain: agent:AgentRoute
+    range: xsd:integer
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
   name: Praxis
   namespace: agent
 spec:

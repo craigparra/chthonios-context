@@ -1214,6 +1214,108 @@ spec:
 apiVersion: context.chthonios.org/v1
 kind: Statement
 metadata:
+  name: timeout-a-owl-DatatypeProperty
+  namespace: agent
+spec:
+  subject:
+    namespace: agent
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: timeout
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: DatatypeProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: timeout-rdfs-label
+  namespace: agent
+spec:
+  subject:
+    namespace: agent
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: timeout
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "timeout"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: timeout-rdfs-comment
+  namespace: agent
+spec:
+  subject:
+    namespace: agent
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: timeout
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: "How long the route's tool may run, in seconds, from 1 to 600. Without it, 60."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: timeout-rdfs-domain-agent-AgentRoute
+  namespace: agent
+spec:
+  subject:
+    namespace: agent
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: timeout
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: agent
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: AgentRoute
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: timeout-rdfs-range-xsd-integer
+  namespace: agent
+spec:
+  subject:
+    namespace: agent
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: timeout
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: xsd
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Datatype
+    name: integer
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
   name: Praxis-a-owl-Class
   namespace: agent
 spec:

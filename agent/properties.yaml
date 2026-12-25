@@ -203,6 +203,26 @@ spec:
 apiVersion: owl.chthonios.org/v1
 kind: DatatypeProperty
 metadata:
+  name: timeout
+  namespace: agent
+spec:
+  rdfs:
+    label: timeout
+    comment: How long the route's tool may run, in seconds, from 1 to 600. Without it, 60.
+    domain:
+      namespace: agent
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: AgentRoute
+    range:
+      namespace: xsd
+      apiVersion: rdfs.chthonios.org/v1
+      kind: Datatype
+      name: integer
+---
+apiVersion: owl.chthonios.org/v1
+kind: DatatypeProperty
+metadata:
   name: version
   namespace: agent
 spec:
