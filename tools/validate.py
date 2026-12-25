@@ -341,6 +341,7 @@ check("a bacm-cus Customer named by rdfs:label", _customer)
 
 # VDML: its Activity is a BACM Activity, so BACM's relationships take it. Its Role is not a BACM Performer.
 check_file("bacm-vdml/examples/loan-value.yaml", strict=True)
+check_file("bacm-vdml/examples/bank-loan-value.yaml", strict=True)
 _vdml = docs("bacm-vdml/examples/loan-value.yaml")
 _wrong = copy.deepcopy(next(d for d in _vdml if d["kind"] == "Implements1"))
 _wrong["spec"]["bacm-prc"]["implements_1_from_implements_1"] = r9("bacm-vdml", "ValueAdd", "decision-time")
