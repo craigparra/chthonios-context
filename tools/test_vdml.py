@@ -209,6 +209,12 @@ class TraceTest(unittest.TestCase):
         self.assertIn("The easy library", out)
         self.assertNotIn("A wide choice", out)
 
+    def test_a_flow_reaches_the_strategy(self):
+        out = tracer.trace(docs("bacm-vdml/examples/bank-loan-value.yaml"), "loan-approval")
+        self.assertTrue(out.startswith("loan-approval (Flow)"))
+        self.assertIn("Loan approval > Lending > Agree the loan > Take out a loan", out)
+        self.assertIn("Decide ordinary loans by proved rules > More good loans, each one explained", out)
+
     def test_values_recorded_from_the_other_side(self):
         add, part = self.record("ValueAdd", "decision-time"), self.record("ValuePropositionComponent", "quick-answer")
         del add["spec"]["bacm-vdml"]["ValueElement_aggregatedTo"]
