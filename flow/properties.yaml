@@ -464,7 +464,7 @@ metadata:
 spec:
   rdfs:
     label: graph
-    comment: The digest of the graph that was checked or emitted, as the flow service's Lean program computes it. A check and an emit of the same graph give the same one.
+    comment: The digest of the graph that was checked or emitted, as the flow service's Lean program computes it. A check and an emit of the same graph give the same one, and a delivery copies its emit's.
     domain:
     - namespace: flow
       apiVersion: owl.chthonios.org/v1
@@ -474,6 +474,10 @@ spec:
       apiVersion: owl.chthonios.org/v1
       kind: Class
       name: FlowEmit
+    - namespace: flow
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: FlowDelivery
     range:
       namespace: xsd
       apiVersion: rdfs.chthonios.org/v1
@@ -548,7 +552,7 @@ metadata:
 spec:
   rdfs:
     label: computed by
-    comment: The version of the flow service that made the check or the emit, and when.
+    comment: The version of the flow service that made the check or the emit, or of the toolkit that made the delivery, and when.
     domain:
     - namespace: flow
       apiVersion: owl.chthonios.org/v1
@@ -558,6 +562,10 @@ spec:
       apiVersion: owl.chthonios.org/v1
       kind: Class
       name: FlowEmit
+    - namespace: flow
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: FlowDelivery
     range:
       namespace: xsd
       apiVersion: rdfs.chthonios.org/v1
@@ -592,12 +600,16 @@ metadata:
 spec:
   rdfs:
     label: binding
-    comment: The Binding the flow was emitted with. The record has the binding's name.
+    comment: The Binding the flow was emitted or delivered with. The record has the binding's name.
     domain:
-      namespace: flow
+    - namespace: flow
       apiVersion: owl.chthonios.org/v1
       kind: Class
       name: FlowEmit
+    - namespace: flow
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: FlowDelivery
     range:
       namespace: xsd
       apiVersion: rdfs.chthonios.org/v1
@@ -654,10 +666,14 @@ spec:
     label: output
     comment: 'The digest of the package: the SHA-256 of its manifest, which lists the SHA-256 of every file.'
     domain:
-      namespace: flow
+    - namespace: flow
       apiVersion: owl.chthonios.org/v1
       kind: Class
       name: FlowEmit
+    - namespace: flow
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: FlowDelivery
     range:
       namespace: xsd
       apiVersion: rdfs.chthonios.org/v1
@@ -674,10 +690,14 @@ spec:
     label: generator
     comment: The version of the generator. The same graph, binding and generator give the same output.
     domain:
-      namespace: flow
+    - namespace: flow
       apiVersion: owl.chthonios.org/v1
       kind: Class
       name: FlowEmit
+    - namespace: flow
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: FlowDelivery
     range:
       namespace: xsd
       apiVersion: rdfs.chthonios.org/v1
@@ -698,6 +718,66 @@ spec:
       apiVersion: owl.chthonios.org/v1
       kind: Class
       name: FlowEmit
+    range:
+      namespace: xsd
+      apiVersion: rdfs.chthonios.org/v1
+      kind: Datatype
+      name: string
+---
+apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
+  name: delivers
+  namespace: flow
+spec:
+  rdfs:
+    label: delivers
+    comment: The flow that was delivered.
+    domain:
+      namespace: flow
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: FlowDelivery
+    range:
+      namespace: flow
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: Flow
+---
+apiVersion: owl.chthonios.org/v1
+kind: DatatypeProperty
+metadata:
+  name: branch
+  namespace: flow
+spec:
+  rdfs:
+    label: branch
+    comment: 'The branch the package is on: flow, the namespace and the binding, in small letters. Only deliveries write to it.'
+    domain:
+      namespace: flow
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: FlowDelivery
+    range:
+      namespace: xsd
+      apiVersion: rdfs.chthonios.org/v1
+      kind: Datatype
+      name: string
+---
+apiVersion: owl.chthonios.org/v1
+kind: DatatypeProperty
+metadata:
+  name: commit
+  namespace: flow
+spec:
+  rdfs:
+    label: commit
+    comment: The commit that holds the package, as git names it. A delivery that changes nothing names the commit already there.
+    domain:
+      namespace: flow
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: FlowDelivery
     range:
       namespace: xsd
       apiVersion: rdfs.chthonios.org/v1

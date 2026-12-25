@@ -401,10 +401,11 @@ spec:
     type: owl:DatatypeProperty
   rdfs:
     label: "graph"
-    comment: "The digest of the graph that was checked or emitted, as the flow service's Lean program computes it. A check and an emit of the same graph give the same one."
+    comment: "The digest of the graph that was checked or emitted, as the flow service's Lean program computes it. A check and an emit of the same graph give the same one, and a delivery copies its emit's."
     domain:
       - flow:FlowCheck
       - flow:FlowEmit
+      - flow:FlowDelivery
     range: xsd:string
 ---
 apiVersion: iac.chthonios.org/v1
@@ -459,10 +460,11 @@ spec:
     type: owl:DatatypeProperty
   rdfs:
     label: "computed by"
-    comment: "The version of the flow service that made the check or the emit, and when."
+    comment: "The version of the flow service that made the check or the emit, or of the toolkit that made the delivery, and when."
     domain:
       - flow:FlowCheck
       - flow:FlowEmit
+      - flow:FlowDelivery
     range: xsd:string
 ---
 apiVersion: iac.chthonios.org/v1
@@ -502,8 +504,10 @@ spec:
     type: owl:DatatypeProperty
   rdfs:
     label: "binding"
-    comment: "The Binding the flow was emitted with. The record has the binding's name."
-    domain: flow:FlowEmit
+    comment: "The Binding the flow was emitted or delivered with. The record has the binding's name."
+    domain:
+      - flow:FlowEmit
+      - flow:FlowDelivery
     range: xsd:string
 ---
 apiVersion: iac.chthonios.org/v1
@@ -545,7 +549,9 @@ spec:
   rdfs:
     label: "output"
     comment: "The digest of the package: the SHA-256 of its manifest, which lists the SHA-256 of every file."
-    domain: flow:FlowEmit
+    domain:
+      - flow:FlowEmit
+      - flow:FlowDelivery
     range: xsd:string
 ---
 apiVersion: iac.chthonios.org/v1
@@ -559,7 +565,9 @@ spec:
   rdfs:
     label: "generator"
     comment: "The version of the generator. The same graph, binding and generator give the same output."
-    domain: flow:FlowEmit
+    domain:
+      - flow:FlowEmit
+      - flow:FlowDelivery
     range: xsd:string
 ---
 apiVersion: iac.chthonios.org/v1
@@ -574,6 +582,61 @@ spec:
     label: "verdict"
     comment: "What the check found when the flow was emitted: sound, or open when an open flow was allowed. An unsound flow is never emitted."
     domain: flow:FlowEmit
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: FlowDelivery
+  namespace: flow
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: prov:Entity
+    label: "flow delivery"
+    comment: "A record that one emitted package was committed to its binding's branch and pushed. It holds the branch and the commit, and no address of the repository. The toolkit's delivery writes it."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: delivers
+  namespace: flow
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "delivers"
+    comment: "The flow that was delivered."
+    domain: flow:FlowDelivery
+    range: flow:Flow
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: branch
+  namespace: flow
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "branch"
+    comment: "The branch the package is on: flow, the namespace and the binding, in small letters. Only deliveries write to it."
+    domain: flow:FlowDelivery
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: commit
+  namespace: flow
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "commit"
+    comment: "The commit that holds the package, as git names it. A delivery that changes nothing names the commit already there."
+    domain: flow:FlowDelivery
     range: xsd:string
 ---
 apiVersion: iac.chthonios.org/v1

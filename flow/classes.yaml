@@ -78,6 +78,21 @@ spec:
 apiVersion: owl.chthonios.org/v1
 kind: Class
 metadata:
+  name: FlowDelivery
+  namespace: flow
+spec:
+  rdfs:
+    subClassOf:
+      namespace: prov
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: Entity
+    label: flow delivery
+    comment: A record that one emitted package was committed to its binding's branch and pushed. It holds the branch and the commit, and no address of the repository. The toolkit's delivery writes it.
+---
+apiVersion: owl.chthonios.org/v1
+kind: Class
+metadata:
   name: Proof
   namespace: flow
 spec:

@@ -2811,7 +2811,7 @@ spec:
     apiVersion: rdf.chthonios.org/v1
     kind: Property
     name: comment
-  object: "The digest of the graph that was checked or emitted, as the flow service's Lean program computes it. A check and an emit of the same graph give the same one."
+  object: "The digest of the graph that was checked or emitted, as the flow service's Lean program computes it. A check and an emit of the same graph give the same one, and a delivery copies its emit's."
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
@@ -2856,6 +2856,28 @@ spec:
     apiVersion: owl.chthonios.org/v1
     kind: Class
     name: FlowEmit
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: graph-rdfs-domain-flow-FlowDelivery
+  namespace: flow
+spec:
+  subject:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: graph
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: FlowDelivery
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
@@ -3241,7 +3263,7 @@ spec:
     apiVersion: rdf.chthonios.org/v1
     kind: Property
     name: comment
-  object: "The version of the flow service that made the check or the emit, and when."
+  object: "The version of the flow service that made the check or the emit, or of the toolkit that made the delivery, and when."
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
@@ -3286,6 +3308,28 @@ spec:
     apiVersion: owl.chthonios.org/v1
     kind: Class
     name: FlowEmit
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: computedBy-rdfs-domain-flow-FlowDelivery
+  namespace: flow
+spec:
+  subject:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: computedBy
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: FlowDelivery
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
@@ -3547,7 +3591,7 @@ spec:
     apiVersion: rdf.chthonios.org/v1
     kind: Property
     name: comment
-  object: "The Binding the flow was emitted with. The record has the binding's name."
+  object: "The Binding the flow was emitted or delivered with. The record has the binding's name."
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
@@ -3570,6 +3614,28 @@ spec:
     apiVersion: owl.chthonios.org/v1
     kind: Class
     name: FlowEmit
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: binding-rdfs-domain-flow-FlowDelivery
+  namespace: flow
+spec:
+  subject:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: binding
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: FlowDelivery
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
@@ -3880,6 +3946,28 @@ spec:
 apiVersion: context.chthonios.org/v1
 kind: Statement
 metadata:
+  name: output-rdfs-domain-flow-FlowDelivery
+  namespace: flow
+spec:
+  subject:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: output
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: FlowDelivery
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
   name: output-rdfs-range-xsd-string
   namespace: flow
 spec:
@@ -3978,6 +4066,28 @@ spec:
     apiVersion: owl.chthonios.org/v1
     kind: Class
     name: FlowEmit
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: generator-rdfs-domain-flow-FlowDelivery
+  namespace: flow
+spec:
+  subject:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: generator
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: FlowDelivery
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
@@ -4092,6 +4202,392 @@ spec:
     apiVersion: owl.chthonios.org/v1
     kind: DatatypeProperty
     name: verdict
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: xsd
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Datatype
+    name: string
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: FlowDelivery-a-owl-Class
+  namespace: flow
+spec:
+  subject:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: FlowDelivery
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Class
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: FlowDelivery-rdfs-subClassOf-prov-Entity
+  namespace: flow
+spec:
+  subject:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: FlowDelivery
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subClassOf
+  object:
+    namespace: prov
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Entity
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: FlowDelivery-rdfs-label
+  namespace: flow
+spec:
+  subject:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: FlowDelivery
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "flow delivery"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: FlowDelivery-rdfs-comment
+  namespace: flow
+spec:
+  subject:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: FlowDelivery
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: "A record that one emitted package was committed to its binding's branch and pushed. It holds the branch and the commit, and no address of the repository. The toolkit's delivery writes it."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: delivers-a-owl-ObjectProperty
+  namespace: flow
+spec:
+  subject:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: delivers
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: ObjectProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: delivers-rdfs-label
+  namespace: flow
+spec:
+  subject:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: delivers
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "delivers"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: delivers-rdfs-comment
+  namespace: flow
+spec:
+  subject:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: delivers
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: "The flow that was delivered."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: delivers-rdfs-domain-flow-FlowDelivery
+  namespace: flow
+spec:
+  subject:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: delivers
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: FlowDelivery
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: delivers-rdfs-range-flow-Flow
+  namespace: flow
+spec:
+  subject:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: delivers
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Flow
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: branch-a-owl-DatatypeProperty
+  namespace: flow
+spec:
+  subject:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: branch
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: DatatypeProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: branch-rdfs-label
+  namespace: flow
+spec:
+  subject:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: branch
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "branch"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: branch-rdfs-comment
+  namespace: flow
+spec:
+  subject:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: branch
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: "The branch the package is on: flow, the namespace and the binding, in small letters. Only deliveries write to it."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: branch-rdfs-domain-flow-FlowDelivery
+  namespace: flow
+spec:
+  subject:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: branch
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: FlowDelivery
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: branch-rdfs-range-xsd-string
+  namespace: flow
+spec:
+  subject:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: branch
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: xsd
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Datatype
+    name: string
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: commit-a-owl-DatatypeProperty
+  namespace: flow
+spec:
+  subject:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: commit
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: DatatypeProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: commit-rdfs-label
+  namespace: flow
+spec:
+  subject:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: commit
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "commit"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: commit-rdfs-comment
+  namespace: flow
+spec:
+  subject:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: commit
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: "The commit that holds the package, as git names it. A delivery that changes nothing names the commit already there."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: commit-rdfs-domain-flow-FlowDelivery
+  namespace: flow
+spec:
+  subject:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: commit
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: FlowDelivery
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: commit-rdfs-range-xsd-string
+  namespace: flow
+spec:
+  subject:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: commit
   predicate:
     namespace: rdfs
     apiVersion: rdf.chthonios.org/v1

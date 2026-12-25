@@ -159,8 +159,8 @@ flow:status a owl:DatatypeProperty ;
 
 flow:graph a owl:DatatypeProperty ;
     rdfs:label "graph" ;
-    rdfs:comment "The digest of the graph that was checked or emitted, as the flow service's Lean program computes it. A check and an emit of the same graph give the same one." ;
-    rdfs:domain flow:FlowCheck, flow:FlowEmit ; rdfs:range xsd:string .
+    rdfs:comment "The digest of the graph that was checked or emitted, as the flow service's Lean program computes it. A check and an emit of the same graph give the same one, and a delivery copies its emit's." ;
+    rdfs:domain flow:FlowCheck, flow:FlowEmit, flow:FlowDelivery ; rdfs:range xsd:string .
 
 flow:faults a owl:DatatypeProperty ;
     rdfs:label "faults" ;
@@ -179,8 +179,8 @@ flow:unreached a owl:DatatypeProperty ;
 
 flow:computedBy a owl:DatatypeProperty ;
     rdfs:label "computed by" ;
-    rdfs:comment "The version of the flow service that made the check or the emit, and when." ;
-    rdfs:domain flow:FlowCheck, flow:FlowEmit ; rdfs:range xsd:string .
+    rdfs:comment "The version of the flow service that made the check or the emit, or of the toolkit that made the delivery, and when." ;
+    rdfs:domain flow:FlowCheck, flow:FlowEmit, flow:FlowDelivery ; rdfs:range xsd:string .
 
 # Emits
 
@@ -196,8 +196,8 @@ flow:emits a owl:ObjectProperty ;
 
 flow:binding a owl:DatatypeProperty ;
     rdfs:label "binding" ;
-    rdfs:comment "The Binding the flow was emitted with. The record has the binding's name." ;
-    rdfs:domain flow:FlowEmit ; rdfs:range xsd:string .
+    rdfs:comment "The Binding the flow was emitted or delivered with. The record has the binding's name." ;
+    rdfs:domain flow:FlowEmit, flow:FlowDelivery ; rdfs:range xsd:string .
 
 flow:bindingDigest a owl:DatatypeProperty ;
     rdfs:label "binding digest" ;
@@ -212,17 +212,39 @@ flow:package a owl:DatatypeProperty ;
 flow:output a owl:DatatypeProperty ;
     rdfs:label "output" ;
     rdfs:comment "The digest of the package: the SHA-256 of its manifest, which lists the SHA-256 of every file." ;
-    rdfs:domain flow:FlowEmit ; rdfs:range xsd:string .
+    rdfs:domain flow:FlowEmit, flow:FlowDelivery ; rdfs:range xsd:string .
 
 flow:generator a owl:DatatypeProperty ;
     rdfs:label "generator" ;
     rdfs:comment "The version of the generator. The same graph, binding and generator give the same output." ;
-    rdfs:domain flow:FlowEmit ; rdfs:range xsd:string .
+    rdfs:domain flow:FlowEmit, flow:FlowDelivery ; rdfs:range xsd:string .
 
 flow:verdict a owl:DatatypeProperty ;
     rdfs:label "verdict" ;
     rdfs:comment "What the check found when the flow was emitted: sound, or open when an open flow was allowed. An unsound flow is never emitted." ;
     rdfs:domain flow:FlowEmit ; rdfs:range xsd:string .
+
+# Deliveries
+
+flow:FlowDelivery a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:label "flow delivery" ;
+    rdfs:comment "A record that one emitted package was committed to its binding's branch and pushed. It holds the branch and the commit, and no address of the repository. The toolkit's delivery writes it." .
+
+flow:delivers a owl:ObjectProperty ;
+    rdfs:label "delivers" ;
+    rdfs:comment "The flow that was delivered." ;
+    rdfs:domain flow:FlowDelivery ; rdfs:range flow:Flow .
+
+flow:branch a owl:DatatypeProperty ;
+    rdfs:label "branch" ;
+    rdfs:comment "The branch the package is on: flow, the namespace and the binding, in small letters. Only deliveries write to it." ;
+    rdfs:domain flow:FlowDelivery ; rdfs:range xsd:string .
+
+flow:commit a owl:DatatypeProperty ;
+    rdfs:label "commit" ;
+    rdfs:comment "The commit that holds the package, as git names it. A delivery that changes nothing names the commit already there." ;
+    rdfs:domain flow:FlowDelivery ; rdfs:range xsd:string .
 
 # Proofs
 

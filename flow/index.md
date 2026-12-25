@@ -13,9 +13,9 @@ Part of the [chthonios context reference](../context/index.md). The [Turtle voca
 
 A flow is a program written as a graph. Each node is a function with a strict input and output. Each edge is a rule that says when to go on to the next node. The flow service checks that the graph holds together, and records what it proved.
 
-## Six kinds
+## Seven kinds
 
-All six are under `flow.chthonios.org/v1`.
+All seven are under `flow.chthonios.org/v1`.
 
 | Kind | What it is |
 | --- | --- |
@@ -24,6 +24,7 @@ All six are under `flow.chthonios.org/v1`.
 | Edge | One rule: the `case` it handles, an optional `guard`, and the `bind` that builds the next input |
 | FlowCheck | What the flow service found for one flow. Only the service writes it |
 | FlowEmit | A record that one flow was emitted as one package. Only the service writes it |
+| FlowDelivery | A record that one emitted package was committed to its binding's branch and pushed. The toolkit's delivery writes it |
 | Proof | A Lean proof of one obligation of a flow |
 
 ## A node
@@ -154,6 +155,41 @@ The reply holds the files. A file marked `once` is one a person writes in: write
 | `computedBy` | The flow service's version, and when |
 
 A later emit with the same binding replaces the record. An emit is current while its `graph`, `bindingDigest`, `output` and `generator` are what the flow service computes now: the Binding's `check` verb says so. The flow service deletes the record when its flow or its binding is gone, at the next check of the namespace.
+
+## A delivery
+
+A delivery emits a flow with a binding, commits the package on the binding's own branch of a git repository, and pushes it. The toolkit's `flow deliver` does it. It then keeps a FlowDelivery, named as the binding:
+
+| Field | Holds |
+| --- | --- |
+| `delivers` | The flow |
+| `binding` | A reference to the Binding |
+| `graph` | The digest of the graph, as the emit gave it |
+| `output` | The digest of the package, as the emit gave it |
+| `generator` | The generator's version |
+| `branch` | The branch: `flow/`, the namespace, `/`, the binding, in small letters |
+| `commit` | The commit that holds the package |
+| `computedBy` | The toolkit's version, and when |
+
+The record holds no address. Which repository the branch is in is a setting of the machine that delivers.
+
+A later delivery with the same binding replaces the record. A delivery that changes nothing makes no commit, and its record names the commit already there. A delivery is current while its `graph`, `output` and `generator` are the FlowEmit's.
+
+```yaml
+apiVersion: flow.chthonios.org/v1
+kind: FlowDelivery
+metadata:
+  name: echo-python
+spec:
+  flow:
+    delivers: { apiVersion: flow.chthonios.org/v1, kind: Flow, name: echo }
+    binding: { apiVersion: flow-bind.chthonios.org/v1, kind: Binding, name: echo-python }
+    graph: 0119a750a2cdaa25bb3d0d47b25242b6c5d1205d9e990aafa9d2f468c25f0239
+    output: 9320f52c864f2d9afaa099e9d5021d5c6b24252b74d0d3bb52aadc2a057a9110
+    generator: 0.4.0
+    branch: flow/context-flows-echo/echo-python
+    commit: 3b18e512dba79e4c8300dd08aeb37f8e728b8dad
+```
 
 `step`, `run` and `judge` refuse a flow that has a fault, with a 400 that names it.
 

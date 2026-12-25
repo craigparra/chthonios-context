@@ -105,6 +105,22 @@ FlowEmit:
     verdict: { enum: [sound, open] }
     computedBy: { type: string }
 
+# The toolkit's delivery writes it, named as its binding. It holds no address of the repository.
+FlowDelivery:
+  required: [delivers, binding, graph, output, generator, branch, commit]
+  properties:
+    delivers: *flow
+    binding:
+      $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context"
+      required: [apiVersion, kind, name]
+      properties: { apiVersion: { const: flow-bind.chthonios.org/v1 }, kind: { const: Binding } }
+    graph: { type: string, pattern: '^[0-9a-f]{64}$' }
+    output: { type: string, pattern: '^[0-9a-f]{64}$' }
+    generator: { type: string, minLength: 1 }
+    branch: { type: string, pattern: '^flow/[a-z0-9][a-z0-9._-]*/[a-z0-9][a-z0-9._-]*$' }
+    commit: { type: string, pattern: '^[0-9a-f]{40}([0-9a-f]{24})?$' }
+    computedBy: { type: string }
+
 Proof:
   required: [proves, obligation, lean]
   properties:
