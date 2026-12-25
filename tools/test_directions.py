@@ -45,7 +45,7 @@ class DirectionsTest(unittest.TestCase):
                     self.assertGreater(len(d["spec"]["rdfs"]["comment"].split()), 7, "the comment is the instruction")
                     if "interface" in group:
                         self.assertEqual(group["slot"], "provides", "only a provides direction answers an interface")
-        self.assertGreaterEqual(seen, 13)
+        self.assertGreaterEqual(seen, 14)
 
     def test_no_direction_holds_a_target_languages_source(self):
         for v in BINDS:
@@ -64,7 +64,7 @@ class DirectionsTest(unittest.TestCase):
     def test_a_languages_profile_lists_exactly_its_terms(self):
         """The shape file names each term in its slot's field. A term it lacks can't be used, and one it names exists."""
         fields = {"language": "language", "naming": "naming", "layout": "layout", "tests": "tests", "bodies": "body", "provides": "provides",
-                  "command": "command"}
+                  "command": "command", "api": "api"}
 
         def names(schema, vocab):
             found = set()

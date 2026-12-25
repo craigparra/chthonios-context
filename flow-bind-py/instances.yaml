@@ -126,6 +126,20 @@ spec:
 apiVersion: flow-bind.chthonios.org/v1
 kind: Direction
 metadata:
+  name: fastapi
+  namespace: flow-bind-py
+spec:
+  rdfs:
+    label: FastAPI
+    comment: An API is a FastAPI application with a route for each operation and Pydantic models of what it reads. It serves the OpenAPI description the generator wrote, takes JSON, takes plain text where
+      the binding names a content field, and its status says how the run rested. FastAPI has to be installed to run it, and the library and the command need nothing.
+  flow-bind:
+    slot: api
+    mode: determined
+---
+apiVersion: flow-bind.chthonios.org/v1
+kind: Direction
+metadata:
   name: standard-library-only
   namespace: flow-bind-py
 spec:

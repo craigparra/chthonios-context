@@ -806,6 +806,108 @@ spec:
 apiVersion: context.chthonios.org/v1
 kind: Statement
 metadata:
+  name: api-a-owl-ObjectProperty
+  namespace: flow-bind-py
+spec:
+  subject:
+    namespace: flow-bind-py
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: api
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: ObjectProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: api-rdfs-label
+  namespace: flow-bind-py
+spec:
+  subject:
+    namespace: flow-bind-py
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: api
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "api"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: api-rdfs-comment
+  namespace: flow-bind-py
+spec:
+  subject:
+    namespace: flow-bind-py
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: api
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: "How an API is built, for a binding that has one. Without it, a binding can have no API."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: api-rdfs-domain-flow-bind-py-Profile
+  namespace: flow-bind-py
+spec:
+  subject:
+    namespace: flow-bind-py
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: api
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: flow-bind-py
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Profile
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: api-rdfs-range-flow-bind-Direction
+  namespace: flow-bind-py
+spec:
+  subject:
+    namespace: flow-bind-py
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: api
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: flow-bind
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Direction
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
   name: provides-a-owl-DatatypeProperty
   namespace: flow-bind-py
 spec:
@@ -1788,6 +1890,100 @@ spec:
     apiVersion: flow-bind.chthonios.org/v1
     kind: Direction
     name: argparse
+  predicate:
+    namespace: flow-bind
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: mode
+  object: "determined"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: fastapi-a-flow-bind-Direction
+  namespace: flow-bind-py
+spec:
+  subject:
+    namespace: flow-bind-py
+    apiVersion: flow-bind.chthonios.org/v1
+    kind: Direction
+    name: fastapi
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: flow-bind
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Direction
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: fastapi-rdfs-label
+  namespace: flow-bind-py
+spec:
+  subject:
+    namespace: flow-bind-py
+    apiVersion: flow-bind.chthonios.org/v1
+    kind: Direction
+    name: fastapi
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "FastAPI"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: fastapi-rdfs-comment
+  namespace: flow-bind-py
+spec:
+  subject:
+    namespace: flow-bind-py
+    apiVersion: flow-bind.chthonios.org/v1
+    kind: Direction
+    name: fastapi
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: "An API is a FastAPI application with a route for each operation and Pydantic models of what it reads. It serves the OpenAPI description the generator wrote, takes JSON, takes plain text where the binding names a content field, and its status says how the run rested. FastAPI has to be installed to run it, and the library and the command need nothing."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: fastapi-flow-bind-slot
+  namespace: flow-bind-py
+spec:
+  subject:
+    namespace: flow-bind-py
+    apiVersion: flow-bind.chthonios.org/v1
+    kind: Direction
+    name: fastapi
+  predicate:
+    namespace: flow-bind
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: slot
+  object: "api"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: fastapi-flow-bind-mode
+  namespace: flow-bind-py
+spec:
+  subject:
+    namespace: flow-bind-py
+    apiVersion: flow-bind.chthonios.org/v1
+    kind: Direction
+    name: fastapi
   predicate:
     namespace: flow-bind
     apiVersion: owl.chthonios.org/v1

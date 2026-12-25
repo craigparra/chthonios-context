@@ -613,6 +613,24 @@ spec:
                       enum:
                       - argparse
                   description: How a command line is built, for a binding that has one. Without it, a binding can have no command. (flow-bind-py:command, domain flow-bind-py:Profile, range flow-bind:Direction)
+                api:
+                  $ref: https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context
+                  required:
+                  - apiVersion
+                  - kind
+                  - namespace
+                  - name
+                  properties:
+                    apiVersion:
+                      const: flow-bind.chthonios.org/v1
+                    kind:
+                      const: Direction
+                    namespace:
+                      const: flow-bind-py
+                    name:
+                      enum:
+                      - fastapi
+                  description: How an API is built, for a binding that has one. Without it, a binding can have no API. (flow-bind-py:api, domain flow-bind-py:Profile, range flow-bind:Direction)
                 provides:
                   type: object
                   propertyNames:

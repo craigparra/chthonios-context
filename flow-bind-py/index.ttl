@@ -52,6 +52,11 @@ flow-bind-py:command a owl:ObjectProperty ;
     rdfs:comment "How a command line is built, for a binding that has one. Without it, a binding can have no command." ;
     rdfs:domain flow-bind-py:Profile ; rdfs:range flow-bind:Direction .
 
+flow-bind-py:api a owl:ObjectProperty ;
+    rdfs:label "api" ;
+    rdfs:comment "How an API is built, for a binding that has one. Without it, a binding can have no API." ;
+    rdfs:domain flow-bind-py:Profile ; rdfs:range flow-bind:Direction .
+
 flow-bind-py:provides a owl:DatatypeProperty ;
     rdfs:label "provides" ;
     rdfs:comment "For a provided interface, by its name: how the package answers it. An interface that isn't listed takes the language's standard direction, or is supplied where the language has none." ;
@@ -103,6 +108,11 @@ flow-bind-py:argparse a flow-bind:Direction ;
     rdfs:label "argparse" ;
     rdfs:comment "A command line is built with the standard library's argparse and is installed as a script of the package. Each field of the flow's input is a switch, plain text follows the switches or arrives on standard input, and the exit code says how the run rested. Nothing is installed to run it." ;
     flow-bind:slot "command" ; flow-bind:mode "determined" .
+
+flow-bind-py:fastapi a flow-bind:Direction ;
+    rdfs:label "FastAPI" ;
+    rdfs:comment "An API is a FastAPI application with a route for each operation and Pydantic models of what it reads. It serves the OpenAPI description the generator wrote, takes JSON, takes plain text where the binding names a content field, and its status says how the run rested. FastAPI has to be installed to run it, and the library and the command need nothing." ;
+    flow-bind:slot "api" ; flow-bind:mode "determined" .
 
 flow-bind-py:standard-library-only a flow-bind:Direction ;
     rdfs:label "standard library only" ;

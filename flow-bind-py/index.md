@@ -23,6 +23,7 @@ This vocabulary supplies Python's directions and the kind that gathers them. [`f
 | `component` | The core's `library`. Required |
 | `naming`, `layout`, `tests` | One direction of that slot each |
 | `command` | The `command` direction, `argparse`. A binding has a command line only when its profile has this |
+| `api` | The `api` direction, `fastapi`. A binding has an API only when its profile has this |
 | `provides` | For a provided interface, by its name: a `provides` direction, or the core's `supplied` |
 | `bodies` | `body` directions for every node the generator can't write, in a flow bound with this profile |
 
@@ -60,6 +61,7 @@ Each is a `Direction` of `flow-bind.chthonios.org/v1` in the namespace `flow-bin
 | `src-layout` | `layout` | `determined` | Modules are under `src`, and tests beside them under `tests` |
 | `unittest` | `tests` | `determined` | The tests are written for the standard library's `unittest` |
 | `argparse` | `command` | `determined` | A command line is built with the standard library's `argparse` and installed as a script |
+| `fastapi` | `api` | `determined` | An API is a FastAPI application that serves the generated OpenAPI description. FastAPI has to be installed to run it |
 | `standard-library-only` | `body` | `instructed` | Write the body with the standard library alone |
 | `no-network` | `body` | `instructed` | The body opens no network connection |
 | `idempotent` | `body` | `instructed` | Running the body twice is as running it once |

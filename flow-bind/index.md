@@ -102,7 +102,7 @@ Each operation has:
 | `fails` | The endings, by case, that mean failure |
 | `quiet` | The handoffs, by node, that are a quiet success. A node of a flow that the operation's flow runs is `<flow>/<node>` |
 
-A quiet handoff is an acknowledgement: the flow took its input and passed it on, and there is nothing to say. A command prints nothing and exits with 0.
+A quiet handoff is an acknowledgement: the flow took its input and passed it on, and there is nothing to say. A command prints nothing and exits with 0, and an API replies 204 with no body.
 
 ```yaml
     interfaces:
@@ -113,9 +113,27 @@ A quiet handoff is an acknowledgement: the flow took its input and passed it on,
         content: text
         plain: { Spoken: text }
         quiet: [echo-words/silent]
+    - kind: api
+      name: Fading echo
+      operations:
+      - flow: { apiVersion: flow.chthonios.org/v1, kind: Flow, name: echo-text }
+        content: text
+        plain: { Spoken: text }
+        quiet: [echo-words/silent]
 ```
 
-A binding has a command only when its profile has a `command` direction. The server refuses an interface with a field it doesn't know, a command with two operations, and a name that isn't one. The flow service says whether the flow, the fields, the cases and the nodes it names are there and fit, when the binding is [checked](#checking-a-binding) or emitted.
+An API has one `POST` path for each operation, named as the flow is, and an OpenAPI description of them. A request is JSON of the flow's input. Where `content` is named it may be plain text, with the input's other fields as query parameters. The reply is JSON, or plain text for an ending with a `plain` field when the caller asks for it or sent plain text.
+
+| Status | When |
+| --- | --- |
+| 200 | The flow ended |
+| 204 | It handed off at a `quiet` node |
+| 400 | It ended in a case in `fails` |
+| 422 | The input isn't of the flow's input type |
+| 202 | It rests waiting, or handed off at a node that isn't `quiet` |
+| 501 | It rests where nothing answers yet |
+
+A binding has a command only when its profile has a `command` direction, and an API only when it has an `api` direction. The server refuses an interface with a field it doesn't know, a command with two operations, and a name that isn't one. The flow service says whether the flow, the fields, the cases and the nodes it names are there and fit, when the binding is [checked](#checking-a-binding) or emitted.
 
 ## Checking a binding
 
