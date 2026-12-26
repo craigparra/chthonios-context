@@ -595,6 +595,42 @@ spec:
                       enum:
                       - junit-5
                   description: What the generated tests are written for. Without it, the language's standard direction applies. (flow-bind-java:tests, domain flow-bind-java:Profile, range flow-bind:Direction)
+                command:
+                  $ref: https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context
+                  required:
+                  - apiVersion
+                  - kind
+                  - namespace
+                  - name
+                  properties:
+                    apiVersion:
+                      const: flow-bind.chthonios.org/v1
+                    kind:
+                      const: Direction
+                    namespace:
+                      const: flow-bind-java
+                    name:
+                      enum:
+                      - picocli
+                  description: How a command line is built, for a binding that has one. Without it, a binding can have no command. (flow-bind-java:command, domain flow-bind-java:Profile, range flow-bind:Direction)
+                api:
+                  $ref: https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context
+                  required:
+                  - apiVersion
+                  - kind
+                  - namespace
+                  - name
+                  properties:
+                    apiVersion:
+                      const: flow-bind.chthonios.org/v1
+                    kind:
+                      const: Direction
+                    namespace:
+                      const: flow-bind-java
+                    name:
+                      enum:
+                      - spring-boot
+                  description: How an API is built, for a binding that has one. Without it, a binding can have no API. (flow-bind-java:api, domain flow-bind-java:Profile, range flow-bind:Direction)
                 provides:
                   type: object
                   propertyNames:

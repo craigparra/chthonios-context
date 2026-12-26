@@ -24,10 +24,12 @@ A binding with a Java profile names its package as Java does: two segments or mo
 | `language` | The `language` direction, `java-21`. Required |
 | `component` | The core's `library`. Required |
 | `naming`, `layout`, `tests` | One direction of that slot each |
+| `command` | The `command` direction, `picocli`. A binding has a command line only when its profile has this |
+| `api` | The `api` direction, `spring-boot`. A binding has an API only when its profile has this |
 | `provides` | For a provided interface, by its name: a `provides` direction, or the core's `supplied` |
 | `bodies` | `body` directions for every node the generator can't write, in a flow bound with this profile |
 
-Each field takes only directions of its own slot, and only Java's or the core's. The server refuses a profile that names any other. A profile has no `command` and no `api` yet, and the server refuses one that gives either.
+Each field takes only directions of its own slot, and only Java's or the core's. The server refuses a profile that names any other.
 
 An interface that `provides` doesn't list takes `standard-library` where Java's library answers it, and `supplied` where it doesn't. `zone.to_instant` takes `earlier-instant`.
 
@@ -60,6 +62,8 @@ Each is a `Direction` of `flow-bind.chthonios.org/v1` in the namespace `flow-bin
 | `java-conventions` | `naming` | `determined` | Names follow Java's conventions |
 | `maven` | `layout` | `determined` | The package is a Maven project, with its classes, tests and fixtures where Maven looks for them |
 | `junit-5` | `tests` | `determined` | The tests are written for JUnit 5, and Maven's Surefire runs them |
+| `picocli` | `command` | `determined` | A command line is built with picocli 4.7.7, in a class of its own beside the library |
+| `spring-boot` | `api` | `determined` | An API is a Spring Boot starter in the package, on Spring Boot 3.5.16: an auto-configuration, a controller that serves the generated OpenAPI description, and the properties a deployment may set |
 | `standard-library-only` | `body` | `instructed` | Write the body with the JDK's own library alone |
 | `no-network` | `body` | `instructed` | The body opens no network connection |
 | `idempotent` | `body` | `instructed` | Running the body twice is as running it once |

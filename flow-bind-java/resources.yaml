@@ -102,6 +102,34 @@ spec:
 apiVersion: iac.chthonios.org/v1
 kind: Resource
 metadata:
+  name: command
+  namespace: flow-bind-java
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "command"
+    comment: "How a command line is built, for a binding that has one. Without it, a binding can have no command."
+    domain: flow-bind-java:Profile
+    range: flow-bind:Direction
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: api
+  namespace: flow-bind-java
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "api"
+    comment: "How an API is built, for a binding that has one. Without it, a binding can have no API."
+    domain: flow-bind-java:Profile
+    range: flow-bind:Direction
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
   name: provides
   namespace: flow-bind-java
 spec:
@@ -232,6 +260,36 @@ spec:
     comment: "The tests are written for JUnit 5 and are run by Maven's Surefire. Each fixture is a test of its own, made when the tests run, and named after its case. JUnit is needed only to run the tests, and the library depends on nothing."
   flow-bind:
     slot: "tests"
+    mode: "determined"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: picocli
+  namespace: flow-bind-java
+spec:
+  rdf:
+    type: flow-bind:Direction
+  rdfs:
+    label: "picocli"
+    comment: "A command line is built with picocli 4.7.7, in a class of its own beside the library. Each field of the flow's input is a switch, plain text follows the switches or arrives on standard input, and the exit code says how the run rested. The package depends on picocli, and no class of the library uses it."
+  flow-bind:
+    slot: "command"
+    mode: "determined"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: spring-boot
+  namespace: flow-bind-java
+spec:
+  rdf:
+    type: flow-bind:Direction
+  rdfs:
+    label: "Spring Boot"
+    comment: "An API is a Spring Boot starter in the package, built on Spring Boot 3.5.16 and Spring MVC. An auto-configuration offers what runs each flow, a controller with a route for each operation, and the properties a deployment may set: the base path of the routes, and whether the OpenAPI description is served. The controller serves the description the generator wrote, takes JSON, takes plain text where the binding names a content field, and its status says how the run rested. The library's own codec reads every request and writes every reply. An application supplies an interface the flow needs as a bean. The package depends on Spring Boot, and no class of the library uses it."
+  flow-bind:
+    slot: "api"
     mode: "determined"
 ---
 apiVersion: iac.chthonios.org/v1

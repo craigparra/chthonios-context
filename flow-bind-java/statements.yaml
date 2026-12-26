@@ -704,6 +704,210 @@ spec:
 apiVersion: context.chthonios.org/v1
 kind: Statement
 metadata:
+  name: command-a-owl-ObjectProperty
+  namespace: flow-bind-java
+spec:
+  subject:
+    namespace: flow-bind-java
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: command
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: ObjectProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: command-rdfs-label
+  namespace: flow-bind-java
+spec:
+  subject:
+    namespace: flow-bind-java
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: command
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "command"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: command-rdfs-comment
+  namespace: flow-bind-java
+spec:
+  subject:
+    namespace: flow-bind-java
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: command
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: "How a command line is built, for a binding that has one. Without it, a binding can have no command."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: command-rdfs-domain-flow-bind-java-Profile
+  namespace: flow-bind-java
+spec:
+  subject:
+    namespace: flow-bind-java
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: command
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: flow-bind-java
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Profile
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: command-rdfs-range-flow-bind-Direction
+  namespace: flow-bind-java
+spec:
+  subject:
+    namespace: flow-bind-java
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: command
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: flow-bind
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Direction
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: api-a-owl-ObjectProperty
+  namespace: flow-bind-java
+spec:
+  subject:
+    namespace: flow-bind-java
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: api
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: ObjectProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: api-rdfs-label
+  namespace: flow-bind-java
+spec:
+  subject:
+    namespace: flow-bind-java
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: api
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "api"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: api-rdfs-comment
+  namespace: flow-bind-java
+spec:
+  subject:
+    namespace: flow-bind-java
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: api
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: "How an API is built, for a binding that has one. Without it, a binding can have no API."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: api-rdfs-domain-flow-bind-java-Profile
+  namespace: flow-bind-java
+spec:
+  subject:
+    namespace: flow-bind-java
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: api
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: flow-bind-java
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Profile
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: api-rdfs-range-flow-bind-Direction
+  namespace: flow-bind-java
+spec:
+  subject:
+    namespace: flow-bind-java
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: api
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: flow-bind
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Direction
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
   name: provides-a-owl-DatatypeProperty
   namespace: flow-bind-java
 spec:
@@ -1592,6 +1796,194 @@ spec:
     apiVersion: flow-bind.chthonios.org/v1
     kind: Direction
     name: junit-5
+  predicate:
+    namespace: flow-bind
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: mode
+  object: "determined"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: picocli-a-flow-bind-Direction
+  namespace: flow-bind-java
+spec:
+  subject:
+    namespace: flow-bind-java
+    apiVersion: flow-bind.chthonios.org/v1
+    kind: Direction
+    name: picocli
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: flow-bind
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Direction
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: picocli-rdfs-label
+  namespace: flow-bind-java
+spec:
+  subject:
+    namespace: flow-bind-java
+    apiVersion: flow-bind.chthonios.org/v1
+    kind: Direction
+    name: picocli
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "picocli"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: picocli-rdfs-comment
+  namespace: flow-bind-java
+spec:
+  subject:
+    namespace: flow-bind-java
+    apiVersion: flow-bind.chthonios.org/v1
+    kind: Direction
+    name: picocli
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: "A command line is built with picocli 4.7.7, in a class of its own beside the library. Each field of the flow's input is a switch, plain text follows the switches or arrives on standard input, and the exit code says how the run rested. The package depends on picocli, and no class of the library uses it."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: picocli-flow-bind-slot
+  namespace: flow-bind-java
+spec:
+  subject:
+    namespace: flow-bind-java
+    apiVersion: flow-bind.chthonios.org/v1
+    kind: Direction
+    name: picocli
+  predicate:
+    namespace: flow-bind
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: slot
+  object: "command"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: picocli-flow-bind-mode
+  namespace: flow-bind-java
+spec:
+  subject:
+    namespace: flow-bind-java
+    apiVersion: flow-bind.chthonios.org/v1
+    kind: Direction
+    name: picocli
+  predicate:
+    namespace: flow-bind
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: mode
+  object: "determined"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: spring-boot-a-flow-bind-Direction
+  namespace: flow-bind-java
+spec:
+  subject:
+    namespace: flow-bind-java
+    apiVersion: flow-bind.chthonios.org/v1
+    kind: Direction
+    name: spring-boot
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: flow-bind
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Direction
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: spring-boot-rdfs-label
+  namespace: flow-bind-java
+spec:
+  subject:
+    namespace: flow-bind-java
+    apiVersion: flow-bind.chthonios.org/v1
+    kind: Direction
+    name: spring-boot
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "Spring Boot"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: spring-boot-rdfs-comment
+  namespace: flow-bind-java
+spec:
+  subject:
+    namespace: flow-bind-java
+    apiVersion: flow-bind.chthonios.org/v1
+    kind: Direction
+    name: spring-boot
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: "An API is a Spring Boot starter in the package, built on Spring Boot 3.5.16 and Spring MVC. An auto-configuration offers what runs each flow, a controller with a route for each operation, and the properties a deployment may set: the base path of the routes, and whether the OpenAPI description is served. The controller serves the description the generator wrote, takes JSON, takes plain text where the binding names a content field, and its status says how the run rested. The library's own codec reads every request and writes every reply. An application supplies an interface the flow needs as a bean. The package depends on Spring Boot, and no class of the library uses it."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: spring-boot-flow-bind-slot
+  namespace: flow-bind-java
+spec:
+  subject:
+    namespace: flow-bind-java
+    apiVersion: flow-bind.chthonios.org/v1
+    kind: Direction
+    name: spring-boot
+  predicate:
+    namespace: flow-bind
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: slot
+  object: "api"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: spring-boot-flow-bind-mode
+  namespace: flow-bind-java
+spec:
+  subject:
+    namespace: flow-bind-java
+    apiVersion: flow-bind.chthonios.org/v1
+    kind: Direction
+    name: spring-boot
   predicate:
     namespace: flow-bind
     apiVersion: owl.chthonios.org/v1
