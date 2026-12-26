@@ -113,6 +113,36 @@ spec:
 apiVersion: flow-bind.chthonios.org/v1
 kind: Direction
 metadata:
+  name: picocli
+  namespace: flow-bind-java
+spec:
+  rdfs:
+    label: picocli
+    comment: A command line is built with picocli 4.7.7, in a class of its own beside the library. Each field of the flow's input is a switch, plain text follows the switches or arrives on standard input,
+      and the exit code says how the run rested. The package depends on picocli, and no class of the library uses it.
+  flow-bind:
+    slot: command
+    mode: determined
+---
+apiVersion: flow-bind.chthonios.org/v1
+kind: Direction
+metadata:
+  name: spring-boot
+  namespace: flow-bind-java
+spec:
+  rdfs:
+    label: Spring Boot
+    comment: 'An API is a Spring Boot starter in the package, built on Spring Boot 3.5.16 and Spring MVC. An auto-configuration offers what runs each flow, a controller with a route for each operation,
+      and the properties a deployment may set: the base path of the routes, and whether the OpenAPI description is served. The controller serves the description the generator wrote, takes JSON, takes plain
+      text where the binding names a content field, and its status says how the run rested. The library''s own codec reads every request and writes every reply. An application supplies an interface the
+      flow needs as a bean. The package depends on Spring Boot, and no class of the library uses it.'
+  flow-bind:
+    slot: api
+    mode: determined
+---
+apiVersion: flow-bind.chthonios.org/v1
+kind: Direction
+metadata:
   name: standard-library-only
   namespace: flow-bind-java
 spec:
