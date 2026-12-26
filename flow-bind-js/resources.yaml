@@ -102,6 +102,34 @@ spec:
 apiVersion: iac.chthonios.org/v1
 kind: Resource
 metadata:
+  name: command
+  namespace: flow-bind-js
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "command"
+    comment: "How a command line is built, for a binding that has one. Without it, a binding can have no command."
+    domain: flow-bind-js:Profile
+    range: flow-bind:Direction
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: api
+  namespace: flow-bind-js
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "api"
+    comment: "How an API is built, for a binding that has one. Without it, a binding can have no API."
+    domain: flow-bind-js:Profile
+    range: flow-bind:Direction
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
   name: provides
   namespace: flow-bind-js
 spec:
@@ -232,6 +260,51 @@ spec:
     comment: "The tests are written for Node's own test runner and are found by its discovery. Nothing is installed to run them."
   flow-bind:
     slot: "tests"
+    mode: "determined"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: parse-args
+  namespace: flow-bind-js
+spec:
+  rdf:
+    type: flow-bind:Direction
+  rdfs:
+    label: "parseArgs"
+    comment: "A command line is built with parseArgs, which Node gives in its own util module, and is installed as a bin of the package. Each field of the flow's input is a switch, plain text follows the switches or arrives on standard input, and the exit code says how the run rested. Nothing is installed to run it."
+  flow-bind:
+    slot: "command"
+    mode: "determined"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: express
+  namespace: flow-bind-js
+spec:
+  rdf:
+    type: flow-bind:Direction
+  rdfs:
+    label: "Express"
+    comment: "An API is an Express application with a route for each operation, made by a function the package exports. It needs express 5.3.0, which the package's dependencies name exactly. It serves the OpenAPI description the generator wrote, takes JSON, takes plain text where the binding names a content field, and its status says how the run rested. It reads each body as the bytes that were sent and gives their text to the package's own reader, so that no number is lost. Express has to be installed to run it, and the library and the command need nothing."
+  flow-bind:
+    slot: "api"
+    mode: "determined"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: hono
+  namespace: flow-bind-js
+spec:
+  rdf:
+    type: flow-bind:Direction
+  rdfs:
+    label: "Hono"
+    comment: "An API is a Hono application with a route for each operation, which the package exports. It needs hono 5.0.6, which the package's dependencies name exactly, and to serve it on Node, @hono/node-server 2.2.0, which is a development dependency. Its module imports nothing from Node and uses only the web's own requests and responses, so it runs on Node, Deno, Bun and Cloudflare Workers as it is. It serves the OpenAPI description the generator wrote, takes JSON, takes plain text where the binding names a content field, and its status says how the run rested. It reads each body as the bytes that were sent and gives their text to the package's own reader, so that no number is lost. Hono has to be installed to run it, and the library and the command need nothing."
+  flow-bind:
+    slot: "api"
     mode: "determined"
 ---
 apiVersion: iac.chthonios.org/v1
