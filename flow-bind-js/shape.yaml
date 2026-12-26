@@ -1,7 +1,6 @@
 # What the schema of a JavaScript profile holds beyond what the Turtle says. tools/generate-crds.groovy merges it into the
 # kind's flow-bind-js group. Each field takes only the directions of its own slot, by name, so a profile that names
-# another is refused when it is written. A profile has a field only once the vocabulary has a direction for it: command
-# and api come with the interfaces. Keep it in step with index.ttl and with the generator's rows in
+# another is refused when it is written. Keep it in step with index.ttl and with the generator's rows in
 # chthonios-context-flow-server: tools/test_directions.py here and there fail when they differ.
 x-refs:
   library: &library
@@ -44,6 +43,14 @@ Profile:
       $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context"
       required: [apiVersion, kind, namespace, name]
       properties: { apiVersion: { const: flow-bind.chthonios.org/v1 }, kind: { const: Direction }, namespace: { const: flow-bind-js }, name: { enum: [node-test] } }
+    command:
+      $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context"
+      required: [apiVersion, kind, namespace, name]
+      properties: { apiVersion: { const: flow-bind.chthonios.org/v1 }, kind: { const: Direction }, namespace: { const: flow-bind-js }, name: { enum: [parse-args] } }
+    api:
+      $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context"
+      required: [apiVersion, kind, namespace, name]
+      properties: { apiVersion: { const: flow-bind.chthonios.org/v1 }, kind: { const: Direction }, namespace: { const: flow-bind-js }, name: { enum: [express, hono] } }
     # By the interface's name. One that the runtime can't answer, and a flow's own, can only be supplied.
     provides:
       type: object

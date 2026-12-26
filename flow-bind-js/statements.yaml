@@ -704,6 +704,210 @@ spec:
 apiVersion: context.chthonios.org/v1
 kind: Statement
 metadata:
+  name: command-a-owl-ObjectProperty
+  namespace: flow-bind-js
+spec:
+  subject:
+    namespace: flow-bind-js
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: command
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: ObjectProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: command-rdfs-label
+  namespace: flow-bind-js
+spec:
+  subject:
+    namespace: flow-bind-js
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: command
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "command"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: command-rdfs-comment
+  namespace: flow-bind-js
+spec:
+  subject:
+    namespace: flow-bind-js
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: command
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: "How a command line is built, for a binding that has one. Without it, a binding can have no command."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: command-rdfs-domain-flow-bind-js-Profile
+  namespace: flow-bind-js
+spec:
+  subject:
+    namespace: flow-bind-js
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: command
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: flow-bind-js
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Profile
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: command-rdfs-range-flow-bind-Direction
+  namespace: flow-bind-js
+spec:
+  subject:
+    namespace: flow-bind-js
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: command
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: flow-bind
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Direction
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: api-a-owl-ObjectProperty
+  namespace: flow-bind-js
+spec:
+  subject:
+    namespace: flow-bind-js
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: api
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: ObjectProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: api-rdfs-label
+  namespace: flow-bind-js
+spec:
+  subject:
+    namespace: flow-bind-js
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: api
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "api"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: api-rdfs-comment
+  namespace: flow-bind-js
+spec:
+  subject:
+    namespace: flow-bind-js
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: api
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: "How an API is built, for a binding that has one. Without it, a binding can have no API."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: api-rdfs-domain-flow-bind-js-Profile
+  namespace: flow-bind-js
+spec:
+  subject:
+    namespace: flow-bind-js
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: api
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: flow-bind-js
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Profile
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: api-rdfs-range-flow-bind-Direction
+  namespace: flow-bind-js
+spec:
+  subject:
+    namespace: flow-bind-js
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: api
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: flow-bind
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Direction
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
   name: provides-a-owl-DatatypeProperty
   namespace: flow-bind-js
 spec:
@@ -1592,6 +1796,288 @@ spec:
     apiVersion: flow-bind.chthonios.org/v1
     kind: Direction
     name: node-test
+  predicate:
+    namespace: flow-bind
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: mode
+  object: "determined"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: parse-args-a-flow-bind-Direction
+  namespace: flow-bind-js
+spec:
+  subject:
+    namespace: flow-bind-js
+    apiVersion: flow-bind.chthonios.org/v1
+    kind: Direction
+    name: parse-args
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: flow-bind
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Direction
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: parse-args-rdfs-label
+  namespace: flow-bind-js
+spec:
+  subject:
+    namespace: flow-bind-js
+    apiVersion: flow-bind.chthonios.org/v1
+    kind: Direction
+    name: parse-args
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "parseArgs"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: parse-args-rdfs-comment
+  namespace: flow-bind-js
+spec:
+  subject:
+    namespace: flow-bind-js
+    apiVersion: flow-bind.chthonios.org/v1
+    kind: Direction
+    name: parse-args
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: "A command line is built with parseArgs, which Node gives in its own util module, and is installed as a bin of the package. Each field of the flow's input is a switch, plain text follows the switches or arrives on standard input, and the exit code says how the run rested. Nothing is installed to run it."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: parse-args-flow-bind-slot
+  namespace: flow-bind-js
+spec:
+  subject:
+    namespace: flow-bind-js
+    apiVersion: flow-bind.chthonios.org/v1
+    kind: Direction
+    name: parse-args
+  predicate:
+    namespace: flow-bind
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: slot
+  object: "command"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: parse-args-flow-bind-mode
+  namespace: flow-bind-js
+spec:
+  subject:
+    namespace: flow-bind-js
+    apiVersion: flow-bind.chthonios.org/v1
+    kind: Direction
+    name: parse-args
+  predicate:
+    namespace: flow-bind
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: mode
+  object: "determined"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: express-a-flow-bind-Direction
+  namespace: flow-bind-js
+spec:
+  subject:
+    namespace: flow-bind-js
+    apiVersion: flow-bind.chthonios.org/v1
+    kind: Direction
+    name: express
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: flow-bind
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Direction
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: express-rdfs-label
+  namespace: flow-bind-js
+spec:
+  subject:
+    namespace: flow-bind-js
+    apiVersion: flow-bind.chthonios.org/v1
+    kind: Direction
+    name: express
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "Express"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: express-rdfs-comment
+  namespace: flow-bind-js
+spec:
+  subject:
+    namespace: flow-bind-js
+    apiVersion: flow-bind.chthonios.org/v1
+    kind: Direction
+    name: express
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: "An API is an Express application with a route for each operation, made by a function the package exports. It needs express 5.3.0, which the package's dependencies name exactly. It serves the OpenAPI description the generator wrote, takes JSON, takes plain text where the binding names a content field, and its status says how the run rested. It reads each body as the bytes that were sent and gives their text to the package's own reader, so that no number is lost. Express has to be installed to run it, and the library and the command need nothing."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: express-flow-bind-slot
+  namespace: flow-bind-js
+spec:
+  subject:
+    namespace: flow-bind-js
+    apiVersion: flow-bind.chthonios.org/v1
+    kind: Direction
+    name: express
+  predicate:
+    namespace: flow-bind
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: slot
+  object: "api"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: express-flow-bind-mode
+  namespace: flow-bind-js
+spec:
+  subject:
+    namespace: flow-bind-js
+    apiVersion: flow-bind.chthonios.org/v1
+    kind: Direction
+    name: express
+  predicate:
+    namespace: flow-bind
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: mode
+  object: "determined"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: hono-a-flow-bind-Direction
+  namespace: flow-bind-js
+spec:
+  subject:
+    namespace: flow-bind-js
+    apiVersion: flow-bind.chthonios.org/v1
+    kind: Direction
+    name: hono
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: flow-bind
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Direction
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: hono-rdfs-label
+  namespace: flow-bind-js
+spec:
+  subject:
+    namespace: flow-bind-js
+    apiVersion: flow-bind.chthonios.org/v1
+    kind: Direction
+    name: hono
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "Hono"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: hono-rdfs-comment
+  namespace: flow-bind-js
+spec:
+  subject:
+    namespace: flow-bind-js
+    apiVersion: flow-bind.chthonios.org/v1
+    kind: Direction
+    name: hono
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: "An API is a Hono application with a route for each operation, which the package exports. It needs hono 5.0.6, which the package's dependencies name exactly, and to serve it on Node, @hono/node-server 2.2.0, which is a development dependency. Its module imports nothing from Node and uses only the web's own requests and responses, so it runs on Node, Deno, Bun and Cloudflare Workers as it is. It serves the OpenAPI description the generator wrote, takes JSON, takes plain text where the binding names a content field, and its status says how the run rested. It reads each body as the bytes that were sent and gives their text to the package's own reader, so that no number is lost. Hono has to be installed to run it, and the library and the command need nothing."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: hono-flow-bind-slot
+  namespace: flow-bind-js
+spec:
+  subject:
+    namespace: flow-bind-js
+    apiVersion: flow-bind.chthonios.org/v1
+    kind: Direction
+    name: hono
+  predicate:
+    namespace: flow-bind
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: slot
+  object: "api"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: hono-flow-bind-mode
+  namespace: flow-bind-js
+spec:
+  subject:
+    namespace: flow-bind-js
+    apiVersion: flow-bind.chthonios.org/v1
+    kind: Direction
+    name: hono
   predicate:
     namespace: flow-bind
     apiVersion: owl.chthonios.org/v1

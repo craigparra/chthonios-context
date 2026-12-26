@@ -47,6 +47,16 @@ flow-bind-js:tests a owl:ObjectProperty ;
     rdfs:comment "What the generated tests are written for. Without it, the language's standard direction applies." ;
     rdfs:domain flow-bind-js:Profile ; rdfs:range flow-bind:Direction .
 
+flow-bind-js:command a owl:ObjectProperty ;
+    rdfs:label "command" ;
+    rdfs:comment "How a command line is built, for a binding that has one. Without it, a binding can have no command." ;
+    rdfs:domain flow-bind-js:Profile ; rdfs:range flow-bind:Direction .
+
+flow-bind-js:api a owl:ObjectProperty ;
+    rdfs:label "api" ;
+    rdfs:comment "How an API is built, for a binding that has one. Without it, a binding can have no API." ;
+    rdfs:domain flow-bind-js:Profile ; rdfs:range flow-bind:Direction .
+
 flow-bind-js:provides a owl:DatatypeProperty ;
     rdfs:label "provides" ;
     rdfs:comment "For a provided interface, by its name: how the package answers it. An interface that isn't listed takes the language's standard direction, or is supplied where the language has none." ;
@@ -93,6 +103,21 @@ flow-bind-js:node-test a flow-bind:Direction ;
     rdfs:label "Node test runner" ;
     rdfs:comment "The tests are written for Node's own test runner and are found by its discovery. Nothing is installed to run them." ;
     flow-bind:slot "tests" ; flow-bind:mode "determined" .
+
+flow-bind-js:parse-args a flow-bind:Direction ;
+    rdfs:label "parseArgs" ;
+    rdfs:comment "A command line is built with parseArgs, which Node gives in its own util module, and is installed as a bin of the package. Each field of the flow's input is a switch, plain text follows the switches or arrives on standard input, and the exit code says how the run rested. Nothing is installed to run it." ;
+    flow-bind:slot "command" ; flow-bind:mode "determined" .
+
+flow-bind-js:express a flow-bind:Direction ;
+    rdfs:label "Express" ;
+    rdfs:comment "An API is an Express application with a route for each operation, made by a function the package exports. It needs express 5.3.0, which the package's dependencies name exactly. It serves the OpenAPI description the generator wrote, takes JSON, takes plain text where the binding names a content field, and its status says how the run rested. It reads each body as the bytes that were sent and gives their text to the package's own reader, so that no number is lost. Express has to be installed to run it, and the library and the command need nothing." ;
+    flow-bind:slot "api" ; flow-bind:mode "determined" .
+
+flow-bind-js:hono a flow-bind:Direction ;
+    rdfs:label "Hono" ;
+    rdfs:comment "An API is a Hono application with a route for each operation, which the package exports. It needs hono 5.0.6, which the package's dependencies name exactly, and to serve it on Node, @hono/node-server 2.2.0, which is a development dependency. Its module imports nothing from Node and uses only the web's own requests and responses, so it runs on Node, Deno, Bun and Cloudflare Workers as it is. It serves the OpenAPI description the generator wrote, takes JSON, takes plain text where the binding names a content field, and its status says how the run rested. It reads each body as the bytes that were sent and gives their text to the package's own reader, so that no number is lost. Hono has to be installed to run it, and the library and the command need nothing." ;
+    flow-bind:slot "api" ; flow-bind:mode "determined" .
 
 flow-bind-js:web-standards-only a flow-bind:Direction ;
     rdfs:label "web standards only" ;
