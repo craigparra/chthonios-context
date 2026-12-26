@@ -23,7 +23,172 @@ metadata:
 spec:
   rdfs:
     label: Rust 2021
-    comment: The package is written for the 2021 edition of Rust, and builds with the stable compiler. It uses nothing that needs a nightly one.
+    comment: The package is written for the 2021 edition of Rust, and builds with the stable compiler. It uses nothing that needs a nightly one, and has no unsafe code.
   flow-bind:
     slot: language
     mode: determined
+---
+apiVersion: flow-bind.chthonios.org/v1
+kind: Direction
+metadata:
+  name: rust-api-guidelines
+  namespace: flow-bind-rs
+spec:
+  rdfs:
+    label: Rust API Guidelines
+    comment: 'Names follow the Rust API Guidelines: modules, functions and fields are in lower case with underscores, types and variants are in capitalised words, and constants are in upper case. A name
+      that Rust reserves is written as a raw identifier, and the four that can''t be gain a trailing underscore.'
+  flow-bind:
+    slot: naming
+    mode: determined
+---
+apiVersion: flow-bind.chthonios.org/v1
+kind: Direction
+metadata:
+  name: cargo
+  namespace: flow-bind-rs
+spec:
+  rdfs:
+    label: Cargo
+    comment: The package is a Cargo library. Its manifest names every crate it uses with an exact version, and always the crate num-bigint, version 0.5.1, which holds its whole numbers. Its modules are
+      in a folder named src, with one for each flow, and its tests are in a folder named tests with their fixtures beside them.
+  flow-bind:
+    slot: layout
+    mode: determined
+---
+apiVersion: flow-bind.chthonios.org/v1
+kind: Direction
+metadata:
+  name: cargo-test
+  namespace: flow-bind-rs
+spec:
+  rdfs:
+    label: cargo test
+    comment: The tests are written for Cargo's own test runner. They read their fixtures with the package's own reader of JSON, so no crate is added to run them.
+  flow-bind:
+    slot: tests
+    mode: determined
+---
+apiVersion: flow-bind.chthonios.org/v1
+kind: Direction
+metadata:
+  name: standard-library
+  namespace: flow-bind-rs
+spec:
+  rdfs:
+    label: standard library
+    comment: The interface is answered by Rust's standard library alone, with no crate added. It answers the interfaces of floating-point arithmetic, and no other.
+  flow-bind:
+    slot: provides
+    mode: determined
+---
+apiVersion: flow-bind.chthonios.org/v1
+kind: Direction
+metadata:
+  name: regex-crate
+  namespace: flow-bind-rs
+spec:
+  rdfs:
+    label: regex crate
+    comment: 'The interface is answered by the crate regex, version 1.13.2, which the package then depends on. It answers the interfaces of regular expressions. A pattern and a replacement are read as the
+      crate reads them, which is not as every language does: in a replacement, $1 and ${name} stand for a group and $$ for a dollar sign. A pattern the crate can''t read, such as one with a backreference
+      or a look-around, has no answer rather than a wrong one.'
+  flow-bind:
+    slot: provides
+    mode: determined
+---
+apiVersion: flow-bind.chthonios.org/v1
+kind: Direction
+metadata:
+  name: sha2-crate
+  namespace: flow-bind-rs
+spec:
+  rdfs:
+    label: sha2 crate
+    comment: The interface is answered by the crate sha2, version 0.11.3, which the package then depends on. It answers the interface that hashes bytes with SHA-256.
+  flow-bind:
+    slot: provides
+    mode: determined
+---
+apiVersion: flow-bind.chthonios.org/v1
+kind: Direction
+metadata:
+  name: flate2-crate
+  namespace: flow-bind-rs
+spec:
+  rdfs:
+    label: flate2 crate
+    comment: The interface is answered by the crate flate2, version 1.1.11, which the package then depends on. It answers the interfaces that compress bytes and restore them. Bytes that aren't one whole
+      compressed stream have no answer.
+  flow-bind:
+    slot: provides
+    mode: determined
+---
+apiVersion: flow-bind.chthonios.org/v1
+kind: Direction
+metadata:
+  name: chrono-tz-earlier-instant
+  namespace: flow-bind-rs
+spec:
+  rdfs:
+    label: chrono-tz, earlier instant
+    comment: The interface is answered by the crates chrono-tz, version 0.10.4, and chrono, version 0.4.46, which the package then depends on. They answer the interfaces of time zones. Where a zone's clocks
+      go back and a local time comes twice, the answer is the earlier of the two instants. A local time that the clocks skip has no answer. The crate's rules for a zone end with the year 2099, so a local
+      time or an instant of the year 2100 or later has no answer either. Before a zone's first rule, the answer is the zone's local mean time.
+  flow-bind:
+    slot: provides
+    mode: determined
+---
+apiVersion: flow-bind.chthonios.org/v1
+kind: Direction
+metadata:
+  name: chrono-tz-later-instant
+  namespace: flow-bind-rs
+spec:
+  rdfs:
+    label: chrono-tz, later instant
+    comment: The interface is answered by the crates chrono-tz, version 0.10.4, and chrono, version 0.4.46, which the package then depends on. They answer the interfaces of time zones. Where a zone's clocks
+      go back and a local time comes twice, the answer is the later of the two instants. A local time that the clocks skip has no answer. The crate's rules for a zone end with the year 2099, so a local
+      time or an instant of the year 2100 or later has no answer either. Before a zone's first rule, the answer is the zone's local mean time.
+  flow-bind:
+    slot: provides
+    mode: determined
+---
+apiVersion: flow-bind.chthonios.org/v1
+kind: Direction
+metadata:
+  name: no-unsafe
+  namespace: flow-bind-rs
+spec:
+  rdfs:
+    label: no unsafe
+    comment: Write the body in safe Rust alone. It has no unsafe block, and it returns a failure where it can't answer and never panics.
+  flow-bind:
+    slot: body
+    mode: instructed
+---
+apiVersion: flow-bind.chthonios.org/v1
+kind: Direction
+metadata:
+  name: no-network
+  namespace: flow-bind-rs
+spec:
+  rdfs:
+    label: no network
+    comment: The body opens no network connection of any kind and looks up no host name. Whatever it needs from outside arrives in its input.
+  flow-bind:
+    slot: body
+    mode: instructed
+---
+apiVersion: flow-bind.chthonios.org/v1
+kind: Direction
+metadata:
+  name: idempotent
+  namespace: flow-bind-rs
+spec:
+  rdfs:
+    label: idempotent
+    comment: Running the body twice with one input leaves the world as running it once does, and gives the same output both times.
+  flow-bind:
+    slot: body
+    mode: instructed

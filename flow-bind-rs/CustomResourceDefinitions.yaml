@@ -556,6 +556,556 @@ spec:
                     name:
                       const: library
                   description: What the flow is emitted as. A library, until a surface is bound. (flow-bind-rs:component, domain flow-bind-rs:Profile, range flow-bind:Direction)
+                naming:
+                  $ref: https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context
+                  required:
+                  - apiVersion
+                  - kind
+                  - namespace
+                  - name
+                  properties:
+                    apiVersion:
+                      const: flow-bind.chthonios.org/v1
+                    kind:
+                      const: Direction
+                    namespace:
+                      const: flow-bind-rs
+                    name:
+                      enum:
+                      - rust-api-guidelines
+                  description: How names in the package are written. Without it, the language's standard direction applies. (flow-bind-rs:naming, domain flow-bind-rs:Profile, range flow-bind:Direction)
+                layout:
+                  $ref: https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context
+                  required:
+                  - apiVersion
+                  - kind
+                  - namespace
+                  - name
+                  properties:
+                    apiVersion:
+                      const: flow-bind.chthonios.org/v1
+                    kind:
+                      const: Direction
+                    namespace:
+                      const: flow-bind-rs
+                    name:
+                      enum:
+                      - cargo
+                  description: How the package's files are laid out. Without it, the language's standard direction applies. (flow-bind-rs:layout, domain flow-bind-rs:Profile, range flow-bind:Direction)
+                tests:
+                  $ref: https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context
+                  required:
+                  - apiVersion
+                  - kind
+                  - namespace
+                  - name
+                  properties:
+                    apiVersion:
+                      const: flow-bind.chthonios.org/v1
+                    kind:
+                      const: Direction
+                    namespace:
+                      const: flow-bind-rs
+                    name:
+                      enum:
+                      - cargo-test
+                  description: What the generated tests are written for. Without it, the language's standard direction applies. (flow-bind-rs:tests, domain flow-bind-rs:Profile, range flow-bind:Direction)
+                provides:
+                  type: object
+                  propertyNames:
+                    pattern: ^[a-z][a-z0-9_]*\.[a-z][a-z0-9_]*$
+                  properties:
+                    regex.matches:
+                      oneOf:
+                      - $ref: https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context
+                        required:
+                        - apiVersion
+                        - kind
+                        - namespace
+                        - name
+                        properties:
+                          apiVersion:
+                            const: flow-bind.chthonios.org/v1
+                          kind:
+                            const: Direction
+                          namespace:
+                            const: flow-bind-rs
+                          name:
+                            const: regex-crate
+                      - $ref: https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context
+                        required:
+                        - apiVersion
+                        - kind
+                        - namespace
+                        - name
+                        properties:
+                          apiVersion:
+                            const: flow-bind.chthonios.org/v1
+                          kind:
+                            const: Direction
+                          namespace:
+                            const: flow-bind
+                          name:
+                            const: supplied
+                    regex.replace:
+                      oneOf:
+                      - $ref: https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context
+                        required:
+                        - apiVersion
+                        - kind
+                        - namespace
+                        - name
+                        properties:
+                          apiVersion:
+                            const: flow-bind.chthonios.org/v1
+                          kind:
+                            const: Direction
+                          namespace:
+                            const: flow-bind-rs
+                          name:
+                            const: regex-crate
+                      - $ref: https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context
+                        required:
+                        - apiVersion
+                        - kind
+                        - namespace
+                        - name
+                        properties:
+                          apiVersion:
+                            const: flow-bind.chthonios.org/v1
+                          kind:
+                            const: Direction
+                          namespace:
+                            const: flow-bind
+                          name:
+                            const: supplied
+                    float.add:
+                      oneOf:
+                      - $ref: https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context
+                        required:
+                        - apiVersion
+                        - kind
+                        - namespace
+                        - name
+                        properties:
+                          apiVersion:
+                            const: flow-bind.chthonios.org/v1
+                          kind:
+                            const: Direction
+                          namespace:
+                            const: flow-bind-rs
+                          name:
+                            const: standard-library
+                      - $ref: https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context
+                        required:
+                        - apiVersion
+                        - kind
+                        - namespace
+                        - name
+                        properties:
+                          apiVersion:
+                            const: flow-bind.chthonios.org/v1
+                          kind:
+                            const: Direction
+                          namespace:
+                            const: flow-bind
+                          name:
+                            const: supplied
+                    float.sub:
+                      oneOf:
+                      - $ref: https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context
+                        required:
+                        - apiVersion
+                        - kind
+                        - namespace
+                        - name
+                        properties:
+                          apiVersion:
+                            const: flow-bind.chthonios.org/v1
+                          kind:
+                            const: Direction
+                          namespace:
+                            const: flow-bind-rs
+                          name:
+                            const: standard-library
+                      - $ref: https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context
+                        required:
+                        - apiVersion
+                        - kind
+                        - namespace
+                        - name
+                        properties:
+                          apiVersion:
+                            const: flow-bind.chthonios.org/v1
+                          kind:
+                            const: Direction
+                          namespace:
+                            const: flow-bind
+                          name:
+                            const: supplied
+                    float.mul:
+                      oneOf:
+                      - $ref: https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context
+                        required:
+                        - apiVersion
+                        - kind
+                        - namespace
+                        - name
+                        properties:
+                          apiVersion:
+                            const: flow-bind.chthonios.org/v1
+                          kind:
+                            const: Direction
+                          namespace:
+                            const: flow-bind-rs
+                          name:
+                            const: standard-library
+                      - $ref: https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context
+                        required:
+                        - apiVersion
+                        - kind
+                        - namespace
+                        - name
+                        properties:
+                          apiVersion:
+                            const: flow-bind.chthonios.org/v1
+                          kind:
+                            const: Direction
+                          namespace:
+                            const: flow-bind
+                          name:
+                            const: supplied
+                    float.div:
+                      oneOf:
+                      - $ref: https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context
+                        required:
+                        - apiVersion
+                        - kind
+                        - namespace
+                        - name
+                        properties:
+                          apiVersion:
+                            const: flow-bind.chthonios.org/v1
+                          kind:
+                            const: Direction
+                          namespace:
+                            const: flow-bind-rs
+                          name:
+                            const: standard-library
+                      - $ref: https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context
+                        required:
+                        - apiVersion
+                        - kind
+                        - namespace
+                        - name
+                        properties:
+                          apiVersion:
+                            const: flow-bind.chthonios.org/v1
+                          kind:
+                            const: Direction
+                          namespace:
+                            const: flow-bind
+                          name:
+                            const: supplied
+                    float.sqrt:
+                      oneOf:
+                      - $ref: https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context
+                        required:
+                        - apiVersion
+                        - kind
+                        - namespace
+                        - name
+                        properties:
+                          apiVersion:
+                            const: flow-bind.chthonios.org/v1
+                          kind:
+                            const: Direction
+                          namespace:
+                            const: flow-bind-rs
+                          name:
+                            const: standard-library
+                      - $ref: https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context
+                        required:
+                        - apiVersion
+                        - kind
+                        - namespace
+                        - name
+                        properties:
+                          apiVersion:
+                            const: flow-bind.chthonios.org/v1
+                          kind:
+                            const: Direction
+                          namespace:
+                            const: flow-bind
+                          name:
+                            const: supplied
+                    float.of_decimal:
+                      oneOf:
+                      - $ref: https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context
+                        required:
+                        - apiVersion
+                        - kind
+                        - namespace
+                        - name
+                        properties:
+                          apiVersion:
+                            const: flow-bind.chthonios.org/v1
+                          kind:
+                            const: Direction
+                          namespace:
+                            const: flow-bind-rs
+                          name:
+                            const: standard-library
+                      - $ref: https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context
+                        required:
+                        - apiVersion
+                        - kind
+                        - namespace
+                        - name
+                        properties:
+                          apiVersion:
+                            const: flow-bind.chthonios.org/v1
+                          kind:
+                            const: Direction
+                          namespace:
+                            const: flow-bind
+                          name:
+                            const: supplied
+                    float.to_decimal:
+                      oneOf:
+                      - $ref: https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context
+                        required:
+                        - apiVersion
+                        - kind
+                        - namespace
+                        - name
+                        properties:
+                          apiVersion:
+                            const: flow-bind.chthonios.org/v1
+                          kind:
+                            const: Direction
+                          namespace:
+                            const: flow-bind-rs
+                          name:
+                            const: standard-library
+                      - $ref: https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context
+                        required:
+                        - apiVersion
+                        - kind
+                        - namespace
+                        - name
+                        properties:
+                          apiVersion:
+                            const: flow-bind.chthonios.org/v1
+                          kind:
+                            const: Direction
+                          namespace:
+                            const: flow-bind
+                          name:
+                            const: supplied
+                    hash.sha256:
+                      oneOf:
+                      - $ref: https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context
+                        required:
+                        - apiVersion
+                        - kind
+                        - namespace
+                        - name
+                        properties:
+                          apiVersion:
+                            const: flow-bind.chthonios.org/v1
+                          kind:
+                            const: Direction
+                          namespace:
+                            const: flow-bind-rs
+                          name:
+                            const: sha2-crate
+                      - $ref: https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context
+                        required:
+                        - apiVersion
+                        - kind
+                        - namespace
+                        - name
+                        properties:
+                          apiVersion:
+                            const: flow-bind.chthonios.org/v1
+                          kind:
+                            const: Direction
+                          namespace:
+                            const: flow-bind
+                          name:
+                            const: supplied
+                    compress.deflate:
+                      oneOf:
+                      - $ref: https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context
+                        required:
+                        - apiVersion
+                        - kind
+                        - namespace
+                        - name
+                        properties:
+                          apiVersion:
+                            const: flow-bind.chthonios.org/v1
+                          kind:
+                            const: Direction
+                          namespace:
+                            const: flow-bind-rs
+                          name:
+                            const: flate2-crate
+                      - $ref: https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context
+                        required:
+                        - apiVersion
+                        - kind
+                        - namespace
+                        - name
+                        properties:
+                          apiVersion:
+                            const: flow-bind.chthonios.org/v1
+                          kind:
+                            const: Direction
+                          namespace:
+                            const: flow-bind
+                          name:
+                            const: supplied
+                    compress.inflate:
+                      oneOf:
+                      - $ref: https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context
+                        required:
+                        - apiVersion
+                        - kind
+                        - namespace
+                        - name
+                        properties:
+                          apiVersion:
+                            const: flow-bind.chthonios.org/v1
+                          kind:
+                            const: Direction
+                          namespace:
+                            const: flow-bind-rs
+                          name:
+                            const: flate2-crate
+                      - $ref: https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context
+                        required:
+                        - apiVersion
+                        - kind
+                        - namespace
+                        - name
+                        properties:
+                          apiVersion:
+                            const: flow-bind.chthonios.org/v1
+                          kind:
+                            const: Direction
+                          namespace:
+                            const: flow-bind
+                          name:
+                            const: supplied
+                    zone.to_local:
+                      oneOf:
+                      - $ref: https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context
+                        required:
+                        - apiVersion
+                        - kind
+                        - namespace
+                        - name
+                        properties:
+                          apiVersion:
+                            const: flow-bind.chthonios.org/v1
+                          kind:
+                            const: Direction
+                          namespace:
+                            const: flow-bind-rs
+                          name:
+                            enum:
+                            - chrono-tz-earlier-instant
+                            - chrono-tz-later-instant
+                      - $ref: https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context
+                        required:
+                        - apiVersion
+                        - kind
+                        - namespace
+                        - name
+                        properties:
+                          apiVersion:
+                            const: flow-bind.chthonios.org/v1
+                          kind:
+                            const: Direction
+                          namespace:
+                            const: flow-bind
+                          name:
+                            const: supplied
+                    zone.to_instant:
+                      oneOf:
+                      - $ref: https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context
+                        required:
+                        - apiVersion
+                        - kind
+                        - namespace
+                        - name
+                        properties:
+                          apiVersion:
+                            const: flow-bind.chthonios.org/v1
+                          kind:
+                            const: Direction
+                          namespace:
+                            const: flow-bind-rs
+                          name:
+                            enum:
+                            - chrono-tz-earlier-instant
+                            - chrono-tz-later-instant
+                      - $ref: https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context
+                        required:
+                        - apiVersion
+                        - kind
+                        - namespace
+                        - name
+                        properties:
+                          apiVersion:
+                            const: flow-bind.chthonios.org/v1
+                          kind:
+                            const: Direction
+                          namespace:
+                            const: flow-bind
+                          name:
+                            const: supplied
+                  additionalProperties:
+                    $ref: https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context
+                    required:
+                    - apiVersion
+                    - kind
+                    - namespace
+                    - name
+                    properties:
+                      apiVersion:
+                        const: flow-bind.chthonios.org/v1
+                      kind:
+                        const: Direction
+                      namespace:
+                        const: flow-bind
+                      name:
+                        const: supplied
+                  description: 'For a provided interface, by its name: how the package answers it. An interface that isn''t listed takes the language''s standard direction, or is supplied where the language has none. (flow-bind-rs:provides, domain flow-bind-rs:Profile, range xsd:string)'
+                bodies:
+                  type: array
+                  items:
+                    $ref: https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context
+                    required:
+                    - apiVersion
+                    - kind
+                    - namespace
+                    - name
+                    properties:
+                      apiVersion:
+                        const: flow-bind.chthonios.org/v1
+                      kind:
+                        const: Direction
+                      namespace:
+                        const: flow-bind-rs
+                      name:
+                        enum:
+                        - no-unsafe
+                        - no-network
+                        - idempotent
+                  description: Directions for the author of every node that the generator can't write, in a flow bound with this profile. (flow-bind-rs:bodies, domain flow-bind-rs:Profile, range flow-bind:Direction)
               required:
               - language
               - component

@@ -60,6 +60,76 @@ spec:
 apiVersion: iac.chthonios.org/v1
 kind: Resource
 metadata:
+  name: naming
+  namespace: flow-bind-js
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "naming"
+    comment: "How names in the package are written. Without it, the language's standard direction applies."
+    domain: flow-bind-js:Profile
+    range: flow-bind:Direction
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: layout
+  namespace: flow-bind-js
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "layout"
+    comment: "How the package's files are laid out. Without it, the language's standard direction applies."
+    domain: flow-bind-js:Profile
+    range: flow-bind:Direction
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: tests
+  namespace: flow-bind-js
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "tests"
+    comment: "What the generated tests are written for. Without it, the language's standard direction applies."
+    domain: flow-bind-js:Profile
+    range: flow-bind:Direction
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: provides
+  namespace: flow-bind-js
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "provides"
+    comment: "For a provided interface, by its name: how the package answers it. An interface that isn't listed takes the language's standard direction, or is supplied where the language has none."
+    domain: flow-bind-js:Profile
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: bodies
+  namespace: flow-bind-js
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "bodies"
+    comment: "Directions for the author of every node that the generator can't write, in a flow bound with this profile."
+    domain: flow-bind-js:Profile
+    range: flow-bind:Direction
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
   name: node-22
   namespace: flow-bind-js
 spec:
@@ -71,3 +141,140 @@ spec:
   flow-bind:
     slot: "language"
     mode: "determined"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: runtime
+  namespace: flow-bind-js
+spec:
+  rdf:
+    type: flow-bind:Direction
+  rdfs:
+    label: "runtime"
+    comment: "The interface is answered by the package's own runtime, which imports nothing, so that it runs wherever web standards do. Where the runtime can't answer for some arguments, the package gives no answer for them rather than a wrong one. A regular expression is JavaScript's own RegExp in Unicode mode, and a replacement means what JavaScript's replace says: $1 is a group, $& the match and $$ a dollar sign. A pattern that JavaScript can't read has no answer. Nothing guards against a pattern that backtracks without end."
+  flow-bind:
+    slot: "provides"
+    mode: "determined"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: earlier-instant
+  namespace: flow-bind-js
+spec:
+  rdf:
+    type: flow-bind:Direction
+  rdfs:
+    label: "earlier instant"
+    comment: "Where a zone's clocks go back and a local time comes twice, the answer is the earlier of the two instants. A local time that the clocks skip has no answer."
+  flow-bind:
+    slot: "provides"
+    mode: "determined"
+    interface: "zone.to_instant"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: later-instant
+  namespace: flow-bind-js
+spec:
+  rdf:
+    type: flow-bind:Direction
+  rdfs:
+    label: "later instant"
+    comment: "Where a zone's clocks go back and a local time comes twice, the answer is the later of the two instants. A local time that the clocks skip has no answer."
+  flow-bind:
+    slot: "provides"
+    mode: "determined"
+    interface: "zone.to_instant"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: camel-case
+  namespace: flow-bind-js
+spec:
+  rdf:
+    type: flow-bind:Direction
+  rdfs:
+    label: "camel case"
+    comment: "Functions and fields are named in camel case, classes in Pascal case and files in kebab case. A name that JavaScript won't take, or that would change what an object is, gains a trailing underscore, and two names that fall together are told apart by a number."
+  flow-bind:
+    slot: "naming"
+    mode: "determined"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: package-exports
+  namespace: flow-bind-js
+spec:
+  rdf:
+    type: flow-bind:Direction
+  rdfs:
+    label: "package exports"
+    comment: "The package has a package.json that says its files are ES modules and lists what it exports. Its modules are in a folder named src and its tests are in a folder named test beside it."
+  flow-bind:
+    slot: "layout"
+    mode: "determined"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: node-test
+  namespace: flow-bind-js
+spec:
+  rdf:
+    type: flow-bind:Direction
+  rdfs:
+    label: "Node test runner"
+    comment: "The tests are written for Node's own test runner and are found by its discovery. Nothing is installed to run them."
+  flow-bind:
+    slot: "tests"
+    mode: "determined"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: web-standards-only
+  namespace: flow-bind-js
+spec:
+  rdf:
+    type: flow-bind:Direction
+  rdfs:
+    label: "web standards only"
+    comment: "Write the body with what web standards give alone. Use no module of Node's own and nothing that has to be installed."
+  flow-bind:
+    slot: "body"
+    mode: "instructed"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: no-network
+  namespace: flow-bind-js
+spec:
+  rdf:
+    type: flow-bind:Direction
+  rdfs:
+    label: "no network"
+    comment: "The body opens no network connection of any kind and looks up no host name. Whatever it needs from outside arrives in its input."
+  flow-bind:
+    slot: "body"
+    mode: "instructed"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: idempotent
+  namespace: flow-bind-js
+spec:
+  rdf:
+    type: flow-bind:Direction
+  rdfs:
+    label: "idempotent"
+    comment: "Running the body twice with one input leaves the world as running it once does, and gives the same output both times."
+  flow-bind:
+    slot: "body"
+    mode: "instructed"

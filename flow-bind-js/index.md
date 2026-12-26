@@ -2,7 +2,7 @@
 okf_version: "0.3"
 type: Reference
 title: How is a flow bound to JavaScript?
-description: Name JavaScript as the language a flow is emitted in, with the one direction this vocabulary supplies so far.
+description: Gather the directions for emitting flows as JavaScript in a profile, from the directions this vocabulary supplies.
 tags: [flow, binding, direction, profile, javascript, vocabulary, chthonios]
 status: draft
 ---
@@ -13,8 +13,6 @@ Part of the [chthonios context reference](../context/index.md). The [Turtle voca
 
 This vocabulary supplies JavaScript's directions and the kind that gathers them. [`flow-bind`](../flow-bind/index.md) says what a direction and a binding are.
 
-It names the language and no more yet. No generator follows it, so the flow service refuses a binding whose profile is JavaScript's, by name.
-
 ## One kind
 
 `Profile` is under `flow-bind-js.chthonios.org/v1`. A profile is a set of directions that many bindings share. It may be in any namespace, and a Binding names it in full.
@@ -23,8 +21,13 @@ It names the language and no more yet. No generator follows it, so the flow serv
 | --- | --- |
 | `language` | The `language` direction, `node-22`. Required |
 | `component` | The core's `library`. Required |
+| `naming`, `layout`, `tests` | One direction of that slot each |
+| `provides` | For a provided interface, by its name: a `provides` direction, or the core's `supplied` |
+| `bodies` | `body` directions for every node the generator can't write, in a flow bound with this profile |
 
-A profile has no other field yet. The server refuses a profile that gives one, and one that names another vocabulary's language.
+Each field takes only directions of its own slot, and only JavaScript's or the core's. The server refuses a profile that names any other. A profile has no `command` and no `api` yet, and the server refuses one that gives either.
+
+An interface that `provides` doesn't list takes `runtime` where the package's runtime answers it, and `supplied` where it doesn't. `zone.to_instant` takes `earlier-instant`.
 
 ```yaml
 apiVersion: flow-bind-js.chthonios.org/v1
@@ -36,6 +39,10 @@ spec:
   flow-bind-js:
     language: { apiVersion: flow-bind.chthonios.org/v1, kind: Direction, namespace: flow-bind-js, name: node-22 }
     component: { apiVersion: flow-bind.chthonios.org/v1, kind: Direction, namespace: flow-bind, name: library }
+    provides:
+      zone.to_instant: { apiVersion: flow-bind.chthonios.org/v1, kind: Direction, namespace: flow-bind-js, name: later-instant }
+    bodies:
+    - { apiVersion: flow-bind.chthonios.org/v1, kind: Direction, namespace: flow-bind-js, name: no-network }
 ```
 
 ## The directions
@@ -45,3 +52,19 @@ Each is a `Direction` of `flow-bind.chthonios.org/v1` in the namespace `flow-bin
 | Direction | Slot | Mode | Says |
 | --- | --- | --- | --- |
 | `node-22` | `language` | `determined` | The package is written for Node 22 or later, as ES modules |
+| `runtime` | `provides` | `determined` | The interface is answered by the package's own runtime, which imports nothing |
+| `earlier-instant` | `provides`, for `zone.to_instant` | `determined` | A local time that comes twice gives the earlier instant |
+| `later-instant` | `provides`, for `zone.to_instant` | `determined` | A local time that comes twice gives the later instant |
+| `camel-case` | `naming` | `determined` | Functions and fields are in camel case, classes in Pascal case and files in kebab case |
+| `package-exports` | `layout` | `determined` | A `package.json` lists what the package exports. Modules are under `src`, and tests beside them under `test` |
+| `node-test` | `tests` | `determined` | The tests are written for Node's own test runner |
+| `web-standards-only` | `body` | `instructed` | Write the body with what web standards give alone |
+| `no-network` | `body` | `instructed` | The body opens no network connection |
+| `idempotent` | `body` | `instructed` | Running the body twice is as running it once |
+
+The package's runtime answers these interfaces: `regex.matches`, `regex.replace`, `float.add`, `float.sub`, `float.mul`, `float.div`, `float.sqrt`, `float.of_decimal`, `float.to_decimal`, `hash.sha256`, `compress.deflate`, `compress.inflate`, `zone.to_local` and `zone.to_instant`. Any other can only be `supplied`.
+
+- **`regex.*`** is JavaScript's `RegExp` in Unicode mode. A replacement means what JavaScript's `replace` says: `$1` is a group, `$&` the match and `$$` a dollar sign. A pattern that JavaScript can't read has no answer. Nothing guards against a pattern that backtracks without end, so don't run one that a stranger wrote.
+- **`zone.*`** takes a zone's name as IANA writes it, such as `Europe/Paris`, or `UTC`. An offset such as `+01:00`, an abbreviation such as `EST` and a name in another case have no answer.
+- **`compress.inflate`** has no answer for a stream that holds more than 64 MiB.
+- **A provided interface answers at once.** A method that returns a promise is a `TypeError`.

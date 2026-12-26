@@ -3,6 +3,36 @@
 # another is refused when it is written. A profile has a field only once the vocabulary has a direction for it. Keep it
 # in step with index.ttl and with the generator's rows in chthonios-context-flow-server: tools/test_directions.py here
 # and there fail when they differ.
+x-refs:
+  library: &library
+    $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context"
+    required: [apiVersion, kind, namespace, name]
+    properties: { apiVersion: { const: flow-bind.chthonios.org/v1 }, kind: { const: Direction }, namespace: { const: flow-bind }, name: { const: library } }
+  supplied: &supplied
+    $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context"
+    required: [apiVersion, kind, namespace, name]
+    properties: { apiVersion: { const: flow-bind.chthonios.org/v1 }, kind: { const: Direction }, namespace: { const: flow-bind }, name: { const: supplied } }
+  standard: &standard
+    $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context"
+    required: [apiVersion, kind, namespace, name]
+    properties: { apiVersion: { const: flow-bind.chthonios.org/v1 }, kind: { const: Direction }, namespace: { const: flow-bind-rs }, name: { const: standard-library } }
+  regex: &regex
+    $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context"
+    required: [apiVersion, kind, namespace, name]
+    properties: { apiVersion: { const: flow-bind.chthonios.org/v1 }, kind: { const: Direction }, namespace: { const: flow-bind-rs }, name: { const: regex-crate } }
+  sha2: &sha2
+    $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context"
+    required: [apiVersion, kind, namespace, name]
+    properties: { apiVersion: { const: flow-bind.chthonios.org/v1 }, kind: { const: Direction }, namespace: { const: flow-bind-rs }, name: { const: sha2-crate } }
+  flate2: &flate2
+    $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context"
+    required: [apiVersion, kind, namespace, name]
+    properties: { apiVersion: { const: flow-bind.chthonios.org/v1 }, kind: { const: Direction }, namespace: { const: flow-bind-rs }, name: { const: flate2-crate } }
+  zones: &zones
+    $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context"
+    required: [apiVersion, kind, namespace, name]
+    properties: { apiVersion: { const: flow-bind.chthonios.org/v1 }, kind: { const: Direction }, namespace: { const: flow-bind-rs }, name: { enum: [chrono-tz-earlier-instant, chrono-tz-later-instant] } }
+
 Profile:
   required: [language, component]
   properties:
@@ -10,7 +40,43 @@ Profile:
       $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context"
       required: [apiVersion, kind, namespace, name]
       properties: { apiVersion: { const: flow-bind.chthonios.org/v1 }, kind: { const: Direction }, namespace: { const: flow-bind-rs }, name: { enum: [rust-2021] } }
-    component:
+    component: *library
+    naming:
       $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context"
       required: [apiVersion, kind, namespace, name]
-      properties: { apiVersion: { const: flow-bind.chthonios.org/v1 }, kind: { const: Direction }, namespace: { const: flow-bind }, name: { const: library } }
+      properties: { apiVersion: { const: flow-bind.chthonios.org/v1 }, kind: { const: Direction }, namespace: { const: flow-bind-rs }, name: { enum: [rust-api-guidelines] } }
+    layout:
+      $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context"
+      required: [apiVersion, kind, namespace, name]
+      properties: { apiVersion: { const: flow-bind.chthonios.org/v1 }, kind: { const: Direction }, namespace: { const: flow-bind-rs }, name: { enum: [cargo] } }
+    tests:
+      $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context"
+      required: [apiVersion, kind, namespace, name]
+      properties: { apiVersion: { const: flow-bind.chthonios.org/v1 }, kind: { const: Direction }, namespace: { const: flow-bind-rs }, name: { enum: [cargo-test] } }
+    # By the interface's name. Each takes the direction of what answers it, or is supplied. One that nothing here
+    # answers, and a flow's own, can only be supplied.
+    provides:
+      type: object
+      propertyNames: { pattern: '^[a-z][a-z0-9_]*\.[a-z][a-z0-9_]*$' }
+      properties:
+        regex.matches: { oneOf: [*regex, *supplied] }
+        regex.replace: { oneOf: [*regex, *supplied] }
+        float.add: { oneOf: [*standard, *supplied] }
+        float.sub: { oneOf: [*standard, *supplied] }
+        float.mul: { oneOf: [*standard, *supplied] }
+        float.div: { oneOf: [*standard, *supplied] }
+        float.sqrt: { oneOf: [*standard, *supplied] }
+        float.of_decimal: { oneOf: [*standard, *supplied] }
+        float.to_decimal: { oneOf: [*standard, *supplied] }
+        hash.sha256: { oneOf: [*sha2, *supplied] }
+        compress.deflate: { oneOf: [*flate2, *supplied] }
+        compress.inflate: { oneOf: [*flate2, *supplied] }
+        zone.to_local: { oneOf: [*zones, *supplied] }
+        zone.to_instant: { oneOf: [*zones, *supplied] }
+      additionalProperties: *supplied
+    bodies:
+      type: array
+      items:
+        $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context"
+        required: [apiVersion, kind, namespace, name]
+        properties: { apiVersion: { const: flow-bind.chthonios.org/v1 }, kind: { const: Direction }, namespace: { const: flow-bind-rs }, name: { enum: [no-unsafe, no-network, idempotent] } }

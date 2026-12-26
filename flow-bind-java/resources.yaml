@@ -60,6 +60,76 @@ spec:
 apiVersion: iac.chthonios.org/v1
 kind: Resource
 metadata:
+  name: naming
+  namespace: flow-bind-java
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "naming"
+    comment: "How names in the package are written. Without it, the language's standard direction applies."
+    domain: flow-bind-java:Profile
+    range: flow-bind:Direction
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: layout
+  namespace: flow-bind-java
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "layout"
+    comment: "How the package's files are laid out. Without it, the language's standard direction applies."
+    domain: flow-bind-java:Profile
+    range: flow-bind:Direction
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: tests
+  namespace: flow-bind-java
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "tests"
+    comment: "What the generated tests are written for. Without it, the language's standard direction applies."
+    domain: flow-bind-java:Profile
+    range: flow-bind:Direction
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: provides
+  namespace: flow-bind-java
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "provides"
+    comment: "For a provided interface, by its name: how the package answers it. An interface that isn't listed takes the language's standard direction, or is supplied where the language has none."
+    domain: flow-bind-java:Profile
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: bodies
+  namespace: flow-bind-java
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "bodies"
+    comment: "Directions for the author of every node that the generator can't write, in a flow bound with this profile."
+    domain: flow-bind-java:Profile
+    range: flow-bind:Direction
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
   name: java-21
   namespace: flow-bind-java
 spec:
@@ -71,3 +141,140 @@ spec:
   flow-bind:
     slot: "language"
     mode: "determined"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: standard-library
+  namespace: flow-bind-java
+spec:
+  rdf:
+    type: flow-bind:Direction
+  rdfs:
+    label: "standard library"
+    comment: "The interface is answered by the JDK's own library alone, with no dependency. Where the library can't answer for some arguments, the package gives no answer for them rather than a wrong one."
+  flow-bind:
+    slot: "provides"
+    mode: "determined"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: earlier-instant
+  namespace: flow-bind-java
+spec:
+  rdf:
+    type: flow-bind:Direction
+  rdfs:
+    label: "earlier instant"
+    comment: "Where a zone's clocks go back and a local time comes twice, the answer is the earlier of the two instants. A local time that the clocks skip has no answer."
+  flow-bind:
+    slot: "provides"
+    mode: "determined"
+    interface: "zone.to_instant"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: later-instant
+  namespace: flow-bind-java
+spec:
+  rdf:
+    type: flow-bind:Direction
+  rdfs:
+    label: "later instant"
+    comment: "Where a zone's clocks go back and a local time comes twice, the answer is the later of the two instants. A local time that the clocks skip has no answer."
+  flow-bind:
+    slot: "provides"
+    mode: "determined"
+    interface: "zone.to_instant"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: java-conventions
+  namespace: flow-bind-java
+spec:
+  rdf:
+    type: flow-bind:Direction
+  rdfs:
+    label: "Java conventions"
+    comment: "Names follow Java's conventions: packages are in lower case, classes are in capitalised words, methods and fields start in lower case with each later word capitalised, and constants are in upper case with underscores. A name that Java reserves gains a trailing underscore."
+  flow-bind:
+    slot: "naming"
+    mode: "determined"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: maven
+  namespace: flow-bind-java
+spec:
+  rdf:
+    type: flow-bind:Direction
+  rdfs:
+    label: "Maven"
+    comment: "The package is a Maven project. Its description is a file named pom.xml, its classes are under src/main/java, its tests are under src/test/java, and the fixtures the tests read are under src/test/resources."
+  flow-bind:
+    slot: "layout"
+    mode: "determined"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: junit-5
+  namespace: flow-bind-java
+spec:
+  rdf:
+    type: flow-bind:Direction
+  rdfs:
+    label: "JUnit 5"
+    comment: "The tests are written for JUnit 5 and are run by Maven's Surefire. Each fixture is a test of its own, made when the tests run, and named after its case. JUnit is needed only to run the tests, and the library depends on nothing."
+  flow-bind:
+    slot: "tests"
+    mode: "determined"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: standard-library-only
+  namespace: flow-bind-java
+spec:
+  rdf:
+    type: flow-bind:Direction
+  rdfs:
+    label: "standard library only"
+    comment: "Write the body with the JDK's own library alone. Use nothing that has to be added as a dependency."
+  flow-bind:
+    slot: "body"
+    mode: "instructed"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: no-network
+  namespace: flow-bind-java
+spec:
+  rdf:
+    type: flow-bind:Direction
+  rdfs:
+    label: "no network"
+    comment: "The body opens no network connection of any kind and looks up no host name. Whatever it needs from outside arrives in its input."
+  flow-bind:
+    slot: "body"
+    mode: "instructed"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: idempotent
+  namespace: flow-bind-java
+spec:
+  rdf:
+    type: flow-bind:Direction
+  rdfs:
+    label: "idempotent"
+    comment: "Running the body twice with one input leaves the world as running it once does, and gives the same output both times."
+  flow-bind:
+    slot: "body"
+    mode: "instructed"

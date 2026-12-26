@@ -2,7 +2,7 @@
 okf_version: "0.3"
 type: Reference
 title: How is a flow bound to Rust?
-description: Name Rust as the language a flow is emitted in, with the one direction this vocabulary supplies so far.
+description: Gather the directions for emitting flows as Rust in a profile, from the directions this vocabulary supplies.
 tags: [flow, binding, direction, profile, rust, vocabulary, chthonios]
 status: draft
 ---
@@ -13,8 +13,6 @@ Part of the [chthonios context reference](../context/index.md). The [Turtle voca
 
 This vocabulary supplies Rust's directions and the kind that gathers them. [`flow-bind`](../flow-bind/index.md) says what a direction and a binding are.
 
-It names the language and no more yet. No generator follows it, so the flow service refuses a binding whose profile is Rust's, by name.
-
 ## One kind
 
 `Profile` is under `flow-bind-rs.chthonios.org/v1`. A profile is a set of directions that many bindings share. It may be in any namespace, and a Binding names it in full.
@@ -23,8 +21,13 @@ It names the language and no more yet. No generator follows it, so the flow serv
 | --- | --- |
 | `language` | The `language` direction, `rust-2021`. Required |
 | `component` | The core's `library`. Required |
+| `naming`, `layout`, `tests` | One direction of that slot each |
+| `provides` | For a provided interface, by its name: a `provides` direction that answers it, or the core's `supplied` |
+| `bodies` | `body` directions for every node the generator can't write, in a flow bound with this profile |
 
-A profile has no other field yet. The server refuses a profile that gives one, and one that names another vocabulary's language.
+Each field takes only directions of its own slot, and only Rust's or the core's. The server refuses a profile that names any other. A profile has no `command` and no `api` yet, and the server refuses one that gives either.
+
+An interface that `provides` doesn't list takes the direction of what answers it: `standard-library` for `float.*`, `regex-crate` for `regex.*`, `sha2-crate` for `hash.sha256`, `flate2-crate` for `compress.*` and `chrono-tz-earlier-instant` for `zone.*`. Any other is `supplied`. A package depends on a crate only when its binding takes the direction that names it.
 
 ```yaml
 apiVersion: flow-bind-rs.chthonios.org/v1
@@ -36,6 +39,10 @@ spec:
   flow-bind-rs:
     language: { apiVersion: flow-bind.chthonios.org/v1, kind: Direction, namespace: flow-bind-rs, name: rust-2021 }
     component: { apiVersion: flow-bind.chthonios.org/v1, kind: Direction, namespace: flow-bind, name: library }
+    provides:
+      zone.to_instant: { apiVersion: flow-bind.chthonios.org/v1, kind: Direction, namespace: flow-bind-rs, name: chrono-tz-later-instant }
+    bodies:
+    - { apiVersion: flow-bind.chthonios.org/v1, kind: Direction, namespace: flow-bind-rs, name: no-network }
 ```
 
 ## The directions
@@ -44,4 +51,18 @@ Each is a `Direction` of `flow-bind.chthonios.org/v1` in the namespace `flow-bin
 
 | Direction | Slot | Mode | Says |
 | --- | --- | --- | --- |
-| `rust-2021` | `language` | `determined` | The package is written for the 2021 edition of Rust, and builds with the stable compiler |
+| `rust-2021` | `language` | `determined` | The package is written for the 2021 edition of Rust, builds with the stable compiler and has no unsafe code |
+| `rust-api-guidelines` | `naming` | `determined` | Names follow the Rust API Guidelines |
+| `cargo` | `layout` | `determined` | The package is a Cargo library, with modules under `src` and tests under `tests`. It depends on `num-bigint` 0.5.1 |
+| `cargo-test` | `tests` | `determined` | The tests are written for `cargo test`, and add no crate |
+| `standard-library` | `provides` | `determined` | Rust's standard library answers `float.*` |
+| `regex-crate` | `provides` | `determined` | The crate `regex` 1.13.2 answers `regex.*`. A replacement is read as the crate reads it: `$1` and `${name}` are groups, and `$$` is a dollar sign. A pattern it can't read has no answer |
+| `sha2-crate` | `provides` | `determined` | The crate `sha2` 0.11.3 answers `hash.sha256` |
+| `flate2-crate` | `provides` | `determined` | The crate `flate2` 1.1.11 answers `compress.*` |
+| `chrono-tz-earlier-instant` | `provides` | `determined` | The crates `chrono-tz` 0.10.4 and `chrono` 0.4.46 answer `zone.*`. A local time that comes twice gives the earlier instant. A local time or an instant of the year 2100 or later has no answer |
+| `chrono-tz-later-instant` | `provides` | `determined` | The same crates answer `zone.*`. A local time that comes twice gives the later instant |
+| `no-unsafe` | `body` | `instructed` | Write the body in safe Rust, with no panic |
+| `no-network` | `body` | `instructed` | The body opens no network connection |
+| `idempotent` | `body` | `instructed` | Running the body twice is as running it once |
+
+Rust's directions answer these interfaces: `regex.matches`, `regex.replace`, `float.add`, `float.sub`, `float.mul`, `float.div`, `float.sqrt`, `float.of_decimal`, `float.to_decimal`, `hash.sha256`, `compress.deflate`, `compress.inflate`, `zone.to_local` and `zone.to_instant`. Any other can only be `supplied`.

@@ -32,9 +32,79 @@ flow-bind-js:component a owl:ObjectProperty ;
     rdfs:comment "What the flow is emitted as. A library, until a surface is bound." ;
     rdfs:domain flow-bind-js:Profile ; rdfs:range flow-bind:Direction .
 
+flow-bind-js:naming a owl:ObjectProperty ;
+    rdfs:label "naming" ;
+    rdfs:comment "How names in the package are written. Without it, the language's standard direction applies." ;
+    rdfs:domain flow-bind-js:Profile ; rdfs:range flow-bind:Direction .
+
+flow-bind-js:layout a owl:ObjectProperty ;
+    rdfs:label "layout" ;
+    rdfs:comment "How the package's files are laid out. Without it, the language's standard direction applies." ;
+    rdfs:domain flow-bind-js:Profile ; rdfs:range flow-bind:Direction .
+
+flow-bind-js:tests a owl:ObjectProperty ;
+    rdfs:label "tests" ;
+    rdfs:comment "What the generated tests are written for. Without it, the language's standard direction applies." ;
+    rdfs:domain flow-bind-js:Profile ; rdfs:range flow-bind:Direction .
+
+flow-bind-js:provides a owl:DatatypeProperty ;
+    rdfs:label "provides" ;
+    rdfs:comment "For a provided interface, by its name: how the package answers it. An interface that isn't listed takes the language's standard direction, or is supplied where the language has none." ;
+    rdfs:domain flow-bind-js:Profile ; rdfs:range xsd:string .
+
+flow-bind-js:bodies a owl:ObjectProperty ;
+    rdfs:label "bodies" ;
+    rdfs:comment "Directions for the author of every node that the generator can't write, in a flow bound with this profile." ;
+    rdfs:domain flow-bind-js:Profile ; rdfs:range flow-bind:Direction .
+
 # The directions
 
 flow-bind-js:node-22 a flow-bind:Direction ;
     rdfs:label "Node 22" ;
     rdfs:comment "The package is written for Node 22 or later, as ES modules. It uses nothing that an earlier version lacks and nothing that a later one removes." ;
     flow-bind:slot "language" ; flow-bind:mode "determined" .
+
+flow-bind-js:runtime a flow-bind:Direction ;
+    rdfs:label "runtime" ;
+    rdfs:comment "The interface is answered by the package's own runtime, which imports nothing, so that it runs wherever web standards do. Where the runtime can't answer for some arguments, the package gives no answer for them rather than a wrong one. A regular expression is JavaScript's own RegExp in Unicode mode, and a replacement means what JavaScript's replace says: $1 is a group, $& the match and $$ a dollar sign. A pattern that JavaScript can't read has no answer. Nothing guards against a pattern that backtracks without end." ;
+    flow-bind:slot "provides" ; flow-bind:mode "determined" .
+
+flow-bind-js:earlier-instant a flow-bind:Direction ;
+    rdfs:label "earlier instant" ;
+    rdfs:comment "Where a zone's clocks go back and a local time comes twice, the answer is the earlier of the two instants. A local time that the clocks skip has no answer." ;
+    flow-bind:slot "provides" ; flow-bind:mode "determined" ; flow-bind:interface "zone.to_instant" .
+
+flow-bind-js:later-instant a flow-bind:Direction ;
+    rdfs:label "later instant" ;
+    rdfs:comment "Where a zone's clocks go back and a local time comes twice, the answer is the later of the two instants. A local time that the clocks skip has no answer." ;
+    flow-bind:slot "provides" ; flow-bind:mode "determined" ; flow-bind:interface "zone.to_instant" .
+
+flow-bind-js:camel-case a flow-bind:Direction ;
+    rdfs:label "camel case" ;
+    rdfs:comment "Functions and fields are named in camel case, classes in Pascal case and files in kebab case. A name that JavaScript won't take, or that would change what an object is, gains a trailing underscore, and two names that fall together are told apart by a number." ;
+    flow-bind:slot "naming" ; flow-bind:mode "determined" .
+
+flow-bind-js:package-exports a flow-bind:Direction ;
+    rdfs:label "package exports" ;
+    rdfs:comment "The package has a package.json that says its files are ES modules and lists what it exports. Its modules are in a folder named src and its tests are in a folder named test beside it." ;
+    flow-bind:slot "layout" ; flow-bind:mode "determined" .
+
+flow-bind-js:node-test a flow-bind:Direction ;
+    rdfs:label "Node test runner" ;
+    rdfs:comment "The tests are written for Node's own test runner and are found by its discovery. Nothing is installed to run them." ;
+    flow-bind:slot "tests" ; flow-bind:mode "determined" .
+
+flow-bind-js:web-standards-only a flow-bind:Direction ;
+    rdfs:label "web standards only" ;
+    rdfs:comment "Write the body with what web standards give alone. Use no module of Node's own and nothing that has to be installed." ;
+    flow-bind:slot "body" ; flow-bind:mode "instructed" .
+
+flow-bind-js:no-network a flow-bind:Direction ;
+    rdfs:label "no network" ;
+    rdfs:comment "The body opens no network connection of any kind and looks up no host name. Whatever it needs from outside arrives in its input." ;
+    flow-bind:slot "body" ; flow-bind:mode "instructed" .
+
+flow-bind-js:idempotent a flow-bind:Direction ;
+    rdfs:label "idempotent" ;
+    rdfs:comment "Running the body twice with one input leaves the world as running it once does, and gives the same output both times." ;
+    flow-bind:slot "body" ; flow-bind:mode "instructed" .

@@ -32,9 +32,79 @@ flow-bind-java:component a owl:ObjectProperty ;
     rdfs:comment "What the flow is emitted as. A library, until a surface is bound." ;
     rdfs:domain flow-bind-java:Profile ; rdfs:range flow-bind:Direction .
 
+flow-bind-java:naming a owl:ObjectProperty ;
+    rdfs:label "naming" ;
+    rdfs:comment "How names in the package are written. Without it, the language's standard direction applies." ;
+    rdfs:domain flow-bind-java:Profile ; rdfs:range flow-bind:Direction .
+
+flow-bind-java:layout a owl:ObjectProperty ;
+    rdfs:label "layout" ;
+    rdfs:comment "How the package's files are laid out. Without it, the language's standard direction applies." ;
+    rdfs:domain flow-bind-java:Profile ; rdfs:range flow-bind:Direction .
+
+flow-bind-java:tests a owl:ObjectProperty ;
+    rdfs:label "tests" ;
+    rdfs:comment "What the generated tests are written for. Without it, the language's standard direction applies." ;
+    rdfs:domain flow-bind-java:Profile ; rdfs:range flow-bind:Direction .
+
+flow-bind-java:provides a owl:DatatypeProperty ;
+    rdfs:label "provides" ;
+    rdfs:comment "For a provided interface, by its name: how the package answers it. An interface that isn't listed takes the language's standard direction, or is supplied where the language has none." ;
+    rdfs:domain flow-bind-java:Profile ; rdfs:range xsd:string .
+
+flow-bind-java:bodies a owl:ObjectProperty ;
+    rdfs:label "bodies" ;
+    rdfs:comment "Directions for the author of every node that the generator can't write, in a flow bound with this profile." ;
+    rdfs:domain flow-bind-java:Profile ; rdfs:range flow-bind:Direction .
+
 # The directions
 
 flow-bind-java:java-21 a flow-bind:Direction ;
     rdfs:label "Java 21" ;
     rdfs:comment "The package is written for Java 21 or later. It uses nothing that an earlier version lacks and nothing that a later one removes." ;
     flow-bind:slot "language" ; flow-bind:mode "determined" .
+
+flow-bind-java:standard-library a flow-bind:Direction ;
+    rdfs:label "standard library" ;
+    rdfs:comment "The interface is answered by the JDK's own library alone, with no dependency. Where the library can't answer for some arguments, the package gives no answer for them rather than a wrong one." ;
+    flow-bind:slot "provides" ; flow-bind:mode "determined" .
+
+flow-bind-java:earlier-instant a flow-bind:Direction ;
+    rdfs:label "earlier instant" ;
+    rdfs:comment "Where a zone's clocks go back and a local time comes twice, the answer is the earlier of the two instants. A local time that the clocks skip has no answer." ;
+    flow-bind:slot "provides" ; flow-bind:mode "determined" ; flow-bind:interface "zone.to_instant" .
+
+flow-bind-java:later-instant a flow-bind:Direction ;
+    rdfs:label "later instant" ;
+    rdfs:comment "Where a zone's clocks go back and a local time comes twice, the answer is the later of the two instants. A local time that the clocks skip has no answer." ;
+    flow-bind:slot "provides" ; flow-bind:mode "determined" ; flow-bind:interface "zone.to_instant" .
+
+flow-bind-java:java-conventions a flow-bind:Direction ;
+    rdfs:label "Java conventions" ;
+    rdfs:comment "Names follow Java's conventions: packages are in lower case, classes are in capitalised words, methods and fields start in lower case with each later word capitalised, and constants are in upper case with underscores. A name that Java reserves gains a trailing underscore." ;
+    flow-bind:slot "naming" ; flow-bind:mode "determined" .
+
+flow-bind-java:maven a flow-bind:Direction ;
+    rdfs:label "Maven" ;
+    rdfs:comment "The package is a Maven project. Its description is a file named pom.xml, its classes are under src/main/java, its tests are under src/test/java, and the fixtures the tests read are under src/test/resources." ;
+    flow-bind:slot "layout" ; flow-bind:mode "determined" .
+
+flow-bind-java:junit-5 a flow-bind:Direction ;
+    rdfs:label "JUnit 5" ;
+    rdfs:comment "The tests are written for JUnit 5 and are run by Maven's Surefire. Each fixture is a test of its own, made when the tests run, and named after its case. JUnit is needed only to run the tests, and the library depends on nothing." ;
+    flow-bind:slot "tests" ; flow-bind:mode "determined" .
+
+flow-bind-java:standard-library-only a flow-bind:Direction ;
+    rdfs:label "standard library only" ;
+    rdfs:comment "Write the body with the JDK's own library alone. Use nothing that has to be added as a dependency." ;
+    flow-bind:slot "body" ; flow-bind:mode "instructed" .
+
+flow-bind-java:no-network a flow-bind:Direction ;
+    rdfs:label "no network" ;
+    rdfs:comment "The body opens no network connection of any kind and looks up no host name. Whatever it needs from outside arrives in its input." ;
+    flow-bind:slot "body" ; flow-bind:mode "instructed" .
+
+flow-bind-java:idempotent a flow-bind:Direction ;
+    rdfs:label "idempotent" ;
+    rdfs:comment "Running the body twice with one input leaves the world as running it once does, and gives the same output both times." ;
+    flow-bind:slot "body" ; flow-bind:mode "instructed" .

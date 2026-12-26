@@ -27,3 +27,124 @@ spec:
   flow-bind:
     slot: language
     mode: determined
+---
+apiVersion: flow-bind.chthonios.org/v1
+kind: Direction
+metadata:
+  name: standard-library
+  namespace: flow-bind-java
+spec:
+  rdfs:
+    label: standard library
+    comment: The interface is answered by the JDK's own library alone, with no dependency. Where the library can't answer for some arguments, the package gives no answer for them rather than a wrong one.
+  flow-bind:
+    slot: provides
+    mode: determined
+---
+apiVersion: flow-bind.chthonios.org/v1
+kind: Direction
+metadata:
+  name: earlier-instant
+  namespace: flow-bind-java
+spec:
+  rdfs:
+    label: earlier instant
+    comment: Where a zone's clocks go back and a local time comes twice, the answer is the earlier of the two instants. A local time that the clocks skip has no answer.
+  flow-bind:
+    slot: provides
+    mode: determined
+    interface: zone.to_instant
+---
+apiVersion: flow-bind.chthonios.org/v1
+kind: Direction
+metadata:
+  name: later-instant
+  namespace: flow-bind-java
+spec:
+  rdfs:
+    label: later instant
+    comment: Where a zone's clocks go back and a local time comes twice, the answer is the later of the two instants. A local time that the clocks skip has no answer.
+  flow-bind:
+    slot: provides
+    mode: determined
+    interface: zone.to_instant
+---
+apiVersion: flow-bind.chthonios.org/v1
+kind: Direction
+metadata:
+  name: java-conventions
+  namespace: flow-bind-java
+spec:
+  rdfs:
+    label: Java conventions
+    comment: 'Names follow Java''s conventions: packages are in lower case, classes are in capitalised words, methods and fields start in lower case with each later word capitalised, and constants are in
+      upper case with underscores. A name that Java reserves gains a trailing underscore.'
+  flow-bind:
+    slot: naming
+    mode: determined
+---
+apiVersion: flow-bind.chthonios.org/v1
+kind: Direction
+metadata:
+  name: maven
+  namespace: flow-bind-java
+spec:
+  rdfs:
+    label: Maven
+    comment: The package is a Maven project. Its description is a file named pom.xml, its classes are under src/main/java, its tests are under src/test/java, and the fixtures the tests read are under src/test/resources.
+  flow-bind:
+    slot: layout
+    mode: determined
+---
+apiVersion: flow-bind.chthonios.org/v1
+kind: Direction
+metadata:
+  name: junit-5
+  namespace: flow-bind-java
+spec:
+  rdfs:
+    label: JUnit 5
+    comment: The tests are written for JUnit 5 and are run by Maven's Surefire. Each fixture is a test of its own, made when the tests run, and named after its case. JUnit is needed only to run the tests,
+      and the library depends on nothing.
+  flow-bind:
+    slot: tests
+    mode: determined
+---
+apiVersion: flow-bind.chthonios.org/v1
+kind: Direction
+metadata:
+  name: standard-library-only
+  namespace: flow-bind-java
+spec:
+  rdfs:
+    label: standard library only
+    comment: Write the body with the JDK's own library alone. Use nothing that has to be added as a dependency.
+  flow-bind:
+    slot: body
+    mode: instructed
+---
+apiVersion: flow-bind.chthonios.org/v1
+kind: Direction
+metadata:
+  name: no-network
+  namespace: flow-bind-java
+spec:
+  rdfs:
+    label: no network
+    comment: The body opens no network connection of any kind and looks up no host name. Whatever it needs from outside arrives in its input.
+  flow-bind:
+    slot: body
+    mode: instructed
+---
+apiVersion: flow-bind.chthonios.org/v1
+kind: Direction
+metadata:
+  name: idempotent
+  namespace: flow-bind-java
+spec:
+  rdfs:
+    label: idempotent
+    comment: Running the body twice with one input leaves the world as running it once does, and gives the same output both times.
+  flow-bind:
+    slot: body
+    mode: instructed

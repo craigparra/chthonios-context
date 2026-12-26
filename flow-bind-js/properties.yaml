@@ -39,3 +39,103 @@ spec:
       apiVersion: owl.chthonios.org/v1
       kind: Class
       name: Direction
+---
+apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
+  name: naming
+  namespace: flow-bind-js
+spec:
+  rdfs:
+    label: naming
+    comment: How names in the package are written. Without it, the language's standard direction applies.
+    domain:
+      namespace: flow-bind-js
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: Profile
+    range:
+      namespace: flow-bind
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: Direction
+---
+apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
+  name: layout
+  namespace: flow-bind-js
+spec:
+  rdfs:
+    label: layout
+    comment: How the package's files are laid out. Without it, the language's standard direction applies.
+    domain:
+      namespace: flow-bind-js
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: Profile
+    range:
+      namespace: flow-bind
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: Direction
+---
+apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
+  name: tests
+  namespace: flow-bind-js
+spec:
+  rdfs:
+    label: tests
+    comment: What the generated tests are written for. Without it, the language's standard direction applies.
+    domain:
+      namespace: flow-bind-js
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: Profile
+    range:
+      namespace: flow-bind
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: Direction
+---
+apiVersion: owl.chthonios.org/v1
+kind: DatatypeProperty
+metadata:
+  name: provides
+  namespace: flow-bind-js
+spec:
+  rdfs:
+    label: provides
+    comment: 'For a provided interface, by its name: how the package answers it. An interface that isn''t listed takes the language''s standard direction, or is supplied where the language has none.'
+    domain:
+      namespace: flow-bind-js
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: Profile
+    range:
+      namespace: xsd
+      apiVersion: rdfs.chthonios.org/v1
+      kind: Datatype
+      name: string
+---
+apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
+  name: bodies
+  namespace: flow-bind-js
+spec:
+  rdfs:
+    label: bodies
+    comment: Directions for the author of every node that the generator can't write, in a flow bound with this profile.
+    domain:
+      namespace: flow-bind-js
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: Profile
+    range:
+      namespace: flow-bind
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: Direction

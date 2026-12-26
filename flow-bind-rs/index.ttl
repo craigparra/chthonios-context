@@ -32,9 +32,94 @@ flow-bind-rs:component a owl:ObjectProperty ;
     rdfs:comment "What the flow is emitted as. A library, until a surface is bound." ;
     rdfs:domain flow-bind-rs:Profile ; rdfs:range flow-bind:Direction .
 
+flow-bind-rs:naming a owl:ObjectProperty ;
+    rdfs:label "naming" ;
+    rdfs:comment "How names in the package are written. Without it, the language's standard direction applies." ;
+    rdfs:domain flow-bind-rs:Profile ; rdfs:range flow-bind:Direction .
+
+flow-bind-rs:layout a owl:ObjectProperty ;
+    rdfs:label "layout" ;
+    rdfs:comment "How the package's files are laid out. Without it, the language's standard direction applies." ;
+    rdfs:domain flow-bind-rs:Profile ; rdfs:range flow-bind:Direction .
+
+flow-bind-rs:tests a owl:ObjectProperty ;
+    rdfs:label "tests" ;
+    rdfs:comment "What the generated tests are written for. Without it, the language's standard direction applies." ;
+    rdfs:domain flow-bind-rs:Profile ; rdfs:range flow-bind:Direction .
+
+flow-bind-rs:provides a owl:DatatypeProperty ;
+    rdfs:label "provides" ;
+    rdfs:comment "For a provided interface, by its name: how the package answers it. An interface that isn't listed takes the language's standard direction, or is supplied where the language has none." ;
+    rdfs:domain flow-bind-rs:Profile ; rdfs:range xsd:string .
+
+flow-bind-rs:bodies a owl:ObjectProperty ;
+    rdfs:label "bodies" ;
+    rdfs:comment "Directions for the author of every node that the generator can't write, in a flow bound with this profile." ;
+    rdfs:domain flow-bind-rs:Profile ; rdfs:range flow-bind:Direction .
+
 # The directions
 
 flow-bind-rs:rust-2021 a flow-bind:Direction ;
     rdfs:label "Rust 2021" ;
-    rdfs:comment "The package is written for the 2021 edition of Rust, and builds with the stable compiler. It uses nothing that needs a nightly one." ;
+    rdfs:comment "The package is written for the 2021 edition of Rust, and builds with the stable compiler. It uses nothing that needs a nightly one, and has no unsafe code." ;
     flow-bind:slot "language" ; flow-bind:mode "determined" .
+
+flow-bind-rs:rust-api-guidelines a flow-bind:Direction ;
+    rdfs:label "Rust API Guidelines" ;
+    rdfs:comment "Names follow the Rust API Guidelines: modules, functions and fields are in lower case with underscores, types and variants are in capitalised words, and constants are in upper case. A name that Rust reserves is written as a raw identifier, and the four that can't be gain a trailing underscore." ;
+    flow-bind:slot "naming" ; flow-bind:mode "determined" .
+
+flow-bind-rs:cargo a flow-bind:Direction ;
+    rdfs:label "Cargo" ;
+    rdfs:comment "The package is a Cargo library. Its manifest names every crate it uses with an exact version, and always the crate num-bigint, version 0.5.1, which holds its whole numbers. Its modules are in a folder named src, with one for each flow, and its tests are in a folder named tests with their fixtures beside them." ;
+    flow-bind:slot "layout" ; flow-bind:mode "determined" .
+
+flow-bind-rs:cargo-test a flow-bind:Direction ;
+    rdfs:label "cargo test" ;
+    rdfs:comment "The tests are written for Cargo's own test runner. They read their fixtures with the package's own reader of JSON, so no crate is added to run them." ;
+    flow-bind:slot "tests" ; flow-bind:mode "determined" .
+
+flow-bind-rs:standard-library a flow-bind:Direction ;
+    rdfs:label "standard library" ;
+    rdfs:comment "The interface is answered by Rust's standard library alone, with no crate added. It answers the interfaces of floating-point arithmetic, and no other." ;
+    flow-bind:slot "provides" ; flow-bind:mode "determined" .
+
+flow-bind-rs:regex-crate a flow-bind:Direction ;
+    rdfs:label "regex crate" ;
+    rdfs:comment "The interface is answered by the crate regex, version 1.13.2, which the package then depends on. It answers the interfaces of regular expressions. A pattern and a replacement are read as the crate reads them, which is not as every language does: in a replacement, $1 and ${name} stand for a group and $$ for a dollar sign. A pattern the crate can't read, such as one with a backreference or a look-around, has no answer rather than a wrong one." ;
+    flow-bind:slot "provides" ; flow-bind:mode "determined" .
+
+flow-bind-rs:sha2-crate a flow-bind:Direction ;
+    rdfs:label "sha2 crate" ;
+    rdfs:comment "The interface is answered by the crate sha2, version 0.11.3, which the package then depends on. It answers the interface that hashes bytes with SHA-256." ;
+    flow-bind:slot "provides" ; flow-bind:mode "determined" .
+
+flow-bind-rs:flate2-crate a flow-bind:Direction ;
+    rdfs:label "flate2 crate" ;
+    rdfs:comment "The interface is answered by the crate flate2, version 1.1.11, which the package then depends on. It answers the interfaces that compress bytes and restore them. Bytes that aren't one whole compressed stream have no answer." ;
+    flow-bind:slot "provides" ; flow-bind:mode "determined" .
+
+flow-bind-rs:chrono-tz-earlier-instant a flow-bind:Direction ;
+    rdfs:label "chrono-tz, earlier instant" ;
+    rdfs:comment "The interface is answered by the crates chrono-tz, version 0.10.4, and chrono, version 0.4.46, which the package then depends on. They answer the interfaces of time zones. Where a zone's clocks go back and a local time comes twice, the answer is the earlier of the two instants. A local time that the clocks skip has no answer. The crate's rules for a zone end with the year 2099, so a local time or an instant of the year 2100 or later has no answer either. Before a zone's first rule, the answer is the zone's local mean time." ;
+    flow-bind:slot "provides" ; flow-bind:mode "determined" .
+
+flow-bind-rs:chrono-tz-later-instant a flow-bind:Direction ;
+    rdfs:label "chrono-tz, later instant" ;
+    rdfs:comment "The interface is answered by the crates chrono-tz, version 0.10.4, and chrono, version 0.4.46, which the package then depends on. They answer the interfaces of time zones. Where a zone's clocks go back and a local time comes twice, the answer is the later of the two instants. A local time that the clocks skip has no answer. The crate's rules for a zone end with the year 2099, so a local time or an instant of the year 2100 or later has no answer either. Before a zone's first rule, the answer is the zone's local mean time." ;
+    flow-bind:slot "provides" ; flow-bind:mode "determined" .
+
+flow-bind-rs:no-unsafe a flow-bind:Direction ;
+    rdfs:label "no unsafe" ;
+    rdfs:comment "Write the body in safe Rust alone. It has no unsafe block, and it returns a failure where it can't answer and never panics." ;
+    flow-bind:slot "body" ; flow-bind:mode "instructed" .
+
+flow-bind-rs:no-network a flow-bind:Direction ;
+    rdfs:label "no network" ;
+    rdfs:comment "The body opens no network connection of any kind and looks up no host name. Whatever it needs from outside arrives in its input." ;
+    flow-bind:slot "body" ; flow-bind:mode "instructed" .
+
+flow-bind-rs:idempotent a flow-bind:Direction ;
+    rdfs:label "idempotent" ;
+    rdfs:comment "Running the body twice with one input leaves the world as running it once does, and gives the same output both times." ;
+    flow-bind:slot "body" ; flow-bind:mode "instructed" .

@@ -2,7 +2,7 @@
 okf_version: "0.3"
 type: Reference
 title: How is a flow bound to Java?
-description: Name Java as the language a flow is emitted in, with the one direction this vocabulary supplies so far.
+description: Gather the directions for emitting flows as Java in a profile, from the directions this vocabulary supplies.
 tags: [flow, binding, direction, profile, java, vocabulary, chthonios]
 status: draft
 ---
@@ -13,7 +13,7 @@ Part of the [chthonios context reference](../context/index.md). The [Turtle voca
 
 This vocabulary supplies Java's directions and the kind that gathers them. [`flow-bind`](../flow-bind/index.md) says what a direction and a binding are.
 
-It names the language and no more yet. No generator follows it, so the flow service refuses a binding whose profile is Java's, by name.
+A binding with a Java profile names its package as Java does: two segments or more with a dot between, such as `flows.fadingecho`. Each segment is of small letters and digits, starts with a letter, and is no word Java keeps. The Maven group is all but the last segment, and the artifact is the last.
 
 ## One kind
 
@@ -23,8 +23,13 @@ It names the language and no more yet. No generator follows it, so the flow serv
 | --- | --- |
 | `language` | The `language` direction, `java-21`. Required |
 | `component` | The core's `library`. Required |
+| `naming`, `layout`, `tests` | One direction of that slot each |
+| `provides` | For a provided interface, by its name: a `provides` direction, or the core's `supplied` |
+| `bodies` | `body` directions for every node the generator can't write, in a flow bound with this profile |
 
-A profile has no other field yet. The server refuses a profile that gives one, and one that names another vocabulary's language.
+Each field takes only directions of its own slot, and only Java's or the core's. The server refuses a profile that names any other. A profile has no `command` and no `api` yet, and the server refuses one that gives either.
+
+An interface that `provides` doesn't list takes `standard-library` where Java's library answers it, and `supplied` where it doesn't. `zone.to_instant` takes `earlier-instant`.
 
 ```yaml
 apiVersion: flow-bind-java.chthonios.org/v1
@@ -36,6 +41,10 @@ spec:
   flow-bind-java:
     language: { apiVersion: flow-bind.chthonios.org/v1, kind: Direction, namespace: flow-bind-java, name: java-21 }
     component: { apiVersion: flow-bind.chthonios.org/v1, kind: Direction, namespace: flow-bind, name: library }
+    provides:
+      zone.to_instant: { apiVersion: flow-bind.chthonios.org/v1, kind: Direction, namespace: flow-bind-java, name: later-instant }
+    bodies:
+    - { apiVersion: flow-bind.chthonios.org/v1, kind: Direction, namespace: flow-bind-java, name: no-network }
 ```
 
 ## The directions
@@ -45,3 +54,18 @@ Each is a `Direction` of `flow-bind.chthonios.org/v1` in the namespace `flow-bin
 | Direction | Slot | Mode | Says |
 | --- | --- | --- | --- |
 | `java-21` | `language` | `determined` | The package is written for Java 21 or later |
+| `standard-library` | `provides` | `determined` | The interface is answered by the JDK's own library alone |
+| `earlier-instant` | `provides`, for `zone.to_instant` | `determined` | A local time that comes twice gives the earlier instant |
+| `later-instant` | `provides`, for `zone.to_instant` | `determined` | A local time that comes twice gives the later instant |
+| `java-conventions` | `naming` | `determined` | Names follow Java's conventions |
+| `maven` | `layout` | `determined` | The package is a Maven project, with its classes, tests and fixtures where Maven looks for them |
+| `junit-5` | `tests` | `determined` | The tests are written for JUnit 5, and Maven's Surefire runs them |
+| `standard-library-only` | `body` | `instructed` | Write the body with the JDK's own library alone |
+| `no-network` | `body` | `instructed` | The body opens no network connection |
+| `idempotent` | `body` | `instructed` | Running the body twice is as running it once |
+
+Java's library answers these interfaces: `regex.matches`, `regex.replace`, `float.add`, `float.sub`, `float.mul`, `float.div`, `float.sqrt`, `float.of_decimal`, `float.to_decimal`, `hash.sha256`, `compress.deflate`, `compress.inflate`, `zone.to_local` and `zone.to_instant`. Any other can only be `supplied`. A pattern of `regex.matches` and `regex.replace` is written as Java reads one.
+
+The replacement of `regex.replace` is written as Java reads one too: `$1` is the first group. Write a plain `$` as `\$` and a plain `\` as `\\`. A replacement Java can't read has no answer.
+
+The zone of `zone.to_local` and `zone.to_instant` is a named zone, such as `Europe/Stockholm`, or an offset, such as `+02:00`. Python's library takes only a named zone.
