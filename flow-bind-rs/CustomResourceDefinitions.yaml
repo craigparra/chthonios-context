@@ -610,6 +610,42 @@ spec:
                       enum:
                       - cargo-test
                   description: What the generated tests are written for. Without it, the language's standard direction applies. (flow-bind-rs:tests, domain flow-bind-rs:Profile, range flow-bind:Direction)
+                command:
+                  $ref: https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context
+                  required:
+                  - apiVersion
+                  - kind
+                  - namespace
+                  - name
+                  properties:
+                    apiVersion:
+                      const: flow-bind.chthonios.org/v1
+                    kind:
+                      const: Direction
+                    namespace:
+                      const: flow-bind-rs
+                    name:
+                      enum:
+                      - clap
+                  description: How a command line is built, for a binding that has one. Without it, a binding can have no command. (flow-bind-rs:command, domain flow-bind-rs:Profile, range flow-bind:Direction)
+                api:
+                  $ref: https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context
+                  required:
+                  - apiVersion
+                  - kind
+                  - namespace
+                  - name
+                  properties:
+                    apiVersion:
+                      const: flow-bind.chthonios.org/v1
+                    kind:
+                      const: Direction
+                    namespace:
+                      const: flow-bind-rs
+                    name:
+                      enum:
+                      - axum
+                  description: How an API is built, for a binding that has one. Without it, a binding can have no API. (flow-bind-rs:api, domain flow-bind-rs:Profile, range flow-bind:Direction)
                 provides:
                   type: object
                   propertyNames:

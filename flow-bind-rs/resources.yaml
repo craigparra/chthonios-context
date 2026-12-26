@@ -102,6 +102,34 @@ spec:
 apiVersion: iac.chthonios.org/v1
 kind: Resource
 metadata:
+  name: command
+  namespace: flow-bind-rs
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "command"
+    comment: "How a command line is built, for a binding that has one. Without it, a binding can have no command."
+    domain: flow-bind-rs:Profile
+    range: flow-bind:Direction
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: api
+  namespace: flow-bind-rs
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "api"
+    comment: "How an API is built, for a binding that has one. Without it, a binding can have no API."
+    domain: flow-bind-rs:Profile
+    range: flow-bind:Direction
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
   name: provides
   namespace: flow-bind-rs
 spec:
@@ -275,6 +303,36 @@ spec:
     comment: "The interface is answered by the crates chrono-tz, version 0.10.4, and chrono, version 0.4.46, which the package then depends on. They answer the interfaces of time zones. Where a zone's clocks go back and a local time comes twice, the answer is the later of the two instants. A local time that the clocks skip has no answer. The crate's rules for a zone end with the year 2099, so a local time or an instant of the year 2100 or later has no answer either. Before a zone's first rule, the answer is the zone's local mean time."
   flow-bind:
     slot: "provides"
+    mode: "determined"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: clap
+  namespace: flow-bind-rs
+spec:
+  rdf:
+    type: flow-bind:Direction
+  rdfs:
+    label: "clap"
+    comment: "A command line is built with the builder of the crate clap, version 4.6.10, and is a binary of the package. Each field of the flow's input is a switch, plain text follows the switches or arrives on standard input, and the exit code says how the run rested. The crate is behind the package's feature cli, which is on unless whoever builds the package turns it off, so the library can be built without it."
+  flow-bind:
+    slot: "command"
+    mode: "determined"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: axum
+  namespace: flow-bind-rs
+spec:
+  rdf:
+    type: flow-bind:Direction
+  rdfs:
+    label: "axum"
+    comment: "An API is a function that gives a Router of the crate axum, version 0.8.9, with a route for each operation. Whoever calls it serves the router: the package binds no port. A flow is run as blocking work of the crate tokio, version 1.55.0. The router serves the OpenAPI description the generator wrote, takes JSON, takes plain text where the binding names a content field, and its status says how the run rested. Both crates are behind the package's feature api, which is on unless whoever builds the package turns it off, so the library can be built without them. The API's tests call the router in the test's own process, with the crates tower, version 0.5.3, and http-body-util, version 0.1.5."
+  flow-bind:
+    slot: "api"
     mode: "determined"
 ---
 apiVersion: iac.chthonios.org/v1

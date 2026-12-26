@@ -157,6 +157,37 @@ spec:
 apiVersion: flow-bind.chthonios.org/v1
 kind: Direction
 metadata:
+  name: clap
+  namespace: flow-bind-rs
+spec:
+  rdfs:
+    label: clap
+    comment: A command line is built with the builder of the crate clap, version 4.6.10, and is a binary of the package. Each field of the flow's input is a switch, plain text follows the switches or arrives
+      on standard input, and the exit code says how the run rested. The crate is behind the package's feature cli, which is on unless whoever builds the package turns it off, so the library can be built
+      without it.
+  flow-bind:
+    slot: command
+    mode: determined
+---
+apiVersion: flow-bind.chthonios.org/v1
+kind: Direction
+metadata:
+  name: axum
+  namespace: flow-bind-rs
+spec:
+  rdfs:
+    label: axum
+    comment: 'An API is a function that gives a Router of the crate axum, version 0.8.9, with a route for each operation. Whoever calls it serves the router: the package binds no port. A flow is run as
+      blocking work of the crate tokio, version 1.55.0. The router serves the OpenAPI description the generator wrote, takes JSON, takes plain text where the binding names a content field, and its status
+      says how the run rested. Both crates are behind the package''s feature api, which is on unless whoever builds the package turns it off, so the library can be built without them. The API''s tests call
+      the router in the test''s own process, with the crates tower, version 0.5.3, and http-body-util, version 0.1.5.'
+  flow-bind:
+    slot: api
+    mode: determined
+---
+apiVersion: flow-bind.chthonios.org/v1
+kind: Direction
+metadata:
   name: no-unsafe
   namespace: flow-bind-rs
 spec:
