@@ -26,7 +26,8 @@ def directions(vocab):
 class DirectionsTest(unittest.TestCase):
     def test_there_is_a_core_and_a_language(self):
         self.assertIn("flow-bind", BINDS)
-        self.assertIn("flow-bind-py", BINDS)
+        for language in ("flow-bind-py", "flow-bind-js", "flow-bind-java", "flow-bind-rs"):
+            self.assertIn(language, BINDS)
         self.assertLess(VOCABS.index("flow"), VOCABS.index("flow-bind"))
         for v in BINDS[1:]:
             self.assertLess(VOCABS.index("flow-bind"), VOCABS.index(v), "a language's vocabulary builds on the core")
@@ -81,7 +82,8 @@ class DirectionsTest(unittest.TestCase):
 
         for v in BINDS[1:]:
             shape = yaml.safe_load((ROOT / v / "shape.yaml").read_text())["Profile"]["properties"]
-            listed = {slot: names(shape[field], v) for field, slot in fields.items()}
+            # A field the profile doesn't have yet lists none.
+            listed = {slot: found for field, slot in fields.items() if (found := names(shape.get(field, {}), v))}
             have = {}
             for d in directions(v):
                 have.setdefault(d["spec"]["flow-bind"]["slot"], set()).add(d["metadata"]["name"])
@@ -92,8 +94,27 @@ class DirectionsTest(unittest.TestCase):
         for v in BINDS[1:]:
             slots = {d["spec"]["flow-bind"]["slot"] for d in directions(v)}
             with self.subTest(v):
+                if slots == {"language"}:
+                    continue  # It is named, and no generator follows it yet.
                 self.assertLessEqual(NEEDED, slots)
                 self.assertLessEqual(slots, SLOTS - {"component"})
+
+    def test_each_language_has_one_language_direction(self):
+        """A profile's language says which vocabulary the rest of it is of, so a vocabulary has one."""
+        for v in BINDS[1:]:
+            with self.subTest(v):
+                self.assertEqual(len([d for d in directions(v) if d["spec"]["flow-bind"]["slot"] == "language"]), 1)
+
+    def test_a_named_language_refuses_what_it_has_no_direction_for(self):
+        """Its profile has only the fields it has directions for, so the server refuses the rest when it is written."""
+        fields = {"naming", "layout", "tests", "command", "api", "provides", "bodies"}
+        for v in BINDS[1:]:
+            slots = {d["spec"]["flow-bind"]["slot"] for d in directions(v)}
+            if slots != {"language"}:
+                continue
+            declared = {d["metadata"]["name"] for d in yaml.load_all((ROOT / v / "properties.yaml").read_text(), Loader=yaml.CSafeLoader) if d}
+            with self.subTest(v):
+                self.assertEqual(declared & fields, set())
 
 
 if __name__ == "__main__":

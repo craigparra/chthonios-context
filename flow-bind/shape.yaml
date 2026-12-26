@@ -28,8 +28,9 @@ Binding:
   properties:
     binds: *flow
     profile: *profile
-    # A record of an emit is named after the binding, and the server limits a name's length.
-    package: { type: string, pattern: '^[a-z][a-z0-9_]{0,62}$' }
+    # A record of an emit is named after the binding, and the server limits a name's length. A language's own rule for
+    # a package's name is below, by the profile's vocabulary.
+    package: { type: string, pattern: '^[a-z][a-z0-9_.-]{0,62}$' }
     exports:
       type: array
       items:
@@ -78,6 +79,11 @@ Binding:
           properties:
             name: { pattern: '^[a-z][a-z0-9-]{0,62}$' }
             operations: { maxItems: 1 }
+  # A package is named as its language names one. A language with no rule here takes the general one above, and the
+  # flow service's program, which knows each language's, refuses the rest.
+  allOf:
+  - if: { required: [profile], properties: { profile: { required: [apiVersion], properties: { apiVersion: { const: flow-bind-py.chthonios.org/v1 } } } } }
+    then: { properties: { package: { pattern: '^[a-z][a-z0-9_]{0,62}$' } } }
 
 Direction:
   required: [slot, mode]

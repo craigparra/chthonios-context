@@ -98,7 +98,8 @@ FlowEmit:
       required: [apiVersion, kind, name]
       properties: { apiVersion: { const: flow-bind.chthonios.org/v1 }, kind: { const: Binding } }
     bindingDigest: { type: string, pattern: '^[0-9a-f]{64}$' }
-    package: { type: string, pattern: '^[a-z][a-z0-9_]{0,62}$' }
+    # As a binding's: each language names a package its own way.
+    package: { type: string, pattern: '^[a-z][a-z0-9_.-]{0,62}$' }
     graph: { type: string, pattern: '^[0-9a-f]{64}$' }
     output: { type: string, pattern: '^[0-9a-f]{64}$' }
     generator: { type: string, minLength: 1 }

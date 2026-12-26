@@ -1,0 +1,40 @@
+PREFIX flow-bind-java: <https://chthonios.org/ns/flow-bind-java#>
+PREFIX flow-bind: <https://chthonios.org/ns/flow-bind#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX owl:     <http://www.w3.org/2002/07/owl#>
+PREFIX prov:    <http://www.w3.org/ns/prov#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX vann:    <http://purl.org/vocab/vann/>
+PREFIX xsd:     <http://www.w3.org/2001/XMLSchema#>
+
+<https://chthonios.org/ns/flow-bind-java>
+    a owl:Ontology ;
+    dcterms:title "Flow binding vocabulary for Java" ;
+    dcterms:description "The directions a flow can be given when it is emitted as Java, and the profiles that gather them." ;
+    vann:preferredNamespacePrefix "flow-bind-java" ;
+    vann:preferredNamespaceUri "https://chthonios.org/ns/flow-bind-java#" ;
+    owl:versionInfo "0.1.0" .
+
+# Profiles
+
+flow-bind-java:Profile a owl:Class ;
+    rdfs:subClassOf prov:Plan ;
+    rdfs:label "profile" ;
+    rdfs:comment "A set of directions for emitting flows as Java, which many bindings share. It refers to directions and holds no text of its own." .
+
+flow-bind-java:language a owl:ObjectProperty ;
+    rdfs:label "language" ;
+    rdfs:comment "The version of Java the package is written for." ;
+    rdfs:domain flow-bind-java:Profile ; rdfs:range flow-bind:Direction .
+
+flow-bind-java:component a owl:ObjectProperty ;
+    rdfs:label "component" ;
+    rdfs:comment "What the flow is emitted as. A library, until a surface is bound." ;
+    rdfs:domain flow-bind-java:Profile ; rdfs:range flow-bind:Direction .
+
+# The directions
+
+flow-bind-java:java-21 a flow-bind:Direction ;
+    rdfs:label "Java 21" ;
+    rdfs:comment "The package is written for Java 21 or later. It uses nothing that an earlier version lacks and nothing that a later one removes." ;
+    flow-bind:slot "language" ; flow-bind:mode "determined" .

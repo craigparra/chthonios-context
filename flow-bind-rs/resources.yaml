@@ -1,0 +1,73 @@
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: flow-bind-rs
+  namespace: flow-bind-rs
+spec:
+  rdf:
+    type: owl:Ontology
+  dcterms:
+    title: "Flow binding vocabulary for Rust"
+    description: "The directions a flow can be given when it is emitted as Rust, and the profiles that gather them."
+  vann:
+    preferredNamespacePrefix: "flow-bind-rs"
+    preferredNamespaceUri: "https://chthonios.org/ns/flow-bind-rs#"
+  owl:
+    versionInfo: "0.1.0"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Profile
+  namespace: flow-bind-rs
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: prov:Plan
+    label: "profile"
+    comment: "A set of directions for emitting flows as Rust, which many bindings share. It refers to directions and holds no text of its own."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: language
+  namespace: flow-bind-rs
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "language"
+    comment: "The edition of Rust the package is written for."
+    domain: flow-bind-rs:Profile
+    range: flow-bind:Direction
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: component
+  namespace: flow-bind-rs
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "component"
+    comment: "What the flow is emitted as. A library, until a surface is bound."
+    domain: flow-bind-rs:Profile
+    range: flow-bind:Direction
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: rust-2021
+  namespace: flow-bind-rs
+spec:
+  rdf:
+    type: flow-bind:Direction
+  rdfs:
+    label: "Rust 2021"
+    comment: "The package is written for the 2021 edition of Rust, and builds with the stable compiler. It uses nothing that needs a nightly one."
+  flow-bind:
+    slot: "language"
+    mode: "determined"

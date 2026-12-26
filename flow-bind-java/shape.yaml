@@ -1,0 +1,16 @@
+# What the schema of a Java profile holds beyond what the Turtle says. tools/generate-crds.groovy merges it into the
+# kind's flow-bind-java group. Each field takes only the directions of its own slot, by name, so a profile that names
+# another is refused when it is written. A profile has a field only once the vocabulary has a direction for it. Keep it
+# in step with index.ttl and with the generator's rows in chthonios-context-flow-server: tools/test_directions.py here
+# and there fail when they differ.
+Profile:
+  required: [language, component]
+  properties:
+    language:
+      $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context"
+      required: [apiVersion, kind, namespace, name]
+      properties: { apiVersion: { const: flow-bind.chthonios.org/v1 }, kind: { const: Direction }, namespace: { const: flow-bind-java }, name: { enum: [java-21] } }
+    component:
+      $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context"
+      required: [apiVersion, kind, namespace, name]
+      properties: { apiVersion: { const: flow-bind.chthonios.org/v1 }, kind: { const: Direction }, namespace: { const: flow-bind }, name: { const: library } }

@@ -742,3 +742,102 @@ spec:
       kind: Direction
       namespace: flow-bind-py
       name: fastapi
+---
+apiVersion: flow-bind-js.chthonios.org/v1
+kind: Profile
+metadata:
+  name: javascript-library
+spec:
+  flow-bind-js:
+    language:
+      apiVersion: flow-bind.chthonios.org/v1
+      kind: Direction
+      namespace: flow-bind-js
+      name: node-22
+    component:
+      apiVersion: flow-bind.chthonios.org/v1
+      kind: Direction
+      namespace: flow-bind
+      name: library
+---
+apiVersion: flow-bind-java.chthonios.org/v1
+kind: Profile
+metadata:
+  name: java-library
+spec:
+  flow-bind-java:
+    language:
+      apiVersion: flow-bind.chthonios.org/v1
+      kind: Direction
+      namespace: flow-bind-java
+      name: java-21
+    component:
+      apiVersion: flow-bind.chthonios.org/v1
+      kind: Direction
+      namespace: flow-bind
+      name: library
+---
+apiVersion: flow-bind-rs.chthonios.org/v1
+kind: Profile
+metadata:
+  name: rust-library
+spec:
+  flow-bind-rs:
+    language:
+      apiVersion: flow-bind.chthonios.org/v1
+      kind: Direction
+      namespace: flow-bind-rs
+      name: rust-2021
+    component:
+      apiVersion: flow-bind.chthonios.org/v1
+      kind: Direction
+      namespace: flow-bind
+      name: library
+---
+apiVersion: flow-bind.chthonios.org/v1
+kind: Binding
+metadata:
+  name: echo-javascript
+spec:
+  flow-bind:
+    binds:
+      apiVersion: flow.chthonios.org/v1
+      kind: Flow
+      name: f
+    profile:
+      apiVersion: flow-bind-js.chthonios.org/v1
+      kind: Profile
+      namespace: profiles
+      name: javascript-library
+    package: fading-echo
+    exports:
+    - name: echo
+      flows:
+      - apiVersion: flow.chthonios.org/v1
+        kind: Flow
+        name: f
+      - apiVersion: flow.chthonios.org/v1
+        kind: Flow
+        name: g
+---
+apiVersion: flow.chthonios.org/v1
+kind: FlowEmit
+metadata:
+  name: echo-javascript
+spec:
+  flow:
+    emits:
+      apiVersion: flow.chthonios.org/v1
+      kind: Flow
+      name: f
+    binding:
+      apiVersion: flow-bind.chthonios.org/v1
+      kind: Binding
+      name: echo-python
+    bindingDigest: 5d1205d9e990aafa9d2f468c25f02390119a750a2cdaa25bb3d0d47b25242b6c
+    package: fading-echo
+    graph: 0119a750a2cdaa25bb3d0d47b25242b6c5d1205d9e990aafa9d2f468c25f0239
+    output: 9320f52c864f2d9afaa099e9d5021d5c6b24252b74d0d3bb52aadc2a057a9110
+    generator: 0.3.0
+    verdict: sound
+    computedBy: chthonios-context-flow-server 0.1.0, 2026-12-24T00:00:00Z

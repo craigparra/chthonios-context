@@ -12,9 +12,10 @@ const root = fileURLToPath(new URL('../..', import.meta.url));
 
 test('lesson follows claim in vocabulary load order', () => {
   const v = readVocabularies(root);
-  assert.equal(v.length, 49);
+  assert.equal(v.length, 52);
   assert.equal(v[0], 'rdfs');
-  assert.deepEqual(v.slice(-9), ['kit', 'agent', 'memory', 'commitment', 'claim', 'lesson', 'flow', 'flow-bind', 'flow-bind-py']);
+  assert.deepEqual(v.slice(-12), ['kit', 'agent', 'memory', 'commitment', 'claim', 'lesson', 'flow', 'flow-bind', 'flow-bind-py',
+    'flow-bind-js', 'flow-bind-java', 'flow-bind-rs']);
 });
 
 test('the BACM vocabularies load together, with bacm-vdml last, before togaf', () => {

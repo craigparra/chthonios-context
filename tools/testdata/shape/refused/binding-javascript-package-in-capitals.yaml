@@ -1,0 +1,25 @@
+apiVersion: flow-bind.chthonios.org/v1
+kind: Binding
+metadata:
+  name: echo-javascript
+spec:
+  flow-bind:
+    binds:
+      apiVersion: flow.chthonios.org/v1
+      kind: Flow
+      name: f
+    profile:
+      apiVersion: flow-bind-js.chthonios.org/v1
+      kind: Profile
+      namespace: profiles
+      name: javascript-library
+    package: Fading
+    exports:
+    - name: echo
+      flows:
+      - apiVersion: flow.chthonios.org/v1
+        kind: Flow
+        name: f
+      - apiVersion: flow.chthonios.org/v1
+        kind: Flow
+        name: g

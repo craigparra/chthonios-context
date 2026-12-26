@@ -13,7 +13,7 @@ Part of the [chthonios context reference](../context/index.md). The [Turtle voca
 
 A [flow](../flow/index.md) says what a program does and nothing about a language. A binding says what the flow is emitted as. It gives directions, and it never holds source in the target language.
 
-This vocabulary is the core that every language shares. Each language has a vocabulary of its own, named `flow-bind-<language>`, with its directions and its profiles. [`flow-bind-py`](../flow-bind-py/index.md) is Python's.
+This vocabulary is the core that every language shares. Each language has a vocabulary of its own, named `flow-bind-<language>`, with its directions and its profiles. [`flow-bind-py`](../flow-bind-py/index.md) is Python's, and the generator follows it. [`flow-bind-js`](../flow-bind-js/index.md), [`flow-bind-java`](../flow-bind-java/index.md) and [`flow-bind-rs`](../flow-bind-rs/index.md) name JavaScript, Java and Rust, which no generator follows yet.
 
 ## Two kinds
 
@@ -55,7 +55,7 @@ A binding is in its flow's namespace.
 | --- | --- |
 | `binds` | The Flow. Required |
 | `profile` | A Profile of one language's vocabulary, written out in full with its `apiVersion`. Required |
-| `package` | The package's name: at most 63 small letters, digits and `_`, starting with a letter. Required |
+| `package` | The package's name, as its language names one. For Python: at most 63 small letters, digits and `_`, starting with a letter. Required |
 | `exports` | Names the package exports. Each has a `name` and the `flows` it stands for |
 | `bodies` | For a node the generator can't write, by the node's name, or `<flow>/<node>` for a node of a flow that the bound one runs: a list of `body` directions, which apply after the profile's |
 | `interfaces` | The interfaces the package has over its library. See [An interface](#an-interface) |

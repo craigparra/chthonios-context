@@ -1,0 +1,40 @@
+PREFIX flow-bind-rs: <https://chthonios.org/ns/flow-bind-rs#>
+PREFIX flow-bind: <https://chthonios.org/ns/flow-bind#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX owl:     <http://www.w3.org/2002/07/owl#>
+PREFIX prov:    <http://www.w3.org/ns/prov#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX vann:    <http://purl.org/vocab/vann/>
+PREFIX xsd:     <http://www.w3.org/2001/XMLSchema#>
+
+<https://chthonios.org/ns/flow-bind-rs>
+    a owl:Ontology ;
+    dcterms:title "Flow binding vocabulary for Rust" ;
+    dcterms:description "The directions a flow can be given when it is emitted as Rust, and the profiles that gather them." ;
+    vann:preferredNamespacePrefix "flow-bind-rs" ;
+    vann:preferredNamespaceUri "https://chthonios.org/ns/flow-bind-rs#" ;
+    owl:versionInfo "0.1.0" .
+
+# Profiles
+
+flow-bind-rs:Profile a owl:Class ;
+    rdfs:subClassOf prov:Plan ;
+    rdfs:label "profile" ;
+    rdfs:comment "A set of directions for emitting flows as Rust, which many bindings share. It refers to directions and holds no text of its own." .
+
+flow-bind-rs:language a owl:ObjectProperty ;
+    rdfs:label "language" ;
+    rdfs:comment "The edition of Rust the package is written for." ;
+    rdfs:domain flow-bind-rs:Profile ; rdfs:range flow-bind:Direction .
+
+flow-bind-rs:component a owl:ObjectProperty ;
+    rdfs:label "component" ;
+    rdfs:comment "What the flow is emitted as. A library, until a surface is bound." ;
+    rdfs:domain flow-bind-rs:Profile ; rdfs:range flow-bind:Direction .
+
+# The directions
+
+flow-bind-rs:rust-2021 a flow-bind:Direction ;
+    rdfs:label "Rust 2021" ;
+    rdfs:comment "The package is written for the 2021 edition of Rust, and builds with the stable compiler. It uses nothing that needs a nightly one." ;
+    flow-bind:slot "language" ; flow-bind:mode "determined" .

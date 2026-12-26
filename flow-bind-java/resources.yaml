@@ -1,0 +1,73 @@
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: flow-bind-java
+  namespace: flow-bind-java
+spec:
+  rdf:
+    type: owl:Ontology
+  dcterms:
+    title: "Flow binding vocabulary for Java"
+    description: "The directions a flow can be given when it is emitted as Java, and the profiles that gather them."
+  vann:
+    preferredNamespacePrefix: "flow-bind-java"
+    preferredNamespaceUri: "https://chthonios.org/ns/flow-bind-java#"
+  owl:
+    versionInfo: "0.1.0"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: Profile
+  namespace: flow-bind-java
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: prov:Plan
+    label: "profile"
+    comment: "A set of directions for emitting flows as Java, which many bindings share. It refers to directions and holds no text of its own."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: language
+  namespace: flow-bind-java
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "language"
+    comment: "The version of Java the package is written for."
+    domain: flow-bind-java:Profile
+    range: flow-bind:Direction
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: component
+  namespace: flow-bind-java
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "component"
+    comment: "What the flow is emitted as. A library, until a surface is bound."
+    domain: flow-bind-java:Profile
+    range: flow-bind:Direction
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: java-21
+  namespace: flow-bind-java
+spec:
+  rdf:
+    type: flow-bind:Direction
+  rdfs:
+    label: "Java 21"
+    comment: "The package is written for Java 21 or later. It uses nothing that an earlier version lacks and nothing that a later one removes."
+  flow-bind:
+    slot: "language"
+    mode: "determined"
