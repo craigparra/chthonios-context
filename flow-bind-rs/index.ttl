@@ -57,6 +57,11 @@ flow-bind-rs:api a owl:ObjectProperty ;
     rdfs:comment "How an API is built, for a binding that has one. Without it, a binding can have no API." ;
     rdfs:domain flow-bind-rs:Profile ; rdfs:range flow-bind:Direction .
 
+flow-bind-rs:mutation a owl:ObjectProperty ;
+    rdfs:label "mutation" ;
+    rdfs:comment "How a body is broken to try its examples, for a binding that names examples. Without it, no body is broken." ;
+    rdfs:domain flow-bind-rs:Profile ; rdfs:range flow-bind:Direction .
+
 flow-bind-rs:provides a owl:DatatypeProperty ;
     rdfs:label "provides" ;
     rdfs:comment "For a provided interface, by its name: how the package answers it. An interface that isn't listed takes the language's standard direction, or is supplied where the language has none." ;
@@ -128,6 +133,11 @@ flow-bind-rs:axum a flow-bind:Direction ;
     rdfs:label "axum" ;
     rdfs:comment "An API is a function that gives a Router of the crate axum, version 0.8.9, with a route for each operation. Whoever calls it serves the router: the package binds no port. A flow is run as blocking work of the crate tokio, version 1.55.0. The router serves the OpenAPI description the generator wrote, takes JSON, takes plain text where the binding names a content field, and its status says how the run rested. Both crates are behind the package's feature api, which is on unless whoever builds the package turns it off, so the library can be built without them. The API's tests call the router in the test's own process, with the crates tower, version 0.5.3, and http-body-util, version 0.1.5." ;
     flow-bind:slot "api" ; flow-bind:mode "determined" .
+
+flow-bind-rs:token-mutation a flow-bind:Direction ;
+    rdfs:label "token mutation" ;
+    rdfs:comment "Each body that has examples is broken in small ways by a program of the package's own, which reads the body file's tokens and uses Rust's standard library alone: a comparison turned round, and swapped with or, an arithmetic sign changed, a constant changed, a condition made its opposite, an answer emptied. The examples run on each break in a copy of the package, and a break they all still pass is reported as a survivor. A break that doesn't compile is counted, and hasn't survived. Nothing is installed to do it, and the package gains no crate." ;
+    flow-bind:slot "mutation" ; flow-bind:mode "determined" .
 
 flow-bind-rs:no-unsafe a flow-bind:Direction ;
     rdfs:label "no unsafe" ;

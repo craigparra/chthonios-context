@@ -908,6 +908,108 @@ spec:
 apiVersion: context.chthonios.org/v1
 kind: Statement
 metadata:
+  name: mutation-a-owl-ObjectProperty
+  namespace: flow-bind-rs
+spec:
+  subject:
+    namespace: flow-bind-rs
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: mutation
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: ObjectProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: mutation-rdfs-label
+  namespace: flow-bind-rs
+spec:
+  subject:
+    namespace: flow-bind-rs
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: mutation
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "mutation"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: mutation-rdfs-comment
+  namespace: flow-bind-rs
+spec:
+  subject:
+    namespace: flow-bind-rs
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: mutation
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: "How a body is broken to try its examples, for a binding that names examples. Without it, no body is broken."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: mutation-rdfs-domain-flow-bind-rs-Profile
+  namespace: flow-bind-rs
+spec:
+  subject:
+    namespace: flow-bind-rs
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: mutation
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: flow-bind-rs
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Profile
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: mutation-rdfs-range-flow-bind-Direction
+  namespace: flow-bind-rs
+spec:
+  subject:
+    namespace: flow-bind-rs
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: mutation
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: flow-bind
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Direction
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
   name: provides-a-owl-DatatypeProperty
   namespace: flow-bind-rs
 spec:
@@ -2230,6 +2332,100 @@ spec:
     apiVersion: flow-bind.chthonios.org/v1
     kind: Direction
     name: axum
+  predicate:
+    namespace: flow-bind
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: mode
+  object: "determined"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: token-mutation-a-flow-bind-Direction
+  namespace: flow-bind-rs
+spec:
+  subject:
+    namespace: flow-bind-rs
+    apiVersion: flow-bind.chthonios.org/v1
+    kind: Direction
+    name: token-mutation
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: flow-bind
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Direction
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: token-mutation-rdfs-label
+  namespace: flow-bind-rs
+spec:
+  subject:
+    namespace: flow-bind-rs
+    apiVersion: flow-bind.chthonios.org/v1
+    kind: Direction
+    name: token-mutation
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "token mutation"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: token-mutation-rdfs-comment
+  namespace: flow-bind-rs
+spec:
+  subject:
+    namespace: flow-bind-rs
+    apiVersion: flow-bind.chthonios.org/v1
+    kind: Direction
+    name: token-mutation
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: "Each body that has examples is broken in small ways by a program of the package's own, which reads the body file's tokens and uses Rust's standard library alone: a comparison turned round, and swapped with or, an arithmetic sign changed, a constant changed, a condition made its opposite, an answer emptied. The examples run on each break in a copy of the package, and a break they all still pass is reported as a survivor. A break that doesn't compile is counted, and hasn't survived. Nothing is installed to do it, and the package gains no crate."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: token-mutation-flow-bind-slot
+  namespace: flow-bind-rs
+spec:
+  subject:
+    namespace: flow-bind-rs
+    apiVersion: flow-bind.chthonios.org/v1
+    kind: Direction
+    name: token-mutation
+  predicate:
+    namespace: flow-bind
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: slot
+  object: "mutation"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: token-mutation-flow-bind-mode
+  namespace: flow-bind-rs
+spec:
+  subject:
+    namespace: flow-bind-rs
+    apiVersion: flow-bind.chthonios.org/v1
+    kind: Direction
+    name: token-mutation
   predicate:
     namespace: flow-bind
     apiVersion: owl.chthonios.org/v1

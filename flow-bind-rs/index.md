@@ -24,6 +24,7 @@ This vocabulary supplies Rust's directions and the kind that gathers them. [`flo
 | `naming`, `layout`, `tests` | One direction of that slot each |
 | `command` | The `command` direction, `clap`. A binding has a command line only when its profile has this |
 | `api` | The `api` direction, `axum`. A binding has an API only when its profile has this |
+| `mutation` | The `mutation` direction, `token-mutation`. A body's examples are tried against small breaks of it only when its profile has this |
 | `provides` | For a provided interface, by its name: a `provides` direction that answers it, or the core's `supplied` |
 | `bodies` | `body` directions for every node the generator can't write, in a flow bound with this profile |
 
@@ -65,6 +66,7 @@ Each is a `Direction` of `flow-bind.chthonios.org/v1` in the namespace `flow-bin
 | `chrono-tz-later-instant` | `provides` | `determined` | The same crates answer `zone.*`. A local time that comes twice gives the later instant |
 | `clap` | `command` | `determined` | A command line is built with the builder of the crate `clap` 4.6.10, and is a binary of the package. The crate is behind the package's feature `cli` |
 | `axum` | `api` | `determined` | An API is a function that gives a `Router` of the crate `axum` 0.8.9, which whoever calls it serves. It serves the generated OpenAPI description, and runs a flow as blocking work of `tokio` 1.55.0. Both crates are behind the package's feature `api`. Its tests add `tower` 0.5.3 and `http-body-util` 0.1.5 |
+| `token-mutation` | `mutation` | `determined` | Each body that has examples is broken in small ways by a program of the package's own, which uses the standard library alone, and the examples run on each break in a copy. A break they all pass is a survivor. Nothing is installed |
 | `no-unsafe` | `body` | `instructed` | Write the body in safe Rust, with no panic |
 | `no-network` | `body` | `instructed` | The body opens no network connection |
 | `idempotent` | `body` | `instructed` | Running the body twice is as running it once |

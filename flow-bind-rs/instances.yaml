@@ -188,6 +188,21 @@ spec:
 apiVersion: flow-bind.chthonios.org/v1
 kind: Direction
 metadata:
+  name: token-mutation
+  namespace: flow-bind-rs
+spec:
+  rdfs:
+    label: token mutation
+    comment: 'Each body that has examples is broken in small ways by a program of the package''s own, which reads the body file''s tokens and uses Rust''s standard library alone: a comparison turned round,
+      and swapped with or, an arithmetic sign changed, a constant changed, a condition made its opposite, an answer emptied. The examples run on each break in a copy of the package, and a break they all
+      still pass is reported as a survivor. A break that doesn''t compile is counted, and hasn''t survived. Nothing is installed to do it, and the package gains no crate.'
+  flow-bind:
+    slot: mutation
+    mode: determined
+---
+apiVersion: flow-bind.chthonios.org/v1
+kind: Direction
+metadata:
   name: no-unsafe
   namespace: flow-bind-rs
 spec:

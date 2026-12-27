@@ -130,6 +130,20 @@ spec:
 apiVersion: iac.chthonios.org/v1
 kind: Resource
 metadata:
+  name: mutation
+  namespace: flow-bind-rs
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "mutation"
+    comment: "How a body is broken to try its examples, for a binding that names examples. Without it, no body is broken."
+    domain: flow-bind-rs:Profile
+    range: flow-bind:Direction
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
   name: provides
   namespace: flow-bind-rs
 spec:
@@ -333,6 +347,21 @@ spec:
     comment: "An API is a function that gives a Router of the crate axum, version 0.8.9, with a route for each operation. Whoever calls it serves the router: the package binds no port. A flow is run as blocking work of the crate tokio, version 1.55.0. The router serves the OpenAPI description the generator wrote, takes JSON, takes plain text where the binding names a content field, and its status says how the run rested. Both crates are behind the package's feature api, which is on unless whoever builds the package turns it off, so the library can be built without them. The API's tests call the router in the test's own process, with the crates tower, version 0.5.3, and http-body-util, version 0.1.5."
   flow-bind:
     slot: "api"
+    mode: "determined"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: token-mutation
+  namespace: flow-bind-rs
+spec:
+  rdf:
+    type: flow-bind:Direction
+  rdfs:
+    label: "token mutation"
+    comment: "Each body that has examples is broken in small ways by a program of the package's own, which reads the body file's tokens and uses Rust's standard library alone: a comparison turned round, and swapped with or, an arithmetic sign changed, a constant changed, a condition made its opposite, an answer emptied. The examples run on each break in a copy of the package, and a break they all still pass is reported as a survivor. A break that doesn't compile is counted, and hasn't survived. Nothing is installed to do it, and the package gains no crate."
+  flow-bind:
+    slot: "mutation"
     mode: "determined"
 ---
 apiVersion: iac.chthonios.org/v1

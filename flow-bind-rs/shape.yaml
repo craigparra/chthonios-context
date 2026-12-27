@@ -61,6 +61,10 @@ Profile:
       $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context"
       required: [apiVersion, kind, namespace, name]
       properties: { apiVersion: { const: flow-bind.chthonios.org/v1 }, kind: { const: Direction }, namespace: { const: flow-bind-rs }, name: { enum: [axum] } }
+    mutation:
+      $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context"
+      required: [apiVersion, kind, namespace, name]
+      properties: { apiVersion: { const: flow-bind.chthonios.org/v1 }, kind: { const: Direction }, namespace: { const: flow-bind-rs }, name: { enum: [token-mutation] } }
     # By the interface's name. Each takes the direction of what answers it, or is supplied. One that nothing here
     # answers, and a flow's own, can only be supplied.
     provides:
