@@ -22,6 +22,31 @@ x-refs:
     properties:
       apiVersion: { type: string, pattern: '^flow-bind-[a-z0-9]+\.chthonios\.org/v1$' }
       kind: { const: Profile }
+  examples: &examples
+    $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context"
+    required: [apiVersion, kind, name]
+    properties: { apiVersion: { const: flow-bind.chthonios.org/v1 }, kind: { const: Examples } }
+
+# An example is JSON of the node's own types. Whether it is, and whether its output keeps the node's contract, is for
+# the flow service's program, which has the flow.
+Examples:
+  required: [flow, node, cases]
+  properties:
+    flow: *flow
+    node: { type: string, pattern: '^[A-Za-z0-9][A-Za-z0-9_.-]{0,252}$' }
+    survivors: { type: integer, minimum: 0 }
+    cases:
+      type: array
+      minItems: 1
+      items:
+        type: object
+        additionalProperties: false
+        required: [name, in, out]
+        properties:
+          name: { type: string, pattern: '^[a-z0-9][a-z0-9-]{0,62}$' }
+          in: {}
+          out: {}
+          shown: { type: boolean }
 
 Binding:
   required: [binds, profile, package]
@@ -43,6 +68,10 @@ Binding:
     bodies:
       type: object
       additionalProperties: { type: array, minItems: 1, items: *direction }
+    # By the node's name, as bodies is.
+    judgedBy:
+      type: object
+      additionalProperties: *examples
     # An interface is a layer over the library. Whether a flow, a field, a case or a node it names is there and fits is
     # for the flow service's program, which has the flow.
     interfaces:
@@ -88,6 +117,6 @@ Binding:
 Direction:
   required: [slot, mode]
   properties:
-    slot: { enum: [language, component, provides, body, naming, layout, tests, command, api] }
+    slot: { enum: [language, component, provides, body, naming, layout, tests, command, api, mutation] }
     mode: { enum: [determined, instructed] }
     interface: { type: string, pattern: '^[a-z][a-z0-9_]*\.[a-z][a-z0-9_]*$' }

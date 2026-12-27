@@ -784,6 +784,596 @@ spec:
 apiVersion: context.chthonios.org/v1
 kind: Statement
 metadata:
+  name: judgedBy-a-owl-DatatypeProperty
+  namespace: flow-bind
+spec:
+  subject:
+    namespace: flow-bind
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: judgedBy
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: DatatypeProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: judgedBy-rdfs-label
+  namespace: flow-bind
+spec:
+  subject:
+    namespace: flow-bind
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: judgedBy
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "judged by"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: judgedBy-rdfs-comment
+  namespace: flow-bind
+spec:
+  subject:
+    namespace: flow-bind
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: judgedBy
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: "For a node that the generator can't write, by the node's name: the Examples its body is judged by."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: judgedBy-rdfs-domain-flow-bind-Binding
+  namespace: flow-bind
+spec:
+  subject:
+    namespace: flow-bind
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: judgedBy
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: flow-bind
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Binding
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: judgedBy-rdfs-range-xsd-string
+  namespace: flow-bind
+spec:
+  subject:
+    namespace: flow-bind
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: judgedBy
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: xsd
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Datatype
+    name: string
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Examples-a-owl-Class
+  namespace: flow-bind
+spec:
+  subject:
+    namespace: flow-bind
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Examples
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Class
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Examples-rdfs-subClassOf-prov-Plan
+  namespace: flow-bind
+spec:
+  subject:
+    namespace: flow-bind
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Examples
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subClassOf
+  object:
+    namespace: prov
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Plan
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Examples-rdfs-label
+  namespace: flow-bind
+spec:
+  subject:
+    namespace: flow-bind
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Examples
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "examples"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: Examples-rdfs-comment
+  namespace: flow-bind
+spec:
+  subject:
+    namespace: flow-bind
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Examples
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: "What the body of one node must do, as data: for this input, exactly this output. It names no language, so one judges the node's body in every language a flow is bound to. A flow's own examples say an output a node may give; these say the one it must."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: flow-a-owl-ObjectProperty
+  namespace: flow-bind
+spec:
+  subject:
+    namespace: flow-bind
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: flow
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: ObjectProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: flow-rdfs-label
+  namespace: flow-bind
+spec:
+  subject:
+    namespace: flow-bind
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: flow
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "flow"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: flow-rdfs-comment
+  namespace: flow-bind
+spec:
+  subject:
+    namespace: flow-bind
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: flow
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: "The flow whose node the examples are for."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: flow-rdfs-domain-flow-bind-Examples
+  namespace: flow-bind
+spec:
+  subject:
+    namespace: flow-bind
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: flow
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: flow-bind
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Examples
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: flow-rdfs-range-flow-Flow
+  namespace: flow-bind
+spec:
+  subject:
+    namespace: flow-bind
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: flow
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Flow
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: node-a-owl-DatatypeProperty
+  namespace: flow-bind
+spec:
+  subject:
+    namespace: flow-bind
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: node
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: DatatypeProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: node-rdfs-label
+  namespace: flow-bind
+spec:
+  subject:
+    namespace: flow-bind
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: node
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "node"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: node-rdfs-comment
+  namespace: flow-bind
+spec:
+  subject:
+    namespace: flow-bind
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: node
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: "The node whose body the examples judge: an effect or a relation node of the flow."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: node-rdfs-domain-flow-bind-Examples
+  namespace: flow-bind
+spec:
+  subject:
+    namespace: flow-bind
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: node
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: flow-bind
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Examples
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: node-rdfs-range-xsd-string
+  namespace: flow-bind
+spec:
+  subject:
+    namespace: flow-bind
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: node
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: xsd
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Datatype
+    name: string
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: cases-a-owl-DatatypeProperty
+  namespace: flow-bind
+spec:
+  subject:
+    namespace: flow-bind
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: cases
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: DatatypeProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: cases-rdfs-label
+  namespace: flow-bind
+spec:
+  subject:
+    namespace: flow-bind
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: cases
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "cases"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: cases-rdfs-comment
+  namespace: flow-bind
+spec:
+  subject:
+    namespace: flow-bind
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: cases
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: "The examples: each has a name, an input and the output the body must give for it, as JSON of the node's types, and may say it is shown to whoever writes the body."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: cases-rdfs-domain-flow-bind-Examples
+  namespace: flow-bind
+spec:
+  subject:
+    namespace: flow-bind
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: cases
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: flow-bind
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Examples
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: cases-rdfs-range-xsd-string
+  namespace: flow-bind
+spec:
+  subject:
+    namespace: flow-bind
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: cases
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: xsd
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Datatype
+    name: string
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: survivors-a-owl-DatatypeProperty
+  namespace: flow-bind
+spec:
+  subject:
+    namespace: flow-bind
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: survivors
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: DatatypeProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: survivors-rdfs-label
+  namespace: flow-bind
+spec:
+  subject:
+    namespace: flow-bind
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: survivors
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "survivors"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: survivors-rdfs-comment
+  namespace: flow-bind
+spec:
+  subject:
+    namespace: flow-bind
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: survivors
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: "The most small breaks of a body that may still pass every example. More than that, and the examples are too weak to accept a body by. Without it, the breaks that survive are only reported."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: survivors-rdfs-domain-flow-bind-Examples
+  namespace: flow-bind
+spec:
+  subject:
+    namespace: flow-bind
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: survivors
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: flow-bind
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Examples
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: survivors-rdfs-range-xsd-integer
+  namespace: flow-bind
+spec:
+  subject:
+    namespace: flow-bind
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: survivors
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: xsd
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Datatype
+    name: integer
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
   name: Direction-a-owl-Class
   namespace: flow-bind
 spec:
@@ -917,7 +1507,7 @@ spec:
     apiVersion: rdf.chthonios.org/v1
     kind: Property
     name: comment
-  object: "What the direction directs: language, component, provides (how a provided interface is answered), body (how a node's body is written), naming, layout, tests, command (how a command line is built) or api (how an API is built)."
+  object: "What the direction directs: language, component, provides (how a provided interface is answered), body (how a node's body is written), naming, layout, tests, command (how a command line is built), api (how an API is built) or mutation (how a body is broken to try its examples)."
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement

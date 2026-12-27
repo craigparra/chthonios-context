@@ -841,3 +841,83 @@ spec:
     generator: 0.3.0
     verdict: sound
     computedBy: chthonios-context-flow-server 0.1.0, 2026-12-24T00:00:00Z
+---
+apiVersion: flow-bind.chthonios.org/v1
+kind: Examples
+metadata:
+  name: claim-examples
+spec:
+  flow-bind:
+    flow:
+      apiVersion: flow.chthonios.org/v1
+      kind: Flow
+      name: f
+    node: check-claim
+    survivors: 2
+    cases:
+    - name: empty-id
+      in:
+        id: ''
+      out: null
+    - name: passed
+      in:
+        id: claim-1
+      out:
+        tag: Judged
+        value:
+          verdict:
+            tag: Passed
+      shown: true
+---
+apiVersion: flow-bind.chthonios.org/v1
+kind: Binding
+metadata:
+  name: echo-judged
+spec:
+  flow-bind:
+    binds:
+      apiVersion: flow.chthonios.org/v1
+      kind: Flow
+      name: f
+    profile:
+      apiVersion: flow-bind-py.chthonios.org/v1
+      kind: Profile
+      namespace: profiles
+      name: python-library
+    package: fading_echo
+    exports:
+    - name: echo
+      flows:
+      - apiVersion: flow.chthonios.org/v1
+        kind: Flow
+        name: f
+      - apiVersion: flow.chthonios.org/v1
+        kind: Flow
+        name: g
+    bodies:
+      fetch:
+      - apiVersion: flow-bind.chthonios.org/v1
+        kind: Direction
+        namespace: flow-bind-py
+        name: no-network
+      - apiVersion: flow-bind.chthonios.org/v1
+        kind: Direction
+        namespace: flow-bind-py
+        name: idempotent
+    judgedBy:
+      fetch:
+        apiVersion: flow-bind.chthonios.org/v1
+        kind: Examples
+        name: claim-examples
+---
+apiVersion: flow-bind.chthonios.org/v1
+kind: Direction
+metadata:
+  name: a-mutation
+spec:
+  rdfs:
+    label: a direction
+    comment: Do it this way.
+  flow-bind:
+    slot: mutation
+    mode: determined

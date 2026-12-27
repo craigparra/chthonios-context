@@ -52,6 +52,38 @@ flow-bind:interfaces a owl:DatatypeProperty ;
     rdfs:comment "The interfaces the package has over its library: a command line, or an API. Each names the flows it fronts and, for each, the input field that plain text fills, the field of an ending that is given as plain text, the endings that mean failure, and the handoffs that are a quiet success. The library itself knows of no content type." ;
     rdfs:domain flow-bind:Binding ; rdfs:range xsd:string .
 
+flow-bind:judgedBy a owl:DatatypeProperty ;
+    rdfs:label "judged by" ;
+    rdfs:comment "For a node that the generator can't write, by the node's name: the Examples its body is judged by." ;
+    rdfs:domain flow-bind:Binding ; rdfs:range xsd:string .
+
+# Examples
+
+flow-bind:Examples a owl:Class ;
+    rdfs:subClassOf prov:Plan ;
+    rdfs:label "examples" ;
+    rdfs:comment "What the body of one node must do, as data: for this input, exactly this output. It names no language, so one judges the node's body in every language a flow is bound to. A flow's own examples say an output a node may give; these say the one it must." .
+
+flow-bind:flow a owl:ObjectProperty ;
+    rdfs:label "flow" ;
+    rdfs:comment "The flow whose node the examples are for." ;
+    rdfs:domain flow-bind:Examples ; rdfs:range flow:Flow .
+
+flow-bind:node a owl:DatatypeProperty ;
+    rdfs:label "node" ;
+    rdfs:comment "The node whose body the examples judge: an effect or a relation node of the flow." ;
+    rdfs:domain flow-bind:Examples ; rdfs:range xsd:string .
+
+flow-bind:cases a owl:DatatypeProperty ;
+    rdfs:label "cases" ;
+    rdfs:comment "The examples: each has a name, an input and the output the body must give for it, as JSON of the node's types, and may say it is shown to whoever writes the body." ;
+    rdfs:domain flow-bind:Examples ; rdfs:range xsd:string .
+
+flow-bind:survivors a owl:DatatypeProperty ;
+    rdfs:label "survivors" ;
+    rdfs:comment "The most small breaks of a body that may still pass every example. More than that, and the examples are too weak to accept a body by. Without it, the breaks that survive are only reported." ;
+    rdfs:domain flow-bind:Examples ; rdfs:range xsd:integer .
+
 # Directions
 
 flow-bind:Direction a owl:Class ;
@@ -61,7 +93,7 @@ flow-bind:Direction a owl:Class ;
 
 flow-bind:slot a owl:DatatypeProperty ;
     rdfs:label "slot" ;
-    rdfs:comment "What the direction directs: language, component, provides (how a provided interface is answered), body (how a node's body is written), naming, layout, tests, command (how a command line is built) or api (how an API is built)." ;
+    rdfs:comment "What the direction directs: language, component, provides (how a provided interface is answered), body (how a node's body is written), naming, layout, tests, command (how a command line is built), api (how an API is built) or mutation (how a body is broken to try its examples)." ;
     rdfs:domain flow-bind:Direction ; rdfs:range xsd:string .
 
 flow-bind:mode a owl:DatatypeProperty ;

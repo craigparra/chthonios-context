@@ -119,13 +119,113 @@ spec:
 apiVersion: owl.chthonios.org/v1
 kind: DatatypeProperty
 metadata:
+  name: judgedBy
+  namespace: flow-bind
+spec:
+  rdfs:
+    label: judged by
+    comment: 'For a node that the generator can''t write, by the node''s name: the Examples its body is judged by.'
+    domain:
+      namespace: flow-bind
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: Binding
+    range:
+      namespace: xsd
+      apiVersion: rdfs.chthonios.org/v1
+      kind: Datatype
+      name: string
+---
+apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
+  name: flow
+  namespace: flow-bind
+spec:
+  rdfs:
+    label: flow
+    comment: The flow whose node the examples are for.
+    domain:
+      namespace: flow-bind
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: Examples
+    range:
+      namespace: flow
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: Flow
+---
+apiVersion: owl.chthonios.org/v1
+kind: DatatypeProperty
+metadata:
+  name: node
+  namespace: flow-bind
+spec:
+  rdfs:
+    label: node
+    comment: 'The node whose body the examples judge: an effect or a relation node of the flow.'
+    domain:
+      namespace: flow-bind
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: Examples
+    range:
+      namespace: xsd
+      apiVersion: rdfs.chthonios.org/v1
+      kind: Datatype
+      name: string
+---
+apiVersion: owl.chthonios.org/v1
+kind: DatatypeProperty
+metadata:
+  name: cases
+  namespace: flow-bind
+spec:
+  rdfs:
+    label: cases
+    comment: 'The examples: each has a name, an input and the output the body must give for it, as JSON of the node''s types, and may say it is shown to whoever writes the body.'
+    domain:
+      namespace: flow-bind
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: Examples
+    range:
+      namespace: xsd
+      apiVersion: rdfs.chthonios.org/v1
+      kind: Datatype
+      name: string
+---
+apiVersion: owl.chthonios.org/v1
+kind: DatatypeProperty
+metadata:
+  name: survivors
+  namespace: flow-bind
+spec:
+  rdfs:
+    label: survivors
+    comment: The most small breaks of a body that may still pass every example. More than that, and the examples are too weak to accept a body by. Without it, the breaks that survive are only reported.
+    domain:
+      namespace: flow-bind
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: Examples
+    range:
+      namespace: xsd
+      apiVersion: rdfs.chthonios.org/v1
+      kind: Datatype
+      name: integer
+---
+apiVersion: owl.chthonios.org/v1
+kind: DatatypeProperty
+metadata:
   name: slot
   namespace: flow-bind
 spec:
   rdfs:
     label: slot
     comment: 'What the direction directs: language, component, provides (how a provided interface is answered), body (how a node''s body is written), naming, layout, tests, command (how a command line is
-      built) or api (how an API is built).'
+      built), api (how an API is built) or mutation (how a body is broken to try its examples).'
     domain:
       namespace: flow-bind
       apiVersion: owl.chthonios.org/v1

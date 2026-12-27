@@ -15,7 +15,7 @@ A [flow](../flow/index.md) says what a program does and nothing about a language
 
 This vocabulary is the core that every language shares. Each language has a vocabulary of its own, named `flow-bind-<language>`, with its directions and its profiles. [`flow-bind-py`](../flow-bind-py/index.md) is Python's, and the generator follows it. [`flow-bind-js`](../flow-bind-js/index.md), [`flow-bind-java`](../flow-bind-java/index.md) and [`flow-bind-rs`](../flow-bind-rs/index.md) name JavaScript, Java and Rust, which no generator follows yet.
 
-## Two kinds
+## Three kinds
 
 Both are under `flow-bind.chthonios.org/v1`.
 
@@ -23,6 +23,7 @@ Both are under `flow-bind.chthonios.org/v1`.
 | --- | --- |
 | Binding | Ties one Flow to one profile, and gives the names: the package, and what it exports |
 | Direction | One thing a profile or a binding may direct. Its `comment` is the instruction, in plain prose |
+| Examples | What the body of one node must do: for this input, exactly this output. See [Examples](#examples) |
 
 ## A direction
 
@@ -30,7 +31,7 @@ A direction is a term of a vocabulary, in that vocabulary's namespace. It has a 
 
 | Field | Holds |
 | --- | --- |
-| `slot` | What it directs: `language`, `component`, `provides`, `body`, `naming`, `layout`, `tests`, `command` or `api` |
+| `slot` | What it directs: `language`, `component`, `provides`, `body`, `naming`, `layout`, `tests`, `command`, `api` or `mutation` |
 | `mode` | Who follows it: `determined` or `instructed` |
 | `interface` | For the `provides` slot, the one provided interface it answers. Without it, the direction fits any |
 
@@ -58,6 +59,7 @@ A binding is in its flow's namespace.
 | `package` | The package's name, as its language names one. For Python: at most 63 small letters, digits and `_`, starting with a letter. Required |
 | `exports` | Names the package exports. Each has a `name` and the `flows` it stands for |
 | `bodies` | For a node the generator can't write, by the node's name, or `<flow>/<node>` for a node of a flow that the bound one runs: a list of `body` directions, which apply after the profile's |
+| `judgedBy` | For a node the generator can't write, named as in `bodies`: a reference to the `Examples` its body is judged by. See [Examples](#examples) |
 | `interfaces` | The interfaces the package has over its library. See [An interface](#an-interface) |
 
 An export with several flows is one name that takes the input of any of them.
@@ -134,6 +136,32 @@ An API has one `POST` path for each operation, named as the flow is, and an Open
 | 501 | It rests where nothing answers yet |
 
 A binding has a command only when its profile has a `command` direction, and an API only when it has an `api` direction. The server refuses an interface with a field it doesn't know, a command with two operations, and a name that isn't one. The flow service says whether the flow, the fields, the cases and the nodes it names are there and fit, when the binding is [checked](#checking-a-binding) or emitted.
+
+## Examples
+
+An `Examples` says what the body of one node must do, as data: for this input, exactly this output. The generator can't
+write the body of an effect or a relation node, and its tests check only that an output has the right type and keeps
+the node's contract. A body that returns one constant passes those. The examples are what tell a right body from it.
+
+An `Examples` names no language. Each binding of one flow names the same one in `judgedBy`, so one set judges the
+node's body in every language.
+
+| Field | Holds |
+| --- | --- |
+| `flow` | The flow whose node it is for |
+| `node` | The node: an effect or a relation node of that flow |
+| `cases` | At least one example. Each has a `name`, an `in` and an `out`, and may have `shown` |
+| `survivors` | The most small breaks of a body that may still pass every example. Without it, they are only reported |
+
+- **`in` and `out` are JSON of the node's input and output types,** written as a fixture's are. An `out` of `null`
+  says the body must give no answer.
+- **`shown` says whether whoever writes the body may see the example.** It is false unless given. A hidden example
+  judges a body that was written without sight of it.
+- **A flow's own examples are weaker.** They say an output a node may give. These say the one it must.
+
+The server refuses an `Examples` with no case, a case without a `name`, an `in` or an `out`, a case with any other
+field, and a `survivors` below zero. Whether a case is of the node's types and keeps its contract is checked when a
+package is emitted, by the program that has the flow.
 
 ## Checking a binding
 

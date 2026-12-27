@@ -1,0 +1,27 @@
+apiVersion: flow-bind.chthonios.org/v1
+kind: Examples
+metadata:
+  name: claim-examples
+spec:
+  flow-bind:
+    flow:
+      apiVersion: flow.chthonios.org/v1
+      kind: Flow
+      name: f
+    node: check-claim
+    survivors: 2
+    cases:
+    - name: empty-id
+      in:
+        id: ''
+      out: null
+      code: return 1
+    - name: passed
+      in:
+        id: claim-1
+      out:
+        tag: Judged
+        value:
+          verdict:
+            tag: Passed
+      shown: true

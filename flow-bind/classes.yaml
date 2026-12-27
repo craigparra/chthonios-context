@@ -18,6 +18,22 @@ spec:
 apiVersion: owl.chthonios.org/v1
 kind: Class
 metadata:
+  name: Examples
+  namespace: flow-bind
+spec:
+  rdfs:
+    subClassOf:
+      namespace: prov
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: Plan
+    label: examples
+    comment: 'What the body of one node must do, as data: for this input, exactly this output. It names no language, so one judges the node''s body in every language a flow is bound to. A flow''s own examples
+      say an output a node may give; these say the one it must.'
+---
+apiVersion: owl.chthonios.org/v1
+kind: Class
+metadata:
   name: Direction
   namespace: flow-bind
 spec:
