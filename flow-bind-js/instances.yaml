@@ -159,6 +159,21 @@ spec:
 apiVersion: flow-bind.chthonios.org/v1
 kind: Direction
 metadata:
+  name: acorn-mutation
+  namespace: flow-bind-js
+spec:
+  rdfs:
+    label: acorn mutation
+    comment: 'Each body that has examples is broken in small ways, one change at a time: a comparison turned round, && swapped with ||, an arithmetic sign changed, a constant changed, a condition made its
+      opposite, a return emptied. A small script of the package does it, and reads the body with acorn 8.19.2, which is a development dependency that the package names exactly: a body never needs it. The
+      examples run on each break in a copy of the package, and a break they all still pass is reported as a survivor.'
+  flow-bind:
+    slot: mutation
+    mode: determined
+---
+apiVersion: flow-bind.chthonios.org/v1
+kind: Direction
+metadata:
   name: web-standards-only
   namespace: flow-bind-js
 spec:

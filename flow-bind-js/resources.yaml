@@ -130,6 +130,20 @@ spec:
 apiVersion: iac.chthonios.org/v1
 kind: Resource
 metadata:
+  name: mutation
+  namespace: flow-bind-js
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "mutation"
+    comment: "How a body is broken to try its examples, for a binding that names examples. Without it, no body is broken."
+    domain: flow-bind-js:Profile
+    range: flow-bind:Direction
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
   name: provides
   namespace: flow-bind-js
 spec:
@@ -305,6 +319,21 @@ spec:
     comment: "An API is a Hono application with a route for each operation, which the package exports. It needs hono 5.0.6, which the package's dependencies name exactly, and to serve it on Node, @hono/node-server 2.2.0, which is a development dependency. Its module imports nothing from Node and uses only the web's own requests and responses, so it runs on Node, Deno, Bun and Cloudflare Workers as it is. It serves the OpenAPI description the generator wrote, takes JSON, takes plain text where the binding names a content field, and its status says how the run rested. It reads each body as the bytes that were sent and gives their text to the package's own reader, so that no number is lost. Hono has to be installed to run it, and the library and the command need nothing."
   flow-bind:
     slot: "api"
+    mode: "determined"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: acorn-mutation
+  namespace: flow-bind-js
+spec:
+  rdf:
+    type: flow-bind:Direction
+  rdfs:
+    label: "acorn mutation"
+    comment: "Each body that has examples is broken in small ways, one change at a time: a comparison turned round, && swapped with ||, an arithmetic sign changed, a constant changed, a condition made its opposite, a return emptied. A small script of the package does it, and reads the body with acorn 8.19.2, which is a development dependency that the package names exactly: a body never needs it. The examples run on each break in a copy of the package, and a break they all still pass is reported as a survivor."
+  flow-bind:
+    slot: "mutation"
     mode: "determined"
 ---
 apiVersion: iac.chthonios.org/v1
