@@ -125,6 +125,8 @@ def assess(client, corpus: Corpus, checks: Checks, ns: str, accepted: dict, stam
     sources = [s for s in corpus.sources if ref_key(s.member) in corpus.members]
     read = [(s, checks.units.get(s.member["name"]) or ledger(client, s)) for s in sources]
     problems = [r for _, r in read if isinstance(r, str)] or ([] if sources else [f"{name} has no members"])
+    if checks.unread:
+        problems = ["the checks couldn't be read"]
     assessments = client.list(EV_API, ns, "Assessment")
     figures = {"statementsAssessed": len(assessments),
                "statementsAccepted": sum(a["spec"]["eval"].get("gate") == accepted for a in assessments)}

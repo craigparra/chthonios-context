@@ -10,7 +10,7 @@ from dataclasses import replace
 from datetime import datetime, timezone
 
 from . import corpus as corpora
-from .checks import Checks, load as load_checks
+from .checks import UNREAD, Check, Checks, load as load_checks
 from .model import Evidence, Heuristic, Link, Method
 from .refs import (CLAIM, COMPETES, CTX_API, DECIDED, DISJOINT, EV_API, LINKS, RDF_TYPE, STATUS, gate_ref, is_eval_link, is_ref,
                    literal, of, ref, ref_key)
@@ -130,12 +130,29 @@ class Rescorer:
         return held[1]
 
     def checks(self, ns: str | None) -> Checks | None:
-        """What the stored Verdicts say of the namespace's corpus, held as the corpus is."""
+        """What the stored Verdicts say of the namespace's corpus, held as the corpus is. They are only reported, so a read
+        that fails for them stops nothing: it gives UNREAD, which is held too."""
         held = self._checks.get(ns)
         if held is None or (self._graphs is None and time.monotonic() - held[0] >= CORPUS_TTL):
             c = self.corpus(ns)
-            held = self._checks[ns] = (time.monotonic(), load_checks(self.client, c, ns) if c else None)
+            try:
+                found = load_checks(self.client, c, ns) if c else None
+            except Exception:
+                log.warning("couldn't read the checks of %s", ns, exc_info=True)
+                found = UNREAD
+            held = self._checks[ns] = (time.monotonic(), found)     # stamped once read, because a load can be slow
         return held[1]
+
+    @staticmethod
+    def _check(found: Checks | None, doc: dict) -> tuple[Check | None, bool]:
+        """The check of a Statement's claim, and whether it could be read."""
+        if found is None or found.unread:
+            return None, found is None
+        try:
+            return found.of(doc), True
+        except Exception:
+            log.warning("couldn't read the check of %s", ref_key(of(doc)), exc_info=True)
+            return None, False
 
     # Entry points
 
@@ -391,15 +408,16 @@ class Rescorer:
             for key in [k for k, g in gates.items() if weak and g == "auto-accepted"]:
                 gates[key] = "insufficient"
                 notes[key] = f"Held back with the rest of its claim, because these are not accepted: {' '.join(weak)}"
-        docs, found = [], self.checks(ns)
+        docs, found = [], None if self._is_type(doc) else self.checks(ns)     # types aren't checked
         for key, d in group.items():
             done.add(key)
             r, g = results[key], gates[key]
             measured = {k: round(v, 6) for k, v in (("fidelity", r.fidelity), ("veracity", r.veracity)) if v is not None}
-            check = found.of(d) if found else None
+            check, could_read = self._check(found, d)
             would = checked_gate(g, check)      # only reported: neither the gate nor the status follows it
-            differs = [f"The checks would make it {would}: {check.why}"] if would != g else []
-            said = ". ".join(([notes[key]] if key in notes else []) + remarks[key] + differs)
+            differs = would != g
+            report = [f"The checks would make it {would}: {check.why}"] if differs else [] if could_read else ["The checks couldn't be read"]
+            said = ". ".join(([notes[key]] if key in notes else []) + remarks[key] + report)
             docs.append({
                 "apiVersion": EV_API, "kind": "Assessment",
                 "metadata": {"name": f"{d['metadata']['name']}-assessment", "namespace": d["metadata"].get("namespace")},

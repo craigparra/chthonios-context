@@ -107,12 +107,13 @@ class Checks:
     complete: dict[tuple[str, str], Check]  # (member name, unit id): each unit in the state "claimed"
     units: dict[str, list[dict]]            # by member name, for the members with a usable ledger
     owner: Callable[[str], str | None]      # the name of the member that a source annotation belongs to
+    unread: bool = False                    # reading them failed, so they say nothing
 
     def of(self, doc: dict) -> Check | None:
         """The whole claim's check, for a Statement: the worst of the claim's own and its units'. None if no ledger
         has its claim, or if it is a type, which isn't checked."""
         made_from = _made_from(doc)
-        if made_from is None or _is_type(doc):
+        if made_from is None or _is_type(doc) or not self.units:
             return None
         claim, member = made_from[0], self.owner(made_from[1])
         units = [u for u in self.units.get(member, ()) if claim in (u.get("claims") or ())]
@@ -126,6 +127,9 @@ class Checks:
             elif u["state"] != "captured" and own.state != NEVER:   # a claim nobody checked keeps its acceptance
                 found.append(Check(FAILED, f"unit {u['id']} is a {u['state']}"))
         return min(found, key=lambda c: WORST_FIRST.index(c.state))
+
+
+UNREAD = Checks({}, {}, {}, lambda source: None, unread=True)
 
 
 def _owner(client, members: list[dict]) -> Callable[[str], str | None]:

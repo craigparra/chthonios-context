@@ -412,3 +412,12 @@ def test_without_one_current_version_there_are_no_checks():
     fake._put({"apiVersion": EV_API, "kind": "Corpus", "metadata": {"name": "other", "namespace": NS}, "spec": {}})
     found = load(fake)
     assert (found.faithful, found.complete, found.of(s)) == ({}, {}, None)
+
+
+def test_without_a_usable_ledger_no_source_is_read():
+    fake = Counting(served(verdict("faithful", "s02-c01")))
+    s = of_claim(fake, "s02-c01")[0]
+    del fake.documents[(NS, LEDGER)]
+    found = load(fake)
+    fake.got.clear()
+    assert found.of(s) is None and fake.got == []

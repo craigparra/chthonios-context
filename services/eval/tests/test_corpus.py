@@ -8,6 +8,7 @@ from eval_service.model import Method
 from eval_service.refs import EV_API, SKOS_API
 from eval_service.rescore import Rescorer
 from fake_client import FakeChthonios
+from test_checks import small, small_verdict, unit
 from test_rescore import NS, evidence, gates, link, ref, sref, stmt, ALICE
 
 BIBO = "bibo.chthonios.org/v1"
@@ -268,3 +269,15 @@ def test_without_a_ledger_the_verdicts_give_no_figures():
     Rescorer(fake, Method.default()).rescore_namespace(handbook.NS)
     (a,) = fake.list(EV_API, handbook.NS, "CorpusAssessment")
     assert not (FIGURES | {"claimsChecked", "claimsFaithful", "gatesDiffering"}) & set(a["spec"]["eval"])
+
+
+def test_a_corpus_of_two_members_of_which_one_was_checked():
+    whole = small_verdict("a", "Pay.", None, "complete-a-u1")
+    whole["spec"]["eval"]["answer"] = "complete"
+    fake = small({"a": "Pay.", "b": "Rest."}, [unit("u1", 0, 4, "claimed", claims=["c1"])], small_verdict("a", "Pay.", None), whole)
+    Rescorer(fake, Method.default()).rescore_namespace("n")
+    (a,) = fake.list(EV_API, "n", "CorpusAssessment")
+    e = a["spec"]["eval"]
+    assert (e["unitsCaptured"], e["unitsClaimed"], e["claimsChecked"], e["claimsFaithful"]) == (1, 1, 1, 1)
+    assert (e["completeness"], e["agentChecks"]) == (0.5, "partial")
+    assert a["spec"]["rdfs"]["comment"]["value"] == "1 units and 1 claims have not been checked"

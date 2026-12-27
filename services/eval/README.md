@@ -64,12 +64,13 @@ compares each with the source, the Statements and the passages that its judge sa
 
 | Check of the whole claim | `checkedGate` |
 |--------------------------|---------------|
-| None, because no ledger has the claim or the Statement is a type | The gate |
+| None, because no ledger has the claim, the Statement is a type, or the namespace has no single current corpus | The gate |
 | Passed | The gate |
 | Failed, or changed since its check | `insufficient` |
 | Never checked | `auto-accepted` if the gate is, otherwise `insufficient` |
 
-The whole claim's check is the worst of its own and its units'. The Assessment has `checkedGate` only when it isn't the gate,
+The whole claim's check is the worst of its own and its units'. A unit in any state but `captured` or `claimed` also fails a
+claim that has a verdict of its own. The Assessment has `checkedGate` only when it isn't the gate,
 and its `rdfs:comment` then ends with the reason.
 
 The `CorpusAssessment` counts the checks:
@@ -87,7 +88,17 @@ The `CorpusAssessment` counts the checks:
 | `complete` | No unit is `unexamined`, and every claimed unit and every claim has a current verdict |
 | `partial` | Otherwise. The `rdfs:comment` says how many units and claims have not been checked, `unexamined` units included |
 
+`claimsChecked` and `agentChecks` leave out claims made only of types.
+
 Without a usable ledger for every source, all of these figures except `agentChecks` are left out.
+
+After a verdict changes, `checkedGate` can lag for up to 10 seconds. A Statement that has lost all its evidence keeps its last
+`checkedGate` until it is rescored.
+
+If the checks can't be read, eval logs the error and still writes every gate, score and status. The Assessment has no
+`checkedGate`, and its `rdfs:comment` ends with `The checks couldn't be read`. The `CorpusAssessment` has no figures from units
+or checks, `agentChecks` is `not-run`, and no `CorpusGap` is written or deleted. In a namespace with no
+verdicts, a Statement's source that can't be read affects only that Statement's Assessment.
 
 Eval and the toolkit can differ on a text over 8 KB. The toolkit's report calls it unchecked, but its verdict can count as
 current here.
