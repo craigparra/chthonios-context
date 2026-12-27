@@ -61,6 +61,7 @@ Only evidence links and verdicts cause a rescore. Use the `rescore` verb after y
 - delete an `Evidence` resource but leave its links
 - find that an event was lost
 - upload a ledger, or a new version of a source
+- change a Statement or a ledger after a check, because no event tells eval that the verdict is out of date
 
 ## Checks
 
@@ -76,9 +77,9 @@ compares each with the source, the Statements and the passages that its judge sa
 | Failed, or changed since its check | `insufficient` |
 | Never checked | `auto-accepted` if the gate is, otherwise `insufficient` |
 
-The whole claim's check is the worst of its own and its units'. A unit in any state but `captured` or `claimed` also fails a
-claim that has a verdict of its own. The Assessment has `checkedGate` only when it isn't the gate,
-and its `rdfs:comment` then ends with the reason.
+The whole claim's check is the worst of its own and its units'. A `captured` unit passes, and so does a `structure` unit,
+such as a heading, because it is only context. A `claimed` unit needs a verdict. A unit in any other state fails a claim that
+has a verdict of its own. The Assessment has `checkedGate` only when it isn't the gate, and its `rdfs:comment` then ends with the reason.
 
 The `CorpusAssessment` counts the checks:
 
@@ -95,7 +96,8 @@ The `CorpusAssessment` counts the checks:
 | `complete` | No unit is `unexamined`, and every claimed unit and every claim has a current verdict |
 | `partial` | Otherwise. The `rdfs:comment` says how many units and claims have not been checked, `unexamined` units included |
 
-`claimsChecked` and `agentChecks` leave out claims made only of types.
+`claimsChecked` and `agentChecks` leave out claims made only of types, claims with no Statements and claims that no ledger has.
+The toolkit's report lists the last two as unchecked.
 
 Without a usable ledger for every source, all of these figures except `agentChecks` are left out.
 

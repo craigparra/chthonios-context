@@ -124,7 +124,8 @@ class Checks:
         for u in units:
             if u["state"] == "claimed":
                 found.append(self.complete[member, u["id"]])
-            elif u["state"] != "captured" and own.state != NEVER:   # a claim nobody checked keeps its acceptance
+            elif u["state"] not in ("captured", "structure") and own.state != NEVER:
+                # A structure unit is only context, which no check judges. A claim nobody checked keeps its acceptance.
                 found.append(Check(FAILED, f"unit {u['id']} is a {u['state']}"))
         return min(found, key=lambda c: WORST_FIRST.index(c.state))
 

@@ -1,3 +1,4 @@
+import threading
 from types import SimpleNamespace
 
 from fastapi.testclient import TestClient
@@ -97,7 +98,8 @@ def test_a_burst_of_verdicts_causes_one_rescore(monkeypatch):
 
     def pass_time(seconds):
         clock[0] += seconds
-        deb._run(deb._take(everything=False))   # what the debouncer's thread does
+        while t := deb._take(everything=False):     # what the debouncer's thread does
+            deb._handle(t)
 
     for _ in range(20):         # each one starts the quiet period again
         assert client.post("/events", json=resource("Verdict"), headers=headers()).json() == {"targets": 1}
@@ -122,6 +124,91 @@ def test_a_flush_runs_namespaces_last():
         deb.add(t)
     deb.flush()
     assert rec.calls == [T, second, CORPUS, other]
+
+
+class Slow:
+    """A handler that holds its first target until it is released."""
+
+    def __init__(self):
+        self.began, self.release, self.calls, self.finished = threading.Event(), threading.Event(), [], []
+
+    def __call__(self, target):
+        self.calls.append(target)
+        self.began.set()
+        assert self.release.wait(10)
+        self.finished.append(target)
+
+
+def stopping(deb, slow):
+    """Tell the debouncer to stop while it is on a target, and only then let that target finish."""
+    stopper = threading.Thread(target=deb.stop, kwargs={"timeout": 10})
+    stopper.start()
+    assert deb._stop.wait(10)
+    slow.release.set()
+    stopper.join(10)
+    assert not stopper.is_alive()
+
+
+def test_a_running_rescore_finishes_before_stop_returns():
+    slow = Slow()
+    deb = Debouncer(0.0, slow)
+    deb.add(CORPUS)
+    deb.start()
+    assert slow.began.wait(10) and deb.pending() == 0
+    stopping(deb, slow)
+    assert slow.finished == [CORPUS]
+
+
+def test_stop_waits_no_longer_than_it_is_told():
+    waited = []
+    deb = Debouncer(60.0, Recorder().rescore)
+    for given in ({}, {"timeout": 1}):
+        deb._thread = SimpleNamespace(join=lambda timeout: waited.append(timeout))
+        deb.stop(**given)
+    assert waited == [50, 1]
+
+
+def test_a_link_due_with_a_namespace_goes_first_and_the_rest_waits_for_the_flush():
+    slow = Slow()
+    deb = Debouncer(0.0, slow)
+    deb.add(CORPUS)
+    deb.add(T)
+    deb.start()
+    assert slow.began.wait(10) and deb.pending() == 1
+    stopping(deb, slow)
+    assert slow.finished == [T] and deb.pending() == 1      # told to stop, it starts nothing new
+    deb.flush()
+    assert slow.finished == [T, CORPUS] and deb.pending() == 0
+
+
+def test_due_targets_run_by_kind_and_then_by_due_time():
+    rec = Recorder()
+    deb = Debouncer(60.0, rec.rescore)
+    other, second = {**CORPUS, "name": "other"}, {**T, "name": "a"}
+    for t, delay in ((CORPUS, 2), (other, 1), (T, 4), (second, 3)):
+        deb.add(t, delay)
+    deb.flush()
+    assert rec.calls == [second, T, other, CORPUS]
+
+
+def test_a_handler_that_raises_does_not_stop_the_next_target():
+    calls, both = [], threading.Event()
+
+    def boom(target):
+        calls.append(target)
+        if len(calls) == 2:
+            both.set()
+        raise RuntimeError("down")
+
+    deb = Debouncer(0.0, boom)
+    deb.add(CORPUS)
+    deb.add(T)
+    deb.start()
+    try:
+        assert both.wait(10)
+    finally:
+        deb.stop()
+    assert calls == [T, CORPUS]
 
 
 def test_the_check_delay_comes_from_the_environment(monkeypatch):

@@ -250,6 +250,16 @@ def test_a_captured_unit_passes():
     assert whole(fake, "s02-c05") == Check(PASSED, "")
 
 
+def test_a_structure_unit_passes():
+    text = "Fees. Pay."
+    judged = "Section: (none)\nUnit u1, lines 1-1: Fees.\nUnit u2, lines 1-1: Pay.\nClaim c1:\n- x\n"
+    units = [unit("u1", 0, 5, "structure", claims=["c1"]), unit("u2", 6, 10, "claimed", claims=["c1"])]
+    complete = small_verdict("m", text, None, "complete-m-u2")
+    complete["spec"]["eval"]["answer"] = "complete"
+    fake = small({"m": text}, units, small_verdict("m", text, judged), complete)
+    assert whole(fake, "c1", "n") == Check(PASSED, "")
+
+
 @pytest.mark.parametrize("over", [{}, {"sourceDigest": "0"}])
 def test_a_gap_unit_holds_its_claims_back(over):
     assert whole(served(verdict("faithful", "s03-c10", **over)), "s03-c10") == Check(FAILED, "unit u20-998e is a gap")

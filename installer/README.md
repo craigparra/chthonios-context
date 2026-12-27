@@ -55,6 +55,9 @@ The pack takes over a namespace for each vocabulary. Check two things on a serve
 - **Fields.** A kind accepts any field under a prefix it does not know, such as `spec.memory`. When the pack adds that
   vocabulary, only its own fields are valid. Move yours to another prefix.
 
+If you run eval, upgrade the pack before you replace the eval image. With an older pack, Chthonios refuses the scores that a
+newer eval writes.
+
 Then preview the upgrade and run it.
 
 ```bash
