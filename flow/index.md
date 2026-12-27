@@ -138,7 +138,7 @@ The FlowCheck of the flow `corpus-check` is named `corpus-check-check`. The flow
 
 `answers` is an object from a name to a list of `{"in", "out"}`. The name is an `effect` node's, or a provided interface's, whose `in` holds each parameter by name. `<flow>/<node>` names a node of one flow, and counts before a plain name. A run or a step that needs an answer it wasn't given rests `unanswered` and names the call. `judge` then refuses, with a 400 that names it.
 
-An entry of `pending` has the `key` to give its answer under, the `visits` that wait for it, its `in`, and the JSON Schema of the `answer`. A node's entry has the `examples` that have this input. When a node's `ensures` needs a call that has no answer, both are listed: the call says which node it is `for`, and the node's entry has the output `given`.
+An entry of `pending` has the `key` to give its answer under, the `visits` that wait for it, its `in`, and the JSON Schema of the `answer`. A node's entry has the `examples` that have this input. When a node's `ensures` needs a call that has no answer, both are listed: the call is listed once and says which nodes it is `for`, and the node's entry has the output `given`.
 
 ## An emit
 
