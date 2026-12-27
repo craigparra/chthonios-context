@@ -6,8 +6,8 @@ Flow:
   uri: 'direct:flow-verbs?block=false'
   verbs:
     check: { type: object, additionalProperties: false }
-    # `answers` is the same in step, run and judge: what each effect node and each provided interface answers, from its
-    # name to a list of `in` and `out`.
+    # `answers` is the same in step, run, judge and trace: what each effect node and each provided interface answers, from
+    # its name to a list of `in` and `out`. A node's name may be `<flow>/<node>`.
     step:
       type: object
       additionalProperties: false
@@ -46,3 +46,14 @@ Flow:
       properties:
         binding: { type: string, maxLength: 253, pattern: '^[A-Za-z0-9]([A-Za-z0-9._-]*[A-Za-z0-9])?$' }
         allowOpen: { type: boolean }
+    # What a player draws the flow from: its nodes and edges, and the schema of each form.
+    outline: { type: object, additionalProperties: false }
+    # A run, with where each visit is in it, what each guard gave, and every answer it waits for. It never answers from an
+    # example.
+    trace:
+      type: object
+      additionalProperties: false
+      required: [input]
+      properties:
+        input: {}
+        answers: *answers

@@ -122,7 +122,7 @@ A FlowCheck has one of three values in `status`.
 
 The FlowCheck of the flow `corpus-check` is named `corpus-check-check`. The flow service writes it again whenever a part of the flow changes and the result differs.
 
-## Five verbs on a Flow
+## Seven verbs on a Flow
 
 `POST /iac/namespaces/<namespace>/Flow/<name>/<verb>?apiVersion=flow.chthonios.org/v1` asks the flow service about a stored flow. The body is JSON, and the server refuses one that has other fields.
 
@@ -133,8 +133,12 @@ The FlowCheck of the flow `corpus-check` is named `corpus-check-check`. The flow
 | `run` | `input`, and optionally `answers` | The trace of a whole run. An `effect` node answers with its first example whose input matches, or from `answers`. Nothing is stored |
 | `judge` | `node`, `input`, `output`, and optionally `answers` | `ok`, and the `reason` when the output isn't of the node's type or breaks its `ensures` |
 | `emit` | `binding`, the name of a [Binding](../flow-bind/index.md) in the flow's namespace, and optionally `allowOpen` | The flow as a package: `files`, each with its `path` and `content`, and the `digest`, `output`, `verdict` and `generator`. The service keeps a FlowEmit |
+| `outline` | `{}` | The flow and each it runs, to draw and to fill in: `flows`, each with its `nodes`, `edges` and `provided` interfaces, the JSON Schema of each input and output, and the `graph`'s digest |
+| `trace` | `input`, and optionally `answers` | A run, to watch: the `visits` of `run`, each with its `id`, its `parent`, the `element` it is for, what its `guards` gave, its `bound` and where it went `to`. Where it `rest`s, `at` which visit, and each answer it waits for, in `pending`. No example is used as an answer. Nothing is stored |
 
-`answers` is an object from a name to a list of `{"in", "out"}`. The name is an `effect` node's, or a provided interface's, whose `in` holds each parameter by name. A run or a step that needs an answer it wasn't given rests `unanswered` and names the call. `judge` then refuses, with a 400 that names it.
+`answers` is an object from a name to a list of `{"in", "out"}`. The name is an `effect` node's, or a provided interface's, whose `in` holds each parameter by name. `<flow>/<node>` names a node of one flow, and counts before a plain name. A run or a step that needs an answer it wasn't given rests `unanswered` and names the call. `judge` then refuses, with a 400 that names it.
+
+An entry of `pending` has the `key` to give its answer under, the `visits` that wait for it, its `in`, and the JSON Schema of the `answer`. A node's entry has the `examples` that have this input. When a node's `ensures` needs a call that has no answer, both are listed: the call says which node it is `for`, and the node's entry has the output `given`.
 
 ## An emit
 
@@ -191,6 +195,6 @@ spec:
     commit: 3b18e512dba79e4c8300dd08aeb37f8e728b8dad
 ```
 
-`step`, `run` and `judge` refuse a flow that has a fault, with a 400 that names it.
+`step`, `run`, `judge`, `outline` and `trace` refuse a flow that has a fault, with a 400 that names it.
 
-The verbs need the flow service and its Routes. Without them, each of the five fails with a 500, and every other verb works.
+The verbs need the flow service and its Routes. Without them, each of the seven fails with a 500, and every other verb works.

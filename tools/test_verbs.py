@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "tools" / "testdata" / "verbs"
 VOCABS = yaml.safe_load((ROOT / "vocabularies.yaml").read_text())["vocabularies"]
 STANDARD = ["create", "update", "delete", "delete-collection", "get", "list"]
-ADDED = ["check", "step", "run", "judge", "emit"]
+ADDED = ["check", "step", "run", "judge", "emit", "outline", "trace"]
 PREFIX = "flow-chthonios-org-v1-Flow-"
 # A binding's one verb, which the flow service answers too.
 BOUND = ["check"]
@@ -30,7 +30,7 @@ class VerbsTest(unittest.TestCase):
         cls.kinds = {(v, d["spec"]["kind"]): d["spec"] for v in VOCABS for d in docs(ROOT / v / "CustomResourceDefinitions.yaml")}
         cls.schemas = {d["metadata"]["name"]: d["spec"]["schema"] for v in ("flow", "flow-bind") for d in docs(ROOT / v / "ref-schemas.yaml")}
 
-    def test_flow_has_the_five_verbs_after_the_standard_ones(self):
+    def test_flow_has_the_seven_verbs_after_the_standard_ones(self):
         self.assertEqual(self.kinds["flow", "Flow"]["verbs"], STANDARD + ADDED)
 
     def test_the_advice_sends_those_verbs_to_the_flow_service(self):
