@@ -3195,6 +3195,9 @@ spec:
                 gate:
                   $ref: "https://iac.chthonios.org/json-schemas/skos-chthonios-org-v1-ConceptRefs"
                   description: 'The curation gate the method chose for the Statement. (eval:gate, domain eval:Assessment, range skos:Concept)'
+                checkedGate:
+                  $ref: "https://iac.chthonios.org/json-schemas/skos-chthonios-org-v1-ConceptRefs"
+                  description: 'The gate the Statement would get if the independent checks decided. Left out when it is the same as the gate. (eval:checkedGate, domain eval:Assessment, range skos:Concept)'
                 computedBy:
                   $ref: "https://iac.chthonios.org/json-schemas/eval-chthonios-org-v1-MethodRefs"
                   description: 'The method, and so the version and parameters, that produced the assessment. (eval:computedBy, domain eval:Assessment, range eval:Method)'
@@ -13883,10 +13886,10 @@ spec:
                   description: 'The corpus version an assessment was computed against, or a gap was found in. (eval:againstCorpus, domain eval:CorpusAssessment, range eval:Corpus)'
                 unitsCaptured:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
-                  description: 'The number of units that an independent check found nothing missing from. (eval:unitsCaptured, domain eval:CorpusAssessment, range xsd:integer)'
+                  description: 'The number of units that an independent check found nothing missing from, by their ledger or a current verdict. (eval:unitsCaptured, domain eval:CorpusAssessment, range xsd:integer)'
                 unitsClaimed:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
-                  description: 'The number of units that a claim covers, without a check that the claim is complete. (eval:unitsClaimed, domain eval:CorpusAssessment, range xsd:integer)'
+                  description: 'The number of units that a claim covers, and that no check has found complete. (eval:unitsClaimed, domain eval:CorpusAssessment, range xsd:integer)'
                 unitsSkipped:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
                   description: 'The number of units left out on purpose, each with a reason. (eval:unitsSkipped, domain eval:CorpusAssessment, range xsd:integer)'
@@ -13905,12 +13908,21 @@ spec:
                 skipRate:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
                   description: 'The share of all units that were skipped, from 0 to 1. (eval:skipRate, domain eval:CorpusAssessment, range xsd:decimal)'
+                claimsChecked:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
+                  description: 'The number of claims with a current verdict on whether they say what their passages say. (eval:claimsChecked, domain eval:CorpusAssessment, range xsd:integer)'
+                claimsFaithful:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
+                  description: 'The number of those claims whose verdict is entailed. (eval:claimsFaithful, domain eval:CorpusAssessment, range xsd:integer)'
                 statementsAssessed:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
                   description: 'The number of Statements in the corpus''s namespace that have an assessment. (eval:statementsAssessed, domain eval:CorpusAssessment, range xsd:integer)'
                 statementsAccepted:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
                   description: 'The number of those Statements whose gate is auto-accepted. (eval:statementsAccepted, domain eval:CorpusAssessment, range xsd:integer)'
+                gatesDiffering:
+                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
+                  description: 'The number of Statements whose assessment has a checked gate. (eval:gatesDiffering, domain eval:CorpusAssessment, range xsd:integer)'
                 agentChecks:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
                   description: 'Whether the independent checks have run: not-run, partial or complete. (eval:agentChecks, domain eval:CorpusAssessment, range xsd:string)'
@@ -16628,13 +16640,13 @@ spec:
                   description: 'The corpus member whose text was judged. (eval:inSource, domain eval:Verdict, range none)'
                 sourceDigest:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
-                  description: 'The SHA-256 of the member''s bytes when it was judged, in hex. The verdict is current while it is unchanged. (eval:sourceDigest, domain eval:Verdict, range xsd:string)'
+                  description: 'The SHA-256 of the member''s bytes when it was judged, in hex. The verdict is current while it, the Statements judged and the passages in the judged text are unchanged. (eval:sourceDigest, domain eval:Verdict, range xsd:string)'
                 revisions:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
-                  description: 'The Statements judged, as JSON: each one''s name and revision. The verdict is current while they are unchanged. (eval:revisions, domain eval:Verdict, range xsd:string)'
+                  description: 'The Statements judged, as JSON: each one''s name and revision. The verdict is current while the source, these Statements and the passages in the judged text are unchanged. (eval:revisions, domain eval:Verdict, range xsd:string)'
                 judgedText:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
-                  description: 'The text the judge saw. (eval:judgedText, domain eval:Verdict, range xsd:string)'
+                  description: 'The text the judge saw. The verdict is current while the source, the Statements judged and the passages in this text are unchanged. (eval:judgedText, domain eval:Verdict, range xsd:string)'
                 answer:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
                   description: 'The answer: entailed, overstated, unsupported, contradicted, complete, incomplete or unsure. Only entailed and complete pass. (eval:answer, domain eval:Verdict, range xsd:string)'

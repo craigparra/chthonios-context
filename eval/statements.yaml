@@ -2022,6 +2022,108 @@ spec:
 apiVersion: context.chthonios.org/v1
 kind: Statement
 metadata:
+  name: checkedGate-a-owl-ObjectProperty
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: checkedGate
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: ObjectProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: checkedGate-rdfs-label
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: checkedGate
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "checked gate"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: checkedGate-rdfs-comment
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: checkedGate
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: "The gate the Statement would get if the independent checks decided. Left out when it is the same as the gate."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: checkedGate-rdfs-domain-eval-Assessment
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: checkedGate
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Assessment
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: checkedGate-rdfs-range-skos-Concept
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: checkedGate
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: skos
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Concept
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
   name: Method-a-owl-Class
   namespace: eval
 spec:
@@ -4247,7 +4349,7 @@ spec:
     apiVersion: rdf.chthonios.org/v1
     kind: Property
     name: comment
-  object: "The number of units that an independent check found nothing missing from."
+  object: "The number of units that an independent check found nothing missing from, by their ledger or a current verdict."
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
@@ -4349,7 +4451,7 @@ spec:
     apiVersion: rdf.chthonios.org/v1
     kind: Property
     name: comment
-  object: "The number of units that a claim covers, without a check that the claim is complete."
+  object: "The number of units that a claim covers, and that no check has found complete."
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
@@ -5010,6 +5112,210 @@ spec:
 apiVersion: context.chthonios.org/v1
 kind: Statement
 metadata:
+  name: claimsChecked-a-owl-DatatypeProperty
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: claimsChecked
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: DatatypeProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: claimsChecked-rdfs-label
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: claimsChecked
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "claims checked"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: claimsChecked-rdfs-comment
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: claimsChecked
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: "The number of claims with a current verdict on whether they say what their passages say."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: claimsChecked-rdfs-domain-eval-CorpusAssessment
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: claimsChecked
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: CorpusAssessment
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: claimsChecked-rdfs-range-xsd-integer
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: claimsChecked
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: xsd
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Datatype
+    name: integer
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: claimsFaithful-a-owl-DatatypeProperty
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: claimsFaithful
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: DatatypeProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: claimsFaithful-rdfs-label
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: claimsFaithful
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "claims faithful"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: claimsFaithful-rdfs-comment
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: claimsFaithful
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: "The number of those claims whose verdict is entailed."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: claimsFaithful-rdfs-domain-eval-CorpusAssessment
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: claimsFaithful
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: CorpusAssessment
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: claimsFaithful-rdfs-range-xsd-integer
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: claimsFaithful
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: xsd
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Datatype
+    name: integer
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
   name: statementsAssessed-a-owl-DatatypeProperty
   namespace: eval
 spec:
@@ -5200,6 +5506,108 @@ spec:
     apiVersion: owl.chthonios.org/v1
     kind: DatatypeProperty
     name: statementsAccepted
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: xsd
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Datatype
+    name: integer
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: gatesDiffering-a-owl-DatatypeProperty
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: gatesDiffering
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: DatatypeProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: gatesDiffering-rdfs-label
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: gatesDiffering
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "gates differing"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: gatesDiffering-rdfs-comment
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: gatesDiffering
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: "The number of Statements whose assessment has a checked gate."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: gatesDiffering-rdfs-domain-eval-CorpusAssessment
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: gatesDiffering
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: CorpusAssessment
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: gatesDiffering-rdfs-range-xsd-integer
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: gatesDiffering
   predicate:
     namespace: rdfs
     apiVersion: rdf.chthonios.org/v1
@@ -6111,7 +6519,7 @@ spec:
     apiVersion: rdf.chthonios.org/v1
     kind: Property
     name: comment
-  object: "The SHA-256 of the member's bytes when it was judged, in hex. The verdict is current while it is unchanged."
+  object: "The SHA-256 of the member's bytes when it was judged, in hex. The verdict is current while it, the Statements judged and the passages in the judged text are unchanged."
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
@@ -6213,7 +6621,7 @@ spec:
     apiVersion: rdf.chthonios.org/v1
     kind: Property
     name: comment
-  object: "The Statements judged, as JSON: each one's name and revision. The verdict is current while they are unchanged."
+  object: "The Statements judged, as JSON: each one's name and revision. The verdict is current while the source, these Statements and the passages in the judged text are unchanged."
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
@@ -6315,7 +6723,7 @@ spec:
     apiVersion: rdf.chthonios.org/v1
     kind: Property
     name: comment
-  object: "The text the judge saw."
+  object: "The text the judge saw. The verdict is current while the source, the Statements judged and the passages in this text are unchanged."
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
