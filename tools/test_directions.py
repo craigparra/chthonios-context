@@ -11,7 +11,7 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 VOCABS = yaml.safe_load((ROOT / "vocabularies.yaml").read_text())["vocabularies"]
 BINDS = [v for v in VOCABS if v == "flow-bind" or v.startswith("flow-bind-")]
-SLOTS = {"language", "component", "provides", "body", "naming", "layout", "tests", "command", "api"}
+SLOTS = {"language", "component", "provides", "body", "naming", "layout", "tests", "command", "api", "mutation"}
 # What every language supplies. An interface's slot is supplied only where the generator can follow it.
 NEEDED = {"language", "provides", "body", "naming", "layout", "tests"}
 # What a line of a target language looks like. A direction's text is prose.
@@ -65,7 +65,7 @@ class DirectionsTest(unittest.TestCase):
     def test_a_languages_profile_lists_exactly_its_terms(self):
         """The shape file names each term in its slot's field. A term it lacks can't be used, and one it names exists."""
         fields = {"language": "language", "naming": "naming", "layout": "layout", "tests": "tests", "bodies": "body", "provides": "provides",
-                  "command": "command", "api": "api"}
+                  "command": "command", "api": "api", "mutation": "mutation"}
 
         def names(schema, vocab):
             found = set()
@@ -107,7 +107,7 @@ class DirectionsTest(unittest.TestCase):
 
     def test_a_named_language_refuses_what_it_has_no_direction_for(self):
         """Its profile has only the fields it has directions for, so the server refuses the rest when it is written."""
-        fields = {"naming", "layout", "tests", "command", "api", "provides", "bodies"}
+        fields = {"naming", "layout", "tests", "command", "api", "mutation", "provides", "bodies"}
         for v in BINDS[1:]:
             slots = {d["spec"]["flow-bind"]["slot"] for d in directions(v)}
             if slots != {"language"}:

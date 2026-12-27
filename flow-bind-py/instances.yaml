@@ -140,6 +140,20 @@ spec:
 apiVersion: flow-bind.chthonios.org/v1
 kind: Direction
 metadata:
+  name: ast-mutation
+  namespace: flow-bind-py
+spec:
+  rdfs:
+    label: ast mutation
+    comment: 'Each body that has examples is broken in small ways with Python''s own ast module, one change at a time: a comparison turned round, and swapped with or, a constant changed, a condition made
+      its opposite, a return emptied. The examples run on each break in a copy of the package, and a break they all still pass is reported as a survivor. Nothing is installed to do it.'
+  flow-bind:
+    slot: mutation
+    mode: determined
+---
+apiVersion: flow-bind.chthonios.org/v1
+kind: Direction
+metadata:
   name: standard-library-only
   namespace: flow-bind-py
 spec:

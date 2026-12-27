@@ -908,6 +908,108 @@ spec:
 apiVersion: context.chthonios.org/v1
 kind: Statement
 metadata:
+  name: mutation-a-owl-ObjectProperty
+  namespace: flow-bind-py
+spec:
+  subject:
+    namespace: flow-bind-py
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: mutation
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: ObjectProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: mutation-rdfs-label
+  namespace: flow-bind-py
+spec:
+  subject:
+    namespace: flow-bind-py
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: mutation
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "mutation"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: mutation-rdfs-comment
+  namespace: flow-bind-py
+spec:
+  subject:
+    namespace: flow-bind-py
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: mutation
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: "How a body is broken to try its examples, for a binding that names examples. Without it, no body is broken."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: mutation-rdfs-domain-flow-bind-py-Profile
+  namespace: flow-bind-py
+spec:
+  subject:
+    namespace: flow-bind-py
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: mutation
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: flow-bind-py
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Profile
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: mutation-rdfs-range-flow-bind-Direction
+  namespace: flow-bind-py
+spec:
+  subject:
+    namespace: flow-bind-py
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: mutation
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: flow-bind
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Direction
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
   name: provides-a-owl-DatatypeProperty
   namespace: flow-bind-py
 spec:
@@ -1984,6 +2086,100 @@ spec:
     apiVersion: flow-bind.chthonios.org/v1
     kind: Direction
     name: fastapi
+  predicate:
+    namespace: flow-bind
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: mode
+  object: "determined"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: ast-mutation-a-flow-bind-Direction
+  namespace: flow-bind-py
+spec:
+  subject:
+    namespace: flow-bind-py
+    apiVersion: flow-bind.chthonios.org/v1
+    kind: Direction
+    name: ast-mutation
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: flow-bind
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Direction
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: ast-mutation-rdfs-label
+  namespace: flow-bind-py
+spec:
+  subject:
+    namespace: flow-bind-py
+    apiVersion: flow-bind.chthonios.org/v1
+    kind: Direction
+    name: ast-mutation
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "ast mutation"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: ast-mutation-rdfs-comment
+  namespace: flow-bind-py
+spec:
+  subject:
+    namespace: flow-bind-py
+    apiVersion: flow-bind.chthonios.org/v1
+    kind: Direction
+    name: ast-mutation
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: "Each body that has examples is broken in small ways with Python's own ast module, one change at a time: a comparison turned round, and swapped with or, a constant changed, a condition made its opposite, a return emptied. The examples run on each break in a copy of the package, and a break they all still pass is reported as a survivor. Nothing is installed to do it."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: ast-mutation-flow-bind-slot
+  namespace: flow-bind-py
+spec:
+  subject:
+    namespace: flow-bind-py
+    apiVersion: flow-bind.chthonios.org/v1
+    kind: Direction
+    name: ast-mutation
+  predicate:
+    namespace: flow-bind
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: slot
+  object: "mutation"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: ast-mutation-flow-bind-mode
+  namespace: flow-bind-py
+spec:
+  subject:
+    namespace: flow-bind-py
+    apiVersion: flow-bind.chthonios.org/v1
+    kind: Direction
+    name: ast-mutation
   predicate:
     namespace: flow-bind
     apiVersion: owl.chthonios.org/v1

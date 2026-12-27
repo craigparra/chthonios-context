@@ -24,6 +24,7 @@ This vocabulary supplies Python's directions and the kind that gathers them. [`f
 | `naming`, `layout`, `tests` | One direction of that slot each |
 | `command` | The `command` direction, `argparse`. A binding has a command line only when its profile has this |
 | `api` | The `api` direction, `fastapi`. A binding has an API only when its profile has this |
+| `mutation` | The `mutation` direction, `ast-mutation`. A body's examples are tried against small breaks of it only when its profile has this |
 | `provides` | For a provided interface, by its name: a `provides` direction, or the core's `supplied` |
 | `bodies` | `body` directions for every node the generator can't write, in a flow bound with this profile |
 
