@@ -34,7 +34,7 @@ claim.
 
 | Resource | Contents |
 |----------|----------|
-| `Assessment` `<statement>-assessment` | `score`, `fidelity`, `veracity`, `margin`, `supportSources`, `refuteSources`, `depth`, `dependents`, `gate`, `computedBy`, `againstCorpus` and the time |
+| `Assessment` `<statement>-assessment` | `score`, `fidelity`, `veracity`, `margin`, `supportSources`, `refuteSources`, `depth`, `dependents`, `gate`, `checkedGate`, `computedBy`, `againstCorpus` and the time |
 | `Statement` `<statement>-status` | The gate, as the Statement's `context:status` |
 
 Eval writes the status only if it is missing, `context:candidate` or another gate. It never changes a status that a
@@ -54,6 +54,43 @@ Only evidence links cause a rescore. Use the `rescore` verb after you:
 - delete an `Evidence` resource but leave its links
 - find that an event was lost
 - upload a ledger, or a new version of a source
+
+## Checks
+
+A check of a corpus stores a [`Verdict`](../../eval/index.md#verdicts) on each claim and each unit. Eval only reads them. It
+compares each with the source, the Statements and the passages that its judge saw, and uses it only if they are unchanged.
+
+`checkedGate` is a report. No gate, score or status follows it. It is the gate that the checks would give:
+
+| Check of the whole claim | `checkedGate` |
+|--------------------------|---------------|
+| None, because no ledger has the claim or the Statement is a type | The gate |
+| Passed | The gate |
+| Failed, or changed since its check | `insufficient` |
+| Never checked | `auto-accepted` if the gate is, otherwise `insufficient` |
+
+The whole claim's check is the worst of its own and its units'. The Assessment has `checkedGate` only when it isn't the gate,
+and its `rdfs:comment` then ends with the reason.
+
+The `CorpusAssessment` counts the checks:
+
+| Figure | Counts |
+|--------|--------|
+| `unitsCaptured` | Units that the ledger says are `captured`, and `claimed` units that passed. `unitsClaimed` leaves those out. The ledger isn't changed |
+| `claimsChecked` | Claims with a current `faithful` verdict |
+| `claimsFaithful` | Those that passed |
+| `gatesDiffering` | Assessments with a `checkedGate` |
+
+| `agentChecks` | Set when |
+|---------------|----------|
+| `not-run` | No unit is captured in the ledger, and no unit or claim has a current verdict. `completeness` is left out |
+| `complete` | No unit is `unexamined`, and every claimed unit and every claim has a current verdict |
+| `partial` | Otherwise. The `rdfs:comment` says how many units and claims have not been checked, `unexamined` units included |
+
+Without a usable ledger for every source, all of these figures except `agentChecks` are left out.
+
+Eval and the toolkit can differ on a text over 8 KB. The toolkit's report calls it unchecked, but its verdict can count as
+current here.
 
 ## Verbs
 
@@ -95,7 +132,7 @@ The endpoints have no authentication. Keep the service on a private network.
 
 ## Method
 
-This is the method `default`, version 2.0.0.
+This is the method `default`, version 2.1.0.
 
 ### Evidence
 

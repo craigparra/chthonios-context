@@ -3,6 +3,7 @@ import json
 
 import pytest
 
+import handbook
 from eval_service.model import Method
 from eval_service.refs import EV_API, SKOS_API
 from eval_service.rescore import Rescorer
@@ -184,3 +185,86 @@ def test_no_corpus_means_no_corpus_assessment():
     fake = FakeChthonios([])
     Rescorer(fake, Method.default()).rescore_namespace(NS)
     assert fake.list(EV_API, NS, "CorpusAssessment") == []
+
+
+# The figures a check of the corpus gives. The handbook's ledger has 21 claimed units and 2 gaps, and 24
+# of its claims have a Statement that isn't a type.
+
+def checked(*docs, change=None):
+    fake = handbook.served(*docs)
+    if change:
+        name = next(n for _, n in fake.documents if n.endswith(".ledger.json"))
+        doc = json.loads(fake.documents[(handbook.NS, name)])
+        change(doc["units"])
+        fake.documents[(handbook.NS, name)] = json.dumps(doc).encode()
+    Rescorer(fake, Method.default()).rescore_namespace(handbook.NS)
+    (a,) = fake.list(EV_API, handbook.NS, "CorpusAssessment")
+    return a["spec"]["eval"], a["spec"].get("rdfs", {}).get("comment", {}).get("value", "")
+
+
+def without(name, docs):
+    kept = [d for d in docs if d["metadata"]["name"] != f"{name[0]}-{handbook.MEMBER}-{name[1]}"]
+    assert len(kept) == len(docs) - 1
+    return kept
+
+
+def test_a_corpus_whose_checks_all_pass():
+    e, note = checked(*handbook.verdicts())
+    assert (e["unitsCaptured"], e["unitsClaimed"], e["unitsGap"]) == (21, 0, 2)
+    assert e["completeness"] == pytest.approx(21 / 23, abs=1e-6) == e["accountedFor"]
+    assert (e["agentChecks"], note) == ("complete", "")
+    assert (e["claimsChecked"], e["claimsFaithful"], e["gatesDiffering"]) == (24, 24, 0)
+
+
+def test_a_check_that_found_every_unit_incomplete():
+    e, note = checked(*handbook.verdicts(complete="incomplete"))
+    assert (e["completeness"], e["agentChecks"], note) == (0, "complete", "")
+    assert (e["unitsCaptured"], e["unitsClaimed"]) == (0, 21)
+
+
+def test_claims_that_are_not_faithful_are_counted_as_checked():
+    e, _ = checked(*without(("faithful", "s02-c01"), handbook.verdicts()), handbook.verdict("faithful", "s02-c01", answer="overstated"))
+    assert (e["claimsChecked"], e["claimsFaithful"], e["agentChecks"]) == (24, 23, "complete")
+
+
+def test_a_claim_nobody_checked_is_said():
+    e, note = checked(*without(("faithful", "s02-c01"), handbook.verdicts()))
+    assert (e["agentChecks"], note) == ("partial", "0 units and 1 claims have not been checked")
+    assert (e["claimsChecked"], e["claimsFaithful"]) == (23, 23)
+    assert e["completeness"] == pytest.approx(21 / 23, abs=1e-6)
+
+
+def test_a_verdict_that_is_no_longer_current_checks_nothing():
+    old = [handbook.verdict("faithful", "s02-c01", sourceDigest="0"), handbook.verdict("complete", "u5-fe1a", sourceDigest="0")]
+    e, note = checked(*without(("complete", "u5-fe1a"), without(("faithful", "s02-c01"), handbook.verdicts())), *old)
+    assert (e["agentChecks"], note) == ("partial", "1 units and 1 claims have not been checked")
+    assert (e["unitsCaptured"], e["unitsClaimed"], e["claimsChecked"], e["claimsFaithful"]) == (20, 1, 23, 23)
+    e, note = checked(*old)
+    assert "completeness" not in e and e["agentChecks"] == "not-run" and "checks have not run" in note
+
+
+def test_a_unit_nobody_examined_has_not_been_checked():
+    def forget(units):
+        next(u for u in units if u["state"] == "gap")["state"] = "unexamined"
+    e, note = checked(*handbook.verdicts(), change=forget)
+    assert (e["agentChecks"], e["unitsUnexamined"], note) == ("partial", 1, "1 units and 0 claims have not been checked")
+
+
+@pytest.mark.parametrize("one", [handbook.verdict("faithful", "s02-c01"), handbook.verdict("complete", "u5-fe1a", answer="incomplete")])
+def test_one_current_verdict_means_the_checks_have_begun(one):
+    e, _ = checked(one)
+    assert (e["agentChecks"], e["completeness"]) == ("partial", 0)
+
+
+def test_a_corpus_nobody_checked_has_no_completeness():
+    e, note = checked()
+    assert "completeness" not in e and e["agentChecks"] == "not-run" and "checks have not run" in note
+    assert (e["unitsClaimed"], e["claimsChecked"], e["claimsFaithful"], e["gatesDiffering"]) == (21, 0, 0, 0)
+
+
+def test_without_a_ledger_the_verdicts_give_no_figures():
+    fake = handbook.served(*handbook.verdicts())
+    fake.documents = {k: v for k, v in fake.documents.items() if not k[1].endswith(".ledger.json")}
+    Rescorer(fake, Method.default()).rescore_namespace(handbook.NS)
+    (a,) = fake.list(EV_API, handbook.NS, "CorpusAssessment")
+    assert not (FIGURES | {"claimsChecked", "claimsFaithful", "gatesDiffering"}) & set(a["spec"]["eval"])

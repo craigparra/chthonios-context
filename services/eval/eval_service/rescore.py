@@ -10,10 +10,11 @@ from dataclasses import replace
 from datetime import datetime, timezone
 
 from . import corpus as corpora
+from .checks import Checks, load as load_checks
 from .model import Evidence, Heuristic, Link, Method
 from .refs import (CLAIM, COMPETES, CTX_API, DECIDED, DISJOINT, EV_API, LINKS, RDF_TYPE, STATUS, gate_ref, is_eval_link, is_ref,
                    literal, of, ref, ref_key)
-from .score import gate, margins, score_node
+from .score import checked_gate, gate, margins, score_node
 
 log = logging.getLogger("eval")
 
@@ -53,6 +54,7 @@ class Rescorer:
         self._competition: tuple[float, set[frozenset[str]]] | None = None
         self._parents: tuple[float, dict[str, list]] = (time.monotonic(), {})
         self._corpora: dict[str | None, tuple[float, corpora.Corpus | None]] = {}
+        self._checks: dict[str | None, tuple[float, Checks | None]] = {}
         self._method_published = False
         self._graphs: dict[str, list[dict]] | None = None  # held only while a namespace is rescored
 
@@ -127,6 +129,14 @@ class Rescorer:
             held = self._corpora[ns] = (time.monotonic(), corpora.load(self.client, ns))
         return held[1]
 
+    def checks(self, ns: str | None) -> Checks | None:
+        """What the stored Verdicts say of the namespace's corpus, held as the corpus is."""
+        held = self._checks.get(ns)
+        if held is None or (self._graphs is None and time.monotonic() - held[0] >= CORPUS_TTL):
+            c = self.corpus(ns)
+            held = self._checks[ns] = (time.monotonic(), load_checks(self.client, c, ns) if c else None)
+        return held[1]
+
     # Entry points
 
     def rescore(self, target: dict) -> list[dict]:
@@ -143,7 +153,7 @@ class Rescorer:
     def rescore_namespace(self, ns: str) -> int:
         self.ensure_method()
         self._graphs = {}
-        self._corpora = {}
+        self._corpora, self._checks = {}, {}
         try:
             rescored = self._rescore_links(ns)
             self._assess_corpus(ns)
@@ -158,7 +168,7 @@ class Rescorer:
         if c.current is None:
             log.warning("%s has several current corpora, so none is assessed", ns)
             return
-        docs, closed = corpora.assess(self.client, c, ns, gate_ref("auto-accepted"), self._stamp(), self._computed_by())
+        docs, closed = corpora.assess(self.client, c, self.checks(ns), ns, gate_ref("auto-accepted"), self._stamp(), self._computed_by())
         self.client.apply(docs)
         for name in closed:
             self.client.delete(EV_API, ns, "CorpusGap", name)
@@ -381,12 +391,15 @@ class Rescorer:
             for key in [k for k, g in gates.items() if weak and g == "auto-accepted"]:
                 gates[key] = "insufficient"
                 notes[key] = f"Held back with the rest of its claim, because these are not accepted: {' '.join(weak)}"
-        docs = []
+        docs, found = [], self.checks(ns)
         for key, d in group.items():
             done.add(key)
             r, g = results[key], gates[key]
             measured = {k: round(v, 6) for k, v in (("fidelity", r.fidelity), ("veracity", r.veracity)) if v is not None}
-            said = ". ".join(([notes[key]] if key in notes else []) + remarks[key])
+            check = found.of(d) if found else None
+            would = checked_gate(g, check)      # only reported: neither the gate nor the status follows it
+            differs = [f"The checks would make it {would}: {check.why}"] if would != g else []
+            said = ". ".join(([notes[key]] if key in notes else []) + remarks[key] + differs)
             docs.append({
                 "apiVersion": EV_API, "kind": "Assessment",
                 "metadata": {"name": f"{d['metadata']['name']}-assessment", "namespace": d["metadata"].get("namespace")},
@@ -394,6 +407,7 @@ class Rescorer:
                     "assesses": of(d), "score": round(r.score, 6), **measured,
                     "margin": round(m[key], 6), "supportSources": r.support_sources,
                     "refuteSources": r.refute_sources, "depth": r.depth, "dependents": deps[key], "gate": gate_ref(g),
+                    **({"checkedGate": gate_ref(would)} if differs else {}),
                     "computedBy": self._computed_by(), **against},
                     "prov": stamp,
                     **({"rdfs": {"comment": {"value": said, "language": "en"}}} if said else {})}})

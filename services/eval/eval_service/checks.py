@@ -72,6 +72,15 @@ class Check:
     state: str                  # PASSED, FAILED, STALE or NEVER
     why: str                    # "" when passed; otherwise one plain clause for a comment
 
+    @property
+    def passed(self) -> bool:
+        return self.state == PASSED
+
+    @property
+    def current(self) -> bool:
+        """Whether a current Verdict answers it, whatever the answer."""
+        return self.state in (PASSED, FAILED)
+
 
 def _never(item: str) -> Check:
     return Check(NEVER, f"{item} has not been checked")

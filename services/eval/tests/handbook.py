@@ -28,3 +28,10 @@ def verdict(question, id, **over):
               "revisions": json.dumps(told["statements"]), "judgedText": told["text"], "answer": PASSING[question], **over}
     return {"apiVersion": EV_API, "kind": "Verdict", "metadata": {"name": f"{question}-{MEMBER}-{id}", "namespace": NS},
             "spec": {"eval": {k: v for k, v in fields.items() if v is not None}}}
+
+
+def verdicts(faithful="entailed", complete="complete"):
+    """A Verdict with this answer on every claim and unit that written.json tells."""
+    told = read("written")
+    return [verdict(q, id, answer=answer) for q, held, answer in (("faithful", "claims", faithful), ("complete", "units", complete))
+            for id, w in told[held].items() if "text" in w]
