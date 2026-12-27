@@ -131,7 +131,7 @@ class Rescorer:
             held = self._corpora[ns] = (time.monotonic(), corpora.load(self.client, ns))
         return held[1]
 
-    def checks(self, ns: str | None, c: corpora.Corpus | None = None) -> Checks | None:
+    def checks(self, ns: str | None, c: corpora.Corpus | None) -> Checks | None:
         """What the stored Verdicts say of `c`, the namespace's corpus as the caller read it, held as the corpus is. They are
         only reported, so a read that fails for them stops nothing: it gives UNREAD, which is held too."""
         held = self._checks.get(ns)

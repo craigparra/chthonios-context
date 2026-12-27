@@ -35,6 +35,7 @@ npx @chthonios/context@next install --server "$BASE" --eval standalone
 | `CHTHONIOS_JAVA_OPTS` | `-Xmx1g` | Java options for Chthonios. 1 GB of heap holds the pack and a small corpus |
 | `EVAL_TAG` | `dev` | The tag given to the eval image |
 | `EVAL_DEBOUNCE_SECONDS` | `2` | How long eval waits for more evidence before it scores |
+| `EVAL_CHECK_DEBOUNCE_SECONDS` | `30` | How long eval waits for more verdicts before it rescores their namespace |
 
 To reach eval directly while debugging, add the development file. It publishes `127.0.0.1:8000`.
 

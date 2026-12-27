@@ -24,10 +24,11 @@ evidence link written ──> Chthonios ──> event topic ──> Route ──
 4. It reads the stored evidence and writes the result.
 
 A write or delete of a [`Verdict`](#checks) takes the same path. It rescores its whole namespace, as the `rescore` verb does,
-after a longer quiet period. A check writes many verdicts, and they cause one rescore.
+after a longer quiet period, 30 seconds by default. Verdicts closer together than that put the rescore off until they stop,
+so a check usually causes one. A check that writes them further apart causes more than one.
 
 Eval runs one rescore at a time, so evidence links that arrive during a long one wait until it ends. They aren't
-lost.
+lost, unless eval stops first.
 
 Eval always scores what is stored, not what the event says. Repeated, late or reordered events do no harm. A lost event
 is not retried. The `rescore` verb repairs it.
@@ -125,7 +126,7 @@ The server refuses the request if the body is missing.
 | Verb | Does |
 |------|------|
 | `similar` | Lists existing evidence that may bear on the Statement. It links nothing |
-| `rescore` | Rescores every Statement with evidence in the namespace, not only the one named |
+| `rescore` | Rescores every Statement with evidence in the namespace, not only the one named. It waits for a rescore that is already running, so it can take longer just after a check |
 
 `similar` gives each candidate a kind and a suggested strength.
 

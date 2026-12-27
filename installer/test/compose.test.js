@@ -23,6 +23,7 @@ test('compose --eval publishes no eval port', () => {
   assert.equal(doc.services.eval.image, 'chthonios/context-eval:0.1.0');
   assert.equal(doc.services.eval.environment.CHTHONIOS_BASE, 'http://chthonios:8080/iac');
   assert.equal(doc.services.eval.restart, 'unless-stopped');
+  assert.equal(doc.services.eval.stop_grace_period, '60s');
   assert.deepEqual(doc.services.eval.networks, ['context']);
 });
 

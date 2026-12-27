@@ -29,7 +29,8 @@ def _verdict_namespace(body: Any, headers: Mapping[str, str]) -> str | None:
     """The namespace of the Verdict an event is about. A delete may tell it only in the headers, which count only for a write."""
     found = _find(body, EV_API, "Verdict")
     if found:
-        return (found.get("metadata") or {}).get("namespace")
+        meta = found.get("metadata")
+        return meta.get("namespace") if isinstance(meta, dict) else None
     if ((headers.get("x-chth-iac-event-verb") or "").lower() in WRITES and headers.get("x-chth-iac-event-kind") == "Verdict"
             and headers.get("x-chth-iac-event-api-version") == EV_API):
         return headers.get("x-chth-iac-event-namespace")

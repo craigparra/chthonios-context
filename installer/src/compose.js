@@ -22,6 +22,7 @@ export function composeFile({ serverImage, evalImage, eval: withEval = false, po
       depends_on: ['chthonios'],
       networks: ['context'],
       restart: 'unless-stopped',
+      stop_grace_period: '60s',
     };
   }
   return stringify({ services, networks: { context: {} } });

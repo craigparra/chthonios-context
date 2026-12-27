@@ -470,7 +470,7 @@ def test_the_checks_are_held_as_the_corpus_is(monkeypatch):
 
 def test_without_a_corpus_there_are_no_checks():
     r = Rescorer(FakeChthonios([stmt("t", ALICE, "likes", "tea")]), Method.default())
-    assert r.checks(NS) is None
+    assert r.checks(NS, r.corpus(NS)) is None
 
 
 # A read that fails for the checks stops nothing else

@@ -43,7 +43,8 @@ class Debouncer:
                 log.exception("rescoring %s failed; the rescore verb repairs it", ref_key(t))
 
     def flush(self) -> None:
-        self._run(self._take(everything=True))
+        """Run all that waits, namespaces last: they are slow, and a lost evidence link needs a person to repair it."""
+        self._run(sorted(self._take(everything=True), key=lambda t: t["kind"] == "Namespace"))
 
     def start(self) -> None:
         if self._thread:

@@ -114,6 +114,16 @@ def test_a_burst_of_verdicts_causes_one_rescore(monkeypatch):
     assert rec.calls == [T, CORPUS] and deb.pending() == 0
 
 
+def test_a_flush_runs_namespaces_last():
+    rec = Recorder()
+    deb = Debouncer(60.0, rec.rescore)
+    other, second = {**CORPUS, "name": "other"}, {**T, "name": "a"}
+    for t in (CORPUS, T, other, second):
+        deb.add(t)
+    deb.flush()
+    assert rec.calls == [T, second, CORPUS, other]
+
+
 def test_the_check_delay_comes_from_the_environment(monkeypatch):
     given = []
     monkeypatch.setattr(service, "create_app", lambda *args, **kw: given.append(kw["check_delay"]))

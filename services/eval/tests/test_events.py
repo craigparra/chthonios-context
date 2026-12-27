@@ -97,6 +97,11 @@ def test_a_verdict_without_a_namespace_is_ignored():
     assert targets(None, headers(verb="delete", ns=None)) == []
 
 
+@pytest.mark.parametrize("metadata", ["acme", ["acme"], 1, None])
+def test_a_verdict_whose_metadata_is_not_a_mapping_is_ignored(metadata):
+    assert targets({**resource("Verdict"), "metadata": metadata}, headers()) == []
+
+
 @pytest.mark.parametrize("kind", ["Assessment", "CorpusAssessment", "CorpusGap"])
 def test_what_eval_writes_is_ignored(kind):
     for verb in ("create", "update", "delete"):
