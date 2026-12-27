@@ -2,7 +2,8 @@
 rescore verbs, through the same Route), POST /rescore, GET /similar, GET /health.
 
 Run with: uvicorn eval_service.app:build --factory --host 0.0.0.0 --port 8000
-Environment: CHTHONIOS_BASE (default http://localhost:8080/iac), EVAL_DEBOUNCE_SECONDS (default 2)."""
+Environment: CHTHONIOS_BASE (default http://localhost:8080/iac), EVAL_DEBOUNCE_SECONDS (default 2),
+EVAL_CHECK_DEBOUNCE_SECONDS (default 30)."""
 
 from __future__ import annotations
 
@@ -16,7 +17,7 @@ from fastapi.responses import JSONResponse
 from .client import Chthonios
 from .events import targets
 from .model import Method
-from .refs import CTX_API
+from .refs import CTX_API, ref_key
 from .rescore import Rescorer
 from .similar import Similar
 from .worker import Debouncer
@@ -24,7 +25,8 @@ from .worker import Debouncer
 log = logging.getLogger("eval")
 
 
-def create_app(rescorer, debouncer: Debouncer, on_start=None, similar=None) -> FastAPI:
+def create_app(rescorer, debouncer: Debouncer, on_start=None, similar=None, check_delay: float = 30.0) -> FastAPI:
+    """`check_delay` is the quiet period after a Verdict: a check writes one every few seconds for minutes."""
     @asynccontextmanager
     async def lifespan(app):
         if on_start:
@@ -40,9 +42,9 @@ def create_app(rescorer, debouncer: Debouncer, on_start=None, similar=None) -> F
         found = targets(await request.body(), request.headers)
         h = request.headers
         for t in found:
-            log.info("event %s %s %s/%s -> rescore %s/%s", h.get("x-chth-iac-event-verb"), h.get("x-chth-iac-event-kind"),
-                     h.get("x-chth-iac-event-namespace"), h.get("x-chth-iac-event-name"), t.get("namespace"), t["name"])
-            debouncer.add(t)
+            log.info("event %s %s %s/%s -> rescore %s", h.get("x-chth-iac-event-verb"), h.get("x-chth-iac-event-kind"),
+                     h.get("x-chth-iac-event-namespace"), h.get("x-chth-iac-event-name"), ref_key(t))
+            debouncer.add(t, check_delay if t["kind"] == "Namespace" else None)
         return {"targets": len(found)}
 
     @app.post("/rescore")
@@ -86,4 +88,5 @@ def build() -> FastAPI:
         debouncer.start()
         rescorer.ensure_method()  # retried at each rescore until it lands (chthonios may not be ready yet)
 
-    return create_app(rescorer, debouncer, on_start, Similar(client))
+    return create_app(rescorer, debouncer, on_start, Similar(client),
+                      check_delay=float(os.environ.get("EVAL_CHECK_DEBOUNCE_SECONDS", "30")))

@@ -23,6 +23,12 @@ evidence link written ──> Chthonios ──> event topic ──> Route ──
 3. Eval waits for a short quiet period, so a burst of links causes one rescore.
 4. It reads the stored evidence and writes the result.
 
+A write or delete of a [`Verdict`](#checks) takes the same path. It rescores its whole namespace, as the `rescore` verb does,
+after a longer quiet period. A check writes many verdicts, and they cause one rescore.
+
+Eval runs one rescore at a time, so evidence links that arrive during a long one wait until it ends. They aren't
+lost.
+
 Eval always scores what is stored, not what the event says. Repeated, late or reordered events do no harm. A lost event
 is not retried. The `rescore` verb repairs it.
 
@@ -42,13 +48,13 @@ person set. If the target no longer exists, eval deletes its Assessment.
 
 When it starts, eval also publishes its method and parameters as a `Method` in the `eval` namespace.
 
-The `rescore` verb also writes the corpus's `CorpusAssessment` and `CorpusGap`s, if the namespace has one current `Corpus`.
+A rescore of a namespace also writes the corpus's `CorpusAssessment` and `CorpusGap`s, if the namespace has one current `Corpus`.
 Eval counts them from the [ledgers](../../eval/index.md#coverage), which it finds beside each source as
 `<file>.<first 8 characters of its SHA-256>.ledger.json`.
 
 ### When to rescore by hand
 
-Only evidence links cause a rescore. Use the `rescore` verb after you:
+Only evidence links and verdicts cause a rescore. Use the `rescore` verb after you:
 
 - load a corpus again, because its own status Statements reset the gates to `context:candidate`
 - delete an `Evidence` resource but leave its links
@@ -92,8 +98,8 @@ The `CorpusAssessment` counts the checks:
 
 Without a usable ledger for every source, all of these figures except `agentChecks` are left out.
 
-After a verdict changes, `checkedGate` can lag for up to 10 seconds. A Statement that has lost all its evidence keeps its last
-`checkedGate` until it is rescored.
+After a verdict changes, `checkedGate` and the figures follow when the [quiet period](#configuration) ends and the namespace is
+rescored. A Statement that has lost all its evidence keeps its last `checkedGate` until it is rescored.
 
 If the checks can't be read, eval logs the error and still writes every gate, score and status. The Assessment has no
 `checkedGate`, and its `rdfs:comment` ends with `The checks couldn't be read`. The `CorpusAssessment` has no figures from units
@@ -133,7 +139,7 @@ The server refuses the request if the body is missing.
 
 | Endpoint | Does | Returns |
 |----------|------|---------|
-| `POST /events` | Takes a resource event. Ignores everything except evidence links | `{"targets": n}` |
+| `POST /events` | Takes a resource event. Ignores everything except evidence links and verdicts | `{"targets": n}` |
 | `POST /verbs` | Runs the verb in `x-chth-iac-event-verb` on the Statement named by `x-chth-iac-event-namespace` and `x-chth-iac-event-name` | The verb's reply, or 400 |
 | `POST /rescore?namespace=<ns>` | Rescores a namespace | `{"namespace", "rescored"}` |
 | `GET /similar?namespace=<ns>&statement=<name>` | Finds similar evidence | `{"statement", "candidates"}` |
@@ -210,7 +216,8 @@ For a type, the dependents are the subject's relation Statements and its subclas
 | Variable | Default | Sets |
 |----------|---------|------|
 | `CHTHONIOS_BASE` | `http://localhost:8080/iac`, or `http://chthonios:8080/iac` in the image | The Chthonios service |
-| `EVAL_DEBOUNCE_SECONDS` | `2` | The quiet period before a rescore, in seconds |
+| `EVAL_DEBOUNCE_SECONDS` | `2` | The quiet period after an evidence link before a rescore, in seconds |
+| `EVAL_CHECK_DEBOUNCE_SECONDS` | `30` | The quiet period after a verdict before a rescore of its namespace, in seconds |
 | `EVAL_LOG_LEVEL` | `INFO` | The log level |
 
 `EVAL_URI` in the [Route's env file](../../deploy/README.md#the-routes) tells Chthonios where to find eval.

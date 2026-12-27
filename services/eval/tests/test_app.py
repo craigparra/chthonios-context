@@ -1,8 +1,11 @@
+from types import SimpleNamespace
+
 from fastapi.testclient import TestClient
 
+from eval_service import app as service, worker
 from eval_service.app import create_app
 from eval_service.worker import Debouncer
-from test_events import H, LINK, T
+from test_events import CORPUS, H, LINK, T, headers, resource
 
 
 class Recorder:
@@ -83,6 +86,42 @@ def test_handler_error_does_not_stop_worker():
     deb.add(T)
     deb.flush()
     assert len(calls) == 2
+
+
+def test_a_burst_of_verdicts_causes_one_rescore(monkeypatch):
+    clock = [100.0]
+    monkeypatch.setattr(worker, "time", SimpleNamespace(monotonic=lambda: clock[0]))
+    rec = Recorder()
+    deb = Debouncer(2.0, rec.rescore)
+    client = TestClient(create_app(rec, deb, check_delay=30.0))
+
+    def pass_time(seconds):
+        clock[0] += seconds
+        deb._run(deb._take(everything=False))   # what the debouncer's thread does
+
+    for _ in range(20):         # each one starts the quiet period again
+        assert client.post("/events", json=resource("Verdict"), headers=headers()).json() == {"targets": 1}
+        pass_time(10)
+    assert rec.calls == [] and deb.pending() == 1
+    client.post("/events", json=LINK, headers=H)
+    pass_time(2)                # an evidence link waits only for the usual delay
+    assert rec.calls == [T]
+    pass_time(17)
+    assert rec.calls == [T]
+    pass_time(1)
+    assert rec.calls == [T, CORPUS]
+    pass_time(100)
+    assert rec.calls == [T, CORPUS] and deb.pending() == 0
+
+
+def test_the_check_delay_comes_from_the_environment(monkeypatch):
+    given = []
+    monkeypatch.setattr(service, "create_app", lambda *args, **kw: given.append(kw["check_delay"]))
+    monkeypatch.delenv("EVAL_CHECK_DEBOUNCE_SECONDS", raising=False)
+    service.build()
+    monkeypatch.setenv("EVAL_CHECK_DEBOUNCE_SECONDS", "1.5")
+    service.build()
+    assert given == [30.0, 1.5]
 
 
 class FakeSimilar:

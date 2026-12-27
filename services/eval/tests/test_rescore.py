@@ -1,3 +1,4 @@
+import threading
 from types import SimpleNamespace
 
 import httpx
@@ -668,3 +669,52 @@ def test_a_corpus_that_lapses_before_the_checks_is_not_read_again(monkeypatch):
     assert written(fake) == expected and len(expected[0]) == 6
     assert len(corpora_listed) == 1
     assert "checkedGate" in assessed(fake, ACTION)[0]
+
+
+# A verdict's target is its namespace, and one rescore runs at a time
+
+NAMESPACE = {"apiVersion": "iac.chthonios.org/v1", "kind": "Namespace", "name": handbook.NS}
+
+
+def test_a_namespace_target_rescores_the_namespace():
+    fake = evidenced(handbook.verdict("faithful", "s02-c01", answer="overstated"))
+    Rescorer(fake, Method.default()).rescore(NAMESPACE)
+    assert assessed(fake, ACTION)[0]["checkedGate"]["name"] == "insufficient"
+    assert corpus_assessment(fake)[0]["claimsChecked"] == 1
+
+
+class Overlapping(FakeChthonios):
+    """Records which thread each read begins and ends in. The first read waits a moment for another thread to begin one."""
+
+    def __init__(self, docs):
+        super().__init__(docs)
+        self.log, self.began, self.joined = [], threading.Event(), threading.Event()
+
+    def statements(self, ns=None, **where):
+        me = threading.current_thread().name
+        self.log.append((me, "in"))
+        if self.began.is_set() and me != self.log[0][0]:
+            self.joined.set()
+        elif not self.began.is_set():
+            self.began.set()
+            self.joined.wait(0.3)
+        found = super().statements(ns, **where)
+        self.log.append((me, "out"))
+        return found
+
+
+@pytest.mark.parametrize("second", ["namespace", "statement"])
+def test_two_rescores_do_not_overlap(second):
+    fake = Overlapping([stmt("t", ALICE, "likes", "tea"), evidence("e1", "corpus-verbatim", source="s3"), link("e1", "supports", sref("t"))])
+    r = Rescorer(fake, Method.default())
+    calls = {"namespace": lambda: r.rescore_namespace(NS), "statement": lambda: r.rescore(sref("t"))}
+    a = threading.Thread(target=calls["namespace"], name="a")
+    b = threading.Thread(target=calls[second], name="b")
+    a.start()
+    assert fake.began.wait(10)
+    b.start()
+    for t in (a, b):
+        t.join(10)
+        assert not t.is_alive()
+    names = [n for n, _ in fake.log]
+    assert set(names) == {"a", "b"} and names == sorted(names)

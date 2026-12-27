@@ -1,7 +1,8 @@
 # Release
 
 The npm package `@chthonios/context` and the Docker image `chthonios/context-eval` share a version. Publish the image
-first, because an installer expects to find its matching image.
+first, because an installer expects to find its matching image. On a running deployment the order is the reverse:
+[upgrade the pack, then the eval image](../deploy/README.md#upgrade-eval).
 
 Versions are pre-release: `0.<major>.<minor>`, published under npm's `next` tag.
 

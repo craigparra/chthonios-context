@@ -5,6 +5,7 @@ Every rescore reads stored state, so events that repeat or arrive out of order a
 from __future__ import annotations
 
 import logging
+import threading
 import time
 from dataclasses import replace
 from datetime import datetime, timezone
@@ -57,6 +58,7 @@ class Rescorer:
         self._checks: dict[str | None, tuple[float, Checks | None]] = {}
         self._method_published = False
         self._graphs: dict[str, list[dict]] | None = None  # held only while a namespace is rescored
+        self._lock = threading.RLock()  # one rescore at a time, because they share what is held above
 
     @property
     def method_label(self) -> str:
@@ -156,26 +158,32 @@ class Rescorer:
     # Entry points
 
     def rescore(self, target: dict) -> list[dict]:
-        """Rescore a Statement, or, for an Evidence, every Statement it bears on (through chains)."""
-        self.ensure_method()
-        if target.get("kind") == "Evidence":
-            docs, done = [], set()
-            for st in self._statements_under(target):
-                if ref_key(st) not in done:
-                    docs += self._rescore_statement(st, done)
-            return docs
-        return self._rescore_statement(target, set())
+        """Rescore a Statement, or, for an Evidence, every Statement it bears on (through chains). A Namespace is rescored
+        whole, and gives []."""
+        with self._lock:
+            if target.get("kind") == "Namespace":
+                self.rescore_namespace(target["name"])
+                return []
+            self.ensure_method()
+            if target.get("kind") == "Evidence":
+                docs, done = [], set()
+                for st in self._statements_under(target):
+                    if ref_key(st) not in done:
+                        docs += self._rescore_statement(st, done)
+                return docs
+            return self._rescore_statement(target, set())
 
     def rescore_namespace(self, ns: str) -> int:
-        self.ensure_method()
-        self._graphs = {}
-        self._corpora, self._checks = {}, {}
-        try:
-            rescored = self._rescore_links(ns)
-            self._assess_corpus(ns)
-            return rescored
-        finally:
-            self._graphs = None
+        with self._lock:
+            self.ensure_method()
+            self._graphs = {}
+            self._corpora, self._checks = {}, {}
+            try:
+                rescored = self._rescore_links(ns)
+                self._assess_corpus(ns)
+                return rescored
+            finally:
+                self._graphs = None
 
     def _assess_corpus(self, ns: str) -> None:
         c = self.corpus(ns)

@@ -1,4 +1,5 @@
-"""Debounces rescoring: a burst of events about one target becomes one rescore, after `delay` seconds of quiet."""
+"""Debounces rescoring: a burst of events about one target becomes one rescore, after `delay` seconds of quiet,
+or after the delay given with the target."""
 
 from __future__ import annotations
 
@@ -20,9 +21,9 @@ class Debouncer:
         self._stop = threading.Event()
         self._thread: threading.Thread | None = None
 
-    def add(self, target: dict) -> None:
+    def add(self, target: dict, delay: float | None = None) -> None:
         with self._lock:
-            self._due[ref_key(target)] = (time.monotonic() + self.delay, target)
+            self._due[ref_key(target)] = (time.monotonic() + (self.delay if delay is None else delay), target)
 
     def pending(self) -> int:
         with self._lock:

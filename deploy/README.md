@@ -56,6 +56,11 @@ Leave the last command running. In a second terminal, load the pack.
 npx @chthonios/context@next install --server http://localhost:8080/iac --eval standalone
 ```
 
+## Upgrade eval
+
+[Upgrade the pack](../installer/README.md#before-you-upgrade) before you replace the eval image. Eval 2.1.0 writes
+`checkedGate` and new figures. With an older pack, Chthonios refuses the whole write, and the gate with it.
+
 ## Connect eval without the installer
 
 On a server that was [loaded by hand](../docs/load-by-hand.md), this script applies the Routes and the index policy for
@@ -74,7 +79,7 @@ for about 45 seconds.
 
 | Route | Does |
 |-------|------|
-| `eval/evidence-topic` | Takes evidence links from the event topic and puts them on a queue |
+| `eval/evidence-topic` | Takes evidence links and verdicts from the event topic and puts them on a queue |
 | `eval/evidence-forward` | Sends each one to eval |
 | `eval/statement-verbs` | Sends the `similar` and `rescore` verbs to eval and returns the reply |
 
@@ -90,8 +95,8 @@ If you write an env file or change the template, keep these properties.
 
 - **One topic consumer.** Each consumer gets its own copy of every event.
 - **Writes only.** Chthonios also publishes `list` and `get` events. Forwarding those makes eval react to its own reads.
-- **Evidence links only.** The Route forwards `context.chthonios.org/v1` Statements whose predicate is `eval:supports` or
-  `eval:refutes`.
+- **Evidence links and verdicts only.** The Route forwards `context.chthonios.org/v1` Statements whose predicate is
+  `eval:supports` or `eval:refutes`, and `eval.chthonios.org/v1` `Verdict`s. Eval writes neither, so it never hears itself.
 - **No identity headers.** The Route removes `x-chth-iam*` before the queue.
 - **`spec.id` equals the route's `id`.** Chthonios uses it to replace and remove the route.
 
