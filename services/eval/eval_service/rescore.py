@@ -129,12 +129,11 @@ class Rescorer:
             held = self._corpora[ns] = (time.monotonic(), corpora.load(self.client, ns))
         return held[1]
 
-    def checks(self, ns: str | None) -> Checks | None:
-        """What the stored Verdicts say of the namespace's corpus, held as the corpus is. They are only reported, so a read
-        that fails for them stops nothing: it gives UNREAD, which is held too."""
+    def checks(self, ns: str | None, c: corpora.Corpus | None = None) -> Checks | None:
+        """What the stored Verdicts say of `c`, the namespace's corpus as the caller read it, held as the corpus is. They are
+        only reported, so a read that fails for them stops nothing: it gives UNREAD, which is held too."""
         held = self._checks.get(ns)
         if held is None or (self._graphs is None and time.monotonic() - held[0] >= CORPUS_TTL):
-            c = self.corpus(ns)
             try:
                 found = load_checks(self.client, c, ns) if c else None
             except Exception:
@@ -185,7 +184,7 @@ class Rescorer:
         if c.current is None:
             log.warning("%s has several current corpora, so none is assessed", ns)
             return
-        docs, closed = corpora.assess(self.client, c, self.checks(ns), ns, gate_ref("auto-accepted"), self._stamp(), self._computed_by())
+        docs, closed = corpora.assess(self.client, c, self.checks(ns, c), ns, gate_ref("auto-accepted"), self._stamp(), self._computed_by())
         self.client.apply(docs)
         for name in closed:
             self.client.delete(EV_API, ns, "CorpusGap", name)
@@ -408,7 +407,7 @@ class Rescorer:
             for key in [k for k, g in gates.items() if weak and g == "auto-accepted"]:
                 gates[key] = "insufficient"
                 notes[key] = f"Held back with the rest of its claim, because these are not accepted: {' '.join(weak)}"
-        docs, found = [], None if self._is_type(doc) else self.checks(ns)     # types aren't checked
+        docs, found = [], None if self._is_type(doc) else self.checks(ns, c)     # types aren't checked
         for key, d in group.items():
             done.add(key)
             r, g = results[key], gates[key]

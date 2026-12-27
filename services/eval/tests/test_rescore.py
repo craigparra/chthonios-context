@@ -640,3 +640,31 @@ def test_with_several_current_corpora_the_verdicts_say_nothing():
     assert not any("checkedGate" in e for e in evals.values()) and set(comments.values()) == {""}
     assert evals[f"{ACTION}-assessment"]["gate"]["name"] == "auto-accepted"
     assert fake.list(EV_API, handbook.NS, "CorpusAssessment") == []
+
+
+def test_a_corpus_that_lapses_before_the_checks_is_not_read_again(monkeypatch):
+    target = ref(CTX_API, handbook.NS, "Statement", ACTION)
+
+    def written(fake):
+        docs = Rescorer(fake, Method.default()).rescore(target)
+        measured = [{k: v for k, v in d["spec"]["eval"].items() if k != "checkedGate"} for d in of_kind(docs, "Assessment")]
+        return measured, of_kind(docs, "Statement")
+    expected = written(evidenced())
+    fake, clock, corpora_listed = evidenced(*handbook.verdicts("contradicted", "incomplete")), [100.0], []
+    get = fake.get
+
+    def slow(api, ns, kind, name):
+        if name.endswith("-status"):
+            clock[0] += rescoring.CORPUS_TTL + 1
+        return get(api, ns, kind, name)
+
+    def is_second_corpus_list(api, ns, kind):
+        if kind == "Corpus":
+            corpora_listed.append(ns)
+        return kind == "Corpus" and len(corpora_listed) > 1
+    monkeypatch.setattr(fake, "get", slow)
+    monkeypatch.setattr(rescoring, "time", SimpleNamespace(monotonic=lambda: clock[0]))
+    failing(monkeypatch, fake, "list", is_second_corpus_list)
+    assert written(fake) == expected and len(expected[0]) == 6
+    assert len(corpora_listed) == 1
+    assert "checkedGate" in assessed(fake, ACTION)[0]
