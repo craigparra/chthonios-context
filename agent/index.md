@@ -34,7 +34,7 @@ A praxis is one area of agent work, such as marking a set of answers and reviewi
 | `agent.profile` | The name of a model profile in the agent server's settings |
 | `agent.emit` | What is written besides the result Event |
 | `agent.record` | With `agent.emit: record`, the kit's MCP tool that turns the answer into the resource to store |
-| `agent.timeout` | How long the route's tool may run, in whole seconds from 1 to 600. Without it, 60 |
+| `agent.timeout` | How long the route's tool may run, in whole seconds from 1 to 3,600. Without it, 60 |
 
 A route needs a tool, a skill or both. With a tool and no skill, the tool's output is the answer. With a skill, one model call answers, given the tool's output if there is one.
 
