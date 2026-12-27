@@ -141,6 +141,26 @@ spec:
       name: Direction
 ---
 apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
+  name: mutation
+  namespace: flow-bind-js
+spec:
+  rdfs:
+    label: mutation
+    comment: How a body is broken to try its examples, for a binding that names examples. Without it, no body is broken.
+    domain:
+      namespace: flow-bind-js
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: Profile
+    range:
+      namespace: flow-bind
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: Direction
+---
+apiVersion: owl.chthonios.org/v1
 kind: DatatypeProperty
 metadata:
   name: provides

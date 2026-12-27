@@ -24,6 +24,7 @@ This vocabulary supplies JavaScript's directions and the kind that gathers them.
 | `naming`, `layout`, `tests` | One direction of that slot each |
 | `command` | The `command` direction, `parse-args`. A binding has a command line only when its profile has this |
 | `api` | One `api` direction, `express` or `hono`. A binding has an API only when its profile has this |
+| `mutation` | The `mutation` direction, `acorn-mutation`. A body's examples are tried against small breaks of it only when its profile has this |
 | `provides` | For a provided interface, by its name: a `provides` direction, or the core's `supplied` |
 | `bodies` | `body` directions for every node the generator can't write, in a flow bound with this profile |
 
@@ -63,6 +64,7 @@ Each is a `Direction` of `flow-bind.chthonios.org/v1` in the namespace `flow-bin
 | `parse-args` | `command` | `determined` | A command line is built with `parseArgs` of Node's own `util` module and installed as a `bin`. Nothing is installed to run it |
 | `express` | `api` | `determined` | An API is an Express application that serves the generated OpenAPI description. It needs `express` 5.3.0 |
 | `hono` | `api` | `determined` | An API is a Hono application that serves the generated OpenAPI description and imports nothing from Node. It needs `hono` 5.0.6, and `@hono/node-server` 2.2.0 to serve it on Node |
+| `acorn-mutation` | `mutation` | `determined` | Each body that has examples is broken in small ways, one at a time, and the examples run on each break in a copy of the package. It needs `acorn` 8.19.2 for development, and a body never does |
 | `web-standards-only` | `body` | `instructed` | Write the body with what web standards give alone |
 | `no-network` | `body` | `instructed` | The body opens no network connection |
 | `idempotent` | `body` | `instructed` | Running the body twice is as running it once |
