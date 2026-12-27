@@ -646,6 +646,24 @@ spec:
                       enum:
                       - axum
                   description: How an API is built, for a binding that has one. Without it, a binding can have no API. (flow-bind-rs:api, domain flow-bind-rs:Profile, range flow-bind:Direction)
+                mutation:
+                  $ref: https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-ResourceReference-context
+                  required:
+                  - apiVersion
+                  - kind
+                  - namespace
+                  - name
+                  properties:
+                    apiVersion:
+                      const: flow-bind.chthonios.org/v1
+                    kind:
+                      const: Direction
+                    namespace:
+                      const: flow-bind-rs
+                    name:
+                      enum:
+                      - token-mutation
+                  description: How a body is broken to try its examples, for a binding that names examples. Without it, no body is broken. (flow-bind-rs:mutation, domain flow-bind-rs:Profile, range flow-bind:Direction)
                 provides:
                   type: object
                   propertyNames:
