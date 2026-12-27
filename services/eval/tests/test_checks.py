@@ -1,6 +1,7 @@
 import hashlib
 import json
 
+import httpx
 import pytest
 
 from eval_service import checks, corpus as corpora
@@ -138,6 +139,21 @@ def test_a_units_parent_is_context_though_nothing_cites_it():
     judged = "Section: (none)\nUnit u2, lines 1-1: pay.\nContext u1, lines 1-1: Must:\nClaim c1:\n- x\n"
     fake = small({"m": text}, [unit("u1", 0, 5), unit("u2", 6, 10, parent="u1", claims=["c1"])], small_verdict("m", text, judged))
     assert load(fake, "n").faithful[("m", "c1")].state == PASSED
+
+
+def test_context_is_told_in_source_order_whatever_the_ledgers():
+    text = "One. Two. Pay."
+    judged = ("Section: (none)\nUnit u3, lines 1-1: Pay.\nContext u1, lines 1-1: One.\nContext u2, lines 1-1: Two.\n"
+              "Claim c1:\n- x\n")
+    units = [unit("u2", 5, 9, citedBy=["c1"]), unit("u3", 10, 14, claims=["c1"]), unit("u1", 0, 4, citedBy=["c1"])]
+    fake = small({"m": text}, units, small_verdict("m", text, judged))
+    assert load(fake, "n").faithful[("m", "c1")].state == PASSED
+
+
+def test_a_unit_without_a_kind_is_no_heading():
+    units = [unit("u1", 0, 4), unit("u2", 5, 9, claims=["c1"])]
+    del units[0]["kind"]
+    assert checks.passages(units, "One. Two.", units[1:], {"c1"}) == "Section: (none)\nUnit u2, lines 1-1: Two.\n"
 
 
 def test_a_units_verdict_goes_stale_with_the_statements_of_a_claim_that_only_cites_it():
@@ -279,6 +295,71 @@ def test_a_statement_whose_claim_no_ledger_has_gives_none():
                         {CLAIM: "s02-c01", SOURCE: f"{BIBO}/{NS}/Manual/supplier-handbook-2023"}, {CLAIM: "s02-c01", SOURCE: "s02"}):
         assert found.of({**s, "metadata": {**s["metadata"], "annotations": annotations}}) is None
     assert found.of({**s, "metadata": {"name": "bare", "namespace": NS}}) is None
+
+
+class Refusing(FakeChthonios):
+    """Answers a read of an address or a kind it doesn't have with an error, as Chthonios does."""
+    status = 400
+
+    def get(self, api, ns, kind, name):
+        if not all((*api.split("/"), ns, kind, name)) or kind == "Uninstalled":
+            request = httpx.Request("GET", "http://chthonios/iac")
+            raise httpx.HTTPStatusError("refused", request=request, response=httpx.Response(self.status, request=request))
+        return super().get(api, ns, kind, name)
+
+
+def refusing(source, *docs, claim="s02-c01"):
+    """The handbook with one more Statement, whose annotations are given."""
+    fake = served(*docs)
+    fake.__class__ = Refusing
+    odd = statement("odd", claim, source, ns=NS)
+    fake._put(odd)
+    return fake, odd
+
+
+UNINSTALLED = f"nowhere.example.org/v1/{NS}/Uninstalled/s02"
+
+
+@pytest.mark.parametrize("checked", [True, False])
+@pytest.mark.parametrize("source", ["/iac/documents/ns/handbook.md", "https://example.org/ns/handbook.md", UNINSTALLED])
+def test_a_source_that_chthonios_refuses_has_no_member(source, checked):
+    fake, odd = refusing(source, *([verdict("faithful", "s02-c01")] if checked else []))
+    found = load(fake)
+    assert found.of(odd) is None
+    assert found.of(fake.get(CTX_API, NS, "Statement", "provision-notify-trust-sh-bearer-supplier")).state == NEVER
+    assert len(found.complete) == 21
+    if checked:
+        assert found.faithful[(MEMBER, "s02-c01")] == Check(PASSED, "")
+
+
+@pytest.mark.parametrize("source", ["/iac/documents/ns/handbook.md", "https://example.org/ns/handbook.md"])
+def test_a_source_that_is_no_key_is_not_read(source, monkeypatch):
+    monkeypatch.setattr(Refusing, "status", 500)
+    fake, odd = refusing(source, verdict("faithful", "s02-c01"))
+    assert load(fake).of(odd) is None
+
+
+def test_any_other_error_stops_the_checks(monkeypatch):
+    monkeypatch.setattr(Refusing, "status", 500)
+    fake, odd = refusing(UNINSTALLED, verdict("faithful", "s02-c01"))
+    with pytest.raises(httpx.HTTPStatusError):
+        load(fake)
+    fake, odd = refusing(UNINSTALLED)
+    with pytest.raises(httpx.HTTPStatusError):
+        load(fake).of(odd)
+
+
+@pytest.mark.parametrize("checked", [True, False])
+@pytest.mark.parametrize("value", [2023, {"value": "s02-c01"}])
+@pytest.mark.parametrize("which", ["claim", "source"])
+def test_an_annotation_that_is_no_string_is_no_annotation(which, value, checked):
+    good = {"claim": "s02-c01", "source": f"{BIBO}/{NS}/Manual/{MEMBER}"}
+    given = good | {which: value}
+    fake, odd = refusing(given["source"], *([verdict("faithful", "s02-c01")] if checked else []), claim=given["claim"])
+    found = load(fake)
+    assert found.of(odd) is None
+    if checked:
+        assert found.faithful[(MEMBER, "s02-c01")] == Check(PASSED, "")
 
 
 def test_two_members_with_the_same_claim_id():

@@ -12,6 +12,8 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from functools import cache
 
+import httpx
+
 from .corpus import Corpus, ledger
 from .refs import CLAIM, CTX_API, EV_API, is_ref, literal, ref_key
 
@@ -37,7 +39,7 @@ def passages(units: list[dict], text: str, focus: list[dict], claims: set[str]) 
     ids, parents = {u["id"] for u in focus}, {u["parent"] for u in focus if u.get("parent")}
     context = [u for u in units if u["id"] not in ids and (u["id"] in parents or claims & set(u.get("citedBy") or ()))]
     focus = sorted(focus, key=start)
-    headings = [u for u in units if u["kind"] == "heading" and start(u) < start(focus[0])]
+    headings = [u for u in units if u.get("kind") == "heading" and start(u) < start(focus[0])]
     lines = ["Section: " + (re.sub(r"^#+\s*", "", cut(headings[-1])) if headings else "(none)")]
     for label, shown in (("Unit", focus), ("Context", sorted(context, key=start))):
         lines += [f"{label} {u['id']}, lines {u['lines'][0]}-{u['lines'][1]}: {cut(u)}" for u in shown]
@@ -79,6 +81,12 @@ def _annotations(doc: dict) -> dict:
     return doc["metadata"].get("annotations") or {}
 
 
+def _made_from(doc: dict) -> tuple[str, str] | None:
+    """The claim and the source that a Statement's annotations give. One that isn't a string is no annotation."""
+    claim, source = _annotations(doc).get(CLAIM), _annotations(doc).get(SOURCE)
+    return (claim, source) if isinstance(claim, str) and isinstance(source, str) else None
+
+
 def _is_type(doc: dict) -> bool:
     p = doc["spec"].get("predicate")
     return is_ref(p) and (p.get("namespace"), p["name"]) == ("rdf", "type")
@@ -94,10 +102,10 @@ class Checks:
     def of(self, doc: dict) -> Check | None:
         """The whole claim's check, for a Statement: the worst of the claim's own and its units'. None if no ledger
         has its claim, or if it is a type, which isn't checked."""
-        claim, source = _annotations(doc).get(CLAIM), _annotations(doc).get(SOURCE)
-        if not claim or not source or _is_type(doc):
+        made_from = _made_from(doc)
+        if made_from is None or _is_type(doc):
             return None
-        member = self.owner(source)
+        claim, member = made_from[0], self.owner(made_from[1])
         units = [u for u in self.units.get(member, ()) if claim in (u.get("claims") or ())]
         if not units:
             return None
@@ -116,13 +124,18 @@ def _owner(client, members: list[dict]) -> Callable[[str], str | None]:
     @cache
     def owner(source: str) -> str | None:
         parts = source.split("/")
-        if len(parts) != 5:
+        if len(parts) != 5 or not all(parts):
             return None
         group, version, ns, kind, name = parts
         for m in members:
             if (m["namespace"].lower(), m["kind"], m["name"].lower()) == (ns.lower(), kind, name.lower()):
                 return m["name"]
-        part = client.get(f"{group}/{version}", ns, kind, name) or {}
+        try:
+            part = client.get(f"{group}/{version}", ns, kind, name) or {}
+        except httpx.HTTPStatusError as e:
+            if e.response.status_code != 400:
+                raise
+            return None     # the annotation is no key, or its kind isn't installed
         whole = ((part.get("spec") or {}).get("dcterms") or {}).get("isPartOf")
         whole = next((w for w in (whole if isinstance(whole, list) else [whole]) if is_ref(w)), None)
         return next((m["name"] for m in members if whole
@@ -138,9 +151,8 @@ def load(client, corpus: Corpus, ns: str) -> Checks:
     verdicts = {v["metadata"]["name"].lower(): v for v in client.list(EV_API, ns, "Verdict")} if usable else {}
     made: dict[tuple[str, str], list[dict]] = {}     # the Statements of each claim, by member name and claim id
     for st in client.list(CTX_API, ns, "Statement") if verdicts else []:
-        claim, source = _annotations(st).get(CLAIM), _annotations(st).get(SOURCE)
-        if claim and source and (member := owner(source)):
-            made.setdefault((member, claim), []).append(st)
+        if (made_from := _made_from(st)) and (member := owner(made_from[1])):
+            made.setdefault((member, made_from[0]), []).append(st)
 
     faithful, complete = {}, {}
     for s, units in usable:
