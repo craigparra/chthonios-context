@@ -98,7 +98,7 @@ A check of a corpus asks two questions. Each answer is a `Verdict`.
 There is one verdict for each question and each claim or unit, and a newer one replaces it. `judgedText` keeps the text the judge saw. A verdict is current while all of these are unchanged:
 
 - The source, by its `sourceDigest`.
-- The Statements it judged, by the names and revisions in its `revisions`.
+- The Statements of the claims it judged: the same names and revisions as in its `revisions`, with none added or removed.
 - The passages its judge saw: the section, the unit and its context.
 
 A changed label or background fact doesn't make it stale, and nor does a new model or skill version.

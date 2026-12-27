@@ -89,7 +89,7 @@ def load(client, ns: str | None) -> Corpus | None:
     return Corpus(current[0] if len(current) == 1 else None, closed, tuple(sources), frozenset(members))
 
 
-def _ledger(client, source: Source) -> list[dict] | str:
+def ledger(client, source: Source) -> list[dict] | str:
     """The units in the ledger for exactly this version of a source, or what is wrong."""
     name = source.member["name"]
     if source.data is None:
@@ -117,7 +117,7 @@ def assess(client, corpus: Corpus, ns: str, accepted: dict, stamp: dict, compute
     """The CorpusAssessment and its CorpusGaps, and the names of earlier gaps that are closed."""
     this, name = of(corpus.current), corpus.current["metadata"]["name"]
     sources = [s for s in corpus.sources if ref_key(s.member) in corpus.members]
-    read = [(s, _ledger(client, s)) for s in sources]
+    read = [(s, ledger(client, s)) for s in sources]
     problems = [r for _, r in read if isinstance(r, str)] or ([] if sources else [f"{name} has no members"])
     assessments = client.list(EV_API, ns, "Assessment")
     figures = {"statementsAssessed": len(assessments),
