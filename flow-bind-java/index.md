@@ -26,6 +26,7 @@ A binding with a Java profile names its package as Java does: two segments or mo
 | `naming`, `layout`, `tests` | One direction of that slot each |
 | `command` | The `command` direction, `picocli`. A binding has a command line only when its profile has this |
 | `api` | The `api` direction, `spring-boot`. A binding has an API only when its profile has this |
+| `mutation` | The `mutation` direction, `compiler-tree-mutation`. A body's examples are tried against small breaks of it only when its profile has this |
 | `provides` | For a provided interface, by its name: a `provides` direction, or the core's `supplied` |
 | `bodies` | `body` directions for every node the generator can't write, in a flow bound with this profile |
 

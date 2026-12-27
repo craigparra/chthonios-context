@@ -130,6 +130,20 @@ spec:
 apiVersion: iac.chthonios.org/v1
 kind: Resource
 metadata:
+  name: mutation
+  namespace: flow-bind-java
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "mutation"
+    comment: "How a body is broken to try its examples, for a binding that names examples. Without it, no body is broken."
+    domain: flow-bind-java:Profile
+    range: flow-bind:Direction
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
   name: provides
   namespace: flow-bind-java
 spec:
@@ -290,6 +304,21 @@ spec:
     comment: "An API is a Spring Boot starter in the package, built on Spring Boot 3.5.16 and Spring MVC. An auto-configuration offers what runs each flow, a controller with a route for each operation, and the properties a deployment may set: the base path of the routes, and whether the OpenAPI description is served. The controller serves the description the generator wrote, takes JSON, takes plain text where the binding names a content field, and its status says how the run rested. The library's own codec reads every request and writes every reply. An application supplies an interface the flow needs as a bean. The package depends on Spring Boot, and no class of the library uses it."
   flow-bind:
     slot: "api"
+    mode: "determined"
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: compiler-tree-mutation
+  namespace: flow-bind-java
+spec:
+  rdf:
+    type: flow-bind:Direction
+  rdfs:
+    label: "compiler tree mutation"
+    comment: "Each body that has examples is broken in small ways with the JDK's own compiler tree API, one change at a time: a comparison turned round, and swapped with or, an arithmetic sign changed, a constant changed, a condition made its opposite, a return emptied. Each break is compiled outside the package and the examples run on it, and a break they all still pass is reported as a survivor. It needs the JDK and Maven's exec plugin, and no library."
+  flow-bind:
+    slot: "mutation"
     mode: "determined"
 ---
 apiVersion: iac.chthonios.org/v1
