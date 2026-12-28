@@ -1,0 +1,40 @@
+apiVersion: eval.chthonios.org/v1
+kind: SpotCheck
+metadata:
+  namespace: context-bench-supplier-handbook-r4
+  name: spot-supplier-handbook-u3-0994-20261228100100
+spec:
+  rdfs:
+    comment:
+      value: The exception for emergency orders is missing.
+      language: en
+  eval:
+    unit: u3-0994
+    inSource:
+      namespace: context-bench-supplier-handbook-r4
+      apiVersion: bibo.chthonios.org/v1
+      kind: Manual
+      name: supplier-handbook
+    sourceDigest: 3218befee5edd57335b4ca274d5961d176cba707f377fe96c47fcef1353b56a2
+    revisions: '[{"name":"handbook-dcterms-replaces-supplier-handbook-2023","revision":"1"},{"name":"supplier-handbook-2023-bibo-edition","revision":"1"}]'
+    judgedText: 'Section: Supplier handbook
+
+      Unit u3-0994, lines 3-3: It replaces the 2023 edition.
+
+      Context u2-cfa2, lines 3-3: This handbook applies to every supplier of the Harbour Water Trust (the Trust).
+
+      Claim s01-c04:
+
+      - Manual 1 | Replaces | supplier-handbook-2023
+
+      - Manual 2 | edition | 2023
+
+      '
+    unitState: captured
+    answer: missing
+    seed: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+    process: a-model; chth-ctx-ingest 1; units/1; unknown
+    documentGenre: document
+    cause: lost
+  prov:
+    generatedAtTime: '2026-12-28T10:01:00.000Z'

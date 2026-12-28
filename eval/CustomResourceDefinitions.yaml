@@ -18056,6 +18056,15 @@ spec:
                 documentGenre:
                   type: string
                   description: The genre of the source, as the concept's name. (eval:documentGenre, domain eval:SpotCheck, range xsd:string)
+                cause:
+                  enum:
+                  - not-loaded
+                  - not-split
+                  - lost-in-extraction
+                  - lost-context
+                  - lost-in-modelling
+                  - missed-by-checker
+                  description: 'On a miss, the first step that went wrong: not-loaded, not-split, lost-in-extraction, lost-context, lost-in-modelling or missed-by-checker. A person confirms it, after the answer. (eval:cause, domain eval:SpotCheck, range xsd:string)'
               required:
               - unit
               - inSource
@@ -18067,6 +18076,14 @@ spec:
               - seed
               - process
               - documentGenre
+              allOf:
+              - if:
+                  properties:
+                    answer:
+                      const: nothing-missing
+                then:
+                  properties:
+                    cause: false
             flow:
               type: object
               description: 'flow properties whose domain is eval:SpotCheck or one of its super-classes'

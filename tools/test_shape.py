@@ -67,10 +67,19 @@ class ShapeTest(unittest.TestCase):
 
     def test_refused_documents_are_refused(self):
         files = sorted((DATA / "refused").glob("*.yaml"))
-        self.assertEqual(len(files), 134)
+        self.assertEqual(len(files), 136)
         for f in files:
             with self.subTest(f.stem):
                 self.assertNotEqual(self.errors(docs(f)[0]), [], f"{f.stem} must be refused")
+
+    def test_a_miss_may_name_each_cause(self):
+        """The good miss names none, so no cause passes too."""
+        miss = next(d for d in docs(DATA / "good.yaml") if d["kind"] == "SpotCheck" and d["spec"]["eval"]["answer"] == "missing")
+        self.assertNotIn("cause", miss["spec"]["eval"])
+        for cause in ("not-loaded", "not-split", "lost-in-extraction", "lost-context", "lost-in-modelling", "missed-by-checker"):
+            miss["spec"]["eval"]["cause"] = cause
+            with self.subTest(cause):
+                self.assertEqual(self.errors(miss), [])
 
     def test_each_refused_document_differs_from_a_good_one_in_one_way(self):
         """So a document is refused for its own reason, and not because the fixture is malformed elsewhere."""

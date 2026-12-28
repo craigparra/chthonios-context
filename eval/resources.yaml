@@ -1181,6 +1181,20 @@ spec:
 apiVersion: iac.chthonios.org/v1
 kind: Resource
 metadata:
+  name: cause
+  namespace: eval
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "cause"
+    comment: "On a miss, the first step that went wrong: not-loaded, not-split, lost-in-extraction, lost-context, lost-in-modelling or missed-by-checker. A person confirms it, after the answer."
+    domain: eval:SpotCheck
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
   name: BasisScheme
   namespace: eval
 spec:

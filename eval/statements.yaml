@@ -8266,6 +8266,108 @@ spec:
 apiVersion: context.chthonios.org/v1
 kind: Statement
 metadata:
+  name: cause-a-owl-DatatypeProperty
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: cause
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: DatatypeProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: cause-rdfs-label
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: cause
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "cause"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: cause-rdfs-comment
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: cause
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: "On a miss, the first step that went wrong: not-loaded, not-split, lost-in-extraction, lost-context, lost-in-modelling or missed-by-checker. A person confirms it, after the answer."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: cause-rdfs-domain-eval-SpotCheck
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: cause
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: SpotCheck
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: cause-rdfs-range-xsd-string
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: cause
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: xsd
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Datatype
+    name: string
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
   name: BasisScheme-a-skos-ConceptScheme
   namespace: eval
 spec:

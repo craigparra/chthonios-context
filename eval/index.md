@@ -23,7 +23,7 @@ A Statement in a context namespace asserts its triple. `eval` records **why** it
 | `CorpusAssessment` (⊑ `prov:Entity`) | How much of a corpus its Statements account for, named `<corpus>-assessment` | `eval.againstCorpus`, `unitsCaptured`, `unitsClaimed`, `unitsSkipped`, `unitsGap`, `unitsUnexamined`, `accountedFor`, `completeness`, `skipRate`, `claimsChecked`, `claimsFaithful`, `statementsAssessed`, `statementsAccepted`, `gatesHeldBack`, `agentChecks`, `computedBy` |
 | `CorpusGap` (⊑ `prov:Entity`) | One part of a source that the Statements don't capture | `rdfs.comment` (the reason), `eval.againstCorpus`, `gapIn`, `unit`, `lines` |
 | `Verdict` (⊑ `prov:Entity`) | One judgement on whether a claim says what its passage says, or whether a unit's claims leave anything out | `eval.question`, `claim` or `unit`, `inSource`, `sourceDigest`, `revisions`, `judgedText`, `answer`, `votes`, `correction`, `omissions`, `judgedBy`, `judgeModel`, `judgeProvider`, `skillVersion`, `personaVersion`, `rdfs.comment` (the reason), `prov.generatedAtTime` |
-| `SpotCheck` (⊑ `prov:Entity`) | A person's answer on one passage drawn at random: whether anything in it is missing from the Statements | `eval.unit`, `inSource`, `sourceDigest`, `revisions`, `judgedText`, `unitState`, `answer`, `seed`, `process`, `documentGenre`, `rdfs.comment` (what is missing), `prov.generatedAtTime` |
+| `SpotCheck` (⊑ `prov:Entity`) | A person's answer on one passage drawn at random: whether anything in it is missing from the Statements | `eval.unit`, `inSource`, `sourceDigest`, `revisions`, `judgedText`, `unitState`, `answer`, `seed`, `process`, `documentGenre`, `cause`, `rdfs.comment` (what is missing), `prov.generatedAtTime` |
 | `Method` (⊑ `prov:Plan`) | The deterministic method that computes assessments, with its version and parameters | `eval.version`, `eval.parameters` (JSON) |
 | `Heuristic` (⊑ `prov:Plan`) | A modelling rule, written once, that evidence can cite | `rdfs.comment` (the rule), `eval.appliesTo`, `prefers`, `over`, `unless`, `priority`, `weight`, `heuristicMode` |
 | `Corpus` (⊑ `dcmitype:Collection`, `prov:Entity`) | The source material Statements are made from, versioned as members are added | `dcterms.hasPart` (its members), `dcterms.isVersionOf`, `prov.wasRevisionOf` |
@@ -131,6 +131,19 @@ A `SpotCheck` is never replaced, so misses stay in the record. It also holds:
 - `prov.generatedAtTime`: when the person answered.
 
 The Chthonios server refuses a `SpotCheck` that lacks `unit` or one of the `eval` fields above, or that has another `answer` or `unitState`.
+
+A miss may also have a `cause`: the first step that went wrong. It is added to the `SpotCheck` after the answer, once the person confirms it.
+
+| `cause` | The first step that went wrong |
+|---|---|
+| `not-loaded` | The text was never loaded |
+| `not-split` | The text was loaded, and the splitter made no passage of it |
+| `lost-in-extraction` | No claim took it from the passage |
+| `lost-context` | A claim lost what the text around the passage says about it |
+| `lost-in-modelling` | A claim holds it, and the Statements don't |
+| `missed-by-checker` | The ingest rightly left it for the check to catch, and the check passed the passage |
+
+The Chthonios server refuses another `cause`, and a `cause` with the answer `nothing-missing`.
 
 ```
 /namespaces/<ns>/SpotCheck?apiVersion=eval.chthonios.org/v1

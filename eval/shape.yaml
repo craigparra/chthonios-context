@@ -14,3 +14,8 @@ SpotCheck:
     seed: { type: string, minLength: 1 }
     process: { type: string }
     documentGenre: { type: string }
+    cause: { enum: [not-loaded, not-split, lost-in-extraction, lost-context, lost-in-modelling, missed-by-checker] }
+  allOf:
+    # Only a miss has a cause.
+    - if: { properties: { answer: { const: nothing-missing } } }
+      then: { properties: { cause: false } }
