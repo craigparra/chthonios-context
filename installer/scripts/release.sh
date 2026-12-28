@@ -31,7 +31,10 @@ npm test
 if [ "${SKIP_IT:-}" = 1 ]; then
   echo "== integration tests SKIPPED (SKIP_IT=1)"
 else
-  echo "== integration tests"
+  # Docker keeps an old copy of a tag such as unstable, so fetch the server that is published now.
+  image=${CHTHONIOS_IT_IMAGE:-$(node -p "require('./bundle/bundle.json').serverImage")}
+  echo "== integration tests, against $image"
+  docker pull -q "$image"
   npm run test:integration
 fi
 
