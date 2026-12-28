@@ -5978,6 +5978,24 @@ spec:
 apiVersion: context.chthonios.org/v1
 kind: Statement
 metadata:
+  name: unit-schema-domainIncludes-eval-SpotCheck
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: unit
+  predicate: schema:domainIncludes
+  object:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: SpotCheck
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
   name: unit-rdfs-range-xsd-string
   namespace: eval
 spec:
@@ -6444,7 +6462,7 @@ spec:
 apiVersion: context.chthonios.org/v1
 kind: Statement
 metadata:
-  name: inSource-rdfs-domain-eval-Verdict
+  name: inSource-schema-domainIncludes-eval-Verdict
   namespace: eval
 spec:
   subject:
@@ -6452,16 +6470,30 @@ spec:
     apiVersion: owl.chthonios.org/v1
     kind: ObjectProperty
     name: inSource
-  predicate:
-    namespace: rdfs
-    apiVersion: rdf.chthonios.org/v1
-    kind: Property
-    name: domain
+  predicate: schema:domainIncludes
   object:
     namespace: eval
     apiVersion: owl.chthonios.org/v1
     kind: Class
     name: Verdict
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: inSource-schema-domainIncludes-eval-SpotCheck
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: inSource
+  predicate: schema:domainIncludes
+  object:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: SpotCheck
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
@@ -6519,12 +6551,12 @@ spec:
     apiVersion: rdf.chthonios.org/v1
     kind: Property
     name: comment
-  object: "The SHA-256 of the member's bytes when it was judged, in hex. The verdict is current while it, the Statements judged and the passages in the judged text are unchanged."
+  object: "The SHA-256 of the member's bytes when it was judged, in hex. A verdict is current while it, the Statements judged and the passages in the judged text are unchanged."
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
 metadata:
-  name: sourceDigest-rdfs-domain-eval-Verdict
+  name: sourceDigest-schema-domainIncludes-eval-Verdict
   namespace: eval
 spec:
   subject:
@@ -6532,16 +6564,30 @@ spec:
     apiVersion: owl.chthonios.org/v1
     kind: DatatypeProperty
     name: sourceDigest
-  predicate:
-    namespace: rdfs
-    apiVersion: rdf.chthonios.org/v1
-    kind: Property
-    name: domain
+  predicate: schema:domainIncludes
   object:
     namespace: eval
     apiVersion: owl.chthonios.org/v1
     kind: Class
     name: Verdict
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: sourceDigest-schema-domainIncludes-eval-SpotCheck
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: sourceDigest
+  predicate: schema:domainIncludes
+  object:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: SpotCheck
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
@@ -6621,12 +6667,12 @@ spec:
     apiVersion: rdf.chthonios.org/v1
     kind: Property
     name: comment
-  object: "The Statements judged, as JSON: each one's name and revision. The verdict is current while the source, these Statements and the passages in the judged text are unchanged."
+  object: "The Statements judged, as JSON: each one's name and revision. A verdict is current while the source, these Statements and the passages in the judged text are unchanged."
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
 metadata:
-  name: revisions-rdfs-domain-eval-Verdict
+  name: revisions-schema-domainIncludes-eval-Verdict
   namespace: eval
 spec:
   subject:
@@ -6634,16 +6680,30 @@ spec:
     apiVersion: owl.chthonios.org/v1
     kind: DatatypeProperty
     name: revisions
-  predicate:
-    namespace: rdfs
-    apiVersion: rdf.chthonios.org/v1
-    kind: Property
-    name: domain
+  predicate: schema:domainIncludes
   object:
     namespace: eval
     apiVersion: owl.chthonios.org/v1
     kind: Class
     name: Verdict
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: revisions-schema-domainIncludes-eval-SpotCheck
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: revisions
+  predicate: schema:domainIncludes
+  object:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: SpotCheck
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
@@ -6723,12 +6783,12 @@ spec:
     apiVersion: rdf.chthonios.org/v1
     kind: Property
     name: comment
-  object: "The text the judge saw. The verdict is current while the source, the Statements judged and the passages in this text are unchanged."
+  object: "The text the judge saw. A verdict is current while the source, the Statements judged and the passages in this text are unchanged."
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
 metadata:
-  name: judgedText-rdfs-domain-eval-Verdict
+  name: judgedText-schema-domainIncludes-eval-Verdict
   namespace: eval
 spec:
   subject:
@@ -6736,16 +6796,30 @@ spec:
     apiVersion: owl.chthonios.org/v1
     kind: DatatypeProperty
     name: judgedText
-  predicate:
-    namespace: rdfs
-    apiVersion: rdf.chthonios.org/v1
-    kind: Property
-    name: domain
+  predicate: schema:domainIncludes
   object:
     namespace: eval
     apiVersion: owl.chthonios.org/v1
     kind: Class
     name: Verdict
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: judgedText-schema-domainIncludes-eval-SpotCheck
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: judgedText
+  predicate: schema:domainIncludes
+  object:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: SpotCheck
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
@@ -6825,12 +6899,12 @@ spec:
     apiVersion: rdf.chthonios.org/v1
     kind: Property
     name: comment
-  object: "The answer: entailed, overstated, unsupported, contradicted, complete, incomplete or unsure. Only entailed and complete pass."
+  object: "The answer. A verdict's is entailed, overstated, unsupported, contradicted, complete, incomplete or unsure, and only entailed and complete pass. A spot check's is nothing-missing or missing."
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
 metadata:
-  name: answer-rdfs-domain-eval-Verdict
+  name: answer-schema-domainIncludes-eval-Verdict
   namespace: eval
 spec:
   subject:
@@ -6838,16 +6912,30 @@ spec:
     apiVersion: owl.chthonios.org/v1
     kind: DatatypeProperty
     name: answer
-  predicate:
-    namespace: rdfs
-    apiVersion: rdf.chthonios.org/v1
-    kind: Property
-    name: domain
+  predicate: schema:domainIncludes
   object:
     namespace: eval
     apiVersion: owl.chthonios.org/v1
     kind: Class
     name: Verdict
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: answer-schema-domainIncludes-eval-SpotCheck
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: answer
+  predicate: schema:domainIncludes
+  object:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: SpotCheck
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
@@ -7676,6 +7764,494 @@ spec:
     apiVersion: owl.chthonios.org/v1
     kind: DatatypeProperty
     name: personaVersion
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: xsd
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Datatype
+    name: string
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: SpotCheck-a-owl-Class
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: SpotCheck
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Class
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: SpotCheck-rdfs-subClassOf-prov-Entity
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: SpotCheck
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subClassOf
+  object:
+    namespace: prov
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Entity
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: SpotCheck-rdfs-label
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: SpotCheck
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "spot check"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: SpotCheck-rdfs-comment
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: SpotCheck
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: "A person's answer on one passage drawn at random: whether anything in it is missing from the Statements. It is never replaced, so that misses stay in the record."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: unitState-a-owl-DatatypeProperty
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: unitState
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: DatatypeProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: unitState-rdfs-label
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: unitState
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "unit state"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: unitState-rdfs-comment
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: unitState
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: "The passage's state when it was drawn: captured or skipped."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: unitState-rdfs-domain-eval-SpotCheck
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: unitState
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: SpotCheck
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: unitState-rdfs-range-xsd-string
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: unitState
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: xsd
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Datatype
+    name: string
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: seed-a-owl-DatatypeProperty
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: seed
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: DatatypeProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: seed-rdfs-label
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: seed
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "seed"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: seed-rdfs-comment
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: seed
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: "The seed of the draw."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: seed-rdfs-domain-eval-SpotCheck
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: seed
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: SpotCheck
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: seed-rdfs-range-xsd-string
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: seed
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: xsd
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Datatype
+    name: string
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: process-a-owl-DatatypeProperty
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: process
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: DatatypeProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: process-rdfs-label
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: process
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "process"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: process-rdfs-comment
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: process
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: "What made and checked the corpus, as one line of text."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: process-rdfs-domain-eval-SpotCheck
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: process
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: SpotCheck
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: process-rdfs-range-xsd-string
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: process
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: xsd
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Datatype
+    name: string
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: documentGenre-a-owl-DatatypeProperty
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: documentGenre
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: DatatypeProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: documentGenre-rdfs-label
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: documentGenre
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "document genre"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: documentGenre-rdfs-comment
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: documentGenre
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: "The genre of the source, as the concept's name."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: documentGenre-rdfs-domain-eval-SpotCheck
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: documentGenre
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: SpotCheck
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: documentGenre-rdfs-range-xsd-string
+  namespace: eval
+spec:
+  subject:
+    namespace: eval
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: documentGenre
   predicate:
     namespace: rdfs
     apiVersion: rdf.chthonios.org/v1

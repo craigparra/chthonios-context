@@ -23,6 +23,7 @@ A Statement in a context namespace asserts its triple. `eval` records **why** it
 | `CorpusAssessment` (⊑ `prov:Entity`) | How much of a corpus its Statements account for, named `<corpus>-assessment` | `eval.againstCorpus`, `unitsCaptured`, `unitsClaimed`, `unitsSkipped`, `unitsGap`, `unitsUnexamined`, `accountedFor`, `completeness`, `skipRate`, `claimsChecked`, `claimsFaithful`, `statementsAssessed`, `statementsAccepted`, `gatesHeldBack`, `agentChecks`, `computedBy` |
 | `CorpusGap` (⊑ `prov:Entity`) | One part of a source that the Statements don't capture | `rdfs.comment` (the reason), `eval.againstCorpus`, `gapIn`, `unit`, `lines` |
 | `Verdict` (⊑ `prov:Entity`) | One judgement on whether a claim says what its passage says, or whether a unit's claims leave anything out | `eval.question`, `claim` or `unit`, `inSource`, `sourceDigest`, `revisions`, `judgedText`, `answer`, `votes`, `correction`, `omissions`, `judgedBy`, `judgeModel`, `judgeProvider`, `skillVersion`, `personaVersion`, `rdfs.comment` (the reason), `prov.generatedAtTime` |
+| `SpotCheck` (⊑ `prov:Entity`) | A person's answer on one passage drawn at random: whether anything in it is missing from the Statements | `eval.unit`, `inSource`, `sourceDigest`, `revisions`, `judgedText`, `unitState`, `answer`, `seed`, `process`, `documentGenre`, `rdfs.comment` (what is missing), `prov.generatedAtTime` |
 | `Method` (⊑ `prov:Plan`) | The deterministic method that computes assessments, with its version and parameters | `eval.version`, `eval.parameters` (JSON) |
 | `Heuristic` (⊑ `prov:Plan`) | A modelling rule, written once, that evidence can cite | `rdfs.comment` (the rule), `eval.appliesTo`, `prefers`, `over`, `unless`, `priority`, `weight`, `heuristicMode` |
 | `Corpus` (⊑ `dcmitype:Collection`, `prov:Entity`) | The source material Statements are made from, versioned as members are added | `dcterms.hasPart` (its members), `dcterms.isVersionOf`, `prov.wasRevisionOf` |
@@ -107,6 +108,30 @@ A changed label or background fact doesn't make it stale, and nor does a new mod
 
 ```
 /namespaces/<ns>/Verdict?apiVersion=eval.chthonios.org/v1
+```
+
+## Spot checks
+
+A spot check asks a person about one passage drawn at random from a corpus: is anything in it missing from the Statements? Each answer is a `SpotCheck`, named `spot-<member>-<unit>-<time>`, with the time in UTC as `YYYYMMDDHHMMSS`.
+
+| `answer` | Means |
+|---|---|
+| `nothing-missing` | The person finds nothing missing |
+| `missing` | Something is missing. `rdfs.comment` says what, in the person's words |
+
+A miss on a passage that was captured also makes an `incomplete` [verdict](#verdicts) on its unit, with `judgedBy` `person`. A miss on a skipped passage makes only the `SpotCheck`.
+
+A `SpotCheck` is never replaced, so misses stay in the record. It also holds:
+
+- `unitState`: the passage's state when it was drawn, `captured` or `skipped`.
+- `inSource`, `sourceDigest`, `revisions` and `judgedText`: the same as on a [verdict](#verdicts).
+- `seed`: the seed of the draw.
+- `process`: what made and checked the corpus, as one line of text.
+- `documentGenre`: the genre of the source, as the concept's name.
+- `prov.generatedAtTime`: when the person answered.
+
+```
+/namespaces/<ns>/SpotCheck?apiVersion=eval.chthonios.org/v1
 ```
 
 ## Gates

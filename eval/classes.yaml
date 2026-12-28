@@ -203,3 +203,18 @@ spec:
       name: Entity
     label: verdict
     comment: One judgement on whether a claim says what its passage says, or whether a unit's claims leave anything out. A newer verdict on the same claim or unit replaces it.
+---
+apiVersion: owl.chthonios.org/v1
+kind: Class
+metadata:
+  name: SpotCheck
+  namespace: eval
+spec:
+  rdfs:
+    subClassOf:
+      namespace: prov
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: Entity
+    label: spot check
+    comment: 'A person''s answer on one passage drawn at random: whether anything in it is missing from the Statements. It is never replaced, so that misses stay in the record.'

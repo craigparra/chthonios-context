@@ -856,6 +856,7 @@ spec:
     domainIncludes:
       - eval:CorpusGap
       - eval:Verdict
+      - eval:SpotCheck
 ---
 apiVersion: iac.chthonios.org/v1
 kind: Resource
@@ -923,7 +924,10 @@ spec:
   rdfs:
     label: "in source"
     comment: "The corpus member whose text was judged."
-    domain: eval:Verdict
+  schema:
+    domainIncludes:
+      - eval:Verdict
+      - eval:SpotCheck
 ---
 apiVersion: iac.chthonios.org/v1
 kind: Resource
@@ -935,9 +939,12 @@ spec:
     type: owl:DatatypeProperty
   rdfs:
     label: "source digest"
-    comment: "The SHA-256 of the member's bytes when it was judged, in hex. The verdict is current while it, the Statements judged and the passages in the judged text are unchanged."
-    domain: eval:Verdict
+    comment: "The SHA-256 of the member's bytes when it was judged, in hex. A verdict is current while it, the Statements judged and the passages in the judged text are unchanged."
     range: xsd:string
+  schema:
+    domainIncludes:
+      - eval:Verdict
+      - eval:SpotCheck
 ---
 apiVersion: iac.chthonios.org/v1
 kind: Resource
@@ -949,9 +956,12 @@ spec:
     type: owl:DatatypeProperty
   rdfs:
     label: "revisions"
-    comment: "The Statements judged, as JSON: each one's name and revision. The verdict is current while the source, these Statements and the passages in the judged text are unchanged."
-    domain: eval:Verdict
+    comment: "The Statements judged, as JSON: each one's name and revision. A verdict is current while the source, these Statements and the passages in the judged text are unchanged."
     range: xsd:string
+  schema:
+    domainIncludes:
+      - eval:Verdict
+      - eval:SpotCheck
 ---
 apiVersion: iac.chthonios.org/v1
 kind: Resource
@@ -963,9 +973,12 @@ spec:
     type: owl:DatatypeProperty
   rdfs:
     label: "judged text"
-    comment: "The text the judge saw. The verdict is current while the source, the Statements judged and the passages in this text are unchanged."
-    domain: eval:Verdict
+    comment: "The text the judge saw. A verdict is current while the source, the Statements judged and the passages in this text are unchanged."
     range: xsd:string
+  schema:
+    domainIncludes:
+      - eval:Verdict
+      - eval:SpotCheck
 ---
 apiVersion: iac.chthonios.org/v1
 kind: Resource
@@ -977,9 +990,12 @@ spec:
     type: owl:DatatypeProperty
   rdfs:
     label: "answer"
-    comment: "The answer: entailed, overstated, unsupported, contradicted, complete, incomplete or unsure. Only entailed and complete pass."
-    domain: eval:Verdict
+    comment: "The answer. A verdict's is entailed, overstated, unsupported, contradicted, complete, incomplete or unsure, and only entailed and complete pass. A spot check's is nothing-missing or missing."
     range: xsd:string
+  schema:
+    domainIncludes:
+      - eval:Verdict
+      - eval:SpotCheck
 ---
 apiVersion: iac.chthonios.org/v1
 kind: Resource
@@ -1091,6 +1107,75 @@ spec:
     label: "persona version"
     comment: "The kit Version of the persona that judged."
     domain: eval:Verdict
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: SpotCheck
+  namespace: eval
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: prov:Entity
+    label: "spot check"
+    comment: "A person's answer on one passage drawn at random: whether anything in it is missing from the Statements. It is never replaced, so that misses stay in the record."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: unitState
+  namespace: eval
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "unit state"
+    comment: "The passage's state when it was drawn: captured or skipped."
+    domain: eval:SpotCheck
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: seed
+  namespace: eval
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "seed"
+    comment: "The seed of the draw."
+    domain: eval:SpotCheck
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: process
+  namespace: eval
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "process"
+    comment: "What made and checked the corpus, as one line of text."
+    domain: eval:SpotCheck
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: documentGenre
+  namespace: eval
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "document genre"
+    comment: "The genre of the source, as the concept's name."
+    domain: eval:SpotCheck
     range: xsd:string
 ---
 apiVersion: iac.chthonios.org/v1

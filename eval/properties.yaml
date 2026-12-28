@@ -937,6 +937,7 @@ spec:
     domainIncludes:
     - eval:CorpusGap
     - eval:Verdict
+    - eval:SpotCheck
 ---
 apiVersion: owl.chthonios.org/v1
 kind: DatatypeProperty
@@ -1007,11 +1008,10 @@ spec:
   rdfs:
     label: in source
     comment: The corpus member whose text was judged.
-    domain:
-      namespace: eval
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: Verdict
+  schema:
+    domainIncludes:
+    - eval:Verdict
+    - eval:SpotCheck
 ---
 apiVersion: owl.chthonios.org/v1
 kind: DatatypeProperty
@@ -1021,17 +1021,16 @@ metadata:
 spec:
   rdfs:
     label: source digest
-    comment: The SHA-256 of the member's bytes when it was judged, in hex. The verdict is current while it, the Statements judged and the passages in the judged text are unchanged.
-    domain:
-      namespace: eval
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: Verdict
+    comment: The SHA-256 of the member's bytes when it was judged, in hex. A verdict is current while it, the Statements judged and the passages in the judged text are unchanged.
     range:
       namespace: xsd
       apiVersion: rdfs.chthonios.org/v1
       kind: Datatype
       name: string
+  schema:
+    domainIncludes:
+    - eval:Verdict
+    - eval:SpotCheck
 ---
 apiVersion: owl.chthonios.org/v1
 kind: DatatypeProperty
@@ -1041,17 +1040,16 @@ metadata:
 spec:
   rdfs:
     label: revisions
-    comment: 'The Statements judged, as JSON: each one''s name and revision. The verdict is current while the source, these Statements and the passages in the judged text are unchanged.'
-    domain:
-      namespace: eval
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: Verdict
+    comment: 'The Statements judged, as JSON: each one''s name and revision. A verdict is current while the source, these Statements and the passages in the judged text are unchanged.'
     range:
       namespace: xsd
       apiVersion: rdfs.chthonios.org/v1
       kind: Datatype
       name: string
+  schema:
+    domainIncludes:
+    - eval:Verdict
+    - eval:SpotCheck
 ---
 apiVersion: owl.chthonios.org/v1
 kind: DatatypeProperty
@@ -1061,17 +1059,16 @@ metadata:
 spec:
   rdfs:
     label: judged text
-    comment: The text the judge saw. The verdict is current while the source, the Statements judged and the passages in this text are unchanged.
-    domain:
-      namespace: eval
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: Verdict
+    comment: The text the judge saw. A verdict is current while the source, the Statements judged and the passages in this text are unchanged.
     range:
       namespace: xsd
       apiVersion: rdfs.chthonios.org/v1
       kind: Datatype
       name: string
+  schema:
+    domainIncludes:
+    - eval:Verdict
+    - eval:SpotCheck
 ---
 apiVersion: owl.chthonios.org/v1
 kind: DatatypeProperty
@@ -1081,17 +1078,16 @@ metadata:
 spec:
   rdfs:
     label: answer
-    comment: 'The answer: entailed, overstated, unsupported, contradicted, complete, incomplete or unsure. Only entailed and complete pass.'
-    domain:
-      namespace: eval
-      apiVersion: owl.chthonios.org/v1
-      kind: Class
-      name: Verdict
+    comment: The answer. A verdict's is entailed, overstated, unsupported, contradicted, complete, incomplete or unsure, and only entailed and complete pass. A spot check's is nothing-missing or missing.
     range:
       namespace: xsd
       apiVersion: rdfs.chthonios.org/v1
       kind: Datatype
       name: string
+  schema:
+    domainIncludes:
+    - eval:Verdict
+    - eval:SpotCheck
 ---
 apiVersion: owl.chthonios.org/v1
 kind: DatatypeProperty
@@ -1247,6 +1243,86 @@ spec:
       apiVersion: owl.chthonios.org/v1
       kind: Class
       name: Verdict
+    range:
+      namespace: xsd
+      apiVersion: rdfs.chthonios.org/v1
+      kind: Datatype
+      name: string
+---
+apiVersion: owl.chthonios.org/v1
+kind: DatatypeProperty
+metadata:
+  name: unitState
+  namespace: eval
+spec:
+  rdfs:
+    label: unit state
+    comment: 'The passage''s state when it was drawn: captured or skipped.'
+    domain:
+      namespace: eval
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: SpotCheck
+    range:
+      namespace: xsd
+      apiVersion: rdfs.chthonios.org/v1
+      kind: Datatype
+      name: string
+---
+apiVersion: owl.chthonios.org/v1
+kind: DatatypeProperty
+metadata:
+  name: seed
+  namespace: eval
+spec:
+  rdfs:
+    label: seed
+    comment: The seed of the draw.
+    domain:
+      namespace: eval
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: SpotCheck
+    range:
+      namespace: xsd
+      apiVersion: rdfs.chthonios.org/v1
+      kind: Datatype
+      name: string
+---
+apiVersion: owl.chthonios.org/v1
+kind: DatatypeProperty
+metadata:
+  name: process
+  namespace: eval
+spec:
+  rdfs:
+    label: process
+    comment: What made and checked the corpus, as one line of text.
+    domain:
+      namespace: eval
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: SpotCheck
+    range:
+      namespace: xsd
+      apiVersion: rdfs.chthonios.org/v1
+      kind: Datatype
+      name: string
+---
+apiVersion: owl.chthonios.org/v1
+kind: DatatypeProperty
+metadata:
+  name: documentGenre
+  namespace: eval
+spec:
+  rdfs:
+    label: document genre
+    comment: The genre of the source, as the concept's name.
+    domain:
+      namespace: eval
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: SpotCheck
     range:
       namespace: xsd
       apiVersion: rdfs.chthonios.org/v1
