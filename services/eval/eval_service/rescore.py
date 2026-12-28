@@ -11,11 +11,11 @@ from dataclasses import replace
 from datetime import datetime, timezone
 
 from . import corpus as corpora
-from .checks import UNREAD, Check, Checks, load as load_checks
+from .checks import NEVER, UNREAD, Check, Checks, load as load_checks
 from .model import Evidence, Heuristic, Link, Method
 from .refs import (CLAIM, COMPETES, CTX_API, DECIDED, DISJOINT, EV_API, LINKS, RDF_TYPE, STATUS, gate_ref, is_eval_link, is_ref,
                    literal, of, ref, ref_key)
-from .score import checked_gate, gate, margins, score_node
+from .score import final_gate, gate, margins, score_node
 
 log = logging.getLogger("eval")
 
@@ -57,6 +57,7 @@ class Rescorer:
         self._corpora: dict[str | None, tuple[float, corpora.Corpus | None]] = {}
         self._checks: dict[str | None, tuple[float, Checks | None]] = {}
         self._method_published = False
+        self._had: dict[str, bool] = {}     # whether a Statement was accepted before this rescore
         self._graphs: dict[str, list[dict]] | None = None  # held only while a namespace is rescored
         self._lock = threading.RLock()  # one rescore at a time, because they share what is held above
 
@@ -132,8 +133,8 @@ class Rescorer:
         return held[1]
 
     def checks(self, ns: str | None, c: corpora.Corpus | None) -> Checks | None:
-        """What the stored Verdicts say of `c`, the namespace's corpus as the caller read it, held as the corpus is. They are
-        only reported, so a read that fails for them stops nothing: it gives UNREAD, which is held too."""
+        """What the stored Verdicts say of `c`, the namespace's corpus as the caller read it, held as the corpus is. A
+        read that fails for them stops no rescore: it gives UNREAD, which is held too, and by which nothing new is accepted."""
         held = self._checks.get(ns)
         if held is None or (self._graphs is None and time.monotonic() - held[0] >= CORPUS_TTL):
             try:
@@ -155,6 +156,15 @@ class Rescorer:
             log.warning("couldn't read the check of %s", ref_key(of(doc)), exc_info=True)
             return None, False
 
+    def _was_accepted(self, doc: dict) -> bool:
+        """Whether the Assessment stored before this rescore accepts the Statement. A rescore can score a Statement twice, so
+        the first answer is kept."""
+        key = ref_key(of(doc))
+        if key not in self._had:
+            a = self.client.get(EV_API, doc["metadata"].get("namespace"), "Assessment", f"{doc['metadata']['name']}-assessment")
+            self._had[key] = bool(a) and a["spec"]["eval"].get("gate") == gate_ref("auto-accepted")
+        return self._had[key]
+
     # Entry points
 
     def rescore(self, target: dict) -> list[dict]:
@@ -164,6 +174,7 @@ class Rescorer:
             if target.get("kind") == "Namespace":
                 self.rescore_namespace(target["name"])
                 return []
+            self._had = {}
             self.ensure_method()
             if target.get("kind") == "Evidence":
                 docs, done = [], set()
@@ -177,7 +188,7 @@ class Rescorer:
         with self._lock:
             self.ensure_method()
             self._graphs = {}
-            self._corpora, self._checks = {}, {}
+            self._corpora, self._checks, self._had = {}, {}, {}
             try:
                 rescored = self._rescore_links(ns)
                 self._assess_corpus(ns)
@@ -365,6 +376,36 @@ class Rescorer:
         o = status["spec"].get("object") if status else None
         return is_ref(o) and (o.get("namespace"), o["name"]) in DECIDED
 
+    def _whole_claim(self, gates: dict[str, str], status: dict[str, dict | None]) -> tuple[dict[str, str], list[str]]:
+        """The gates of a claim, which is accepted whole, and the Statements that hold it back. Part of a rule can say the opposite
+        of the rule ("subcontract" without its "must not")."""
+        weak = [k for k, g in gates.items() if g != "auto-accepted" and not self._decided(status[k])]
+        return {k: "insufficient" if weak and g == "auto-accepted" else g for k, g in gates.items()}, weak
+
+    def _after_checks(self, group: dict[str, dict], scored: dict[str, str], evidence: dict[str, str], status: dict[str, dict | None],
+                      found: Checks | None) -> tuple[dict[str, str], dict[str, list[str]]]:
+        """The gates of a claim once the checks have their say, and what an Assessment's comment says of them. `scored` is each
+        Statement's own gate, and `evidence` the gate with the rest of its claim."""
+        gates, held, said = {}, {}, {}
+        for key, d in group.items():
+            check, could_read = self._check(found, d)
+            if not could_read:
+                said[key] = ["The checks couldn't be read"]
+            # Without a claim, or as a type, it is never checked, so there is nothing to wait for.
+            read = could_read or not isinstance(_claim_id(d), str) or _pred_key(d["spec"].get("predicate")) == TYPE_KEY
+            unchecked = not read or (check is not None and check.state == NEVER)
+            # By its own gate, because a Statement can be scored twice: what the first time writes over must be read before.
+            had = unchecked and scored[key] == "auto-accepted" and self._was_accepted(d)
+            gates[key] = final_gate(evidence[key], check, had, read)
+            if gates[key] != evidence[key]:
+                held[key] = check.why if check else "the checks couldn't be read"
+        gates, weak = self._whole_claim(gates, status)
+        rest = " and ".join(sorted({held[k] for k in weak if k in held}))
+        for key in group:
+            if gates[key] != evidence[key]:
+                said[key] = [f"Held back by the checks: {held.get(key, rest)}"]
+        return gates, said
+
     def _status(self, doc: dict, g: str, existing: dict | None) -> dict | None:
         """The gate as the Statement's status, unless a person set it or it is already this gate."""
         name, ns = doc["metadata"]["name"], doc["metadata"].get("namespace")
@@ -407,24 +448,20 @@ class Rescorer:
         stamp = self._stamp()
         status = {key: self._current_status(d) for key, d in group.items()}
         deps = {key: self._dependents(d) + len(entailers[key]) for key, d in group.items()}
-        gates = {key: gate(r.score, r.fidelity, m[key], deps[key], self.method) for key, r in results.items()}
-        if not self._is_type(doc):
-            # Part of a rule can say the opposite of the rule ("subcontract" without its "must not").
-            weak = sorted(group[k]["metadata"]["name"] for k, g in gates.items()
-                          if g != "auto-accepted" and not self._decided(status[k]))
-            for key in [k for k, g in gates.items() if weak and g == "auto-accepted"]:
-                gates[key] = "insufficient"
-                notes[key] = f"Held back with the rest of its claim, because these are not accepted: {' '.join(weak)}"
-        docs, found = [], None if self._is_type(doc) else self.checks(ns, c)     # types aren't checked
+        scored = {key: gate(r.score, r.fidelity, m[key], deps[key], self.method) for key, r in results.items()}
+        gates, evidence, said_of_checks = scored, scored, {}
+        if not self._is_type(doc):      # types aren't checked, and don't wait for each other
+            evidence, weak = self._whole_claim(scored, status)
+            for key in [k for k in group if evidence[k] != scored[k]]:
+                notes[key] = "Held back with the rest of its claim, because these are not accepted: " \
+                             + " ".join(sorted(group[k]["metadata"]["name"] for k in weak))
+            gates, said_of_checks = self._after_checks(group, scored, evidence, status, self.checks(ns, c))
+        docs = []
         for key, d in group.items():
             done.add(key)
             r, g = results[key], gates[key]
             measured = {k: round(v, 6) for k, v in (("fidelity", r.fidelity), ("veracity", r.veracity)) if v is not None}
-            check, could_read = self._check(found, d)
-            would = checked_gate(g, check)      # only reported: neither the gate nor the status follows it
-            differs = would != g
-            report = [f"The checks would make it {would}: {check.why}"] if differs else [] if could_read else ["The checks couldn't be read"]
-            said = ". ".join(([notes[key]] if key in notes else []) + remarks[key] + report)
+            said = ". ".join(([notes[key]] if key in notes else []) + remarks[key] + said_of_checks.get(key, []))
             docs.append({
                 "apiVersion": EV_API, "kind": "Assessment",
                 "metadata": {"name": f"{d['metadata']['name']}-assessment", "namespace": d["metadata"].get("namespace")},
@@ -432,7 +469,7 @@ class Rescorer:
                     "assesses": of(d), "score": round(r.score, 6), **measured,
                     "margin": round(m[key], 6), "supportSources": r.support_sources,
                     "refuteSources": r.refute_sources, "depth": r.depth, "dependents": deps[key], "gate": gate_ref(g),
-                    **({"checkedGate": gate_ref(would)} if differs else {}),
+                    **({"evidenceGate": gate_ref(evidence[key])} if g != evidence[key] else {}),
                     "computedBy": self._computed_by(), **against},
                     "prov": stamp,
                     **({"rdfs": {"comment": {"value": said, "language": "en"}}} if said else {})}})

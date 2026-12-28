@@ -41,7 +41,7 @@ claim.
 
 | Resource | Contents |
 |----------|----------|
-| `Assessment` `<statement>-assessment` | `score`, `fidelity`, `veracity`, `margin`, `supportSources`, `refuteSources`, `depth`, `dependents`, `gate`, `checkedGate`, `computedBy`, `againstCorpus` and the time |
+| `Assessment` `<statement>-assessment` | `score`, `fidelity`, `veracity`, `margin`, `supportSources`, `refuteSources`, `depth`, `dependents`, `gate`, `evidenceGate`, `computedBy`, `againstCorpus` and the time |
 | `Statement` `<statement>-status` | The gate, as the Statement's `context:status` |
 
 Eval writes the status only if it is missing, `context:candidate` or another gate. It never changes a status that a
@@ -68,18 +68,26 @@ Only evidence links and verdicts cause a rescore. Use the `rescore` verb after y
 A check of a corpus stores a [`Verdict`](../../eval/index.md#verdicts) on each claim and each unit. Eval only reads them. It
 compares each with the source, the Statements and the passages that its judge saw, and uses it only if they are unchanged.
 
-`checkedGate` is a report. No gate, score or status follows it. It is the gate that the checks would give:
+A check never accepts a Statement that its evidence doesn't, and never changes a score. It either leaves the gate that the
+[evidence](#gates) gives, or makes it `insufficient`:
 
-| Check of the whole claim | `checkedGate` |
-|--------------------------|---------------|
-| None, because no ledger has the claim, the Statement is a type, or the namespace has no single current corpus | The gate |
-| Passed | The gate |
-| Failed, or changed since its check | `insufficient` |
-| Never checked | `auto-accepted` if the gate is, otherwise `insufficient` |
+| Check of the whole claim | Gate |
+|--------------------------|------|
+| None, because no ledger has the claim, the Statement is a type, or the namespace has no single current corpus | The evidence's |
+| Passed | The evidence's |
+| Failed, unsure, or changed since its check | `insufficient` |
+| Never checked, or the checks can't be read | `auto-accepted` if the evidence gives it and the stored Assessment's gate is `auto-accepted`. Otherwise `insufficient` |
 
 The whole claim's check is the worst of its own and its units'. A `captured` unit passes, and so does a `structure` unit,
 such as a heading, because it is only context. A `claimed` unit needs a verdict. A unit in any other state fails a claim that
-has a verdict of its own. The Assessment has `checkedGate` only when it isn't the gate, and its `rdfs:comment` then ends with the reason.
+has a verdict of its own.
+
+So a new claim waits for its check, and a claim that was accepted before it had a ledger stays accepted until a
+verdict fails it or goes out of date. A claim is accepted whole here too. A new Statement in a claim that was never checked holds the whole claim back.
+
+When the checks change the gate, the Assessment's `evidenceGate` is the gate the evidence alone would give, and its
+`rdfs:comment` ends with `Held back by the checks: ` and the reason. More evidence doesn't clear that. A Statement that a person
+accepted keeps its status, whatever its Assessment says.
 
 The `CorpusAssessment` counts the checks:
 
@@ -88,7 +96,7 @@ The `CorpusAssessment` counts the checks:
 | `unitsCaptured` | Units that the ledger says are `captured`, and `claimed` units that passed. `unitsClaimed` leaves those out. The ledger isn't changed |
 | `claimsChecked` | Claims with a current `faithful` verdict |
 | `claimsFaithful` | Those that passed |
-| `gatesDiffering` | Assessments with a `checkedGate` |
+| `gatesHeldBack` | Assessments with an `evidenceGate` |
 
 | `agentChecks` | Set when |
 |---------------|----------|
@@ -101,13 +109,15 @@ The toolkit's report lists the last two as unchecked.
 
 Without a usable ledger for every source, all of these figures except `agentChecks` are left out.
 
-After a verdict changes, `checkedGate` and the figures follow when the [quiet period](#configuration) ends and the namespace is
-rescored. A Statement that has lost all its evidence keeps its last `checkedGate` until it is rescored.
+After a verdict changes, the gates and the figures follow when the [quiet period](#configuration) ends and the namespace is
+rescored. An evidence link's rescore uses checks that are up to 10 seconds old. A Statement that has lost all its evidence keeps
+its last gate and `evidenceGate` until it is rescored.
 
-If the checks can't be read, eval logs the error and still writes every gate, score and status. The Assessment has no
-`checkedGate`, and its `rdfs:comment` ends with `The checks couldn't be read`. The `CorpusAssessment` has no figures from units
+If the checks can't be read, eval logs the error and still writes every score. A Statement with a claim stays accepted if it
+was and its evidence still allows it, and no other claim is accepted, even if no ledger has its claim, because eval can't tell. A Statement without a claim, and a type,
+don't wait. The Assessment's `rdfs:comment` says that the checks couldn't be read. The `CorpusAssessment` has no figures from units
 or checks, `agentChecks` is `not-run`, and no `CorpusGap` is written or deleted. In a namespace with no
-verdicts, a Statement's source that can't be read affects only that Statement's Assessment.
+verdicts, a Statement's source that can't be read affects only that Statement and the rest of its claim.
 
 Eval and the toolkit can differ on a text over 8 KB. The toolkit's report calls it unchecked, but its verdict can count as
 current here.
@@ -152,7 +162,7 @@ The endpoints have no authentication. Keep the service on a private network.
 
 ## Method
 
-This is the method `default`, version 2.1.0.
+This is the method `default`, version 3.0.0.
 
 ### Evidence
 
@@ -201,8 +211,8 @@ of it. The Assessment's `rdfs:comment` then names the Statement that raised the 
 
 | Gate | Set when |
 |------|----------|
-| `auto-accepted` | The fidelity is at least 0.85, the margin is at least 0.2, and the rest of its claim is accepted |
-| `escalated` | Otherwise, if the score is at least 0.5 and at least 3 Statements depend on this one |
+| `auto-accepted` | The fidelity is at least 0.85, the margin is at least 0.2, the rest of its claim is accepted, and the claim's [check](#checks) doesn't hold it back |
+| `escalated` | Otherwise, if the score is at least 0.5, at least 3 Statements depend on this one, and the claim's check doesn't hold it back |
 | `insufficient` | Otherwise |
 
 `auto-accepted` means that the Statement is faithful to its source, not that the source is right.

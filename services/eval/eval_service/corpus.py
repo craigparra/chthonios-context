@@ -149,7 +149,7 @@ def assess(client, corpus: Corpus, checks: Checks, ns: str, accepted: dict, stam
             "accountedFor": _share(n["captured"] + n["claimed"], scope), "skipRate": _share(n["skipped"], scope + n["skipped"]),
             "completeness": _share(n["captured"], scope) if ran != "not-run" else None, "agentChecks": ran,
             "claimsChecked": len(faithful) - unjudged, "claimsFaithful": sum(c.passed for c in faithful),
-            "gatesDiffering": sum("checkedGate" in a["spec"]["eval"] for a in assessments)}
+            "gatesHeldBack": sum("evidenceGate" in a["spec"]["eval"] for a in assessments)}
         said = "" if ran == "complete" else "Completeness is unknown: the independent checks have not run" \
             if ran == "not-run" else f"{unchecked} units and {unjudged} claims have not been checked"
         gaps = [{"apiVersion": EV_API, "kind": "CorpusGap",

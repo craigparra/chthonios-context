@@ -142,8 +142,10 @@ def gate(score: float, fidelity: float | None, margin: float, dependents: int, m
     return "insufficient"
 
 
-def checked_gate(gate: str, check: Check | None) -> str:
-    """The gate if the checks decided. It is only reported. A claim nobody checked keeps its acceptance."""
-    if check is None or check.passed or (check.state == NEVER and gate == "auto-accepted"):
-        return gate
-    return "insufficient"
+def final_gate(evidence: str, check: Check | None, had: bool, read: bool = True) -> str:
+    """The gate once the claim's check has its say: the evidence's gate, or insufficient. A claim that nobody checked, or whose
+    check can't be read, keeps an acceptance it `had` and gets no new one."""
+    if read and (check is None or check.passed):
+        return evidence
+    unchecked = not read or check.state == NEVER
+    return "auto-accepted" if unchecked and had and evidence == "auto-accepted" else "insufficient"

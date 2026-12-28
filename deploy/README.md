@@ -59,8 +59,8 @@ npx @chthonios/context@next install --server http://localhost:8080/iac --eval st
 
 ## Upgrade eval
 
-[Upgrade the pack](../installer/README.md#before-you-upgrade) before you replace the eval image. Eval 2.1.0 writes
-`checkedGate` and new figures. With an older pack, Chthonios refuses the whole write, and the gate with it.
+[Upgrade the pack](../installer/README.md#before-you-upgrade) before you replace the eval image. Eval's method 3.0.0
+writes `evidenceGate` and new figures. With an older pack, Chthonios refuses the whole write, and the gate with it.
 
 ## Connect eval without the installer
 

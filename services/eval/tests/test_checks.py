@@ -7,6 +7,7 @@ import pytest
 from eval_service import checks, corpus as corpora
 from eval_service.checks import FAILED, NEVER, PASSED, STALE, Check
 from eval_service.refs import CTX_API, EV_API
+from eval_service.score import final_gate
 from fake_client import FakeChthonios
 from handbook import MEMBER, NS, read, served, verdict
 
@@ -379,6 +380,34 @@ def test_two_members_with_the_same_claim_id():
     found = load(fake, "n")
     assert {k: c.state for k, c in found.faithful.items()} == {("a", "c1"): PASSED, ("b", "c1"): NEVER}
     assert [found.of(fake.get(CTX_API, "n", "Statement", f"{m}-s")).state for m in "ab"] == [PASSED, NEVER]
+
+
+# The gate they give
+
+@pytest.mark.parametrize("evidence, check, had, read, expected", [
+    ("auto-accepted", None, False, True, "auto-accepted"),
+    ("escalated", None, False, True, "escalated"),
+    ("auto-accepted", Check(PASSED, ""), False, True, "auto-accepted"),
+    ("insufficient", Check(PASSED, ""), True, True, "insufficient"),
+    ("auto-accepted", Check(FAILED, "x"), True, True, "insufficient"),
+    ("escalated", Check(FAILED, "x"), True, True, "insufficient"),
+    ("auto-accepted", Check(STALE, "x"), True, True, "insufficient"),
+    ("auto-accepted", Check(NEVER, "x"), True, True, "auto-accepted"),
+    ("auto-accepted", Check(NEVER, "x"), False, True, "insufficient"),
+    ("escalated", Check(NEVER, "x"), True, True, "insufficient"),
+    ("auto-accepted", None, True, False, "auto-accepted"),
+    ("auto-accepted", None, False, False, "insufficient"),
+])
+def test_final_gate(evidence, check, had, read, expected):
+    assert final_gate(evidence, check, had, read) == expected
+
+
+def test_no_check_accepts_what_the_evidence_does_not():
+    for evidence in ("escalated", "insufficient"):
+        for check in (None, *(Check(state, "") for state in (PASSED, FAILED, STALE, NEVER))):
+            for had in (True, False):
+                for read in (True, False):
+                    assert final_gate(evidence, check, had, read) in (evidence, "insufficient")
 
 
 # What is read

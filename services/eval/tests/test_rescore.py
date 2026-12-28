@@ -7,7 +7,7 @@ import pytest
 import handbook
 from eval_service import rescore as rescoring
 from eval_service.model import Method
-from eval_service.refs import COMPETES, CTX_API, EV_API, REFUTES, RDF_TYPE, STATUS, SUPPORTS
+from eval_service.refs import COMPETES, CTX_API, EV_API, REFUTES, RDF_TYPE, STATUS, SUPPORTS, gate_ref
 from eval_service.rescore import Rescorer
 from fake_client import FakeChthonios
 
@@ -185,7 +185,7 @@ def test_method_published():
     fake = FakeChthonios([])
     Rescorer(fake, Method.default()).publish_method()
     m = fake.get(EV_API, "eval", "Method", "default")
-    assert m["spec"]["eval"]["version"] == "2.1.0" and '"max_depth": 5' in m["spec"]["eval"]["parameters"]
+    assert m["spec"]["eval"]["version"] == "3.0.0" and '"max_depth": 5' in m["spec"]["eval"]["parameters"]
 
 
 # Types entailed through rdfs:subClassOf, and subclass types counted as dependents
@@ -281,7 +281,7 @@ def test_method_published_lazily_and_retried():
     r.rescore(sref("t"))  # the publish fails: the rescore still runs
     assert fake.get(EV_API, "eval", "Method", "default") is None
     r.rescore_namespace(NS)  # retried, and now it lands
-    assert fake.get(EV_API, "eval", "Method", "default")["spec"]["eval"]["version"] == "2.1.0"
+    assert fake.get(EV_API, "eval", "Method", "default")["spec"]["eval"]["version"] == "3.0.0"
     r.rescore(sref("t"))
     assert fake.method_applies == 1  # once published, not again
 
@@ -354,7 +354,7 @@ def test_the_web_alone_accepts_nothing():
     assert gates(fake, "t") == ["insufficient"]
 
 
-# Method 2.1.0: the gate the checks would give is reported, and changes nothing
+# Method 3.0.0: the checks decide, and the gate the evidence alone would give is reported
 
 CLAIM = "context.chthonios.org/claim"
 ACTION = "provision-notify-trust-sh-action-notify-the-trust"    # of the claim s02-c01
@@ -375,32 +375,41 @@ def evidenced(*docs, inferred=()):
     return fake
 
 
+def accepted_before(fake):
+    """Leaves what a rescore by the evidence alone gives, as before there was a ledger."""
+    held = fake.documents
+    fake.documents = {k: v for k, v in held.items() if not is_ledger(*k)}
+    Rescorer(fake, Method.default()).rescore_namespace(handbook.NS)
+    fake.documents = held
+    return fake
+
+
 def assessed(fake, name):
     s = fake.get(EV_API, handbook.NS, "Assessment", f"{name}-assessment")["spec"]
     status = fake.get(CTX_API, handbook.NS, "Statement", f"{name}-status")["spec"]["object"]["name"]
     return s["eval"], s.get("rdfs", {}).get("comment", {}).get("value", ""), status
 
 
-def test_a_failed_claim_keeps_its_gate_and_has_a_checked_gate():
+def test_a_failed_claim_is_held_back_and_has_an_evidence_gate():
     fake = evidenced(handbook.verdict("faithful", "s02-c01", answer="overstated"))
     r = Rescorer(fake, Method.default())
     r.rescore_namespace(handbook.NS)
     e, note, status = assessed(fake, ACTION)
-    assert (e["gate"]["name"], status) == ("auto-accepted", "auto-accepted")
-    assert e["checkedGate"] == ref("skos.chthonios.org/v1", "eval", "Concept", "insufficient")
-    assert note == "The checks would make it insufficient: claim s02-c01 was found overstated"
+    assert (e["gate"]["name"], status, e["score"]) == ("insufficient", "insufficient", 0.9)
+    assert e["evidenceGate"] == ref("skos.chthonios.org/v1", "eval", "Concept", "auto-accepted")
+    assert note == "Held back by the checks: claim s02-c01 was found overstated"
     (a,) = fake.list(EV_API, handbook.NS, "CorpusAssessment")
-    differing = [d for d in fake.list(EV_API, handbook.NS, "Assessment") if "checkedGate" in d["spec"]["eval"]]
-    assert a["spec"]["eval"]["gatesDiffering"] == len(differing) > 1
+    held = [d for d in fake.list(EV_API, handbook.NS, "Assessment") if "evidenceGate" in d["spec"]["eval"]]
+    assert a["spec"]["eval"]["gatesHeldBack"] == len(held) > 1
 
     for v in handbook.verdicts():
         fake._put(v)
     r.rescore_namespace(handbook.NS)
     e, note, status = assessed(fake, ACTION)
     assert (e["gate"]["name"], status, note) == ("auto-accepted", "auto-accepted", "")
-    assert "checkedGate" not in e
+    assert "evidenceGate" not in e
     (a,) = fake.list(EV_API, handbook.NS, "CorpusAssessment")
-    assert a["spec"]["eval"]["gatesDiffering"] == 3     # the Statements of s03-c10, which has a gap
+    assert a["spec"]["eval"]["gatesHeldBack"] == 3     # the Statements of s03-c10, which has a gap
     assert assessed(fake, "telling-contractor-missed-deadline-sh-teller-harbour-water-trust")[1].endswith("unit u20-998e is a gap")
 
 
@@ -413,41 +422,41 @@ def test_the_reason_comes_last_in_the_comment():
                    ref(CTX_API, handbook.NS, "Statement", ACTION), ns=handbook.NS))
     Rescorer(fake, Method.default()).rescore(ref(CTX_API, handbook.NS, "Statement", ACTION))
     assert assessed(fake, ACTION)[1] == ("Counted unquoted as inferred: its quotation isn't in the corpus. "
-                                         "The checks would make it insufficient: claim s02-c01 was found overstated")
+                                         "Held back by the checks: claim s02-c01 was found overstated")
 
 
-def test_a_statement_held_back_with_its_claim_has_no_checked_gate():
+def test_a_statement_held_back_with_its_claim_has_no_evidence_gate():
     fake = evidenced(handbook.verdict("faithful", "s02-c01", answer="overstated"))
     weak = "provision-notify-trust-sh-bearer-supplier"
     fake.get(EV_API, handbook.NS, "Evidence", f"e-{weak}")["spec"]["eval"].update(basedOn=ref(EV_API, "eval", "Basis", "corpus-inferred"))
     Rescorer(fake, Method.default()).rescore_namespace(handbook.NS)
     e, note, status = assessed(fake, ACTION)
     assert (e["gate"]["name"], status) == ("insufficient", "insufficient")
-    assert "checkedGate" not in e
+    assert "evidenceGate" not in e
     assert note == f"Held back with the rest of its claim, because these are not accepted: {weak}"
 
 
-def test_the_checks_change_no_gate():
-    def results(*verdicts):
-        fake = evidenced(*verdicts, inferred=("s02-c01", "s02-c02"))
-        Rescorer(fake, Method.default()).rescore_namespace(handbook.NS)
-        found = {d["metadata"]["name"]: dict(d["spec"]["eval"]) for d in fake.list(EV_API, handbook.NS, "Assessment")}
-        differing = [e.pop("checkedGate", None) for e in found.values()]
-        statuses = {d["metadata"]["name"]: d for d in fake.list(CTX_API, handbook.NS, "Statement") if d["metadata"]["name"].endswith("-status")}
-        return found, statuses, sum(d is not None for d in differing)
-    before, statuses, none = results()
-    after, statuses_after, some = results(*handbook.verdicts("contradicted", "incomplete"))
-    assert (before, statuses) == (after, statuses_after)
-    assert {e["gate"]["name"] for e in before.values()} == {"auto-accepted", "escalated", "insufficient"}
-    assert none == 0 and some > 50
+def test_the_checks_only_hold_back():
+    weak = ("s02-c01", "s02-c02")
+    alone, _, statuses = rescored(without_a_ledger(evidenced(inferred=weak)))
+    assert {e["gate"]["name"] for e in alone.values()} == {"auto-accepted", "escalated", "insufficient"}
+    assert not any("evidenceGate" in e for e in alone.values())
+    after, _, statuses_after = rescored(evidenced(*handbook.verdicts("contradicted", "incomplete"), inferred=weak))
+    held = {n for n, e in after.items() if "evidenceGate" in e}
+    assert len(held) > 50 and not any("-rdf-type-" in n for n in held)
+    for name in held:
+        assert after[name]["gate"] == gate_ref("insufficient") == statuses_after[name.replace("-assessment", "-status")]["spec"]["object"]
+        after[name]["gate"] = after[name].pop("evidenceGate")
+        statuses_after[name.replace("-assessment", "-status")]["spec"]["object"] = after[name]["gate"]
+    assert (after, statuses_after) == (alone, statuses)
 
 
-def test_a_type_has_no_checked_gate():
+def test_a_type_has_no_evidence_gate():
     fake = evidenced(*handbook.verdicts("contradicted", "incomplete"))
     Rescorer(fake, Method.default()).rescore_namespace(handbook.NS)
     e, note, _ = assessed(fake, TYPE)
-    assert e["gate"]["name"] == "auto-accepted" and "checkedGate" not in e and note == ""
-    assert "checkedGate" in assessed(fake, ACTION)[0]
+    assert e["gate"]["name"] == "auto-accepted" and "evidenceGate" not in e and note == ""
+    assert "evidenceGate" in assessed(fake, ACTION)[0]
 
 
 def test_the_checks_are_held_as_the_corpus_is(monkeypatch):
@@ -476,6 +485,7 @@ def test_without_a_corpus_there_are_no_checks():
 # A read that fails for the checks stops nothing else
 
 UNREAD = "The checks couldn't be read"
+HELD_UNREAD = "Held back by the checks: the checks couldn't be read"
 
 
 def failing(monkeypatch, fake, method, when, status=503):
@@ -511,6 +521,11 @@ def odd():
     return d
 
 
+def without_a_ledger(fake):
+    fake.documents = {k: v for k, v in fake.documents.items() if not is_ledger(*k)}
+    return fake
+
+
 def rescored(fake):
     """What a namespace rescore writes, without the times: each Assessment, its comment and each status."""
     Rescorer(fake, Method.default()).rescore_namespace(handbook.NS)
@@ -525,16 +540,29 @@ def corpus_assessment(fake):
     return a["spec"]["eval"], a["spec"].get("rdfs", {}).get("comment", {}).get("value", "")
 
 
-def test_verdicts_that_cannot_be_listed_change_no_gate(monkeypatch, caplog):
+def test_verdicts_that_cannot_be_listed_keep_what_was_accepted(monkeypatch, caplog):
     weak = ("s02-c01", "s02-c02")
-    plain = evidenced(inferred=weak)
-    expected, comments, statuses = rescored(plain)
-    fake = evidenced(*handbook.verdicts("contradicted", "incomplete"), inferred=weak)
+    about = [stmt(f"about-{i}", ref(CTX_API, handbook.NS, "Statement", ACTION), "notes", str(i), ns=handbook.NS) for i in range(3)]
+
+    def world(*verdicts):       # with a relation that enough depends on to escalate
+        fake = evidenced(*verdicts, inferred=weak)
+        for d in about:
+            fake._put(d)
+        return fake
+    expected, comments, statuses = rescored(without_a_ledger(world()))
+    fake = accepted_before(world(*handbook.verdicts("contradicted", "incomplete")))
     failed = failing(monkeypatch, fake, "list", is_verdict)
     evals, said, after = rescored(fake)
+    escalated = {n for n, e in expected.items() if e["gate"]["name"] == "escalated" and "-rdf-type-" not in n}
+    assert escalated and {n for n, e in evals.items() if "evidenceGate" in e} == escalated
+    for name in escalated:      # only an acceptance is kept
+        assert evals[name].pop("evidenceGate") == expected[name]["gate"]
+        expected[name]["gate"] = gate_ref("insufficient")
+        status = name.replace("-assessment", "-status")
+        statuses[status]["spec"]["object"] = gate_ref("insufficient")
     assert (evals, after) == (expected, statuses)
     for name, comment in said.items():
-        ends = "" if "-rdf-type-" in name else UNREAD
+        ends = "" if "-rdf-type-" in name else HELD_UNREAD if name in escalated else UNREAD
         assert comment == ". ".join(c for c in (comments[name], ends) if c), name
     assert len(failed) == 1
     (logged,) = [r for r in caplog.records if r.exc_info]
@@ -557,7 +585,7 @@ def test_a_failed_load_gives_no_figures_and_leaves_the_gaps(monkeypatch):
 
 
 def test_a_failed_load_is_held(monkeypatch):
-    fake = evidenced(*handbook.verdicts())
+    fake = accepted_before(evidenced(*handbook.verdicts()))
     failed = failing(monkeypatch, fake, "list", is_verdict)
     r, target = Rescorer(fake, Method.default()), ref(CTX_API, handbook.NS, "Statement", ACTION)
     r.rescore(target)
@@ -569,8 +597,8 @@ def test_a_failed_load_is_held(monkeypatch):
 
 
 def test_a_source_that_cannot_be_read_touches_only_its_own_statement(monkeypatch, caplog):
-    expected, comments, statuses = rescored(evidenced(odd()))
-    plain = evidenced(odd())
+    expected, comments, statuses = rescored(accepted_before(evidenced(odd())))
+    plain = accepted_before(evidenced(odd()))
     failed = failing(monkeypatch, plain, "get", is_odd_source, 403)
     evals, said, after = rescored(plain)
     assert (evals, after) == (expected, statuses)
@@ -580,9 +608,9 @@ def test_a_source_that_cannot_be_read_touches_only_its_own_statement(monkeypatch
     assert e["unitsClaimed"] == 21 and "checks have not run" in note
 
 
-def test_a_source_that_cannot_be_read_beside_verdicts_changes_no_gate(monkeypatch):
-    expected, _, statuses = rescored(evidenced(odd()))
-    fake = evidenced(odd(), *handbook.verdicts("contradicted", "incomplete"))
+def test_a_source_that_cannot_be_read_beside_verdicts_keeps_what_was_accepted(monkeypatch):
+    expected, _, statuses = rescored(accepted_before(evidenced(odd())))
+    fake = accepted_before(evidenced(odd(), *handbook.verdicts("contradicted", "incomplete")))
     failed = failing(monkeypatch, fake, "get", is_odd_source, 403)
     evals, said, after = rescored(fake)
     assert (evals, after) == (expected, statuses)
@@ -638,7 +666,7 @@ def test_with_several_current_corpora_the_verdicts_say_nothing():
     fake = evidenced(*handbook.verdicts("contradicted", "incomplete"))
     fake._put({"apiVersion": EV_API, "kind": "Corpus", "metadata": {"name": "other", "namespace": handbook.NS}, "spec": {}})
     evals, comments, _ = rescored(fake)
-    assert not any("checkedGate" in e for e in evals.values()) and set(comments.values()) == {""}
+    assert not any("evidenceGate" in e for e in evals.values()) and set(comments.values()) == {""}
     assert evals[f"{ACTION}-assessment"]["gate"]["name"] == "auto-accepted"
     assert fake.list(EV_API, handbook.NS, "CorpusAssessment") == []
 
@@ -648,7 +676,7 @@ def test_a_corpus_that_lapses_before_the_checks_is_not_read_again(monkeypatch):
 
     def written(fake):
         docs = Rescorer(fake, Method.default()).rescore(target)
-        measured = [{k: v for k, v in d["spec"]["eval"].items() if k != "checkedGate"} for d in of_kind(docs, "Assessment")]
+        measured = [d["spec"]["eval"] for d in of_kind(docs, "Assessment")]
         return measured, of_kind(docs, "Statement")
     expected = written(evidenced())
     fake, clock, corpora_listed = evidenced(*handbook.verdicts("contradicted", "incomplete")), [100.0], []
@@ -668,7 +696,244 @@ def test_a_corpus_that_lapses_before_the_checks_is_not_read_again(monkeypatch):
     failing(monkeypatch, fake, "list", is_second_corpus_list)
     assert written(fake) == expected and len(expected[0]) == 6
     assert len(corpora_listed) == 1
-    assert "checkedGate" in assessed(fake, ACTION)[0]
+    assert "was found contradicted" in assessed(fake, ACTION)[1]
+
+
+# What holds a Statement back, and what keeps it accepted
+
+SIBLING = "provision-notify-trust-sh-bearer-supplier"           # of the claim s02-c01, as ACTION is
+OTHER = "telling-contractor-missed-deadline-sh-teller-harbour-water-trust"      # of the claim s03-c10, whose unit is a gap
+STALE_NOTE = "Held back by the checks: claim s02-c01 has changed since its check"
+NEVER_NOTE = "Held back by the checks: claim s02-c01 has not been checked"
+
+
+def rescore(fake):
+    Rescorer(fake, Method.default()).rescore_namespace(handbook.NS)
+    return fake
+
+
+def gate_and_note(fake, name=ACTION):
+    e, note, status = assessed(fake, name)
+    assert status == e["gate"]["name"]
+    return status, note
+
+
+def edited(fake, name, revision):
+    """The server gives a Statement a new revision at each write, whatever it says."""
+    d = fake.get(CTX_API, handbook.NS, "Statement", name)
+    fake._put({**d, "metadata": {**d["metadata"], "annotations": {**d["metadata"]["annotations"], "iac.chthonios.org/revision": revision}}})
+
+
+def added(fake, name, claim="s02-c01", source=True):
+    """One more Statement, like ACTION, with evidence of its own."""
+    d = fake.get(CTX_API, handbook.NS, "Statement", ACTION)
+    annotations = {**d["metadata"]["annotations"], CLAIM: claim}
+    if claim is None:
+        del annotations[CLAIM]
+    if not source:
+        del annotations["context.chthonios.org/source"]
+    fake._put({**d, "metadata": {**d["metadata"], "name": name, "annotations": annotations}})
+    fake._put(stmt(f"{name}-evidence", ref(EV_API, handbook.NS, "Evidence", f"e-{ACTION}"), SUPPORTS,
+                   ref(CTX_API, handbook.NS, "Statement", name), ns=handbook.NS))
+    return fake
+
+
+def decide(fake, name, status):
+    fake._put(stmt(f"{name}-status", ref(CTX_API, handbook.NS, "Statement", name), STATUS,
+                   ref("skos.chthonios.org/v1", "context", "Concept", status), ns=handbook.NS))
+
+
+def results(fake):
+    evals, comments, statuses = rescored(fake)
+    return evals, comments, {n: d["spec"]["object"]["name"] for n, d in statuses.items()}
+
+
+@pytest.mark.parametrize("status", ["accepted", "published", "rejected", "draft"])
+def test_a_status_that_a_person_set_stays_when_the_check_fails(status):
+    fake = evidenced(handbook.verdict("faithful", "s02-c01", answer="overstated"))
+    decide(fake, ACTION, status)
+    rescore(fake)
+    e, note, stored = assessed(fake, ACTION)
+    assert (stored, e["gate"]["name"], e["evidenceGate"]["name"]) == (status, "insufficient", "auto-accepted")
+    assert note == "Held back by the checks: claim s02-c01 was found overstated"
+
+
+def test_a_statement_changed_and_changed_back_stays_held_back():
+    fake = rescore(evidenced(*handbook.verdicts()))
+    assert gate_and_note(fake) == ("auto-accepted", "")
+    for revision in (2, 3):
+        edited(fake, ACTION, revision)
+        rescore(fake)
+        assert gate_and_note(fake) == gate_and_note(fake, SIBLING) == ("insufficient", STALE_NOTE)
+    rescore(fake)
+    assert gate_and_note(fake) == ("insufficient", STALE_NOTE)
+
+
+def test_a_check_that_is_half_done_keeps_what_it_has_not_reached():
+    fake = accepted_before(evidenced(handbook.verdict("faithful", "s02-c01", answer="overstated")))
+    before = {d["metadata"]["name"] for d in fake.list(EV_API, handbook.NS, "Assessment")}
+    rescore(fake)
+    held = {n for n in before if "evidenceGate" in fake.get(EV_API, handbook.NS, "Assessment", n)["spec"]["eval"]}
+    claim = {f"{d['metadata']['name']}-assessment" for d in fake.list(CTX_API, handbook.NS, "Statement")
+             if (d["metadata"].get("annotations") or {}).get(CLAIM) == "s02-c01" and "-rdf-type-" not in d["metadata"]["name"]}
+    assert held == claim and len(claim) > 1
+    assert gate_and_note(fake, OTHER) == ("auto-accepted", "")
+
+
+def test_a_new_claim_waits_for_its_check():
+    fake = rescore(evidenced())
+    assert gate_and_note(fake) == ("insufficient", NEVER_NOTE)
+    assert gate_and_note(fake, TYPE) == ("auto-accepted", "")
+
+
+def test_a_new_statement_holds_back_a_claim_that_was_never_checked():
+    fake = added(accepted_before(evidenced()), "new")
+    for _ in range(2):
+        rescore(fake)
+        for name in ("new", ACTION, SIBLING):
+            assert gate_and_note(fake, name) == ("insufficient", NEVER_NOTE)
+            assert assessed(fake, name)[0]["evidenceGate"] == gate_ref("auto-accepted")
+    assert gate_and_note(fake, OTHER) == ("auto-accepted", "")
+
+
+@pytest.mark.parametrize("before", [lambda fake: fake, accepted_before])
+@pytest.mark.parametrize("docs", [
+    (), handbook.verdicts(), handbook.verdicts("contradicted", "incomplete"),
+    [handbook.verdict("faithful", "s02-c01", answer="overstated"), handbook.verdict("faithful", "s02-c05", sourceDigest="0")]])
+@pytest.mark.parametrize("unread", [False, True])
+def test_a_second_rescore_writes_the_same(monkeypatch, before, docs, unread):
+    fake = added(before(evidenced(odd(), *docs, inferred=("s02-c02",))), "new", claim="s03-c10")
+    decide(fake, SIBLING, "accepted")
+    if unread:
+        failing(monkeypatch, fake, "list", is_verdict)
+    first = results(fake)
+    assert "auto-accepted" in first[2].values() and any("evidenceGate" in e for e in first[0].values())
+    assert results(fake) == first
+    assert results(fake) == first
+    assert first[2][f"{SIBLING}-status"] == "accepted"
+
+
+def test_a_verdict_deleted_after_a_failed_check_accepts_nothing():
+    fake = rescore(evidenced(*handbook.verdicts("contradicted")))
+    for v in fake.list(EV_API, handbook.NS, "Verdict"):
+        fake.delete(EV_API, handbook.NS, "Verdict", v["metadata"]["name"])
+    for _ in range(2):
+        rescore(fake)
+        assert gate_and_note(fake) == ("insufficient", NEVER_NOTE)
+
+
+@pytest.mark.parametrize("target", [
+    ref(CTX_API, handbook.NS, "Statement", ACTION), ref("iac.chthonios.org/v1", None, "Namespace", handbook.NS)])
+def test_eval_forgets_what_was_accepted_before_an_earlier_rescore(monkeypatch, target):
+    monkeypatch.setattr(rescoring, "CORPUS_TTL", 0.0)
+    fake, failed = accepted_before(evidenced()), handbook.verdict("faithful", "s02-c01", answer="overstated")
+    r = Rescorer(fake, Method.default())
+    r.rescore(target)
+    assert gate_and_note(fake) == ("auto-accepted", "")
+    fake._put(failed)
+    r.rescore(target)
+    assert gate_and_note(fake)[0] == "insufficient"
+    fake.delete(EV_API, handbook.NS, "Verdict", failed["metadata"]["name"])
+    r.rescore(target)
+    assert gate_and_note(fake) == ("insufficient", NEVER_NOTE)
+
+
+def test_a_check_that_passes_accepts_again():
+    fake = rescore(evidenced(*handbook.verdicts("contradicted")))
+    assert gate_and_note(fake)[0] == "insufficient"
+    for v in handbook.verdicts():
+        fake._put(v)
+    rescore(fake)
+    assert gate_and_note(fake) == ("auto-accepted", "")
+    assert "evidenceGate" not in assessed(fake, ACTION)[0]
+
+
+def test_while_the_checks_cannot_be_read_nothing_new_is_accepted(monkeypatch):
+    fake = accepted_before(evidenced())
+    added(added(fake, "bare", claim=None), "new", claim="s09-c01")      # a claim no ledger has can't be told from one that has
+    failing(monkeypatch, fake, "list", is_verdict)
+    rescore(fake)
+    assert gate_and_note(fake) == ("auto-accepted", UNREAD)
+    assert gate_and_note(fake, TYPE) == ("auto-accepted", "")
+    assert gate_and_note(fake, "bare") == ("auto-accepted", UNREAD)
+    assert gate_and_note(fake, "new") == ("insufficient", HELD_UNREAD)
+
+
+def test_a_type_in_words_is_scored_as_today_while_the_checks_cannot_be_read(monkeypatch):
+    fake = added(evidenced(), "words", claim="s09-c01")
+    d = fake.get(CTX_API, handbook.NS, "Statement", "words")
+    d["spec"] = {**d["spec"], "predicate": RDF_TYPE, "object": "Provision"}
+    failing(monkeypatch, fake, "list", is_verdict)
+    rescore(fake)
+    assert gate_and_note(fake, "words") == ("auto-accepted", UNREAD)
+
+
+def test_checks_that_cannot_be_read_do_not_bring_back_what_failed(monkeypatch):
+    fake = rescore(evidenced(*handbook.verdicts("contradicted")))
+    failing(monkeypatch, fake, "list", is_verdict)
+    rescore(fake)
+    assert gate_and_note(fake) == ("insufficient", HELD_UNREAD)
+
+
+def test_a_source_that_cannot_be_read_accepts_nothing_new(monkeypatch):
+    fake = evidenced(odd())
+    failing(monkeypatch, fake, "get", is_odd_source, 403)
+    for _ in range(2):
+        rescore(fake)
+        assert gate_and_note(fake, "odd") == ("insufficient", HELD_UNREAD)
+
+
+def test_a_statement_held_back_by_the_rest_of_its_claim_gives_their_reason():
+    fake = added(evidenced(handbook.verdict("faithful", "s02-c01", answer="overstated")), "loose", source=False)
+    rescore(fake)       # no ledger has the claim of "loose", because it names no source
+    assert gate_and_note(fake, "loose") == ("insufficient", "Held back by the checks: claim s02-c01 was found overstated")
+    assert assessed(fake, "loose")[0]["evidenceGate"] == gate_ref("auto-accepted")
+
+
+def test_a_namespace_rescore_does_not_read_the_gates_it_writes():
+    """A status that names a claim is scored with that claim's Statements but isn't one of them, so two such statuses have the
+    claim scored twice. The last counts, as it does without checks."""
+    fake = evidenced()
+    for name in ("one", "two"):
+        d = added(fake, name).get(CTX_API, handbook.NS, "Statement", name)
+        d["spec"] = {**d["spec"], "predicate": STATUS}
+    weak = evidence("weak", "corpus-inferred", "s1")
+    weak["metadata"]["namespace"] = handbook.NS
+    fake._put(weak)
+    fake.get(CTX_API, handbook.NS, "Statement", "one-evidence")["spec"]["subject"] = ref(EV_API, handbook.NS, "Evidence", "weak")
+    links = {k: d for k, d in fake.docs.items() if k[3] in ("one-evidence", "two-evidence")}
+    fake.docs = {**links, **fake.docs}
+    accepted_before(fake)
+    assert gate_and_note(fake) == ("auto-accepted", "")
+    fake.applied.clear()
+    rescore(fake)
+    written = [d["spec"]["eval"]["gate"]["name"] for d in fake.applied if d["metadata"]["name"] == f"{ACTION}-assessment"]
+    assert written == ["insufficient", "auto-accepted"]
+
+
+def test_a_stored_gate_is_read_only_when_it_counts(monkeypatch):
+    def read(*docs, inferred=()):
+        fake, got = accepted_before(evidenced(*docs, inferred=inferred)), []
+        whole = fake.get
+        monkeypatch.setattr(fake, "get", lambda api, ns, kind, name: got.append((kind, name)) or whole(api, ns, kind, name))
+        rescore(fake)
+        return [name for kind, name in got if kind == "Assessment"]
+    assert read(*handbook.verdicts("contradicted", "incomplete")) == []
+    names = read()
+    assert f"{ACTION}-assessment" in names and len(names) == len(set(names)) and not any("-rdf-type-" in n for n in names)
+    assert f"{ACTION}-assessment" not in read(inferred=("s02-c01",))
+
+
+def test_a_verdicts_rescore_sees_it_though_the_checks_are_held():
+    fake = evidenced(*handbook.verdicts())
+    r, target = Rescorer(fake, Method.default()), ref(CTX_API, handbook.NS, "Statement", ACTION)
+    r.rescore(target)
+    assert gate_and_note(fake) == ("auto-accepted", "")
+    fake._put(handbook.verdict("faithful", "s02-c01", answer="overstated"))
+    r.rescore(target)       # an evidence link, scored from the checks that are held
+    assert gate_and_note(fake) == ("auto-accepted", "")
+    r.rescore({"apiVersion": "iac.chthonios.org/v1", "kind": "Namespace", "name": handbook.NS})
+    assert gate_and_note(fake) == ("insufficient", "Held back by the checks: claim s02-c01 was found overstated")
 
 
 # A verdict's target is its namespace, and one rescore runs at a time
@@ -679,7 +944,7 @@ NAMESPACE = {"apiVersion": "iac.chthonios.org/v1", "kind": "Namespace", "name": 
 def test_a_namespace_target_rescores_the_namespace():
     fake = evidenced(handbook.verdict("faithful", "s02-c01", answer="overstated"))
     Rescorer(fake, Method.default()).rescore(NAMESPACE)
-    assert assessed(fake, ACTION)[0]["checkedGate"]["name"] == "insufficient"
+    assert assessed(fake, ACTION)[0]["gate"]["name"] == "insufficient"
     assert corpus_assessment(fake)[0]["claimsChecked"] == 1
 
 

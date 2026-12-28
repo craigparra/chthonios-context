@@ -214,7 +214,7 @@ def test_a_corpus_whose_checks_all_pass():
     assert (e["unitsCaptured"], e["unitsClaimed"], e["unitsGap"]) == (21, 0, 2)
     assert e["completeness"] == pytest.approx(21 / 23, abs=1e-6) == e["accountedFor"]
     assert (e["agentChecks"], note) == ("complete", "")
-    assert (e["claimsChecked"], e["claimsFaithful"], e["gatesDiffering"]) == (24, 24, 0)
+    assert (e["claimsChecked"], e["claimsFaithful"], e["gatesHeldBack"]) == (24, 24, 0)
 
 
 def test_a_check_that_found_every_unit_incomplete():
@@ -260,7 +260,7 @@ def test_one_current_verdict_means_the_checks_have_begun(one):
 def test_a_corpus_nobody_checked_has_no_completeness():
     e, note = checked()
     assert "completeness" not in e and e["agentChecks"] == "not-run" and "checks have not run" in note
-    assert (e["unitsClaimed"], e["claimsChecked"], e["claimsFaithful"], e["gatesDiffering"]) == (21, 0, 0, 0)
+    assert (e["unitsClaimed"], e["claimsChecked"], e["claimsFaithful"], e["gatesHeldBack"]) == (21, 0, 0, 0)
 
 
 def test_without_a_ledger_the_verdicts_give_no_figures():
@@ -268,7 +268,7 @@ def test_without_a_ledger_the_verdicts_give_no_figures():
     fake.documents = {k: v for k, v in fake.documents.items() if not k[1].endswith(".ledger.json")}
     Rescorer(fake, Method.default()).rescore_namespace(handbook.NS)
     (a,) = fake.list(EV_API, handbook.NS, "CorpusAssessment")
-    assert not (FIGURES | {"claimsChecked", "claimsFaithful", "gatesDiffering"}) & set(a["spec"]["eval"])
+    assert not (FIGURES | {"claimsChecked", "claimsFaithful", "gatesHeldBack"}) & set(a["spec"]["eval"])
 
 
 def test_a_corpus_of_two_members_of_which_one_was_checked():
