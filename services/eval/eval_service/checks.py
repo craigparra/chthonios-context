@@ -16,7 +16,7 @@ from functools import cache
 import httpx
 
 from .corpus import Corpus, Source, ledger, ledger_file
-from .refs import CLAIM, CTX_API, EV_API, is_ref, literal, ref_key
+from .refs import CLAIM, CTX_API, EV_API, is_ref, is_status, is_support, literal, ref_key
 
 log = logging.getLogger("eval")
 
@@ -54,8 +54,20 @@ def _judgement(verdict: dict) -> dict:
     return (verdict.get("spec") or {}).get("eval") or {}
 
 
-def is_current(verdict: dict, digest: str, statements: list[dict], shown: str | None) -> bool:
-    """Whether the source, the Statements of the claims it judged and the passages its judge saw are unchanged."""
+def _was_support(doc: dict | None, revision: str) -> bool:
+    """Whether what a Verdict judged at this revision was a status or an evidence link, by the `doc` that has its name now. Not when it
+    can't be told: a Statement that became one after the check was part of the claim."""
+    if doc is None or not is_support(doc):
+        return False
+    if str(_annotations(doc).get(REVISION)) == revision:
+        return True
+    about = doc["spec"].get("subject")      # eval writes a status again, always under this name
+    return is_status(doc["spec"].get("predicate")) and is_ref(about) and doc["metadata"]["name"].lower() == f"{about['name']}-status".lower()
+
+
+def is_current(verdict: dict, digest: str, statements: list[dict], shown: str | None, supports: dict[str, dict] | None = None) -> bool:
+    """Whether the source, the Statements of the claims it judged and the passages its judge saw are unchanged. `supports` are the
+    statuses and evidence links by name, which an older toolkit judged too."""
     e = _judgement(verdict)
     if e.get("sourceDigest") != digest:
         return False
@@ -65,9 +77,12 @@ def is_current(verdict: dict, digest: str, statements: list[dict], shown: str | 
             return False
     try:
         judged = json.loads(e["revisions"])
-        judged = sorted((str(r["name"]), str(r["revision"])) for r in judged) if isinstance(judged, list) else None
+        judged = [(str(r["name"]), str(r["revision"])) for r in judged] if isinstance(judged, list) else None
     except (ValueError, KeyError, TypeError):
         return False
+    if judged is None:
+        return False
+    judged = sorted(j for j in judged if not _was_support((supports or {}).get(j[0]), j[1]))
     return judged == sorted((s["metadata"]["name"], str(_annotations(s).get(REVISION))) for s in statements)
 
 
@@ -211,8 +226,11 @@ def load(client, corpus: Corpus, ns: str) -> Checks:
     usable = [(s, units) for s in sources if s.text is not None and not isinstance(units := ledger(client, s), str)]
     verdicts = {v["metadata"]["name"].lower(): v for v in _verdicts(client, ns, sources)}
     made: dict[tuple[str, str], list[dict]] = {}     # the Statements of each claim, by member name and claim id
+    supports: dict[str, dict] = {}
     for st in client.list(CTX_API, ns, "Statement") if verdicts and usable else []:
-        if (told := made_from(st)) and (member := owner(told[1])):
+        if is_support(st):
+            supports[st["metadata"]["name"]] = st
+        elif (told := made_from(st)) and (member := owner(told[1])):
             made.setdefault((member, told[0]), []).append(st)
 
     faithful, complete = {}, {}
@@ -224,7 +242,7 @@ def load(client, corpus: Corpus, ns: str) -> Checks:
             if verdict is None:
                 return _never(item)
             statements = [st for c in claims for st in made.get((member, c), ())]
-            if not is_current(verdict, digest, statements, passages(units, text, focus, claims)):
+            if not is_current(verdict, digest, statements, passages(units, text, focus, claims), supports):
                 return Check(STALE, f"{item} has changed since its check")
             answer = literal(_judgement(verdict).get("answer"))
             return Check(PASSED, "") if answer == PASSING[question] else Check(FAILED, f"{item} was found {answer}")

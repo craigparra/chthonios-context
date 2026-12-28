@@ -65,6 +65,7 @@ Only evidence links, verdicts and Statements with a claim cause a rescore. Use t
   causes no event
 - delete an `Evidence` resource but leave its links
 - find that an event was lost
+- find `rescoring <target> failed` in eval's log, because eval doesn't try again
 - upload a ledger, or a new version of a source
 - change a ledger after a check, because no event tells eval that the verdict is out of date
 - delete a Statement, if its event doesn't hold the Statement as it was. Eval then can't tell that it had a claim
@@ -76,6 +77,18 @@ Only evidence links, verdicts and Statements with a claim cause a rescore. Use t
 
 A check of a corpus stores a [`Verdict`](../../eval/index.md#verdicts) on each claim and each unit. Eval only reads them. It
 compares each with the source, the Statements and the passages that its judge saw, and uses it only if they are unchanged.
+
+A claim's Statements, for a check, are those with the `claim` and `source` annotations, without statuses and evidence links. So
+eval's own writes make no verdict out of date. A verdict from an older toolkit can hold statuses and links in its `revisions`.
+Eval ignores such a name in two cases:
+
+- The Statement with that name is a status or a link now, at the revision that was judged.
+- It is a status with the name `<subject>-status`, at any revision, because eval writes those again.
+
+In any other case, such as a Statement that is gone or a link that has changed, eval can't tell. The verdict then counts as
+out of date, and the claim is held back until it is checked again. The text that the judge saw can hold statuses and links
+too. Eval compares only its passages, so those lines change nothing, and a claim that failed because of one stays failed
+until it is checked again.
 
 A check never accepts a Statement that its evidence doesn't, and never changes a score. It either leaves the gate that the
 [evidence](#gates) gives, or makes it `insufficient`:
@@ -155,7 +168,12 @@ What the checks held back stays `insufficient` when there is no check any more, 
 
 Eval knows by the `evidenceGate` in the stored Assessment. The comment then says that its check can't be found. This also
 holds for a new Statement that was held back only because the checks couldn't be read, even if none of the corpus's ledgers
-has its claim. To release it, do one of these:
+has its claim.
+
+There is one exception. If the claim's evidence weakens while its check is also gone, the Assessment loses its
+`evidenceGate`, and the claim is accepted when the evidence returns.
+
+To release a claim that is held back, do one of these:
 
 - Upload a ledger, and have the corpus checked.
 - Have a person accept it.

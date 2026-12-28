@@ -1140,6 +1140,46 @@ def test_the_checks_expire_with_the_text_they_rest_on(monkeypatch):
     assert (listed.count("Corpus"), listed.count("Verdict")) == (2, 2)
 
 
+# Eval's own writes make no verdict stale
+
+class Merging(FakeChthonios):
+    """Keeps the annotations a resource has when a write leaves them out, and raises its revision, as Chthonios does."""
+
+    def apply(self, docs):
+        for d in docs:
+            m = d["metadata"]
+            old = self.get(d["apiVersion"], m.get("namespace"), d["kind"], m["name"])
+            kept = (old["metadata"].get("annotations") or {}) if old else {}
+            merged = {**kept, **(m.get("annotations") or {}), "iac.chthonios.org/revision": kept.get("iac.chthonios.org/revision", 0) + 1}
+            super().apply([{**d, "metadata": {**m, "annotations": merged}}])
+
+
+@pytest.mark.parametrize("old_toolkit", [False, True])
+def test_a_status_that_was_loaded_with_its_claim_does_not_undo_the_check(old_toolkit):
+    fake = evidenced(*handbook.verdicts())
+    fake.__class__ = Merging
+    statuses = {}
+    for s in fake.list(CTX_API, handbook.NS, "Statement"):
+        told = {k: v for k, v in (s["metadata"].get("annotations") or {}).items() if k in (CLAIM, "context.chthonios.org/source")}
+        if told:
+            name = s["metadata"]["name"]
+            d = stmt(f"{name}-status", ref(CTX_API, handbook.NS, "Statement", name), STATUS,
+                     ref("skos.chthonios.org/v1", "context", "Concept", "candidate"), ns=handbook.NS)
+            d["metadata"]["annotations"] = told
+            statuses[name] = d
+    fake.apply(statuses.values())
+    if old_toolkit:
+        for v in fake.list(EV_API, handbook.NS, "Verdict"):
+            held = json.loads(v["spec"]["eval"]["revisions"])
+            v["spec"]["eval"]["revisions"] = json.dumps(held + [{"name": f"{h['name']}-status", "revision": "1"} for h in held])
+    for _ in range(3):
+        rescore(fake)
+        assert gate_and_note(fake) == ("auto-accepted", "")
+        assert corpus_assessment(fake)[0]["claimsFaithful"] == 24
+    kept = fake.get(CTX_API, handbook.NS, "Statement", f"{ACTION}-status")["metadata"]["annotations"]
+    assert kept[CLAIM] == "s02-c01" and kept["iac.chthonios.org/revision"] == 2
+
+
 # A claim is one member's
 
 def together(names, *docs):

@@ -6,7 +6,7 @@ import pytest
 
 from eval_service import checks, corpus as corpora
 from eval_service.checks import FAILED, NEVER, PASSED, STALE, Check
-from eval_service.refs import CTX_API, EV_API
+from eval_service.refs import CTX_API, EV_API, STATUS, SUPPORTS
 from eval_service.score import final_gate
 from fake_client import FakeChthonios
 from handbook import MEMBER, NS, read, served, verdict
@@ -126,6 +126,83 @@ def test_what_makes_a_verdict_stale(change, over):
         assert load(fake).faithful[(MEMBER, "s02-c01")].state == PASSED
         change(fake)
     assert load(fake).faithful[(MEMBER, "s02-c01")] == Check(STALE, "claim s02-c01 has changed since its check")
+
+
+# Statuses and evidence links are about a claim's Statements, and aren't among them
+
+def about(fake, name, predicate, revision=1, subject=None):
+    """A status or a link with the annotations of the claim s02-c01."""
+    first = of_claim(fake, "s02-c01")[0]
+    told = {k: first["metadata"]["annotations"][k] for k in (CLAIM, SOURCE)}
+    fake._put({"apiVersion": CTX_API, "kind": "Statement",
+               "metadata": {"name": name, "namespace": NS, "annotations": {**told, REVISION: revision}},
+               "spec": {"subject": {"kind": "Statement", "name": subject or first["metadata"]["name"]}, "predicate": predicate, "object": "x"}})
+
+
+def older(fake, *names, **over):
+    """A pass from a toolkit that judged statuses and links too: its revisions and its text hold them."""
+    held = [{"name": n, "revision": "1"} for n in names]
+    v = verdict("faithful", "s02-c01", **over)
+    e = v["spec"]["eval"]
+    e["revisions"] = json.dumps(json.loads(e["revisions"]) + held)
+    e["judgedText"] += "".join("- Statement 1 | status | candidate\n" for _ in names)
+    fake._put(v)
+    return load(fake).faithful[(MEMBER, "s02-c01")].state
+
+
+def own_status(fake):
+    return f"{of_claim(fake, 's02-c01')[0]['metadata']['name']}-status"
+
+
+@pytest.mark.parametrize("predicate", [STATUS, SUPPORTS])
+def test_a_status_or_a_link_with_the_claim_is_not_one_of_its_statements(predicate):
+    fake = served(verdict("faithful", "s02-c01"), verdict("complete", "u5-fe1a"))
+    for revision in (1, 2):
+        about(fake, "about", predicate, revision)
+        found = load(fake)
+        assert found.faithful[(MEMBER, "s02-c01")] == found.complete[(MEMBER, "u5-fe1a")] == Check(PASSED, "")
+    _raise(fake)
+    assert load(fake).faithful[(MEMBER, "s02-c01")].state == STALE
+
+
+def test_a_claim_of_types_and_their_statuses_is_not_judged():
+    fake = served(verdict("faithful", "s02-c01"))
+    kind = of_claim(fake, "s01-c03")[0]
+    about(fake, "about", STATUS)
+    fake.get(CTX_API, NS, "Statement", "about")["metadata"]["annotations"] |= {
+        k: kind["metadata"]["annotations"][k] for k in (CLAIM, SOURCE)}
+    assert (MEMBER, "s01-c03") not in load(fake).faithful
+
+
+@pytest.mark.parametrize("answer, state", [("entailed", PASSED), ("overstated", FAILED)])
+def test_an_older_verdict_that_holds_a_status_stays_current(answer, state):
+    fake = served()
+    for revision in (1, 2, 3):      # eval writes the gate, and the server raises the revision
+        about(fake, own_status(fake), STATUS, revision)
+        assert older(fake, own_status(fake), answer=answer) == state
+    _raise(fake)
+    assert older(fake, own_status(fake), answer=answer) == STALE
+
+
+def test_an_older_verdict_that_holds_a_link_is_current_while_the_link_is_unchanged():
+    fake = served()
+    about(fake, "link", SUPPORTS)
+    assert older(fake, "link") == PASSED
+    about(fake, "link", SUPPORTS, 2)        # it may have been an ordinary Statement when it was judged
+    assert older(fake, "link") == STALE
+
+
+def test_a_judged_statement_that_became_a_status_makes_the_verdict_stale():
+    fake = served(verdict("faithful", "s02-c01"))
+    first = of_claim(fake, "s02-c01")[0]
+    first["spec"] = {**first["spec"], "predicate": STATUS}
+    first["metadata"]["annotations"][REVISION] = 2
+    assert load(fake).faithful[(MEMBER, "s02-c01")].state == STALE
+
+
+def test_a_name_that_is_gone_makes_an_older_verdict_stale():
+    fake = served()
+    assert older(fake, own_status(fake)) == STALE
 
 
 def test_a_context_that_is_dropped_makes_a_verdict_stale():

@@ -14,7 +14,7 @@ from . import corpus as corpora
 from .checks import NEVER, SOURCE, UNREAD, Check, Checks, load as load_checks, whole_of
 from .model import Evidence, Heuristic, Link, Method
 from .refs import (CLAIM, COMPETES, CTX_API, DECIDED, DISJOINT, EV_API, LINKS, RDF_TYPE, STATUS, gate_ref, is_eval_link, is_ref,
-                   literal, of, ref, ref_key)
+                   is_support, literal, of, ref, ref_key)
 from .score import final_gate, gate, margins, score_node
 
 log = logging.getLogger("eval")
@@ -41,12 +41,6 @@ def _class_key(c) -> str | None:
 
 def _claim_id(doc: dict) -> str | None:
     return (doc["metadata"].get("annotations") or {}).get(CLAIM)
-
-
-def _is_support(doc: dict) -> bool:
-    """A status or an evidence link, which is about a Statement rather than part of a claim."""
-    p = doc["spec"].get("predicate")
-    return bool(is_eval_link(p)) or _pred_key(p) == STATUS_KEY
 
 
 def _is_checked(doc: dict) -> bool:
@@ -374,7 +368,7 @@ class Rescorer:
             found = self.client.statements(ns, context=ref_key(graph))
             if self._graphs is not None:
                 self._graphs[key] = found
-        return {ref_key(of(d)): d for d in found if _claim_id(d) == claim and not self._is_type(d) and not _is_support(d)}
+        return {ref_key(of(d)): d for d in found if _claim_id(d) == claim and not self._is_type(d) and not is_support(d)}
 
     def _entailers(self, group: dict[str, dict]) -> dict[str, list[str]]:
         """For each type Statement, the types of the same subject whose class is a subclass of its class."""

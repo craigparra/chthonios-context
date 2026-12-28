@@ -52,6 +52,18 @@ def is_eval_link(predicate) -> str | None:
     return None
 
 
+def is_status(predicate) -> bool:
+    if is_ref(predicate):
+        return (predicate.get("namespace"), predicate["name"]) == (STATUS["namespace"], STATUS["name"])
+    return predicate == ref_key(STATUS)
+
+
+def is_support(doc: dict) -> bool:
+    """A status or an evidence link, which is about a Statement rather than part of a claim."""
+    p = doc["spec"].get("predicate")
+    return bool(is_eval_link(p)) or is_status(p)
+
+
 def literal(v):
     """A literal's value, whether given bare or as {value, datatype|language}."""
     return v.get("value") if isinstance(v, dict) and "value" in v else v

@@ -6,7 +6,7 @@ import json
 from collections.abc import Mapping
 from typing import Any
 
-from .refs import CLAIM, CTX_API, EV_API, STATUS, is_eval_link, is_ref, ref
+from .refs import CLAIM, CTX_API, EV_API, is_eval_link, is_ref, is_status, ref
 
 # chthonios publishes an event for reads too (list, get). Only writes change what is scored; reacting to reads would
 # loop, since rescoring lists the very links it reads.
@@ -37,15 +37,11 @@ def _verdict_namespace(body: Any, headers: Mapping[str, str]) -> str | None:
     return None
 
 
-def _is_status(predicate: Any) -> bool:
-    return is_ref(predicate) and (predicate.get("namespace"), predicate["name"]) == (STATUS["namespace"], STATUS["name"])
-
-
 def _claim_namespace(st: dict) -> str | None:
     """The namespace of a Statement with a claim. None for a status, because eval writes those, and the server merges
     annotations, so one that was loaded with a claim keeps it."""
     meta = st.get("metadata")
-    if _is_status(st["spec"].get("predicate")) or not isinstance(meta, dict):
+    if is_status(st["spec"].get("predicate")) or not isinstance(meta, dict):
         return None
     annotations = meta.get("annotations")
     claim = annotations.get(CLAIM) if isinstance(annotations, dict) else None

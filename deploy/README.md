@@ -66,6 +66,10 @@ The Routes must be applied again too. With older ones, eval doesn't hear of a ch
 after its check is out of date. The installer's `upgrade` applies them if the server's eval setting is `standalone` or `full`.
 Otherwise, [run the script](#connect-eval-without-the-installer).
 
+Going back to eval 0.1.8 accepts every claim that the checks hold back, once it is rescored, and removes `evidenceGate`. After you
+return to method 3.0.0 and rescore, claims that failed their check are held back again. Claims that were never checked stay
+accepted, so have the corpus checked after you return.
+
 ## Connect eval without the installer
 
 On a server that was [loaded by hand](../docs/load-by-hand.md), this script applies the Routes and the index policy for
