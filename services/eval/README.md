@@ -26,7 +26,7 @@ evidence link written ──> Chthonios ──> event topic ──> Route ──
 A write or delete of a [`Verdict`](#checks), or of a Statement with a `context.chthonios.org/claim` annotation, takes the same
 path. It rescores its whole namespace, as the `rescore` verb does, after a longer quiet period, 30 seconds by default. Writes
 closer together than that put the rescore off until they stop, so a check or a load of a corpus usually causes one. Writes
-further apart cause more than one.
+further apart cause more than one, and each rescore reads and writes the whole namespace.
 
 Two kinds of Statement don't do that, whatever annotations they have. An evidence link rescores only its target. A
 `context:status` rescores nothing, because eval writes those itself.
@@ -68,7 +68,9 @@ Only evidence links, verdicts and Statements with a claim cause a rescore. Use t
 - upload a ledger, or a new version of a source
 - change a ledger after a check, because no event tells eval that the verdict is out of date
 - delete a Statement, if its event doesn't hold the Statement as it was. Eval then can't tell that it had a claim
-- take the claim annotation off a Statement, because the event shows only the Statement as it is now
+- take the claim annotation off a Statement, or change a Statement with a claim into an evidence link or a status, because the
+  event shows only the Statement as it is now
+- move a Statement to another namespace, because only the new namespace is rescored
 
 ## Checks
 
@@ -122,9 +124,9 @@ The toolkit's report lists the last two as unchecked.
 Without a usable ledger for every source, all of these figures except `agentChecks` are left out.
 
 After a verdict or a Statement with a claim changes, the gates and the figures follow when the
-[quiet period](#configuration) ends and the namespace is rescored. An evidence link's rescore can use a corpus and checks that were read up to 10 seconds before, but it reads them again
-before it accepts anything new. A Statement that has lost all its evidence keeps its last gate and `evidenceGate`
-until it is rescored.
+[quiet period](#configuration) ends and the namespace is rescored. An evidence link's rescore can use a corpus and checks
+that were read up to 10 seconds before, but it reads them again before it accepts anything new. A Statement that has lost
+all its evidence keeps its last gate and `evidenceGate` until it is rescored.
 
 If the checks can't be read, eval logs the error and still writes every score. A Statement with a claim stays accepted if it
 was and its evidence still allows it, and no other claim is accepted, even if no ledger has it, because eval can't tell. If
@@ -157,8 +159,11 @@ has its claim. To release it, do one of these:
 
 - Upload a ledger, and have the corpus checked.
 - Have a person accept it.
-- If you removed the ledger on purpose, delete the member's `Verdict`s, then the Assessments of all the claims' Statements, then
-  rescore. In the other order, a rescore in between holds the claims back again.
+- If you removed the ledger on purpose, do these in order:
+  1. Delete the member's `Verdict`s. This starts a rescore of the namespace after the [quiet period](#configuration).
+  2. Wait for that rescore to end. If it runs while you delete a claim's Assessments, it holds the claim back again.
+  3. Delete the Assessments of all the claims' Statements, and rescore.
+  4. If a claim is still held back, delete all its Assessments again, and rescore.
 
 ## Verbs
 

@@ -214,6 +214,7 @@ class Rescorer:
         with self._lock:
             self.ensure_method()
             self._graphs = {}
+            self._competition = None    # a Statement's write can start this rescore, and can say that classes compete
             self._corpora, self._checks, self._stored, self._loaded = {}, {}, {}, set()
             try:
                 rescored = self._rescore_links(ns)

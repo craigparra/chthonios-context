@@ -135,7 +135,7 @@ Where a ledger has the claim, `auto-accepted` also needs the claim's check. The 
 
 A ledger is lost when its source has verdicts but no usable ledger.
 
-So nothing new is accepted without a current check where a ledger has the claim, and what a check held back stays held back until a check passes or a person decides. The exception is a Statement that names no source. It has no check of its own, so only the other Statements of its claim can hold it back.
+So nothing new is accepted without a current check where a ledger has the claim, and what a check held back stays held back until a check passes or a person decides. The exception is a Statement that names no source. It has no check of its own. While the checks can be read, it goes with the other Statements of its claim.
 
 An assessment's `evidenceGate` is the gate the evidence alone would give. It is left out when it is the same as `gate`.
 

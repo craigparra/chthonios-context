@@ -1345,6 +1345,22 @@ def test_a_ledger_removed_on_purpose_after_a_check_is_released_in_one_order():
     assert without("Assessment") == ("auto-accepted", "")
 
 
+def test_a_rescore_while_a_claims_assessments_are_deleted_holds_it_back_again():
+    fake = rescore(evidenced(*handbook.verdicts("contradicted", "incomplete")))
+    _no_ledger(fake)
+    for v in fake.list(EV_API, handbook.NS, "Verdict"):
+        fake.delete(EV_API, handbook.NS, "Verdict", v["metadata"]["name"])
+    fake.delete(EV_API, handbook.NS, "Assessment", f"{ACTION}-assessment")
+    rescore(fake)               # the one that deleting the Verdicts starts
+    for name in (ACTION, SIBLING):
+        assert gate_and_note(fake, name) == ("insufficient", NOT_FOUND)
+        assert assessed(fake, name)[0]["evidenceGate"] == gate_ref("auto-accepted")
+    for a in fake.list(EV_API, handbook.NS, "Assessment"):
+        fake.delete(EV_API, handbook.NS, "Assessment", a["metadata"]["name"])
+    rescore(fake)
+    assert gate_and_note(fake) == gate_and_note(fake, SIBLING) == ("auto-accepted", "")
+
+
 # A verdict's target is its namespace, and one rescore runs at a time
 
 NAMESPACE = {"apiVersion": "iac.chthonios.org/v1", "kind": "Namespace", "name": handbook.NS}
@@ -1372,6 +1388,25 @@ def test_a_changed_statement_is_rescored_from_checks_read_after_the_write():
     (target,) = heard(fake.get(CTX_API, handbook.NS, "Statement", ACTION))
     r.rescore(target)
     assert gate_and_note(fake) == gate_and_note(fake, SIBLING) == ("insufficient", STALE_NOTE)
+
+
+def test_a_new_pair_of_competing_classes_counts_in_the_rescore_that_its_write_starts():
+    person, individual = cls("foaf", "Person"), cls("vcard", "Individual")
+    fake = FakeChthonios([stmt("alice-person", ALICE, RDF_TYPE, person), stmt("alice-individual", ALICE, RDF_TYPE, individual),
+                          evidence("e1", "corpus-verbatim", source="s3"), link("e1", "supports", sref("alice-person")),
+                          evidence("e2", "model"), link("e2", "supports", sref("alice-individual"))])
+    r = Rescorer(fake, Method.default())
+
+    def margin():
+        return fake.get(EV_API, NS, "Assessment", "alice-person-assessment")["spec"]["eval"]["margin"]
+    r.rescore(sref("alice-person"))
+    assert margin() == pytest.approx(0.9)
+    pair = stmt("pair", individual, COMPETES, person)
+    pair["metadata"]["annotations"] = {CLAIM: "c1"}
+    fake._put(pair)
+    (target,) = heard(pair, "create")
+    r.rescore(target)
+    assert margin() == pytest.approx(0.5)
 
 
 def test_eval_hears_nothing_that_it_writes():
