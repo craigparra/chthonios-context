@@ -189,7 +189,7 @@ checks couldn't be read. The `CorpusAssessment` has no figures from units or che
 `CorpusGap` is written or deleted. In a namespace with no verdicts, a Statement's source that can't be read affects only
 that Statement and the rest of its claim.
 
-Eval and the toolkit can differ on a text over 8 KB. The toolkit's report calls it unchecked, but its verdict can count as
+Eval and the toolkit can differ on a text over 32 KB. The toolkit's report calls it unchecked, but its verdict can count as
 current here.
 
 ### A check that can't be found
