@@ -6,26 +6,29 @@
 apiVersion: eval.chthonios.org/v1
 kind: SpotCheck
 metadata:
-  name: spot-supplier-handbook-u4-1b7e-20261228100000
+  name: spot-supplier-handbook-u28-4b58-20261228100000
   namespace: eval-demo
 spec:
   rdfs:
     comment:
-      value: It doesn't say that late deliveries are reported to the buyer.
+      value: It doesn't say that it is the payment to the supplier that may be late.
       language: en
   eval:
-    unit: u4-1b7e
+    unit: u28-4b58
     inSource: { namespace: eval-demo, apiVersion: bibo.chthonios.org/v1, kind: Manual, name: supplier-handbook }
-    sourceDigest: 9f2c4e1a7b3d5f60812a4c6e8b0d2f4a6c8e0b2d4f6a8c0e2b4d6f8a0c2e4b6d
-    revisions: '[{"name": "supplier-handbook-s02-c04-1", "revision": "1"}]'
-    judgedText: |-
-      Unit: A supplier reports a late delivery to the buyer on the day it was due.
-      Claims: A late delivery is reported on the day it was due.
+    sourceDigest: 3218befee5edd57335b4ca274d5961d176cba707f377fe96c47fcef1353b56a2
+    revisions: '[{"name":"provision-bank-details-sh-possibleConsequence-late-payment","revision":"1"}]'
+    judgedText: |
+      Section: Changes
+      Unit u28-4b58, lines 37-37: otherwise payment may be late.
+      Context u27-b74b, lines 37-37: If a supplier changes its bank details, it must tell the Trust or its agent before the next invoice
+      Claim s05-c02:
+      - Entity 1 | possible consequence | late-payment
     unitState: captured
     answer: missing
     seed: 5b1d0c8e2f4a6b8c0d2e4f6a8b0c2d4e6f8a0b2c4d6e8f0a2b4c6d8e0f2a4b6c
     process: a-model; chth-ctx-ingest 1; units/1; deepseek-v4.1-flash; task-unit-check-1; eval-fidelity
     documentGenre: document
-    cause: lost-in-extraction
+    cause: lost-context
   prov:
     generatedAtTime: "2026-12-28T10:00:00Z"
