@@ -15,7 +15,6 @@ SpotCheck:
     process: { type: string }
     documentGenre: { type: string }
     cause: { enum: [not-loaded, not-split, lost-in-extraction, lost-context, lost-in-modelling, missed-by-checker] }
-  allOf:
-    # Only a miss has a cause.
-    - if: { properties: { answer: { const: nothing-missing } } }
-      then: { properties: { cause: false } }
+  # Only a miss has a cause.
+  dependentSchemas:
+    cause: { properties: { answer: { const: missing } } }

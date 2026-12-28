@@ -121,7 +121,7 @@ A spot check asks a person about one passage drawn at random from a corpus: is a
 
 A miss on a passage that was captured also makes an `incomplete` [verdict](#verdicts) on its unit, with `judgedBy` `person`. A miss on a skipped passage makes only the `SpotCheck`.
 
-A `SpotCheck` is never replaced, so misses stay in the record. It also holds:
+No later answer replaces a `SpotCheck`, so misses stay in the record. The only change made to one is its `cause`. It also holds:
 
 - `unitState`: the passage's state when it was drawn, `captured` or `skipped`.
 - `inSource`, `sourceDigest`, `revisions` and `judgedText`: the same as on a [verdict](#verdicts).
@@ -134,14 +134,16 @@ The Chthonios server refuses a `SpotCheck` that lacks `unit` or one of the `eval
 
 A miss may also have a `cause`: the first step that went wrong. It is added to the `SpotCheck` after the answer, once the person confirms it.
 
-| `cause` | The first step that went wrong |
+Name the first cause in this list that fits.
+
+| `cause` | Meaning |
 |---|---|
-| `not-loaded` | The text was never loaded |
-| `not-split` | The text was loaded, and the splitter made no passage of it |
-| `lost-in-extraction` | No claim took it from the passage |
-| `lost-context` | A claim lost what the text around the passage says about it |
-| `lost-in-modelling` | A claim holds it, and the Statements don't |
-| `missed-by-checker` | The ingest rightly left it for the check to catch, and the check passed the passage |
+| `not-loaded` | The source's text never reached the stored document, such as a table or an image dropped when it was converted |
+| `not-split` | It is in the stored document, and no passage holds it |
+| `lost-in-extraction` | A passage holds it, and no claim took it |
+| `lost-context` | A claim took it, and lost what the text around the passage, a heading or a table header included, says about it |
+| `lost-in-modelling` | A claim's words hold it, and its Statements don't |
+| `missed-by-checker` | None of the above. The ingest followed its rules, which don't ask for this, such as something the passage only implies, and the check should have said so. Never for a skipped passage, because no check reads one |
 
 The Chthonios server refuses another `cause`, and a `cause` with the answer `nothing-missing`.
 

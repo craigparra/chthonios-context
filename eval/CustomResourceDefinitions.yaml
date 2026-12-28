@@ -17548,7 +17548,7 @@ spec:
       $id: 'https://iac.chthonios.org/json-schemas/eval-chthonios-org-v1-SpotCheck'
       $schema: 'https://json-schema.org/draft/2020-12/schema'
       title: 'eval.chthonios.org/v1/SpotCheck'
-      description: 'A person''s answer on one passage drawn at random: whether anything in it is missing from the Statements. It is never replaced, so that misses stay in the record. (eval:SpotCheck)'
+      description: 'A person''s answer on one passage drawn at random: whether anything in it is missing from the Statements. No later answer replaces it, so that misses stay in the record. The only change made to it is its cause. (eval:SpotCheck)'
       type: object
       additionalProperties: false
       required: ['spec']
@@ -18076,14 +18076,11 @@ spec:
               - seed
               - process
               - documentGenre
-              allOf:
-              - if:
+              dependentSchemas:
+                cause:
                   properties:
                     answer:
-                      const: nothing-missing
-                then:
-                  properties:
-                    cause: false
+                      const: missing
             flow:
               type: object
               description: 'flow properties whose domain is eval:SpotCheck or one of its super-classes'
