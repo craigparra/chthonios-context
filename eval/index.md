@@ -116,7 +116,7 @@ A method sets a gate as the Statement's `context:status`. Each gate is `skos:bro
 | Gate | Broader | When |
 |---|---|---|
 | `auto-accepted` | `context:accepted` | The fidelity is high, the Statement is clearly ahead of any that competes with it, the rest of its claim is accepted, and the claim's [check](#checks-and-gates) allows it. It is faithful to its source, which may still be wrong |
-| `escalated` | `context:draft` | The evidence is inconclusive and other Statements depend on this one: a person is asked |
+| `escalated` | `context:draft` | The evidence is inconclusive and other Statements depend on this one, and the claim's [check](#checks-and-gates) doesn't hold it back: a person is asked |
 | `insufficient` | `context:candidate` | Otherwise |
 
 A method moves a status only among `context:candidate` and these gates. It never changes a status a person set.
