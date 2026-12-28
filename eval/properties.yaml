@@ -328,12 +328,12 @@ spec:
 apiVersion: owl.chthonios.org/v1
 kind: ObjectProperty
 metadata:
-  name: checkedGate
+  name: evidenceGate
   namespace: eval
 spec:
   rdfs:
-    label: checked gate
-    comment: The gate the Statement would get if the independent checks decided. Left out when it is the same as the gate.
+    label: evidence gate
+    comment: The gate the evidence alone would give. Left out when it is the same as the gate.
     domain:
       namespace: eval
       apiVersion: owl.chthonios.org/v1
@@ -867,12 +867,12 @@ spec:
 apiVersion: owl.chthonios.org/v1
 kind: DatatypeProperty
 metadata:
-  name: gatesDiffering
+  name: gatesHeldBack
   namespace: eval
 spec:
   rdfs:
-    label: gates differing
-    comment: The number of Statements whose assessment has a checked gate.
+    label: gates held back
+    comment: The number of Statements that the independent checks keep from the gate their evidence would give.
     domain:
       namespace: eval
       apiVersion: owl.chthonios.org/v1

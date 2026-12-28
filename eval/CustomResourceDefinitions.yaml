@@ -3195,9 +3195,9 @@ spec:
                 gate:
                   $ref: "https://iac.chthonios.org/json-schemas/skos-chthonios-org-v1-ConceptRefs"
                   description: 'The curation gate the method chose for the Statement. (eval:gate, domain eval:Assessment, range skos:Concept)'
-                checkedGate:
+                evidenceGate:
                   $ref: "https://iac.chthonios.org/json-schemas/skos-chthonios-org-v1-ConceptRefs"
-                  description: 'The gate the Statement would get if the independent checks decided. Left out when it is the same as the gate. (eval:checkedGate, domain eval:Assessment, range skos:Concept)'
+                  description: 'The gate the evidence alone would give. Left out when it is the same as the gate. (eval:evidenceGate, domain eval:Assessment, range skos:Concept)'
                 computedBy:
                   $ref: "https://iac.chthonios.org/json-schemas/eval-chthonios-org-v1-MethodRefs"
                   description: 'The method, and so the version and parameters, that produced the assessment. (eval:computedBy, domain eval:Assessment, range eval:Method)'
@@ -13920,9 +13920,9 @@ spec:
                 statementsAccepted:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
                   description: 'The number of those Statements whose gate is auto-accepted. (eval:statementsAccepted, domain eval:CorpusAssessment, range xsd:integer)'
-                gatesDiffering:
+                gatesHeldBack:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
-                  description: 'The number of Statements whose assessment has a checked gate. (eval:gatesDiffering, domain eval:CorpusAssessment, range xsd:integer)'
+                  description: 'The number of Statements that the independent checks keep from the gate their evidence would give. (eval:gatesHeldBack, domain eval:CorpusAssessment, range xsd:integer)'
                 agentChecks:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
                   description: 'Whether the independent checks have run: not-run, partial or complete. (eval:agentChecks, domain eval:CorpusAssessment, range xsd:string)'

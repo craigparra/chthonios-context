@@ -125,9 +125,9 @@ eval:gate a owl:ObjectProperty ;
     rdfs:comment "The curation gate the method chose for the Statement." ;
     rdfs:domain eval:Assessment ; rdfs:range skos:Concept .
 
-eval:checkedGate a owl:ObjectProperty ;
-    rdfs:label "checked gate" ;
-    rdfs:comment "The gate the Statement would get if the independent checks decided. Left out when it is the same as the gate." ;
+eval:evidenceGate a owl:ObjectProperty ;
+    rdfs:label "evidence gate" ;
+    rdfs:comment "The gate the evidence alone would give. Left out when it is the same as the gate." ;
     rdfs:domain eval:Assessment ; rdfs:range skos:Concept .
 
 eval:Method a owl:Class ;
@@ -303,9 +303,9 @@ eval:statementsAccepted a owl:DatatypeProperty ;
     rdfs:comment "The number of those Statements whose gate is auto-accepted." ;
     rdfs:domain eval:CorpusAssessment ; rdfs:range xsd:integer .
 
-eval:gatesDiffering a owl:DatatypeProperty ;
-    rdfs:label "gates differing" ;
-    rdfs:comment "The number of Statements whose assessment has a checked gate." ;
+eval:gatesHeldBack a owl:DatatypeProperty ;
+    rdfs:label "gates held back" ;
+    rdfs:comment "The number of Statements that the independent checks keep from the gate their evidence would give." ;
     rdfs:domain eval:CorpusAssessment ; rdfs:range xsd:integer .
 
 eval:agentChecks a owl:DatatypeProperty ;

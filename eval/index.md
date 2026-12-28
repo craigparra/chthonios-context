@@ -19,8 +19,8 @@ A Statement in a context namespace asserts its triple. `eval` records **why** it
 | Kind | What it is | Its `spec` |
 |---|---|---|
 | `Evidence` (⊑ `prov:Entity`) | One atomic piece of evidence, such as "Alice is mentioned as an employee in section 3" | `rdfs.comment` (the claim), `eval.basedOn` (a `Basis`), `eval.quote` (verbatim), `eval.strength` (0 to 1), `eval.sourceKey`, `eval.cites` (a `Heuristic`), `dcterms.source`, `prov.wasAttributedTo` |
-| `Assessment` (⊑ `prov:Entity`) | The current cogency of one Statement, named `<statement>-assessment` | `eval.assesses`, `score`, `fidelity`, `veracity`, `margin`, `supportSources`, `refuteSources`, `depth`, `dependents`, `gate`, `checkedGate`, `computedBy` |
-| `CorpusAssessment` (⊑ `prov:Entity`) | How much of a corpus its Statements account for, named `<corpus>-assessment` | `eval.againstCorpus`, `unitsCaptured`, `unitsClaimed`, `unitsSkipped`, `unitsGap`, `unitsUnexamined`, `accountedFor`, `completeness`, `skipRate`, `claimsChecked`, `claimsFaithful`, `statementsAssessed`, `statementsAccepted`, `gatesDiffering`, `agentChecks`, `computedBy` |
+| `Assessment` (⊑ `prov:Entity`) | The current cogency of one Statement, named `<statement>-assessment` | `eval.assesses`, `score`, `fidelity`, `veracity`, `margin`, `supportSources`, `refuteSources`, `depth`, `dependents`, `gate`, `evidenceGate`, `computedBy` |
+| `CorpusAssessment` (⊑ `prov:Entity`) | How much of a corpus its Statements account for, named `<corpus>-assessment` | `eval.againstCorpus`, `unitsCaptured`, `unitsClaimed`, `unitsSkipped`, `unitsGap`, `unitsUnexamined`, `accountedFor`, `completeness`, `skipRate`, `claimsChecked`, `claimsFaithful`, `statementsAssessed`, `statementsAccepted`, `gatesHeldBack`, `agentChecks`, `computedBy` |
 | `CorpusGap` (⊑ `prov:Entity`) | One part of a source that the Statements don't capture | `rdfs.comment` (the reason), `eval.againstCorpus`, `gapIn`, `unit`, `lines` |
 | `Verdict` (⊑ `prov:Entity`) | One judgement on whether a claim says what its passage says, or whether a unit's claims leave anything out | `eval.question`, `claim` or `unit`, `inSource`, `sourceDigest`, `revisions`, `judgedText`, `answer`, `votes`, `correction`, `omissions`, `judgedBy`, `judgeModel`, `judgeProvider`, `skillVersion`, `personaVersion`, `rdfs.comment` (the reason), `prov.generatedAtTime` |
 | `Method` (⊑ `prov:Plan`) | The deterministic method that computes assessments, with its version and parameters | `eval.version`, `eval.parameters` (JSON) |
@@ -115,13 +115,24 @@ A method sets a gate as the Statement's `context:status`. Each gate is `skos:bro
 
 | Gate | Broader | When |
 |---|---|---|
-| `auto-accepted` | `context:accepted` | The fidelity is high, the Statement is clearly ahead of any that competes with it, and the rest of its claim is accepted. It is faithful to its source, which may still be wrong |
+| `auto-accepted` | `context:accepted` | The fidelity is high, the Statement is clearly ahead of any that competes with it, the rest of its claim is accepted, and the claim's [check](#checks-and-gates) allows it. It is faithful to its source, which may still be wrong |
 | `escalated` | `context:draft` | The evidence is inconclusive and other Statements depend on this one: a person is asked |
 | `insufficient` | `context:candidate` | Otherwise |
 
 A method moves a status only among `context:candidate` and these gates. It never changes a status a person set.
 
-An assessment's `checkedGate` is the gate the Statement would get if the independent checks decided. It is left out when it is the same as `gate`. It is a report: no status follows from it.
+### Checks and gates
+
+Where a ledger has the claim, `auto-accepted` also needs the claim's check. The check of the whole claim is the worst of its own [verdict](#verdicts) and its units'. A check never accepts a Statement that the evidence doesn't. It either keeps the evidence's gate or makes it `insufficient`:
+
+| The whole claim's check | Gate |
+|---|---|
+| None: no ledger has the claim, it is a type, or there is no single current corpus | The evidence's |
+| Passed | The evidence's |
+| Failed, unsure, or changed since | `insufficient` |
+| Never checked, or the checks can't be read | `auto-accepted` if the evidence gives it and the stored Assessment's gate is `auto-accepted`. Otherwise `insufficient` |
+
+An assessment's `evidenceGate` is the gate the evidence alone would give. It is left out when it is the same as `gate`.
 
 ## Competing types
 
