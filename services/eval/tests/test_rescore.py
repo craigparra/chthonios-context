@@ -1332,6 +1332,19 @@ def test_a_ledger_removed_on_purpose_has_a_way_out():
     assert gate_and_note(fake) == ("auto-accepted", "")
 
 
+def test_a_ledger_removed_on_purpose_after_a_check_is_released_in_one_order():
+    fake = rescore(evidenced(*handbook.verdicts("contradicted", "incomplete")))
+    _no_ledger(fake)
+
+    def without(kind):
+        for d in fake.list(EV_API, handbook.NS, kind):
+            fake.delete(EV_API, handbook.NS, kind, d["metadata"]["name"])
+        return gate_and_note(rescore(fake))
+    assert without("Assessment") == ("insufficient", NOT_FOUND)     # the Verdicts still tell that the ledger is lost
+    assert without("Verdict") == ("insufficient", NOT_FOUND)        # and that rescore left an evidenceGate
+    assert without("Assessment") == ("auto-accepted", "")
+
+
 # A verdict's target is its namespace, and one rescore runs at a time
 
 NAMESPACE = {"apiVersion": "iac.chthonios.org/v1", "kind": "Namespace", "name": handbook.NS}

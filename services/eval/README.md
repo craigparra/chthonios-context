@@ -157,7 +157,8 @@ has its claim. To release it, do one of these:
 
 - Upload a ledger, and have the corpus checked.
 - Have a person accept it.
-- Delete the Assessments of all the claim's Statements, and rescore. Do this if you removed the ledger on purpose.
+- If you removed the ledger on purpose, delete the member's `Verdict`s, then the Assessments of all the claims' Statements, then
+  rescore. In the other order, a rescore in between holds the claims back again.
 
 ## Verbs
 
