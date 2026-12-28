@@ -127,12 +127,15 @@ Where a ledger has the claim, `auto-accepted` also needs the claim's check. The 
 
 | The whole claim's check | Gate |
 |---|---|
-| None: no ledger has the claim and none is lost, it is a type, or there is no single current corpus | The evidence's |
+| None: no ledger has the claim, or there is no single current corpus | The evidence's. `insufficient` if the stored Assessment has an `evidenceGate` |
+| None: it is a type, or has no claim | The evidence's |
 | Passed | The evidence's |
 | Failed, unsure, or changed since | `insufficient` |
-| Never checked, or the checks can't be read | `auto-accepted` if the evidence gives it and the stored Assessment's gate is `auto-accepted`. Otherwise `insufficient` |
+| Never checked, or the checks can't be read, or the ledger is lost | `auto-accepted` if the evidence gives it and the stored Assessment's gate is `auto-accepted`. Otherwise `insufficient` |
 
-A ledger is lost when its source has verdicts but no usable ledger. The checks of that source's claims then can't be read.
+A ledger is lost when its source has verdicts but no usable ledger.
+
+So nothing new is accepted without a current check where a ledger has the claim, and what a check held back stays held back until a check passes or a person decides.
 
 An assessment's `evidenceGate` is the gate the evidence alone would give. It is left out when it is the same as `gate`.
 

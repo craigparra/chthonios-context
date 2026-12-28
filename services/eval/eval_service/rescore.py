@@ -11,7 +11,7 @@ from dataclasses import replace
 from datetime import datetime, timezone
 
 from . import corpus as corpora
-from .checks import NEVER, UNREAD, Check, Checks, load as load_checks
+from .checks import NEVER, SOURCE, UNREAD, Check, Checks, load as load_checks, whole_of
 from .model import Evidence, Heuristic, Link, Method
 from .refs import (CLAIM, COMPETES, CTX_API, DECIDED, DISJOINT, EV_API, LINKS, RDF_TYPE, STATUS, gate_ref, is_eval_link, is_ref,
                    literal, of, ref, ref_key)
@@ -20,6 +20,7 @@ from .score import final_gate, gate, margins, score_node
 log = logging.getLogger("eval")
 
 HEURISTICS_TTL, COMPETITION_TTL, CLASSES_TTL, CORPUS_TTL = 60.0, 300.0, 300.0, 10.0
+UNREADABLE, NOT_FOUND = "the checks couldn't be read", "its check can't be found"
 CLASS_APIS = ("owl.chthonios.org/v1", "rdfs.chthonios.org/v1")
 TYPE_KEY, STATUS_KEY = ref_key(RDF_TYPE), ref_key(STATUS)
 
@@ -48,6 +49,16 @@ def _is_support(doc: dict) -> bool:
     return bool(is_eval_link(p)) or _pred_key(p) == STATUS_KEY
 
 
+def _is_checked(doc: dict) -> bool:
+    """Whether a check can hold the Statement back: it has a claim and isn't a type."""
+    return isinstance(_claim_id(doc), str) and _pred_key(doc["spec"].get("predicate")) != TYPE_KEY
+
+
+def _source(doc: dict) -> str | None:
+    source = (doc["metadata"].get("annotations") or {}).get(SOURCE)
+    return source if isinstance(source, str) else None
+
+
 class Rescorer:
     def __init__(self, client, method: Method, now=lambda: datetime.now(timezone.utc)):
         self.client, self.method, self.now = client, method, now
@@ -55,9 +66,10 @@ class Rescorer:
         self._competition: tuple[float, set[frozenset[str]]] | None = None
         self._parents: tuple[float, dict[str, list]] = (time.monotonic(), {})
         self._corpora: dict[str | None, tuple[float, corpora.Corpus | None]] = {}
-        self._checks: dict[str | None, tuple[float, Checks | None]] = {}
+        self._checks: dict[str | None, Checks | None] = {}  # dropped with the corpus, whose text they rest on
+        self._loaded: set[str | None] = set()               # the namespaces whose corpus was loaded in this rescore
         self._method_published = False
-        self._had: dict[str, bool] = {}     # whether a Statement was accepted before this rescore
+        self._stored: dict[str, dict] = {}  # the Assessments as they were before this rescore
         self._graphs: dict[str, list[dict]] | None = None  # held only while a namespace is rescored
         self._lock = threading.RLock()  # one rescore at a time, because they share what is held above
 
@@ -129,41 +141,55 @@ class Rescorer:
     def corpus(self, ns: str | None) -> corpora.Corpus | None:
         held = self._corpora.get(ns)
         if held is None or (self._graphs is None and time.monotonic() - held[0] >= CORPUS_TTL):
+            self._drop(ns)
+            self._loaded.add(ns)
             held = self._corpora[ns] = (time.monotonic(), corpora.load(self.client, ns))
         return held[1]
+
+    def _drop(self, ns: str | None) -> None:
+        self._corpora.pop(ns, None)
+        self._checks.pop(ns, None)
 
     def checks(self, ns: str | None, c: corpora.Corpus | None) -> Checks | None:
         """What the stored Verdicts say of `c`, the namespace's corpus as the caller read it, held as the corpus is. A
         read that fails for them stops no rescore: it gives UNREAD, which is held too, and by which nothing new is accepted."""
-        held = self._checks.get(ns)
-        if held is None or (self._graphs is None and time.monotonic() - held[0] >= CORPUS_TTL):
+        if ns not in self._checks:
+            began = time.monotonic()
             try:
                 found = load_checks(self.client, c, ns) if c else None
             except Exception:
                 log.warning("couldn't read the checks of %s", ns, exc_info=True)
                 found = UNREAD
-            held = self._checks[ns] = (time.monotonic(), found)     # stamped once read, because a load can be slow
-        return held[1]
+            self._checks[ns] = found
+            if ns in self._corpora:     # a load can be slow, so its time doesn't count
+                stamp, held = self._corpora[ns]
+                self._corpora[ns] = (stamp + time.monotonic() - began, held)
+        return self._checks[ns]
 
     @staticmethod
-    def _check(found: Checks | None, doc: dict) -> tuple[Check | None, bool]:
-        """The check of a Statement's claim, and whether it could be read."""
-        if found is None or found.unread:
-            return None, found is None
+    def _check(found: Checks | None, doc: dict) -> tuple[Check | None, str]:
+        """The check of a Statement's claim, and why it couldn't be read, if it couldn't."""
+        if found is None:
+            return None, ""
+        if found.unread:
+            return None, UNREADABLE
         try:
-            return (None, False) if found.is_lost(doc) else (found.of(doc), True)
+            return (None, NOT_FOUND) if found.is_lost(doc) else (found.of(doc), "")
         except Exception:
             log.warning("couldn't read the check of %s", ref_key(of(doc)), exc_info=True)
-            return None, False
+            return None, UNREADABLE
+
+    def _before(self, doc: dict) -> dict:
+        """What the Assessment stored before this rescore says of the Statement. A rescore can score a Statement twice, so the first
+        answer is kept."""
+        key = ref_key(of(doc))
+        if key not in self._stored:
+            a = self.client.get(EV_API, doc["metadata"].get("namespace"), "Assessment", f"{doc['metadata']['name']}-assessment")
+            self._stored[key] = a["spec"]["eval"] if a else {}
+        return self._stored[key]
 
     def _was_accepted(self, doc: dict) -> bool:
-        """Whether the Assessment stored before this rescore accepts the Statement. A rescore can score a Statement twice, so
-        the first answer is kept."""
-        key = ref_key(of(doc))
-        if key not in self._had:
-            a = self.client.get(EV_API, doc["metadata"].get("namespace"), "Assessment", f"{doc['metadata']['name']}-assessment")
-            self._had[key] = bool(a) and a["spec"]["eval"].get("gate") == gate_ref("auto-accepted")
-        return self._had[key]
+        return self._before(doc).get("gate") == gate_ref("auto-accepted")
 
     # Entry points
 
@@ -174,7 +200,7 @@ class Rescorer:
             if target.get("kind") == "Namespace":
                 self.rescore_namespace(target["name"])
                 return []
-            self._had = {}
+            self._stored, self._loaded = {}, set()
             self.ensure_method()
             if target.get("kind") == "Evidence":
                 docs, done = [], set()
@@ -188,7 +214,7 @@ class Rescorer:
         with self._lock:
             self.ensure_method()
             self._graphs = {}
-            self._corpora, self._checks, self._had = {}, {}, {}
+            self._corpora, self._checks, self._stored, self._loaded = {}, {}, {}, set()
             try:
                 rescored = self._rescore_links(ns)
                 self._assess_corpus(ns)
@@ -383,28 +409,50 @@ class Rescorer:
         return {k: "insufficient" if weak and g == "auto-accepted" else g for k, g in gates.items()}, weak
 
     def _after_checks(self, group: dict[str, dict], scored: dict[str, str], evidence: dict[str, str], status: dict[str, dict | None],
-                      found: Checks | None) -> tuple[dict[str, str], dict[str, list[str]]]:
+                      found: Checks | None) -> tuple[dict[str, str], dict[str, str]]:
         """The gates of a claim once the checks have their say, and what an Assessment's comment says of them. `scored` is each
         Statement's own gate, and `evidence` the gate with the rest of its claim."""
-        gates, held, said = {}, {}, {}
+        gates, why, said = {}, {}, {}
+        sources = {key: _source(d) for key, d in group.items()}
         for key, d in group.items():
-            check, could_read = self._check(found, d)
-            if not could_read:
-                said[key] = ["The checks couldn't be read"]
-            # Without a claim, or as a type, it is never checked, so there is nothing to wait for.
-            read = could_read or not isinstance(_claim_id(d), str) or _pred_key(d["spec"].get("predicate")) == TYPE_KEY
-            unchecked = not read or (check is not None and check.state == NEVER)
+            check, unread = self._check(found, d)
+            if unread:
+                said[key] = f"{unread[0].upper()}{unread[1:]}"
             # By its own gate, because a Statement can be scored twice: what the first time writes over must be read before.
-            had = unchecked and scored[key] == "auto-accepted" and self._was_accepted(d)
-            gates[key] = final_gate(evidence[key], check, had, read)
-            if gates[key] != evidence[key]:
-                held[key] = check.why if check else "the checks couldn't be read"
-        gates, weak = self._whole_claim(gates, status)
-        rest = " and ".join(sorted({held[k] for k in weak if k in held}))
-        for key in group:
-            if gates[key] != evidence[key]:
-                said[key] = [f"Held back by the checks: {held.get(key, rest)}"]
-        return gates, said
+            counts = scored[key] != "insufficient" and _is_checked(d)
+            # What was held back stays so without a check. One that names no source never has its own, so it goes with the others.
+            if counts and check is None and not unread and (sources[key] or not any(sources.values())) and "evidenceGate" in self._before(d):
+                unread = NOT_FOUND
+            unchecked = unread or (check is not None and check.state == NEVER)
+            had = bool(counts and unchecked and self._was_accepted(d))
+            gates[key] = final_gate(evidence[key], check, had, read=not (unread and _is_checked(d)))
+            why[key] = check.why if check else unread
+        weak = [k for k in group if gates[k] != "auto-accepted" and not self._decided(status[k])]
+        members = self._members(sources, found) if weak else {}
+        for key in [k for k in group if gates[k] == "auto-accepted"]:
+            rest = {why[k] for k in weak if members[key] is None or members[k] == members[key]}
+            if rest:
+                gates[key], why[key] = "insufficient", " and ".join(sorted(rest))
+        return gates, said | {k: f"Held back by the checks: {why[k]}" for k in group if gates[k] != evidence[k]}
+
+    def _members(self, sources: dict[str, str | None], found: Checks | None) -> dict[str, object]:
+        """What tells the members of a group's Statements apart, because two members can use one claim id. None for no source."""
+        if len(set(sources.values()) - {None}) < 2:
+            return dict(sources)
+        whole = found.whole if found and not found.unread else whole_of(self.client, [])
+
+        def member(source: str) -> object:
+            try:
+                return whole(source) or source
+            except Exception:
+                log.warning("couldn't read %s", source, exc_info=True)
+                return source
+        return {key: source and member(source) for key, source in sources.items()}
+
+    def _from_held(self, ns: str | None, group: dict[str, dict], gates: dict[str, str]) -> bool:
+        """Whether a Statement would be newly accepted by a corpus or checks that were loaded before this rescore."""
+        return ns not in self._loaded and any(
+            gates[k] == "auto-accepted" and _is_checked(d) and not self._was_accepted(d) for k, d in group.items())
 
     def _status(self, doc: dict, g: str, existing: dict | None) -> dict | None:
         """The gate as the Statement's status, unless a person set it or it is already this gate."""
@@ -456,12 +504,15 @@ class Rescorer:
                 notes[key] = "Held back with the rest of its claim, because these are not accepted: " \
                              + " ".join(sorted(group[k]["metadata"]["name"] for k in weak))
             gates, said_of_checks = self._after_checks(group, scored, evidence, status, self.checks(ns, c))
+            if self._from_held(ns, group, gates):
+                self._drop(ns)
+                return self._rescore_statement(target, done)
         docs = []
         for key, d in group.items():
             done.add(key)
             r, g = results[key], gates[key]
             measured = {k: round(v, 6) for k, v in (("fidelity", r.fidelity), ("veracity", r.veracity)) if v is not None}
-            said = ". ".join(([notes[key]] if key in notes else []) + remarks[key] + said_of_checks.get(key, []))
+            said = ". ".join(([notes[key]] if key in notes else []) + remarks[key] + ([said_of_checks[key]] if key in said_of_checks else []))
             docs.append({
                 "apiVersion": EV_API, "kind": "Assessment",
                 "metadata": {"name": f"{d['metadata']['name']}-assessment", "namespace": d["metadata"].get("namespace")},

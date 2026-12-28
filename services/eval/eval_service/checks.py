@@ -21,6 +21,7 @@ SOURCE = "context.chthonios.org/source"
 REVISION = "iac.chthonios.org/revision"
 PASSED, FAILED, STALE, NEVER = "passed", "failed", "stale", "never"
 WORST_FIRST = (FAILED, STALE, NEVER, PASSED)
+Whole = tuple[str, str, str]    # a namespace, a kind and a name
 PASSING = {"faithful": "entailed", "complete": "complete"}
 
 
@@ -90,7 +91,7 @@ def _annotations(doc: dict) -> dict:
     return doc["metadata"].get("annotations") or {}
 
 
-def _made_from(doc: dict) -> tuple[str, str] | None:
+def made_from(doc: dict) -> tuple[str, str] | None:
     """The claim and the source that a Statement's annotations give. One that isn't a string is no annotation."""
     claim, source = _annotations(doc).get(CLAIM), _annotations(doc).get(SOURCE)
     return (claim, source) if isinstance(claim, str) and isinstance(source, str) else None
@@ -107,21 +108,22 @@ class Checks:
     complete: dict[tuple[str, str], Check]  # (member name, unit id): each unit in the state "claimed"
     units: dict[str, list[dict]]            # by member name, for the members with a usable ledger
     owner: Callable[[str], str | None]      # the name of the member that a source annotation belongs to
+    whole: Callable[[str], Whole | None]    # what a source annotation names, whole, whether it is a member or not
     unread: bool = False                    # reading them failed, so they say nothing
     lost: frozenset[str] = frozenset()      # the members with a Verdict but no usable ledger, so their checks can't be read
 
     def is_lost(self, doc: dict) -> bool:
         """Whether a Statement's claim belongs to a member whose checks can't be read. A type isn't checked."""
-        made_from = _made_from(doc) if self.lost else None
-        return made_from is not None and not _is_type(doc) and self.owner(made_from[1]) in self.lost
+        names = made_from(doc) if self.lost else None
+        return names is not None and not _is_type(doc) and self.owner(names[1]) in self.lost
 
     def of(self, doc: dict) -> Check | None:
         """The whole claim's check, for a Statement: the worst of the claim's own and its units'. None if no ledger
         has its claim, or if it is a type, which isn't checked."""
-        made_from = _made_from(doc)
-        if made_from is None or _is_type(doc) or not self.units:
+        names = made_from(doc)
+        if names is None or _is_type(doc) or not self.units:
             return None
-        claim, member = made_from[0], self.owner(made_from[1])
+        claim, member = names[0], self.owner(names[1])
         units = [u for u in self.units.get(member, ()) if claim in (u.get("claims") or ())]
         if not units:
             return None
@@ -136,31 +138,42 @@ class Checks:
         return min(found, key=lambda c: WORST_FIRST.index(c.state))
 
 
-UNREAD = Checks({}, {}, {}, lambda source: None, unread=True)
+UNREAD = Checks({}, {}, {}, lambda source: None, lambda source: None, unread=True)
 
 
-def _owner(client, members: list[dict]) -> Callable[[str], str | None]:
-    """Finds the member a source annotation names, or that the resource it names is part of."""
+def _key(member: dict) -> Whole:
+    return member["namespace"].lower(), member["kind"], member["name"].lower()
+
+
+def whole_of(client, members: list[dict]) -> Callable[[str], Whole | None]:
+    """Finds what a source annotation names, whole: a member, or whatever the resource it names is part of, or that resource. None when
+    it names nothing that Chthonios has."""
+    known = [_key(m) for m in members]
+
     @cache
-    def owner(source: str) -> str | None:
+    def whole(source: str) -> Whole | None:
         parts = source.split("/")
         if len(parts) != 5 or not all(parts):
             return None
         group, version, ns, kind, name = parts
-        for m in members:
-            if (m["namespace"].lower(), m["kind"], m["name"].lower()) == (ns.lower(), kind, name.lower()):
-                return m["name"]
+        named = (ns.lower(), kind, name.lower())
+        if named in known:
+            return named
         try:
-            part = client.get(f"{group}/{version}", ns, kind, name) or {}
+            part = client.get(f"{group}/{version}", ns, kind, name)
         except httpx.HTTPStatusError as e:
             if e.response.status_code != 400:
                 raise
             return None     # the annotation is no key, or its kind isn't installed
-        whole = ((part.get("spec") or {}).get("dcterms") or {}).get("isPartOf")
-        whole = next((w for w in (whole if isinstance(whole, list) else [whole]) if is_ref(w)), None)
-        return next((m["name"] for m in members if whole
-                     and (m["kind"], m["name"].lower()) == (whole["kind"], whole["name"].lower())), None)
-    return owner
+        if not part:
+            return None
+        of = ((part.get("spec") or {}).get("dcterms") or {}).get("isPartOf")
+        of = next((w for w in (of if isinstance(of, list) else [of]) if is_ref(w)), None)
+        if of is None:
+            return named
+        found = (of.get("namespace") or ns).lower(), of["kind"], of["name"].lower()
+        return next((k for k in known if k[1:] == found[1:]), found)
+    return whole
 
 
 def _judged(verdicts: dict[str, dict], members: set[str]) -> set[str]:
@@ -175,13 +188,18 @@ def _judged(verdicts: dict[str, dict], members: set[str]) -> set[str]:
 def load(client, corpus: Corpus, ns: str) -> Checks:
     """The checks of the corpus's current version. Statements are listed only when there is a Verdict to compare."""
     sources = [s for s in corpus.sources if ref_key(s.member) in corpus.members] if corpus.current else []
-    owner = _owner(client, [s.member for s in sources])
+    whole = whole_of(client, [s.member for s in corpus.sources if ref_key(s.member) in corpus.members])
+    names = {_key(s.member): s.member["name"] for s in sources}
+
+    def owner(source: str) -> str | None:
+        return names.get(whole(source))
+
     usable = [(s, units) for s in sources if s.text is not None and not isinstance(units := ledger(client, s), str)]
     verdicts = {v["metadata"]["name"].lower(): v for v in client.list(EV_API, ns, "Verdict")} if sources else {}
     made: dict[tuple[str, str], list[dict]] = {}     # the Statements of each claim, by member name and claim id
     for st in client.list(CTX_API, ns, "Statement") if verdicts and usable else []:
-        if (made_from := _made_from(st)) and (member := owner(made_from[1])):
-            made.setdefault((member, made_from[0]), []).append(st)
+        if (told := made_from(st)) and (member := owner(told[1])):
+            made.setdefault((member, told[0]), []).append(st)
 
     faithful, complete = {}, {}
     for s, units in usable:
@@ -208,4 +226,4 @@ def load(client, corpus: Corpus, ns: str) -> Checks:
     units = {s.member["name"]: units for s, units in usable}
     # Earlier members are named too, so that a Verdict on one isn't taken for a member whose name begins the same.
     lost = _judged(verdicts, {s.member["name"] for s in corpus.sources}) & {s.member["name"] for s in sources} - set(units)
-    return Checks(faithful, complete, units, owner, lost=frozenset(lost))
+    return Checks(faithful, complete, units, owner, whole, lost=frozenset(lost))

@@ -491,6 +491,7 @@ def test_without_a_corpus_there_are_no_checks():
 
 UNREAD = "The checks couldn't be read"
 HELD_UNREAD = "Held back by the checks: the checks couldn't be read"
+NOT_FOUND = "Held back by the checks: its check can't be found"
 
 
 def failing(monkeypatch, fake, method, when, status=503):
@@ -969,9 +970,9 @@ def test_a_failed_claim_stays_held_back_when_its_ledger_is_lost(lose):
     for _ in range(2):
         rescore(fake)
         status, note = gate_and_note(fake)
-        assert status == "insufficient" and note.endswith(HELD_UNREAD)
+        assert status == "insufficient" and note.endswith(NOT_FOUND)
         assert assessed(fake, ACTION)[0]["evidenceGate"] == gate_ref("auto-accepted")
-        assert gate_and_note(fake, TYPE)[0] == "auto-accepted" and UNREAD not in gate_and_note(fake, TYPE)[1]
+        assert gate_and_note(fake, TYPE)[0] == "auto-accepted" and "check" not in gate_and_note(fake, TYPE)[1].replace("not checked", "")
 
 
 @LOSSES
@@ -981,7 +982,7 @@ def test_a_passed_claim_stays_accepted_when_its_ledger_is_lost(lose):
     for _ in range(2):
         rescore(fake)
         status, note = gate_and_note(fake)
-        assert status == "auto-accepted" and note.endswith(UNREAD) and "evidenceGate" not in assessed(fake, ACTION)[0]
+        assert status == "auto-accepted" and note.endswith("Its check can't be found") and "evidenceGate" not in assessed(fake, ACTION)[0]
 
 
 @LOSSES
@@ -992,9 +993,9 @@ def test_nothing_new_is_accepted_while_a_ledger_is_lost(lose):
     lose(fake, handbook.NS, "handbook.md")
     rescore(fake)
     for name in ("new", ACTION):        # a claim is accepted whole
-        assert gate_and_note(fake, name)[0] == "insufficient" and gate_and_note(fake, name)[1].endswith(HELD_UNREAD)
+        assert gate_and_note(fake, name)[0] == "insufficient" and gate_and_note(fake, name)[1].endswith(NOT_FOUND)
     for name in ("bare", "elsewhere"):
-        assert gate_and_note(fake, name)[0] == "auto-accepted" and UNREAD not in gate_and_note(fake, name)[1]
+        assert gate_and_note(fake, name)[0] == "auto-accepted" and "check" not in gate_and_note(fake, name)[1].replace("not checked", "")
 
 
 @LOSSES
@@ -1013,7 +1014,7 @@ def test_a_new_ledger_after_a_lost_one_makes_the_verdict_stale():
     _gone(fake, handbook.NS, "handbook.md")
     fake.documents[(handbook.NS, "handbook.md")] = text
     rescore(fake)
-    assert gate_and_note(fake) == ("auto-accepted", UNREAD)
+    assert gate_and_note(fake) == ("auto-accepted", "Its check can't be found")
     sha = hashlib.sha256(text).hexdigest()
     fake.documents[(handbook.NS, f"handbook.md.{sha[:8]}.ledger.json")] = json.dumps(
         {**old, "source": {**old["source"], "sha256": sha}}).encode()
@@ -1067,6 +1068,223 @@ def test_a_verdict_is_about_one_member_though_another_name_begins_the_same(judge
     for m in ("a", "a-b"):
         _gone(fake, "n", f"{m}.md")
     assert member_gates(fake, ["a", "a-b"]) == expected
+
+
+# Nothing new is accepted from held checks
+
+def one_by_one(fake):
+    """Evidence links scored one after another, by the same eval."""
+    r = Rescorer(fake, Method.default())
+    return lambda name: r.rescore(ref(CTX_API, handbook.NS, "Statement", name))
+
+
+def without_the_claim(fake, claim="s02-c01"):
+    """A ledger that doesn't list the claim."""
+    key = next(k for k in fake.documents if is_ledger(*k))
+    doc = json.loads(fake.documents[key])
+    for u in doc["units"]:
+        u["claims"] = [c for c in u.get("claims") or [] if c != claim]
+    fake.documents = {**fake.documents, key: json.dumps(doc).encode()}
+
+
+@pytest.mark.parametrize("before", [lambda fake: _gone(fake, handbook.NS, "handbook.md"), without_the_claim])
+def test_a_ledger_that_arrives_while_the_checks_are_held_counts(before):
+    fake = evidenced()
+    ledgers = fake.documents
+    before(fake)
+    score = one_by_one(fake)
+    score(TYPE)
+    score(OTHER)
+    fake.documents = ledgers
+    score(ACTION)
+    assert gate_and_note(fake) == ("insufficient", NEVER_NOTE)
+    rescore(fake)
+    assert gate_and_note(fake) == ("insufficient", NEVER_NOTE)
+
+
+def test_a_corpus_that_arrives_while_none_is_held_counts():
+    fake = evidenced()
+    (key, corpus), = [(k, d) for k, d in fake.docs.items() if k[2] == "Corpus"]
+    del fake.docs[key]
+    score = one_by_one(fake)
+    score(OTHER)
+    fake.docs[key] = corpus
+    score(ACTION)
+    assert gate_and_note(fake) == ("insufficient", NEVER_NOTE)
+
+
+def test_links_to_accepted_statements_do_not_load_the_checks_again(monkeypatch):
+    fake, listed = accepted_before(evidenced()), []
+    whole = fake.list
+    monkeypatch.setattr(fake, "list", lambda api, ns, kind: listed.append(kind) or whole(api, ns, kind))
+    score = one_by_one(fake)
+    for name in (ACTION, SIBLING, OTHER, TYPE, ACTION):
+        score(name)
+        assert gate_and_note(fake, name) == ("auto-accepted", "")
+    assert (listed.count("Corpus"), listed.count("Verdict")) == (1, 1)
+
+
+def test_the_checks_expire_with_the_text_they_rest_on(monkeypatch):
+    fake, clock, listed = accepted_before(evidenced()), [100.0], []
+    whole = fake.list
+    monkeypatch.setattr(fake, "list", lambda api, ns, kind: listed.append(kind) or whole(api, ns, kind))
+    monkeypatch.setattr(rescoring, "time", SimpleNamespace(monotonic=lambda: clock[0]))
+    score = one_by_one(fake)
+    score(TYPE)         # reads the corpus, but no checks
+    clock[0] += rescoring.CORPUS_TTL - 1
+    score(ACTION)
+    assert (listed.count("Corpus"), listed.count("Verdict")) == (1, 1)
+    clock[0] += 2
+    score(ACTION)
+    assert (listed.count("Corpus"), listed.count("Verdict")) == (2, 2)
+
+
+# A claim is one member's
+
+def together(names, *docs):
+    """As `members`, with each member's claim c1 in one graph."""
+    fake = members(names, *docs)
+    for m in names:
+        fake.get(CTX_API, "n", "Statement", f"{m}-s")["spec"]["context"] = GRAPH
+    return fake
+
+
+def member_note(fake, name):
+    return fake.get(EV_API, "n", "Assessment", f"{name}-s-assessment")["spec"].get("rdfs", {}).get("comment", {}).get("value", "")
+
+
+def test_one_members_failed_check_holds_back_no_other_members_claim():
+    fake = together("ab", failed_verdict("a"), small_verdict("b", "Pay.", None))
+    for _ in range(2):
+        assert member_gates(fake, "ab") == ["insufficient", "auto-accepted"]
+        assert member_note(fake, "a").endswith("claim c1 was found unsupported") and member_note(fake, "b") == ""
+
+
+@LOSSES
+def test_one_members_lost_ledger_holds_back_no_other_members_claim(lose):
+    fake = together("ab", failed_verdict("a"), small_verdict("b", "Pay.", None))
+    member_gates(fake, "ab")
+    lose(fake, "n", "a.md")
+    for _ in range(2):
+        assert member_gates(fake, "ab") == ["insufficient", "auto-accepted"]
+
+
+def _two_corpora(fake, ns):
+    fake._put({"apiVersion": EV_API, "kind": "Corpus", "metadata": {"name": "other", "namespace": ns}, "spec": {}})
+
+
+def _no_corpus(fake, ns):
+    fake.docs = {k: d for k, d in fake.docs.items() if k[2] != "Corpus"}
+
+
+@pytest.mark.parametrize("change", [_two_corpora, _no_corpus, None])
+def test_members_are_told_apart_without_their_checks(monkeypatch, change):
+    fake = together("ab", failed_verdict("a"), small_verdict("b", "Pay.", None))
+    member_gates(fake, "ab")
+    change(fake, "n") if change else failing(monkeypatch, fake, "list", is_verdict)
+    for _ in range(2):
+        assert member_gates(fake, "ab") == ["insufficient", "auto-accepted"]
+
+
+@pytest.mark.parametrize("unread, note", [(False, NEVER_NOTE), (True, HELD_UNREAD)])
+def test_the_parts_of_one_member_are_one_claim(monkeypatch, unread, note):
+    fake = added(accepted_before(evidenced()), "new")
+    fake.get(CTX_API, handbook.NS, "Statement", "new")["metadata"]["annotations"]["context.chthonios.org/source"] = \
+        f"bibo.chthonios.org/v1/{handbook.NS}/DocumentPart/s03"
+    if unread:
+        failing(monkeypatch, fake, "list", is_verdict)
+    rescore(fake)
+    assert [gate_and_note(fake, n) for n in ("new", ACTION)] == [("insufficient", note)] * 2
+
+
+def test_a_statement_that_names_no_source_goes_with_the_whole_group(monkeypatch):
+    fake = together("ab", failed_verdict("a"), small_verdict("b", "Pay.", None))
+    loose = json.loads(json.dumps(fake.get(CTX_API, "n", "Statement", "a-s")))
+    loose["metadata"]["name"] = "loose-s"
+    del loose["metadata"]["annotations"]["context.chthonios.org/source"]
+    fake._put(loose)
+    fake._put(stmt("loose-e", ref(EV_API, "n", "Evidence", "e1"), SUPPORTS, ref(CTX_API, "n", "Statement", "loose-s"), ns="n"))
+    names = ("a", "b", "loose")
+    for _ in range(2):
+        assert member_gates(fake, names) == ["insufficient", "auto-accepted", "insufficient"]
+        assert member_note(fake, "loose") == "Held back by the checks: claim c1 was found unsupported"
+    with monkeypatch.context() as m:
+        failing(m, fake, "list", is_verdict)
+        assert member_gates(fake, names) == ["insufficient", "auto-accepted", "insufficient"]
+    fake._put(small_verdict("a", "Pay.", None))         # a pass releases it, though it has no check of its own
+    assert member_gates(fake, names) == ["auto-accepted"] * 3
+
+
+# What was held back stays held back when its check can't be found
+
+def _no_ledger(fake):
+    _gone(fake, handbook.NS, "handbook.md")
+
+
+def _part_deleted(fake):
+    fake.docs = {k: d for k, d in fake.docs.items() if k[2:] != ("DocumentPart", "s02")}
+
+
+@pytest.mark.parametrize("docs, back", [
+    ([], NEVER_NOTE), ([handbook.verdict("faithful", "s02-c01", answer="overstated")], "Held back by the checks: claim s02-c01 was found overstated")])
+@pytest.mark.parametrize("change", [_no_ledger, lambda fake: _two_corpora(fake, handbook.NS), lambda fake: _no_corpus(fake, handbook.NS),
+                                    without_the_claim, _part_deleted])
+def test_a_check_that_disappears_releases_nothing(change, docs, back):
+    fake = rescore(evidenced(*docs))
+    assert gate_and_note(fake) == ("insufficient", back)
+    held, documents = dict(fake.docs), fake.documents
+    change(fake)
+    for _ in range(2):
+        rescore(fake)
+        for name in (ACTION, SIBLING):
+            assert gate_and_note(fake, name) == ("insufficient", NOT_FOUND)
+            assert assessed(fake, name)[0]["evidenceGate"] == gate_ref("auto-accepted")
+        assert gate_and_note(fake, TYPE) == ("auto-accepted", "")
+    fake.docs = {k: d for k, d in {**held, **fake.docs}.items() if k[3] != "other"}
+    fake.documents = documents
+    rescore(fake)
+    assert gate_and_note(fake) == ("insufficient", back)
+    for v in handbook.verdicts():
+        fake._put(v)
+    rescore(fake)
+    assert gate_and_note(fake) == ("auto-accepted", "")
+
+
+def test_what_a_fault_held_back_waits_for_a_check_or_a_person(monkeypatch):
+    fake = without_a_ledger(evidenced())
+    with monkeypatch.context() as m:
+        failing(m, fake, "list", is_verdict)
+        rescore(fake)
+    assert gate_and_note(fake) == ("insufficient", HELD_UNREAD)
+    rescore(fake)
+    assert gate_and_note(fake) == ("insufficient", NOT_FOUND)
+
+
+def test_a_statement_changed_in_a_claim_never_checked_keeps_its_acceptance():
+    fake = accepted_before(evidenced())
+    edited(fake, ACTION, 2)
+    fake.get(CTX_API, handbook.NS, "Statement", ACTION)["spec"]["object"] = "something else"
+    rescore(fake)
+    assert gate_and_note(fake) == ("auto-accepted", "")
+
+
+@pytest.mark.parametrize("status, others", [("rejected", "insufficient"), ("draft", "insufficient"), ("accepted", "auto-accepted")])
+def test_a_new_statement_that_a_person_did_not_accept_holds_back_its_unchecked_claim(status, others):
+    fake = added(accepted_before(evidenced()), "new")
+    decide(fake, "new", status)
+    rescore(fake)
+    assert gate_and_note(fake)[0] == others and assessed(fake, "new")[2] == status
+
+
+def test_a_ledger_removed_on_purpose_has_a_way_out():
+    fake = rescore(evidenced())
+    _no_ledger(fake)
+    rescore(fake)
+    assert gate_and_note(fake) == ("insufficient", NOT_FOUND)
+    for d in fake.list(EV_API, handbook.NS, "Assessment"):
+        fake.delete(EV_API, handbook.NS, "Assessment", d["metadata"]["name"])
+    rescore(fake)
+    assert gate_and_note(fake) == ("auto-accepted", "")
 
 
 # A verdict's target is its namespace, and one rescore runs at a time

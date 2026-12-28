@@ -73,17 +73,22 @@ A check never accepts a Statement that its evidence doesn't, and never changes a
 
 | Check of the whole claim | Gate |
 |--------------------------|------|
-| None, because no ledger has the claim and none is [lost](#a-lost-ledger), the Statement is a type, or the namespace has no single current corpus | The evidence's |
+| None, because no ledger has the claim, or the namespace has no single current corpus | The evidence's, unless the checks [held it back before](#a-check-that-cant-be-found). Then `insufficient` |
+| None, because the Statement is a type or has no claim | The evidence's |
 | Passed | The evidence's |
 | Failed, unsure, or changed since its check | `insufficient` |
-| Never checked, or the checks can't be read | `auto-accepted` if the evidence gives it and the stored Assessment's gate is `auto-accepted`. Otherwise `insufficient` |
+| Never checked, or the checks can't be read, or the ledger is [lost](#a-check-that-cant-be-found) | `auto-accepted` if the evidence gives it and the stored Assessment's gate is `auto-accepted`. Otherwise `insufficient` |
 
 The whole claim's check is the worst of its own and its units'. A `captured` unit passes, and so does a `structure` unit,
 such as a heading, because it is only context. A `claimed` unit needs a verdict. A unit in any other state fails a claim that
 has a verdict of its own.
 
 So a new claim waits for its check, and a claim that was accepted before it had a ledger stays accepted until a
-verdict fails it or goes out of date. A claim is accepted whole here too. A new Statement in a claim that was never checked holds the whole claim back.
+verdict fails it or goes out of date. A Statement in it that is changed under the same name stays accepted too.
+
+A claim is accepted whole here too, among the Statements of one corpus member. A new Statement in a claim that was never checked
+holds the whole claim back, and so does one that a person rejected or left as a draft, if its Assessment doesn't accept it. A
+Statement that names no source is held back by any Statement of its claim, and released with them.
 
 When the checks change the gate, the Assessment's `evidenceGate` is the gate the evidence alone would give, and its
 `rdfs:comment` ends with `Held back by the checks: ` and the reason. More evidence doesn't clear that. A Statement that a person
@@ -110,8 +115,9 @@ The toolkit's report lists the last two as unchecked.
 Without a usable ledger for every source, all of these figures except `agentChecks` are left out.
 
 After a verdict changes, the gates and the figures follow when the [quiet period](#configuration) ends and the namespace is
-rescored. An evidence link's rescore uses checks that are up to 10 seconds old. A Statement that has lost all its evidence keeps
-its last gate and `evidenceGate` until it is rescored.
+rescored. An evidence link's rescore can use a corpus and checks that were read up to 10 seconds before, but it reads them again
+before it accepts anything new. A Statement that has lost all its evidence keeps its last gate and `evidenceGate`
+until it is rescored.
 
 If the checks can't be read, eval logs the error and still writes every score. A Statement with a claim stays accepted if it
 was and its evidence still allows it, and no other claim is accepted, even if no ledger has it, because eval can't tell. A
@@ -122,13 +128,27 @@ verdicts, a Statement's source that can't be read affects only that Statement an
 Eval and the toolkit can differ on a text over 8 KB. The toolkit's report calls it unchecked, but its verdict can count as
 current here.
 
-### A lost ledger
+### A check that can't be found
 
 A member's ledger is lost when a stored `Verdict` is about the member, by its name, and the member has no usable ledger. The ledger
 is missing or malformed, or it or its source can't be read. The checks of that member's claims then can't be read, so a claim
 that failed isn't accepted again. The claims of other members, and the figures, are not affected. A new version of a source has
 lost its ledger until you upload the new one, and the old verdicts are then out of date. A member with no ledger and no
 `Verdict` has no checks.
+
+What the checks held back stays `insufficient` when there is no check any more, such as when:
+
+- the ledger is gone, or a newer one no longer lists the claim
+- the namespace has no corpus, or several current ones
+- the document part that the Statement names as its source is deleted
+
+Eval knows by the `evidenceGate` in the stored Assessment. The comment then says that its check can't be found. This also holds
+for a new Statement that was held back only because the checks couldn't be read, even if no ledger has its claim. To release it,
+do one of these:
+
+- Upload a ledger, and have the corpus checked.
+- Have a person accept it.
+- Delete the Assessments of all the claim's Statements, and rescore. Do this if you removed the ledger on purpose.
 
 ## Verbs
 
