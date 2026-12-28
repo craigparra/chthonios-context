@@ -787,6 +787,86 @@ spec:
 apiVersion: owl.chthonios.org/v1
 kind: ObjectProperty
 metadata:
+  name: answers
+  namespace: flow
+spec:
+  rdfs:
+    label: answers
+    comment: The flow that has the node.
+    domain:
+      namespace: flow
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: FlowAnswer
+    range:
+      namespace: flow
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: Flow
+---
+apiVersion: owl.chthonios.org/v1
+kind: DatatypeProperty
+metadata:
+  name: asked
+  namespace: flow
+spec:
+  rdfs:
+    label: asked
+    comment: The name of the node, or of the provided interface, that was asked.
+    domain:
+      namespace: flow
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: FlowAnswer
+    range:
+      namespace: xsd
+      apiVersion: rdfs.chthonios.org/v1
+      kind: Datatype
+      name: string
+---
+apiVersion: owl.chthonios.org/v1
+kind: DatatypeProperty
+metadata:
+  name: reply
+  namespace: flow
+spec:
+  rdfs:
+    label: reply
+    comment: The reply as it came, as the text of its JSON. Text keeps a long number and a null as they were.
+    domain:
+      namespace: flow
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: FlowAnswer
+    range:
+      namespace: xsd
+      apiVersion: rdfs.chthonios.org/v1
+      kind: Datatype
+      name: string
+---
+apiVersion: owl.chthonios.org/v1
+kind: DatatypeProperty
+metadata:
+  name: error
+  namespace: flow
+spec:
+  rdfs:
+    label: error
+    comment: 'In place of a reply: why there is none.'
+    domain:
+      namespace: flow
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: FlowAnswer
+    range:
+      namespace: xsd
+      apiVersion: rdfs.chthonios.org/v1
+      kind: Datatype
+      name: string
+---
+apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
   name: proves
   namespace: flow
 spec:

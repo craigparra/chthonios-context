@@ -246,6 +246,33 @@ flow:commit a owl:DatatypeProperty ;
     rdfs:comment "The commit that holds the package, as git names it. A delivery that changes nothing names the commit already there." ;
     rdfs:domain flow:FlowDelivery ; rdfs:range xsd:string .
 
+# Answers
+
+flow:FlowAnswer a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:label "flow answer" ;
+    rdfs:comment "A later reply to a call that a person made for one node of a run, or why there is none. It has the name the call was given. A Route writes it, and it starts no work. Nothing has judged the reply: tracing the run with it does." .
+
+flow:answers a owl:ObjectProperty ;
+    rdfs:label "answers" ;
+    rdfs:comment "The flow that has the node." ;
+    rdfs:domain flow:FlowAnswer ; rdfs:range flow:Flow .
+
+flow:asked a owl:DatatypeProperty ;
+    rdfs:label "asked" ;
+    rdfs:comment "The name of the node, or of the provided interface, that was asked." ;
+    rdfs:domain flow:FlowAnswer ; rdfs:range xsd:string .
+
+flow:reply a owl:DatatypeProperty ;
+    rdfs:label "reply" ;
+    rdfs:comment "The reply as it came, as the text of its JSON. Text keeps a long number and a null as they were." ;
+    rdfs:domain flow:FlowAnswer ; rdfs:range xsd:string .
+
+flow:error a owl:DatatypeProperty ;
+    rdfs:label "error" ;
+    rdfs:comment "In place of a reply: why there is none." ;
+    rdfs:domain flow:FlowAnswer ; rdfs:range xsd:string .
+
 # Proofs
 
 flow:Proof a owl:Class ;

@@ -991,3 +991,22 @@ spec:
     documentGenre: document
   prov:
     generatedAtTime: '2026-12-28T10:01:00.000Z'
+---
+# A later reply to a call, and why there is none.
+apiVersion: flow.chthonios.org/v1
+kind: FlowAnswer
+metadata: { namespace: flows, name: call-reply }
+spec:
+  flow:
+    answers: { apiVersion: flow.chthonios.org/v1, kind: Flow, name: corpus-check }
+    asked: check-corpus
+    reply: '{"tag":"Failed","value":{"reason":"no such corpus"}}'
+---
+apiVersion: flow.chthonios.org/v1
+kind: FlowAnswer
+metadata: { namespace: flows, name: call-error }
+spec:
+  flow:
+    answers: { apiVersion: flow.chthonios.org/v1, kind: Flow, name: corpus-check }
+    asked: check-corpus
+    error: The service answered 503.
