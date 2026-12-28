@@ -26,7 +26,8 @@ log = logging.getLogger("eval")
 
 
 def create_app(rescorer, debouncer: Debouncer, on_start=None, similar=None, check_delay: float = 30.0) -> FastAPI:
-    """`check_delay` is the quiet period after a Verdict: a check writes one every few seconds for minutes."""
+    """`check_delay` is the quiet period after a Verdict or a Statement with a claim: a check writes one Verdict every few seconds
+    for minutes, and a corpus is loaded in many writes."""
     @asynccontextmanager
     async def lifespan(app):
         if on_start:

@@ -6,7 +6,7 @@ from fastapi.testclient import TestClient
 from eval_service import app as service, worker
 from eval_service.app import create_app
 from eval_service.worker import Debouncer
-from test_events import CORPUS, H, LINK, T, headers, resource
+from test_events import CORPUS, H, LINK, T, claimed, headers, resource, written
 
 
 class Recorder:
@@ -114,6 +114,27 @@ def test_a_burst_of_verdicts_causes_one_rescore(monkeypatch):
     assert rec.calls == [T, CORPUS]
     pass_time(100)
     assert rec.calls == [T, CORPUS] and deb.pending() == 0
+
+
+def test_three_hundred_changed_statements_cause_one_rescore(monkeypatch):
+    clock = [100.0]
+    monkeypatch.setattr(worker, "time", SimpleNamespace(monotonic=lambda: clock[0]))
+    rec = Recorder()
+    deb = Debouncer(2.0, rec.rescore)
+    client = TestClient(create_app(rec, deb, check_delay=30.0))
+
+    def run_due():
+        while t := deb._take(everything=False):
+            deb._handle(t)
+
+    for i in range(300):
+        assert client.post("/events", json=claimed(f"c{i}", name=f"s{i}"), headers=written()).json() == {"targets": 1}
+        clock[0] += 3           # longer than an evidence link's delay
+        run_due()
+    assert rec.calls == [] and deb.pending() == 1
+    clock[0] += 27
+    run_due()
+    assert rec.calls == [CORPUS] and deb.pending() == 0
 
 
 def test_a_flush_runs_namespaces_last():

@@ -6,9 +6,9 @@ import json
 from collections.abc import Mapping
 from typing import Any
 
-from .refs import CTX_API, EV_API, is_eval_link, is_ref, ref
+from .refs import CLAIM, CTX_API, EV_API, STATUS, is_eval_link, is_ref, ref
 
-# chthonios publishes an event for reads too (list, get). Only writes change evidence or verdicts; reacting to reads would
+# chthonios publishes an event for reads too (list, get). Only writes change what is scored; reacting to reads would
 # loop, since rescoring lists the very links it reads.
 WRITES = frozenset({"create", "update", "patch", "delete"})
 
@@ -37,9 +37,25 @@ def _verdict_namespace(body: Any, headers: Mapping[str, str]) -> str | None:
     return None
 
 
+def _is_status(predicate: Any) -> bool:
+    return is_ref(predicate) and (predicate.get("namespace"), predicate["name"]) == (STATUS["namespace"], STATUS["name"])
+
+
+def _claim_namespace(st: dict) -> str | None:
+    """The namespace of a Statement with a claim. None for a status, because eval writes those, and the server merges
+    annotations, so one that was loaded with a claim keeps it."""
+    meta = st.get("metadata")
+    if _is_status(st["spec"].get("predicate")) or not isinstance(meta, dict):
+        return None
+    annotations = meta.get("annotations")
+    claim = annotations.get(CLAIM) if isinstance(annotations, dict) else None
+    return meta.get("namespace") if claim and isinstance(claim, str) else None
+
+
 def targets(body: Any, headers: Mapping[str, str] | None = None) -> list[dict]:
-    """The reference this event's eval link points at (a Statement or an Evidence), the Namespace of its Verdict, or [] for
-    any other event. The body may be the resource, a wrapper holding it, or either as JSON text. Events for reads are ignored."""
+    """The reference this event's eval link points at (a Statement or an Evidence), the Namespace of its Verdict or of its
+    Statement with a claim, or [] for any other event. An eval link that has a claim gives only what it points at. The body
+    may be the resource, a wrapper holding it, or either as JSON text. Events for reads are ignored."""
     headers = headers or {}
     verb = headers.get("x-chth-iac-event-verb")
     if verb and verb.lower() not in WRITES:
@@ -51,11 +67,13 @@ def targets(body: Any, headers: Mapping[str, str] | None = None) -> list[dict]:
             body = json.loads(body)
         except ValueError:
             body = None
-    ns = _verdict_namespace(body, headers)
+    ns, st = _verdict_namespace(body, headers), _find(body, CTX_API, "Statement")
+    is_link = bool(st and is_eval_link(st["spec"].get("predicate")))
+    if st and not ns and not is_link:
+        ns = _claim_namespace(st)
     if ns:
         return [ref("iac.chthonios.org/v1", None, "Namespace", ns)]
-    st = _find(body, CTX_API, "Statement")
-    if not st or not is_eval_link(st["spec"].get("predicate")):
+    if not is_link:
         return []
     obj = st["spec"].get("object")
     if not is_ref(obj) or obj["kind"] not in ("Statement", "Evidence"):

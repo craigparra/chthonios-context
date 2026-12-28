@@ -3,7 +3,7 @@ import json
 import pytest
 
 from eval_service.events import targets
-from eval_service.refs import CTX_API, EV_API, SUPPORTS
+from eval_service.refs import CLAIM, CTX_API, EV_API, REFUTES, STATUS, SUPPORTS, gate_ref
 
 T = {"namespace": "acme", "apiVersion": CTX_API, "kind": "Statement", "name": "t"}
 LINK = {"apiVersion": CTX_API, "kind": "Statement", "metadata": {"name": "l", "namespace": "acme"},
@@ -106,3 +106,70 @@ def test_a_verdict_whose_metadata_is_not_a_mapping_is_ignored(metadata):
 def test_what_eval_writes_is_ignored(kind):
     for verb in ("create", "update", "delete"):
         assert targets(resource(kind), headers(kind, verb)) == []
+
+
+def claimed(claim="s01-c01", predicate="likes", obj="tea", **metadata):
+    """A Statement with this claim, or with none."""
+    annotations = {"context.chthonios.org/evidence": "Alice likes tea.", **({} if claim is None else {CLAIM: claim})}
+    return {"apiVersion": CTX_API, "kind": "Statement", "metadata": {"name": "r", "namespace": "acme", "annotations": annotations, **metadata},
+            "spec": {"subject": T, "predicate": predicate, "object": obj}}
+
+
+def written(verb="update"):
+    return headers("Statement", verb, api=CTX_API)
+
+
+@pytest.mark.parametrize("verb", ["create", "update", "patch", "delete", "DELETE"])
+def test_a_statement_with_a_claim_gives_its_namespace(verb):
+    st = claimed()
+    for body in (st, {"body": st, "headers": {}}, json.dumps(st), json.dumps({"body": st}).encode()):
+        assert targets(body, written(verb)) == [CORPUS]
+
+
+def test_a_read_of_a_statement_with_a_claim_is_ignored():
+    for verb in ("list", "get", "execute"):
+        assert targets(claimed(), written(verb)) == [], verb
+
+
+@pytest.mark.parametrize("claim", [None, "", 1, ["s01-c01"]])
+def test_a_statement_without_a_claim_is_ignored(claim):
+    assert targets(claimed(claim), written()) == []
+
+
+def test_only_an_annotation_is_a_claim():
+    elsewhere = claimed(None, obj={CLAIM: "s01-c01"}, labels={CLAIM: "s01-c01"})
+    elsewhere["metadata"]["annotations"]["context.chthonios.org/evidence"] = f'"{CLAIM}"'
+    assert targets({**elsewhere, CLAIM: "s01-c01"}, written()) == []
+
+
+def test_a_status_is_ignored_though_it_has_a_claim():
+    """The server merges annotations, so a status that was loaded with a claim keeps it when eval writes the gate."""
+    for verb in ("create", "update", "patch", "delete"):
+        assert targets(claimed(predicate=STATUS, obj=gate_ref("insufficient"), name="r-status"), written(verb)) == [], verb
+
+
+def test_a_name_that_ends_like_a_status_is_no_status():
+    assert targets(claimed(name="marital-status"), written()) == [CORPUS]
+
+
+@pytest.mark.parametrize("predicate", [SUPPORTS, REFUTES])
+def test_an_eval_link_with_a_claim_gives_only_its_own_target(predicate):
+    assert targets(claimed(predicate=predicate, obj=T), written()) == [T]
+    assert targets(claimed(predicate=predicate, obj="yes"), written()) == []
+
+
+@pytest.mark.parametrize("body", [None, b"", "not json", {}, {"body": None}, {k: v for k, v in claimed().items() if k != "spec"}])
+def test_a_deleted_statement_told_only_by_headers_is_ignored(body):
+    assert targets(body, written("delete")) == []
+
+
+@pytest.mark.parametrize("metadata", ["acme", ["acme"], None, {"namespace": "acme"}, {"namespace": "acme", "annotations": None},
+                                      {"namespace": "acme", "annotations": CLAIM}, {"namespace": "acme", "annotations": [CLAIM]},
+                                      {"annotations": {CLAIM: "s01-c01"}}])
+def test_a_statement_whose_metadata_tells_no_claim_or_namespace_is_ignored(metadata):
+    assert targets({**claimed(), "metadata": metadata}, written()) == []
+
+
+def test_a_statement_of_another_group_is_ignored():
+    other = "rdf.chthonios.org/v1"
+    assert targets({**claimed(), "apiVersion": other}, headers("Statement", api=other)) == []

@@ -72,7 +72,7 @@ def routeDocs = routeText.split(/(?m)^---\s*$/).findAll { it.trim() && !it.readL
 def defs = routeDocs.collect { it.spec.definition[0].route }
 check('three iac Routes in eval, one Camel route each, spec.id the route id', routeDocs.size() == 3 && routeDocs.every { it.kind == 'Route' && it.metadata.namespace == 'eval' && it.spec.definition.size() == 1 && it.spec.id == it.spec.definition[0].route.id })
 check('the topic consumer is leader-elected (master:)', defs[0].from.uri.startsWith('master:') && defs[0].from.uri.contains('PRIVILEGED.TOPIC.SERVICE.IAC.V1.EVENT'))
-check('only supports and refutes are forwarded', routeText.readLines().findAll { it.contains('simple:') }.with { f -> f.any { it.contains('(supports|refutes)') } && !f.any { it.contains('score') || it.contains('status') } })
+check('eval links are told by supports and refutes, and no filter names a score or a status', routeText.readLines().findAll { it.contains('simple:') }.with { f -> f.any { it.contains('(supports|refutes)') } && !f.any { it.contains('score') || it.contains('status') } })
 check('the topic has exactly one consumer per node (concurrentConsumers=1&maxConcurrentConsumers=1)', defs[0].from.uri.contains('concurrentConsumers=1&maxConcurrentConsumers=1'))
 check('the queue has bounded consumers', (defs[1].from.uri =~ /maxConcurrentConsumers=[1-4]\b/).find())
 check('the queue is not transacted (no redelivery storms; the rescore verb repairs)', !defs[1].from.uri.contains('transacted'))

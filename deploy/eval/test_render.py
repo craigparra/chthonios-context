@@ -59,6 +59,12 @@ def link(name):
     return '{"spec":{"predicate":{"namespace":"eval","kind":"ObjectProperty","name":"%s"}}}' % name
 
 
+def claimed(name, ns="acme"):
+    """A Statement with a claim, as the server writes an event's body."""
+    return ('{"metadata":{"annotations":{"context.chthonios.org/claim":"s02-c01"}},'
+            '"spec":{"predicate":{"namespace":"%s","kind":"ObjectProperty","name":"%s"}}}') % (ns, name)
+
+
 class RenderTest(unittest.TestCase):
     def setUp(self):
         self.out = {e: render(e) for e in ("standalone.env", "full.env")}
@@ -105,6 +111,21 @@ class RenderTest(unittest.TestCase):
                           ("Verdict", EVAL, verb), ("Verdict", EVAL, verb, "")):
                 for got, queue in self.topic(*event):
                     self.assertEqual([(uri.split("?")[0], removed) for uri, removed in got], [(queue, ["x-chth-iam*"])], event)
+
+    def test_topic_passes_a_statement_with_a_claim_once(self):
+        for verb in WRITES:
+            for body in (claimed("likes"), claimed("supports", "eval"), claimed("refutes", "eval")):
+                for got, queue in self.topic("Statement", CONTEXT, verb, body):
+                    self.assertEqual([(uri.split("?")[0], removed) for uri, removed in got], [(queue, ["x-chth-iam*"])], (verb, body))
+
+    def test_topic_passes_no_other_event_that_has_a_claim(self):
+        events = [("Statement", CONTEXT, verb, claimed("likes")) for verb in ("get", "list", "execute")]
+        events += [("Statement", "rdf.chthonios.org/v1", "create", claimed("likes")), ("Statement", CONTEXT, "delete", ""),
+                   ("Statement", CONTEXT, "create", claimed("likes").replace("claim", "evidence"))]
+        events += [(k, EVAL, "create", claimed("likes")) for k in ("Assessment", "CorpusAssessment", "CorpusGap", "Evidence")]
+        for event in events:
+            for got, _ in self.topic(*event):
+                self.assertEqual(got, [], event)
 
     def test_topic_passes_nothing_else(self):
         events = [(k, a, v, b) for v in ("get", "list") for k, a, b in (("Statement", CONTEXT, link("supports")), ("Verdict", EVAL, "{}"))]

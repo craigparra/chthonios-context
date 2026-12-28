@@ -35,7 +35,7 @@ npx @chthonios/context@next install --server "$BASE" --eval standalone
 | `CHTHONIOS_JAVA_OPTS` | `-Xmx1g` | Java options for Chthonios. 1 GB of heap holds the pack and a small corpus |
 | `EVAL_TAG` | `dev` | The tag given to the eval image |
 | `EVAL_DEBOUNCE_SECONDS` | `2` | How long eval waits for more evidence before it scores |
-| `EVAL_CHECK_DEBOUNCE_SECONDS` | `30` | How long eval waits for more verdicts before it rescores their namespace |
+| `EVAL_CHECK_DEBOUNCE_SECONDS` | `30` | How long eval waits for more verdicts, or Statements with a claim, before it rescores their namespace |
 
 To reach eval directly while debugging, add the development file. It publishes `127.0.0.1:8000`.
 
@@ -62,6 +62,10 @@ npx @chthonios/context@next install --server http://localhost:8080/iac --eval st
 [Upgrade the pack](../installer/README.md#before-you-upgrade) before you replace the eval image. Eval's method 3.0.0
 writes `evidenceGate` and new figures. With an older pack, Chthonios refuses the whole write, and the gate with it.
 
+The Routes must be applied again too. With older ones, eval doesn't hear of a changed Statement, and a claim can stay accepted
+after its check is out of date. The installer's `upgrade` applies them if the server's eval setting is `standalone` or `full`.
+Otherwise, [run the script](#connect-eval-without-the-installer).
+
 ## Connect eval without the installer
 
 On a server that was [loaded by hand](../docs/load-by-hand.md), this script applies the Routes and the index policy for
@@ -80,7 +84,7 @@ for about 45 seconds.
 
 | Route | Does |
 |-------|------|
-| `eval/evidence-topic` | Takes evidence links and verdicts from the event topic and puts them on a queue |
+| `eval/evidence-topic` | Takes evidence links, verdicts and Statements with a claim from the event topic and puts them on a queue |
 | `eval/evidence-forward` | Sends each one to eval |
 | `eval/statement-verbs` | Sends the `similar` and `rescore` verbs to eval and returns the reply |
 
@@ -96,8 +100,10 @@ If you write an env file or change the template, keep these properties.
 
 - **One topic consumer.** Each consumer gets its own copy of every event.
 - **Writes only.** Chthonios also publishes `list` and `get` events. Forwarding those makes eval react to its own reads.
-- **Evidence links and verdicts only.** The Route forwards `context.chthonios.org/v1` Statements whose predicate is
-  `eval:supports` or `eval:refutes`, and `eval.chthonios.org/v1` `Verdict`s. Eval writes neither, so it never hears itself.
+- **Evidence links, verdicts and Statements with a claim only.** The Route forwards `context.chthonios.org/v1` Statements whose
+  predicate is `eval:supports` or `eval:refutes`, or whose text has `"context.chthonios.org/claim"`, and
+  `eval.chthonios.org/v1` `Verdict`s. This can let too much through, such as a status that has a claim. Eval decides, and
+  ignores every status, so it never reacts to its own writes.
 - **No identity headers.** The Route removes `x-chth-iam*` before the queue.
 - **`spec.id` equals the route's `id`.** Chthonios uses it to replace and remove the route.
 

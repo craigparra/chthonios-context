@@ -8,6 +8,7 @@ import pytest
 
 import handbook
 from eval_service import rescore as rescoring
+from eval_service.events import targets
 from eval_service.model import Method
 from eval_service.refs import COMPETES, CTX_API, EV_API, REFUTES, RDF_TYPE, STATUS, SUPPORTS, gate_ref
 from eval_service.rescore import Rescorer
@@ -1341,6 +1342,51 @@ def test_a_namespace_target_rescores_the_namespace():
     Rescorer(fake, Method.default()).rescore(NAMESPACE)
     assert assessed(fake, ACTION)[0]["gate"]["name"] == "insufficient"
     assert corpus_assessment(fake)[0]["claimsChecked"] == 1
+
+
+def heard(doc, verb="update"):
+    m = doc["metadata"]
+    told = {"verb": verb, "kind": doc["kind"], "api-version": doc["apiVersion"], "namespace": m["namespace"], "name": m["name"]}
+    return targets(json.dumps(doc), {f"x-chth-iac-event-{k}": v for k, v in told.items()})
+
+
+def test_a_changed_statement_is_rescored_from_checks_read_after_the_write():
+    fake = evidenced(*handbook.verdicts())
+    r = Rescorer(fake, Method.default())
+    r.rescore(ref(CTX_API, handbook.NS, "Statement", ACTION))
+    assert gate_and_note(fake) == ("auto-accepted", "")
+    edited(fake, ACTION, 2)
+    (target,) = heard(fake.get(CTX_API, handbook.NS, "Statement", ACTION))
+    r.rescore(target)
+    assert gate_and_note(fake) == gate_and_note(fake, SIBLING) == ("insufficient", STALE_NOTE)
+
+
+def test_eval_hears_nothing_that_it_writes():
+    """The server merges annotations, so a status that was loaded with a claim keeps it when eval writes the gate."""
+    fake = evidenced(handbook.verdict("faithful", "s02-c01", answer="overstated"))
+    written, deleted = [], []
+    apply, delete = fake.apply, fake.delete
+
+    def applying(docs):
+        written.extend(docs)
+        apply(docs)
+
+    def deleting(api, ns, kind, name):
+        deleted.append(fake.get(api, ns, kind, name))
+        delete(api, ns, kind, name)
+    fake.apply, fake.delete = applying, deleting
+    rescore(fake)
+    for v in handbook.verdicts():
+        fake._put(v)
+    gap = fake.list(EV_API, handbook.NS, "CorpusGap")[0]
+    fake._put({**gap, "metadata": {**gap["metadata"], "name": "an-earlier-gap"}})
+    rescore(fake)               # the gates change, and a gap closes
+    assert {d["kind"] for d in written} == {"Method", "Assessment", "Statement", "CorpusAssessment", "CorpusGap"}
+    assert {d["kind"] for d in deleted} == {"CorpusGap"}
+    for d in written + deleted:
+        merged = {**d, "metadata": {**d["metadata"], "annotations": {CLAIM: "s02-c01"}}}
+        for verb in ("create", "update", "patch", "delete"):
+            assert heard(d, verb) == heard(merged, verb) == [], (verb, d["kind"], d["metadata"]["name"])
 
 
 class Overlapping(FakeChthonios):

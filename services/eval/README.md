@@ -23,9 +23,13 @@ evidence link written ──> Chthonios ──> event topic ──> Route ──
 3. Eval waits for a short quiet period, so a burst of links causes one rescore.
 4. It reads the stored evidence and writes the result.
 
-A write or delete of a [`Verdict`](#checks) takes the same path. It rescores its whole namespace, as the `rescore` verb does,
-after a longer quiet period, 30 seconds by default. Verdicts closer together than that put the rescore off until they stop,
-so a check usually causes one. A check that writes them further apart causes more than one.
+A write or delete of a [`Verdict`](#checks), or of a Statement with a `context.chthonios.org/claim` annotation, takes the same
+path. It rescores its whole namespace, as the `rescore` verb does, after a longer quiet period, 30 seconds by default. Writes
+closer together than that put the rescore off until they stop, so a check or a load of a corpus usually causes one. Writes
+further apart cause more than one.
+
+Two kinds of Statement don't do that, whatever annotations they have. An evidence link rescores only its target. A
+`context:status` rescores nothing, because eval writes those itself.
 
 Eval runs one rescore at a time, so evidence links that arrive during a long one wait until it ends. They aren't
 lost, unless eval stops first.
@@ -55,13 +59,16 @@ Eval counts them from the [ledgers](../../eval/index.md#coverage), which it find
 
 ### When to rescore by hand
 
-Only evidence links and verdicts cause a rescore. Use the `rescore` verb after you:
+Only evidence links, verdicts and Statements with a claim cause a rescore. Use the `rescore` verb after you:
 
-- load a corpus again, because its own status Statements reset the gates to `context:candidate`
+- load a corpus again, because its own status Statements reset the gates to `context:candidate`. An unchanged Statement
+  causes no event
 - delete an `Evidence` resource but leave its links
 - find that an event was lost
 - upload a ledger, or a new version of a source
-- change a Statement or a ledger after a check, because no event tells eval that the verdict is out of date
+- change a ledger after a check, because no event tells eval that the verdict is out of date
+- delete a Statement, if its event doesn't hold the Statement as it was. Eval then can't tell that it had a claim
+- take the claim annotation off a Statement, because the event shows only the Statement as it is now
 
 ## Checks
 
@@ -114,8 +121,8 @@ The toolkit's report lists the last two as unchecked.
 
 Without a usable ledger for every source, all of these figures except `agentChecks` are left out.
 
-After a verdict changes, the gates and the figures follow when the [quiet period](#configuration) ends and the namespace is
-rescored. An evidence link's rescore can use a corpus and checks that were read up to 10 seconds before, but it reads them again
+After a verdict or a Statement with a claim changes, the gates and the figures follow when the
+[quiet period](#configuration) ends and the namespace is rescored. An evidence link's rescore can use a corpus and checks that were read up to 10 seconds before, but it reads them again
 before it accepts anything new. A Statement that has lost all its evidence keeps its last gate and `evidenceGate`
 until it is rescored.
 
@@ -182,7 +189,7 @@ The server refuses the request if the body is missing.
 
 | Endpoint | Does | Returns |
 |----------|------|---------|
-| `POST /events` | Takes a resource event. Ignores everything except evidence links and verdicts | `{"targets": n}` |
+| `POST /events` | Takes a resource event. Ignores everything except evidence links, verdicts and Statements with a claim | `{"targets": n}` |
 | `POST /verbs` | Runs the verb in `x-chth-iac-event-verb` on the Statement named by `x-chth-iac-event-namespace` and `x-chth-iac-event-name` | The verb's reply, or 400 |
 | `POST /rescore?namespace=<ns>` | Rescores a namespace | `{"namespace", "rescored"}` |
 | `GET /similar?namespace=<ns>&statement=<name>` | Finds similar evidence | `{"statement", "candidates"}` |
@@ -260,7 +267,7 @@ For a type, the dependents are the subject's relation Statements and its subclas
 |----------|---------|------|
 | `CHTHONIOS_BASE` | `http://localhost:8080/iac`, or `http://chthonios:8080/iac` in the image | The Chthonios service |
 | `EVAL_DEBOUNCE_SECONDS` | `2` | The quiet period after an evidence link before a rescore, in seconds |
-| `EVAL_CHECK_DEBOUNCE_SECONDS` | `30` | The quiet period after a verdict before a rescore of its namespace, in seconds |
+| `EVAL_CHECK_DEBOUNCE_SECONDS` | `30` | The quiet period after a verdict, or a Statement with a claim, before a rescore of its namespace, in seconds |
 | `EVAL_LOG_LEVEL` | `INFO` | The log level |
 
 `EVAL_URI` in the [Route's env file](../../deploy/README.md#the-routes) tells Chthonios where to find eval.
