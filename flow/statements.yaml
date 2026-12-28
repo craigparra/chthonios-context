@@ -4602,6 +4602,494 @@ spec:
 apiVersion: context.chthonios.org/v1
 kind: Statement
 metadata:
+  name: FlowAnswer-a-owl-Class
+  namespace: flow
+spec:
+  subject:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: FlowAnswer
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: Class
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: FlowAnswer-rdfs-subClassOf-prov-Entity
+  namespace: flow
+spec:
+  subject:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: FlowAnswer
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: subClassOf
+  object:
+    namespace: prov
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Entity
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: FlowAnswer-rdfs-label
+  namespace: flow
+spec:
+  subject:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: FlowAnswer
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "flow answer"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: FlowAnswer-rdfs-comment
+  namespace: flow
+spec:
+  subject:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: FlowAnswer
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: "A later reply to a call that a person made for one node of a run, or why there is none. It has the name the call was given. A Route writes it, and it starts no work. Nothing has judged the reply: tracing the run with it does."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: answers-a-owl-ObjectProperty
+  namespace: flow
+spec:
+  subject:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: answers
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: ObjectProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: answers-rdfs-label
+  namespace: flow
+spec:
+  subject:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: answers
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "answers"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: answers-rdfs-comment
+  namespace: flow
+spec:
+  subject:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: answers
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: "The flow that has the node."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: answers-rdfs-domain-flow-FlowAnswer
+  namespace: flow
+spec:
+  subject:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: answers
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: FlowAnswer
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: answers-rdfs-range-flow-Flow
+  namespace: flow
+spec:
+  subject:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: ObjectProperty
+    name: answers
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: Flow
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: asked-a-owl-DatatypeProperty
+  namespace: flow
+spec:
+  subject:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: asked
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: DatatypeProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: asked-rdfs-label
+  namespace: flow
+spec:
+  subject:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: asked
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "asked"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: asked-rdfs-comment
+  namespace: flow
+spec:
+  subject:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: asked
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: "The name of the node, or of the provided interface, that was asked."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: asked-rdfs-domain-flow-FlowAnswer
+  namespace: flow
+spec:
+  subject:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: asked
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: FlowAnswer
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: asked-rdfs-range-xsd-string
+  namespace: flow
+spec:
+  subject:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: asked
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: xsd
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Datatype
+    name: string
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: reply-a-owl-DatatypeProperty
+  namespace: flow
+spec:
+  subject:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: reply
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: DatatypeProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: reply-rdfs-label
+  namespace: flow
+spec:
+  subject:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: reply
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "reply"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: reply-rdfs-comment
+  namespace: flow
+spec:
+  subject:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: reply
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: "The reply as it came, as the text of its JSON. Text keeps a long number and a null as they were."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: reply-rdfs-domain-flow-FlowAnswer
+  namespace: flow
+spec:
+  subject:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: reply
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: FlowAnswer
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: reply-rdfs-range-xsd-string
+  namespace: flow
+spec:
+  subject:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: reply
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: xsd
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Datatype
+    name: string
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: error-a-owl-DatatypeProperty
+  namespace: flow
+spec:
+  subject:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: error
+  predicate:
+    namespace: rdf
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: type
+  object:
+    namespace: owl
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Class
+    name: DatatypeProperty
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: error-rdfs-label
+  namespace: flow
+spec:
+  subject:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: error
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: label
+  object: "error"
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: error-rdfs-comment
+  namespace: flow
+spec:
+  subject:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: error
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: comment
+  object: "In place of a reply: why there is none."
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: error-rdfs-domain-flow-FlowAnswer
+  namespace: flow
+spec:
+  subject:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: error
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: domain
+  object:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: Class
+    name: FlowAnswer
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
+  name: error-rdfs-range-xsd-string
+  namespace: flow
+spec:
+  subject:
+    namespace: flow
+    apiVersion: owl.chthonios.org/v1
+    kind: DatatypeProperty
+    name: error
+  predicate:
+    namespace: rdfs
+    apiVersion: rdf.chthonios.org/v1
+    kind: Property
+    name: range
+  object:
+    namespace: xsd
+    apiVersion: rdfs.chthonios.org/v1
+    kind: Datatype
+    name: string
+---
+apiVersion: context.chthonios.org/v1
+kind: Statement
+metadata:
   name: Proof-a-owl-Class
   namespace: flow
 spec:

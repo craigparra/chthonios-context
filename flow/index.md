@@ -25,6 +25,7 @@ All seven are under `flow.chthonios.org/v1`.
 | FlowCheck | What the flow service found for one flow. Only the service writes it |
 | FlowEmit | A record that one flow was emitted as one package. Only the service writes it |
 | FlowDelivery | A record that one emitted package was committed to its binding's branch and pushed. The toolkit's delivery writes it |
+| FlowAnswer | A later reply to a call that a person made for one node of a run. A Route writes it |
 | Proof | A Lean proof of one obligation of a flow |
 
 ## A node
@@ -193,6 +194,31 @@ spec:
     generator: 0.4.0
     branch: flow/context-flows-echo/echo-python
     commit: 3b18e512dba79e4c8300dd08aeb37f8e728b8dad
+```
+
+## A later reply
+
+A person who plays a flow in the context reader can call a service for a node that the flow can't compute. When the reply comes later, a Route stores it as a FlowAnswer, and the reader finds it by its name.
+
+| Field | Holds |
+| --- | --- |
+| `answers` | The flow that has the node |
+| `asked` | The node's name, or the provided interface's |
+| `reply` | The text of the reply's JSON, as it came |
+| `error` | In place of `reply`: why there is none |
+
+Its name is the one the call was given, so each call has its own. It starts no work, and nothing has judged the reply. The run judges it: `trace` refuses a reply that isn't the node's output.
+
+```yaml
+apiVersion: flow.chthonios.org/v1
+kind: FlowAnswer
+metadata:
+  name: call-5b0c3f0e9d7a4c1f8e2b6a7d9c0e1f23
+spec:
+  flow:
+    answers: { apiVersion: flow.chthonios.org/v1, kind: Flow, name: corpus-check }
+    asked: check-corpus
+    reply: '{"tag":"Failed","value":{"reason":"no such corpus"}}'
 ```
 
 `step`, `run`, `judge`, `outline` and `trace` refuse a flow that has a fault, with a 400 that names it.
