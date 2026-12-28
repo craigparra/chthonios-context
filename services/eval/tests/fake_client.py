@@ -6,7 +6,10 @@ from eval_service.refs import CTX_API, ref_key
 
 
 def _key(value):
-    return ref_key(value) if isinstance(value, dict) and "kind" in value else value
+    try:
+        return ref_key(value) if isinstance(value, dict) and "kind" in value else value
+    except TypeError:       # a reference that is wrong matches nothing
+        return None
 
 
 class FakeChthonios:
@@ -15,6 +18,7 @@ class FakeChthonios:
         self.applied, self.deleted = [], []
         self.documents, self.reads, self.refused = {}, [], set()
         self.refuses = lambda d: len(d["metadata"]["name"]) > 128   # what a write is refused for
+        self.refusal = 400
         for d in docs:
             self._put(d)
 
@@ -41,7 +45,8 @@ class FakeChthonios:
         for d in docs:      # one at a time, as the server does: what comes before a refusal is stored, and nothing after it
             if self.refuses(d):
                 request = httpx.Request("POST", "http://chthonios/iac/resources")
-                raise httpx.HTTPStatusError("refused", request=request, response=httpx.Response(400, text="refused by the schema", request=request))
+                response = httpx.Response(self.refusal, text="refused by the schema", request=request)
+                raise httpx.HTTPStatusError("refused", request=request, response=response)
             self.applied.append(d)
             self._put(d)
 

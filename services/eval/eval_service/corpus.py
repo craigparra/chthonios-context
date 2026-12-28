@@ -9,7 +9,7 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING
 from urllib.parse import unquote
 
-from .refs import EV_API, is_ref, literal, of, ref_key
+from .refs import EV_API, is_ref, literal, of, ref_key, shared
 
 if TYPE_CHECKING:
     from .checks import Checks
@@ -68,22 +68,29 @@ def load(client, ns: str | None) -> Corpus | None:
     docs = client.list(EV_API, ns, "Corpus") if ns else []
     if not docs:
         return None
-    earlier = {ref_key(r) for d in docs for r in _refs(d["spec"].get("dcterms", {}).get("isVersionOf"))
-               + _refs(d["spec"].get("prov", {}).get("wasRevisionOf"))}
+    earlier = set()
+    for d in docs:
+        with shared("Corpus", ns, d["metadata"]["name"]):
+            earlier |= {ref_key(r) for r in _refs(d["spec"].get("dcterms", {}).get("isVersionOf"))
+                        + _refs(d["spec"].get("prov", {}).get("wasRevisionOf"))}
     current = [d for d in docs if ref_key(of(d)) not in earlier]
     sources, closed, seen, members = [], False, set(), set()
     for d in sorted(docs, key=lambda d: d["metadata"]["name"]):
-        for part in _refs(d["spec"].get("dcterms", {}).get("hasPart")):
-            part = {"namespace": ns, **part} if not part.get("namespace") else part
+        with shared("Corpus", ns, d["metadata"]["name"]):
+            parts = [{"namespace": ns, **p} if not p.get("namespace") else p
+                     for p in _refs(d["spec"].get("dcterms", {}).get("hasPart"))]
+            keys = [ref_key(p) for p in parts]
+        for part, key in zip(parts, keys):
             if d in current:
-                members.add(ref_key(part))
-            if ref_key(part) in seen:
+                members.add(key)
+            if key in seen:
                 continue
-            seen.add(ref_key(part))
+            seen.add(key)
             member = client.get(part["apiVersion"], part["namespace"], part["kind"], part["name"]) or {}
-            access = member.get("spec", {}).get("dcterms", {}).get("accessRights")
-            closed = closed or any(a["name"] == "closed" for a in _refs(access))
-            file = _file(part["namespace"], member)
+            with shared(part["kind"], part["namespace"], part["name"]):
+                access = member.get("spec", {}).get("dcterms", {}).get("accessRights")
+                closed = closed or any(a["name"] == "closed" for a in _refs(access))
+                file = _file(part["namespace"], member)
             data = client.document(part["namespace"], file) if file else None
             try:
                 text = squash(data.decode("utf-8-sig")) if data is not None else None
@@ -123,9 +130,10 @@ def _share(part: int, whole: int) -> float | None:
 
 
 def assess(client, corpus: Corpus, checks: Checks, ns: str, accepted: dict, stamp: dict,
-           computed_by: dict) -> tuple[list[dict], list[str]]:
+           computed_by: dict, faulty: frozenset[str] = frozenset()) -> tuple[list[dict], list[str]]:
     """The CorpusAssessment and its CorpusGaps, and the names of earlier gaps that are closed. A claimed unit that passed its
-    check counts as captured."""
+    check counts as captured. `faulty` names, in lower case, the Statements that couldn't be stored or read: whatever an
+    earlier record says of them, they aren't counted as accepted."""
     this, name = of(corpus.current), corpus.current["metadata"]["name"]
     sources = [s for s in corpus.sources if ref_key(s.member) in corpus.members]
     read = [(s, checks.units.get(s.member["name"]) or ledger(client, s)) for s in sources]
@@ -133,8 +141,10 @@ def assess(client, corpus: Corpus, checks: Checks, ns: str, accepted: dict, stam
     if checks.unread:
         problems = ["the checks couldn't be read"]
     assessments = client.list(EV_API, ns, "Assessment")
-    figures = {"statementsAssessed": len(assessments),
-               "statementsAccepted": sum(a["spec"]["eval"].get("gate") == accepted for a in assessments)}
+    held = [a["metadata"]["name"].lower().removesuffix("-assessment")
+            for a in assessments if a["spec"]["eval"].get("gate") == accepted]
+    left = sum(n in faulty for n in held)
+    figures = {"statementsAssessed": len(assessments), "statementsAccepted": len(held) - left}
     gaps = []
     if problems:
         figures["agentChecks"], said = "not-run", "No figures: " + ". ".join(problems)
@@ -162,6 +172,10 @@ def assess(client, corpus: Corpus, checks: Checks, ns: str, accepted: dict, stam
                  "spec": {"eval": {"againstCorpus": this, "gapIn": s.member, "unit": u["id"], "lines": f"{u['lines'][0]}-{u['lines'][1]}"},
                           "rdfs": {"comment": {"value": u.get("reason") or "No reason given", "language": "en"}}}}
                 for s, units in read for u in units if u["state"] == "gap"]
+    if left:
+        note = f"{left} {'Statement is' if left == 1 else 'Statements are'} left out of the accepted, " \
+               "because this rescore couldn't store or read what eval records of " + ("it" if left == 1 else "them")
+        said = f"{said}. {note}" if said else note
     kept = {g["metadata"]["name"].lower() for g in gaps}
     # Without figures, nothing shows that an earlier gap is closed.
     closed = [] if problems else [g["metadata"]["name"] for g in client.list(EV_API, ns, "CorpusGap")

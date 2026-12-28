@@ -12,6 +12,20 @@ from .refs import CTX_API, ref_key
 PAGE = 1000
 
 
+class NotChthonios(Exception):
+    """A reply that isn't Chthonios's JSON, such as a sign-in page. It says nothing about what was asked."""
+
+
+def _json(r: httpx.Response) -> dict:
+    try:
+        body = r.json()
+    except ValueError:
+        body = None
+    if not isinstance(body, dict):
+        raise NotChthonios(f"{r.request.method} {r.request.url.path} answered {r.status_code} without JSON: {r.text[:200]}")
+    return body
+
+
 class Chthonios:
     def __init__(self, base: str, http: httpx.Client | None = None, timeout: float = 60.0):
         self.base = base.rstrip("/")
@@ -22,7 +36,7 @@ class Chthonios:
         if r.status_code == 404:
             return None
         r.raise_for_status()
-        return r.json()
+        return _json(r)
 
     def document(self, ns: str, name: str) -> bytes | None:
         r = self.http.get(f"{self.base}/documents/{quote(ns)}/{quote(name)}")
@@ -39,10 +53,8 @@ class Chthonios:
         out, offset = [], 0
         while True:
             r = self.http.get(url, params=params + [("limit", str(PAGE)), ("offset", str(offset))])
-            if r.status_code == 404:
-                return out
             r.raise_for_status()
-            items = r.json().get("spec", {}).get("items", [])
+            items = _json(r).get("spec", {}).get("items", [])
             out += items
             if len(items) < PAGE:
                 return out
@@ -63,8 +75,13 @@ class Chthonios:
         body = yaml.safe_dump_all(docs, sort_keys=False, allow_unicode=True)
         r = self.http.post(f"{self.base}/resources", content=body.encode(), headers={"Content-Type": "application/yaml"})
         r.raise_for_status()
+        if r.content:
+            _json(r)
 
     def delete(self, api: str, ns: str, kind: str, name: str) -> None:
         r = self.http.delete(f"{self.base}/namespaces/{ns}/{kind}/{name}", params={"apiVersion": api})
-        if r.status_code not in (200, 202, 204, 404):
-            r.raise_for_status()
+        if r.status_code == 404:
+            return
+        r.raise_for_status()
+        if r.content:
+            _json(r)

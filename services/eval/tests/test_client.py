@@ -1,7 +1,8 @@
 import httpx
+import pytest
 import yaml
 
-from eval_service.client import Chthonios
+from eval_service.client import Chthonios, NotChthonios
 from eval_service.refs import CTX_API, SUPPORTS
 
 
@@ -80,3 +81,15 @@ def test_document_reads_bytes_and_a_missing_one_is_none():
     c = client_with(handler)
     assert c.document("acme", "a b.md") == b"caf\xc3\xa9"
     assert c.document("acme", "nope.md") is None
+
+
+@pytest.mark.parametrize("call", [lambda c: c.get(CTX_API, "acme", "Statement", "t"), lambda c: c.statements("acme"),
+                                  lambda c: c.apply([{"kind": "A"}]), lambda c: c.delete(CTX_API, "acme", "Statement", "t")])
+def test_a_reply_that_isnt_json_is_refused(call):
+    with pytest.raises(NotChthonios):
+        call(client_with(lambda req: httpx.Response(200, text="<html>Sign in</html>")))
+
+
+def test_a_kind_that_cant_be_listed_raises():
+    with pytest.raises(httpx.HTTPStatusError):
+        client_with(lambda req: httpx.Response(404)).statements("acme")

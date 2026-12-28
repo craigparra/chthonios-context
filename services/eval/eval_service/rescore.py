@@ -2,8 +2,9 @@
 
 Every rescore reads stored state, so events that repeat or arrive out of order are harmless.
 
-One resource that the server refuses to store, or that eval can't read, stops no other: it is named as a fault. A server
-that fails stops the rescore. Eval keeps no Assessment, and no status of its own, for a Statement that is gone."""
+A resource that Chthonios refuses to store for its content, or whose own data eval can't read, stops no other: it is
+named as a fault. Whatever else fails stops the rescore. Eval keeps no Assessment, and no status of its own, for a
+Statement that is gone."""
 
 from __future__ import annotations
 
@@ -18,8 +19,8 @@ import httpx
 from . import corpus as corpora
 from .checks import NEVER, SOURCE, UNREAD, Check, Checks, load as load_checks, whole_of
 from .model import Evidence, Heuristic, Link, Method
-from .refs import (CLAIM, COMPETES, CTX_API, DECIDED, DISJOINT, EV_API, LINKS, RDF_TYPE, STATUS, gate_ref, is_eval_link, is_ref,
-                   is_status, is_support, literal, of, ref, ref_key)
+from .refs import (CLAIM, COMPETES, CTX_API, DATA_ERRORS, DECIDED, DISJOINT, EV_API, LINKS, RDF_TYPE, STATUS, Unreadable,
+                   Unusable, gate_ref, is_eval_link, is_ref, is_status, is_support, literal, of, reading, ref, ref_key, shared)
 from .score import final_gate, gate, margins, score_node
 
 log = logging.getLogger("eval")
@@ -28,16 +29,8 @@ HEURISTICS_TTL, COMPETITION_TTL, CLASSES_TTL, CORPUS_TTL = 60.0, 300.0, 300.0, 1
 UNREADABLE, NOT_FOUND = "the checks couldn't be read", "its check can't be found"
 CLASS_APIS = ("owl.chthonios.org/v1", "rdfs.chthonios.org/v1")
 TYPE_KEY, STATUS_KEY = ref_key(RDF_TYPE), ref_key(STATUS)
-# The statuses of a reply that are about what was asked, so that another resource may still be stored or read.
-REFUSED = frozenset({400, 403, 409, 413, 422})
-
-
-def at_fault(e: Exception) -> str | None:
-    """Why one resource can't be stored or read. None when the error says nothing about one resource."""
-    if isinstance(e, httpx.HTTPStatusError):
-        r = e.response
-        return f"Chthonios answered {r.status_code}: {r.text[:500]}" if r.status_code in REFUSED else None
-    return f"{type(e).__name__}: {e}" if isinstance(e, (ValueError, KeyError, TypeError)) else None
+# The statuses of a reply to a write that are about the content of what was written.
+REFUSED = frozenset({400, 413, 422})
 
 
 def _pred_key(p) -> str | None:
@@ -54,8 +47,23 @@ def _class_key(c) -> str | None:
     return None
 
 
+def _annotation(doc: dict, key: str):
+    notes = doc["metadata"].get("annotations")
+    return notes.get(key) if isinstance(notes, dict) else None
+
+
 def _claim_id(doc: dict) -> str | None:
-    return (doc["metadata"].get("annotations") or {}).get(CLAIM)
+    return _annotation(doc, CLAIM)
+
+
+def _check_readable(doc: dict) -> None:
+    """Raises when the Statement's own data can't be read."""
+    with reading("Statement", doc["metadata"]["name"]):
+        if not isinstance(doc["metadata"].get("annotations") or {}, dict):
+            raise TypeError("its annotations aren't a map")
+        for value in doc["spec"].values():
+            if is_ref(value):
+                ref_key(value)
 
 
 def _is_checked(doc: dict) -> bool:
@@ -64,7 +72,7 @@ def _is_checked(doc: dict) -> bool:
 
 
 def _source(doc: dict) -> str | None:
-    source = (doc["metadata"].get("annotations") or {}).get(SOURCE)
+    source = _annotation(doc, SOURCE)
     return source if isinstance(source, str) else None
 
 
@@ -80,8 +88,17 @@ class Rescorer:
         self._method_published = False
         self._stored: dict[str, dict] = {}  # the Assessments as they were before this rescore
         self._graphs: dict[str, list[dict]] | None = None  # held only while a namespace is rescored
-        self._faults: list[dict] = []  # what this rescore couldn't store or read
+        self._reset()
         self._lock = threading.RLock()  # one rescore at a time, because they share what is held above
+
+    def _reset(self) -> None:
+        """Forgets what the last rescore found."""
+        self._stored, self._loaded = {}, set()
+        self._faults: list[dict] = []       # what couldn't be stored or read
+        self._faulty: set[str] = set()      # the keys of the Statements held back by a fault
+        self._scored: set[str] = set()      # the keys of the Statements whose Assessment is stored
+        self._refusal: str | None = None    # why an Assessment was refused
+        self._withdrawals: list[tuple[str, dict]] = []  # for Statements with no record, each with its key
 
     @property
     def method_label(self) -> str:
@@ -94,13 +111,14 @@ class Rescorer:
             return self._heuristics[1]
         out = {}
         for d in self.client.list(EV_API, "eval", "Heuristic"):
-            e = d.get("spec", {}).get("eval", {})
-            unless = e.get("unless") or []
-            unless = [u["name"] for u in (unless if isinstance(unless, list) else [unless]) if is_ref(u)]
-            mode = e.get("heuristicMode")
-            out[d["metadata"]["name"]] = Heuristic(
-                name=d["metadata"]["name"], weight=float(literal(e.get("weight", self.method.bases["heuristic-basis"]))),
-                mode=mode["name"] if is_ref(mode) else "advisory", unless=unless, priority=int(literal(e.get("priority", 50))))
+            with shared("Heuristic", "eval", d["metadata"]["name"]):
+                e = d.get("spec", {}).get("eval", {})
+                unless = e.get("unless") or []
+                unless = [u["name"] for u in (unless if isinstance(unless, list) else [unless]) if is_ref(u)]
+                mode = e.get("heuristicMode")
+                out[d["metadata"]["name"]] = Heuristic(
+                    name=d["metadata"]["name"], weight=float(literal(e.get("weight", self.method.bases["heuristic-basis"]))),
+                    mode=mode["name"] if is_ref(mode) else "advisory", unless=unless, priority=int(literal(e.get("priority", 50))))
         self._heuristics = (time.monotonic(), out)
         return out
 
@@ -110,9 +128,10 @@ class Rescorer:
         pairs = set()
         for pred in (DISJOINT, COMPETES):
             for st in self.client.statements(None, predicate=ref_key(pred)):
-                s, o = st["spec"].get("subject"), st["spec"].get("object")
-                if is_ref(s) and is_ref(o):
-                    pairs.add(frozenset({ref_key(s), ref_key(o)}))
+                with shared("Statement", st["metadata"].get("namespace"), st["metadata"]["name"]):
+                    s, o = st["spec"].get("subject"), st["spec"].get("object")
+                    if is_ref(s) and is_ref(o):
+                        pairs.add(frozenset({ref_key(s), ref_key(o)}))
         self._competition = (time.monotonic(), pairs)
         return pairs
 
@@ -130,7 +149,8 @@ class Rescorer:
             apis = [c["apiVersion"]] if is_ref(c) and c.get("apiVersion") else list(CLASS_APIS)
             kinds = [c["kind"]] if is_ref(c) else ["Class"]
             doc = next((d for a in apis for k in kinds if (d := self.client.get(a, ns, k, name))), None)
-            sup = (doc or {}).get("spec", {}).get("rdfs", {}).get("subClassOf") or []
+            with shared("Class", ns, name):
+                sup = (doc or {}).get("spec", {}).get("rdfs", {}).get("subClassOf") or []
             cache[key] = sup if isinstance(sup, list) else [sup]
         return cache[key]
 
@@ -210,15 +230,16 @@ class Rescorer:
             if target.get("kind") == "Namespace":
                 self.rescore_namespace(target["name"])
                 return []
-            self._stored, self._loaded, self._faults = {}, set(), []
+            self._reset()
             self.ensure_method()
             if target.get("kind") == "Evidence":
                 docs, done = [], set()
                 for st in self._statements_under(target):
                     if ref_key(st) not in done:
                         docs += self._rescore_one(st, done)
-                return docs
-            return self._rescore_one(target, set())
+            else:
+                docs = self._rescore_one(target, set())
+            return docs + self._withdraw()
 
     def rescore_namespace(self, ns: str, faults: list | None = None) -> int:
         """How many Statements it scored and stored. `faults` is given what couldn't be stored or read."""
@@ -226,15 +247,14 @@ class Rescorer:
             self.ensure_method()
             self._graphs = {}
             self._competition = None    # a Statement's write can start this rescore, and can say that classes compete
-            self._corpora, self._checks, self._stored, self._loaded, self._faults = {}, {}, {}, set(), []
+            self._corpora, self._checks = {}, {}
+            self._reset()
             try:
-                rescored = self._rescore_links(ns)
+                self._rescore_links(ns)
+                self._withdraw()
                 self._sweep(ns)     # before the corpus is counted
-                try:
-                    self._assess_corpus(ns)
-                except Exception as e:
-                    self._failed("CorpusAssessment", ns, ns, e)
-                return rescored
+                self._assess_corpus(ns)
+                return len(self._scored - self._faulty)
             finally:
                 self._graphs = None
                 if faults is not None:
@@ -242,31 +262,63 @@ class Rescorer:
 
     # What can't be stored or read
 
-    def _fault(self, kind: str, ns: str | None, name: str, reason: str) -> None:
+    def _fault(self, kind: str, ns: str | None, name: str, reason: str, statement: str | None = None) -> None:
+        """Names a resource at fault. `statement` is the Statement it holds back, when that is another resource."""
         log.warning("%s %s/%s: %s", kind, ns, name, reason)
-        self._faults.append({"kind": kind, "name": name, "reason": reason})
+        held = name if kind == "Statement" else statement
+        if held:
+            self._faulty.add(ref_key(ref(CTX_API, ns, "Statement", held)))
+        self._faults.append({"kind": kind, "name": name, "reason": reason, **({"statement": statement} if statement else {})})
 
     def _failed(self, kind: str, ns: str | None, name: str, e: Exception) -> None:
-        """Names the resource that `e` is about, or raises it."""
-        if (reason := at_fault(e)) is None:
-            raise e
+        """Names the resource whose data `e` is about, or raises `e`."""
         log.debug("the fault of %s %s/%s", kind, ns, name, exc_info=e)
-        self._fault(kind, ns, name, reason)
+        if isinstance(e, Unreadable):
+            other = (e.kind, e.name) != (kind, name)
+            self._fault(e.kind, ns, e.name, e.reason, name if other and kind == "Statement" else None)
+        elif isinstance(e, DATA_ERRORS):
+            self._fault(kind, ns, name, f"{type(e).__name__}: {e}")
+        else:
+            raise e
 
     def _store(self, docs: list[dict]) -> list[tuple[dict, str]]:
-        """Applies the resources, and returns those the server refuses, each with why. A refusal stops the rest of a
-        request, so then each goes by itself."""
+        """Applies the resources, and returns those that Chthonios refuses for their content, each with why. A refusal
+        stops the rest of a request, so then each goes by itself."""
         try:
             self.client.apply(docs)
             return []
         except httpx.HTTPStatusError as e:
-            if (reason := at_fault(e)) is None:
+            if e.response.status_code not in REFUSED:
                 raise
             if len(docs) == 1:
-                return [(docs[0], reason)]
+                return [(docs[0], f"Chthonios answered {e.response.status_code}: {e.response.text[:500]}")]
         return [refused for d in docs for refused in self._store([d])]
 
+    def _withdraw(self) -> list[dict]:
+        """Withdraws eval's acceptance of what has no record, once the rescore is known to have stored some: when every
+        Assessment is refused, what is wrong isn't one Statement, and no status changes. Returns what it wrote."""
+        if self._refusal and not self._scored:
+            raise Unusable(f"Chthonios refused every Assessment. {self._refusal}")
+        pending, self._withdrawals = self._withdrawals, []
+        if not pending:
+            return []
+        refused = {ref_key(of(st)): (st, reason) for st, reason in self._store([st for _, st in pending])}
+        written = []
+        for _, st in pending:
+            ns, its = st["metadata"].get("namespace"), st["spec"]["subject"]["name"]
+            if ref_key(of(st)) in refused:
+                self._fault("Statement", ns, its, f"its status can't be stored. {refused[ref_key(of(st))][1]}")
+            elif self._statement(ns, its) is None:
+                self._forget(ns, its)
+            else:
+                written.append(st)
+        return written
+
     # What a Statement that is gone leaves
+
+    def _statement(self, ns: str | None, name: str) -> dict | None:
+        """The Statement, or None when two reads agree that it is gone. Eval deletes on the strength of this."""
+        return self.client.get(CTX_API, ns, "Statement", name) or self.client.get(CTX_API, ns, "Statement", name)
 
     @staticmethod
     def _eval_gate(status: dict | None) -> str | None:
@@ -301,7 +353,7 @@ class Rescorer:
                 named.append(about["name"])
         for name in {n.lower(): n for n in named if n.lower() not in there}.values():
             try:
-                if self.client.get(CTX_API, ns, "Statement", name) is None:     # a list read in pages can miss one
+                if self._statement(ns, name) is None:     # a list read in pages can miss one
                     self._forget(ns, name)
             except Exception as e:
                 self._failed("Statement", ns, name, e)
@@ -313,11 +365,17 @@ class Rescorer:
         if c.current is None:
             log.warning("%s has several current corpora, so none is assessed", ns)
             return
-        docs, closed = corpora.assess(self.client, c, self.checks(ns, c), ns, gate_ref("auto-accepted"), self._stamp(), self._computed_by())
-        for d, reason in self._store(docs):
-            self._fault(d["kind"], ns, d["metadata"]["name"], reason)
-        for name in closed:
-            self.client.delete(EV_API, ns, "CorpusGap", name)
+        checks = self.checks(ns, c)
+        faulty = frozenset(key.rsplit("/", 1)[1].lower() for key in self._faulty if key.split("/")[-3] == ns)
+        try:
+            docs, closed = corpora.assess(self.client, c, checks, ns, gate_ref("auto-accepted"), self._stamp(),
+                                          self._computed_by(), faulty)
+            for d, reason in self._store(docs):
+                self._fault(d["kind"], ns, d["metadata"]["name"], reason)
+            for name in closed:
+                self.client.delete(EV_API, ns, "CorpusGap", name)
+        except DATA_ERRORS as e:
+            self._failed("Corpus", ns, c.current["metadata"]["name"], e)
 
     def _stamp(self) -> dict:
         return {"generatedAtTime": {"value": self.now().isoformat(timespec="seconds"), "datatype": "xsd:dateTime"}}
@@ -325,7 +383,7 @@ class Rescorer:
     def _computed_by(self) -> dict:
         return ref(EV_API, "eval", "Method", self.method.name)
 
-    def _rescore_links(self, ns: str) -> int:
+    def _rescore_links(self, ns: str) -> None:
         done: set[str] = set()
         for pred in LINKS.values():
             for link in self.client.statements(ns, predicate=ref_key(pred)):
@@ -338,7 +396,6 @@ class Rescorer:
                                 self._rescore_one(st, done)
                     else:
                         self._rescore_one(obj, done)
-        return len(done) - len({f["name"] for f in self._faults if f["kind"] == "Statement"})
 
     def _rescore_one(self, target: dict, done: set[str]) -> list[dict]:
         """`_rescore_statement`, where a fault of one Statement is named and stops nothing else."""
@@ -393,6 +450,8 @@ class Rescorer:
         basis, cites = e.get("basedOn"), e.get("cites")
         src = literal(e.get("sourceKey")) or doc.get("spec", {}).get("dcterms", {}).get("source")
         src = ref_key(src) if is_ref(src) else (literal(src) if src else None)
+        if src is not None and not isinstance(src, str):
+            raise TypeError("its source is neither text nor a reference")
         return Evidence(name=key, basis=basis["name"] if is_ref(basis) else str(literal(basis) or ""),
                         strength=float(literal(e.get("strength", 1.0))), source_key=src,
                         heuristic=cites["name"] if is_ref(cites) else None)
@@ -429,7 +488,8 @@ class Rescorer:
                 links.append(Link(ek, key, kind))
                 if ek not in evidence:
                     doc = self.client.get(subj.get("apiVersion", EV_API), ens, "Evidence", subj["name"])
-                    counted = self._checked(ek, ens, doc, notes) if doc else None
+                    with reading("Evidence", subj["name"]):
+                        counted = self._checked(ek, ens, doc, notes) if doc else None
                     if counted:
                         evidence[ek] = counted
                         frontier.append((ek, ens, depth + 1))
@@ -565,11 +625,12 @@ class Rescorer:
 
     def _rescore_statement(self, target: dict, done: set[str]) -> list[dict]:
         ns, name = target.get("namespace"), target["name"]
-        doc = self.client.get(CTX_API, ns, "Statement", name)
+        doc = self._statement(ns, name)
         if doc is None:
             self._forget(ns, name)
             done.add(ref_key(target))
             return []
+        _check_readable(doc)
         group, rivals = self._group(doc)
         heuristics = self.heuristics()
         own, remarks = {}, {}
@@ -623,8 +684,9 @@ class Rescorer:
         refused = {}
         for a, reason in self._store(list(assessments.values())):
             key = by_name[a["metadata"]["name"]]
-            refused[key] = reason
+            refused[key] = self._refusal = reason
             self._fault("Statement", ns, group[key]["metadata"]["name"], f"its Assessment can't be stored. {reason}")
+        self._scored |= {key for key in group if key not in refused}
         # A claim is accepted whole, so it waits for a Statement whose gate can't be recorded.
         unrecorded = [] if self._is_type(doc) else [k for k in refused if not self._decided(status[k])]
         held = [k for k in group if unrecorded and k not in refused and gates[k] == "auto-accepted"]
@@ -633,16 +695,18 @@ class Rescorer:
             notes[key] = "Held back with the rest of its claim, because eval can't store an Assessment for: " \
                          + " ".join(sorted(group[k]["metadata"]["name"] for k in unrecorded))
             assessments[key] = assessment(key)
-        if held:
-            self._store([assessments[k] for k in held])     # stored once already, so no new refusal is expected
+        for a, reason in self._store([assessments[k] for k in held]) if held else []:
+            key = by_name[a["metadata"]["name"]]
+            refused[key] = reason
+            self._fault("Statement", ns, group[key]["metadata"]["name"], f"its Assessment can't be stored. {reason}")
         statuses = []
         for key, d in group.items():
             if key not in refused:
-                st = self._status(d, gates[key], status[key])
-            else:   # nothing new is accepted without its record, and eval's own earlier gate is withdrawn
-                st = self._status(d, "insufficient", status[key]) if self._eval_gate(status[key]) else None
-            if st:
-                statuses.append(st)
+                if st := self._status(d, gates[key], status[key]):
+                    statuses.append(st)
+            # Nothing new is accepted without its record, and eval's own earlier gate is withdrawn.
+            elif self._eval_gate(status[key]) and (st := self._status(d, "insufficient", status[key])):
+                self._withdrawals.append((key, st))
         for st, reason in self._store(statuses) if statuses else []:
             self._fault("Statement", ns, st["spec"]["subject"]["name"], f"its status can't be stored. {reason}")
         docs = [a for key, a in assessments.items() if key not in refused] + statuses
@@ -650,7 +714,8 @@ class Rescorer:
         gone = set()
         for key, d in group.items():
             at, its = d["metadata"].get("namespace"), d["metadata"]["name"]
-            if self.client.get(CTX_API, at, "Statement", its) is None:
+            if self._statement(at, its) is None:
                 self._forget(at, its)
+                self._scored.discard(key)
                 gone |= {f"{its}-assessment", f"{its}-status"}
         return [x for x in docs if x["metadata"]["name"] not in gone]

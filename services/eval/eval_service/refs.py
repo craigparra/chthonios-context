@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from contextlib import contextmanager
+
 CTX_API = "context.chthonios.org/v1"
 EV_API = "eval.chthonios.org/v1"
 SKOS_API = "skos.chthonios.org/v1"
@@ -67,3 +69,39 @@ def is_support(doc: dict) -> bool:
 def literal(v):
     """A literal's value, whether given bare or as {value, datatype|language}."""
     return v.get("value") if isinstance(v, dict) and "value" in v else v
+
+
+# What an error is about
+
+# What reading a resource's own data raises when the data is wrong. A reply that isn't Chthonios's raises none of these.
+DATA_ERRORS = (ValueError, KeyError, TypeError)
+
+
+class Unusable(Exception):
+    """A rescore can't go on, because what is wrong affects every Statement."""
+
+
+class Unreadable(Exception):
+    """One resource's own data can't be read."""
+
+    def __init__(self, kind: str, name: str, reason: str):
+        super().__init__(f"{kind} {name} can't be read. {reason}")
+        self.kind, self.name, self.reason = kind, name, reason
+
+
+@contextmanager
+def reading(kind: str, name: str):
+    """Names the resource whose data is being read, when it is wrong."""
+    try:
+        yield
+    except (*DATA_ERRORS, AttributeError) as e:
+        raise Unreadable(kind, name, f"{type(e).__name__}: {e}") from e
+
+
+@contextmanager
+def shared(kind: str, ns: str | None, name: str):
+    """As `reading`, for a resource that every rescore rests on."""
+    try:
+        yield
+    except (*DATA_ERRORS, AttributeError) as e:
+        raise Unusable(f"{kind} {ns}/{name} can't be read. {type(e).__name__}: {e}") from e

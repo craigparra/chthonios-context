@@ -59,12 +59,16 @@ Eval counts them from the [ledgers](../../eval/index.md#coverage), which it find
 
 ### What can't be stored or read
 
-One resource that Chthonios refuses, or that eval can't read, stops no other. Eval names it, with the reason, in its log
-and in the `faults` of the reply to `rescore`:
+One resource that Chthonios refuses to store for its content (400, 413 or 422), or whose own data eval can't read, stops
+no other. Eval names it, with the reason, in its log and in the `faults` of the reply to `rescore`. `statement` names the
+Statement that it holds back, when that is another resource:
 
 ```json
-{"namespace": "acme", "rescored": 41, "faults": [{"kind": "Statement", "name": "…", "reason": "…"}]}
+{"namespace": "acme", "rescored": 41, "faults": [{"kind": "Evidence", "name": "…", "reason": "…", "statement": "…"}]}
 ```
+
+`rescored` counts the Statements that are scored and stored. The `CorpusAssessment` doesn't count a Statement at fault as
+accepted, and its comment says how many it leaves out. An earlier Assessment of such a Statement stays.
 
 A Statement's name can have at most 117 characters, because its Assessment is named `<statement>-assessment` and a name
 has at most 128. Eval doesn't shorten a name. A Statement whose Assessment can't be stored is never newly accepted, an
@@ -72,7 +76,9 @@ has at most 128. Eval doesn't shorten a name. A Statement whose Assessment can't
 reading one Statement's evidence leaves the Statements scored with it, its claim or its competing types, as they were.
 Each is named in turn.
 
-A server that fails, rather than refusing one resource, still stops the rescore.
+Everything else stops the rescore: a 401, 403, 404, 409 or 5xx, a reply that isn't Chthonios's JSON, and a `Heuristic`,
+`Corpus` or `Class` that can't be read. A rescore also stops, and withdraws no status, when Chthonios refuses every
+Assessment.
 
 ### Statements that are gone
 
@@ -82,6 +88,10 @@ Assessments and the gate statuses it wrote. It never deletes a status that a per
 
 A Statement that is deleted after eval has looked again, or without an event that starts a rescore, leaves its Assessment
 until the next rescore of its namespace.
+
+Eval reads twice before it takes a Statement as gone. Chthonios has no conditional delete, so one request lies between
+the last read and a delete. A Statement that is created again in that time loses its Assessment until the next rescore. A
+status that a person sets between eval's read of the status and its delete is lost.
 
 ### When to rescore by hand
 

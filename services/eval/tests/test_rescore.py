@@ -8,6 +8,7 @@ import pytest
 
 import handbook
 from eval_service import rescore as rescoring
+from eval_service.client import Chthonios, NotChthonios
 from eval_service.events import targets
 from eval_service.model import Method
 from eval_service.refs import COMPETES, CTX_API, EV_API, REFUTES, RDF_TYPE, STATUS, SUPPORTS, gate_ref
@@ -1571,7 +1572,7 @@ def test_the_rest_of_a_claim_waits_for_a_statement_that_cant_be_stored():
 
 @pytest.mark.parametrize("concept_ns, gate, after", [("eval", "auto-accepted", "insufficient"), ("context", "accepted", "accepted")])
 def test_only_eval_s_own_acceptance_is_withdrawn_from_a_statement_that_cant_be_stored(concept_ns, gate, after):
-    fake = FakeChthonios(backed(LONG) + [gate_status(LONG, gate, concept_ns)])
+    fake = FakeChthonios(backed("a", LONG) + [gate_status(LONG, gate, concept_ns)])
     Rescorer(fake, Method.default()).rescore_namespace(NS)
     assert status_of(fake, LONG) == after
 
@@ -1581,7 +1582,7 @@ def test_a_statement_that_cant_be_read_stops_no_other():
     fake, faults = FakeChthonios(backed("a", "z") + [stmt("m", ALICE, "likes", "tea"), bad, link("e2", "supports", sref("m"))]), []
     assert Rescorer(fake, Method.default()).rescore_namespace(NS, faults) == 2
     assert names_of(fake) == {"a-assessment", "z-assessment"}
-    assert [(f["kind"], f["name"]) for f in faults] == [("Statement", "m")] and "strong" in faults[0]["reason"]
+    assert [(f["kind"], f["name"], f["statement"]) for f in faults] == [("Evidence", "e2", "m")] and "strong" in faults[0]["reason"]
 
 
 def test_a_server_that_fails_still_stops_a_rescore(monkeypatch):
@@ -1669,3 +1670,146 @@ def test_a_corpus_does_not_count_the_assessment_of_a_gone_statement():
     (after,) = fake.list(EV_API, handbook.NS, "CorpusAssessment")
     for figure in ("statementsAssessed", "statementsAccepted"):
         assert after["spec"]["eval"][figure] == before["spec"]["eval"][figure]
+
+
+# A failure that affects everything is no fault of one Statement
+
+
+def all_accepted():
+    """Two Statements that eval accepted earlier."""
+    return backed("a", "z") + [gate_status("a", "auto-accepted"), gate_status("z", "auto-accepted")]
+
+
+def unchanged(fake):
+    return (status_of(fake, "a"), status_of(fake, "z")) == ("auto-accepted", "auto-accepted")
+
+
+@pytest.mark.parametrize("status", [401, 403, 404, 409, 500, 503])
+def test_writes_that_the_server_fails_or_forbids_raise(status):
+    fake, faults = FakeChthonios(all_accepted()), []
+    fake.refuses, fake.refusal = lambda d: True, status
+    with pytest.raises(httpx.HTTPStatusError):
+        Rescorer(fake, Method.default()).rescore_namespace(NS, faults)
+    assert faults == [] and unchanged(fake)
+
+
+@pytest.mark.parametrize("status", [400, 413, 422])
+def test_when_every_assessment_is_refused_the_rescore_raises_and_withdraws_nothing(status):
+    fake, faults = FakeChthonios(all_accepted()), []
+    fake.refuses, fake.refusal = lambda d: d["kind"] == "Assessment", status
+    with pytest.raises(rescoring.Unusable, match="every Assessment"):
+        Rescorer(fake, Method.default()).rescore_namespace(NS, faults)
+    assert unchanged(fake) and fake.deleted == []
+
+
+@pytest.mark.parametrize("status", [400, 403])
+def test_a_shared_listing_that_is_refused_raises(monkeypatch, status):
+    fake, faults = FakeChthonios(all_accepted()), []
+    failing(monkeypatch, fake, "list", lambda api, ns, kind: kind == "Heuristic", status)
+    with pytest.raises(httpx.HTTPStatusError):
+        Rescorer(fake, Method.default()).rescore_namespace(NS, faults)
+    assert faults == [] and unchanged(fake)
+
+
+def test_one_heuristic_that_cant_be_read_raises_and_is_named():
+    bad = {"apiVersion": EV_API, "kind": "Heuristic", "metadata": {"name": "bad-one", "namespace": "eval"}, "spec": {"eval": {"weight": "heavy"}}}
+    fake = FakeChthonios(all_accepted() + [bad])
+    with pytest.raises(rescoring.Unusable, match="Heuristic eval/bad-one"):
+        Rescorer(fake, Method.default()).rescore_namespace(NS)
+    assert unchanged(fake)
+
+
+def test_a_reply_that_isnt_json_raises():
+    def page(request):
+        return httpx.Response(200, text="<html>Sign in</html>", headers={"Content-Type": "text/html"})
+    client = Chthonios("http://iac.test/iac", http=httpx.Client(transport=httpx.MockTransport(page)))
+    with pytest.raises(NotChthonios):
+        Rescorer(client, Method.default()).rescore_namespace(NS)
+
+
+# What a Statement at fault leaves in the figures
+
+
+def test_the_corpus_leaves_out_of_the_accepted_a_statement_that_is_at_fault():
+    fake, faults = evidenced(*handbook.verdicts()), []
+    r = Rescorer(fake, Method.default())
+    r.rescore_namespace(handbook.NS)
+    (before,) = fake.list(EV_API, handbook.NS, "CorpusAssessment")
+    name = f"{ACTION}-assessment"
+    assert fake.get(EV_API, handbook.NS, "Assessment", name)["spec"]["eval"]["gate"]["name"] == "auto-accepted"
+    fake.refuses = lambda d: d["kind"] == "Assessment" and d["metadata"]["name"] == name
+    r.rescore_namespace(handbook.NS, faults)
+    (after,) = fake.list(EV_API, handbook.NS, "CorpusAssessment")
+    held = [d for d in fake.list(EV_API, handbook.NS, "Assessment") if d["spec"]["eval"]["gate"]["name"] == "auto-accepted"]
+    assert fake.get(EV_API, handbook.NS, "Assessment", name) is not None      # the old record stays
+    assert after["spec"]["eval"]["statementsAccepted"] == len(held) - 1 < before["spec"]["eval"]["statementsAccepted"]
+    assert "1 Statement" in after["spec"]["rdfs"]["comment"]["value"]
+
+
+def test_a_refused_rewrite_of_a_held_statement_is_a_fault():
+    fake, faults, seen = FakeChthonios(backed("a", LONG, claim="c1") + backed("z")[1:]), [], []
+
+    def refuses(d):
+        if d["kind"] != "Assessment":
+            return False
+        seen.append(d["metadata"]["name"])
+        name = d["metadata"]["name"]
+        return len(name) > 128 or (name == "a-assessment" and seen.count(name) > 2)
+    fake.refuses = refuses
+    assert Rescorer(fake, Method.default()).rescore_namespace(NS, faults) == 1
+    assert ("Statement", "a") in [(f["kind"], f["name"]) for f in faults]
+
+
+def test_a_corpus_fault_names_the_corpus():
+    fake, faults = evidenced(), []
+    (corpus,) = fake.list(EV_API, handbook.NS, "Corpus")
+    odd = {"apiVersion": EV_API, "kind": "Assessment", "metadata": {"name": "odd-assessment", "namespace": handbook.NS}, "spec": {}}
+    fake._put(odd)      # no figures can be made of this
+    Rescorer(fake, Method.default()).rescore_namespace(handbook.NS, faults)
+    assert [(f["kind"], f["name"]) for f in faults] == [("Corpus", corpus["metadata"]["name"])]
+
+
+# Which resource is at fault
+
+
+@pytest.mark.parametrize("break_it", [lambda d: d["metadata"].update(annotations=["not", "a", "map"]),
+                                      lambda d: d["spec"]["subject"].update(name=5)])
+def test_a_statement_whose_own_data_is_wrong_is_named(break_it):
+    bad = stmt("m", ALICE, RDF_TYPE, cls("foaf", "Person"))
+    bad = json.loads(json.dumps(bad))
+    break_it(bad)
+    fake, faults = FakeChthonios(backed("a") + [bad, evidence("e2", "model"), link("e2", "supports", sref("m"))]), []
+    assert Rescorer(fake, Method.default()).rescore_namespace(NS, faults) == 1
+    assert [(f["kind"], f["name"]) for f in faults] == [("Statement", "m")] and names_of(fake) == {"a-assessment"}
+
+
+@pytest.mark.parametrize("spec", [{"eval": "text"}, {"eval": {"strength": [1, 2], "basedOn": ref(EV_API, "eval", "Basis", "model")}}])
+def test_evidence_that_cant_be_read_is_named_with_the_statement_it_holds_back(spec):
+    bad = {"apiVersion": EV_API, "kind": "Evidence", "metadata": {"name": "e2", "namespace": NS}, "spec": spec}
+    fake, faults = FakeChthonios(backed("a") + [stmt("m", ALICE, "likes", "tea"), bad, link("e2", "supports", sref("m"))]), []
+    Rescorer(fake, Method.default()).rescore_namespace(NS, faults)
+    assert [(f["kind"], f["name"], f["statement"]) for f in faults] == [("Evidence", "e2", "m")]
+
+
+# Gone needs two reads that agree
+
+
+def test_one_missing_reply_deletes_nothing(monkeypatch):
+    fake, missed = FakeChthonios(all_accepted()), set()
+    r = Rescorer(fake, Method.default())
+    r.rescore_namespace(NS)
+    read = fake.get
+
+    def flaky(api, ns, kind, name):
+        if api == CTX_API and name in ("a", "z") and name not in missed:
+            missed.add(name)
+            return None
+        return read(api, ns, kind, name)
+    monkeypatch.setattr(fake, "get", flaky)
+    assert r.rescore_namespace(NS) == 2
+    assert fake.deleted == [] and missed == {"a", "z"}
+
+
+def test_a_statement_that_is_gone_is_not_counted_as_rescored():
+    fake = FakeChthonios(backed("a") + [link("e1", "supports", sref("gone"))])
+    assert Rescorer(fake, Method.default()).rescore_namespace(NS) == 1
