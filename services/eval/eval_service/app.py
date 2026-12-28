@@ -39,8 +39,8 @@ def create_app(rescorer, debouncer: Debouncer, on_start=None, similar=None, chec
     app = FastAPI(title="chthonios eval", lifespan=lifespan)
 
     @app.exception_handler(Unusable)
-    def unusable(request: Request, e: Unusable):
-        return JSONResponse({"error": str(e), "faults": e.faults}, status_code=500)
+    def unusable(request: Request, e: Unusable):      # Chthonios passes a verb's reply body on for a 400, and not for a 500
+        return JSONResponse({"error": str(e), "faults": e.faults}, status_code=400)
 
     @app.post("/events")
     async def events(request: Request):

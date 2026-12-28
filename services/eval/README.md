@@ -79,7 +79,7 @@ Each is named in turn.
 Everything else stops the rescore: a 401, 403, 404, 409 or 5xx, a reply that isn't Chthonios's JSON, and a `Heuristic`,
 `Corpus` or `Class` that can't be read. A rescore also stops, and withdraws no status, when Chthonios refuses every
 Assessment. For a `Heuristic`, `Corpus` or `Class` that can't be read, and for Assessments that are all refused, the reply
-is a 500 with the reason in `error`, and `faults` names each one. When every Assessment is refused, a rescore of a
+is a 400 with the reason in `error`, and `faults` names each one. When every Assessment is refused, a rescore of a
 namespace still clears what gone Statements left.
 
 ### Statements that are gone

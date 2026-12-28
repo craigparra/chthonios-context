@@ -320,5 +320,5 @@ def test_a_rescore_that_stops_says_why(path, docs, kind, name):
     rescorer = Rescorer(FakeChthonios(docs), Method.default())
     client = TestClient(create_app(rescorer, Debouncer(60.0, rescorer.rescore)), raise_server_exceptions=False)
     r = client.post("/verbs", json={}, headers=verb("rescore", ns=NS)) if path == "verbs" else client.post(f"/rescore?namespace={NS}")
-    assert r.status_code == 500 and name in r.json()["error"] + r.json()["faults"][0]["name"]
+    assert r.status_code == 400 and name in r.json()["error"] + r.json()["faults"][0]["name"]
     assert [(f["kind"], f["name"]) for f in r.json()["faults"]] == [(kind, name)]
