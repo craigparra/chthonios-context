@@ -93,13 +93,18 @@ def load(client, ns: str | None) -> Corpus | None:
     return Corpus(current[0] if len(current) == 1 else None, closed, tuple(sources), frozenset(members))
 
 
+def ledger_file(source: Source) -> str | None:
+    """The name of the ledger for exactly this version of a source. None when the source can't be read."""
+    return None if source.data is None else f"{source.file}.{hashlib.sha256(source.data).hexdigest()[:8]}.ledger.json"
+
+
 def ledger(client, source: Source) -> list[dict] | str:
     """The units in the ledger for exactly this version of a source, or what is wrong."""
     name = source.member["name"]
     if source.data is None:
         return f"{name} can't be read"
     digest = hashlib.sha256(source.data).hexdigest()
-    data = client.document(source.member["namespace"], f"{source.file}.{digest[:8]}.ledger.json")
+    data = client.document(source.member["namespace"], ledger_file(source))
     if data is None:
         return f"{name} has no ledger for its current version"
     try:

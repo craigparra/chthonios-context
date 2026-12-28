@@ -120,10 +120,12 @@ before it accepts anything new. A Statement that has lost all its evidence keeps
 until it is rescored.
 
 If the checks can't be read, eval logs the error and still writes every score. A Statement with a claim stays accepted if it
-was and its evidence still allows it, and no other claim is accepted, even if no ledger has it, because eval can't tell. A
-Statement without a claim, and a type, don't wait. The Assessment's `rdfs:comment` says that the checks couldn't be read. The
-`CorpusAssessment` has no figures from units or checks, `agentChecks` is `not-run`, and no `CorpusGap` is written or deleted. In a namespace with no
-verdicts, a Statement's source that can't be read affects only that Statement and the rest of its claim.
+was and its evidence still allows it, and no other claim is accepted, even if no ledger has it, because eval can't tell. If
+only the list of verdicts fails, and Chthonios answers 404 for the ledger of every source, there are no checks, and claims
+are scored without them. A Statement without a claim, and a type, don't wait. The Assessment's `rdfs:comment` says that the
+checks couldn't be read. The `CorpusAssessment` has no figures from units or checks, `agentChecks` is `not-run`, and no
+`CorpusGap` is written or deleted. In a namespace with no verdicts, a Statement's source that can't be read affects only
+that Statement and the rest of its claim.
 
 Eval and the toolkit can differ on a text over 8 KB. The toolkit's report calls it unchecked, but its verdict can count as
 current here.
@@ -142,9 +144,9 @@ What the checks held back stays `insufficient` when there is no check any more, 
 - the namespace has no corpus, or several current ones
 - the document part that the Statement names as its source is deleted
 
-Eval knows by the `evidenceGate` in the stored Assessment. The comment then says that its check can't be found. This also holds
-for a new Statement that was held back only because the checks couldn't be read, even if no ledger has its claim. To release it,
-do one of these:
+Eval knows by the `evidenceGate` in the stored Assessment. The comment then says that its check can't be found. This also
+holds for a new Statement that was held back only because the checks couldn't be read, even if none of the corpus's ledgers
+has its claim. To release it, do one of these:
 
 - Upload a ledger, and have the corpus checked.
 - Have a person accept it.

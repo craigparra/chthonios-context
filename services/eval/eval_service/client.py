@@ -31,6 +31,10 @@ class Chthonios:
         r.raise_for_status()
         return r.content
 
+    def absent(self, ns: str, name: str) -> bool:
+        """Whether the server says that it has no such document. `document` gives None for one it may not read, too."""
+        return self.http.get(f"{self.base}/documents/{quote(ns)}/{quote(name)}").status_code == 404
+
     def _paged(self, url: str, params: list[tuple[str, str]]) -> list[dict]:
         out, offset = [], 0
         while True:

@@ -1251,13 +1251,57 @@ def test_a_check_that_disappears_releases_nothing(change, docs, back):
 
 
 def test_what_a_fault_held_back_waits_for_a_check_or_a_person(monkeypatch):
-    fake = without_a_ledger(evidenced())
+    fake = added(evidenced(), "new", claim="s09-c01")       # no ledger has its claim, but there is a ledger
     with monkeypatch.context() as m:
         failing(m, fake, "list", is_verdict)
         rescore(fake)
-    assert gate_and_note(fake) == ("insufficient", HELD_UNREAD)
+    assert gate_and_note(fake, "new") == ("insufficient", HELD_UNREAD)
     rescore(fake)
-    assert gate_and_note(fake) == ("insufficient", NOT_FOUND)
+    assert gate_and_note(fake, "new") == ("insufficient", NOT_FOUND)
+
+
+def test_without_any_ledger_a_failed_list_of_verdicts_is_no_fault_of_the_checks(monkeypatch):
+    fake = without_a_ledger(evidenced())
+    with monkeypatch.context() as m:
+        failed = failing(m, fake, "list", is_verdict)
+        rescore(fake)
+        assert len(failed) == 1 and gate_and_note(fake) == ("auto-accepted", "")
+        assert "has no ledger for its current version" in corpus_assessment(fake)[1]
+    rescore(fake)
+    assert gate_and_note(fake) == ("auto-accepted", "")
+
+
+def test_without_any_ledger_a_failed_list_of_verdicts_releases_nothing(monkeypatch):
+    fake = rescore(evidenced())
+    _no_ledger(fake)
+    failing(monkeypatch, fake, "list", is_verdict)
+    for _ in range(2):
+        rescore(fake)
+        assert gate_and_note(fake) == ("insufficient", NOT_FOUND)
+
+
+def _ledger_refused(fake, ns, file):
+    """Chthonios answers 403 for the ledger, which `document` gives as None, as it does a missing one."""
+    _gone(fake, ns, file)
+    fake.refused.add((ns, f"{file}.{hashlib.sha256(fake.documents[(ns, file)]).hexdigest()[:8]}.ledger.json"))
+
+
+@pytest.mark.parametrize("change", [_malformed, _refused, _ledger_refused, lambda *given: None])
+def test_one_ledger_that_is_not_absent_keeps_the_checks_unread(monkeypatch, change):
+    fake = members("ab")
+    _gone(fake, "n", "a.md")
+    change(fake, "n", "b.md")
+    failing(monkeypatch, fake, "list", is_verdict)
+    assert member_gates(fake, "ab") == ["insufficient", "insufficient"]
+    assert member_note(fake, "a").endswith(HELD_UNREAD)
+
+
+def test_a_ledger_that_cannot_be_looked_for_again_keeps_the_checks_unread(monkeypatch):
+    fake = without_a_ledger(evidenced())
+    failing(monkeypatch, fake, "list", is_verdict)
+    failing(monkeypatch, fake, "absent", is_ledger)
+    rescore(fake)
+    assert gate_and_note(fake) == ("insufficient", HELD_UNREAD)
 
 
 def test_a_statement_changed_in_a_claim_never_checked_keeps_its_acceptance():

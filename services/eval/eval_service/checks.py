@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import logging
 import re
 from collections.abc import Callable
 from dataclasses import dataclass
@@ -14,8 +15,10 @@ from functools import cache
 
 import httpx
 
-from .corpus import Corpus, ledger
+from .corpus import Corpus, Source, ledger, ledger_file
 from .refs import CLAIM, CTX_API, EV_API, is_ref, literal, ref_key
+
+log = logging.getLogger("eval")
 
 SOURCE = "context.chthonios.org/source"
 REVISION = "iac.chthonios.org/revision"
@@ -185,6 +188,17 @@ def _judged(verdicts: dict[str, dict], members: set[str]) -> set[str]:
     return found
 
 
+def _verdicts(client, ns: str, sources: list[Source]) -> list[dict]:
+    """The namespace's Verdicts. When they can't be listed and no source has a ledger, there are none that count."""
+    try:
+        return client.list(EV_API, ns, "Verdict") if sources else []
+    except Exception:
+        if not all((file := ledger_file(s)) and client.absent(s.member["namespace"], file) for s in sources):
+            raise
+        log.warning("couldn't list the verdicts of %s, which has no ledger", ns, exc_info=True)
+        return []
+
+
 def load(client, corpus: Corpus, ns: str) -> Checks:
     """The checks of the corpus's current version. Statements are listed only when there is a Verdict to compare."""
     sources = [s for s in corpus.sources if ref_key(s.member) in corpus.members] if corpus.current else []
@@ -195,7 +209,7 @@ def load(client, corpus: Corpus, ns: str) -> Checks:
         return names.get(whole(source))
 
     usable = [(s, units) for s in sources if s.text is not None and not isinstance(units := ledger(client, s), str)]
-    verdicts = {v["metadata"]["name"].lower(): v for v in client.list(EV_API, ns, "Verdict")} if sources else {}
+    verdicts = {v["metadata"]["name"].lower(): v for v in _verdicts(client, ns, sources)}
     made: dict[tuple[str, str], list[dict]] = {}     # the Statements of each claim, by member name and claim id
     for st in client.list(CTX_API, ns, "Statement") if verdicts and usable else []:
         if (told := made_from(st)) and (member := owner(told[1])):

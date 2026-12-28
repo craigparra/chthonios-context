@@ -11,7 +11,7 @@ class FakeChthonios:
     def __init__(self, docs=()):
         self.docs = {}
         self.applied, self.deleted = [], []
-        self.documents, self.reads = {}, []
+        self.documents, self.reads, self.refused = {}, [], set()
         for d in docs:
             self._put(d)
 
@@ -46,3 +46,6 @@ class FakeChthonios:
     def document(self, ns, name):
         self.reads.append((ns, name))
         return self.documents.get((ns, name))
+
+    def absent(self, ns, name):
+        return (ns, name) not in self.documents and (ns, name) not in self.refused

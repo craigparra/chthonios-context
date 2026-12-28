@@ -67,6 +67,12 @@ def test_delete_tolerates_missing():
     c.delete("eval.chthonios.org/v1", "acme", "Assessment", "gone-assessment")
 
 
+def test_only_a_document_the_server_does_not_have_is_absent():
+    for status, absent in ((404, True), (403, False), (200, False), (500, False)):
+        c = client_with(lambda req: httpx.Response(status))
+        assert c.absent("acme", "a b.md.ledger.json") is absent
+
+
 def test_document_reads_bytes_and_a_missing_one_is_none():
     def handler(req):
         return httpx.Response(200, content=b"caf\xc3\xa9") if req.url.raw_path == b"/iac/documents/acme/a%20b.md" else httpx.Response(404)
