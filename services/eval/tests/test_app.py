@@ -322,3 +322,69 @@ def test_a_rescore_that_stops_says_why(path, docs, kind, name):
     r = client.post("/verbs", json={}, headers=verb("rescore", ns=NS)) if path == "verbs" else client.post(f"/rescore?namespace={NS}")
     assert r.status_code == 400 and name in r.json()["error"] + r.json()["faults"][0]["name"]
     assert [(f["kind"], f["name"]) for f in r.json()["faults"]] == [(kind, name)]
+
+
+def debounced(monkeypatch, delay=2.0):
+    """A debouncer on a clock that the test moves, the targets it ran, and what its thread does."""
+    clock, ran = [100.0], []
+    monkeypatch.setattr(worker, "time", SimpleNamespace(monotonic=lambda: clock[0]))
+    deb = Debouncer(delay, ran.append)
+
+    def step():
+        if t := deb._take(everything=False):
+            deb._handle(t)
+    return clock, ran, deb, step
+
+
+def statements(n):
+    return [{**T, "name": f"s{i}"} for i in range(n)]
+
+
+def test_a_namespace_that_has_waited_takes_its_turn_before_more_statements(monkeypatch):
+    clock, ran, deb, step = debounced(monkeypatch)
+    deb.add(CORPUS, 30.0)
+    waiting = statements(40)
+    for t in waiting:
+        deb.add(t)
+    clock[0] += 30
+    for _ in range(15):     # 4 s each, so the namespace has been due for less than a minute
+        step()
+        clock[0] += 4
+    assert ran == waiting[:15]
+    step()
+    step()
+    assert ran[15:] == [CORPUS, waiting[15]]
+
+
+def test_a_namespace_that_is_written_to_again_keeps_its_place(monkeypatch):
+    clock, ran, deb, step = debounced(monkeypatch)
+    deb.add(CORPUS, 30.0)
+    for t in statements(100):
+        deb.add(t)
+    clock[0] += 30
+    for _ in range(4):      # a verdict every 40 s, so it is due again before it has waited a minute
+        deb.add(CORPUS, 30.0)
+        for _ in range(10):
+            step()
+            clock[0] += 4
+    assert ran.count(CORPUS) == 1
+
+
+def test_a_namespace_waits_for_its_quiet_period_however_long_it_is_written_to(monkeypatch):
+    clock, ran, deb, step = debounced(monkeypatch)
+    for t in statements(100):
+        deb.add(t)
+    for _ in range(50):
+        deb.add(CORPUS, 30.0)
+        step()
+        clock[0] += 4
+    assert CORPUS not in ran
+
+
+def test_a_flush_still_runs_the_statements_before_a_namespace_that_has_waited(monkeypatch):
+    clock, ran, deb, step = debounced(monkeypatch)
+    deb.add(CORPUS, 30.0)
+    deb.add(T)
+    clock[0] += 500
+    deb.flush()
+    assert ran == [T, CORPUS]

@@ -12,33 +12,47 @@ from .refs import ref_key
 
 log = logging.getLogger("eval.worker")
 
+# How long a namespace that is due waits for single targets before it takes its turn, in seconds.
+PATIENCE = 60.0
+
 
 class Debouncer:
     def __init__(self, delay: float, handle: Callable[[dict], object]):
         self.delay, self.handle = delay, handle
-        self._due: dict[str, tuple[float, dict]] = {}
+        self._due: dict[str, tuple[float, float, dict]] = {}    # when it is due, since when it has waited, and what
         self._lock = threading.Lock()
         self._stop = threading.Event()
         self._thread: threading.Thread | None = None
 
     def add(self, target: dict, delay: float | None = None) -> None:
         with self._lock:
-            self._due[ref_key(target)] = (time.monotonic() + (self.delay if delay is None else delay), target)
+            now, key = time.monotonic(), ref_key(target)
+            due = now + (self.delay if delay is None else delay)
+            waited = self._due.get(key)
+            # What was already due keeps its place, though it waits for a new quiet period.
+            since = waited[1] if waited and waited[1] <= now else due
+            self._due[key] = (due, since, target)
 
     def pending(self) -> int:
         with self._lock:
             return len(self._due)
 
     def _take(self, everything: bool) -> dict | None:
-        """The next target to run: namespaces last, because they are slow and a lost evidence link needs a person to repair
-        it, then by due time. The rest stays, so it isn't lost when eval stops."""
+        """The next target to run: single targets before namespaces, because a namespace is slow and a lost evidence link
+        needs a person to repair it, then by due time. A namespace that has waited for PATIENCE goes first, so that
+        many links don't hold it back. A flush keeps it last. The rest stays, so it isn't lost when eval stops."""
         now = time.monotonic()
         with self._lock:
-            ready = [k for k, (due, _) in self._due.items() if everything or due <= now]
+            ready = [k for k, (due, _, _) in self._due.items() if everything or due <= now]
             if not ready:
                 return None
-            key = min(ready, key=lambda k: (self._due[k][1]["kind"] == "Namespace", self._due[k][0]))
-            return self._due.pop(key)[1]
+
+            def turn(k):
+                due, since, target = self._due[k]
+                if target["kind"] != "Namespace":
+                    return 1, due
+                return (0, since) if not everything and now - since >= PATIENCE else (2, due)
+            return self._due.pop(min(ready, key=turn))[2]
 
     def _handle(self, target: dict) -> None:
         try:

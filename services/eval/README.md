@@ -32,7 +32,8 @@ Two kinds of Statement don't do that, whatever annotations they have. An evidenc
 `context:status` rescores nothing, because eval writes those itself.
 
 Eval runs one rescore at a time, so evidence links that arrive during a long one wait until it ends. They aren't
-lost, unless eval stops first.
+lost, unless eval stops first. Evidence links go before namespaces. A namespace whose rescore has been due for a minute
+takes its turn before more of them, so that many links don't hold it back.
 
 Eval always scores what is stored, not what the event says. Repeated, late or reordered events do no harm. A lost event
 is not retried. The `rescore` verb repairs it.
