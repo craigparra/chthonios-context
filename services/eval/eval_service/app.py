@@ -17,7 +17,7 @@ from fastapi.responses import JSONResponse
 from .client import Chthonios
 from .events import targets
 from .model import Method
-from .refs import CTX_API, ref_key
+from .refs import CTX_API, Unusable, ref_key
 from .rescore import Rescorer
 from .similar import Similar
 from .worker import Debouncer
@@ -37,6 +37,10 @@ def create_app(rescorer, debouncer: Debouncer, on_start=None, similar=None, chec
         debouncer.flush()
 
     app = FastAPI(title="chthonios eval", lifespan=lifespan)
+
+    @app.exception_handler(Unusable)
+    def unusable(request: Request, e: Unusable):
+        return JSONResponse({"error": str(e), "faults": e.faults}, status_code=500)
 
     @app.post("/events")
     async def events(request: Request):

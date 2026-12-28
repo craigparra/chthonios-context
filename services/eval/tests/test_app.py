@@ -6,8 +6,13 @@ from fastapi.testclient import TestClient
 
 from eval_service import app as service, worker
 from eval_service.app import create_app
+from eval_service.model import Method
+from eval_service.refs import EV_API
+from eval_service.rescore import Rescorer
 from eval_service.worker import Debouncer
+from fake_client import FakeChthonios
 from test_events import CORPUS, H, LINK, T, claimed, headers, resource, written
+from test_rescore import NS, backed
 
 
 class Recorder:
@@ -304,3 +309,16 @@ def test_a_rescore_names_what_is_at_fault(path):
     rec.rescore_namespace = lambda ns, faults=None: (faults.append(fault), 3)[1]
     r = client.post("/verbs", json={}, headers=verb("rescore", ns="acme")) if path == "verbs" else client.post("/rescore?namespace=acme")
     assert r.status_code == 200 and r.json() == {"namespace": "acme", "rescored": 3, "faults": [fault]}
+
+
+@pytest.mark.parametrize("path", ["verbs", "rescore"])
+@pytest.mark.parametrize("docs, kind, name", [
+    (backed("a") + [{"apiVersion": EV_API, "kind": "Heuristic", "metadata": {"name": "bad-one", "namespace": "eval"},
+                     "spec": {"eval": {"weight": "heavy"}}}], "Heuristic", "bad-one"),
+    (backed("l" * 118), "Statement", "l" * 118)])
+def test_a_rescore_that_stops_says_why(path, docs, kind, name):
+    rescorer = Rescorer(FakeChthonios(docs), Method.default())
+    client = TestClient(create_app(rescorer, Debouncer(60.0, rescorer.rescore)), raise_server_exceptions=False)
+    r = client.post("/verbs", json={}, headers=verb("rescore", ns=NS)) if path == "verbs" else client.post(f"/rescore?namespace={NS}")
+    assert r.status_code == 500 and name in r.json()["error"] + r.json()["faults"][0]["name"]
+    assert [(f["kind"], f["name"]) for f in r.json()["faults"]] == [(kind, name)]

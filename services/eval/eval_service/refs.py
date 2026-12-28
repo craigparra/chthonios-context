@@ -78,7 +78,11 @@ DATA_ERRORS = (ValueError, KeyError, TypeError)
 
 
 class Unusable(Exception):
-    """A rescore can't go on, because what is wrong affects every Statement."""
+    """A rescore can't go on, because what is wrong affects every Statement. `faults` names what is wrong."""
+
+    def __init__(self, message: str, *faults: dict):
+        super().__init__(message)
+        self.faults = list(faults)
 
 
 class Unreadable(Exception):
@@ -104,4 +108,5 @@ def shared(kind: str, ns: str | None, name: str):
     try:
         yield
     except (*DATA_ERRORS, AttributeError) as e:
-        raise Unusable(f"{kind} {ns}/{name} can't be read. {type(e).__name__}: {e}") from e
+        reason = f"{type(e).__name__}: {e}"
+        raise Unusable(f"{kind} {ns}/{name} can't be read. {reason}", {"kind": kind, "name": name, "reason": reason}) from e

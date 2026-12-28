@@ -1813,3 +1813,35 @@ def test_one_missing_reply_deletes_nothing(monkeypatch):
 def test_a_statement_that_is_gone_is_not_counted_as_rescored():
     fake = FakeChthonios(backed("a") + [link("e1", "supports", sref("gone"))])
     assert Rescorer(fake, Method.default()).rescore_namespace(NS) == 1
+
+
+# A status is read just before it is written
+
+
+@pytest.mark.parametrize("names", [(LONG, "z"), ("a", "z")])
+def test_a_status_that_a_person_sets_during_a_rescore_stays(monkeypatch, names):
+    first, other = names
+    old = [gate_status(first, "auto-accepted")] if first == LONG else []
+    fake = FakeChthonios(backed(*names) + old)
+    apply = fake.apply
+
+    def meanwhile(docs):
+        apply([d for d in docs if d["metadata"]["name"] != f"{LONG}-assessment"])
+        # Long names: while the other is scored. Otherwise: after the status was read, as its Assessment is stored.
+        if any(d["metadata"]["name"] == f"{other if first == LONG else first}-assessment" for d in docs):
+            fake._put(gate_status(first, "accepted", "context"))
+        apply([d for d in docs if d["metadata"]["name"] == f"{LONG}-assessment"])
+    monkeypatch.setattr(fake, "apply", meanwhile)
+    Rescorer(fake, Method.default()).rescore_namespace(NS, [])
+    assert status_of(fake, first) == "accepted"
+
+
+# A rescore that stops says why, and still clears what is gone
+
+
+def test_when_every_assessment_is_refused_the_leftovers_are_still_cleared():
+    fake = FakeChthonios(backed(LONG) + left_over("gone"))
+    with pytest.raises(rescoring.Unusable) as stopped:
+        Rescorer(fake, Method.default()).rescore_namespace(NS)
+    assert fake.get(EV_API, NS, "Assessment", "gone-assessment") is None
+    assert [(f["kind"], f["name"]) for f in stopped.value.faults] == [("Statement", LONG)]

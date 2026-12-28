@@ -11,6 +11,7 @@ from __future__ import annotations
 import logging
 import threading
 import time
+from contextlib import contextmanager
 from dataclasses import replace
 from datetime import datetime, timezone
 
@@ -98,7 +99,7 @@ class Rescorer:
         self._faulty: set[str] = set()      # the keys of the Statements held back by a fault
         self._scored: set[str] = set()      # the keys of the Statements whose Assessment is stored
         self._refusal: str | None = None    # why an Assessment was refused
-        self._withdrawals: list[tuple[str, dict]] = []  # for Statements with no record, each with its key
+        self._withdrawals: list[dict] = []  # the Statements with no record, whose acceptance by eval is to be withdrawn
 
     @property
     def method_label(self) -> str:
@@ -232,14 +233,15 @@ class Rescorer:
                 return []
             self._reset()
             self.ensure_method()
-            if target.get("kind") == "Evidence":
-                docs, done = [], set()
-                for st in self._statements_under(target):
-                    if ref_key(st) not in done:
-                        docs += self._rescore_one(st, done)
-            else:
-                docs = self._rescore_one(target, set())
-            return docs + self._withdraw()
+            with self._naming_what_stops_it():
+                if target.get("kind") == "Evidence":
+                    docs, done = [], set()
+                    for st in self._statements_under(target):
+                        if ref_key(st) not in done:
+                            docs += self._rescore_one(st, done)
+                else:
+                    docs = self._rescore_one(target, set())
+                return docs + self._withdraw()
 
     def rescore_namespace(self, ns: str, faults: list | None = None) -> int:
         """How many Statements it scored and stored. `faults` is given what couldn't be stored or read."""
@@ -250,10 +252,11 @@ class Rescorer:
             self._corpora, self._checks = {}, {}
             self._reset()
             try:
-                self._rescore_links(ns)
-                self._withdraw()
-                self._sweep(ns)     # before the corpus is counted
-                self._assess_corpus(ns)
+                with self._naming_what_stops_it():
+                    self._rescore_links(ns)
+                    self._sweep(ns)     # before the corpus is counted, and whether or not an Assessment could be stored
+                    self._withdraw()
+                    self._assess_corpus(ns)
                 return len(self._scored - self._faulty)
             finally:
                 self._graphs = None
@@ -261,6 +264,15 @@ class Rescorer:
                     faults += self._faults
 
     # What can't be stored or read
+
+    @contextmanager
+    def _naming_what_stops_it(self):
+        """Gives an Unusable the faults found before it too."""
+        try:
+            yield
+        except Unusable as e:
+            e.faults = self._faults + e.faults
+            raise
 
     def _fault(self, kind: str, ns: str | None, name: str, reason: str, statement: str | None = None) -> None:
         """Names a resource at fault. `statement` is the Statement it holds back, when that is another resource."""
@@ -300,19 +312,32 @@ class Rescorer:
         if self._refusal and not self._scored:
             raise Unusable(f"Chthonios refused every Assessment. {self._refusal}")
         pending, self._withdrawals = self._withdrawals, []
-        if not pending:
-            return []
-        refused = {ref_key(of(st)): (st, reason) for st, reason in self._store([st for _, st in pending])}
         written = []
-        for _, st in pending:
-            ns, its = st["metadata"].get("namespace"), st["spec"]["subject"]["name"]
-            if ref_key(of(st)) in refused:
-                self._fault("Statement", ns, its, f"its status can't be stored. {refused[ref_key(of(st))][1]}")
-            elif self._statement(ns, its) is None:
+        for doc in pending:
+            st = self._set_status(doc, "insufficient", withdrawing=True)
+            if not st:
+                continue
+            ns, its = doc["metadata"].get("namespace"), doc["metadata"]["name"]
+            if self._statement(ns, its) is None:
                 self._forget(ns, its)
             else:
                 written.append(st)
         return written
+
+    def _set_status(self, doc: dict, g: str, withdrawing: bool = False) -> dict | None:
+        """Writes the gate as the Statement's status, and returns what it wrote. The status is read just before, so that
+        one that a person has set stays. A withdrawal changes only a status that is eval's."""
+        existing = self._current_status(doc)
+        if withdrawing and not self._eval_gate(existing):
+            return None
+        st = self._status(doc, g, existing)
+        if st is None:
+            return None
+        for _, reason in self._store([st]):
+            self._fault("Statement", doc["metadata"].get("namespace"), doc["metadata"]["name"],
+                        f"its status can't be stored. {reason}")
+            return None
+        return st
 
     # What a Statement that is gone leaves
 
@@ -702,13 +727,12 @@ class Rescorer:
         statuses = []
         for key, d in group.items():
             if key not in refused:
-                if st := self._status(d, gates[key], status[key]):
+                # What was read before the scoring says whether there may be something to write.
+                if self._status(d, gates[key], status[key]) and (st := self._set_status(d, gates[key])):
                     statuses.append(st)
             # Nothing new is accepted without its record, and eval's own earlier gate is withdrawn.
-            elif self._eval_gate(status[key]) and (st := self._status(d, "insufficient", status[key])):
-                self._withdrawals.append((key, st))
-        for st, reason in self._store(statuses) if statuses else []:
-            self._fault("Statement", ns, st["spec"]["subject"]["name"], f"its status can't be stored. {reason}")
+            elif self._eval_gate(status[key]):
+                self._withdrawals.append(d)
         docs = [a for key, a in assessments.items() if key not in refused] + statuses
         # A Statement can be deleted while it is scored, so look again after writing.
         gone = set()

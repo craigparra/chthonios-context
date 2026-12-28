@@ -78,7 +78,9 @@ Each is named in turn.
 
 Everything else stops the rescore: a 401, 403, 404, 409 or 5xx, a reply that isn't Chthonios's JSON, and a `Heuristic`,
 `Corpus` or `Class` that can't be read. A rescore also stops, and withdraws no status, when Chthonios refuses every
-Assessment.
+Assessment. For a `Heuristic`, `Corpus` or `Class` that can't be read, and for Assessments that are all refused, the reply
+is a 500 with the reason in `error`, and `faults` names each one. When every Assessment is refused, a rescore of a
+namespace still clears what gone Statements left.
 
 ### Statements that are gone
 
@@ -91,7 +93,7 @@ until the next rescore of its namespace.
 
 Eval reads twice before it takes a Statement as gone. Chthonios has no conditional delete, so one request lies between
 the last read and a delete. A Statement that is created again in that time loses its Assessment until the next rescore. A
-status that a person sets between eval's read of the status and its delete is lost.
+status that a person sets between eval's read of the status and its write or delete is lost.
 
 ### When to rescore by hand
 
