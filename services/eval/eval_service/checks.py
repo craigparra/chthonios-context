@@ -108,6 +108,12 @@ class Checks:
     units: dict[str, list[dict]]            # by member name, for the members with a usable ledger
     owner: Callable[[str], str | None]      # the name of the member that a source annotation belongs to
     unread: bool = False                    # reading them failed, so they say nothing
+    lost: frozenset[str] = frozenset()      # the members with a Verdict but no usable ledger, so their checks can't be read
+
+    def is_lost(self, doc: dict) -> bool:
+        """Whether a Statement's claim belongs to a member whose checks can't be read. A type isn't checked."""
+        made_from = _made_from(doc) if self.lost else None
+        return made_from is not None and not _is_type(doc) and self.owner(made_from[1]) in self.lost
 
     def of(self, doc: dict) -> Check | None:
         """The whole claim's check, for a Statement: the worst of the claim's own and its units'. None if no ledger
@@ -157,14 +163,23 @@ def _owner(client, members: list[dict]) -> Callable[[str], str | None]:
     return owner
 
 
+def _judged(verdicts: dict[str, dict], members: set[str]) -> set[str]:
+    """The members that a Verdict is about, by its name. One member's name can begin another's, so the longest that fits counts."""
+    found = set()
+    for name in verdicts:
+        fits = [m for m in members for question in PASSING if name.startswith(f"{question}-{m}-".lower())]
+        found |= {max(fits, key=len)} if fits else set()
+    return found
+
+
 def load(client, corpus: Corpus, ns: str) -> Checks:
     """The checks of the corpus's current version. Statements are listed only when there is a Verdict to compare."""
     sources = [s for s in corpus.sources if ref_key(s.member) in corpus.members] if corpus.current else []
     owner = _owner(client, [s.member for s in sources])
     usable = [(s, units) for s in sources if s.text is not None and not isinstance(units := ledger(client, s), str)]
-    verdicts = {v["metadata"]["name"].lower(): v for v in client.list(EV_API, ns, "Verdict")} if usable else {}
+    verdicts = {v["metadata"]["name"].lower(): v for v in client.list(EV_API, ns, "Verdict")} if sources else {}
     made: dict[tuple[str, str], list[dict]] = {}     # the Statements of each claim, by member name and claim id
-    for st in client.list(CTX_API, ns, "Statement") if verdicts else []:
+    for st in client.list(CTX_API, ns, "Statement") if verdicts and usable else []:
         if (made_from := _made_from(st)) and (member := owner(made_from[1])):
             made.setdefault((member, made_from[0]), []).append(st)
 
@@ -190,4 +205,7 @@ def load(client, corpus: Corpus, ns: str) -> Checks:
             if u["state"] == "claimed":
                 claims = {*(u.get("claims") or ()), *(u.get("citedBy") or ())}
                 complete[member, u["id"]] = check("complete", f"unit {u['id']}", u["id"], [u], claims)
-    return Checks(faithful, complete, {s.member["name"]: units for s, units in usable}, owner)
+    units = {s.member["name"]: units for s, units in usable}
+    # Earlier members are named too, so that a Verdict on one isn't taken for a member whose name begins the same.
+    lost = _judged(verdicts, {s.member["name"] for s in corpus.sources}) & {s.member["name"] for s in sources} - set(units)
+    return Checks(faithful, complete, units, owner, lost=frozenset(lost))

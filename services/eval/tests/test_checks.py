@@ -382,6 +382,25 @@ def test_two_members_with_the_same_claim_id():
     assert [found.of(fake.get(CTX_API, "n", "Statement", f"{m}-s")).state for m in "ab"] == [PASSED, NEVER]
 
 
+def test_a_type_of_a_member_whose_ledger_is_lost_is_not_lost():
+    fake = served(verdict("faithful", "s02-c01"))
+    first, *_, last = of_claim(fake, "s02-c01")
+    del fake.documents[(NS, LEDGER)]
+    found = load(fake)
+    assert found.lost == {MEMBER} and found.is_lost(first) and not found.is_lost(last)
+
+
+def test_a_verdict_on_an_earlier_member_is_not_about_one_whose_name_begins_the_same():
+    fake = small({"m": "Pay.", "m-2023": "Pay."}, [unit("u1", 0, 4, claims=["c1"])], small_verdict("m-2023", "Pay.", None))
+    now, before = (dict(namespace="n", apiVersion=BIBO, kind="Manual", name=m) for m in ("m", "m-2023"))
+    old = {"namespace": "n", "apiVersion": EV_API, "kind": "Corpus", "name": "old"}
+    fake._put({"apiVersion": EV_API, "kind": "Corpus", "metadata": {"name": "old", "namespace": "n"}, "spec": {"dcterms": {"hasPart": before}}})
+    fake._put({"apiVersion": EV_API, "kind": "Corpus", "metadata": {"name": "corpus", "namespace": "n"},
+               "spec": {"dcterms": {"hasPart": now, "isVersionOf": old}}})
+    fake.documents = {k: v for k, v in fake.documents.items() if not k[1].endswith(".ledger.json")}
+    assert load(fake, "n").lost == frozenset()
+
+
 # The gate they give
 
 @pytest.mark.parametrize("evidence, check, had, read, expected", [

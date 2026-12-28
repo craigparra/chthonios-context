@@ -1,3 +1,5 @@
+import hashlib
+import json
 import threading
 from types import SimpleNamespace
 
@@ -10,6 +12,7 @@ from eval_service.model import Method
 from eval_service.refs import COMPETES, CTX_API, EV_API, REFUTES, RDF_TYPE, STATUS, SUPPORTS, gate_ref
 from eval_service.rescore import Rescorer
 from fake_client import FakeChthonios
+from test_checks import small, small_verdict, unit
 
 NS = "acme"
 OWL = "owl.chthonios.org/v1"
@@ -376,11 +379,13 @@ def evidenced(*docs, inferred=()):
 
 
 def accepted_before(fake):
-    """Leaves what a rescore by the evidence alone gives, as before there was a ledger."""
-    held = fake.documents
+    """Leaves what a rescore by the evidence alone gives, as before there was a ledger or a Verdict."""
+    held, verdicts = fake.documents, {k: d for k, d in fake.docs.items() if k[2] == "Verdict"}
     fake.documents = {k: v for k, v in held.items() if not is_ledger(*k)}
+    fake.docs = {k: d for k, d in fake.docs.items() if k not in verdicts}
     Rescorer(fake, Method.default()).rescore_namespace(handbook.NS)
     fake.documents = held
+    fake.docs |= verdicts
     return fake
 
 
@@ -623,10 +628,12 @@ def test_without_a_ledger_nothing_new_is_read(monkeypatch):
         fake.documents = {k: v for k, v in fake.documents.items() if not is_ledger(*k)}
         return fake
     expected = rescored(bare())
-    fake = bare(*handbook.verdicts("contradicted", "incomplete"))
-    listed, got = failing(monkeypatch, fake, "list", is_verdict), failing(monkeypatch, fake, "get", is_odd_source, 403)
+    fake, listed, whole = bare(), [], FakeChthonios.list
+    got = failing(monkeypatch, fake, "get", is_odd_source, 403)
+    monkeypatch.setattr(fake, "list", lambda api, ns, kind: listed.append(kind) or whole(fake, api, ns, kind))
     assert rescored(fake) == expected
-    assert (listed, got) == ([], []) and not any(UNREAD in c for c in expected[1].values())
+    assert (listed.count("Verdict"), got) == (1, []) and not any(UNREAD in c for c in expected[1].values())
+    assert {e["gate"]["name"] for e in expected[0].values()} == {"auto-accepted"}
 
 
 @pytest.mark.parametrize("method, when", [("list", lambda api, ns, kind: kind == "Corpus"), ("document", is_ledger)])
@@ -934,6 +941,132 @@ def test_a_verdicts_rescore_sees_it_though_the_checks_are_held():
     assert gate_and_note(fake) == ("auto-accepted", "")
     r.rescore({"apiVersion": "iac.chthonios.org/v1", "kind": "Namespace", "name": handbook.NS})
     assert gate_and_note(fake) == ("insufficient", "Held back by the checks: claim s02-c01 was found overstated")
+
+
+# A ledger that is lost after a check releases nothing
+
+def _gone(fake, ns, file):
+    fake.documents = {k: v for k, v in fake.documents.items() if not (k[0] == ns and k[1].startswith(f"{file}.") and is_ledger(*k))}
+
+
+def _malformed(fake, ns, file):
+    fake.documents = {k: b"{" if k[0] == ns and k[1].startswith(f"{file}.") and is_ledger(*k) else v for k, v in fake.documents.items()}
+
+
+def _refused(fake, ns, file):
+    """Chthonios answers 403, which the client gives as no document."""
+    del fake.documents[(ns, file)]
+
+
+LOSSES = pytest.mark.parametrize("lose", [_gone, _malformed, _refused])
+PASSED_BUT = [v for v in handbook.verdicts() if v["metadata"]["name"] != "faithful-supplier-handbook-s02-c01"]
+
+
+@LOSSES
+def test_a_failed_claim_stays_held_back_when_its_ledger_is_lost(lose):
+    fake = rescore(evidenced(*PASSED_BUT, handbook.verdict("faithful", "s02-c01", answer="overstated")))
+    lose(fake, handbook.NS, "handbook.md")
+    for _ in range(2):
+        rescore(fake)
+        status, note = gate_and_note(fake)
+        assert status == "insufficient" and note.endswith(HELD_UNREAD)
+        assert assessed(fake, ACTION)[0]["evidenceGate"] == gate_ref("auto-accepted")
+        assert gate_and_note(fake, TYPE)[0] == "auto-accepted" and UNREAD not in gate_and_note(fake, TYPE)[1]
+
+
+@LOSSES
+def test_a_passed_claim_stays_accepted_when_its_ledger_is_lost(lose):
+    fake = rescore(evidenced(*handbook.verdicts()))
+    lose(fake, handbook.NS, "handbook.md")
+    for _ in range(2):
+        rescore(fake)
+        status, note = gate_and_note(fake)
+        assert status == "auto-accepted" and note.endswith(UNREAD) and "evidenceGate" not in assessed(fake, ACTION)[0]
+
+
+@LOSSES
+def test_nothing_new_is_accepted_while_a_ledger_is_lost(lose):
+    fake = rescore(evidenced(*handbook.verdicts()))
+    added(added(added(fake, "new"), "bare", claim=None), "elsewhere", claim="s09-c01")
+    fake.get(CTX_API, handbook.NS, "Statement", "elsewhere")["metadata"]["annotations"]["context.chthonios.org/source"] = "no member"
+    lose(fake, handbook.NS, "handbook.md")
+    rescore(fake)
+    for name in ("new", ACTION):        # a claim is accepted whole
+        assert gate_and_note(fake, name)[0] == "insufficient" and gate_and_note(fake, name)[1].endswith(HELD_UNREAD)
+    for name in ("bare", "elsewhere"):
+        assert gate_and_note(fake, name)[0] == "auto-accepted" and UNREAD not in gate_and_note(fake, name)[1]
+
+
+@LOSSES
+def test_without_a_verdict_a_lost_ledger_changes_nothing(lose):
+    fake = evidenced()
+    lose(fake, handbook.NS, "handbook.md")
+    rescore(fake)
+    status, note = gate_and_note(fake)
+    assert status == "auto-accepted" and "checks" not in note
+
+
+def test_a_new_ledger_after_a_lost_one_makes_the_verdict_stale():
+    fake = rescore(evidenced(*handbook.verdicts()))
+    text = fake.documents[(handbook.NS, "handbook.md")] + b"\nMore.\n"
+    old = json.loads(next(v for k, v in fake.documents.items() if is_ledger(*k)))
+    _gone(fake, handbook.NS, "handbook.md")
+    fake.documents[(handbook.NS, "handbook.md")] = text
+    rescore(fake)
+    assert gate_and_note(fake) == ("auto-accepted", UNREAD)
+    sha = hashlib.sha256(text).hexdigest()
+    fake.documents[(handbook.NS, f"handbook.md.{sha[:8]}.ledger.json")] = json.dumps(
+        {**old, "source": {**old["source"], "sha256": sha}}).encode()
+    rescore(fake)
+    assert gate_and_note(fake) == ("insufficient", STALE_NOTE)
+
+
+def members(names, *docs):
+    """A corpus with a claim c1 in each member, and evidence for it."""
+    fake = small({m: "Pay." for m in names}, [unit("u1", 0, 4, "captured", claims=["c1"])], *docs)
+    e = evidence("e1", "corpus-verbatim", "s1")
+    e["metadata"]["namespace"] = "n"
+    e["spec"]["eval"]["quote"] = "Pay."
+    fake._put(e)
+    for m in names:
+        fake._put(stmt(f"{m}-e", ref(EV_API, "n", "Evidence", "e1"), SUPPORTS, ref(CTX_API, "n", "Statement", f"{m}-s"), ns="n"))
+    return fake
+
+
+def member_gates(fake, names):
+    Rescorer(fake, Method.default()).rescore_namespace("n")
+    return [fake.get(CTX_API, "n", "Statement", f"{m}-s-status")["spec"]["object"]["name"] for m in names]
+
+
+def failed_verdict(member, question="faithful", id="c1"):
+    v = small_verdict(member, "Pay.", None, f"{question}-{member}-{id}")
+    v["spec"]["eval"]["answer"] = "unsupported"
+    return v
+
+
+@LOSSES
+def test_a_lost_ledger_touches_no_other_member(lose):
+    fake = members("ab", failed_verdict("a"), small_verdict("b", "Pay.", None))
+    assert member_gates(fake, "ab") == ["insufficient", "auto-accepted"]
+    lose(fake, "n", "a.md")
+    assert member_gates(fake, "ab") == ["insufficient", "auto-accepted"]
+    assert "rdfs" not in fake.get(EV_API, "n", "Assessment", "b-s-assessment")["spec"] or lose is _refused
+    fake._put(failed_verdict("b"))
+    assert member_gates(fake, "ab") == ["insufficient", "insufficient"]
+
+
+def test_a_verdict_on_a_unit_counts_as_one_about_its_member():
+    fake = members("a", failed_verdict("A", "complete", "u1"))
+    _gone(fake, "n", "a.md")
+    assert member_gates(fake, "a") == ["insufficient"]
+
+
+@pytest.mark.parametrize("judged, expected", [("a", ["insufficient", "auto-accepted"]), ("a-b", ["auto-accepted", "insufficient"])])
+def test_a_verdict_is_about_one_member_though_another_name_begins_the_same(judged, expected):
+    fake = members(["a", "a-b"], failed_verdict(judged))
+    for m in ("a", "a-b"):
+        _gone(fake, "n", f"{m}.md")
+    assert member_gates(fake, ["a", "a-b"]) == expected
 
 
 # A verdict's target is its namespace, and one rescore runs at a time

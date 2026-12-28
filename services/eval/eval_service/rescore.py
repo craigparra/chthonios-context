@@ -151,7 +151,7 @@ class Rescorer:
         if found is None or found.unread:
             return None, found is None
         try:
-            return found.of(doc), True
+            return (None, False) if found.is_lost(doc) else (found.of(doc), True)
         except Exception:
             log.warning("couldn't read the check of %s", ref_key(of(doc)), exc_info=True)
             return None, False

@@ -73,7 +73,7 @@ A check never accepts a Statement that its evidence doesn't, and never changes a
 
 | Check of the whole claim | Gate |
 |--------------------------|------|
-| None, because no ledger has the claim, the Statement is a type, or the namespace has no single current corpus | The evidence's |
+| None, because no ledger has the claim and none is [lost](#a-lost-ledger), the Statement is a type, or the namespace has no single current corpus | The evidence's |
 | Passed | The evidence's |
 | Failed, unsure, or changed since its check | `insufficient` |
 | Never checked, or the checks can't be read | `auto-accepted` if the evidence gives it and the stored Assessment's gate is `auto-accepted`. Otherwise `insufficient` |
@@ -114,13 +114,21 @@ rescored. An evidence link's rescore uses checks that are up to 10 seconds old. 
 its last gate and `evidenceGate` until it is rescored.
 
 If the checks can't be read, eval logs the error and still writes every score. A Statement with a claim stays accepted if it
-was and its evidence still allows it, and no other claim is accepted, even if no ledger has its claim, because eval can't tell. A Statement without a claim, and a type,
-don't wait. The Assessment's `rdfs:comment` says that the checks couldn't be read. The `CorpusAssessment` has no figures from units
-or checks, `agentChecks` is `not-run`, and no `CorpusGap` is written or deleted. In a namespace with no
+was and its evidence still allows it, and no other claim is accepted, even if no ledger has it, because eval can't tell. A
+Statement without a claim, and a type, don't wait. The Assessment's `rdfs:comment` says that the checks couldn't be read. The
+`CorpusAssessment` has no figures from units or checks, `agentChecks` is `not-run`, and no `CorpusGap` is written or deleted. In a namespace with no
 verdicts, a Statement's source that can't be read affects only that Statement and the rest of its claim.
 
 Eval and the toolkit can differ on a text over 8 KB. The toolkit's report calls it unchecked, but its verdict can count as
 current here.
+
+### A lost ledger
+
+A member's ledger is lost when a stored `Verdict` is about the member, by its name, and the member has no usable ledger. The ledger
+is missing or malformed, or it or its source can't be read. The checks of that member's claims then can't be read, so a claim
+that failed isn't accepted again. The claims of other members, and the figures, are not affected. A new version of a source has
+lost its ledger until you upload the new one, and the old verdicts are then out of date. A member with no ledger and no
+`Verdict` has no checks.
 
 ## Verbs
 
