@@ -1,6 +1,9 @@
 """Rescoring: read a target's evidence from chthonios, score it with the method, and write its Assessment and gate.
 
-Every rescore reads stored state, so events that repeat or arrive out of order are harmless."""
+Every rescore reads stored state, so events that repeat or arrive out of order are harmless.
+
+One resource that the server refuses to store, or that eval can't read, stops no other: it is named as a fault. A server
+that fails stops the rescore. Eval keeps no Assessment, and no status of its own, for a Statement that is gone."""
 
 from __future__ import annotations
 
@@ -10,11 +13,13 @@ import time
 from dataclasses import replace
 from datetime import datetime, timezone
 
+import httpx
+
 from . import corpus as corpora
 from .checks import NEVER, SOURCE, UNREAD, Check, Checks, load as load_checks, whole_of
 from .model import Evidence, Heuristic, Link, Method
 from .refs import (CLAIM, COMPETES, CTX_API, DECIDED, DISJOINT, EV_API, LINKS, RDF_TYPE, STATUS, gate_ref, is_eval_link, is_ref,
-                   is_support, literal, of, ref, ref_key)
+                   is_status, is_support, literal, of, ref, ref_key)
 from .score import final_gate, gate, margins, score_node
 
 log = logging.getLogger("eval")
@@ -23,6 +28,16 @@ HEURISTICS_TTL, COMPETITION_TTL, CLASSES_TTL, CORPUS_TTL = 60.0, 300.0, 300.0, 1
 UNREADABLE, NOT_FOUND = "the checks couldn't be read", "its check can't be found"
 CLASS_APIS = ("owl.chthonios.org/v1", "rdfs.chthonios.org/v1")
 TYPE_KEY, STATUS_KEY = ref_key(RDF_TYPE), ref_key(STATUS)
+# The statuses of a reply that are about what was asked, so that another resource may still be stored or read.
+REFUSED = frozenset({400, 403, 409, 413, 422})
+
+
+def at_fault(e: Exception) -> str | None:
+    """Why one resource can't be stored or read. None when the error says nothing about one resource."""
+    if isinstance(e, httpx.HTTPStatusError):
+        r = e.response
+        return f"Chthonios answered {r.status_code}: {r.text[:500]}" if r.status_code in REFUSED else None
+    return f"{type(e).__name__}: {e}" if isinstance(e, (ValueError, KeyError, TypeError)) else None
 
 
 def _pred_key(p) -> str | None:
@@ -65,6 +80,7 @@ class Rescorer:
         self._method_published = False
         self._stored: dict[str, dict] = {}  # the Assessments as they were before this rescore
         self._graphs: dict[str, list[dict]] | None = None  # held only while a namespace is rescored
+        self._faults: list[dict] = []  # what this rescore couldn't store or read
         self._lock = threading.RLock()  # one rescore at a time, because they share what is held above
 
     @property
@@ -194,28 +210,101 @@ class Rescorer:
             if target.get("kind") == "Namespace":
                 self.rescore_namespace(target["name"])
                 return []
-            self._stored, self._loaded = {}, set()
+            self._stored, self._loaded, self._faults = {}, set(), []
             self.ensure_method()
             if target.get("kind") == "Evidence":
                 docs, done = [], set()
                 for st in self._statements_under(target):
                     if ref_key(st) not in done:
-                        docs += self._rescore_statement(st, done)
+                        docs += self._rescore_one(st, done)
                 return docs
-            return self._rescore_statement(target, set())
+            return self._rescore_one(target, set())
 
-    def rescore_namespace(self, ns: str) -> int:
+    def rescore_namespace(self, ns: str, faults: list | None = None) -> int:
+        """How many Statements it scored and stored. `faults` is given what couldn't be stored or read."""
         with self._lock:
             self.ensure_method()
             self._graphs = {}
             self._competition = None    # a Statement's write can start this rescore, and can say that classes compete
-            self._corpora, self._checks, self._stored, self._loaded = {}, {}, {}, set()
+            self._corpora, self._checks, self._stored, self._loaded, self._faults = {}, {}, {}, set(), []
             try:
                 rescored = self._rescore_links(ns)
-                self._assess_corpus(ns)
+                self._sweep(ns)     # before the corpus is counted
+                try:
+                    self._assess_corpus(ns)
+                except Exception as e:
+                    self._failed("CorpusAssessment", ns, ns, e)
                 return rescored
             finally:
                 self._graphs = None
+                if faults is not None:
+                    faults += self._faults
+
+    # What can't be stored or read
+
+    def _fault(self, kind: str, ns: str | None, name: str, reason: str) -> None:
+        log.warning("%s %s/%s: %s", kind, ns, name, reason)
+        self._faults.append({"kind": kind, "name": name, "reason": reason})
+
+    def _failed(self, kind: str, ns: str | None, name: str, e: Exception) -> None:
+        """Names the resource that `e` is about, or raises it."""
+        if (reason := at_fault(e)) is None:
+            raise e
+        log.debug("the fault of %s %s/%s", kind, ns, name, exc_info=e)
+        self._fault(kind, ns, name, reason)
+
+    def _store(self, docs: list[dict]) -> list[tuple[dict, str]]:
+        """Applies the resources, and returns those the server refuses, each with why. A refusal stops the rest of a
+        request, so then each goes by itself."""
+        try:
+            self.client.apply(docs)
+            return []
+        except httpx.HTTPStatusError as e:
+            if (reason := at_fault(e)) is None:
+                raise
+            if len(docs) == 1:
+                return [(docs[0], reason)]
+        return [refused for d in docs for refused in self._store([d])]
+
+    # What a Statement that is gone leaves
+
+    @staticmethod
+    def _eval_gate(status: dict | None) -> str | None:
+        """The gate that a status holds, when it is one of eval's. A person's status, or a loaded one, is none."""
+        o = status["spec"].get("object") if status else None
+        return o["name"] if is_ref(o) and o.get("namespace") == "eval" else None
+
+    def _left_by(self, status: dict, ns: str) -> str | None:
+        """The name of the Statement that a status of eval's is about, when eval wrote it under its own name."""
+        about = status["spec"].get("subject")
+        if not (is_status(status["spec"].get("predicate")) and self._eval_gate(status) and is_ref(about)
+                and about["kind"] == "Statement" and (about.get("namespace") or ns) == ns
+                and status["metadata"]["name"].lower() == f"{about['name']}-status".lower()):
+            return None
+        return about["name"]
+
+    def _forget(self, ns: str | None, name: str) -> None:
+        """Deletes what eval wrote of a Statement that is gone, and nothing else."""
+        self.client.delete(EV_API, ns, "Assessment", f"{name}-assessment")
+        status = self.client.get(CTX_API, ns, "Statement", f"{name}-status")
+        if status and self._left_by(status, ns):
+            self.client.delete(CTX_API, ns, "Statement", status["metadata"]["name"])
+
+    def _sweep(self, ns: str) -> None:
+        """Forgets the Statements that are gone, whenever and however they went."""
+        statements = self.client.list(CTX_API, ns, "Statement")
+        there = {d["metadata"]["name"].lower() for d in statements}
+        named = [about for d in statements if (about := self._left_by(d, ns))]
+        for a in self.client.list(EV_API, ns, "Assessment"):
+            about = a["spec"].get("eval", {}).get("assesses")
+            if is_ref(about) and about["kind"] == "Statement" and (about.get("namespace") or ns) == ns:
+                named.append(about["name"])
+        for name in {n.lower(): n for n in named if n.lower() not in there}.values():
+            try:
+                if self.client.get(CTX_API, ns, "Statement", name) is None:     # a list read in pages can miss one
+                    self._forget(ns, name)
+            except Exception as e:
+                self._failed("Statement", ns, name, e)
 
     def _assess_corpus(self, ns: str) -> None:
         c = self.corpus(ns)
@@ -225,7 +314,8 @@ class Rescorer:
             log.warning("%s has several current corpora, so none is assessed", ns)
             return
         docs, closed = corpora.assess(self.client, c, self.checks(ns, c), ns, gate_ref("auto-accepted"), self._stamp(), self._computed_by())
-        self.client.apply(docs)
+        for d, reason in self._store(docs):
+            self._fault(d["kind"], ns, d["metadata"]["name"], reason)
         for name in closed:
             self.client.delete(EV_API, ns, "CorpusGap", name)
 
@@ -245,10 +335,19 @@ class Rescorer:
                     if obj["kind"] == "Evidence":
                         for st in self._statements_under(obj):
                             if ref_key(st) not in done:
-                                self._rescore_statement(st, done)
+                                self._rescore_one(st, done)
                     else:
-                        self._rescore_statement(obj, done)
-        return len(done)
+                        self._rescore_one(obj, done)
+        return len(done) - len({f["name"] for f in self._faults if f["kind"] == "Statement"})
+
+    def _rescore_one(self, target: dict, done: set[str]) -> list[dict]:
+        """`_rescore_statement`, where a fault of one Statement is named and stops nothing else."""
+        try:
+            return self._rescore_statement(target, done)
+        except Exception as e:
+            done.add(ref_key(target))
+            self._failed("Statement", target.get("namespace"), target["name"], e)
+            return []
 
     def ensure_method(self) -> None:
         """Publish the method resource every Assessment's computedBy names, once it can be: the service may start
@@ -468,7 +567,7 @@ class Rescorer:
         ns, name = target.get("namespace"), target["name"]
         doc = self.client.get(CTX_API, ns, "Statement", name)
         if doc is None:
-            self.client.delete(EV_API, ns, "Assessment", f"{name}-assessment")
+            self._forget(ns, name)
             done.add(ref_key(target))
             return []
         group, rivals = self._group(doc)
@@ -502,13 +601,11 @@ class Rescorer:
             if self._from_held(ns, group, gates):
                 self._drop(ns)
                 return self._rescore_statement(target, done)
-        docs = []
-        for key, d in group.items():
-            done.add(key)
-            r, g = results[key], gates[key]
+        def assessment(key: str) -> dict:
+            d, r, g = group[key], results[key], gates[key]
             measured = {k: round(v, 6) for k, v in (("fidelity", r.fidelity), ("veracity", r.veracity)) if v is not None}
             said = ". ".join(([notes[key]] if key in notes else []) + remarks[key] + ([said_of_checks[key]] if key in said_of_checks else []))
-            docs.append({
+            return {
                 "apiVersion": EV_API, "kind": "Assessment",
                 "metadata": {"name": f"{d['metadata']['name']}-assessment", "namespace": d["metadata"].get("namespace")},
                 "spec": {"eval": {
@@ -518,9 +615,42 @@ class Rescorer:
                     **({"evidenceGate": gate_ref(evidence[key])} if g != evidence[key] else {}),
                     "computedBy": self._computed_by(), **against},
                     "prov": stamp,
-                    **({"rdfs": {"comment": {"value": said, "language": "en"}}} if said else {})}})
-            st = self._status(d, g, status[key])
+                    **({"rdfs": {"comment": {"value": said, "language": "en"}}} if said else {})}}
+
+        done.update(group)
+        assessments = {key: assessment(key) for key in group}
+        by_name = {a["metadata"]["name"]: key for key, a in assessments.items()}
+        refused = {}
+        for a, reason in self._store(list(assessments.values())):
+            key = by_name[a["metadata"]["name"]]
+            refused[key] = reason
+            self._fault("Statement", ns, group[key]["metadata"]["name"], f"its Assessment can't be stored. {reason}")
+        # A claim is accepted whole, so it waits for a Statement whose gate can't be recorded.
+        unrecorded = [] if self._is_type(doc) else [k for k in refused if not self._decided(status[k])]
+        held = [k for k in group if unrecorded and k not in refused and gates[k] == "auto-accepted"]
+        for key in held:
+            gates, evidence = gates | {key: "insufficient"}, evidence | {key: "insufficient"}
+            notes[key] = "Held back with the rest of its claim, because eval can't store an Assessment for: " \
+                         + " ".join(sorted(group[k]["metadata"]["name"] for k in unrecorded))
+            assessments[key] = assessment(key)
+        if held:
+            self._store([assessments[k] for k in held])     # stored once already, so no new refusal is expected
+        statuses = []
+        for key, d in group.items():
+            if key not in refused:
+                st = self._status(d, gates[key], status[key])
+            else:   # nothing new is accepted without its record, and eval's own earlier gate is withdrawn
+                st = self._status(d, "insufficient", status[key]) if self._eval_gate(status[key]) else None
             if st:
-                docs.append(st)
-        self.client.apply(docs)
-        return docs
+                statuses.append(st)
+        for st, reason in self._store(statuses) if statuses else []:
+            self._fault("Statement", ns, st["spec"]["subject"]["name"], f"its status can't be stored. {reason}")
+        docs = [a for key, a in assessments.items() if key not in refused] + statuses
+        # A Statement can be deleted while it is scored, so look again after writing.
+        gone = set()
+        for key, d in group.items():
+            at, its = d["metadata"].get("namespace"), d["metadata"]["name"]
+            if self.client.get(CTX_API, at, "Statement", its) is None:
+                self._forget(at, its)
+                gone |= {f"{its}-assessment", f"{its}-status"}
+        return [x for x in docs if x["metadata"]["name"] not in gone]

@@ -49,13 +49,39 @@ claim.
 | `Statement` `<statement>-status` | The gate, as the Statement's `context:status` |
 
 Eval writes the status only if it is missing, `context:candidate` or another gate. It never changes a status that a
-person set. If the target no longer exists, eval deletes its Assessment.
+person set. If the target no longer exists, eval deletes what it wrote of it.
 
 When it starts, eval also publishes its method and parameters as a `Method` in the `eval` namespace.
 
 A rescore of a namespace also writes the corpus's `CorpusAssessment` and `CorpusGap`s, if the namespace has one current `Corpus`.
 Eval counts them from the [ledgers](../../eval/index.md#coverage), which it finds beside each source as
 `<file>.<first 8 characters of its SHA-256>.ledger.json`.
+
+### What can't be stored or read
+
+One resource that Chthonios refuses, or that eval can't read, stops no other. Eval names it, with the reason, in its log
+and in the `faults` of the reply to `rescore`:
+
+```json
+{"namespace": "acme", "rescored": 41, "faults": [{"kind": "Statement", "name": "…", "reason": "…"}]}
+```
+
+A Statement's name can have at most 117 characters, because its Assessment is named `<statement>-assessment` and a name
+has at most 128. Eval doesn't shorten a name. A Statement whose Assessment can't be stored is never newly accepted, an
+`auto-accepted` status that eval gave it becomes `insufficient`, and the rest of its claim is held back with it. A fault in
+reading one Statement's evidence leaves the Statements scored with it, its claim or its competing types, as they were.
+Each is named in turn.
+
+A server that fails, rather than refusing one resource, still stops the rescore.
+
+### Statements that are gone
+
+Eval keeps no Assessment, and no status of its own, for a Statement that is gone. It looks again after it writes, and a
+rescore of a namespace clears what any gone Statement left, before it counts the `CorpusAssessment`. It deletes only
+Assessments and the gate statuses it wrote. It never deletes a status that a person set, a `Verdict` or a `SpotCheck`.
+
+A Statement that is deleted after eval has looked again, or without an event that starts a rescore, leaves its Assessment
+until the next rescore of its namespace.
 
 ### When to rescore by hand
 
@@ -68,7 +94,8 @@ Only evidence links, verdicts and Statements with a claim cause a rescore. Use t
 - find `rescoring <target> failed` in eval's log, because eval doesn't try again
 - upload a ledger, or a new version of a source
 - change a ledger after a check, because no event tells eval that the verdict is out of date
-- delete a Statement, if its event doesn't hold the Statement as it was. Eval then can't tell that it had a claim
+- delete a Statement that has no claim, or whose event doesn't hold the Statement as it was. No event then starts the
+  rescore that clears its Assessment
 - take the claim annotation off a Statement, or change a Statement with a claim into an evidence link or a status, because the
   event shows only the Statement as it is now
 - move a Statement to another namespace, because only the new namespace is rescored
@@ -215,7 +242,7 @@ The server refuses the request if the body is missing.
 |----------|------|---------|
 | `POST /events` | Takes a resource event. Ignores everything except evidence links, verdicts and Statements with a claim | `{"targets": n}` |
 | `POST /verbs` | Runs the verb in `x-chth-iac-event-verb` on the Statement named by `x-chth-iac-event-namespace` and `x-chth-iac-event-name` | The verb's reply, or 400 |
-| `POST /rescore?namespace=<ns>` | Rescores a namespace | `{"namespace", "rescored"}` |
+| `POST /rescore?namespace=<ns>` | Rescores a namespace | `{"namespace", "rescored"}`, and `faults` if there are any |
 | `GET /similar?namespace=<ns>&statement=<name>` | Finds similar evidence | `{"statement", "candidates"}` |
 | `GET /health` | Reports the method and the number of targets waiting | `{"status", "method", "pending"}` |
 

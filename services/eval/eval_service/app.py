@@ -50,7 +50,9 @@ def create_app(rescorer, debouncer: Debouncer, on_start=None, similar=None, chec
 
     @app.post("/rescore")
     def rescore(namespace: str):
-        return {"namespace": namespace, "rescored": rescorer.rescore_namespace(namespace)}
+        faults: list[dict] = []
+        rescored = rescorer.rescore_namespace(namespace, faults)
+        return {"namespace": namespace, "rescored": rescored, **({"faults": faults} if faults else {})}
 
     @app.get("/similar")
     def find_similar(namespace: str, statement: str):

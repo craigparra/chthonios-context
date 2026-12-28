@@ -1512,3 +1512,160 @@ def test_two_rescores_do_not_overlap(second):
         assert not t.is_alive()
     names = [n for n, _ in fake.log]
     assert set(names) == {"a", "b"} and names == sorted(names)
+
+
+# One resource that can't be stored or read stops no other
+
+LONG = "l" * 118    # its Assessment's name is 129 characters long, and the server's limit is 128
+
+
+def backed(*names, **more):
+    """Statements that one quotation backs, so each is auto-accepted on its own."""
+    return [evidence("e1", "corpus-verbatim", source="s3")] + [d for n in names for d in (
+        claimed(stmt(n, ref(OWL, NS, "Thing", n), "likes", "tea"), **more), link("e1", "supports", sref(n)))]
+
+
+def claimed(doc, claim=None):
+    if claim:
+        doc["metadata"]["annotations"] = {CLAIM: claim}
+    return doc
+
+
+def names_of(fake, kind="Assessment"):
+    return {d["metadata"]["name"] for d in fake.list(EV_API, NS, kind)}
+
+
+def status_of(fake, name):
+    found = fake.get(CTX_API, NS, "Statement", f"{name}-status")
+    return found and found["spec"]["object"]["name"]
+
+
+def gate_status(name, gate, concept_ns="eval"):
+    return stmt(f"{name}-status", sref(name), STATUS, ref("skos.chthonios.org/v1", concept_ns, "Concept", gate))
+
+
+def test_a_statement_that_cant_be_stored_stops_no_other():
+    fake, faults = FakeChthonios(backed("a", LONG, "z")), []
+    assert Rescorer(fake, Method.default()).rescore_namespace(NS, faults) == 2
+    assert names_of(fake) == {"a-assessment", "z-assessment"}
+    assert (status_of(fake, "a"), status_of(fake, LONG), status_of(fake, "z")) == ("auto-accepted", None, "auto-accepted")
+    (fault,) = faults
+    assert (fault["kind"], fault["name"]) == ("Statement", LONG)
+    assert "Assessment" in fault["reason"] and "refused by the schema" in fault["reason"]
+
+
+def test_a_name_of_117_characters_is_stored():
+    fake, faults = FakeChthonios(backed("l" * 117)), []
+    Rescorer(fake, Method.default()).rescore_namespace(NS, faults)
+    assert faults == [] and names_of(fake) == {"l" * 117 + "-assessment"}
+
+
+def test_the_rest_of_a_claim_waits_for_a_statement_that_cant_be_stored():
+    fake = FakeChthonios(backed("a", LONG, claim="c1"))
+    docs = Rescorer(fake, Method.default()).rescore(sref("a"))
+    assert [d["metadata"]["name"] for d in of_kind(docs, "Assessment")] == ["a-assessment"]
+    a = fake.get(EV_API, NS, "Assessment", "a-assessment")["spec"]
+    assert a["eval"]["gate"]["name"] == "insufficient" and "evidenceGate" not in a["eval"]
+    assert LONG in a["rdfs"]["comment"]["value"] and status_of(fake, "a") == "insufficient"
+
+
+@pytest.mark.parametrize("concept_ns, gate, after", [("eval", "auto-accepted", "insufficient"), ("context", "accepted", "accepted")])
+def test_only_eval_s_own_acceptance_is_withdrawn_from_a_statement_that_cant_be_stored(concept_ns, gate, after):
+    fake = FakeChthonios(backed(LONG) + [gate_status(LONG, gate, concept_ns)])
+    Rescorer(fake, Method.default()).rescore_namespace(NS)
+    assert status_of(fake, LONG) == after
+
+
+def test_a_statement_that_cant_be_read_stops_no_other():
+    bad = evidence("e2", "model", strength="strong")
+    fake, faults = FakeChthonios(backed("a", "z") + [stmt("m", ALICE, "likes", "tea"), bad, link("e2", "supports", sref("m"))]), []
+    assert Rescorer(fake, Method.default()).rescore_namespace(NS, faults) == 2
+    assert names_of(fake) == {"a-assessment", "z-assessment"}
+    assert [(f["kind"], f["name"]) for f in faults] == [("Statement", "m")] and "strong" in faults[0]["reason"]
+
+
+def test_a_server_that_fails_still_stops_a_rescore(monkeypatch):
+    fake = FakeChthonios(backed("a"))
+
+    def fail(docs):
+        request = httpx.Request("POST", "http://chthonios/iac/resources")
+        raise httpx.HTTPStatusError("down", request=request, response=httpx.Response(503, request=request))
+    monkeypatch.setattr(fake, "apply", fail)
+    with pytest.raises(httpx.HTTPStatusError):
+        Rescorer(fake, Method.default()).rescore_namespace(NS)
+
+
+def test_a_gap_that_cant_be_stored_stops_no_other_figure():
+    fake, faults = evidenced(), []
+    Rescorer(fake, Method.default()).rescore_namespace(handbook.NS)
+    for d in fake.list(EV_API, handbook.NS, "CorpusAssessment"):
+        fake.delete(EV_API, handbook.NS, "CorpusAssessment", d["metadata"]["name"])
+    gaps = [d["metadata"]["name"] for d in fake.list(EV_API, handbook.NS, "CorpusGap")]
+    fake.refuses = lambda d: d["metadata"]["name"] == gaps[0]
+    Rescorer(fake, Method.default()).rescore_namespace(handbook.NS, faults)
+    assert len(fake.list(EV_API, handbook.NS, "CorpusAssessment")) == 1
+    assert [(f["kind"], f["name"]) for f in faults] == [("CorpusGap", gaps[0])]
+
+
+# A Statement that is gone leaves nothing of eval's
+
+
+def vanishing(fake, name, after):
+    """Deletes a Statement right after eval has written the first resource of a kind."""
+    apply, done = fake.apply, []
+
+    def applying(docs):
+        apply(docs)
+        if not done and any(d["kind"] == after for d in docs):
+            done.append(fake.delete(CTX_API, NS, "Statement", name))
+    fake.apply = applying
+
+
+@pytest.mark.parametrize("after", ["Assessment", "Statement"])
+def test_a_statement_deleted_while_it_is_scored_leaves_nothing(after):
+    fake = FakeChthonios(backed("a", "gone", claim="c1"))
+    vanishing(fake, "gone", after)
+    docs = Rescorer(fake, Method.default()).rescore(sref("a"))
+    assert names_of(fake) == {"a-assessment"} and status_of(fake, "gone") is None
+    assert not [d for d in docs if "gone" in d["metadata"]["name"]]
+
+
+def left_over(name, concept_ns="eval", gate="auto-accepted"):
+    """What a Statement that is gone can leave: its Assessment and its status."""
+    a = {"apiVersion": EV_API, "kind": "Assessment", "metadata": {"name": f"{name}-assessment", "namespace": NS},
+         "spec": {"eval": {"assesses": sref(name), "gate": gate_ref("auto-accepted")}}}
+    return [a, gate_status(name, gate, concept_ns)]
+
+
+def test_a_namespace_rescore_clears_what_gone_statements_left():
+    records = [{"apiVersion": EV_API, "kind": k, "metadata": {"name": f"{k.lower()}-gone", "namespace": NS}, "spec": {"eval": {}}}
+               for k in ("Verdict", "SpotCheck")]
+    fake = FakeChthonios(backed("a") + left_over("gone") + left_over("decided", "context", "accepted")
+                         + left_over("loaded", "context", "candidate") + records)
+    Rescorer(fake, Method.default()).rescore_namespace(NS)
+    assert names_of(fake) == {"a-assessment"}
+    assert (status_of(fake, "gone"), status_of(fake, "decided"), status_of(fake, "loaded")) == (None, "accepted", "candidate")
+    assert names_of(fake, "Verdict") == {"verdict-gone"} and names_of(fake, "SpotCheck") == {"spotcheck-gone"}
+    assert {kind for _, _, kind, _ in fake.deleted} == {"Assessment", "Statement"}
+    assert {name for _, _, kind, name in fake.deleted if kind == "Statement"} == {"gone-status"}
+
+
+def test_a_rescore_of_a_gone_statement_removes_eval_s_status_too():
+    fake = FakeChthonios(left_over("gone"))
+    assert Rescorer(fake, Method.default()).rescore(sref("gone")) == []
+    assert fake.list(EV_API, NS, "Assessment") == [] and status_of(fake, "gone") is None
+
+
+def test_a_corpus_does_not_count_the_assessment_of_a_gone_statement():
+    fake = evidenced()
+    r = Rescorer(fake, Method.default())
+    r.rescore_namespace(handbook.NS)
+    (before,) = fake.list(EV_API, handbook.NS, "CorpusAssessment")
+    orphan = left_over("gone")[0]
+    orphan["metadata"]["namespace"] = handbook.NS
+    orphan["spec"]["eval"]["assesses"] = ref(CTX_API, handbook.NS, "Statement", "gone")
+    fake._put(orphan)
+    r.rescore_namespace(handbook.NS)
+    (after,) = fake.list(EV_API, handbook.NS, "CorpusAssessment")
+    for figure in ("statementsAssessed", "statementsAccepted"):
+        assert after["spec"]["eval"][figure] == before["spec"]["eval"][figure]

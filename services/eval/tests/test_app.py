@@ -1,6 +1,7 @@
 import threading
 from types import SimpleNamespace
 
+import pytest
 from fastapi.testclient import TestClient
 
 from eval_service import app as service, worker
@@ -17,7 +18,7 @@ class Recorder:
         self.calls.append(target)
         return []
 
-    def rescore_namespace(self, ns):
+    def rescore_namespace(self, ns, faults=None):
         self.namespaces.append(ns)
         return 7
 
@@ -253,7 +254,7 @@ class FakeSimilar:
 
 def make_verbs(similar=None, rescored=7):
     rec = Recorder()
-    rec.rescore_namespace = lambda ns: (rec.namespaces.append(ns), rescored)[1]
+    rec.rescore_namespace = lambda ns, faults=None: (rec.namespaces.append(ns), rescored)[1]
     deb = Debouncer(60.0, rec.rescore)
     return rec, TestClient(create_app(rec, deb, similar=similar or FakeSimilar([{"name": "e-1"}])))
 
@@ -294,3 +295,12 @@ def test_verbs_empty_namespace():
     rec, client = make_verbs(similar=FakeSimilar([]), rescored=0)
     assert client.post("/verbs", json={}, headers=verb("similar", ns="empty")).json()["candidates"] == []
     assert client.post("/verbs", json={}, headers=verb("rescore", ns="empty")).json()["rescored"] == 0
+
+
+@pytest.mark.parametrize("path", ["verbs", "rescore"])
+def test_a_rescore_names_what_is_at_fault(path):
+    fault = {"kind": "Statement", "name": "long", "reason": "its Assessment can't be stored"}
+    rec, client = make_verbs(rescored=3)
+    rec.rescore_namespace = lambda ns, faults=None: (faults.append(fault), 3)[1]
+    r = client.post("/verbs", json={}, headers=verb("rescore", ns="acme")) if path == "verbs" else client.post("/rescore?namespace=acme")
+    assert r.status_code == 200 and r.json() == {"namespace": "acme", "rescored": 3, "faults": [fault]}
