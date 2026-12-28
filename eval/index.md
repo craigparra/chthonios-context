@@ -130,7 +130,7 @@ No later answer replaces a `SpotCheck`, so misses stay in the record. The only c
 - `documentGenre`: the genre of the source, as the concept's name.
 - `prov.generatedAtTime`: when the person answered.
 
-The Chthonios server refuses a `SpotCheck` that lacks `unit` or one of the `eval` fields above, or that has another `answer` or `unitState`.
+When a `SpotCheck` is first stored, the Chthonios server refuses one that lacks `unit` or one of the `eval` fields above, or that has another `answer` or `unitState`.
 
 A miss may also have a `cause`: the first step that went wrong. It is added to the `SpotCheck` after the answer, once the person confirms it.
 
@@ -145,7 +145,7 @@ Name the first cause in this list that fits.
 | `lost-in-modelling` | A claim's words hold it, and its Statements don't |
 | `missed-by-checker` | None of the above. The ingest followed its rules, which don't ask for this, such as something the passage only implies, and the check should have said so. Never for a skipped passage, because no check reads one |
 
-The Chthonios server refuses another `cause`, and a `cause` with the answer `nothing-missing`.
+`cause` is one of these words, and the answer `nothing-missing` has none. The Chthonios server checks a `SpotCheck` only when it is first stored. The toolkit checks a `cause` before it adds it. A client that writes a `SpotCheck` again by other means must check it itself.
 
 ```
 /namespaces/<ns>/SpotCheck?apiVersion=eval.chthonios.org/v1
