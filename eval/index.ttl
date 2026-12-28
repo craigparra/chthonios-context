@@ -350,22 +350,22 @@ eval:claim a owl:DatatypeProperty ;
 
 eval:inSource a owl:ObjectProperty ;
     rdfs:label "in source" ;
-    rdfs:comment "The corpus member whose text was judged." ;
+    rdfs:comment "The corpus member whose text a verdict or a spot check is about." ;
     schema:domainIncludes eval:Verdict, eval:SpotCheck .
 
 eval:sourceDigest a owl:DatatypeProperty ;
     rdfs:label "source digest" ;
-    rdfs:comment "The SHA-256 of the member's bytes when it was judged, in hex. A verdict is current while it, the Statements judged and the passages in the judged text are unchanged." ;
+    rdfs:comment "The SHA-256 of the member's bytes when a verdict or a spot check was made, in hex. A verdict, or a spot check on a captured passage, is current while it, the Statements and the passages in the judged text are unchanged." ;
     schema:domainIncludes eval:Verdict, eval:SpotCheck ; rdfs:range xsd:string .
 
 eval:revisions a owl:DatatypeProperty ;
     rdfs:label "revisions" ;
-    rdfs:comment "The Statements judged, as JSON: each one's name and revision. A verdict is current while the source, these Statements and the passages in the judged text are unchanged." ;
+    rdfs:comment "The Statements judged, or shown to the person, as JSON: each one's name and revision. A skipped passage may have none. A verdict, or a spot check on a captured passage, is current while the source, these Statements and the passages in the judged text are unchanged." ;
     schema:domainIncludes eval:Verdict, eval:SpotCheck ; rdfs:range xsd:string .
 
 eval:judgedText a owl:DatatypeProperty ;
     rdfs:label "judged text" ;
-    rdfs:comment "The text the judge saw. A verdict is current while the source, the Statements judged and the passages in this text are unchanged." ;
+    rdfs:comment "The text the judge or the person saw. A verdict, or a spot check on a captured passage, is current while the source, the Statements and the passages in this text are unchanged." ;
     schema:domainIncludes eval:Verdict, eval:SpotCheck ; rdfs:range xsd:string .
 
 eval:answer a owl:DatatypeProperty ;
@@ -390,7 +390,7 @@ eval:omissions a owl:DatatypeProperty ;
 
 eval:judgedBy a owl:DatatypeProperty ;
     rdfs:label "judged by" ;
-    rdfs:comment "Who judged: agents-server, or person when a person overrules a check." ;
+    rdfs:comment "Who judged: agents-server, or person when a person overrules a check or reports a miss in a spot check." ;
     rdfs:domain eval:Verdict ; rdfs:range xsd:string .
 
 eval:judgeModel a owl:DatatypeProperty ;

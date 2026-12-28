@@ -1,0 +1,28 @@
+# A person's answer on one passage drawn at random: something is missing. The toolkit writes it. It is never replaced.
+# The passage was captured, so the toolkit also writes an incomplete Verdict on its unit, judged by the person.
+---
+apiVersion: eval.chthonios.org/v1
+kind: SpotCheck
+metadata:
+  name: spot-supplier-handbook-u4-1b7e-20261228100000
+  namespace: eval-demo
+spec:
+  rdfs:
+    comment:
+      value: It doesn't say that late deliveries are reported to the buyer.
+      language: en
+  eval:
+    unit: u4-1b7e
+    inSource: { namespace: eval-demo, apiVersion: bibo.chthonios.org/v1, kind: Manual, name: supplier-handbook }
+    sourceDigest: 9f2c4e1a7b3d5f60812a4c6e8b0d2f4a6c8e0b2d4f6a8c0e2b4d6f8a0c2e4b6d
+    revisions: '[{"name": "supplier-handbook-s02-c04-1", "revision": "1"}]'
+    judgedText: |-
+      Unit: A supplier reports a late delivery to the buyer on the day it was due.
+      Claims: A late delivery is reported on the day it was due.
+    unitState: captured
+    answer: missing
+    seed: 5b1d0c8e2f4a6b8c0d2e4f6a8b0c2d4e6f8a0b2c4d6e8f0a2b4c6d8e0f2a4b6c
+    process: a-model; chth-ctx-ingest 1; units/1; deepseek-v4.1-flash; task-unit-check-1; eval-fidelity
+    documentGenre: document
+  prov:
+    generatedAtTime: "2026-12-28T10:00:00Z"

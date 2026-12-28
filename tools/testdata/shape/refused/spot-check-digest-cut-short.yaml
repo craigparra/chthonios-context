@@ -1,0 +1,35 @@
+apiVersion: eval.chthonios.org/v1
+kind: SpotCheck
+metadata:
+  namespace: context-bench-supplier-handbook-r4
+  name: spot-supplier-handbook-u2-cfa2-20261228100000
+spec:
+  eval:
+    unit: u2-cfa2
+    inSource:
+      namespace: context-bench-supplier-handbook-r4
+      apiVersion: bibo.chthonios.org/v1
+      kind: Manual
+      name: supplier-handbook
+    sourceDigest: 3218befee5edd57335b4ca274d5961d176cba707f377fe96c47fcef1353b56a
+    revisions: '[{"name":"handbook-dcterms-replaces-supplier-handbook-2023","revision":"1"},{"name":"handbook-sh-appliesToParty-supplier","revision":"1"},{"name":"harbour-water-trust-rdf-type-org-FormalOrganization","revision":"1"},{"name":"harbour-water-trust-rdf-type-org-Organization","revision":"1"},{"name":"supplier-handbook-2023-bibo-edition","revision":"1"}]'
+    judgedText: |
+      Section: Supplier handbook
+      Unit u2-cfa2, lines 3-3: This handbook applies to every supplier of the Harbour Water Trust (the Trust).
+      Claim s01-c01:
+      - Manual 1 | applies to party | supplier
+      Claim s01-c02:
+      - (no Statements)
+      Claim s01-c03:
+      - Harbour Water Trust (also: the Trust) | type | FormalOrganization
+      - Harbour Water Trust (also: the Trust) | type | Organization
+      Claim s01-c04:
+      - Manual 1 | Replaces | supplier-handbook-2023
+      - Manual 2 | edition | 2023
+    unitState: captured
+    answer: nothing-missing
+    seed: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+    process: a-model; chth-ctx-ingest 1; units/1; unknown
+    documentGenre: document
+  prov:
+    generatedAtTime: '2026-12-28T10:00:00.000Z'

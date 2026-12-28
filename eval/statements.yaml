@@ -6457,7 +6457,7 @@ spec:
     apiVersion: rdf.chthonios.org/v1
     kind: Property
     name: comment
-  object: "The corpus member whose text was judged."
+  object: "The corpus member whose text a verdict or a spot check is about."
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
@@ -6551,7 +6551,7 @@ spec:
     apiVersion: rdf.chthonios.org/v1
     kind: Property
     name: comment
-  object: "The SHA-256 of the member's bytes when it was judged, in hex. A verdict is current while it, the Statements judged and the passages in the judged text are unchanged."
+  object: "The SHA-256 of the member's bytes when a verdict or a spot check was made, in hex. A verdict, or a spot check on a captured passage, is current while it, the Statements and the passages in the judged text are unchanged."
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
@@ -6667,7 +6667,7 @@ spec:
     apiVersion: rdf.chthonios.org/v1
     kind: Property
     name: comment
-  object: "The Statements judged, as JSON: each one's name and revision. A verdict is current while the source, these Statements and the passages in the judged text are unchanged."
+  object: "The Statements judged, or shown to the person, as JSON: each one's name and revision. A skipped passage may have none. A verdict, or a spot check on a captured passage, is current while the source, these Statements and the passages in the judged text are unchanged."
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
@@ -6783,7 +6783,7 @@ spec:
     apiVersion: rdf.chthonios.org/v1
     kind: Property
     name: comment
-  object: "The text the judge saw. A verdict is current while the source, the Statements judged and the passages in this text are unchanged."
+  object: "The text the judge or the person saw. A verdict, or a spot check on a captured passage, is current while the source, the Statements and the passages in this text are unchanged."
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement
@@ -7321,7 +7321,7 @@ spec:
     apiVersion: rdf.chthonios.org/v1
     kind: Property
     name: comment
-  object: "Who judged: agents-server, or person when a person overrules a check."
+  object: "Who judged: agents-server, or person when a person overrules a check or reports a miss in a spot check."
 ---
 apiVersion: context.chthonios.org/v1
 kind: Statement

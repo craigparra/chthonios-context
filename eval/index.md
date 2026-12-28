@@ -104,7 +104,7 @@ There is one verdict for each question and each claim or unit, and a newer one r
 
 A changed label or background fact doesn't make it stale, and nor does a new model or skill version.
 
-`judgedBy` says who judged: `agents-server` for a check, or `person` for a person who overrules one, with their reason in `rdfs:comment`.
+`judgedBy` says who judged: `agents-server` for a check, or `person` for a person who overrules one or reports a miss in a [spot check](#spot-checks), with their reason in `rdfs:comment`.
 
 ```
 /namespaces/<ns>/Verdict?apiVersion=eval.chthonios.org/v1
@@ -129,6 +129,8 @@ A `SpotCheck` is never replaced, so misses stay in the record. It also holds:
 - `process`: what made and checked the corpus, as one line of text.
 - `documentGenre`: the genre of the source, as the concept's name.
 - `prov.generatedAtTime`: when the person answered.
+
+The Chthonios server refuses a `SpotCheck` that lacks `unit` or one of the `eval` fields above, or that has another `answer` or `unitState`.
 
 ```
 /namespaces/<ns>/SpotCheck?apiVersion=eval.chthonios.org/v1

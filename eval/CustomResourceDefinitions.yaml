@@ -16637,16 +16637,16 @@ spec:
                   description: 'The identifier of the claim judged, for the question faithful. (eval:claim, domain eval:Verdict, range xsd:string)'
                 inSource:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
-                  description: 'The corpus member whose text was judged. (eval:inSource, domain eval:Verdict, range none)'
+                  description: 'The corpus member whose text a verdict or a spot check is about. (eval:inSource, domain eval:Verdict, range none)'
                 sourceDigest:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
-                  description: 'The SHA-256 of the member''s bytes when it was judged, in hex. A verdict is current while it, the Statements judged and the passages in the judged text are unchanged. (eval:sourceDigest, domain eval:Verdict, range xsd:string)'
+                  description: 'The SHA-256 of the member''s bytes when a verdict or a spot check was made, in hex. A verdict, or a spot check on a captured passage, is current while it, the Statements and the passages in the judged text are unchanged. (eval:sourceDigest, domain eval:Verdict, range xsd:string)'
                 revisions:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
-                  description: 'The Statements judged, as JSON: each one''s name and revision. A verdict is current while the source, these Statements and the passages in the judged text are unchanged. (eval:revisions, domain eval:Verdict, range xsd:string)'
+                  description: 'The Statements judged, or shown to the person, as JSON: each one''s name and revision. A skipped passage may have none. A verdict, or a spot check on a captured passage, is current while the source, these Statements and the passages in the judged text are unchanged. (eval:revisions, domain eval:Verdict, range xsd:string)'
                 judgedText:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
-                  description: 'The text the judge saw. A verdict is current while the source, the Statements judged and the passages in this text are unchanged. (eval:judgedText, domain eval:Verdict, range xsd:string)'
+                  description: 'The text the judge or the person saw. A verdict, or a spot check on a captured passage, is current while the source, the Statements and the passages in this text are unchanged. (eval:judgedText, domain eval:Verdict, range xsd:string)'
                 answer:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
                   description: 'The answer. A verdict''s is entailed, overstated, unsupported, contradicted, complete, incomplete or unsure, and only entailed and complete pass. A spot check''s is nothing-missing or missing. (eval:answer, domain eval:Verdict, range xsd:string)'
@@ -16661,7 +16661,7 @@ spec:
                   description: 'What a unit''s claims leave out, as a JSON list of objects with kind, words and add. (eval:omissions, domain eval:Verdict, range xsd:string)'
                 judgedBy:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
-                  description: 'Who judged: agents-server, or person when a person overrules a check. (eval:judgedBy, domain eval:Verdict, range xsd:string)'
+                  description: 'Who judged: agents-server, or person when a person overrules a check or reports a miss in a spot check. (eval:judgedBy, domain eval:Verdict, range xsd:string)'
                 judgeModel:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
                   description: 'The model that judged. (eval:judgeModel, domain eval:Verdict, range xsd:string)'
@@ -17551,6 +17551,7 @@ spec:
       description: 'A person''s answer on one passage drawn at random: whether anything in it is missing from the Statements. It is never replaced, so that misses stay in the record. (eval:SpotCheck)'
       type: object
       additionalProperties: false
+      required: ['spec']
       properties:
         apiVersion:
           const: 'eval.chthonios.org/v1'
@@ -17559,10 +17560,11 @@ spec:
         metadata:
           $ref: "https://iac.chthonios.org/json-schemas/iac-chthonios-org-v1-Metadata-context"
         spec:
-          type: ["object", "null"]
+          type: object
           description: Properties grouped by vocabulary prefix. Groups for other vocabularies are allowed.
           additionalProperties:
             type: object
+          required: ['eval']
           properties:
             rdf:
               type: object
@@ -18019,35 +18021,52 @@ spec:
                   $ref: "https://iac.chthonios.org/json-schemas/eval-chthonios-org-v1-CorpusGenreRefs"
                   description: 'What kind of source a corpus member is: a transcript, meeting notes, an email thread, a ticket, a page, a commit, a test. (eval:genre, domain prov:Entity, range eval:CorpusGenre)'
                 unit:
-                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
-                  description: 'The unit''s identifier in the ledger of its source. (eval:unit, domain eval:SpotCheck, range xsd:string)'
+                  type: string
+                  description: The unit's identifier in the ledger of its source. (eval:unit, domain eval:SpotCheck, range xsd:string)
                 inSource:
                   $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-ResourceRefs"
-                  description: 'The corpus member whose text was judged. (eval:inSource, domain eval:SpotCheck, range none)'
+                  description: 'The corpus member whose text a verdict or a spot check is about. (eval:inSource, domain eval:SpotCheck, range none)'
                 sourceDigest:
-                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
-                  description: 'The SHA-256 of the member''s bytes when it was judged, in hex. A verdict is current while it, the Statements judged and the passages in the judged text are unchanged. (eval:sourceDigest, domain eval:SpotCheck, range xsd:string)'
+                  type: string
+                  pattern: ^[0-9a-f]{64}$
+                  description: The SHA-256 of the member's bytes when a verdict or a spot check was made, in hex. A verdict, or a spot check on a captured passage, is current while it, the Statements and the passages in the judged text are unchanged. (eval:sourceDigest, domain eval:SpotCheck, range xsd:string)
                 revisions:
-                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
-                  description: 'The Statements judged, as JSON: each one''s name and revision. A verdict is current while the source, these Statements and the passages in the judged text are unchanged. (eval:revisions, domain eval:SpotCheck, range xsd:string)'
+                  type: string
+                  description: 'The Statements judged, or shown to the person, as JSON: each one''s name and revision. A skipped passage may have none. A verdict, or a spot check on a captured passage, is current while the source, these Statements and the passages in the judged text are unchanged. (eval:revisions, domain eval:SpotCheck, range xsd:string)'
                 judgedText:
-                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
-                  description: 'The text the judge saw. A verdict is current while the source, the Statements judged and the passages in this text are unchanged. (eval:judgedText, domain eval:SpotCheck, range xsd:string)'
+                  type: string
+                  description: The text the judge or the person saw. A verdict, or a spot check on a captured passage, is current while the source, the Statements and the passages in this text are unchanged. (eval:judgedText, domain eval:SpotCheck, range xsd:string)
                 answer:
-                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
-                  description: 'The answer. A verdict''s is entailed, overstated, unsupported, contradicted, complete, incomplete or unsure, and only entailed and complete pass. A spot check''s is nothing-missing or missing. (eval:answer, domain eval:SpotCheck, range xsd:string)'
+                  enum:
+                  - nothing-missing
+                  - missing
+                  description: The answer. A verdict's is entailed, overstated, unsupported, contradicted, complete, incomplete or unsure, and only entailed and complete pass. A spot check's is nothing-missing or missing. (eval:answer, domain eval:SpotCheck, range xsd:string)
                 unitState:
-                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
+                  enum:
+                  - captured
+                  - skipped
                   description: 'The passage''s state when it was drawn: captured or skipped. (eval:unitState, domain eval:SpotCheck, range xsd:string)'
                 seed:
-                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
-                  description: 'The seed of the draw. (eval:seed, domain eval:SpotCheck, range xsd:string)'
+                  type: string
+                  minLength: 1
+                  description: The seed of the draw. (eval:seed, domain eval:SpotCheck, range xsd:string)
                 process:
-                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
-                  description: 'What made and checked the corpus, as one line of text. (eval:process, domain eval:SpotCheck, range xsd:string)'
+                  type: string
+                  description: What made and checked the corpus, as one line of text. (eval:process, domain eval:SpotCheck, range xsd:string)
                 documentGenre:
-                  $ref: "https://iac.chthonios.org/json-schemas/rdfs-chthonios-org-v1-Literals"
-                  description: 'The genre of the source, as the concept''s name. (eval:documentGenre, domain eval:SpotCheck, range xsd:string)'
+                  type: string
+                  description: The genre of the source, as the concept's name. (eval:documentGenre, domain eval:SpotCheck, range xsd:string)
+              required:
+              - unit
+              - inSource
+              - sourceDigest
+              - revisions
+              - judgedText
+              - unitState
+              - answer
+              - seed
+              - process
+              - documentGenre
             flow:
               type: object
               description: 'flow properties whose domain is eval:SpotCheck or one of its super-classes'

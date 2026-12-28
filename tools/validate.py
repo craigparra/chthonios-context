@@ -53,6 +53,7 @@ for p in [f"{v}/{f}.yaml" for v in VOCABS for f in ["classes", "properties", "in
          ["rdfs/examples.yaml", "context/resources/index.yaml", "eval/gates.yaml", "eval/examples/alice.yaml", "eval/examples/alice-human.yaml", "sdlc/examples/example.yaml", "kit/examples/example.yaml"]:
     check_file(p)
 check_file("eval/examples/verdict.yaml", strict=True)
+check_file("eval/examples/spot-check.yaml", strict=True)
 _verdict = copy.deepcopy(docs("eval/examples/verdict.yaml")[0])
 _verdict["spec"]["eval"]["verdikt"] = "x"
 check("negative: Verdict with a misspelt eval property", _verdict, False)
