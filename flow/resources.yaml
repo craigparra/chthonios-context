@@ -642,6 +642,75 @@ spec:
 apiVersion: iac.chthonios.org/v1
 kind: Resource
 metadata:
+  name: FlowAnswer
+  namespace: flow
+spec:
+  rdf:
+    type: owl:Class
+  rdfs:
+    subClassOf: prov:Entity
+    label: "flow answer"
+    comment: "A later reply to a call that a person made for one node of a run, or why there is none. It has the name the call was given. A Route writes it, and it starts no work. Nothing has judged the reply: tracing the run with it does."
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: answers
+  namespace: flow
+spec:
+  rdf:
+    type: owl:ObjectProperty
+  rdfs:
+    label: "answers"
+    comment: "The flow that has the node."
+    domain: flow:FlowAnswer
+    range: flow:Flow
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: asked
+  namespace: flow
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "asked"
+    comment: "The name of the node, or of the provided interface, that was asked."
+    domain: flow:FlowAnswer
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: reply
+  namespace: flow
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "reply"
+    comment: "The reply as it came, as the text of its JSON. Text keeps a long number and a null as they were."
+    domain: flow:FlowAnswer
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
+  name: error
+  namespace: flow
+spec:
+  rdf:
+    type: owl:DatatypeProperty
+  rdfs:
+    label: "error"
+    comment: "In place of a reply: why there is none."
+    domain: flow:FlowAnswer
+    range: xsd:string
+---
+apiVersion: iac.chthonios.org/v1
+kind: Resource
+metadata:
   name: Proof
   namespace: flow
 spec:

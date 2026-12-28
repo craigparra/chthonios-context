@@ -122,6 +122,18 @@ FlowDelivery:
     commit: { type: string, pattern: '^[0-9a-f]{40}([0-9a-f]{24})?$' }
     computedBy: { type: string }
 
+# A Route writes it when a later reply comes. It holds the reply, or why there is none.
+FlowAnswer:
+  required: [answers, asked]
+  properties:
+    answers: *flow
+    asked: { type: string, minLength: 1 }
+    reply: { type: string, minLength: 1 }
+    error: { type: string, minLength: 1 }
+  oneOf:
+    - required: [reply]
+    - required: [error]
+
 Proof:
   required: [proves, obligation, lean]
   properties:
