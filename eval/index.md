@@ -19,8 +19,8 @@ A Statement in a context namespace asserts its triple. `eval` records **why** it
 | Kind | What it is | Its `spec` |
 |---|---|---|
 | `Evidence` (⊑ `prov:Entity`) | One atomic piece of evidence, such as "Alice is mentioned as an employee in section 3" | `rdfs.comment` (the claim), `eval.basedOn` (a `Basis`), `eval.quote` (verbatim), `eval.strength` (0 to 1), `eval.sourceKey`, `eval.cites` (a `Heuristic`), `dcterms.source`, `prov.wasAttributedTo` |
-| `Assessment` (⊑ `prov:Entity`) | The current cogency of one Statement, named `<statement>-assessment` | `eval.assesses`, `score`, `fidelity`, `veracity`, `margin`, `supportSources`, `refuteSources`, `depth`, `dependents`, `gate`, `computedBy` |
-| `CorpusAssessment` (⊑ `prov:Entity`) | How much of a corpus its Statements account for, named `<corpus>-assessment` | `eval.againstCorpus`, `unitsCaptured`, `unitsClaimed`, `unitsSkipped`, `unitsGap`, `unitsUnexamined`, `accountedFor`, `completeness`, `skipRate`, `statementsAssessed`, `statementsAccepted`, `agentChecks`, `computedBy` |
+| `Assessment` (⊑ `prov:Entity`) | The current cogency of one Statement, named `<statement>-assessment` | `eval.assesses`, `score`, `fidelity`, `veracity`, `margin`, `supportSources`, `refuteSources`, `depth`, `dependents`, `gate`, `checkedGate`, `computedBy` |
+| `CorpusAssessment` (⊑ `prov:Entity`) | How much of a corpus its Statements account for, named `<corpus>-assessment` | `eval.againstCorpus`, `unitsCaptured`, `unitsClaimed`, `unitsSkipped`, `unitsGap`, `unitsUnexamined`, `accountedFor`, `completeness`, `skipRate`, `claimsChecked`, `claimsFaithful`, `statementsAssessed`, `statementsAccepted`, `gatesDiffering`, `agentChecks`, `computedBy` |
 | `CorpusGap` (⊑ `prov:Entity`) | One part of a source that the Statements don't capture | `rdfs.comment` (the reason), `eval.againstCorpus`, `gapIn`, `unit`, `lines` |
 | `Verdict` (⊑ `prov:Entity`) | One judgement on whether a claim says what its passage says, or whether a unit's claims leave anything out | `eval.question`, `claim` or `unit`, `inSource`, `sourceDigest`, `revisions`, `judgedText`, `answer`, `votes`, `correction`, `omissions`, `judgedBy`, `judgeModel`, `judgeProvider`, `skillVersion`, `personaVersion`, `rdfs.comment` (the reason), `prov.generatedAtTime` |
 | `Method` (⊑ `prov:Plan`) | The deterministic method that computes assessments, with its version and parameters | `eval.version`, `eval.parameters` (JSON) |
@@ -77,7 +77,7 @@ An ingest splits each source into **units**: sentences, list items, table rows a
 | `gap` | Something is known to be missing, ambiguous or unreadable |
 | `unexamined` | Nothing accounts for it yet |
 
-A `CorpusAssessment` counts them. `accountedFor` is the share of units in scope that are captured or claimed. `completeness` is the share that are captured, and is left out until the checks have run. `skipRate` is the share of all units that were skipped. Without a ledger for the current version of every source, there are no figures, and `rdfs:comment` names the source. Each gap is also a `CorpusGap`, deleted once a later ledger closes it.
+A `CorpusAssessment` counts them. A `claimed` unit with a current [`complete` verdict](#verdicts) counts as captured. `accountedFor` is the share of units in scope that are captured or claimed. `completeness` is the share that are captured, and is left out until the checks have run. `skipRate` is the share of all units that were skipped. Without a ledger for the current version of every source, there are no figures, and `rdfs:comment` names the source. Each gap is also a `CorpusGap`, deleted once a later ledger closes it.
 
 ```
 /namespaces/<ns>/CorpusAssessment?apiVersion=eval.chthonios.org/v1
@@ -95,7 +95,13 @@ A check of a corpus asks two questions. Each answer is a `Verdict`.
 
 `unsure` means the runs disagreed, and it doesn't pass. A faulty claim has a `correction`, the claim as it should read. An incomplete unit has `omissions`, a JSON list of what is missing: its `kind` (fact, condition, exception, date, party or modality), the exact `words` in the unit and what to `add`.
 
-There is one verdict for each question and each claim or unit, and a newer one replaces it. A verdict is current while its `sourceDigest` and its `revisions`, the Statements it judged with their revisions, are unchanged. A new model or skill version doesn't make it stale. `judgedText` keeps the text the judge saw.
+There is one verdict for each question and each claim or unit, and a newer one replaces it. `judgedText` keeps the text the judge saw. A verdict is current while all of these are unchanged:
+
+- The source, by its `sourceDigest`.
+- The Statements of the claims it judged: the same names and revisions as in its `revisions`, with none added or removed.
+- The passages its judge saw: the section, the unit and its context.
+
+A changed label or background fact doesn't make it stale, and nor does a new model or skill version.
 
 `judgedBy` says who judged: `agents-server` for a check, or `person` for a person who overrules one, with their reason in `rdfs:comment`.
 
@@ -114,6 +120,8 @@ A method sets a gate as the Statement's `context:status`. Each gate is `skos:bro
 | `insufficient` | `context:candidate` | Otherwise |
 
 A method moves a status only among `context:candidate` and these gates. It never changes a status a person set.
+
+An assessment's `checkedGate` is the gate the Statement would get if the independent checks decided. It is left out when it is the same as `gate`. It is a report: no status follows from it.
 
 ## Competing types
 

@@ -1,5 +1,11 @@
+import threading
+from types import SimpleNamespace
+
+import httpx
 import pytest
 
+import handbook
+from eval_service import rescore as rescoring
 from eval_service.model import Method
 from eval_service.refs import COMPETES, CTX_API, EV_API, REFUTES, RDF_TYPE, STATUS, SUPPORTS
 from eval_service.rescore import Rescorer
@@ -179,7 +185,7 @@ def test_method_published():
     fake = FakeChthonios([])
     Rescorer(fake, Method.default()).publish_method()
     m = fake.get(EV_API, "eval", "Method", "default")
-    assert m["spec"]["eval"]["version"] == "2.0.0" and '"max_depth": 5' in m["spec"]["eval"]["parameters"]
+    assert m["spec"]["eval"]["version"] == "2.1.0" and '"max_depth": 5' in m["spec"]["eval"]["parameters"]
 
 
 # Types entailed through rdfs:subClassOf, and subclass types counted as dependents
@@ -275,7 +281,7 @@ def test_method_published_lazily_and_retried():
     r.rescore(sref("t"))  # the publish fails: the rescore still runs
     assert fake.get(EV_API, "eval", "Method", "default") is None
     r.rescore_namespace(NS)  # retried, and now it lands
-    assert fake.get(EV_API, "eval", "Method", "default")["spec"]["eval"]["version"] == "2.0.0"
+    assert fake.get(EV_API, "eval", "Method", "default")["spec"]["eval"]["version"] == "2.1.0"
     r.rescore(sref("t"))
     assert fake.method_applies == 1  # once published, not again
 
@@ -346,3 +352,369 @@ def test_the_web_alone_accepts_nothing():
     assert a["spec"]["eval"]["score"] == pytest.approx(0.936)
     assert "fidelity" not in a["spec"]["eval"]
     assert gates(fake, "t") == ["insufficient"]
+
+
+# Method 2.1.0: the gate the checks would give is reported, and changes nothing
+
+CLAIM = "context.chthonios.org/claim"
+ACTION = "provision-notify-trust-sh-action-notify-the-trust"    # of the claim s02-c01
+TYPE = "provision-notify-trust-rdf-type-Provision"              # of the same claim
+
+
+def evidenced(*docs, inferred=()):
+    """The handbook with evidence for every Statement: verbatim, or inferred for the claims named."""
+    fake = handbook.served(*docs)
+    for s in fake.list(CTX_API, handbook.NS, "Statement"):
+        name = s["metadata"]["name"]
+        e = evidence(f"e-{name}", "corpus-inferred" if s["metadata"]["annotations"][CLAIM] in inferred else "corpus-verbatim", "s1")
+        e["metadata"]["namespace"] = handbook.NS
+        e["spec"]["eval"]["quote"] = "Supplier handbook"
+        fake._put(e)
+        fake._put(stmt(f"{name}-evidence", ref(EV_API, handbook.NS, "Evidence", f"e-{name}"), SUPPORTS,
+                       ref(CTX_API, handbook.NS, "Statement", name), ns=handbook.NS))
+    return fake
+
+
+def assessed(fake, name):
+    s = fake.get(EV_API, handbook.NS, "Assessment", f"{name}-assessment")["spec"]
+    status = fake.get(CTX_API, handbook.NS, "Statement", f"{name}-status")["spec"]["object"]["name"]
+    return s["eval"], s.get("rdfs", {}).get("comment", {}).get("value", ""), status
+
+
+def test_a_failed_claim_keeps_its_gate_and_has_a_checked_gate():
+    fake = evidenced(handbook.verdict("faithful", "s02-c01", answer="overstated"))
+    r = Rescorer(fake, Method.default())
+    r.rescore_namespace(handbook.NS)
+    e, note, status = assessed(fake, ACTION)
+    assert (e["gate"]["name"], status) == ("auto-accepted", "auto-accepted")
+    assert e["checkedGate"] == ref("skos.chthonios.org/v1", "eval", "Concept", "insufficient")
+    assert note == "The checks would make it insufficient: claim s02-c01 was found overstated"
+    (a,) = fake.list(EV_API, handbook.NS, "CorpusAssessment")
+    differing = [d for d in fake.list(EV_API, handbook.NS, "Assessment") if "checkedGate" in d["spec"]["eval"]]
+    assert a["spec"]["eval"]["gatesDiffering"] == len(differing) > 1
+
+    for v in handbook.verdicts():
+        fake._put(v)
+    r.rescore_namespace(handbook.NS)
+    e, note, status = assessed(fake, ACTION)
+    assert (e["gate"]["name"], status, note) == ("auto-accepted", "auto-accepted", "")
+    assert "checkedGate" not in e
+    (a,) = fake.list(EV_API, handbook.NS, "CorpusAssessment")
+    assert a["spec"]["eval"]["gatesDiffering"] == 3     # the Statements of s03-c10, which has a gap
+    assert assessed(fake, "telling-contractor-missed-deadline-sh-teller-harbour-water-trust")[1].endswith("unit u20-998e is a gap")
+
+
+def test_the_reason_comes_last_in_the_comment():
+    fake = evidenced(handbook.verdict("faithful", "s02-c01", answer="overstated"))
+    odd = evidence("unquoted", "corpus-verbatim", "s2")
+    odd["metadata"]["namespace"] = handbook.NS
+    fake._put(odd)
+    fake._put(stmt("unquoted-supports", ref(EV_API, handbook.NS, "Evidence", "unquoted"), SUPPORTS,
+                   ref(CTX_API, handbook.NS, "Statement", ACTION), ns=handbook.NS))
+    Rescorer(fake, Method.default()).rescore(ref(CTX_API, handbook.NS, "Statement", ACTION))
+    assert assessed(fake, ACTION)[1] == ("Counted unquoted as inferred: its quotation isn't in the corpus. "
+                                         "The checks would make it insufficient: claim s02-c01 was found overstated")
+
+
+def test_a_statement_held_back_with_its_claim_has_no_checked_gate():
+    fake = evidenced(handbook.verdict("faithful", "s02-c01", answer="overstated"))
+    weak = "provision-notify-trust-sh-bearer-supplier"
+    fake.get(EV_API, handbook.NS, "Evidence", f"e-{weak}")["spec"]["eval"].update(basedOn=ref(EV_API, "eval", "Basis", "corpus-inferred"))
+    Rescorer(fake, Method.default()).rescore_namespace(handbook.NS)
+    e, note, status = assessed(fake, ACTION)
+    assert (e["gate"]["name"], status) == ("insufficient", "insufficient")
+    assert "checkedGate" not in e
+    assert note == f"Held back with the rest of its claim, because these are not accepted: {weak}"
+
+
+def test_the_checks_change_no_gate():
+    def results(*verdicts):
+        fake = evidenced(*verdicts, inferred=("s02-c01", "s02-c02"))
+        Rescorer(fake, Method.default()).rescore_namespace(handbook.NS)
+        found = {d["metadata"]["name"]: dict(d["spec"]["eval"]) for d in fake.list(EV_API, handbook.NS, "Assessment")}
+        differing = [e.pop("checkedGate", None) for e in found.values()]
+        statuses = {d["metadata"]["name"]: d for d in fake.list(CTX_API, handbook.NS, "Statement") if d["metadata"]["name"].endswith("-status")}
+        return found, statuses, sum(d is not None for d in differing)
+    before, statuses, none = results()
+    after, statuses_after, some = results(*handbook.verdicts("contradicted", "incomplete"))
+    assert (before, statuses) == (after, statuses_after)
+    assert {e["gate"]["name"] for e in before.values()} == {"auto-accepted", "escalated", "insufficient"}
+    assert none == 0 and some > 50
+
+
+def test_a_type_has_no_checked_gate():
+    fake = evidenced(*handbook.verdicts("contradicted", "incomplete"))
+    Rescorer(fake, Method.default()).rescore_namespace(handbook.NS)
+    e, note, _ = assessed(fake, TYPE)
+    assert e["gate"]["name"] == "auto-accepted" and "checkedGate" not in e and note == ""
+    assert "checkedGate" in assessed(fake, ACTION)[0]
+
+
+def test_the_checks_are_held_as_the_corpus_is(monkeypatch):
+    fake, listed = evidenced(*handbook.verdicts()), []
+    whole = fake.list
+    monkeypatch.setattr(fake, "list", lambda api, ns, kind: listed.append(kind) or whole(api, ns, kind))
+    r, target = Rescorer(fake, Method.default()), ref(CTX_API, handbook.NS, "Statement", ACTION)
+
+    def reads(run, *given):
+        listed.clear(), fake.reads.clear()
+        run(*given)
+        return listed.count("Verdict"), sum(name.endswith(".ledger.json") for _, name in fake.reads)
+    assert reads(r.rescore, target) == (1, 1)
+    assert reads(r.rescore, target) == (0, 0)
+    assert reads(r.rescore_namespace, handbook.NS) == (1, 1)
+    monkeypatch.setattr(rescoring, "CORPUS_TTL", 0.0)
+    assert reads(r.rescore, target) == (1, 1)
+    assert reads(r.rescore_namespace, handbook.NS) == (1, 1)
+
+
+def test_without_a_corpus_there_are_no_checks():
+    r = Rescorer(FakeChthonios([stmt("t", ALICE, "likes", "tea")]), Method.default())
+    assert r.checks(NS, r.corpus(NS)) is None
+
+
+# A read that fails for the checks stops nothing else
+
+UNREAD = "The checks couldn't be read"
+
+
+def failing(monkeypatch, fake, method, when, status=503):
+    """Makes one kind of read answer with an error, and returns the reads that failed."""
+    read, failed = getattr(fake, method), []
+
+    def answer(*given):
+        if when(*given):
+            failed.append(given)
+            request = httpx.Request("GET", "http://chthonios/iac")
+            raise httpx.HTTPStatusError("refused", request=request, response=httpx.Response(status, request=request))
+        return read(*given)
+    monkeypatch.setattr(fake, method, answer)
+    return failed
+
+
+def is_verdict(api, ns, kind):
+    return kind == "Verdict"
+
+
+def is_ledger(ns, name):
+    return name.endswith(".ledger.json")
+
+
+def is_odd_source(api, ns, kind, name):
+    return name == "s99"
+
+
+def odd():
+    """A Statement that names a source which isn't a member."""
+    d = stmt("odd", ALICE, "likes", "tea", ns=handbook.NS)
+    d["metadata"]["annotations"] = {CLAIM: "odd", "context.chthonios.org/source": f"bibo.chthonios.org/v1/{handbook.NS}/DocumentPart/s99"}
+    return d
+
+
+def rescored(fake):
+    """What a namespace rescore writes, without the times: each Assessment, its comment and each status."""
+    Rescorer(fake, Method.default()).rescore_namespace(handbook.NS)
+    found = {d["metadata"]["name"]: d["spec"] for d in fake.list(EV_API, handbook.NS, "Assessment")}
+    comments = {n: s.get("rdfs", {}).get("comment", {}).get("value", "") for n, s in found.items()}
+    statuses = {d["metadata"]["name"]: d for d in fake.list(CTX_API, handbook.NS, "Statement") if d["metadata"]["name"].endswith("-status")}
+    return {n: s["eval"] for n, s in found.items()}, comments, statuses
+
+
+def corpus_assessment(fake):
+    (a,) = fake.list(EV_API, handbook.NS, "CorpusAssessment")
+    return a["spec"]["eval"], a["spec"].get("rdfs", {}).get("comment", {}).get("value", "")
+
+
+def test_verdicts_that_cannot_be_listed_change_no_gate(monkeypatch, caplog):
+    weak = ("s02-c01", "s02-c02")
+    plain = evidenced(inferred=weak)
+    expected, comments, statuses = rescored(plain)
+    fake = evidenced(*handbook.verdicts("contradicted", "incomplete"), inferred=weak)
+    failed = failing(monkeypatch, fake, "list", is_verdict)
+    evals, said, after = rescored(fake)
+    assert (evals, after) == (expected, statuses)
+    for name, comment in said.items():
+        ends = "" if "-rdf-type-" in name else UNREAD
+        assert comment == ". ".join(c for c in (comments[name], ends) if c), name
+    assert len(failed) == 1
+    (logged,) = [r for r in caplog.records if r.exc_info]
+    assert logged.exc_info[1].response.status_code == 503
+
+
+def test_a_failed_load_gives_no_figures_and_leaves_the_gaps(monkeypatch):
+    fake = evidenced(*handbook.verdicts())
+    rescored(fake)
+    before = corpus_assessment(fake)[0]
+    gaps = fake.list(EV_API, handbook.NS, "CorpusGap")
+    fake._put({**gaps[0], "metadata": {**gaps[0]["metadata"], "name": "an-earlier-gap"}})
+    fake.applied.clear()
+    failing(monkeypatch, fake, "list", is_verdict)
+    rescored(fake)
+    e, note = corpus_assessment(fake)
+    assert note == "No figures: the checks couldn't be read"
+    assert e == {k: before[k] for k in ("againstCorpus", "statementsAssessed", "statementsAccepted", "computedBy")} | {"agentChecks": "not-run"}
+    assert of_kind(fake.applied, "CorpusGap") == [] and len(fake.list(EV_API, handbook.NS, "CorpusGap")) == 3
+
+
+def test_a_failed_load_is_held(monkeypatch):
+    fake = evidenced(*handbook.verdicts())
+    failed = failing(monkeypatch, fake, "list", is_verdict)
+    r, target = Rescorer(fake, Method.default()), ref(CTX_API, handbook.NS, "Statement", ACTION)
+    r.rescore(target)
+    r.rescore(target)
+    assert len(failed) == 1 and assessed(fake, ACTION)[1:] == (UNREAD, "auto-accepted")
+    monkeypatch.setattr(rescoring, "CORPUS_TTL", 0.0)
+    r.rescore(target)
+    assert len(failed) == 2
+
+
+def test_a_source_that_cannot_be_read_touches_only_its_own_statement(monkeypatch, caplog):
+    expected, comments, statuses = rescored(evidenced(odd()))
+    plain = evidenced(odd())
+    failed = failing(monkeypatch, plain, "get", is_odd_source, 403)
+    evals, said, after = rescored(plain)
+    assert (evals, after) == (expected, statuses)
+    assert said == comments | {"odd-assessment": UNREAD} and comments["odd-assessment"] == ""
+    assert len(failed) == 1 and len([r for r in caplog.records if r.exc_info]) == 1
+    e, note = corpus_assessment(plain)
+    assert e["unitsClaimed"] == 21 and "checks have not run" in note
+
+
+def test_a_source_that_cannot_be_read_beside_verdicts_changes_no_gate(monkeypatch):
+    expected, _, statuses = rescored(evidenced(odd()))
+    fake = evidenced(odd(), *handbook.verdicts("contradicted", "incomplete"))
+    failed = failing(monkeypatch, fake, "get", is_odd_source, 403)
+    evals, said, after = rescored(fake)
+    assert (evals, after) == (expected, statuses)
+    assert len(failed) == 1 and said[f"{ACTION}-assessment"] == UNREAD
+
+
+def test_without_a_ledger_nothing_new_is_read(monkeypatch):
+    def bare(*docs):
+        fake = evidenced(odd(), *docs)
+        fake.documents = {k: v for k, v in fake.documents.items() if not is_ledger(*k)}
+        return fake
+    expected = rescored(bare())
+    fake = bare(*handbook.verdicts("contradicted", "incomplete"))
+    listed, got = failing(monkeypatch, fake, "list", is_verdict), failing(monkeypatch, fake, "get", is_odd_source, 403)
+    assert rescored(fake) == expected
+    assert (listed, got) == ([], []) and not any(UNREAD in c for c in expected[1].values())
+
+
+@pytest.mark.parametrize("method, when", [("list", lambda api, ns, kind: kind == "Corpus"), ("document", is_ledger)])
+def test_a_read_that_was_made_before_the_checks_still_stops_a_rescore(monkeypatch, method, when):
+    fake = evidenced()
+    failing(monkeypatch, fake, method, when)
+    with pytest.raises(httpx.HTTPStatusError):
+        Rescorer(fake, Method.default()).rescore_namespace(handbook.NS)
+
+
+def test_a_slow_load_is_still_held(monkeypatch):
+    fake, clock, listed = evidenced(*handbook.verdicts()), [100.0], []
+    whole = fake.list
+
+    def slow(api, ns, kind):
+        if kind == "Verdict":
+            clock[0] += rescoring.CORPUS_TTL + 1
+            listed.append(kind)
+        return whole(api, ns, kind)
+    monkeypatch.setattr(fake, "list", slow)
+    monkeypatch.setattr(rescoring, "time", SimpleNamespace(monotonic=lambda: clock[0]))
+    r, target = Rescorer(fake, Method.default()), ref(CTX_API, handbook.NS, "Statement", ACTION)
+    r.rescore(target)
+    r.rescore(target)
+    assert len(listed) == 1
+
+
+def test_types_alone_read_no_checks(monkeypatch):
+    fake = evidenced(*handbook.verdicts())
+    failed = failing(monkeypatch, fake, "list", is_verdict)
+    Rescorer(fake, Method.default()).rescore(ref(CTX_API, handbook.NS, "Statement", TYPE))
+    assert failed == [] and not any(is_ledger(*read) for read in fake.reads)
+    assert assessed(fake, TYPE)[1:] == ("", "auto-accepted")
+
+
+def test_with_several_current_corpora_the_verdicts_say_nothing():
+    fake = evidenced(*handbook.verdicts("contradicted", "incomplete"))
+    fake._put({"apiVersion": EV_API, "kind": "Corpus", "metadata": {"name": "other", "namespace": handbook.NS}, "spec": {}})
+    evals, comments, _ = rescored(fake)
+    assert not any("checkedGate" in e for e in evals.values()) and set(comments.values()) == {""}
+    assert evals[f"{ACTION}-assessment"]["gate"]["name"] == "auto-accepted"
+    assert fake.list(EV_API, handbook.NS, "CorpusAssessment") == []
+
+
+def test_a_corpus_that_lapses_before_the_checks_is_not_read_again(monkeypatch):
+    target = ref(CTX_API, handbook.NS, "Statement", ACTION)
+
+    def written(fake):
+        docs = Rescorer(fake, Method.default()).rescore(target)
+        measured = [{k: v for k, v in d["spec"]["eval"].items() if k != "checkedGate"} for d in of_kind(docs, "Assessment")]
+        return measured, of_kind(docs, "Statement")
+    expected = written(evidenced())
+    fake, clock, corpora_listed = evidenced(*handbook.verdicts("contradicted", "incomplete")), [100.0], []
+    get = fake.get
+
+    def slow(api, ns, kind, name):
+        if name.endswith("-status"):
+            clock[0] += rescoring.CORPUS_TTL + 1
+        return get(api, ns, kind, name)
+
+    def is_second_corpus_list(api, ns, kind):
+        if kind == "Corpus":
+            corpora_listed.append(ns)
+        return kind == "Corpus" and len(corpora_listed) > 1
+    monkeypatch.setattr(fake, "get", slow)
+    monkeypatch.setattr(rescoring, "time", SimpleNamespace(monotonic=lambda: clock[0]))
+    failing(monkeypatch, fake, "list", is_second_corpus_list)
+    assert written(fake) == expected and len(expected[0]) == 6
+    assert len(corpora_listed) == 1
+    assert "checkedGate" in assessed(fake, ACTION)[0]
+
+
+# A verdict's target is its namespace, and one rescore runs at a time
+
+NAMESPACE = {"apiVersion": "iac.chthonios.org/v1", "kind": "Namespace", "name": handbook.NS}
+
+
+def test_a_namespace_target_rescores_the_namespace():
+    fake = evidenced(handbook.verdict("faithful", "s02-c01", answer="overstated"))
+    Rescorer(fake, Method.default()).rescore(NAMESPACE)
+    assert assessed(fake, ACTION)[0]["checkedGate"]["name"] == "insufficient"
+    assert corpus_assessment(fake)[0]["claimsChecked"] == 1
+
+
+class Overlapping(FakeChthonios):
+    """Records which thread each read begins and ends in. The first read waits a moment for another thread to begin one."""
+
+    def __init__(self, docs):
+        super().__init__(docs)
+        self.log, self.began, self.joined = [], threading.Event(), threading.Event()
+
+    def statements(self, ns=None, **where):
+        me = threading.current_thread().name
+        self.log.append((me, "in"))
+        if self.began.is_set() and me != self.log[0][0]:
+            self.joined.set()
+        elif not self.began.is_set():
+            self.began.set()
+            self.joined.wait(0.3)
+        found = super().statements(ns, **where)
+        self.log.append((me, "out"))
+        return found
+
+
+@pytest.mark.parametrize("second", ["namespace", "statement"])
+def test_two_rescores_do_not_overlap(second):
+    fake = Overlapping([stmt("t", ALICE, "likes", "tea"), evidence("e1", "corpus-verbatim", source="s3"), link("e1", "supports", sref("t"))])
+    r = Rescorer(fake, Method.default())
+    calls = {"namespace": lambda: r.rescore_namespace(NS), "statement": lambda: r.rescore(sref("t"))}
+    a = threading.Thread(target=calls["namespace"], name="a")
+    b = threading.Thread(target=calls[second], name="b")
+    a.start()
+    assert fake.began.wait(10)
+    b.start()
+    for t in (a, b):
+        t.join(10)
+        assert not t.is_alive()
+    names = [n for n, _ in fake.log]
+    assert set(names) == {"a", "b"} and names == sorted(names)

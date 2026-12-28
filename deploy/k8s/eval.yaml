@@ -8,6 +8,7 @@ spec:
   template:
     metadata: { labels: { app: eval } }
     spec:
+      terminationGracePeriodSeconds: 60   # it scores what is waiting before it stops
       containers:
         - name: eval
           image: chthonios/context-eval:dev
@@ -15,6 +16,7 @@ spec:
           env:
             - { name: CHTHONIOS_BASE, value: "http://chthonios:8080/iac" }
             - { name: EVAL_DEBOUNCE_SECONDS, value: "2" }
+            - { name: EVAL_CHECK_DEBOUNCE_SECONDS, value: "30" }
           ports: [{ containerPort: 8000 }]
 ---
 # Internal only: no NodePort, LoadBalancer or Ingress.

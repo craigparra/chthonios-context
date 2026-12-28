@@ -23,6 +23,13 @@ evidence link written ──> Chthonios ──> event topic ──> Route ──
 3. Eval waits for a short quiet period, so a burst of links causes one rescore.
 4. It reads the stored evidence and writes the result.
 
+A write or delete of a [`Verdict`](#checks) takes the same path. It rescores its whole namespace, as the `rescore` verb does,
+after a longer quiet period, 30 seconds by default. Verdicts closer together than that put the rescore off until they stop,
+so a check usually causes one. A check that writes them further apart causes more than one.
+
+Eval runs one rescore at a time, so evidence links that arrive during a long one wait until it ends. They aren't
+lost, unless eval stops first.
+
 Eval always scores what is stored, not what the event says. Repeated, late or reordered events do no harm. A lost event
 is not retried. The `rescore` verb repairs it.
 
@@ -34,7 +41,7 @@ claim.
 
 | Resource | Contents |
 |----------|----------|
-| `Assessment` `<statement>-assessment` | `score`, `fidelity`, `veracity`, `margin`, `supportSources`, `refuteSources`, `depth`, `dependents`, `gate`, `computedBy`, `againstCorpus` and the time |
+| `Assessment` `<statement>-assessment` | `score`, `fidelity`, `veracity`, `margin`, `supportSources`, `refuteSources`, `depth`, `dependents`, `gate`, `checkedGate`, `computedBy`, `againstCorpus` and the time |
 | `Statement` `<statement>-status` | The gate, as the Statement's `context:status` |
 
 Eval writes the status only if it is missing, `context:candidate` or another gate. It never changes a status that a
@@ -42,18 +49,68 @@ person set. If the target no longer exists, eval deletes its Assessment.
 
 When it starts, eval also publishes its method and parameters as a `Method` in the `eval` namespace.
 
-The `rescore` verb also writes the corpus's `CorpusAssessment` and `CorpusGap`s, if the namespace has one current `Corpus`.
+A rescore of a namespace also writes the corpus's `CorpusAssessment` and `CorpusGap`s, if the namespace has one current `Corpus`.
 Eval counts them from the [ledgers](../../eval/index.md#coverage), which it finds beside each source as
 `<file>.<first 8 characters of its SHA-256>.ledger.json`.
 
 ### When to rescore by hand
 
-Only evidence links cause a rescore. Use the `rescore` verb after you:
+Only evidence links and verdicts cause a rescore. Use the `rescore` verb after you:
 
 - load a corpus again, because its own status Statements reset the gates to `context:candidate`
 - delete an `Evidence` resource but leave its links
 - find that an event was lost
 - upload a ledger, or a new version of a source
+- change a Statement or a ledger after a check, because no event tells eval that the verdict is out of date
+
+## Checks
+
+A check of a corpus stores a [`Verdict`](../../eval/index.md#verdicts) on each claim and each unit. Eval only reads them. It
+compares each with the source, the Statements and the passages that its judge saw, and uses it only if they are unchanged.
+
+`checkedGate` is a report. No gate, score or status follows it. It is the gate that the checks would give:
+
+| Check of the whole claim | `checkedGate` |
+|--------------------------|---------------|
+| None, because no ledger has the claim, the Statement is a type, or the namespace has no single current corpus | The gate |
+| Passed | The gate |
+| Failed, or changed since its check | `insufficient` |
+| Never checked | `auto-accepted` if the gate is, otherwise `insufficient` |
+
+The whole claim's check is the worst of its own and its units'. A `captured` unit passes, and so does a `structure` unit,
+such as a heading, because it is only context. A `claimed` unit needs a verdict. A unit in any other state fails a claim that
+has a verdict of its own. The Assessment has `checkedGate` only when it isn't the gate, and its `rdfs:comment` then ends with the reason.
+
+The `CorpusAssessment` counts the checks:
+
+| Figure | Counts |
+|--------|--------|
+| `unitsCaptured` | Units that the ledger says are `captured`, and `claimed` units that passed. `unitsClaimed` leaves those out. The ledger isn't changed |
+| `claimsChecked` | Claims with a current `faithful` verdict |
+| `claimsFaithful` | Those that passed |
+| `gatesDiffering` | Assessments with a `checkedGate` |
+
+| `agentChecks` | Set when |
+|---------------|----------|
+| `not-run` | No unit is captured in the ledger, and no unit or claim has a current verdict. `completeness` is left out |
+| `complete` | No unit is `unexamined`, and every claimed unit and every claim has a current verdict |
+| `partial` | Otherwise. The `rdfs:comment` says how many units and claims have not been checked, `unexamined` units included |
+
+`claimsChecked` and `agentChecks` leave out claims made only of types, claims with no Statements and claims that no ledger has.
+The toolkit's report lists the last two as unchecked.
+
+Without a usable ledger for every source, all of these figures except `agentChecks` are left out.
+
+After a verdict changes, `checkedGate` and the figures follow when the [quiet period](#configuration) ends and the namespace is
+rescored. A Statement that has lost all its evidence keeps its last `checkedGate` until it is rescored.
+
+If the checks can't be read, eval logs the error and still writes every gate, score and status. The Assessment has no
+`checkedGate`, and its `rdfs:comment` ends with `The checks couldn't be read`. The `CorpusAssessment` has no figures from units
+or checks, `agentChecks` is `not-run`, and no `CorpusGap` is written or deleted. In a namespace with no
+verdicts, a Statement's source that can't be read affects only that Statement's Assessment.
+
+Eval and the toolkit can differ on a text over 8 KB. The toolkit's report calls it unchecked, but its verdict can count as
+current here.
 
 ## Verbs
 
@@ -71,7 +128,7 @@ The server refuses the request if the body is missing.
 | Verb | Does |
 |------|------|
 | `similar` | Lists existing evidence that may bear on the Statement. It links nothing |
-| `rescore` | Rescores every Statement with evidence in the namespace, not only the one named |
+| `rescore` | Rescores every Statement with evidence in the namespace, not only the one named. It waits for a rescore that is already running, so it can take longer just after a check |
 
 `similar` gives each candidate a kind and a suggested strength.
 
@@ -85,7 +142,7 @@ The server refuses the request if the body is missing.
 
 | Endpoint | Does | Returns |
 |----------|------|---------|
-| `POST /events` | Takes a resource event. Ignores everything except evidence links | `{"targets": n}` |
+| `POST /events` | Takes a resource event. Ignores everything except evidence links and verdicts | `{"targets": n}` |
 | `POST /verbs` | Runs the verb in `x-chth-iac-event-verb` on the Statement named by `x-chth-iac-event-namespace` and `x-chth-iac-event-name` | The verb's reply, or 400 |
 | `POST /rescore?namespace=<ns>` | Rescores a namespace | `{"namespace", "rescored"}` |
 | `GET /similar?namespace=<ns>&statement=<name>` | Finds similar evidence | `{"statement", "candidates"}` |
@@ -95,7 +152,7 @@ The endpoints have no authentication. Keep the service on a private network.
 
 ## Method
 
-This is the method `default`, version 2.0.0.
+This is the method `default`, version 2.1.0.
 
 ### Evidence
 
@@ -162,7 +219,8 @@ For a type, the dependents are the subject's relation Statements and its subclas
 | Variable | Default | Sets |
 |----------|---------|------|
 | `CHTHONIOS_BASE` | `http://localhost:8080/iac`, or `http://chthonios:8080/iac` in the image | The Chthonios service |
-| `EVAL_DEBOUNCE_SECONDS` | `2` | The quiet period before a rescore, in seconds |
+| `EVAL_DEBOUNCE_SECONDS` | `2` | The quiet period after an evidence link before a rescore, in seconds |
+| `EVAL_CHECK_DEBOUNCE_SECONDS` | `30` | The quiet period after a verdict before a rescore of its namespace, in seconds |
 | `EVAL_LOG_LEVEL` | `INFO` | The log level |
 
 `EVAL_URI` in the [Route's env file](../../deploy/README.md#the-routes) tells Chthonios where to find eval.

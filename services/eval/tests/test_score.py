@@ -1,7 +1,8 @@
 import pytest
 
+from eval_service.checks import FAILED, NEVER, PASSED, STALE, Check
 from eval_service.model import Evidence, Heuristic, Link, Method
-from eval_service.score import gate, margins, score_node
+from eval_service.score import checked_gate, gate, margins, score_node
 
 M = Method.default()
 T = "context.chthonios.org/v1/acme/Statement/t"
@@ -163,7 +164,7 @@ def test_deep_chain_carries_sources_through():
 def test_authenticated_base():
     m = Method.default()
     assert m.bases["authenticated"] == 0.75
-    assert m.version == "2.0.0"
+    assert m.version == "2.1.0"
 
 
 def test_authenticated_is_veracity():
@@ -200,3 +201,17 @@ def test_a_web_page_that_disagrees_leaves_fidelity_alone():
                 [Link("c", "T", "supports"), Link("w", "c", "refutes"), Link("w", "T", "refutes")])
     assert r.fidelity == pytest.approx(0.9)
     assert r.score < 0.2
+
+
+# Method 2.1.0: the gate the checks would give
+
+@pytest.mark.parametrize("state, accepted, escalated", [
+    (None, "auto-accepted", "escalated"),
+    (PASSED, "auto-accepted", "escalated"),
+    (FAILED, "insufficient", "insufficient"),
+    (STALE, "insufficient", "insufficient"),
+    (NEVER, "auto-accepted", "insufficient"),
+])
+def test_the_gate_the_checks_would_give(state, accepted, escalated):
+    check = Check(state, "") if state else None
+    assert [checked_gate(g, check) for g in ("auto-accepted", "escalated", "insufficient")] == [accepted, escalated, "insufficient"]

@@ -1,4 +1,5 @@
-"""Debounces rescoring: a burst of events about one target becomes one rescore, after `delay` seconds of quiet."""
+"""Debounces rescoring: a burst of events about one target becomes one rescore, after `delay` seconds of quiet,
+or after the delay given with the target."""
 
 from __future__ import annotations
 
@@ -20,29 +21,35 @@ class Debouncer:
         self._stop = threading.Event()
         self._thread: threading.Thread | None = None
 
-    def add(self, target: dict) -> None:
+    def add(self, target: dict, delay: float | None = None) -> None:
         with self._lock:
-            self._due[ref_key(target)] = (time.monotonic() + self.delay, target)
+            self._due[ref_key(target)] = (time.monotonic() + (self.delay if delay is None else delay), target)
 
     def pending(self) -> int:
         with self._lock:
             return len(self._due)
 
-    def _take(self, everything: bool) -> list[dict]:
+    def _take(self, everything: bool) -> dict | None:
+        """The next target to run: namespaces last, because they are slow and a lost evidence link needs a person to repair
+        it, then by due time. The rest stays, so it isn't lost when eval stops."""
         now = time.monotonic()
         with self._lock:
-            keys = [k for k, (due, _) in self._due.items() if everything or due <= now]
-            return [self._due.pop(k)[1] for k in keys]
+            ready = [k for k, (due, _) in self._due.items() if everything or due <= now]
+            if not ready:
+                return None
+            key = min(ready, key=lambda k: (self._due[k][1]["kind"] == "Namespace", self._due[k][0]))
+            return self._due.pop(key)[1]
 
-    def _run(self, targets: list[dict]) -> None:
-        for t in targets:
-            try:
-                self.handle(t)
-            except Exception:
-                log.exception("rescoring %s failed; the rescore verb repairs it", ref_key(t))
+    def _handle(self, target: dict) -> None:
+        try:
+            self.handle(target)
+        except Exception:
+            log.exception("rescoring %s failed; the rescore verb repairs it", ref_key(target))
 
     def flush(self) -> None:
-        self._run(self._take(everything=True))
+        """Run all that waits, due or not."""
+        while target := self._take(everything=True):
+            self._handle(target)
 
     def start(self) -> None:
         if self._thread:
@@ -51,13 +58,16 @@ class Debouncer:
 
         def loop():
             while not self._stop.wait(min(0.1, max(self.delay / 2, 0.01))):
-                self._run(self._take(everything=False))
+                while not self._stop.is_set() and (target := self._take(everything=False)):
+                    self._handle(target)
 
         self._thread = threading.Thread(target=loop, name="eval-debouncer", daemon=True)
         self._thread.start()
 
-    def stop(self) -> None:
+    def stop(self, timeout: float = 50.0) -> None:
+        """Start nothing new, and wait for the target that is running. The wait is shorter than the deployment's grace period,
+        60 seconds, so that a flush can follow."""
         self._stop.set()
         if self._thread:
-            self._thread.join(timeout=5)
+            self._thread.join(timeout=timeout)
             self._thread = None

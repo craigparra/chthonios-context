@@ -19,9 +19,11 @@ services:
     environment:
       CHTHONIOS_BASE: http://chthonios:8080/iac
       EVAL_DEBOUNCE_SECONDS: ${EVAL_DEBOUNCE_SECONDS:-2}
+      EVAL_CHECK_DEBOUNCE_SECONDS: ${EVAL_CHECK_DEBOUNCE_SECONDS:-30}
     depends_on: [chthonios]
     networks: [context]
     restart: unless-stopped
+    stop_grace_period: 60s   # it scores what is waiting before it stops
 
 networks:
   context: {}

@@ -5,15 +5,17 @@ Every rescore reads stored state, so events that repeat or arrive out of order a
 from __future__ import annotations
 
 import logging
+import threading
 import time
 from dataclasses import replace
 from datetime import datetime, timezone
 
 from . import corpus as corpora
+from .checks import UNREAD, Check, Checks, load as load_checks
 from .model import Evidence, Heuristic, Link, Method
 from .refs import (CLAIM, COMPETES, CTX_API, DECIDED, DISJOINT, EV_API, LINKS, RDF_TYPE, STATUS, gate_ref, is_eval_link, is_ref,
                    literal, of, ref, ref_key)
-from .score import gate, margins, score_node
+from .score import checked_gate, gate, margins, score_node
 
 log = logging.getLogger("eval")
 
@@ -53,8 +55,10 @@ class Rescorer:
         self._competition: tuple[float, set[frozenset[str]]] | None = None
         self._parents: tuple[float, dict[str, list]] = (time.monotonic(), {})
         self._corpora: dict[str | None, tuple[float, corpora.Corpus | None]] = {}
+        self._checks: dict[str | None, tuple[float, Checks | None]] = {}
         self._method_published = False
         self._graphs: dict[str, list[dict]] | None = None  # held only while a namespace is rescored
+        self._lock = threading.RLock()  # one rescore at a time, because they share what is held above
 
     @property
     def method_label(self) -> str:
@@ -127,29 +131,59 @@ class Rescorer:
             held = self._corpora[ns] = (time.monotonic(), corpora.load(self.client, ns))
         return held[1]
 
+    def checks(self, ns: str | None, c: corpora.Corpus | None) -> Checks | None:
+        """What the stored Verdicts say of `c`, the namespace's corpus as the caller read it, held as the corpus is. They are
+        only reported, so a read that fails for them stops nothing: it gives UNREAD, which is held too."""
+        held = self._checks.get(ns)
+        if held is None or (self._graphs is None and time.monotonic() - held[0] >= CORPUS_TTL):
+            try:
+                found = load_checks(self.client, c, ns) if c else None
+            except Exception:
+                log.warning("couldn't read the checks of %s", ns, exc_info=True)
+                found = UNREAD
+            held = self._checks[ns] = (time.monotonic(), found)     # stamped once read, because a load can be slow
+        return held[1]
+
+    @staticmethod
+    def _check(found: Checks | None, doc: dict) -> tuple[Check | None, bool]:
+        """The check of a Statement's claim, and whether it could be read."""
+        if found is None or found.unread:
+            return None, found is None
+        try:
+            return found.of(doc), True
+        except Exception:
+            log.warning("couldn't read the check of %s", ref_key(of(doc)), exc_info=True)
+            return None, False
+
     # Entry points
 
     def rescore(self, target: dict) -> list[dict]:
-        """Rescore a Statement, or, for an Evidence, every Statement it bears on (through chains)."""
-        self.ensure_method()
-        if target.get("kind") == "Evidence":
-            docs, done = [], set()
-            for st in self._statements_under(target):
-                if ref_key(st) not in done:
-                    docs += self._rescore_statement(st, done)
-            return docs
-        return self._rescore_statement(target, set())
+        """Rescore a Statement, or, for an Evidence, every Statement it bears on (through chains). A Namespace is rescored
+        whole, and gives []."""
+        with self._lock:
+            if target.get("kind") == "Namespace":
+                self.rescore_namespace(target["name"])
+                return []
+            self.ensure_method()
+            if target.get("kind") == "Evidence":
+                docs, done = [], set()
+                for st in self._statements_under(target):
+                    if ref_key(st) not in done:
+                        docs += self._rescore_statement(st, done)
+                return docs
+            return self._rescore_statement(target, set())
 
     def rescore_namespace(self, ns: str) -> int:
-        self.ensure_method()
-        self._graphs = {}
-        self._corpora = {}
-        try:
-            rescored = self._rescore_links(ns)
-            self._assess_corpus(ns)
-            return rescored
-        finally:
-            self._graphs = None
+        with self._lock:
+            self.ensure_method()
+            self._graphs = {}
+            self._corpora, self._checks = {}, {}
+            try:
+                rescored = self._rescore_links(ns)
+                self._assess_corpus(ns)
+                return rescored
+            finally:
+                self._graphs = None
 
     def _assess_corpus(self, ns: str) -> None:
         c = self.corpus(ns)
@@ -158,7 +192,7 @@ class Rescorer:
         if c.current is None:
             log.warning("%s has several current corpora, so none is assessed", ns)
             return
-        docs, closed = corpora.assess(self.client, c, ns, gate_ref("auto-accepted"), self._stamp(), self._computed_by())
+        docs, closed = corpora.assess(self.client, c, self.checks(ns, c), ns, gate_ref("auto-accepted"), self._stamp(), self._computed_by())
         self.client.apply(docs)
         for name in closed:
             self.client.delete(EV_API, ns, "CorpusGap", name)
@@ -381,12 +415,16 @@ class Rescorer:
             for key in [k for k, g in gates.items() if weak and g == "auto-accepted"]:
                 gates[key] = "insufficient"
                 notes[key] = f"Held back with the rest of its claim, because these are not accepted: {' '.join(weak)}"
-        docs = []
+        docs, found = [], None if self._is_type(doc) else self.checks(ns, c)     # types aren't checked
         for key, d in group.items():
             done.add(key)
             r, g = results[key], gates[key]
             measured = {k: round(v, 6) for k, v in (("fidelity", r.fidelity), ("veracity", r.veracity)) if v is not None}
-            said = ". ".join(([notes[key]] if key in notes else []) + remarks[key])
+            check, could_read = self._check(found, d)
+            would = checked_gate(g, check)      # only reported: neither the gate nor the status follows it
+            differs = would != g
+            report = [f"The checks would make it {would}: {check.why}"] if differs else [] if could_read else ["The checks couldn't be read"]
+            said = ". ".join(([notes[key]] if key in notes else []) + remarks[key] + report)
             docs.append({
                 "apiVersion": EV_API, "kind": "Assessment",
                 "metadata": {"name": f"{d['metadata']['name']}-assessment", "namespace": d["metadata"].get("namespace")},
@@ -394,6 +432,7 @@ class Rescorer:
                     "assesses": of(d), "score": round(r.score, 6), **measured,
                     "margin": round(m[key], 6), "supportSources": r.support_sources,
                     "refuteSources": r.refute_sources, "depth": r.depth, "dependents": deps[key], "gate": gate_ref(g),
+                    **({"checkedGate": gate_ref(would)} if differs else {}),
                     "computedBy": self._computed_by(), **against},
                     "prov": stamp,
                     **({"rdfs": {"comment": {"value": said, "language": "en"}}} if said else {})}})

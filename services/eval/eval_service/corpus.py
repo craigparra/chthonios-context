@@ -6,9 +6,13 @@ import hashlib
 import json
 from collections import Counter
 from dataclasses import dataclass
+from typing import TYPE_CHECKING
 from urllib.parse import unquote
 
 from .refs import EV_API, is_ref, literal, of, ref_key
+
+if TYPE_CHECKING:
+    from .checks import Checks
 
 LEDGER = "chthonios-ledger/1"
 STATES = ("captured", "claimed", "skipped", "gap", "unexamined")
@@ -89,7 +93,7 @@ def load(client, ns: str | None) -> Corpus | None:
     return Corpus(current[0] if len(current) == 1 else None, closed, tuple(sources), frozenset(members))
 
 
-def _ledger(client, source: Source) -> list[dict] | str:
+def ledger(client, source: Source) -> list[dict] | str:
     """The units in the ledger for exactly this version of a source, or what is wrong."""
     name = source.member["name"]
     if source.data is None:
@@ -113,12 +117,16 @@ def _share(part: int, whole: int) -> float | None:
     return round(part / whole, 6) if whole else None
 
 
-def assess(client, corpus: Corpus, ns: str, accepted: dict, stamp: dict, computed_by: dict) -> tuple[list[dict], list[str]]:
-    """The CorpusAssessment and its CorpusGaps, and the names of earlier gaps that are closed."""
+def assess(client, corpus: Corpus, checks: Checks, ns: str, accepted: dict, stamp: dict,
+           computed_by: dict) -> tuple[list[dict], list[str]]:
+    """The CorpusAssessment and its CorpusGaps, and the names of earlier gaps that are closed. A claimed unit that passed its
+    check counts as captured."""
     this, name = of(corpus.current), corpus.current["metadata"]["name"]
     sources = [s for s in corpus.sources if ref_key(s.member) in corpus.members]
-    read = [(s, _ledger(client, s)) for s in sources]
+    read = [(s, checks.units.get(s.member["name"]) or ledger(client, s)) for s in sources]
     problems = [r for _, r in read if isinstance(r, str)] or ([] if sources else [f"{name} has no members"])
+    if checks.unread:
+        problems = ["the checks couldn't be read"]
     assessments = client.list(EV_API, ns, "Assessment")
     figures = {"statementsAssessed": len(assessments),
                "statementsAccepted": sum(a["spec"]["eval"].get("gate") == accepted for a in assessments)}
@@ -126,14 +134,24 @@ def assess(client, corpus: Corpus, ns: str, accepted: dict, stamp: dict, compute
     if problems:
         figures["agentChecks"], said = "not-run", "No figures: " + ". ".join(problems)
     else:
-        n = Counter(u["state"] for _, units in read for u in units)
+        n, unchecked = Counter(), 0
+        for s, units in read:
+            for u in units:
+                check = checks.complete.get((s.member["name"], u["id"])) if u["state"] == "claimed" else None
+                n["captured" if check and check.passed else u["state"]] += 1
+                unchecked += u["state"] == "unexamined" or (u["state"] == "claimed" and not (check and check.current))
+        faithful = checks.faithful.values()
+        unjudged = sum(not c.current for c in faithful)
         scope = n["captured"] + n["claimed"] + n["gap"] + n["unexamined"]
-        checks = "not-run" if not n["captured"] else "partial" if n["claimed"] or n["unexamined"] else "complete"
+        begun = n["captured"] or any(c.current for c in (*faithful, *checks.complete.values()))
+        ran = "not-run" if not begun else "partial" if unchecked or unjudged else "complete"
         figures |= {f"units{s.capitalize()}": n[s] for s in STATES} | {
             "accountedFor": _share(n["captured"] + n["claimed"], scope), "skipRate": _share(n["skipped"], scope + n["skipped"]),
-            "completeness": _share(n["captured"], scope) if checks != "not-run" else None, "agentChecks": checks}
-        said = "" if checks == "complete" else "Completeness is unknown: the independent checks have not run" \
-            if checks == "not-run" else "Some units have not been checked"
+            "completeness": _share(n["captured"], scope) if ran != "not-run" else None, "agentChecks": ran,
+            "claimsChecked": len(faithful) - unjudged, "claimsFaithful": sum(c.passed for c in faithful),
+            "gatesDiffering": sum("checkedGate" in a["spec"]["eval"] for a in assessments)}
+        said = "" if ran == "complete" else "Completeness is unknown: the independent checks have not run" \
+            if ran == "not-run" else f"{unchecked} units and {unjudged} claims have not been checked"
         gaps = [{"apiVersion": EV_API, "kind": "CorpusGap",
                  "metadata": {"name": f"{name}-gap-{s.member['name']}-{u['id']}", "namespace": ns},
                  "spec": {"eval": {"againstCorpus": this, "gapIn": s.member, "unit": u["id"], "lines": f"{u['lines'][0]}-{u['lines'][1]}"},

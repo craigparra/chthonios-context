@@ -125,6 +125,11 @@ eval:gate a owl:ObjectProperty ;
     rdfs:comment "The curation gate the method chose for the Statement." ;
     rdfs:domain eval:Assessment ; rdfs:range skos:Concept .
 
+eval:checkedGate a owl:ObjectProperty ;
+    rdfs:label "checked gate" ;
+    rdfs:comment "The gate the Statement would get if the independent checks decided. Left out when it is the same as the gate." ;
+    rdfs:domain eval:Assessment ; rdfs:range skos:Concept .
+
 eval:Method a owl:Class ;
     rdfs:subClassOf prov:Plan ;
     rdfs:label "scoring method" ;
@@ -240,12 +245,12 @@ eval:CorpusAssessment a owl:Class ;
 
 eval:unitsCaptured a owl:DatatypeProperty ;
     rdfs:label "units captured" ;
-    rdfs:comment "The number of units that an independent check found nothing missing from." ;
+    rdfs:comment "The number of units that an independent check found nothing missing from, by their ledger or a current verdict." ;
     rdfs:domain eval:CorpusAssessment ; rdfs:range xsd:integer .
 
 eval:unitsClaimed a owl:DatatypeProperty ;
     rdfs:label "units claimed" ;
-    rdfs:comment "The number of units that a claim covers, without a check that the claim is complete." ;
+    rdfs:comment "The number of units that a claim covers, and that no check has found complete." ;
     rdfs:domain eval:CorpusAssessment ; rdfs:range xsd:integer .
 
 eval:unitsSkipped a owl:DatatypeProperty ;
@@ -278,6 +283,16 @@ eval:skipRate a owl:DatatypeProperty ;
     rdfs:comment "The share of all units that were skipped, from 0 to 1." ;
     rdfs:domain eval:CorpusAssessment ; rdfs:range xsd:decimal .
 
+eval:claimsChecked a owl:DatatypeProperty ;
+    rdfs:label "claims checked" ;
+    rdfs:comment "The number of claims with a current verdict on whether they say what their passages say." ;
+    rdfs:domain eval:CorpusAssessment ; rdfs:range xsd:integer .
+
+eval:claimsFaithful a owl:DatatypeProperty ;
+    rdfs:label "claims faithful" ;
+    rdfs:comment "The number of those claims whose verdict is entailed." ;
+    rdfs:domain eval:CorpusAssessment ; rdfs:range xsd:integer .
+
 eval:statementsAssessed a owl:DatatypeProperty ;
     rdfs:label "statements assessed" ;
     rdfs:comment "The number of Statements in the corpus's namespace that have an assessment." ;
@@ -286,6 +301,11 @@ eval:statementsAssessed a owl:DatatypeProperty ;
 eval:statementsAccepted a owl:DatatypeProperty ;
     rdfs:label "statements accepted" ;
     rdfs:comment "The number of those Statements whose gate is auto-accepted." ;
+    rdfs:domain eval:CorpusAssessment ; rdfs:range xsd:integer .
+
+eval:gatesDiffering a owl:DatatypeProperty ;
+    rdfs:label "gates differing" ;
+    rdfs:comment "The number of Statements whose assessment has a checked gate." ;
     rdfs:domain eval:CorpusAssessment ; rdfs:range xsd:integer .
 
 eval:agentChecks a owl:DatatypeProperty ;
@@ -335,17 +355,17 @@ eval:inSource a owl:ObjectProperty ;
 
 eval:sourceDigest a owl:DatatypeProperty ;
     rdfs:label "source digest" ;
-    rdfs:comment "The SHA-256 of the member's bytes when it was judged, in hex. The verdict is current while it is unchanged." ;
+    rdfs:comment "The SHA-256 of the member's bytes when it was judged, in hex. The verdict is current while it, the Statements judged and the passages in the judged text are unchanged." ;
     rdfs:domain eval:Verdict ; rdfs:range xsd:string .
 
 eval:revisions a owl:DatatypeProperty ;
     rdfs:label "revisions" ;
-    rdfs:comment "The Statements judged, as JSON: each one's name and revision. The verdict is current while they are unchanged." ;
+    rdfs:comment "The Statements judged, as JSON: each one's name and revision. The verdict is current while the source, these Statements and the passages in the judged text are unchanged." ;
     rdfs:domain eval:Verdict ; rdfs:range xsd:string .
 
 eval:judgedText a owl:DatatypeProperty ;
     rdfs:label "judged text" ;
-    rdfs:comment "The text the judge saw." ;
+    rdfs:comment "The text the judge saw. The verdict is current while the source, the Statements judged and the passages in this text are unchanged." ;
     rdfs:domain eval:Verdict ; rdfs:range xsd:string .
 
 eval:answer a owl:DatatypeProperty ;

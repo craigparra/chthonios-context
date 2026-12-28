@@ -328,6 +328,26 @@ spec:
 apiVersion: owl.chthonios.org/v1
 kind: ObjectProperty
 metadata:
+  name: checkedGate
+  namespace: eval
+spec:
+  rdfs:
+    label: checked gate
+    comment: The gate the Statement would get if the independent checks decided. Left out when it is the same as the gate.
+    domain:
+      namespace: eval
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: Assessment
+    range:
+      namespace: skos
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: Concept
+---
+apiVersion: owl.chthonios.org/v1
+kind: ObjectProperty
+metadata:
   name: computedBy
   namespace: eval
 spec:
@@ -612,7 +632,7 @@ metadata:
 spec:
   rdfs:
     label: units captured
-    comment: The number of units that an independent check found nothing missing from.
+    comment: The number of units that an independent check found nothing missing from, by their ledger or a current verdict.
     domain:
       namespace: eval
       apiVersion: owl.chthonios.org/v1
@@ -632,7 +652,7 @@ metadata:
 spec:
   rdfs:
     label: units claimed
-    comment: The number of units that a claim covers, without a check that the claim is complete.
+    comment: The number of units that a claim covers, and that no check has found complete.
     domain:
       namespace: eval
       apiVersion: owl.chthonios.org/v1
@@ -767,6 +787,46 @@ spec:
 apiVersion: owl.chthonios.org/v1
 kind: DatatypeProperty
 metadata:
+  name: claimsChecked
+  namespace: eval
+spec:
+  rdfs:
+    label: claims checked
+    comment: The number of claims with a current verdict on whether they say what their passages say.
+    domain:
+      namespace: eval
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: CorpusAssessment
+    range:
+      namespace: xsd
+      apiVersion: rdfs.chthonios.org/v1
+      kind: Datatype
+      name: integer
+---
+apiVersion: owl.chthonios.org/v1
+kind: DatatypeProperty
+metadata:
+  name: claimsFaithful
+  namespace: eval
+spec:
+  rdfs:
+    label: claims faithful
+    comment: The number of those claims whose verdict is entailed.
+    domain:
+      namespace: eval
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: CorpusAssessment
+    range:
+      namespace: xsd
+      apiVersion: rdfs.chthonios.org/v1
+      kind: Datatype
+      name: integer
+---
+apiVersion: owl.chthonios.org/v1
+kind: DatatypeProperty
+metadata:
   name: statementsAssessed
   namespace: eval
 spec:
@@ -793,6 +853,26 @@ spec:
   rdfs:
     label: statements accepted
     comment: The number of those Statements whose gate is auto-accepted.
+    domain:
+      namespace: eval
+      apiVersion: owl.chthonios.org/v1
+      kind: Class
+      name: CorpusAssessment
+    range:
+      namespace: xsd
+      apiVersion: rdfs.chthonios.org/v1
+      kind: Datatype
+      name: integer
+---
+apiVersion: owl.chthonios.org/v1
+kind: DatatypeProperty
+metadata:
+  name: gatesDiffering
+  namespace: eval
+spec:
+  rdfs:
+    label: gates differing
+    comment: The number of Statements whose assessment has a checked gate.
     domain:
       namespace: eval
       apiVersion: owl.chthonios.org/v1
@@ -941,7 +1021,7 @@ metadata:
 spec:
   rdfs:
     label: source digest
-    comment: The SHA-256 of the member's bytes when it was judged, in hex. The verdict is current while it is unchanged.
+    comment: The SHA-256 of the member's bytes when it was judged, in hex. The verdict is current while it, the Statements judged and the passages in the judged text are unchanged.
     domain:
       namespace: eval
       apiVersion: owl.chthonios.org/v1
@@ -961,7 +1041,7 @@ metadata:
 spec:
   rdfs:
     label: revisions
-    comment: 'The Statements judged, as JSON: each one''s name and revision. The verdict is current while they are unchanged.'
+    comment: 'The Statements judged, as JSON: each one''s name and revision. The verdict is current while the source, these Statements and the passages in the judged text are unchanged.'
     domain:
       namespace: eval
       apiVersion: owl.chthonios.org/v1
@@ -981,7 +1061,7 @@ metadata:
 spec:
   rdfs:
     label: judged text
-    comment: The text the judge saw.
+    comment: The text the judge saw. The verdict is current while the source, the Statements judged and the passages in this text are unchanged.
     domain:
       namespace: eval
       apiVersion: owl.chthonios.org/v1

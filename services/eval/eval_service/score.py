@@ -17,6 +17,7 @@ from collections import defaultdict
 from dataclasses import dataclass
 from math import prod
 
+from .checks import NEVER, Check
 from .model import FIDELITY_BASES, VERACITY_BASES, Evidence, Heuristic, Link, Method
 
 
@@ -138,4 +139,11 @@ def gate(score: float, fidelity: float | None, margin: float, dependents: int, m
         return "auto-accepted"
     if score >= method.escalate_score and dependents >= method.escalate_dependents:
         return "escalated"
+    return "insufficient"
+
+
+def checked_gate(gate: str, check: Check | None) -> str:
+    """The gate if the checks decided. It is only reported. A claim nobody checked keeps its acceptance."""
+    if check is None or check.passed or (check.state == NEVER and gate == "auto-accepted"):
+        return gate
     return "insufficient"

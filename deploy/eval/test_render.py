@@ -1,5 +1,6 @@
 """Tests for the eval Route template and its renderings (deploy/eval/render.sh). Run from the repository root:
 .venv/bin/python -I deploy/eval/test_render.py"""
+import re
 import subprocess
 import unittest
 from pathlib import Path
@@ -21,6 +22,41 @@ def resources(text):
 
 def routes(text):
     return {r["route"]["id"]: r["route"] for d in resources(text) for r in d["spec"]["definition"]}
+
+
+def holds(simple, headers, body):
+    """Whether one of the template's conditions holds. Only the forms it uses are known."""
+    left, op, right = re.fullmatch(r"\$\{(.+?)\} (==|in|contains|regex) '(.*)'", simple, re.S).groups()
+    value = body if left == "body" else headers.get(re.fullmatch(r"header\[(.+)\]", left)[1])
+    return {"==": lambda: value == right, "in": lambda: value in right.split(","), "contains": lambda: right in value,
+            "regex": lambda: re.fullmatch(right, value) is not None}[op]()
+
+
+def sent(steps, headers, body, removed=()):
+    """Where the steps send an event, each with the header patterns removed on the way."""
+    out, removed = [], list(removed)
+    for step in steps:
+        ((name, s),) = step.items()
+        if name == "filter":
+            out += sent(s["steps"], headers, body, removed) if holds(s["simple"], headers, body) else []
+        elif name == "choice":
+            chosen = next((w for w in s["when"] if holds(w["simple"], headers, body)), s.get("otherwise", {"steps": []}))
+            out += sent(chosen["steps"], headers, body, removed)
+        elif name == "removeHeaders":
+            removed.append(s["pattern"])
+        elif name == "to":
+            out.append((s["uri"], removed))
+        elif name != "convertBodyTo":
+            raise AssertionError(f"unknown step {name}")
+    return out
+
+
+EVAL, CONTEXT = "eval.chthonios.org/v1", "context.chthonios.org/v1"
+WRITES = ("create", "update", "patch", "delete")
+
+
+def link(name):
+    return '{"spec":{"predicate":{"namespace":"eval","kind":"ObjectProperty","name":"%s"}}}' % name
 
 
 class RenderTest(unittest.TestCase):
@@ -55,6 +91,29 @@ class RenderTest(unittest.TestCase):
             self.assertIn("(supports|refutes)", text)
             self.assertIn('pattern: "x-chth-iam*"', text)
             self.assertIn("${header[x-chth-iac-event-api-version]} == 'context.chthonios.org/v1'", text)
+
+    def topic(self, kind, api, verb, body="{}"):
+        """Where each rendering's topic Route sends an event, and that rendering's queue."""
+        h = {"x-chth-iac-event-kind": kind, "x-chth-iac-event-api-version": api, "x-chth-iac-event-verb": verb}
+        for text in self.out.values():
+            r = routes(text)
+            yield sent(r["eval-evidence-topic"]["from"]["steps"], h, body), r["eval-evidence-forward"]["from"]["uri"].split("?")[0]
+
+    def test_topic_passes_evidence_links_and_verdicts(self):
+        for verb in WRITES:
+            for event in (("Statement", CONTEXT, verb, link("supports")), ("Statement", CONTEXT, verb, link("refutes")),
+                          ("Verdict", EVAL, verb), ("Verdict", EVAL, verb, "")):
+                for got, queue in self.topic(*event):
+                    self.assertEqual([(uri.split("?")[0], removed) for uri, removed in got], [(queue, ["x-chth-iam*"])], event)
+
+    def test_topic_passes_nothing_else(self):
+        events = [(k, a, v, b) for v in ("get", "list") for k, a, b in (("Statement", CONTEXT, link("supports")), ("Verdict", EVAL, "{}"))]
+        events += [("Statement", CONTEXT, "create", link("status")), ("Statement", "rdf.chthonios.org/v1", "create", link("supports")),
+                   ("Verdict", "other.example.org/v1", "create")]
+        events += [(k, EVAL, "create", link("supports")) for k in ("Assessment", "CorpusAssessment", "CorpusGap", "Evidence")]
+        for event in events:
+            for got, _ in self.topic(*event):
+                self.assertEqual(got, [], event)
 
     def test_one_route_per_resource(self):
         # chthonios's RouteOperator finds, replaces and removes a Route's Camel route by spec.id: a resource holding
